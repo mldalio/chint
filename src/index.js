@@ -27,3 +27,6 @@ import './components/filter-drawer/filter-drawer.js';
 import './components/dropdown-option/dropdown-option.js';
 import './components/dropdown-menu/dropdown-menu.js';
 import './components/field-dropdown/field-dropdown.js';
+import './components/variant-option/variant-option.js';
+import './components/variant-selector/variant-selector.js';
+import './components/variant-table-row/variant-table-row.js';

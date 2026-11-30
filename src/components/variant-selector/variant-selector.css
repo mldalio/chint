@@ -1,0 +1,31 @@
+/* <chint-variant-selector> · Figma: variant/selector (1192:3409). Solo tokens semánticos. */
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-sm);
+  min-inline-size: 0;
+  background: var(--chint-color-bg-page);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--chint-space-gap-xs);
+  inline-size: 100%;
+}
+.attribute { color: var(--chint-color-text-secondary); }
+.value { color: var(--chint-color-text-primary); }
+[hidden] { display: none !important; }
+
+/* Control: opciones en fila que pasan a la línea siguiente si no entran. */
+.control {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--chint-space-gap-sm);
+  inline-size: 100%;
+}
+/* Un field/dropdown dentro del control ocupa el ancho del selector. */
+::slotted(chint-field-dropdown) { flex: 1 1 100%; }
+
+.hint { margin: 0; color: var(--chint-color-text-tertiary); }

@@ -1,0 +1,58 @@
+/* <chint-variant-option> · Figma: variant/option (1192:3404). Solo tokens semánticos.
+   Alto 58, igual que field/dropdown: padding md + interlineado de role/body + padding md + borde. */
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  /* TODO (diseño): ancho mínimo de 72 sin token; se arma con 2 × space/padding/md-lg + 2 × space/padding/md. */
+  min-inline-size: calc(var(--chint-space-padding-md-lg) * 2 + var(--chint-space-padding-md) * 2);
+  padding: var(--chint-space-padding-md) var(--chint-space-padding-md-lg);
+  background: var(--_bg, var(--chint-color-bg-page));
+  border: var(--chint-border-default) var(--_border-style, solid) var(--_border, var(--chint-color-border-default));
+  border-radius: var(--chint-radius-lg);
+  box-shadow: var(--_shadow, var(--chint-elevation-card));
+  color: var(--chint-color-text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+:host(:focus-visible) {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: var(--chint-border-default);
+  block-size: var(--chint-border-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.visually-hidden[hidden] { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  :host(:not([selected]):not([unavailable]):hover) { --_bg: var(--chint-color-bg-subtle); }
+}
+
+/* Selected: borde de marca de 2 px (border/strong, sin mover el contenido: 1 de borde + 1 interior),
+   fondo celeste y texto azul en negrita. Sin sombra. */
+:host([selected]) {
+  --_bg: var(--chint-color-bg-brand-subtle);
+  --_border: var(--chint-color-border-brand);
+  --_shadow: inset 0 0 0 calc(var(--chint-border-strong) - var(--chint-border-default)) var(--chint-color-border-brand);
+}
+:host([selected]) .label { color: var(--chint-color-text-brand); }
+
+/* Unavailable: visible, tachada y con borde punteado. Sin sombra. */
+:host([unavailable]:not([selected])) {
+  --_bg: var(--chint-color-bg-subtle);
+  --_border-style: dashed;
+  --_shadow: none;
+}
+:host([unavailable]:not([selected])) .label {
+  color: var(--chint-color-text-disabled);
+  text-decoration: line-through var(--chint-border-default) var(--chint-color-text-disabled);
+}

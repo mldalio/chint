@@ -131,3 +131,14 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Radios: `radius/8` → `radius/sm` (dropdown/option) y `radius/16` → `radius/lg` (dropdown/menu y control). Mismo valor.
 - El check de dropdown/option Selected queda enlazado a `color/icon/brand`.
 - Siguen pendientes: el gap de 6 entre la etiqueta interna y el valor (no hay semántico) y los estados del control que Figma no dibuja.
+
+## 2026-11-30 · variant/option, variant/selector y variant/table-row
+
+- Se crea `src/base/radio-control.js`: radio con atributo `selected` (State=Selected de Figma), form-associated, grupo por elemento + `name` + formulario, flechas y foco itinerante. Lo usan variant/option y variant/table-row. control/radio y filter/option no cambian.
+- **variant/option Unavailable se puede elegir** (lo dice la descripción): no lleva `aria-disabled`; los lectores de pantalla reciben «No disponible» (texto de dropdown/option), porque el tachado no se lee. Qué opciones quedan Unavailable y qué atributos cambian al elegirlas es lógica de la página con `src/data/`.
+- **Contraste de Unavailable**: `color/text/disabled` sobre `color/bg/subtle` da 1,86:1 y axe lo marca. Como la opción se puede elegir, WCAG no la exime. Se mantiene el color de Figma hasta que diseño decida.
+- **Selected de variant/option**: la descripción pide borde de 2 px y la variante dibuja 1 px. En código, 2 px (`border/strong`, «Elemento seleccionado»), sin cambiar el tamaño (1 de borde + 1 de sombra interior).
+- **variant/selector**: el valor del encabezado sigue a la opción elegida (escucha `change`); el slot `value` se usa solo sin control. Con field/dropdown en el control, el campo toma el atributo como nombre accesible: se suma la propiedad `fallbackLabel` a `<chint-field-dropdown>`.
+- **variant/table-row**: Row es un radio (toda la fila); Header es solo visual (`aria-hidden`). No hay componente de tabla en Figma: la página envuelve las filas en un contenedor con `role="radiogroup"`. La columna del código (220 fija, sin token) mantiene la proporción de Figma con flex para que las columnas se alineen. En columnas angostas el texto corta con guion (`hyphens: auto`).
+- En Figma se enlazaron a semánticos de igual valor en todos los modos los primitivos de los tres sets (56 enlaces): `space/16` → `space/padding/md` y `space/gap/md`, `space/12` → `space/padding/sm-md`, `space/20` → `space/padding/md-lg`, `space/8` → `space/gap/sm`, `space/4` → `space/gap/xs`, `radius/16` → `radius/lg`. Sin cambios visuales.
+- Fichas: `doc/variant-option` (`1410:4512`), `doc/variant-selector` (`1410:4591`) y `doc/variant-table-row` (`1410:4686`).

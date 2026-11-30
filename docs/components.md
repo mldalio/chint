@@ -27,6 +27,9 @@
 | dropdown/option | [`1083:3365`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1083-3365) | [`doc/dropdown-option · 1402:4375`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1402-4375) | [`<chint-dropdown-option>`](../src/components/dropdown-option/README.md) | Construido · 2026-11-30 |
 | dropdown/menu | [`1083:3366`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1083-3366) | [`doc/dropdown-menu · 1402:4472`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1402-4472) | [`<chint-dropdown-menu>`](../src/components/dropdown-menu/README.md) | Construido · 2026-11-30 |
 | field/dropdown | [`1154:3601`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1154-3601) | [`doc/field-dropdown · 1402:4565`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1402-4565) | [`<chint-field-dropdown>`](../src/components/field-dropdown/README.md) | Construido · 2026-11-30 |
+| variant/option | [`1192:3404`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1192-3404) | [`doc/variant-option · 1410:4512`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1410-4512) | [`<chint-variant-option>`](../src/components/variant-option/README.md) | Construido · 2026-11-30 |
+| variant/selector | [`1192:3409`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1192-3409) | [`doc/variant-selector · 1410:4591`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1410-4591) | [`<chint-variant-selector>`](../src/components/variant-selector/README.md) | Construido · 2026-11-30 |
+| variant/table-row | [`1192:4151`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1192-4151) | [`doc/variant-table-row · 1410:4686`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1410-4686) | [`<chint-variant-table-row>`](../src/components/variant-table-row/README.md) | Construido · 2026-11-30 |
 
 ## button
 
@@ -137,3 +140,21 @@
 > Label: "Show Label" lo muestra arriba del control; "Label inside" lo muestra dentro, antes del valor ("Label: Valor"). Usar uno u otro. El menú abierto queda anclado 8 px debajo del control con o sin label.
 
 - Props: Label, Show Label, Label inside, State (Closed · Open). 2 variantes; el texto del valor está enlazado a la variable string `dropdown/value`. En código: slot `label`, `show-label`, `label-inside`, `open`, slot `options`; form-associated (`name`, `value`), emite `input` y `change`.
+
+## variant/option
+
+> Opción de un atributo de variante en la ficha (ej. tensión de bobina). Selección única. Selected: borde de marca de 2 px y texto en negrita. Unavailable: la combinación no existe con lo ya elegido; queda visible, tachada y con borde punteado, y al elegirla se cambian los otros atributos. Misma altura y radio que field/dropdown. Usar para hasta 6 opciones con etiquetas cortas.
+
+- Props: Label, State (Default · Hover · Selected · Unavailable). 4 variantes. En código: contenido, `selected`, `unavailable`, `name`, `value`. Rol radio, form-associated.
+
+## variant/selector
+
+> Atributo de variante en la ficha: etiqueta con el valor elegido ("Tensión de bobina: 220 VCA") y un slot "Control". Hasta 6 opciones cortas: poner variant/option. Más de 6 o etiquetas largas: poner un field/dropdown (sin etiqueta propia). Si el atributo tiene un solo valor, apagar "Show control" y queda como texto. "Hint" explica por qué una opción no está disponible.
+
+- Props: slot Control, Attribute, Value, Show value, Show control, Hint, Show hint. En código: slots `attribute`, `value`, `control`, `hint`; `show-value`, `show-control`, `show-hint`. El valor se actualiza solo con la opción elegida.
+
+## variant/table-row
+
+> Fila de la tabla "Todas las variantes" de la ficha: radio para elegir la variante, código y hasta 4 atributos. Elegir una fila carga esa variante en la ficha (mismo resultado que los selectores). Type=Header para la fila de títulos. Usar cuando la familia tiene más de ~20 variantes.
+
+- Props: Type (Header · Row), State (Default · Hover · Selected), Code, Attr 1 a 4, Show attr 3, Show attr 4. 4 variantes. En código: `type`, `selected`, slots `code` y `attr-1` a `attr-4`, `show-attr-3`, `show-attr-4`, `name`, `value`. Row es un radio form-associated; Header es solo visual.

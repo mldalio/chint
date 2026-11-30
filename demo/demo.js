@@ -148,3 +148,10 @@ const showDd = () => { ddOut.textContent = 'FormData: ' + [...new FormData(ddFor
 ddForm.addEventListener('change', showDd);
 document.querySelector('#demo-dropdown-reset').addEventListener('click', () => { ddForm.reset(); showDd(); });
 customElements.whenDefined('chint-field-dropdown').then(() => requestAnimationFrame(showDd));
+
+// Variantes: muestra lo que se enviaría
+const vForm = document.querySelector('#demo-variant-form');
+const vOut = document.querySelector('#demo-variant-out');
+const showV = () => { vOut.textContent = 'FormData: ' + [...new FormData(vForm)].map(([k, v]) => `${k}=${v}`).join(' · '); };
+vForm.addEventListener('change', showV);
+customElements.whenDefined('chint-variant-selector').then(() => requestAnimationFrame(showV));

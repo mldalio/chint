@@ -1,0 +1,41 @@
+/* <chint-variant-table-row> · Figma: variant/table-row (1192:4151). Solo tokens semánticos.
+   Alto 48: space/padding/sm-md + interlineado de role/body-sm + space/padding/sm-md; línea inferior por dentro. */
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-md);
+  padding: var(--chint-space-padding-sm-md) var(--chint-space-padding-md);
+  background: var(--_bg, var(--chint-color-bg-page));
+  box-shadow: inset 0 calc(var(--chint-border-default) * -1) 0 var(--chint-color-border-subtle);
+  color: var(--chint-color-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+:host([data-chint-type="header"]) {
+  --_bg: var(--chint-color-bg-subtle);
+  color: var(--chint-color-text-secondary);
+  cursor: default;
+}
+/* Foco: anillo separado; la fila sube a la capa 1 para que la siguiente no lo tape. */
+:host(:focus-visible) {
+  position: relative;
+  z-index: 1;
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Columnas angostas (Mobile): corte con guion según el idioma de la página. */
+.cell { min-inline-size: 0; overflow-wrap: break-word; hyphens: auto; }
+.cell[hidden] { display: none; }
+/* Columna del radio: el ancho de control/radio (icon/sm), también vacía en Header. */
+.select { display: inline-flex; flex: none; inline-size: var(--chint-icon-sm); }
+.select chint-control-radio[hidden] { display: none; }
+/* TODO (diseño): el código tiene ancho fijo de 220 sin token; se mantiene la proporción de Figma
+   (220 frente a ~153 de cada atributo con 4 atributos) para que las columnas se alineen entre filas. */
+.code { flex: 1.44 1 0; }
+.attr { flex: 1 1 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  :host([data-chint-type="row"]:not([selected]):hover) { --_bg: var(--chint-color-bg-subtle); }
+}
+:host([data-chint-type="row"][selected]) { --_bg: var(--chint-color-bg-brand-subtle); }
