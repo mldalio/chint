@@ -234,3 +234,10 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - stat/item: la prop «Style» pasa a **Type** (Card · Divider) en Figma, así coincide con el atributo `type` del código. El padding de Divider se enlaza a `space/padding/md` y `space/padding/lg` (en Mobile, 20 en vez de 24).
 - product/compatibility-link: los radios pasan de los primitivos `radius/8` y `radius/4` a `radius/sm` y `radius/xs` (mismo valor).
 - Fichas: `doc/section-heading` (`1448:4897`), `doc/faq-item` (`1448:4994`) y `doc/document-row` (`1448:5072`); `doc/stat-item` y `doc/product-compatibility-link` actualizadas. Con esto queda construida toda la sección 5 · Contenido y datos.
+
+## 2026-11-30 · Tokens size/* y espacios normalizados (pedido del equipo)
+
+- Nuevos semánticos en `2 · Semantic · Dimension` (scope Width/Height, mismo valor en los 5 modos): `size/thumbnail` (52), `size/accent-width` (alias `space/8`) y `size/accent-height` (alias `space/32`). `size/thumbnail` no tiene primitivo de 52: va con valor directo, como `layout/*`.
+- Se unifican las miniaturas en 52: product/compatibility-link pasa de 48 a 52 (imagen que llena la miniatura con `space/padding/2xs`, como related-row). En document/row el ícono de 36 sale de `size/thumbnail` − 2 × `space/padding/sm`.
+- Espacios fuera de escala normalizados en Figma al valor que ya usaba el código: 2 → `space/gap/none` (compatibility-link) y 10 → `space/gap/sm` (section/heading).
+- Los tokens nuevos se sumaron a los cinco `tokens/figma/semantic-dimension.*.json` con los mismos datos que tienen en Figma (nombre, valor o alias, descripción y code syntax).

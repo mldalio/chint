@@ -150,6 +150,7 @@
   --chint-layout-card-min: clamp(10rem, 7.2143rem + 11.4286vw, 17.5rem); /** Ancho mínimo de card en grillas. */
   --chint-layout-card-min-wide: 21.25rem; /** Ancho mínimo de card ancha. */
   --chint-layout-navbar-height: 3.5rem; /** Alto del header. */
+  --chint-size-thumbnail: 3.25rem; /** Lado de la miniatura de producto o archivo en filas de lista (product/related-row, product/compatibility-link, document/row). */
   --chint-elevation-card: 0px 1px 2px 0px #111f4a0a, 0px 4px 12px -2px #111f4a0a; /** Sombra muy suave para cards; siempre combinar con borde color/border/subtle 1px. */
   --chint-elevation-overlay: 0px 16px 40px -8px #111f4a24; /** Menús, desplegables, tooltips y paneles que se abren encima del contenido. */
   --chint-gradient-brand: linear-gradient(90deg, #50c8ff 0%, #1e50c8 100%); /** Secondary gradient A (brandbook) · #50C8FF → #1E50C8 */
@@ -294,6 +295,8 @@
   --chint-icon-2xl: var(--chint-space-32); /** Tamaño de ícono 2xl. */
   --chint-layout-gutter: clamp(var(--chint-space-20), 0.7857rem + 1.9048vw, var(--chint-space-40)); /** Margen lateral de la página. */
   --chint-layout-viewport: var(--chint-breakpoint-xl); /** Ancho de referencia del modo. */
+  --chint-size-accent-width: var(--chint-space-8); /** Ancho del acento de títulos de sección (accent Menu=Menu2, en section/heading). */
+  --chint-size-accent-height: var(--chint-space-32); /** Alto del acento de títulos de sección (accent Menu=Menu2, en section/heading). */
 }
 
 /* Tablet */

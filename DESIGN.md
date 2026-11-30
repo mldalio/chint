@@ -41,7 +41,7 @@ valores crudos      roles con modos     usa SOLO Semantic
 | Nivel | Colecciones en Figma | ¿Se usa en componentes? |
 | --- | --- | --- |
 | 1 · Primitive | `Color` (77), `Space` (21), `Radius` (8), `Border` (2), `Type` (24), `Breakpoint` (6), `Opacity` (5). Un solo modo (`Value`) | Nunca directo |
-| 2 · Semantic | `Color` (46, modo Light), `Dimension` (66, modos Mobile · Tablet · Desktop · Large · Wide), `Type` (31, modos Desktop · Mobile · Wide) | Sí: es lo único que usan los componentes |
+| 2 · Semantic | `Color` (46, modo Light), `Dimension` (69, modos Mobile · Tablet · Desktop · Large · Wide), `Type` (31, modos Desktop · Mobile · Wide) | Sí: es lo único que usan los componentes |
 
 Sin nivel de componente (Mapped), igual que en Macroled Arq: cada componente se enlaza directo a los semánticos. Si un componente necesita un valor que no existe, se agrega un semántico nuevo que sirva para todos.
 
@@ -263,6 +263,15 @@ Valores en px por modo (Mobile · Tablet · Desktop · Large · Wide). Cuando el
 | `layout/card-min-wide` | 340 | | | | | Ancho mínimo de card ancha |
 | `layout/navbar-height` | 56 | | | | | Alto del header |
 | `layout/viewport` | 390 | 768 | 1440 | 1920 | 2560 | Ancho de referencia del modo (solo informativo) |
+
+### Medidas de componentes
+
+Desde 2026-11-30. Medidas fijas que comparten varios componentes y no son espaciado. Mismo valor en todos los modos; scope Width/Height.
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `size/thumbnail` | 52 | Lado de la miniatura de producto o archivo en filas de lista (product/related-row, product/compatibility-link, document/row). |
+| `size/accent-width` · `size/accent-height` | 8 · 32 (alias `space/8` · `space/32`) | Acento de títulos de sección (accent Menu=Menu2, en section/heading). |
 
 ### Radio y borde
 
