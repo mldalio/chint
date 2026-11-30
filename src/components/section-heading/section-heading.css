@@ -1,0 +1,66 @@
+/* <chint-section-heading> · Figma: section/heading (642:16384). Solo tokens semánticos. */
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--chint-space-gap-md);
+}
+[hidden] { display: none !important; }
+
+/* Gap de 10 entre acento y título: TODO (token) sin semántico; se usa space/gap/sm. */
+.title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  min-inline-size: 0;
+}
+
+/* accent · Menu=Menu2: barra de 8 × 32 en gradient/brand-vertical. TODO (token): medidas sin semántico;
+   se usan space/gap/sm (8) e icon/2xl (32). */
+.accent {
+  flex: none;
+  inline-size: var(--chint-space-gap-sm);
+  block-size: var(--chint-icon-2xl);
+  background: var(--chint-gradient-brand-vertical);
+  border-radius: var(--chint-radius-xs);
+}
+
+/* Título: encabezado de la página por slot, en role/heading-2. */
+::slotted([slot="title"]) {
+  margin: 0;
+  min-inline-size: 0;
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-bold);
+  font-size: var(--chint-type-heading-2-size);
+  line-height: var(--chint-type-heading-2-leading);
+  color: var(--chint-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  color: var(--chint-color-text-link);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.link:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--chint-radius-2xs);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { color: var(--chint-color-text-link-hover); }
+}
+
+/* Breakpoint=Mobile: enlace debajo del título; título en role/heading-3. */
+@media (max-width: 767px) {
+  :host { flex-direction: column; align-items: flex-start; }
+  .title-group { align-self: stretch; }
+  ::slotted([slot="title"]) {
+    font-size: var(--chint-type-heading-3-size);
+    line-height: var(--chint-type-heading-3-leading);
+  }
+}

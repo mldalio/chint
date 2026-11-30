@@ -473,6 +473,16 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-section-heading">
+    <h2 id="demo-section-heading" class="role-heading-3">section/heading</h2>
+    <p class="role-body-sm demo-muted">Figma 642:16384. El título es un encabezado de la página por slot. En Mobile (menos de 768) el enlace pasa debajo y el título baja a heading-3.</p>
+    <div class="demo-spec">
+      <chint-section-heading show-link href="#productos"><h3 slot="title">Productos destacados</h3></chint-section-heading>
+      <chint-section-heading><h3 slot="title">Sin enlace (show-link apagado)</h3></chint-section-heading>
+      <chint-section-heading show-link href="https://www.chint.com" target="_blank"><h3 slot="title">Un título de sección bastante largo para ver cómo se acomoda cuando ocupa más de una línea</h3><span slot="link">Ver todas las novedades</span></chint-section-heading>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-nav">
     <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item</h2>
     <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502.</p>

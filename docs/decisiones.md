@@ -206,3 +206,12 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Divider: el padding usa los primitivos `space/16` y `space/24` en Figma. En código, `space/padding/md` y `space/padding/lg` (en Mobile 20 en vez de 24, fluido).
 
 - Fichas: `doc/product-compatibility-link` (`1441:4841`), `doc/list-check-item` (`1441:4911`) y `doc/stat-item` (`1441:4961`).
+
+## 2026-11-30 · section/heading (pedido del equipo)
+
+- En Figma la prop «Variant» (Default · Variant2) pasa a **Breakpoint (Desktop · Mobile)**, como pide la convención. En código no es prop: `@media (max-width: 767px)` apila el enlace debajo del título y pasa el título de `role/heading-2` a `role/heading-3`.
+- El título es un encabezado de la página en el slot `title` (el componente no crea encabezados) y se estiliza con `::slotted()` con los tokens del rol, porque las clases `role-*` del Shadow DOM no alcanzan al contenido del slot.
+- El enlace se ve con `show-link` y `href` (Show link viene activado en Figma: en código es atributo de presencia). Con `target="_blank"` suma `rel="noopener"`.
+- El acento (`accent`, Menu=Menu2) se dibuja dentro del componente como barra decorativa (`aria-hidden`) con `gradient/brand-vertical`; sus medidas (8 × 32) y el gap de 10 no tienen token.
+- section/header (`573:1114`) está deprecado en Figma: no se construye.
+- En Figma, los gaps de 16 y 8 del set se enlazaron a `space/gap/md` y `space/gap/sm`.

@@ -40,6 +40,7 @@
 | product/compatibility-link | [`761:118`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-118) | [`doc/product-compatibility-link · 1441:4841`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1441-4841) | [`<chint-product-compatibility-link>`](../src/components/product-compatibility-link/README.md) | Construido · 2026-11-30 |
 | list/check-item | [`761:177`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-177) | [`doc/list-check-item · 1441:4911`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1441-4911) | [`<chint-list-check-item>`](../src/components/list-check-item/README.md) | Construido · 2026-11-30 |
 | stat/item | [`860:309`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=860-309) | [`doc/stat-item · 1441:4961`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1441-4961) | [`<chint-stat-item>`](../src/components/stat-item/README.md) | Construido · 2026-11-30 |
+| section/heading | [`642:16384`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=642-16384) | — | [`<chint-section-heading>`](../src/components/section-heading/README.md) | Construido · 2026-11-30 |
 
 ## button
 
@@ -231,3 +232,9 @@
 > Dato destacado (cifra + etiqueta). Style=Card: caja con fondo, para cifras del hero (años, productos, empleados). Style=Divider: con línea a la izquierda, para hitos con descripción (Show description). Estirar con Fill dentro de una fila.
 
 - Props: Value, Label, Description, Show description, Style (Card · Divider). En código: slots `value`, `label` y `description`, `show-description` y `type` (`card` · `divider`): `style` es un atributo global de HTML.
+
+## section/heading
+
+> Encabezado de sección con acento, título y enlace opcional. Title y Link son editables desde las propiedades; Show link oculta el enlace. Breakpoint=Desktop: enlace a la derecha, título role/heading-2. Breakpoint=Mobile (menos de 768): enlace debajo del título, título role/heading-3. En código el título es un h2 de la página (slot) y el cambio es por media query. Reemplaza a section/header.
+
+- Props: Title, Link, Show link, Breakpoint (Desktop · Mobile). En código: slots `title` (encabezado de la página) y `link` (por defecto «Ver todos»), `show-link`, `href` y `target`. Breakpoint es media query.
