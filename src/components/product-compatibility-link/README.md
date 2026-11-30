@@ -1,6 +1,6 @@
 # chint-product-compatibility-link
 
-Figma: [product/compatibility-link · 761:118](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-118)
+Figma: [product/compatibility-link · 761:118](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-118) · Ficha: [doc/product-compatibility-link](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1441-4841) (página 00 Documentación)
 
 > Aviso de compatibilidad en la ficha de un accesorio: a qué productos le sirve. En código, todo el bloque es un enlace a la pestaña Compatibilidad.
 > — descripción del componente en Figma

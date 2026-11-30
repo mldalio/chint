@@ -1,6 +1,6 @@
 # chint-list-check-item
 
-Figma: [list/check-item · 761:177](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-177)
+Figma: [list/check-item · 761:177](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-177) · Ficha: [doc/list-check-item](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1441-4911) (página 00 Documentación)
 
 > Ítem de lista con check verde. El ✓ es decorativo: en código va en un <ul> con aria-hidden en el ícono.
 > — descripción del componente en Figma

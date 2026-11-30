@@ -1,6 +1,6 @@
 # chint-stat-item
 
-Figma: [stat/item · 860:309](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=860-309)
+Figma: [stat/item · 860:309](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=860-309) · Ficha: [doc/stat-item](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1441-4961) (página 00 Documentación)
 
 > Dato destacado (cifra + etiqueta). Style=Card: caja con fondo, para cifras del hero (años, productos, empleados). Style=Divider: con línea a la izquierda, para hitos con descripción (Show description). Estirar con Fill dentro de una fila.
 > — descripción del componente en Figma
