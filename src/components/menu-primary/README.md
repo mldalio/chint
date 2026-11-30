@@ -1,6 +1,6 @@
 # chint-menu-primary
 
-Figma: [menu/primary · 804:1284](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=804-1284) · Ficha: `TODO` (doc/menu-primary en la página 00 Documentación)
+Figma: [menu/primary · 804:1284](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=804-1284) · Ficha: [doc/menu-primary](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1471-5101) (página 00 Documentación)
 
 > Ítem del menú principal de la navbar. Device: Desktop o Mobile. State: Default, Hover (puntero encima), Focus (teclado, anillo color/border/focus), Pressed (clic o tap), Open (submenú desplegado) y Current page (sección en la que está el usuario).
 > — descripción del componente en Figma

@@ -1,6 +1,6 @@
 # chint-card-family
 
-Figma: [card/family · 625:3121](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=625-3121) · Ficha: `TODO` (doc/card-family en la página 00 Documentación)
+Figma: [card/family · 625:3121](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=625-3121) · Ficha: [doc/card-family](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1471-5312) (página 00 Documentación)
 
 > Card de familia/categoría. Size sm: mega menú (listas densas). Size md: secciones «Explorar por familia» (Descargas, Blog). Estilo base: cards del Blog (radio 24/16, padding generoso).
 > — descripción del componente en Figma
@@ -35,4 +35,4 @@ Figma: [card/family · 625:3121](https://www.figma.com/design/nXF3np2alZS19qd64w
 
 ## Pendientes (TODO)
 
-- Figma: las descripciones de cada variante nombran estilos «previstos» (`role/body-xl-strong`, `role/body`) que no son los que usan (`role/body-lg-strong`, `role/body-sm`). Manda el estilo aplicado.
+- Ninguno.

@@ -1,6 +1,6 @@
 # chint-menu-family
 
-Figma: [menu/family · 682:628](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=682-628) · Ficha: `TODO` (doc/menu-family en la página 00 Documentación)
+Figma: [menu/family · 682:628](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=682-628) · Ficha: [doc/menu-family](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1471-5214) (página 00 Documentación)
 
 > Ítem de la columna de familias del mega menú. Device: Desktop (columna del mega menú) o Mobile (drawer, Nivel 1). State: Default, Selected (familia cuyas subfamilias se están mostrando; acento + role/body-strong en color/text/brand) y Pressed (Mobile, clic o tap). Texto vía propiedad Label.
 > — descripción del componente en Figma
