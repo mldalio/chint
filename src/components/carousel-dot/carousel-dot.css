@@ -1,0 +1,32 @@
+/* <chint-carousel-dot> · Figma: carousel/dot (1315:18480). Solo tokens semánticos.
+   Inactive 8 × 8, Active 24 × 8 (3 × 8). El área táctil se agranda con ::before a 24 de alto sin mover nada. */
+:host { display: inline-flex; vertical-align: middle; }
+
+.dot {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  display: block;
+  inline-size: var(--chint-space-padding-sm);
+  block-size: var(--chint-space-padding-sm);
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-border-default);
+}
+.dot::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--chint-space-padding-sm) * -1);
+}
+.dot[aria-current="true"] {
+  inline-size: calc(var(--chint-space-padding-sm) * 3);
+  background: var(--chint-color-border-brand);
+}
+
+.dot:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
