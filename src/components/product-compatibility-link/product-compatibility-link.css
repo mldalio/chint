@@ -10,7 +10,6 @@
   padding: var(--chint-space-padding-md);
   background: var(--chint-color-bg-brand-subtle);
   border: var(--chint-border-default) solid var(--chint-color-border-brand);
-  /* Figma: primitivo radius/8 → semántico de igual valor. */
   border-radius: var(--chint-radius-sm);
   color: inherit;
   text-decoration: none;
@@ -22,7 +21,7 @@
 }
 
 /* Miniatura de 48: TODO (token) sin semántico; se calcula como dos líneas de role/body (2 × 24).
-   Imagen de 41 en Figma: se usa padding/2xs (42). Radio: primitivo radius/4 → radius/xs. */
+   Imagen de 41 en Figma: se usa padding/2xs (42). */
 .thumb {
   --_size: calc(var(--chint-type-body-leading) * 2);
   flex: none;

@@ -32,6 +32,5 @@ Figma: [product/compatibility-link · 761:118](https://www.figma.com/design/nXF3
 
 ## Pendientes (TODO)
 
-- Radios en los primitivos `radius/8` y `radius/4` en Figma (en código, `radius/sm` y `radius/xs`, mismo valor).
 - Miniatura de 48 sin token (se calcula como dos líneas de `role/body`); imagen de 41 (en código 42, con `space/padding/2xs`).
 - Gap de 2 entre Title y Detail sin token (en código `space/gap/none`).

@@ -231,9 +231,9 @@
 
 ## stat/item
 
-> Dato destacado (cifra + etiqueta). Style=Card: caja con fondo, para cifras del hero (años, productos, empleados). Style=Divider: con línea a la izquierda, para hitos con descripción (Show description). Estirar con Fill dentro de una fila.
+> Dato destacado (cifra + etiqueta). Type=Card: caja con fondo, para cifras del hero (años, productos, empleados). Type=Divider: con línea a la izquierda, para hitos con descripción (Show description). Estirar con Fill dentro de una fila.
 
-- Props: Value, Label, Description, Show description, Style (Card · Divider). En código: slots `value`, `label` y `description`, `show-description` y `type` (`card` · `divider`): `style` es un atributo global de HTML.
+- Props: Value, Label, Description, Show description, Type (Card · Divider). En código: slots `value`, `label` y `description`, `show-description` y `type` (`card` · `divider`).
 
 ## section/heading
 
