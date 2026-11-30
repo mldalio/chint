@@ -42,7 +42,7 @@ a:focus-visible {
   gap: var(--chint-space-gap-md);
 }
 .home { display: inline-flex; }
-/* TODO (diseño): el ancho de 360 del texto no tiene token; se usa layout/measure (400). */
+/* Descripción: ancho máximo layout/measure. */
 .description { max-inline-size: var(--chint-layout-measure); }
 
 .columns {

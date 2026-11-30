@@ -38,11 +38,11 @@ p { margin: 0; }
 }
 .logo-md { display: none; }
 
-/* TODO (diseño): el espacio de 42 entre el menú y el botón de búsqueda no tiene token; se usa space/gap/2xl (40). */
+/* Menú → Buscar: space/gap/xl-2xl. */
 .end {
   display: flex;
   align-items: center;
-  gap: var(--chint-space-gap-2xl);
+  gap: var(--chint-space-gap-xl-2xl);
 }
 .menu {
   display: flex;
@@ -57,7 +57,7 @@ p { margin: 0; }
 .menu-button { display: none; }
 
 /* ── Mega menú (Desktop) ───────────────────────────
-   Columna de familias de layout/card-min (280) y área de subfamilias en color/bg/subtle que sigue a sangre
+   Columna de familias de size/menu-column (280) y área de subfamilias en color/bg/subtle que sigue a sangre
    hasta el borde derecho de la pantalla. */
 .mega {
   position: absolute;
@@ -68,13 +68,11 @@ p { margin: 0; }
 }
 .mega-inner {
   display: grid;
-  /* TODO (diseño): el ancho de 280 de la columna de familias no tiene token propio; se usa layout/card-min. */
-  grid-template-columns: var(--chint-layout-card-min) minmax(0, 1fr);
+  grid-template-columns: var(--chint-size-menu-column) minmax(0, 1fr);
   max-inline-size: var(--chint-layout-max-width);
   margin-inline: auto;
   padding-inline: var(--chint-layout-gutter);
 }
-/* TODO (diseño): el gap de 7 entre familias no tiene token; se usa space/gap/sm (8). */
 .families {
   display: grid;
   align-content: start;
@@ -170,8 +168,7 @@ p { margin: 0; }
   gap: var(--chint-space-gap-sm);
 }
 
-/* Barra de nivel: Volver (button/icon Secondary sm), título y «Ver todo» (button Tertiary md).
-   TODO (diseño): el padding vertical de 14 no tiene token; se usa space/padding/sm-md (12). */
+/* Barra de nivel: Volver (button/icon Secondary sm), título y «Ver todo» (button Tertiary md). */
 .level-bar {
   display: flex;
   align-items: center;

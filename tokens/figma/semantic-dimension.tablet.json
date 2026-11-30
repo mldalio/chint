@@ -429,7 +429,7 @@
     {
       "name": "layout/navbar-height",
       "type": "FLOAT",
-      "value": 56,
+      "value": 80,
       "description": "Alto del header.",
       "codeSyntax": {
         "WEB": "var(--chint-layout-navbar-height)"
@@ -646,6 +646,15 @@
       "description": "Alto del acento de menú (accent Menu=Default, en menu/family Selected).",
       "codeSyntax": {
         "WEB": "var(--chint-size-accent-sm-height)"
+      }
+    },
+    {
+      "name": "size/menu-column",
+      "type": "FLOAT",
+      "value": 280,
+      "description": "Ancho de la columna de familias del mega menú (menu/family Desktop).",
+      "codeSyntax": {
+        "WEB": "var(--chint-size-menu-column)"
       }
     }
   ]

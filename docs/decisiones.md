@@ -271,3 +271,10 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - El footer de Figma estaba enlazado a primitivos (`space/80`, `space/56`, `space/96`…). Pasa a semánticos fluidos: padding `space/padding/4xl` (arriba), `space/padding/xl-2xl` (abajo) y `layout/gutter` (lados); gap `space/gap/3xl` (antes 56, normalizado a 64 en Desktop); columnas `space/gap/5xl`; padding de columna `space/padding/lg`. Cada variante tiene su modo explícito de `2 · Semantic · Dimension` (Desktop, Tablet, Mobile): antes resolvían todas en Mobile.
 - Íconos de redes: en el footer de Figma Instagram tenía trazo gris y YouTube relleno blanco con trazo gris. Pasan los cuatro a trazo `color/icon/inverse` sin relleno. En código son `social-*` en `src/base/icons.js` (SVG de Figma, grilla de 20, trazo 1.75).
 - Contenido por slots desde el HTML (indexable); el componente lo dibuja con sus estilos para que no tome los de Webflow.
+
+## 2026-11-30 · Pendientes de navegación resueltos (pedido del equipo)
+
+- `layout/navbar-height` pasa de 56 a 80 (el alto real de la barra en todas las variantes del navbar).
+- Nuevo `size/menu-column` (280, mismo valor en todos los modos): ancho de la columna de familias del mega menú.
+- Normalizado en Figma: menú → Buscar del navbar a `space/gap/xl-2xl` (antes 42, 36 y 32 según la variante); gap del menú de Wide a `space/gap/lg` (estaba en `space/gap/sm-md`); acciones de Tablet y Mobile a `space/gap/sm`; gap de 7 entre familias a `space/gap/sm`; padding vertical de 14 de la barra de nivel del drawer a `space/padding/sm-md`; descripción del footer de 360 a `layout/measure` (400).
+- Modos explícitos de `2 · Semantic · Dimension` en las variantes del navbar (Desktop, Large, Wide, Tablet, Mobile) y en los frames de 02 Mega menu: antes resolvían en Mobile (por ejemplo, el navbar Desktop dibujaba 20 de margen lateral en lugar de 40).

@@ -261,7 +261,7 @@ Valores en px por modo (Mobile · Tablet · Desktop · Large · Wide). Cuando el
 | `layout/measure` · `measure-wide` | 400 · 520 | | | | | Ancho máximo de texto corto · de párrafos |
 | `layout/card-min` | 160 | 280 | 280 | 280 | 280 | Ancho mínimo de card en grillas |
 | `layout/card-min-wide` | 340 | | | | | Ancho mínimo de card ancha |
-| `layout/navbar-height` | 56 | | | | | Alto del header |
+| `layout/navbar-height` | 80 | | | | | Alto del header (navbar) |
 | `layout/viewport` | 390 | 768 | 1440 | 1920 | 2560 | Ancho de referencia del modo (solo informativo) |
 
 ### Medidas de componentes
@@ -274,6 +274,7 @@ Desde 2026-11-30. Medidas fijas que comparten varios componentes y no son espaci
 | `size/accent-width` · `size/accent-height` | 8 · 32 (alias `space/8` · `space/32`) | Acento de títulos de sección (accent Menu=Menu2, en section/heading). |
 | `size/thumbnail-lg` | 80 (alias `space/80`) | Imagen de card/family Size sm (mega menú). |
 | `size/accent-sm-width` · `size/accent-sm-height` | 6 · 24 (alias `space/6` · `space/24`) | Acento de menú (accent Menu=Default, en menu/family Selected). |
+| `size/menu-column` | 280 | Columna de familias del mega menú (menu/family Desktop). |
 
 ### Radio y borde
 
@@ -546,7 +547,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Grosor del anillo de foco: la variante Focus del button dibuja 2 px pegado al borde; el token `border/focus` vale 1 y la regla de código lo separa 2 px.
 - button: Size=sm con padding y estilo de texto distintos según el estado; ícono de Tertiary Pressed enlazado a `bg/brand-hover`; Tertiary On dark Pressed en `text/disabled` al 80 %.
 - button/icon: la descripción nombra un estado Open que el set no tiene (en código usa el aspecto de Pressed); Disabled de Secondary y Tertiary igual a Default.
-- footer: ancho de 360 de la descripción sin token; logo lg en Mobile (la descripción del logo pide md); links sin Hover; URLs de redes.
+- footer: logo lg en Mobile (la descripción del logo pide md); links sin Hover; URLs de redes.
 - chip/filter: Selected hover (#DCE6FD, brand/100) y Disabled (#FAFAFA, #B8B8B8) en hex sin semántico; borde de Hover en el primitivo `neutral/700`; Size sm igual a md.
 - control/checkbox y control/radio: bordes de 1,5 px y anillo de 5 px sin token; área táctil de 16 px.
 - pagination/item: texto sin estilo `role/*`; Focus de 2 px pegado.
@@ -558,7 +559,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - product/spec-row y product/spec-group: padding vertical de 14 y gap de 10 sin token. product/table-header: confirmar si sigue haciendo falta (spec-group tiene su propio encabezado).
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
-- navbar: gap de 42 (menú → Buscar), columna de familias de 280, gap de 7 entre familias, padding vertical de 14 de la barra de nivel del drawer y padding de 24 en Tablet sin token; `layout/navbar-height` (56) no coincide con la barra (80).
+- navbar: padding lateral de 24 del drawer en Tablet (en código `space/padding/xl`, fluido).
 - Mega menú: nombres visibles de familias y su imagen no están en la base (provisorio en `src/data/`); URLs de redes del drawer; componente search.
 - Token de scrim para overlays.
 - Ratios de imagen.
