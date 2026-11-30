@@ -1,0 +1,85 @@
+/* <chint-chip-filter> · Figma: chip/filter (453:117). Solo tokens semánticos.
+   Varios valores de Figma no están enlazados a variables: se usa el token más cercano con TODO. */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  max-inline-size: 100%;
+}
+
+.chip {
+  appearance: none;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--chint-space-gap-xs);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-block: var(--chint-space-padding-xs);
+  padding-inline: var(--chint-space-padding-md);
+  border: var(--chint-border-default) solid var(--_border);
+  border-radius: var(--chint-radius-full); /* Figma: 999 sin enlazar */
+  background: var(--_bg);
+  color: var(--_fg);
+
+  --_bg: var(--chint-color-bg-page);
+  --_border: var(--chint-color-border-control);
+  --_fg: var(--chint-color-text-primary);
+  --_count: var(--chint-color-text-secondary);
+}
+
+.label {
+  min-inline-size: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.count { color: var(--_count); white-space: nowrap; }
+.count[hidden] { display: none; }
+.close { color: var(--chint-color-icon-brand); }
+
+.chip:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Pressed */
+.chip:active {
+  --_bg: var(--chint-color-bg-muted);
+  --_border: var(--chint-color-border-strong);
+}
+
+/* Selected */
+.chip[aria-pressed="true"] {
+  /* Figma: #EEF3FE sin enlazar = color/bg/brand-subtle */
+  --_bg: var(--chint-color-bg-brand-subtle);
+  --_border: var(--chint-color-border-brand);
+  --_fg: var(--chint-color-text-brand);
+  --_count: var(--chint-color-text-brand);
+}
+
+/* Disabled. TODO (diseño): Figma usa #FAFAFA (fondo) y #B8B8B8 (texto) sin enlazar; se usan bg/subtle y text/disabled. */
+.chip:disabled {
+  cursor: not-allowed;
+  --_bg: var(--chint-color-bg-subtle);
+  --_border: var(--chint-color-border-subtle);
+  --_fg: var(--chint-color-text-disabled);
+  --_count: var(--chint-color-text-disabled);
+}
+
+/* Size: en Figma sm y md son idénticos (TODO diseño). */
+
+@media (hover: hover) and (pointer: fine) {
+  /* TODO (diseño): el borde de Hover está enlazado al primitivo neutral/700; se usa color/icon/default (mismo valor). */
+  .chip:not(:disabled, :active, [aria-pressed="true"]):hover {
+    --_bg: var(--chint-color-bg-subtle);
+    --_border: var(--chint-color-icon-default);
+  }
+  /* Selected hover. TODO (diseño): Figma usa #DCE6FD (brand/100) sin enlazar y sin semántico; se usa bg/highlight. */
+  .chip[aria-pressed="true"]:not(:disabled):hover {
+    --_bg: var(--chint-color-bg-highlight);
+  }
+}
