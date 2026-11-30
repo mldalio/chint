@@ -204,3 +204,5 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - La prop «Style» de Figma no puede ser atributo: `style` es global en HTML. En código es `type` (`card` · `divider`), el nombre que pide la convención de DESIGN.md §8; queda pendiente renombrarla en Figma.
 - Value, Label y Description llegan por slots con el mismo nombre (texto indexable desde el HTML).
 - Divider: el padding usa los primitivos `space/16` y `space/24` en Figma. En código, `space/padding/md` y `space/padding/lg` (en Mobile 20 en vez de 24, fluido).
+
+- Fichas: `doc/product-compatibility-link` (`1441:4841`), `doc/list-check-item` (`1441:4911`) y `doc/stat-item` (`1441:4961`).
