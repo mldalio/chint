@@ -221,3 +221,10 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - El set no tenía estado abierto ni capa de respuesta. Pedido del equipo: se construye con slot `answer` y el ícono `minus` al abrir. La respuesta va en `role/body`, `color/text/secondary`, a `space/gap/sm` de la pregunta; quedó escrito en la descripción del componente en Figma, con el pendiente de dibujar la variante abierta.
 - La pregunta es un `<button aria-expanded>` y la respuesta una región nombrada por la pregunta, conectadas con `src/base/disclosure.js`. Atributo `open` y evento `toggle`; cada ítem abre y cierra por su cuenta.
 - En Figma, el texto de la pregunta (Inter 16 Bold suelto) pasa a `role/body-strong` y el padding vertical de 20 se enlaza a `space/padding/md-lg`.
+
+## 2026-11-30 · document/row (pedido del equipo)
+
+- Correcciones en Figma: el botón Descargar pasa de `arrow-right` a `download`; se quitan las props Format y Type, que no estaban conectadas a ninguna capa; las variantes decían «Acciones: Ver y Descargar» pero solo dibujaban Descargar: queda una sola acción; el título de Layout=Stacked medía 1 px de alto y ahora ajusta su alto; los gaps y paddings de 12 y 16 se enlazan a `space/gap/sm-md`, `space/gap/md`, `space/padding/sm-md` y `space/padding/md`, y los radios a `radius/xs`. Además, las variantes estaban fuera de los límites del set (no se veían al exportar): se reubicaron dentro sin moverlas en el lienzo.
+- Layout no es prop: Inline en Desktop y Tablet, Stacked con `@media (max-width: 767px)`.
+- El botón es `<chint-button>` Primary md con ícono `download` y `href` al archivo; sin `href` no se muestra. Su nombre accesible suma el título del documento, porque todas las filas dicen «Descargar».
+- El ícono de archivo es un vector propio de Figma (dice «PDF»): se exportó a `src/base/icons.js` como `file-pdf`, en su grilla de 36 (nuevo mapa `VIEWBOX` para íconos que no usan la de 24).

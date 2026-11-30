@@ -1,0 +1,51 @@
+/* <chint-document-row> · Figma: document/row (1315:23949). Solo tokens semánticos. */
+/* Layout=Inline (Desktop y Tablet). */
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-md);
+  padding: var(--chint-space-padding-sm-md) var(--chint-space-padding-md) var(--chint-space-padding-sm-md) var(--chint-space-padding-sm-md);
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
+}
+[hidden] { display: none !important; }
+
+.content {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-md);
+}
+
+/* Miniatura de 52: TODO (token) sin semántico; se calcula como el alto de los dos textos
+   (role/body-lg + role/body-sm), como en product/related-row. Ícono de 36 = 52 − 2 × space/padding/sm. */
+.thumb {
+  --_size: calc(var(--chint-type-body-lg-leading) + var(--chint-type-body-sm-leading));
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  padding: var(--chint-space-padding-sm);
+  background: var(--chint-color-bg-subtle);
+  border-radius: var(--chint-radius-xs);
+}
+.file { inline-size: 100%; block-size: 100%; color: var(--chint-color-icon-brand); }
+
+.texts { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.title { color: var(--chint-color-text-primary); }
+.meta { color: var(--chint-color-text-tertiary); }
+.action { flex: none; }
+
+/* Layout=Stacked (Mobile): contenido arriba y botón Descargar a todo el ancho. */
+@media (max-width: 767px) {
+  :host {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--chint-space-gap-sm-md);
+    padding: var(--chint-space-padding-sm-md);
+  }
+  .content { gap: var(--chint-space-gap-sm-md); }
+  .action { inline-size: 100%; }
+}
