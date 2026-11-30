@@ -155,3 +155,6 @@ const vOut = document.querySelector('#demo-variant-out');
 const showV = () => { vOut.textContent = 'FormData: ' + [...new FormData(vForm)].map(([k, v]) => `${k}=${v}`).join(' · '); };
 vForm.addEventListener('change', showV);
 customElements.whenDefined('chint-variant-selector').then(() => requestAnimationFrame(showV));
+
+// Selector de vista
+document.querySelector('#demo-view').addEventListener('change', (e) => { document.querySelector('#demo-view-out').textContent = 'Vista: ' + e.detail.view; });

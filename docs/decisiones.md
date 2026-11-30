@@ -142,3 +142,10 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **variant/table-row**: Row es un radio (toda la fila); Header es solo visual (`aria-hidden`). No hay componente de tabla en Figma: la página envuelve las filas en un contenedor con `role="radiogroup"`. La columna del código (220 fija, sin token) mantiene la proporción de Figma con flex para que las columnas se alineen. En columnas angostas el texto corta con guion (`hyphens: auto`).
 - En Figma se enlazaron a semánticos de igual valor en todos los modos los primitivos de los tres sets (56 enlaces): `space/16` → `space/padding/md` y `space/gap/md`, `space/12` → `space/padding/sm-md`, `space/20` → `space/padding/md-lg`, `space/8` → `space/gap/sm`, `space/4` → `space/gap/xs`, `radius/16` → `radius/lg`. Sin cambios visuales.
 - Fichas: `doc/variant-option` (`1410:4512`), `doc/variant-selector` (`1410:4591`) y `doc/variant-table-row` (`1410:4686`).
+
+## 2026-11-30 · control/view-switcher
+
+- Reutiliza `<chint-button-icon>` sm, como el set de Figma: la vista activa en Type=Primary y la otra en Tertiary. Cada botón lleva `aria-pressed` en su `<button>` interno (se pone desde el selector, sin cambiar button/icon).
+- Nombres accesibles «Lista», «Grilla» y grupo «Vista»: Figma no tiene textos; salen de los valores de Active view y de la descripción de los íconos.
+- En Figma, el fondo blanco suelto de las dos variantes se enlazó a `color/bg/page` (mismo valor).
+- Ficha `doc/control-view-switcher` (`1414:4626`). Con esto queda construida toda la sección 4 · Controles y formularios.
