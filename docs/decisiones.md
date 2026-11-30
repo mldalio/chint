@@ -191,3 +191,10 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Figma guarda la opacidad de 0 a 100: `scripts/tokens-import.mjs` trata `opacity/*` como número y lo divide por 100.
 - En Figma quedaron enlazados: button On dark Disabled (`opacity/disabled`), Tertiary On dark Pressed (`opacity/pressed`) y placeholder/image (`opacity/placeholder`). Los rellenos al 12 y 20 % de Secondary On dark no se pueden enlazar (Figma no enlaza la opacidad de una pintura): en código usan `opacity/overlay-*` con `color-mix()`.
 - Código: button y product/related-row usan los tokens; se quitan sus `TODO` de opacidad.
+
+## 2026-11-30 · product/compatibility-link y list/check-item
+
+- **compatibility-link**: todo el bloque es un solo `<a>` (lo pide la descripción) con miniatura, Title, Detail y Action adentro; el nombre accesible es todo el texto. El destino (`href`) lo pone la página (pestaña Compatibilidad).
+- El set no tiene variante sin foto: si no llega imagen por el slot `image`, la miniatura no se muestra (regla de datos faltantes), en lugar de dibujar placeholder/image.
+- Miniatura de 48 sin token: se calcula como dos líneas de `role/body`. Imagen de 41 → padding `space/padding/2xs` (42). Gap de 2 entre textos → `space/gap/none`. Radios `radius/8` y `radius/4` (primitivos en Figma) → `radius/sm` y `radius/xs`.
+- **check-item**: el ✓ de Figma es un carácter de texto en `color/text/success`, no un ícono: se respeta, con `aria-hidden`. El host es `role="listitem"` y la página lo pone dentro de un `<ul role="list">` (con `role` explícito, axe acepta ítems que no son `<li>`).

@@ -455,6 +455,8 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-product-related-row>` | Title (contenido), slots `detail`, `image`, `action-label`; `show-button`, `show-arrow`, `href` | `bg/page`, borde `border/subtle`, `radius/sm`, `elevation/card`. Toda la fila es el link; «Ver» (button Secondary lg) es visual. Sin imagen: placeholder/image |
 | `<chint-product-see-more>` | Text (contenido), `open` | `<button aria-expanded>` en `bg/brand-subtle`, `role/body-strong` en `text/link`. Evento `toggle` |
 | `<chint-product-group-header>` | Title (contenido), slot `count`, `show-count`, `open` | Acordeón: `role/body-lg-strong`, pastilla `bg/brand-subtle` con `role/label-strong`, chevron `icon/brand`. Evento `toggle` |
+| `<chint-product-compatibility-link>` | Title (contenido), slots `detail`, `action` (por defecto «Ver ↓»), `image`; `href` | `bg/brand-subtle`, borde `border/brand`, `radius/sm`. Todo el bloque es un solo `<a>` a la pestaña Compatibilidad. Sin imagen no hay miniatura |
+| `<chint-list-check-item>` | Text (contenido) | ✓ decorativo en `text/success`, texto `role/body` en `text/secondary`. Host `role="listitem"` dentro de un `<ul role="list">` |
 
 ### Accesorios
 
@@ -537,6 +539,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.
 - Ratios de imagen.
+- product/compatibility-link: radios en primitivos (`radius/8`, `radius/4`), miniatura de 48 y gap de 2 sin token.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios y descargas). Mientras tanto, CSV → `demo/fixtures/`.
 - Configurar el webhook de n8n del formulario de contacto.
 - Qué pasa cuando los accesorios o relacionados superan 3 filas.
@@ -571,7 +574,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | variant/option · variant/selector · variant/table-row | `1192:3404` · `1192:3409` · `1192:4151` | 4 · Controles y formularios | variant/option: Label, State (Default · Hover · Selected · Unavailable) · variant/selector: slot Control, Attribute, Value, Show value, Show control, Hint, Show hint · variant/table-row: Type (Header · Row), State (Default · Hover · Selected), Code, Attr 1 a 4, Show attr 3, Show attr 4 · **construidos** (`<chint-variant-option>`, `<chint-variant-selector>`, `<chint-variant-table-row>`) |
 | product/spec-row · product/table-header · product/spec-group | `520:139` · `757:149` · `1211:11521` | 5 · Contenido y datos | product/spec-row: Label, Value, Layout (Desktop · Mobile) · product/table-header: Title · product/spec-group: Title, Count, slot Rows · **construidos** (`<chint-product-spec-row>`, `<chint-product-table-header>`, `<chint-product-spec-group>`) |
 | product/related-row · product/see-more · product/group-header | `757:114` · `761:173` · `1328:4658` | 5 · Contenido y datos | product/related-row: Title, Detail, Show arrow, Show button, Image (Photo · No photo) · product/see-more: Text · product/group-header: Title, Count, Show count, State (Open · Closed) · **construidos** (`<chint-product-related-row>`, `<chint-product-see-more>`, `<chint-product-group-header>`) |
-| product/compatibility-link · list/check-item | `761:118` · `761:177` | 5 · Contenido y datos | |
+| product/compatibility-link · list/check-item | `761:118` · `761:177` | 5 · Contenido y datos | product/compatibility-link: Title, Detail, Action · list/check-item: Text · **construidos** (`<chint-product-compatibility-link>`, `<chint-list-check-item>`) |
 | document/row | `1315:23949` | 5 · Contenido y datos | |
 | tag/feature | `414:913` | 5 · Contenido y datos | Label, State (Default) · **construido** (`<chint-tag-feature>`) |
 | section/heading · section/header | `642:16384` · `573:1114` | 5 · Contenido y datos | |

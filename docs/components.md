@@ -37,6 +37,8 @@
 | product/related-row | [`757:114`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=757-114) | [`doc/product-related-row · 1425:4751`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1425-4751) | [`<chint-product-related-row>`](../src/components/product-related-row/README.md) | Construido · 2026-11-30 |
 | product/see-more | [`761:173`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-173) | [`doc/product-see-more · 1425:4851`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1425-4851) | [`<chint-product-see-more>`](../src/components/product-see-more/README.md) | Construido · 2026-11-30 |
 | product/group-header | [`1328:4658`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1328-4658) | [`doc/product-group-header · 1425:4914`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1425-4914) | [`<chint-product-group-header>`](../src/components/product-group-header/README.md) | Construido · 2026-11-30 |
+| product/compatibility-link | [`761:118`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-118) | — | [`<chint-product-compatibility-link>`](../src/components/product-compatibility-link/README.md) | Construido · 2026-11-30 |
+| list/check-item | [`761:177`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-177) | — | [`<chint-list-check-item>`](../src/components/list-check-item/README.md) | Construido · 2026-11-30 |
 
 ## button
 
@@ -210,3 +212,15 @@
 > Encabezado de grupo colapsable (acordeón) para la ficha de producto: accesorios y productos compatibles. No usar en los listados de Productos.
 
 - Props: Title, Count, Show count, State (Open · Closed). En código: contenido, slot `count`, `show-count`, `open` y evento `toggle`.
+
+## product/compatibility-link
+
+> Aviso de compatibilidad en la ficha de un accesorio: a qué productos le sirve. En código, todo el bloque es un enlace a la pestaña Compatibilidad.
+
+- Props: Title, Detail, Action. En código: contenido, slots `detail`, `action` (por defecto «Ver ↓») e `image`; `href`. Sin imagen no se muestra la miniatura.
+
+## list/check-item
+
+> Ítem de lista con check verde. El ✓ es decorativo: en código va en un <ul> con aria-hidden en el ícono.
+
+- Props: Text. En código: contenido. Host `role="listitem"`, dentro de un `<ul role="list">` de la página.
