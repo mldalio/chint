@@ -233,3 +233,4 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 
 - stat/item: la prop «Style» pasa a **Type** (Card · Divider) en Figma, así coincide con el atributo `type` del código. El padding de Divider se enlaza a `space/padding/md` y `space/padding/lg` (en Mobile, 20 en vez de 24).
 - product/compatibility-link: los radios pasan de los primitivos `radius/8` y `radius/4` a `radius/sm` y `radius/xs` (mismo valor).
+- Fichas: `doc/section-heading` (`1448:4897`), `doc/faq-item` (`1448:4994`) y `doc/document-row` (`1448:5072`); `doc/stat-item` y `doc/product-compatibility-link` actualizadas. Con esto queda construida toda la sección 5 · Contenido y datos.
