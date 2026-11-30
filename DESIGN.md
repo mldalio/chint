@@ -459,6 +459,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-list-check-item>` | Text (contenido) | ✓ decorativo en `text/success`, texto `role/body` en `text/secondary`. Host `role="listitem"` dentro de un `<ul role="list">` |
 | `<chint-stat-item>` | Style → `type` (card · divider), slots `value`, `label`, `description`; `show-description` | Value `role/body-xl-strong` en `text/brand`. Card `bg/subtle` + `radius/md`; Divider borde izquierdo de 2 `border/subtle`. Toma el ancho de su columna |
 | `<chint-section-heading>` | slots `title` (h2 de la página) y `link` (por defecto «Ver todos»), `show-link`, `href`, `target` | Acento `gradient/brand-vertical`; título `role/heading-2` (Mobile `role/heading-3`); enlace `role/label-lg-strong` en `text/link` con `arrow-up-right`. En Mobile el enlace va debajo (media query) |
+| `<chint-faq-item>` | Question (contenido), slot `answer`, `open` | `<button aria-expanded>` con `role/body-strong`, ícono `plus` → `minus` (`icon/md`); respuesta `role/body` en `text/secondary`. Divisor `border/default`. Evento `toggle` |
 
 ### Accesorios
 
@@ -543,6 +544,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Ratios de imagen.
 - product/compatibility-link: radios en primitivos (`radius/8`, `radius/4`), miniatura de 48 y gap de 2 sin token.
 - stat/item: la prop «Style» choca con el atributo `style` de HTML (en código `type`; renombrar a «Type» en Figma); padding de Divider en los primitivos `space/16` y `space/24`.
+- faq/item: falta dibujar la variante abierta (la respuesta sale de la descripción).
 - section/heading: gap de 10 entre acento y título y acento de 8 × 32 sin token.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios y descargas). Mientras tanto, CSV → `demo/fixtures/`.
 - Configurar el webhook de n8n del formulario de contacto.
@@ -582,7 +584,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | document/row | `1315:23949` | 5 · Contenido y datos | |
 | tag/feature | `414:913` | 5 · Contenido y datos | Label, State (Default) · **construido** (`<chint-tag-feature>`) |
 | section/heading · section/header | `642:16384` · `573:1114` | 5 · Contenido y datos | section/heading: Title, Link, Show link, Breakpoint (Desktop · Mobile) · **construido** (`<chint-section-heading>`) · section/header: deprecado, no se construye |
-| faq/item | `573:1133` | 5 · Contenido y datos | |
+| faq/item | `573:1133` | 5 · Contenido y datos | Question · **construido** (`<chint-faq-item>`, con slot `answer` y `open`) |
 | text/eyebrow | `860:296` | 5 · Contenido y datos | Label · **construido** (`<chint-text-eyebrow>`) |
 | stat/item | `860:309` | 5 · Contenido y datos | Style (Card · Divider), Value, Label, Description, Show description · **construido** (`<chint-stat-item>`, Style como `type`) |
 | badge/certification | `860:313` | 5 · Contenido y datos | Label, Logo · **construido** (`<chint-badge-certification>`) |

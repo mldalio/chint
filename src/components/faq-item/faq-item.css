@@ -1,0 +1,40 @@
+/* <chint-faq-item> · Figma: faq/item (573:1133). Solo tokens semánticos. */
+:host {
+  display: block;
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
+}
+[hidden] { display: none !important; }
+
+.question {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-md);
+  inline-size: 100%;
+  padding-block: var(--chint-space-padding-md-lg);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.question:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--chint-radius-xs);
+}
+.text { flex: 1 1 0; min-inline-size: 0; color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+.icon { color: var(--chint-color-icon-default); }
+
+/* Abierto (descripción de Figma; la variante no está dibujada): respuesta en role/body,
+   color/text/secondary, a space/gap/sm de la pregunta. */
+:host([open]) .question { padding-block-end: var(--chint-space-gap-sm); }
+.answer {
+  padding-block-end: var(--chint-space-padding-md-lg);
+  color: var(--chint-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+::slotted([slot="answer"]) { margin: 0; }
+
+/* Hover de link del sistema (Figma no dibuja Hover). */
+@media (hover: hover) and (pointer: fine) {
+  .question:hover .text { color: var(--chint-color-text-link-hover); }
+}
