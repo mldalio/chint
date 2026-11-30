@@ -1,0 +1,36 @@
+/* <chint-tab> · Figma: tab (520:124). Solo tokens semánticos.
+   La línea inferior de 2 px (border/strong) está siempre: transparente en Default y color/border/brand en Active,
+   así la pestaña no cambia de alto al activarse (en Figma, Active mide 2 px más). */
+:host {
+  display: inline-flex;
+  flex: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  --_fg: var(--chint-color-text-tertiary);
+}
+:host([data-chint-size="lg"]) { --_fg: var(--chint-color-text-secondary); }
+:host([active]) { --_fg: var(--chint-color-text-brand); }
+:host([disabled]) { cursor: not-allowed; }
+
+:host(:focus-visible) {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: flex-start;
+  /* TODO (diseño): gap de 6 px enlazado al primitivo space/6, sin semántico; se usa space/gap/xs. */
+  gap: var(--chint-space-gap-xs);
+  /* TODO (diseño): 14 px sin token; se arma con space/padding/sm-md + border/strong (12 + 2). */
+  padding-block: var(--chint-space-padding-md) calc(var(--chint-space-padding-sm-md) + var(--chint-border-strong));
+  border-block-end: var(--chint-border-strong) solid transparent;
+  color: var(--_fg);
+  white-space: nowrap;
+}
+:host([data-chint-size="sm"]) .tab {
+  padding-block: calc(var(--chint-space-padding-sm-md) + var(--chint-border-strong)) var(--chint-space-padding-sm-md);
+}
+:host([active]) .tab { border-block-end-color: var(--chint-color-border-brand); }
+
+.count[hidden] { display: none; }
