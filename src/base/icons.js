@@ -57,7 +57,15 @@ const FILLED = {
     ['circle', { cx: '8.25', cy: '9.25', r: '1.75' }],
     ['path', { d: 'M4.5 15.5L9 10.5L12 13.5L14.5 11.5L19.5 15.5H4.5Z' }],
   ],
+  // document/row · File icon (Figma 1315:23930): hoja con «PDF». Grilla de 36 de Figma (ver VIEWBOX).
+  'file-pdf': [
+    ['path', { d: 'M33.75 20.25V18H27V29.25H29.25V24.75H32.625V22.5H29.25V20.25H33.75ZM21.375 29.25H16.875V18H21.375C22.2698 18.0009 23.1278 18.3568 23.7605 18.9895C24.3932 19.6222 24.7491 20.4802 24.75 21.375V25.875C24.7491 26.7698 24.3932 27.6278 23.7605 28.2605C23.1278 28.8932 22.2698 29.2491 21.375 29.25ZM19.125 27H21.375C21.6734 27 21.9595 26.8815 22.1705 26.6705C22.3815 26.4595 22.5 26.1734 22.5 25.875V21.375C22.5 21.0766 22.3815 20.7905 22.1705 20.5795C21.9595 20.3685 21.6734 20.25 21.375 20.25H19.125V27ZM12.375 18H6.75V29.25H9V25.875H12.375C12.9715 25.8741 13.5432 25.6368 13.965 25.215C14.3868 24.7932 14.6241 24.2215 14.625 23.625V20.25C14.625 19.6533 14.3879 19.081 13.966 18.659C13.544 18.2371 12.9717 18 12.375 18ZM9 23.625V20.25H12.375L12.3761 23.625H9Z' }],
+    ['path', { d: 'M24.75 15.7495V11.2495C24.754 11.1017 24.7258 10.9547 24.6676 10.8188C24.6093 10.6828 24.5223 10.5611 24.4125 10.462L16.5375 2.58704C16.4389 2.47664 16.3173 2.3892 16.1812 2.33089C16.0451 2.27258 15.898 2.24481 15.75 2.24954H4.5C3.90381 2.25132 3.33255 2.48895 2.91098 2.91052C2.48941 3.33209 2.25178 3.90335 2.25 4.49954V31.4995C2.25 32.0963 2.48705 32.6686 2.90901 33.0905C3.33097 33.5125 3.90326 33.7495 4.5 33.7495H22.5V31.4995H4.5V4.49954H13.5V11.2495C13.5018 11.8457 13.7394 12.417 14.161 12.8386C14.5825 13.2601 15.1538 13.4978 15.75 13.4995H22.5V15.7495H24.75ZM15.75 11.2495V4.94954L22.05 11.2495H15.75Z' }],
+  ],
 };
+
+// Íconos propios que no usan la grilla de 24 de Lucide.
+const VIEWBOX = { 'file-pdf': '0 0 36 36' };
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -74,7 +82,7 @@ export function icon(name) {
   }
   const svg = document.createElementNS(SVG_NS, 'svg');
   const paint = filled ? { fill: 'currentColor', stroke: 'none' } : { fill: 'none', stroke: 'currentColor', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
-  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', ...paint, 'aria-hidden': 'true', focusable: 'false' })) svg.setAttribute(k, v);
+  for (const [k, v] of Object.entries({ viewBox: VIEWBOX[name] ?? '0 0 24 24', ...paint, 'aria-hidden': 'true', focusable: 'false' })) svg.setAttribute(k, v);
   svg.classList.add('icon');
   for (const [tag, attrs] of node) {
     const el = document.createElementNS(SVG_NS, tag);
