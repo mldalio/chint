@@ -143,9 +143,9 @@
   --_stroke: var(--chint-color-bg-page);
   --_stroke-w: var(--chint-border-default);
 }
-/* TODO (diseño): el relleno al 20 % de color/bg/page no tiene token de opacidad. */
+/* Pressed: velo de color/bg/page a opacity/overlay-pressed. */
 .button[data-tone="on-dark"][data-type="secondary"]:active {
-  --_bg: color-mix(in srgb, var(--chint-color-bg-page) 20%, transparent);
+  --_bg: color-mix(in srgb, var(--chint-color-bg-page) calc(var(--chint-opacity-overlay-pressed) * 100%), transparent);
   --_stroke-w: var(--chint-border-default);
 }
 
@@ -153,17 +153,17 @@
   --_fg: var(--chint-color-text-inverse);
   --_icon: var(--chint-color-icon-inverse);
 }
-/* TODO (diseño): Pressed On dark usa text/disabled + border/strong al 80 %, sin token de opacidad. */
+/* Pressed On dark: text/disabled + border/strong a opacity/pressed. */
 .button[data-tone="on-dark"][data-type="tertiary"]:active {
   --_fg: var(--chint-color-text-disabled);
   --_icon: var(--chint-color-border-strong);
-  --_opacity: 0.8;
+  --_opacity: var(--chint-opacity-pressed);
 }
 
-/* Disabled On dark: Figma baja la opacidad al 40 % y mantiene los colores. TODO (diseño): token de opacidad. */
+/* Disabled On dark: opacity/disabled, mantiene los colores. */
 .button[data-tone="on-dark"]:disabled,
 .button[data-tone="on-dark"][aria-disabled="true"] {
-  --_opacity: 0.4;
+  --_opacity: var(--chint-opacity-disabled);
 }
 .button[data-tone="on-dark"][data-type="primary"]:is(:disabled, [aria-disabled="true"]) {
   --_bg: var(--chint-color-bg-page);
@@ -191,8 +191,8 @@
   .button[data-type="tertiary"]:not(:disabled, [aria-disabled="true"]):hover .label { text-decoration: underline; }
 
   .button[data-tone="on-dark"][data-type="primary"]:not(:disabled, [aria-disabled="true"], :active):hover { --_bg: var(--chint-color-bg-brand-subtle); }
-  /* TODO (diseño): el relleno al 12 % de color/bg/page no tiene token de opacidad. */
+  /* Hover: velo de color/bg/page a opacity/overlay-hover. */
   .button[data-tone="on-dark"][data-type="secondary"]:not(:disabled, [aria-disabled="true"], :active):hover {
-    --_bg: color-mix(in srgb, var(--chint-color-bg-page) 12%, transparent);
+    --_bg: color-mix(in srgb, var(--chint-color-bg-page) calc(var(--chint-opacity-overlay-hover) * 100%), transparent);
   }
 }

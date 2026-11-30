@@ -40,8 +40,8 @@ valores crudos      roles con modos     usa SOLO Semantic
 
 | Nivel | Colecciones en Figma | ¿Se usa en componentes? |
 | --- | --- | --- |
-| 1 · Primitive | `Color` (77), `Space` (21), `Radius` (8), `Border` (2), `Type` (24), `Breakpoint` (6). Un solo modo (`Value`) | Nunca directo |
-| 2 · Semantic | `Color` (46, modo Light), `Dimension` (61, modos Mobile · Tablet · Desktop · Large · Wide), `Type` (31, modos Desktop · Mobile · Wide) | Sí: es lo único que usan los componentes |
+| 1 · Primitive | `Color` (77), `Space` (21), `Radius` (8), `Border` (2), `Type` (24), `Breakpoint` (6), `Opacity` (5). Un solo modo (`Value`) | Nunca directo |
+| 2 · Semantic | `Color` (46, modo Light), `Dimension` (66, modos Mobile · Tablet · Desktop · Large · Wide), `Type` (31, modos Desktop · Mobile · Wide) | Sí: es lo único que usan los componentes |
 
 Sin nivel de componente (Mapped), igual que en Macroled Arq: cada componente se enlaza directo a los semánticos. Si un componente necesita un valor que no existe, se agrega un semántico nuevo que sirva para todos.
 
@@ -62,7 +62,7 @@ Además de variables, Figma tiene **estilos de texto** `role/*` (§6) y **estilo
 - El nombre de la colección no forma parte del nombre CSS.
 - El nombre CSS sale **del nombre de la variable**. Desde 2026-11-30 el code syntax Web de todas las variables de Figma es el mismo nombre CSS (`var(--chint-radius-md)`), así Dev Mode muestra lo que se escribe en código.
 - `radius/full` existe como Primitive y como Semantic: en CSS hay una sola variable, `--chint-radius-full`.
-- **Unidades:** en Figma todo se mide en px; en `tokens.css` color sale en hex, texto, espaciado, íconos y layout en **rem** (base 16 px) para respetar el tamaño de fuente que elige el usuario. Radios, bordes, breakpoints y `layout/viewport` siguen en px.
+- **Unidades:** en Figma todo se mide en px (la opacidad de 0 a 100); en `tokens.css` color sale en hex, la opacidad como número de 0 a 1, texto, espaciado, íconos y layout en **rem** (base 16 px) para respetar el tamaño de fuente que elige el usuario. Radios, bordes, breakpoints y `layout/viewport` siguen en px.
 
 | Figma | CSS |
 | --- | --- |
@@ -148,6 +148,7 @@ Estos valores **no se usan en componentes**. Están acá para entender de dónde
 - **Espaciado** (`space/*`): 0, 2, 3, 4, 5, 6, 8, 12, 14, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 128, 160.
 - **Radio** (`radius/*`): 0, 2, 4, 8, 12, 16, 24 y `full` (999).
 - **Borde** (`border/*`): 1 y 2.
+- **Opacidad** (`opacity/*`): 12, 20, 40, 45 y 80 (%).
 - **Tipografía** (`font/*`): tamaños 10, 12, 14, 16, 18, 20, 24, 32, 40, 48, 64; interlineados 14, 16, 24, 28, 32, 40, 44, 48, 56, 72; familia `sans`; pesos `regular` y `bold`.
 - **Breakpoint** (`breakpoint/*`): sm 480, md 768, lg 1024, xl 1440, 2xl 1920, 3xl 2560.
 
@@ -314,7 +315,17 @@ No son variables: son estilos de pintura de Figma (página 00 Tokens · Gradient
 
 ### Opacidad
 
-No hay tokens de opacidad. `TODO` (diseño): el button usa 40 % (Disabled On dark), 80 % (Tertiary On dark Pressed), 12 % y 20 % (relleno de Secondary On dark en Hover y Pressed); hoy están escritos en el CSS del componente con su `TODO`.
+Desde 2026-11-30. Primitivos en la colección `1 · Primitive · Opacity` (`opacity/12`, `20`, `40`, `45`, `80`); los componentes usan los semánticos de `2 · Semantic · Dimension` (mismo valor en todos los modos). En Figma se guardan de 0 a 100; en CSS salen de 0 a 1.
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `opacity/disabled` | 40 % | Elemento deshabilitado sobre fondo oscuro (button On dark Disabled). |
+| `opacity/pressed` | 80 % | Pressed que atenúa el elemento (button Tertiary On dark Pressed). |
+| `opacity/overlay-hover` | 12 % | Velo claro de hover sobre fondo oscuro: `color/bg/page` a esta opacidad (button Secondary On dark Hover). |
+| `opacity/overlay-pressed` | 20 % | Velo claro de pressed sobre fondo oscuro (button Secondary On dark Pressed). |
+| `opacity/placeholder` | 45 % | Ilustraciones de reemplazo cuando falta un dato (placeholder/image). |
+
+- La opacidad de un relleno (pintura) no se puede enlazar a una variable en Figma: los velos de 12 y 20 % siguen escritos en el relleno, y en código usan `opacity/overlay-*` con `color-mix()`.
 
 ### Proporciones de imagen
 
@@ -509,7 +520,6 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Figma: roles de la página 00 Tokens que no existen como estilos (§6).
 - Trazo de `icon/xl` y `icon/2xl`.
 - Tokens de movimiento.
-- Tokens de opacidad (§5).
 - Grosor del anillo de foco: la variante Focus del button dibuja 2 px pegado al borde; el token `border/focus` vale 1 y la regla de código lo separa 2 px.
 - button: Size=sm con padding y estilo de texto distintos según el estado; ícono de Tertiary Pressed enlazado a `bg/brand-hover`; Tertiary On dark Pressed en `text/disabled` al 80 %.
 - button/icon: la descripción nombra un estado Open que el set no tiene (en código usa el aspecto de Pressed); Disabled de Secondary y Tertiary igual a Default.
@@ -523,7 +533,6 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - field/dropdown: gap de 6 sin token; sin Hover, Focus ni Disabled del control. dropdown/option: Focus de 2 px pegado.
 - variant/option: ancho mínimo de 72 sin token. variant/table-row: columna del código de 220 sin token; sin variante Mobile.
 - product/spec-row y product/spec-group: padding vertical de 14 y gap de 10 sin token. product/table-header: confirmar si sigue haciendo falta (spec-group tiene su propio encabezado).
-- product/related-row: opacidad de 45 % del placeholder sin token.
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.

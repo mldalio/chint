@@ -6,7 +6,8 @@
 // - Semantic: un árbol por modo de código (tokens/modes.json), que combina
 //   Color, Type y Dimension según el modo de Figma que corresponde a cada uno.
 // - Unidades: color en hex; texto, espaciado y layout en rem (base 16 px);
-//   radios, bordes, breakpoints y layout/viewport en px (DESIGN.md §2).
+//   radios, bordes, breakpoints y layout/viewport en px; opacidad como número de 0 a 1
+//   (Figma la guarda de 0 a 100) (DESIGN.md §2).
 // - tokens/overrides.json pisa valores de Figma con motivo documentado.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -39,6 +40,7 @@ const ref = (name) => `{${name.split('/').join('.')}}`;
 
 function typeOf(v) {
   if (v.type === 'COLOR') return 'color';
+  if (v.type === 'FLOAT' && v.name.startsWith('opacity/')) return 'number';
   if (v.type === 'FLOAT') return 'dimension';
   if (v.name.includes('family')) return 'fontFamily';
   if (v.name.includes('weight')) return 'fontWeight';
@@ -52,6 +54,7 @@ function toToken(v, level) {
   else if (v.alias) $value = ref(v.alias);
   else if ($type === 'color') $value = toHex(v.value);
   else if ($type === 'dimension') $value = toDimension(v.name, v.value);
+  else if ($type === 'number') $value = round(v.value / 100);
   else $value = v.value;
   const token = { $type, $value };
   if (v.description) token.$description = v.description;

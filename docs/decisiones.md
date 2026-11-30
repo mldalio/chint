@@ -183,3 +183,11 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - related-row: la miniatura tiene padding `space/padding/2xs` y la imagen la llena (46 en vez de 45 fijo); placeholder/image pasa de 28 a 24, enlazado a `icon/lg`. Queda sin token la opacidad de 45 % del placeholder.
 - see-more: con el grupo abierto el texto pasa a «Ver menos ↑» (descripción del set; en código slot `open-label`).
 - Al escribir descripciones de componentes por la API de Figma hay que pasar texto plano: la lectura devuelve las comillas y los signos escapados (`&quot;`) y si se reescriben así quedan escapados dos veces.
+
+## 2026-11-30 · Tokens de opacidad (pedido del equipo)
+
+- Nueva colección `1 · Primitive · Opacity` (modo Value): `opacity/12`, `20`, `40`, `45`, `80`, sin scopes (no se usan directo).
+- Semánticos en `2 · Semantic · Dimension`, con alias al primitivo en los 5 modos y scope Opacity: `opacity/disabled` (40), `opacity/pressed` (80), `opacity/overlay-hover` (12), `opacity/overlay-pressed` (20), `opacity/placeholder` (45). Code syntax `var(--chint-opacity-…)`.
+- Figma guarda la opacidad de 0 a 100: `scripts/tokens-import.mjs` trata `opacity/*` como número y lo divide por 100.
+- En Figma quedaron enlazados: button On dark Disabled (`opacity/disabled`), Tertiary On dark Pressed (`opacity/pressed`) y placeholder/image (`opacity/placeholder`). Los rellenos al 12 y 20 % de Secondary On dark no se pueden enlazar (Figma no enlaza la opacidad de una pintura): en código usan `opacity/overlay-*` con `color-mix()`.
+- Código: button y product/related-row usan los tokens; se quitan sus `TODO` de opacidad.

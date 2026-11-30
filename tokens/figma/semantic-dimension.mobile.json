@@ -548,6 +548,51 @@
       "codeSyntax": {
         "WEB": "var(--chint-space-gap-md-lg)"
       }
+    },
+    {
+      "name": "opacity/disabled",
+      "type": "FLOAT",
+      "alias": "opacity/40",
+      "description": "Elemento deshabilitado sobre fondo oscuro (button On dark Disabled).",
+      "codeSyntax": {
+        "WEB": "var(--chint-opacity-disabled)"
+      }
+    },
+    {
+      "name": "opacity/pressed",
+      "type": "FLOAT",
+      "alias": "opacity/80",
+      "description": "Pressed que atenúa el elemento (button Tertiary On dark Pressed).",
+      "codeSyntax": {
+        "WEB": "var(--chint-opacity-pressed)"
+      }
+    },
+    {
+      "name": "opacity/overlay-hover",
+      "type": "FLOAT",
+      "alias": "opacity/12",
+      "description": "Velo claro de hover sobre fondo oscuro: color/bg/page a esta opacidad (button Secondary On dark Hover).",
+      "codeSyntax": {
+        "WEB": "var(--chint-opacity-overlay-hover)"
+      }
+    },
+    {
+      "name": "opacity/overlay-pressed",
+      "type": "FLOAT",
+      "alias": "opacity/20",
+      "description": "Velo claro de pressed sobre fondo oscuro: color/bg/page a esta opacidad (button Secondary On dark Pressed).",
+      "codeSyntax": {
+        "WEB": "var(--chint-opacity-overlay-pressed)"
+      }
+    },
+    {
+      "name": "opacity/placeholder",
+      "type": "FLOAT",
+      "alias": "opacity/45",
+      "description": "Ilustraciones de reemplazo cuando falta un dato, como placeholder/image.",
+      "codeSyntax": {
+        "WEB": "var(--chint-opacity-placeholder)"
+      }
     }
   ]
 }
