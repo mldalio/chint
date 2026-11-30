@@ -26,7 +26,7 @@ Archivo de Figma: [Wireframes - CHINT](https://www.figma.com/design/nXF3np2alZS1
 Orden de prioridad cuando algo se contradice:
 
 1. Variables y componentes de Figma, incluidas la **descripción de cada componente** y la de cada variable
-2. DESIGN.md (copia en texto plano en el frame DESIGN.md de la página Plan del proyecto)
+2. DESIGN.md (copia prevista en el frame DESIGN.md de la página Plan del proyecto, que todavía no existe)
 3. Fichas `doc/<nombre>` de la página Documentación (si se arma, como en Arq)
 4. Este archivo
 
@@ -36,14 +36,25 @@ Qué leer por el MCP de Figma: la página de componentes y la de pantallas final
 
 | Página | Node id |
 | --- | --- |
-| Componentes | `TODO` |
-| Pantallas (finales) | `TODO` |
-| Wireframes | `TODO` (solo referencia de estructura; no se construye desde wireframes) |
-| Tokens | `TODO` |
-| Documentación | `TODO` |
-| Plan del proyecto | `TODO` |
+| 00 Componentes | `414:899` |
+| 00 Tokens | `320:258` |
+| 00 Recursos brand | `358:34` (referencia) |
+| 01 Home | `20:2` |
+| 02 Mega menu | `8:3` |
+| 03 Buscador y resultados | `154:258` |
+| 04 Productos | `8:2` |
+| 05 Descargas | `78:673` |
+| 06 Ficha | `78:2836` |
+| 07 Nosotros | `145:2` |
+| 08 Blog | `149:70` |
+| 09 Contacto | `331:7150` |
+| Mapa de productos y accesorios | `86:2` (referencia de datos, no se construye) |
+| Demo | `985:22983` |
+| Documentación | no existe (`TODO` si se arma) |
+| Plan del proyecto | no existe (`TODO`) |
 
-`TODO` (equipo): el archivo se llama «Wireframes - CHINT». Confirmar si las páginas de componentes y pantallas finales viven en este mismo archivo o en otro.
+- Componentes y pantallas viven en este mismo archivo, aunque se llame «Wireframes - CHINT».
+- `TODO` (diseño): marcar cuáles páginas de pantallas están finales; las que sigan siendo wireframe son solo referencia de estructura (no se construye desde wireframes).
 
 ## Stack
 
@@ -54,10 +65,15 @@ No se usa React, Storybook ni componentes nativos de Webflow. Los componentes se
 ## Estructura del repo
 
 ```
-tokens/figma/                 ← export de variables de Figma por MCP (una colección y modo por archivo)
+tokens/figma/                 ← export de variables de Figma por MCP (una colección y modo por archivo) + estilos de texto y de efecto
+tokens/modes.json             ← modos de Figma → media queries y clamp()
+tokens/overrides.json         ← valores que el código pisa respecto de Figma, con motivo (cada uno es un pendiente)
 tokens/tokens.json            ← generado con npm run tokens:import (no editar)
 src/styles/tokens.css         ← generado con npm run tokens (no editar)
-src/base/                     ← ChintElement (clase base), icons.js, disclosure.js
+src/styles/roles.css          ← generado con npm run tokens: clases .role-* (no editar)
+scripts/                      ← tokens-import.mjs, tokens-build.mjs y scripts de datos
+src/index.js                  ← entrada de dist/chint.js y dist/chint.css
+src/base/                     ← ChintElement (clase base), icons.js, disclosure.js, input-modality.js
 src/components/<nombre>/      ← <nombre>.js, <nombre>.css, README.md
 src/pages/                    ← un archivo por página con el HTML exacto de su Code Embed de Webflow (se edita acá y se pega en Webflow)
 demo/index.html               ← página de prueba: todos los componentes y sus estados
@@ -75,8 +91,11 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 
 - Prohibido usar valores sueltos (hex, px, rem). Solo variables de `tokens.css`.
 - Los componentes usan tokens **semánticos**, nunca primitivos.
-- Los tokens se cambian **solo en Figma**. Después: exportar las variables por el MCP de Figma a `tokens/figma/` (una colección por llamada), `npm run tokens:import` (genera `tokens/tokens.json`) y `npm run tokens` (genera `tokens.css`). Se commitean juntos. Nunca editar `tokens.json` ni `tokens.css` a mano.
-- Los estilos de texto `role/*` no son variables: se exportan aparte y se aplican como clases o reglas dentro de cada componente.
+- Los tokens se cambian **solo en Figma**. Después: leer las variables por el MCP de Figma (`use_figma` en solo lectura con `figma.variables.getLocalVariableCollectionsAsync()`; `get_variable_defs` solo trae las variables usadas en un nodo) y guardarlas en `tokens/figma/` (una colección y modo por archivo), `npm run tokens:import` (genera `tokens/tokens.json`) y `npm run tokens` (genera `tokens.css` y `roles.css`). Se commitean juntos. Nunca editar `tokens.json`, `tokens.css` ni `roles.css` a mano.
+- Nombre CSS: `--chint-` + nombre de la variable con guiones (no el code syntax de Figma). Ver DESIGN.md §2.
+- **Fluido siempre que se pueda:** toda dimensión que cambia entre Mobile y Desktop sale como `clamp()` (390 → 1440 px). Large y Wide son escalones por media query. Configuración en `tokens/modes.json`.
+- Si el código tiene que pisar un valor de Figma (hoy: la familia tipográfica y los pesos), va en `tokens/overrides.json` con su motivo, nunca a mano en el CSS.
+- Los estilos de texto `role/*` no son variables: se exportan aparte (`tokens/figma/text-styles.json`) y salen como clases `.role-*` en `src/styles/roles.css`, que `ChintElement` adopta en cada Shadow DOM. Los estilos de efecto `elevation/*` salen como `--chint-elevation-*`.
 - Si falta un token, **no inventarlo**: dejar un `TODO` y avisar al equipo.
 
 ## Componentes
@@ -92,8 +111,8 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 - Los encabezados (h1–h6) se escriben en el HTML de la página con slot; el componente los estiliza con `::slotted()` y nunca crea su propia etiqueta de encabezado.
 - **Foco:** siempre `:focus-visible` con un anillo separado (`outline` con el token de borde de foco y `outline-offset: 2px`). El foco nunca cambia el tamaño del componente. El anillo se dibuja solo con navegación por teclado (regla global en `src/base/input-modality.js`, como en Arq).
 - Las props booleanas de Figma que vienen activadas por defecto en código van desactivadas por defecto, porque son atributos de presencia. Se aclara en el README del componente.
-- **Responsive:** Desktop es la base; Mobile con `@media (max-width: 767px)`. `TODO` (diseño): confirmar breakpoints y si hay modo Tablet.
-- **Sin modo oscuro de página.** No hay cards oscuras. Lo único oscuro es el footer (Dark local, ver DESIGN.md §2). Nunca `prefers-color-scheme`.
+- **Responsive:** Desktop es la base. Los tamaños fluidos ya vienen en los tokens (`clamp()`): no se repiten con media queries. Los cambios de layout del componente van con `@media (max-width: 767px)` (Mobile); Tablet (768–1023), Large (≥1920) y Wide (≥2560) solo si Figma los muestra. Ver DESIGN.md §2.
+- **Sin modo oscuro de página.** No hay cards oscuras. El footer y las bandas oscuras usan `color/bg/inverse` con `color/text/inverse` y `color/icon/inverse` (DESIGN.md §2). Nunca `prefers-color-scheme`.
 - Cantidades variables (filas, opciones, archivos) son libres en código aunque en Figma haya un número fijo. Excepción: los grupos de accesorios y relacionados muestran **como máximo 3 filas** (DESIGN.md §8).
 - Cada componente se agrega a `demo/index.html` con todas sus variantes de Figma + cargando, vacío, error, texto largo y sin imagen. Se revisa también en 390 px.
 - Actualizar `docs/components.md` al crear o modificar un componente.
@@ -103,15 +122,16 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 ## Íconos (Lucide)
 
 - Paquete `lucide` como dependencia de desarrollo; `src/base/icons.js` importa **solo los íconos que usa el sitio** (uno por uno, para que Vite deje afuera el resto) y los expone por nombre. Ningún componente importa Lucide directo.
-- No se usa `lucide.createIcons()` ni `data-lucide`: reemplazan íconos en el DOM de la página y no entran al Shadow DOM.
-- Los íconos se dibujan con `stroke="currentColor"` y toman el color del texto. Tamaño y grosor de trazo según los tokens de ícono (DESIGN.md §5). `TODO` (diseño): grosor de trazo (Lucide trae 2 por defecto).
+- No se usa `lucide.createIcons()` ni `data-lucide`: reemplazan íconos en el DOM de la página y no entran al Shadow DOM. (El post-it «Instalar Lucide» de la página 00 Componentes describe ese método para Webflow: no aplica a los componentes de este repo.)
+- Los íconos se dibujan con `stroke="currentColor"` y toman el color del texto. Tamaño según los tokens `icon/*` y trazo según su descripción: 16 → 1.5, 20 → 1.75, 24 → 2 (DESIGN.md §5). `TODO` (diseño): trazo de `icon/xl` y `icon/2xl`.
+- El nombre de Lucide de cada ícono está en la descripción de su componente en Figma. Algunos cambian de nombre (por ejemplo close → `x`, external-link → `arrow-up-right`, filters → `funnel`).
 - Nombre en código = nombre de Lucide (`chevron-down`, `download`). Si Figma usa un ícono que no es de Lucide, avisar.
 
 ## Integración con Webflow
 
 - Prohibido estilar `html`, `body` o selectores globales.
 - Todo lo global lleva prefijo: variables `--chint-*`, atributos `data-chint-*`, eventos `chint:<nombre>`, localStorage `chint:<clave>`, `@keyframes chint-<nombre>`, un único global `window.Chint`.
-- La tipografía (**Futura BT**) se carga a nivel página en Webflow (Project settings → Fonts, fuente propia subida al proyecto), no dentro del Shadow DOM. `ChintElement` la aplica en cada `:host` para que nada tome la fuente del `body` de Webflow. La licencia de Futura BT permite uso web (confirmado por el equipo).
+- La tipografía (**Futura BT**) se carga a nivel página en Webflow (Project settings → Fonts, fuente propia subida al proyecto), no dentro del Shadow DOM. `ChintElement` la aplica en cada `:host` con `--chint-font-family-sans` para que nada tome la fuente del `body` de Webflow. La licencia de Futura BT permite uso web (confirmado por el equipo).
 - Archivos de fuente: Light, Book y Bold (`.TTF`) en `fonts/`, que está en `.gitignore`. Sirven solo para la demo local (`@font-face` en `demo/index.html`); nunca se suben al repo ni se sirven desde jsDelivr.
 - Las interacciones de Webflow y Finsweet no entran al Shadow DOM. No depender de scripts de terceros cargados en Webflow.
 - Salida final: solo `dist/chint.js` y `dist/chint.css`, publicados en jsDelivr con tag de versión (`@v1.0.0`), nunca `@main` ni `@latest` en producción.

@@ -7,7 +7,7 @@ Referencia de diseño para todas las personas del equipo y todas las IAs (Claude
 - Si falta un token, un estado o un componente, **no se inventa**: se deja un `TODO` en el código y se avisa al equipo.
 - Los `TODO` de este archivo son decisiones o datos pendientes. Se completan a medida que el diseño en Figma pasa de wireframe a final.
 
-> Este archivo vive en el repo. Hay una copia en texto plano en el frame **DESIGN.md** de la página Plan del proyecto del Figma. Si cambia, se actualizan los dos.
+> Este archivo vive en el repo. Está prevista una copia en texto plano en el frame **DESIGN.md** de la página Plan del proyecto del Figma, pero esa página todavía no existe (`TODO`). Cuando exista, si este archivo cambia se actualizan los dos.
 
 ---
 
@@ -16,14 +16,15 @@ Referencia de diseño para todas las personas del equipo y todas las IAs (Claude
 | Qué | Dónde |
 | --- | --- |
 | Diseño, variables y componentes | Figma: [Wireframes - CHINT](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT) (file key `nXF3np2alZS19qd64wv1LX`) |
-| Tokens documentados (muestras) | Página **Tokens** (`TODO` node id) |
-| Este documento, AGENTS.md y CLAUDE.md (copia) | Página **Plan del proyecto** (`TODO` node id) |
-| Componentes | Página **Componentes** (`TODO` node id) |
-| Pantallas | Página de pantallas finales (`TODO` node id) |
-| Tokens en código | `tokens/tokens.json` → se genera `src/styles/tokens.css` (no editar a mano) |
+| Tokens documentados (muestras) | Página **00 Tokens** (`320:258`) |
+| Componentes | Página **00 Componentes** (`414:899`) |
+| Pantallas | Una página por pantalla (lista en AGENTS.md · Fuente de verdad). `TODO` (diseño): confirmar cuáles están finales |
+| Recursos de marca | Página **00 Recursos brand** (`358:34`) |
+| Este documento, AGENTS.md y CLAUDE.md (copia) | Página **Plan del proyecto**: `TODO`, todavía no existe en el archivo |
+| Tokens en código | `tokens/figma/` (export) → `tokens/tokens.json` → `src/styles/tokens.css` y `roles.css` (no editar a mano) |
 
 - Figma manda sobre **cómo se ve** algo; el repo manda sobre **cómo se comporta**. Si el código y Figma no coinciden, es un bug.
-- Cada variable semántica lleva su descripción de uso y su nombre CSS (code syntax `var(--chint-…)`), visibles en Dev Mode y por el MCP de Figma.
+- Cada variable semántica lleva su descripción de uso, visible en Dev Mode y por el MCP de Figma. El nombre CSS sale del nombre de la variable (§2 · Nombres en código), no del code syntax.
 - Los **wireframes** sirven para entender estructura y contenido, no para construir: se construye desde la página de componentes y las pantallas finales.
 
 ---
@@ -33,15 +34,17 @@ Referencia de diseño para todas las personas del equipo y todas las IAs (Claude
 ```
 1 · Primitive   →   2 · Semantic   →   componente
 valores crudos      roles con modos     usa SOLO Semantic
-                    (Desktop/Mobile)
+                    (Mobile · Tablet · Desktop · Large · Wide)
 ```
 
-| Nivel | Qué contiene | ¿Se usa en componentes? |
+| Nivel | Colecciones en Figma | ¿Se usa en componentes? |
 | --- | --- | --- |
-| 1 · Primitive | Valores crudos (colores de marca y neutros, escala de espacios, tamaños de texto, radios, bordes) | Nunca directo |
-| 2 · Semantic | Roles de uso general (`color/text/primary`, `space/gap/md`) con sus modos | Sí: es lo único que usan los componentes |
+| 1 · Primitive | `Color` (77), `Space` (21), `Radius` (8), `Border` (2), `Type` (24), `Breakpoint` (6). Un solo modo (`Value`) | Nunca directo |
+| 2 · Semantic | `Color` (46, modo Light), `Dimension` (61, modos Mobile · Tablet · Desktop · Large · Wide), `Type` (31, modos Desktop · Mobile · Wide) | Sí: es lo único que usan los componentes |
 
 Sin nivel de componente (Mapped), igual que en Macroled Arq: cada componente se enlaza directo a los semánticos. Si un componente necesita un valor que no existe, se agrega un semántico nuevo que sirva para todos.
+
+Además de variables, Figma tiene **estilos de texto** `role/*` (§6) y **estilos de efecto** `elevation/*` (§5). No son variables, pero se exportan y salen en CSS.
 
 ### Reglas de oro
 
@@ -56,13 +59,17 @@ Sin nivel de componente (Mapped), igual que en Macroled Arq: cada componente se 
 
 - Prefijo obligatorio: `--chint-`. Las barras pasan a guiones: `color/text/primary` → `--chint-color-text-primary`.
 - El nombre de la colección no forma parte del nombre CSS.
-- **Unidades:** en Figma todo se mide en px; en `tokens.css`, texto y espaciado salen en **rem** (base 16 px) para respetar el tamaño de fuente que elige el usuario. Bordes, radios y media queries siguen en px.
+- El nombre CSS sale **del nombre de la variable**, no del code syntax de Figma. `TODO` (diseño): el code syntax de Figma no lleva el prefijo y en tres casos no coincide con el nombre (`radius/md` dice `--radius-control`, `radius/full` dice `--radius-pill`, `type/body-sm` dice `--type-body-compact`); hay que alinearlo.
+- `radius/full` existe como Primitive y como Semantic: en CSS hay una sola variable, `--chint-radius-full`.
+- **Unidades:** en Figma todo se mide en px; en `tokens.css` color sale en hex, texto, espaciado, íconos y layout en **rem** (base 16 px) para respetar el tamaño de fuente que elige el usuario. Radios, bordes, breakpoints y `layout/viewport` siguen en px.
 
 | Figma | CSS |
 | --- | --- |
 | `color/text/primary` | `--chint-color-text-primary` |
 | `space/gap/md` | `--chint-space-gap-md` |
 | `type/body/size` | `--chint-type-body-size` |
+| `font/family/sans` | `--chint-font-family-sans` |
+| `elevation/card` (estilo de efecto) | `--chint-elevation-card` |
 
 ### Convivencia con Webflow
 
@@ -71,7 +78,7 @@ Sin nivel de componente (Mapped), igual que en Macroled Arq: cada componente se 
 - **Clases fuera del Shadow DOM:** `chint-<componente>` y modificadores `chint-<componente>--<variante>`. Nunca clases genéricas sueltas (`active`, `hidden`, `container`).
 - **Variables CSS:** solo `--chint-*`. **Atributos:** `data-chint-*`. **Eventos:** `chint:<nombre>`. **localStorage:** `chint:<clave>`. **@keyframes:** `chint-<nombre>`. **JS:** un único global, `window.Chint`.
 - **Slots:** el contenido por slot vive en el DOM de Webflow y hereda sus estilos. Lo que tiene que verse igual siempre va dentro del componente.
-- **Tipografía:** Futura BT se carga a nivel página en Webflow (el `@font-face` no funciona dentro del Shadow DOM). Cada componente la pone en su `:host` con el token de familia (`ChintElement`). `TODO`: nombre exacto del token de familia según la variable de Figma.
+- **Tipografía:** Futura BT se carga a nivel página en Webflow (el `@font-face` no funciona dentro del Shadow DOM). Cada componente la pone en su `:host` con `--chint-font-family-sans` (`ChintElement`).
 - **SEO:** el template del CMS imprime el `<h1>` (nombre) en el HTML y lo pasa por slot; el resto lo trae el componente desde Typesense.
 - En Figma no se usa el prefijo: se agrega en código.
 
@@ -91,96 +98,203 @@ El z-index no es un token: es una escala fija de código.
 - Un componente que ordena sus propias piezas con z-index se aísla con `isolation: isolate` y queda en la capa 0.
 - Lo que se abre encima de todo va en un `<dialog>` con `showModal()`, no con un z-index alto.
 
-### Modos en código
+### Modos en código: clamp() y escalones
+
+La configuración está en `tokens/modes.json`. Desktop es la base (`:root` sin media query).
+
+- **Fluido con `clamp()` siempre que se puede.** Toda dimensión que cambia entre Mobile y Desktop interpola entre el valor Mobile (a 390 px de ancho) y el valor Desktop (a 1440 px). Por debajo de 390 vale Mobile; por encima de 1440, Desktop. Tablet (768) queda cubierto por la interpolación: no tiene bloque propio.
+- **Escalones por media query** solo para lo que `clamp()` no puede cubrir: Large (`min-width: 1920px`) y Wide (`min-width: 2560px`), que cambian por encima del tope de Desktop.
+- Lo que no cambia entre modos queda fijo.
 
 ```css
-/* Desktop es el valor base; Mobile por media query */
-:root { --chint-layout-gutter: var(--chint-space-40); }
-@media (max-width: 767px) {
-  :root { --chint-layout-gutter: var(--chint-space-20); }
-}
+/* Generado: gutter 20 px (Mobile) → 40 px (Desktop), 64 px desde 1920 */
+:root { --chint-layout-gutter: clamp(var(--chint-space-20), 0.7857rem + 1.9048vw, var(--chint-space-40)); }
+@media (min-width: 1920px) { :root { --chint-layout-gutter: var(--chint-space-64); } }
 ```
 
-Los valores del ejemplo son ilustrativos: los reales salen de Figma.
+- En un componente, las variaciones de layout que no son de un token (cambiar de columna a fila, ocultar una parte) van con media query: `@media (max-width: 767px)` para Mobile.
 
 ### Breakpoints y grilla
 
-- **Mobile** hasta 767 px y **Desktop** desde 768 px. `TODO` (diseño): confirmar si hay modos Tablet o Large y qué cambian.
-- `TODO` (diseño): ancho máximo del contenido (Arq es full width sin tope; Chint todavía no está definido).
-- `TODO` (diseño): grilla de cards (ancho mínimo de card y columnas por breakpoint).
+| Modo | Ancho de referencia en Figma | En código |
+| --- | --- | --- |
+| Mobile | 390 | `max-width: 767px` (y extremo bajo del `clamp()`) |
+| Tablet | 768 | `768–1023px`: interpolado por `clamp()` |
+| Desktop | 1440 | Base. Extremo alto del `clamp()` |
+| Large | 1920 | `min-width: 1920px` |
+| Wide | 2560 | `min-width: 2560px` |
 
-### Color de página y Dark local
+- Primitivos de breakpoint: sm 480 · md 768 · lg 1024 · xl 1440 · 2xl 1920 · 3xl 2560.
+- **Ancho máximo del contenido:** `layout/max-width` = 1792 px.
+- **Grilla de cards:** ancho mínimo `layout/card-min` (160 px en Mobile → 280 px en Desktop) y `layout/card-min-wide` (340 px). Columnas con `repeat(auto-fill, minmax(var(--chint-layout-card-min), 1fr))`.
+- Ancho de lectura: `layout/measure` (400 px, texto corto) y `layout/measure-wide` (520 px, párrafos).
 
-- El sitio es **claro**. No hay modo oscuro de página, ni switch, ni `prefers-color-scheme`.
+### Color de página y bloques oscuros
+
+- El sitio es **claro**. No hay modo oscuro de página, ni switch, ni `prefers-color-scheme`. Semantic · Color tiene un solo modo (Light).
 - **No hay cards oscuras.** Todas las cards van sobre fondo claro.
-- **Lo único oscuro es el footer** (Dark local). En código: `data-chint-theme="dark"` en un contenedor interno del Shadow DOM de `<chint-footer>`; el contenido por slot lo hereda. Quien arma la página no pone el atributo. `ChintElement` adopta en cada Shadow DOM la hoja con el bloque Dark de los tokens para que funcione adentro del componente.
+- **El footer y las bandas oscuras** usan los semánticos inversos del mismo modo Light: fondo `color/bg/inverse`, texto `color/text/inverse`, íconos `color/icon/inverse`. No hay bloque Dark ni atributo de tema.
 - Si en el futuro aparece otro bloque oscuro (por ejemplo un hero sobre foto), se documenta acá antes de construirlo.
 
 ---
 
 ## 3. Nivel 1 · Primitive
 
-Estos valores **no se usan en componentes**. Están acá para entender de dónde salen los semánticos.
+Estos valores **no se usan en componentes**. Están acá para entender de dónde salen los semánticos. Fuente: CHINT Brand VI Visual Identity Guidelines (3.2 y 3.4), según la página 00 Tokens.
 
-- **Color:** `TODO` (exportar de Figma): paleta de marca Chint, neutros y colores de estado (error, éxito, aviso).
-- **Espaciado:** `TODO` (exportar de Figma).
-- **Tipografía:** familia única **Futura BT**. Pesos y tamaños en §6.
-- **Radio y borde:** `TODO` (exportar de Figma).
+- **Color** (`color/*`): `white`, `black`; escalas de 50 a 950 de `brand` (CHINT Blue, 600 = #1e50e6), `indigo`, `light-blue` (700 = #1aa6e6) y `neutral` (900 = #333333, CHINT Black); `red` de 50 a 900 (CHINT Red, 500 = #ff0a50); estados `success`, `warning` y `error` (50, 100, 500, 600, 700); secundarios `secondary/green`, `lime`, `teal`, `mint`, `sage` y `mist`.
+- **Espaciado** (`space/*`): 0, 2, 3, 4, 5, 6, 8, 12, 14, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 128, 160.
+- **Radio** (`radius/*`): 0, 2, 4, 8, 12, 16, 24 y `full` (999).
+- **Borde** (`border/*`): 1 y 2.
+- **Tipografía** (`font/*`): tamaños 10, 12, 14, 16, 18, 20, 24, 32, 40, 48, 64; interlineados 14, 16, 24, 28, 32, 40, 44, 48, 56, 72; familia `sans`; pesos `regular` y `bold`.
+- **Breakpoint** (`breakpoint/*`): sm 480, md 768, lg 1024, xl 1440, 2xl 1920, 3xl 2560.
 
 ---
 
 ## 4. Semantic · Color
 
-`TODO`: completar las tablas al exportar las variables de Figma (token · Light · Footer Dark · Uso).
+Un solo modo (Light). Grupos: fondo `color/bg/*`, texto `color/text/*`, borde `color/border/*`, ícono `color/icon/*`.
 
 Cómo elegir un token:
 
-1. **¿Qué propiedad es?** Fondo → `color/surface/*`. Texto → `color/text/*`. Ícono → `color/icon/*`. Borde → `color/border/*`. Acción principal → `color/action/*`. Marca → `color/accent/*`. Modal o barra translúcida → `color/overlay/*`.
-2. **¿Qué jerarquía tiene?** primary para títulos, secondary para lectura, tertiary para lo secundario. Fondos: default, subtle, strong, inverse.
-3. **¿En qué estado está?** hover, pressed, selected, disabled, focus, error, success, warning.
+1. **¿Qué propiedad es?** Fondo → `color/bg/*`. Texto → `color/text/*`. Ícono → `color/icon/*`. Borde → `color/border/*`.
+2. **¿Qué jerarquía o rol tiene?** Texto: primary para títulos, secondary para lectura, tertiary para lo secundario. Fondos: page, subtle, muted, inverse. Marca: brand (CHINT Blue), accent (CHINT Light Blue), attention (CHINT Red, solo acentos puntuales).
+3. **¿En qué estado está?** `-hover`, `-pressed`, `highlight` (activo o seleccionado), `disabled`, `focus`, `error`, `success`, `warning`.
 
-Los grupos de arriba son la convención esperada; si las variables de Figma usan otros nombres, mandan las de Figma y se corrige esta lista.
+### Fondos
 
-### Superficies
+| Token | Primitivo | Uso |
+| --- | --- | --- |
+| `color/bg/page` | `white` #ffffff | Fondo principal de página, tarjetas y paneles. |
+| `color/bg/subtle` | `neutral/50` #f3f3f3 | Bandas de sección, bloques destacados y filas alternas. |
+| `color/bg/muted` | `neutral/100` #efefef | Inputs, chips y bloques secundarios. |
+| `color/bg/inverse` | `brand/950` #081029 | Footer y bandas oscuras. Siempre con text/inverse encima. |
+| `color/bg/brand` | `brand/600` #1e50e6 | CHINT Blue. Botón primario y bloques de marca. Con text/on-brand encima. |
+| `color/bg/brand-hover` | `brand/800` #17369a | Hover de bg/brand (botón primario). |
+| `color/bg/brand-pressed` | `brand/900` #18317a | Pressed de bg/brand (botón primario). |
+| `color/bg/brand-subtle` | `brand/50` #eef3fe | Fondo suave de marca: avisos informativos, tags. |
+| `color/bg/accent` | `light-blue/700` #1aa6e6 | CHINT Light Blue. Botones y bloques de acento. Con text/on-accent encima. |
+| `color/bg/accent-hover` | `light-blue/800` #1784ba | Hover de bg/accent. |
+| `color/bg/accent-subtle` | `light-blue/50` #eef9ff | Fondo suave celeste. |
+| `color/bg/highlight` | `indigo/100` #e9ebf9 | Ítem activo o seleccionado: menú, filtros, filas. |
+| `color/bg/indigo` | `indigo/600` #3d3ad9 | Franjas y barras decorativas. |
+| `color/bg/attention` | `red/500` #ff0a50 | CHINT Red. Solo badges y acentos puntuales, nunca fondos grandes. |
+| `color/bg/success-subtle` | `success/50` #ecfdf3 | Fondo de avisos de éxito. |
+| `color/bg/warning-subtle` | `warning/50` #fffaeb | Fondo de avisos de advertencia. |
+| `color/bg/error-subtle` | `error/50` #fef3f2 | Fondo de avisos de error. |
+| `color/bg/info-subtle` | `light-blue/100` #d7f0ff | Fondo de avisos informativos. |
 
-| Token | Light | Dark (footer) | Uso |
-| --- | --- | --- | --- |
-| `TODO` | | | |
+### Texto
 
-### Texto e íconos
-
-| Token | Light | Dark (footer) | Uso |
-| --- | --- | --- | --- |
-| `TODO` | | | |
+| Token | Primitivo | Uso |
+| --- | --- | --- |
+| `color/text/primary` | `neutral/900` #333333 | Títulos y texto principal (CHINT Black). |
+| `color/text/secondary` | `neutral/800` #505050 | Texto de apoyo y descripciones. |
+| `color/text/tertiary` | `neutral/700` #5a5a5a | Metadatos y placeholders. No para información importante. |
+| `color/text/disabled` | `neutral/400` #b4b4b4 | Elementos inactivos. No para texto que se tenga que leer. |
+| `color/text/inverse` | `white` #ffffff | Texto sobre bg/inverse. |
+| `color/text/brand` | `brand/600` #1e50e6 | Texto destacado en azul de marca. |
+| `color/text/link` | `brand/600` #1e50e6 | Links en texto corrido. |
+| `color/text/link-hover` | `brand/800` #17369a | Hover de links. |
+| `color/text/highlight` | `indigo/600` #3d3ad9 | Texto del ítem activo (con bg/highlight). |
+| `color/text/on-brand` | `white` #ffffff | Texto sobre bg/brand. |
+| `color/text/on-accent` | `neutral/900` #333333 | Texto sobre bg/accent (el blanco no da contraste). |
+| `color/text/attention` | `red/600` #e0003f | CHINT Red en texto: ofertas, etiquetas. Tono 600 por contraste. |
+| `color/text/success` | `success/700` #067647 | Mensajes de éxito. |
+| `color/text/warning` | `warning/700` #b54708 | Mensajes de advertencia. |
+| `color/text/error` | `error/700` #b42318 | Mensajes de error. |
 
 ### Bordes
 
-| Token | Light | Dark (footer) | Uso |
-| --- | --- | --- | --- |
-| `TODO` | | | |
+| Token | Primitivo | Uso |
+| --- | --- | --- |
+| `color/border/subtle` | `neutral/100` #efefef | Divisores suaves entre filas. |
+| `color/border/default` | `neutral/200` #e1e1e1 | Bordes de cards e inputs. |
+| `color/border/strong` | `neutral/300` #d2d2d2 | Bordes con más presencia: inputs en hover. |
+| `color/border/control` | `neutral/500` #919191 | Borde de controles de formulario (desplegables, chips, inputs). ≥3:1 sobre blanco (WCAG 1.4.11). |
+| `color/border/brand` | `brand/600` #1e50e6 | Botón secundario y elementos seleccionados. |
+| `color/border/focus` | `brand/500` #3463ec | Anillo de foco en todo elemento interactivo. |
+| `color/border/error` | `error/500` #f04438 | Inputs con error, siempre con mensaje en text/error. |
 
-### Acción, acento y overlay
+### Íconos
 
-| Token | Light | Dark (footer) | Uso |
-| --- | --- | --- | --- |
-| `TODO` | | | |
+| Token | Primitivo | Uso |
+| --- | --- | --- |
+| `color/icon/default` | `neutral/700` #5a5a5a | Íconos generales. |
+| `color/icon/muted` | `neutral/600` #6e6e6e | Íconos secundarios y decorativos. |
+| `color/icon/brand` | `brand/600` #1e50e6 | Íconos en azul de marca. |
+| `color/icon/highlight` | `indigo/600` #3d3ad9 | Ícono del ítem activo. |
+| `color/icon/inverse` | `white` #ffffff | Íconos sobre fondos oscuros. |
+| `color/icon/attention` | `red/500` #ff0a50 | Íconos de acento en CHINT Red. |
+
+- No hay token de scrim ni de overlay translúcido (`TODO`, ver §8 · Overlays).
 
 ---
 
-## 5. Semantic · Dimension (Desktop / Mobile)
+## 5. Semantic · Dimension
 
-`TODO`: completar al exportar las variables de Figma.
+Valores en px por modo (Mobile · Tablet · Desktop · Large · Wide). Cuando el valor cambia entre Mobile y Desktop, en código es un `clamp()` (§2).
 
-| Token | Desktop | Mobile | Uso |
-| --- | --- | --- | --- |
-| layout/gutter | `TODO` | `TODO` | Margen lateral de la página. Lo aplica la sección, no cada componente |
-| space/section/* | `TODO` | `TODO` | Solo entre bloques de página |
-| space/gap/* | `TODO` | `TODO` | Entre elementos |
-| space/padding/* | `TODO` | `TODO` | Padding interno |
-| icon/* | `TODO` | `TODO` | Tamaño de íconos (Lucide) |
+### Espaciado
+
+| Token | Mobile | Tablet | Desktop | Large | Wide | Uso |
+| --- | --- | --- | --- | --- | --- | --- |
+| `space/section/2xs` · `xs` · `sm` · `md` · `lg` · `xl` | 24 · 32 · 40 · 56 · 96 · 128 | = Desktop | 32 · 48 · 64 · 96 · 128 · 160 | = Desktop | = Desktop | Separación vertical entre secciones de página |
+| `space/section/padding-top` y `-bottom` | 24 | 48 | 64 | 80 | 128 | Padding vertical de la sección |
+| `space/gap/none` · `xs` · `sm` · `sm-md` · `md` · `md-lg` | 0 · 4 · 8 · 12 · 16 · 20 | igual | igual | igual | igual | Distancia entre elementos |
+| `space/gap/lg` · `xl` · `xl-2xl` · `2xl` · `3xl` · `4xl` · `5xl` · `6xl` | 20 · 24 · 32 · 40 · 48 · 56 · 64 · 96 | = Desktop | 24 · 32 · 40 · 48 · 64 · 80 · 96 · 128 | = Desktop | = Desktop | Distancia entre elementos |
+| `space/padding/none` · `2xs` · `xs` · `sm` · `sm-md` · `md` · `md-lg` | 0 · 3 · 4 · 8 · 12 · 16 · 20 | igual | igual | igual | igual | Relleno interno |
+| `space/padding/lg` · `xl` · `xl-2xl` · `2xl` · `3xl` · `4xl` · `5xl` · `6xl` | 20 · 24 · 32 · 32 · 48 · 56 · 64 · 96 | = Desktop | 24 · 32 · 40 · 48 · 64 · 80 · 96 · 128 | = Desktop | = Desktop | Relleno interno |
 
 - **gap** es la distancia *entre* elementos; **padding**, el aire *dentro* de un bloque; **section**, la distancia *entre* bloques de página.
-- `TODO` (diseño): sombras y radios (en Arq no hay sombras y las esquinas son rectas; confirmar para Chint).
+- `TODO` (diseño): la descripción de `space/section/padding-top` y `-bottom` en Figma pide `clamp(5rem, 9vw, 9rem)` y `clamp(3rem, 7vw, 7.5rem)`, que no coinciden con los valores por modo (Mobile 24 px vs. mínimo 80 px). En código se usa el `clamp()` calculado desde los valores de Figma. Corregir la descripción o los valores.
+
+### Layout
+
+| Token | Mobile | Tablet | Desktop | Large | Wide | Uso |
+| --- | --- | --- | --- | --- | --- | --- |
+| `layout/gutter` | 20 | 32 | 40 | 64 | 64 | Margen lateral de la página. Lo aplica la sección, no cada componente |
+| `layout/max-width` | 1792 | | | | | Ancho máximo del contenido |
+| `layout/measure` · `measure-wide` | 400 · 520 | | | | | Ancho máximo de texto corto · de párrafos |
+| `layout/card-min` | 160 | 280 | 280 | 280 | 280 | Ancho mínimo de card en grillas |
+| `layout/card-min-wide` | 340 | | | | | Ancho mínimo de card ancha |
+| `layout/navbar-height` | 56 | | | | | Alto del header |
+| `layout/viewport` | 390 | 768 | 1440 | 1920 | 2560 | Ancho de referencia del modo (solo informativo) |
+
+### Radio y borde
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `radius/none` | 0 | Sin redondeo. Bloques a sangre: header, franjas y fondos de sección. |
+| `radius/2xs` | 2 | Detalles mínimos: indicadores, barras de selección, marcas finas. |
+| `radius/xs` | 4 | Elementos ≤ 20 px de alto: tags, badges, checkbox. |
+| `radius/sm` | 8 | Elementos ~32 px (botón volver, chips) e imágenes dentro de una card (xl − padding). |
+| `radius/md` | 12 | Elementos de 40–50 px: botones, buscador, inputs, botón de ícono, ítems de menú de 40–48 px. |
+| `radius/lg` | 16 | Elementos de 56–64 px: filas de lista e ítems de menú mobile. |
+| `radius/xl` | 24 | Contenedores ≥ 80 px: cards, tarjetas, paneles. Tope de la escala. |
+| `radius/full` | 999 | Círculo o pastilla completa: redes sociales, avatares, íconos circulares. |
+| `border/default` | 1 | Grosor de bordes y divisores. |
+| `border/focus` | 1 | Grosor del anillo de foco. |
+| `border/strong` | 2 | Elemento seleccionado. |
+
+### Íconos
+
+| Token | Tamaño | Trazo | Uso |
+| --- | --- | --- | --- |
+| `icon/sm` | 16 | 1.5 | Chevrons de listas y menús, links, íconos junto a texto de 14–16 px, botones sm |
+| `icon/md` | 20 | 1.75 | Íconos de button lg, ítems con texto de 20 px, redes sociales |
+| `icon/lg` | 24 | 2 | button/icon md y lg (buscar, cerrar, menú) |
+| `icon/xl` | 24 | `TODO` | Tamaño de ícono xl (hoy igual que lg) |
+| `icon/2xl` | 32 | `TODO` | Tamaño de ícono 2xl |
+
+- El grosor de trazo no es variable: sale de la descripción de cada token y se aplica en `src/base/icons.js`. `TODO` (diseño): trazo de `icon/xl` y `icon/2xl`.
+
+### Elevación (estilos de efecto)
+
+| Estilo | CSS | Uso |
+| --- | --- | --- |
+| `elevation/card` | `--chint-elevation-card` | Sombra muy suave para cards; siempre combinar con borde `color/border/subtle` 1 px. |
+| `elevation/overlay` | `--chint-elevation-overlay` | Menús y paneles que se abren encima. `TODO` (diseño): descripción en Figma. |
 
 ### Proporciones de imagen
 
@@ -192,31 +306,31 @@ Los ratios no son variables: en código se aplican con `aspect-ratio`. `TODO` (d
 
 Familia única: **Futura BT** (Bitstream). Sin otra familia en el sitio.
 
-- Pesos disponibles: **Light, Book y Bold** (archivos en `fonts/`, fuera del repo). No se usa otro peso sin sumar antes su archivo.
+- Pesos disponibles: **Light (300), Book (400) y Bold (700)** (archivos en `fonts/`, fuera del repo). No se usa otro peso sin sumar antes su archivo. Hoy ningún estilo usa Light.
 - Licencia web confirmada por el equipo.
-- `TODO` (diseño): qué peso usa cada rol (columna Peso de la tabla).
-- `TODO` (diseño): fuente de respaldo mientras carga (fallback stack).
+- En código, `--chint-font-family-sans` = `"Futura BT", sans-serif`. `TODO` (diseño): en Figma la variable `font/family/sans` todavía dice **Inter** y los estilos están en Inter; el código la pisa (`tokens/overrides.json`). Falta también definir la fuente de respaldo mientras carga (hoy `sans-serif` genérico).
+- Pesos: Figma guarda el nombre del estilo. **Regular → Book (400)**, **Bold → 700**.
 
-La tabla de abajo es la **escala provisoria heredada de Macroled Arq** (tamaño/interlineado en px), pensada para Inter. Futura tiene otras proporciones: **mandan los estilos `role/*` de Figma**. Al exportarlos se reemplaza la tabla y se sacan los roles que Chint no use.
+Estilos de texto de Figma (tamaño/interlineado en px). En código son clases `.role-*` en `src/styles/roles.css`. Los tamaños que cambian entre Mobile y Desktop son fluidos con `clamp()`; los de Wide son un escalón desde 2560 px.
 
-| Estilo | Peso | Desktop | Mobile |
-| --- | --- | --- | --- |
-| role/display-lg | `TODO` | 80/100 | 48/56 |
-| role/display | `TODO` | 64/72 | 40/44 |
-| role/display-sm | `TODO` | 48/56 | 32/40 |
-| role/heading-1 | `TODO` | 40/48 | 32/40 |
-| role/heading-2 | `TODO` | 32/40 | 24/32 |
-| role/heading-3 | `TODO` | 24/32 | 20/28 |
-| role/body-xl | `TODO` | 20/28 | 16/24 |
-| role/body-lg | `TODO` | 16/24 | 16/24 |
-| role/body | `TODO` | 16/24 | 16/24 |
-| role/body-compact | `TODO` | 14/24 | 14/24 |
-| role/body-sm | `TODO` | 12/16 | 12/16 |
-| role/label-lg | `TODO` | 14/16 | 14/16 |
-| role/label | `TODO` | 12/16 | 12/16 |
-| role/label-sm | `TODO` | 10/14 | 10/14 |
-| role/caption | `TODO` | 12/14 | 12/14 |
+| Estilo | Peso | Mobile | Desktop | Wide |
+| --- | --- | --- | --- | --- |
+| role/display | Bold | 40/44 | 64/72 | 64/72 |
+| role/display-sm | Bold | 32/40 | 48/56 | 48/56 |
+| role/heading-1 | Bold | 32/40 | 40/48 | 40/48 |
+| role/heading-2 | Bold | 24/32 | 32/40 | 32/40 |
+| role/heading-3 | Bold | 20/28 | 24/32 | 24/32 |
+| role/body-xl · body-xl-strong | Book · Bold | 16/24 | 20/28 | 20/28 |
+| role/body-lg · body-lg-strong | Book · Bold | 16/24 | 18/28 | 20/28 |
+| role/body · body-strong | Book · Bold | 16/24 | 16/24 | 18/28 |
+| role/body-sm · body-sm-strong | Book · Bold | 14/24 | 14/24 | 18/28 |
+| role/label-lg · label-lg-strong | Book · Bold | 14/16 | 14/16 | 18/24 |
+| role/label · label-strong | Book · Bold | 12/16 | 12/16 | 18/24 |
+| role/label-sm | Book | 12/16 | 12/16 | 18/24 |
 
+- Mínimo 12 px en Desktop y Mobile (`type/label-sm`, antes 10 px).
+- `TODO` (diseño): la página 00 Tokens muestra roles que no existen como estilos de texto (por ejemplo `role/heading-1-bold`, `role/heading-3-light`, `role/body-medium`, `role/caption`). En código solo existen los 18 de la tabla.
+- `TODO` (diseño): `role/label-lg-strong` toma el peso de `type/body-lg/weight-strong` en lugar de `type/label-lg/weight-strong` (mismo valor hoy).
 - No crear estilos por estado. **No cambiar el peso en hover**: hace saltar el layout.
 - Si un diseño tiene un tamaño fuera de la escala, se normaliza al rol más cercano.
 - Mayúsculas de interfaz: el dato va en caja normal y la mayúscula la pone el estilo (`text-transform`). Los textos que vienen de la base se muestran como llegan.
@@ -248,7 +362,7 @@ La tabla de abajo es la **escala provisoria heredada de Macroled Arq** (tamaño/
 | Checked | Checkbox o switch encendido | `[aria-checked="true"]` / `:checked` |
 | Loading | Envío o carga en curso | `[aria-busy="true"]` |
 
-**Foco:** anillo separado del componente (`outline` + `outline-offset: 2px`), nunca cambia el tamaño. Solo se dibuja con navegación por teclado (regla global en `src/base/input-modality.js`).
+**Foco:** anillo separado del componente (`outline` de `--chint-border-focus` en `--chint-color-border-focus` + `outline-offset: 2px`), nunca cambia el tamaño. Solo se dibuja con navegación por teclado (regla global en `src/base/input-modality.js`).
 
 ---
 
@@ -274,7 +388,7 @@ En Figma, **todo en inglés**: nombre del componente, propiedades, valores y cap
 
 ### Fichas
 
-`TODO`: completar a medida que los componentes estén "Ready for dev" en Figma (Componente · Variantes / propiedades · Tokens y notas).
+Se completan a medida que los componentes se construyen (Componente · Variantes / propiedades · Tokens y notas). El detalle de cada uno está en su README y en `docs/components.md`.
 
 | Componente | Variantes / propiedades | Tokens y notas |
 | --- | --- | --- |
@@ -304,14 +418,15 @@ En Figma, **todo en inglés**: nombre del componente, propiedades, valores y cap
 
 ### Overlays
 
-- Fondo de scrim (`TODO` token) detrás de lo que se abre encima.
-- Modal de descargas: `TODO` (diseño) posición y tamaño en Desktop y Mobile.
+- Sombra: `elevation/overlay`.
+- Fondo de scrim: `TODO` (token), detrás de lo que se abre encima.
+- Modal de descargas: `TODO` (diseño) posición y tamaño en Desktop y Mobile (set `modal/product-downloads`, Anexo A).
 
 ---
 
 ## 9. Accesibilidad
 
-- Contraste mínimo AA: 4.5 para texto normal y 3 para texto grande. Revisar en especial el texto sobre el color de marca y en el footer oscuro.
+- Contraste mínimo AA: 4.5 para texto normal y 3 para texto grande. Revisar en especial el texto sobre el color de marca y sobre `color/bg/inverse`. Sobre `color/bg/accent` va `color/text/on-accent` (oscuro): el blanco no da contraste.
 - Foco visible en todo elemento interactivo. Área táctil mínima 24 × 24 px.
 - Inputs con `<label>` siempre (con `aria-label` si no se muestra); error con `aria-invalid` y mensaje.
 - Desplegables con `aria-expanded`; tabs con `role="tablist"`, `role="tab"` y `aria-selected`.
@@ -322,14 +437,14 @@ En Figma, **todo en inglés**: nombre del componente, propiedades, valores y cap
 
 ## 10. Hacer / Evitar
 
-- **Hacer:** construir siempre desde un nodo de Figma; usar solo Semantic; reutilizar un componente antes de crear uno; revisar en Desktop y Mobile; leer el diseño desde Figma por MCP; usar slots.
+- **Hacer:** construir siempre desde un nodo de Figma; usar solo Semantic; reutilizar un componente antes de crear uno; revisar en Desktop y Mobile; leer el diseño desde Figma por MCP; usar slots; preferir valores fluidos (`clamp()`) a escalones.
 - **Evitar:** construir algo que no está en Figma; hex, px o rem a mano; Primitives en componentes; cards oscuras; modo oscuro de página; otra familia tipográfica que no sea Futura BT; cambiar el peso en hover; que el foco cambie el tamaño; inventar tokens, estados o campos de datos; spanglish en nombres de Figma o de código; la palabra «despiece».
 
 ---
 
 ## 11. Cómo agregar algo nuevo
 
-1. **Token semántico:** se propone al equipo → se crea en Semantic de Figma con descripción y nombre CSS → export → `npm run tokens:import` → `npm run tokens` → se documenta acá.
+1. **Token semántico:** se propone al equipo → se crea en Semantic de Figma con descripción → export por MCP a `tokens/figma/` → `npm run tokens:import` → `npm run tokens` → se documenta acá.
 2. **Componente:** primero se revisa si uno existente lo cubre con una variante o propiedad. Si no: se diseña en Componentes de Figma con todos sus estados, enlazado a Semantic → se suma al Anexo A con su node id → la IA lo construye desde ese nodo y lo suma a `demo/index.html`.
 3. **Si algo no está definido:** no se inventa. `TODO`, se suma a §12 y se avisa al equipo.
 
@@ -337,24 +452,66 @@ En Figma, **todo en inglés**: nombre del componente, propiedades, valores y cap
 
 ## 12. Pendientes conocidos
 
-- Node ids de cada página del Figma y confirmar si componentes y pantallas finales están en el archivo «Wireframes - CHINT» o en otro.
-- Tokens: crear/exportar Primitive y Semantic (color, dimension, type) y completar §3–§5.
-- Futura BT: peso por rol, fallback y escala `role/*` definitiva (§6).
+- Crear la página Plan del proyecto en Figma (copia de este archivo, AGENTS.md y CLAUDE.md).
+- Confirmar qué páginas de pantallas están finales y cuáles son wireframe.
+- Figma: cambiar `font/family/sans` de Inter a Futura BT, pasar los estilos `role/*` a Futura y definir el fallback (§6).
+- Figma: alinear el code syntax de las variables (prefijo y los tres nombres distintos, §2).
+- Figma: descripción de `space/section/padding-top/bottom` contradice sus valores (§5).
+- Figma: roles de la página 00 Tokens que no existen como estilos; peso de `role/label-lg-strong` (§6).
+- Trazo de `icon/xl` y `icon/2xl`; descripción de `elevation/overlay`.
 - Tokens de movimiento.
-- Breakpoints extra, ancho máximo y grilla de cards (§2).
-- Radios y sombras.
+- Token de scrim para overlays.
+- Ratios de imagen.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios y descargas). Mientras tanto, CSV → `demo/fixtures/`.
 - Configurar el webhook de n8n del formulario de contacto.
 - Qué pasa cuando los accesorios o relacionados superan 3 filas.
 - Contenido y agrupación del modal de descargas.
-- Grosor de trazo de los íconos Lucide.
 
 ---
 
 ## Anexo A. Inventario de componentes
 
-Link a cada set en Figma (`node-id`). Base: `https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=`
+Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=` + nodo (con guion en lugar de dos puntos). Las propiedades se completan al construir cada uno; mientras tanto, mandan las del set en Figma.
 
-| Componente | Nodo | Propiedades |
-| --- | --- | --- |
-| `TODO` | | |
+| Componente | Nodo | Sección | Propiedades |
+| --- | --- | --- | --- |
+| Íconos (Navigation, Actions, Contact and social, Other) | `953:537` · `953:538` · `953:539` · `953:540` | 1 · Fundamentos | |
+| accent | `421:2476` | 1 · Fundamentos | |
+| navbar | `395:147` | 2 · Navegación | |
+| logo | `836:217` | 2 · Navegación | |
+| menu/primary | `804:1284` | 2 · Navegación | |
+| menu/family | `682:628` | 2 · Navegación | |
+| footer | `414:1837` | 2 · Navegación | |
+| tab · tab/list | `520:124` · `1178:15242` | 2 · Navegación | |
+| breadcrumbs | `859:756` | 2 · Navegación | |
+| pagination/item · pagination | `1119:3502` · `1119:3503` | 2 · Navegación | Type (Prev · Next · Page · Ellipsis), State (Default · Hover · Focus · Disabled · Current) |
+| button | `414:908` | 3 · Acciones | |
+| button/icon | `841:333` | 3 · Acciones | |
+| search/bar · search/suggestion · search · search/results · search/results-heading | `812:3133` · `885:479` · `904:26954` · `1108:3345` · `1178:15256` | 3 · Acciones | |
+| field/dropdown · dropdown/option · dropdown/menu | `1154:3601` · `1083:3365` · `1083:3366` | 4 · Controles y formularios | |
+| chip/filter | `453:117` | 4 · Controles y formularios | |
+| control/view-switcher | `446:2644` | 4 · Controles y formularios | |
+| control/checkbox · control/radio | `1174:3360` · `1174:3365` | 4 · Controles y formularios | |
+| filter/option · filter/group-header · filter/group · filter/panel-header · filter/panel · filter/drawer | `1174:3436` · `1174:3445` · `1174:3446` · `1174:3471` · `1294:12682` · `1295:4108` | 4 · Controles y formularios | |
+| variant/option · variant/selector · variant/table-row | `1192:3404` · `1192:3409` · `1192:4151` | 4 · Controles y formularios | |
+| product/spec-row · product/table-header · product/spec-group | `520:139` · `757:149` · `1211:11521` | 5 · Contenido y datos | |
+| product/related-row · product/see-more · product/group-header | `757:114` · `761:173` · `1328:4658` | 5 · Contenido y datos | |
+| product/compatibility-link · list/check-item | `761:118` · `761:177` | 5 · Contenido y datos | |
+| document/row | `1315:23949` | 5 · Contenido y datos | |
+| tag/feature | `414:913` | 5 · Contenido y datos | |
+| section/heading · section/header | `642:16384` · `573:1114` | 5 · Contenido y datos | |
+| faq/item | `573:1133` | 5 · Contenido y datos | |
+| text/eyebrow | `860:296` | 5 · Contenido y datos | |
+| stat/item | `860:309` | 5 · Contenido y datos | |
+| badge/certification | `860:313` | 5 · Contenido y datos | |
+| card/category | `573:1124` | 6 · Cards y bloques | |
+| card/product | `1291:14651` | 6 · Cards y bloques | |
+| card/family · card/family-tile | `625:3121` · `1302:4156` | 6 · Cards y bloques | card/family-tile: Size (Small · Large), State (Default · Hover) |
+| card/post | `573:1129` | 6 · Cards y bloques | |
+| card/download | `951:736` | 6 · Cards y bloques | |
+| card/blog-post · card/blog-article | `861:338` · `1246:3622` | 6 · Cards y bloques | card/blog-article: Type (Video · Article), Size (Default · Featured) |
+| carousel/arrow · carousel/dot | `761:170` · `1315:18480` | 7 · Media | |
+| tooltip | `520:119` | 8 · Overlays | |
+| modal/product-downloads | `1279:5586` | 8 · Overlays | |
+| product/summary · section/related-products · product/related-group | `1315:4993` · `1311:14102` · `1265:3484` | 9 · Ficha de producto | Size (Desktop · Desktop XL · Tablet · Mobile) |
+| article/step · callout/info · product/mini-card · cta/advisor · article/toc-item | `1246:3629` · `1246:3638` · `1246:3645` · `1246:3654` · `1246:3663` | Componentes — Blog | article/toc-item: State (Active · Default) |
