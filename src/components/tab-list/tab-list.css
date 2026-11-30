@@ -1,0 +1,28 @@
+/* <chint-tab-list> · Figma: tab/list (1178:15242). Solo tokens semánticos.
+   Línea inferior de 1 px (border/default) bajo las pestañas; la línea de la activa (2 px) se dibuja encima.
+   Lo que no entra se desplaza en horizontal. El scroller tiene un margen extra (que se compensa) para que
+   el anillo de foco de las pestañas no quede recortado. */
+:host {
+  display: block;
+  min-inline-size: 0; /* que se pueda achicar dentro de grillas y flex: lo que no entra se desplaza adentro */
+  --_ring: calc(var(--chint-border-focus) + 2px);
+}
+
+.scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  padding: var(--_ring);
+  margin: calc(var(--_ring) * -1);
+}
+.scroller::-webkit-scrollbar { display: none; }
+
+.track {
+  display: flex;
+  /* TODO (diseño): gap de 32 enlazado al primitivo space/32; se usa space/gap/xl (32 en Desktop, fluido hasta 24 en Mobile). */
+  gap: var(--chint-space-gap-xl);
+  inline-size: max-content;
+  min-inline-size: 100%;
+  background: var(--chint-color-bg-page);
+  box-shadow: inset 0 calc(var(--chint-border-default) * -1) 0 var(--chint-color-border-default);
+}
