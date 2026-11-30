@@ -74,6 +74,20 @@ document.querySelector('#demo-submit').addEventListener('click', () => form.requ
 document.querySelector('#demo-reset').addEventListener('click', () => { form.reset(); showForm(); });
 showForm();
 
+// Pestañas: muestra la activa
+const tablist = document.querySelector('#demo-tablist');
+const tabOut = document.querySelector('#demo-tab-out');
+const showTab = () => { tabOut.textContent = tablist.selected?.firstChild.textContent.trim() ?? '—'; };
+tablist.addEventListener('change', showTab);
+showTab();
+// Carrusel de ejemplo: flechas y puntos mueven la página activa
+const dots = [...document.querySelectorAll('#demo-carousel chint-carousel-dot')];
+const go = (i) => dots.forEach((d, j) => d.toggleAttribute('active', j === (i + dots.length) % dots.length));
+const activeDot = () => dots.findIndex((d) => d.hasAttribute('active'));
+dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+document.querySelector('#arr-prev').addEventListener('click', () => go(activeDot() - 1));
+document.querySelector('#arr-next').addEventListener('click', () => go(activeDot() + 1));
+
 // Color
 const swatches = document.querySelector('[data-demo-swatches]');
 for (const { path, token } of leaves(semantic.color, ['color'])) {

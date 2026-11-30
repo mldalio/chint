@@ -135,6 +135,69 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-nav">
+    <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item</h2>
+    <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502.</p>
+    <div class="demo-row" id="demo-carousel">
+      <chint-carousel-arrow id="arr-prev" direction="previous"></chint-carousel-arrow>
+      <chint-carousel-dot id="dot1" aria-label="Página 1"></chint-carousel-dot>
+      <chint-carousel-dot id="dot2" aria-label="Página 2" active></chint-carousel-dot>
+      <chint-carousel-dot id="dot3" aria-label="Página 3"></chint-carousel-dot>
+      <chint-carousel-arrow id="arr-next" direction="next"></chint-carousel-arrow>
+    </div>
+    <nav aria-label="Paginación" class="demo-row" id="demo-pagination">
+      <chint-pagination-item id="pg-prev" type="prev" show-label disabled></chint-pagination-item>
+      <chint-pagination-item id="pg-1" type="page" href="#demo-nav" current>1</chint-pagination-item>
+      <chint-pagination-item id="pg-2" type="page" href="#demo-nav">2</chint-pagination-item>
+      <chint-pagination-item type="page" href="#demo-nav">3</chint-pagination-item>
+      <chint-pagination-item type="ellipsis"></chint-pagination-item>
+      <chint-pagination-item type="page" href="#demo-nav">12</chint-pagination-item>
+      <chint-pagination-item id="pg-next" type="next" href="#demo-nav" show-label></chint-pagination-item>
+    </nav>
+    <nav aria-label="Paginación (mobile, sin texto)" class="demo-row">
+      <chint-pagination-item type="prev"></chint-pagination-item>
+      <chint-pagination-item type="page" current>1</chint-pagination-item>
+      <chint-pagination-item type="page">2</chint-pagination-item>
+      <chint-pagination-item type="next"></chint-pagination-item>
+    </nav>
+  </section>
+
+  <section class="demo-section" aria-labelledby="demo-tabs">
+    <h2 id="demo-tabs" class="role-heading-3">tab · tab/list · tooltip</h2>
+    <p class="role-body-sm demo-muted">Figma 520:124 · 1178:15242 · 520:119. Pestañas: clic, flechas, Inicio y Fin. Tooltip: hover o foco (mouse), toque (táctil), Esc.</p>
+    <chint-tab-list id="demo-tablist" aria-label="Resultados">
+      <chint-tab slot="tabs" size="lg" active show-count>Productos <span slot="count">(128)</span></chint-tab>
+      <chint-tab slot="tabs" size="lg" show-count>Relacionados <span slot="count">(12)</span></chint-tab>
+      <chint-tab slot="tabs" size="lg">Descargas</chint-tab>
+      <chint-tab slot="tabs" size="lg">Blog</chint-tab>
+    </chint-tab-list>
+    <chint-tab-list aria-label="Ficha (md)">
+      <chint-tab slot="tabs" size="md" active>Especificaciones</chint-tab>
+      <chint-tab slot="tabs" size="md">Accesorios</chint-tab>
+      <chint-tab slot="tabs" size="md">Descargas</chint-tab>
+    </chint-tab-list>
+    <chint-tab-list aria-label="Mobile (sm)">
+      <chint-tab slot="tabs" active>Especificaciones</chint-tab>
+      <chint-tab slot="tabs">Accesorios</chint-tab>
+      <chint-tab slot="tabs">Descargas</chint-tab>
+      <chint-tab slot="tabs">Certificaciones</chint-tab>
+      <chint-tab slot="tabs">Preguntas frecuentes</chint-tab>
+    </chint-tab-list>
+    <p class="role-body-sm demo-muted">Pestaña activa: <span id="demo-tab-out"></span></p>
+    <div class="demo-row">
+      <span class="role-body">Poder de corte</span>
+      <chint-tooltip id="demo-tooltip">
+        <span slot="title">Poder de corte (Icn)</span>
+        Corriente máxima de cortocircuito que el interruptor puede cortar sin dañarse.
+      </chint-tooltip>
+      <span class="role-body">Curva de disparo</span>
+      <chint-tooltip position="bottom">
+        <span slot="title">Curva C</span>
+        Para cargas con picos de arranque moderados: iluminación, tomas, motores chicos.
+      </chint-tooltip>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-color">
     <h2 id="demo-color" class="role-heading-3">Semantic · Color</h2>
     <div class="demo-swatches" data-demo-swatches></div>

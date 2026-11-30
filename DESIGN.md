@@ -420,6 +420,12 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-control-checkbox>` | `checked`, `disabled`, `name`, `value` | 16 × 16; `bg/brand` tildado. Form-associated (`src/base/form-control.js`) |
 | `<chint-control-radio>` | `checked`, `disabled`, `name`, `value` | 16 × 16; anillo `border/brand`. Grupo por `name`, flechas. Form-associated |
 | `<chint-chip-filter>` | `selected`, `disabled`, `size`, `show-count` (slot `count`), `show-close` | `bg/page` → `bg/brand-subtle` seleccionado, `radius/full`. Alto 34. Toggle con `aria-pressed` |
+| `<chint-carousel-dot>` | `active`, `aria-label` | 8 × 8 `border/default`; activo 24 × 8 `border/brand`. Área táctil de 24 |
+| `<chint-carousel-arrow>` | `direction` (previous · next) | 44 × 44, `bg/brand-subtle`, ícono `icon/md`. aria-label «Anterior» / «Siguiente» |
+| `<chint-pagination-item>` | `type` (prev · next · page · ellipsis), `current`, `show-label`, `disabled`, `href` | Alto 40, `radius/xs`; Current `bg/brand` |
+| `<chint-tab>` | `size` (sm · md · lg), `active`, `show-count` (slot `count`), `disabled` | Línea inferior `border/brand` de 2 px. Rol tab. Va dentro de `<chint-tab-list>` |
+| `<chint-tab-list>` | slot `tabs` | Rol tablist, flechas, Inicio y Fin; desplazamiento horizontal. Evento `change` |
+| `<chint-tooltip>` | `position` (auto · top · bottom), slot `title` | Burbuja `bg/inverse` en el top layer; disparador `icon/info` (Active relleno) |
 
 ### Accesorios
 
@@ -438,7 +444,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 ### Reutilización
 
 - **Botones:** un solo button con Type. El ícono usa el color del texto (`currentColor`).
-- **Íconos:** Lucide, desde `src/base/icons.js`, trazo en `currentColor` (AGENTS.md · Íconos). Están todos los de la página 00 Componentes salvo los «Suggested» (se suman cuando un componente los usa) y los logos de redes.
+- **Íconos:** Lucide, desde `src/base/icons.js`, trazo en `currentColor` (AGENTS.md · Íconos). Están todos los de la página 00 Componentes salvo los «Suggested» (se suman cuando un componente los usa) y los logos de redes. Los íconos propios que no existen en Lucide (por ahora `info-filled`, el estado Active de `icon/info`) se exportan como SVG de Figma y se dibujan con relleno.
 - **Botón o link:** `src/base/action-element.js` arma el elemento interno de button y button/icon: `<a>` si hay `href`, `<button>` si no.
 - **Cards:** todas claras. Toman el ancho de su columna (FILL); no se pisa el tamaño en la instancia.
 - **Desplegables:** un solo disclosure base en código.
@@ -494,6 +500,10 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Logos de redes (`icon/social/*`): no son de Lucide; hacen falta los SVG propios para `src/base/icons.js`.
 - chip/filter: colores en hex sin enlazar en Selected, Selected hover, Focus y Disabled; borde de Hover en el primitivo `neutral/700`; sin semántico para brand/100; Size sm igual a md; radio 999 sin enlazar.
 - control/checkbox y control/radio: bordes de 1,5 px y anillo de 5 px sin token; área táctil de 16 px.
+- pagination/item: padding, gap y radio enlazados a primitivos; texto sin estilo `role/*`; Focus de 2 px pegado.
+- tab: padding de 14 y gap de 6 sin semánticos; Active 2 px más alto que Default. tab/list: gap en el primitivo `space/32`.
+- tooltip: padding, radio, flecha y offset sin enlazar; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
+- carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.
 - Ratios de imagen.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios y descargas). Mientras tanto, CSV → `demo/fixtures/`.
@@ -516,9 +526,9 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | menu/primary | `804:1284` | 2 · Navegación | |
 | menu/family | `682:628` | 2 · Navegación | |
 | footer | `414:1837` | 2 · Navegación | |
-| tab · tab/list | `520:124` · `1178:15242` | 2 · Navegación | |
+| tab · tab/list | `520:124` · `1178:15242` | 2 · Navegación | tab: Size (md · sm · lg), State (Default · Active), Label, Count, Show count · tab/list: slot Tabs · **construidos** (`<chint-tab>`, `<chint-tab-list>`) |
 | breadcrumbs | `859:756` | 2 · Navegación | |
-| pagination/item · pagination | `1119:3502` · `1119:3503` | 2 · Navegación | Type (Prev · Next · Page · Ellipsis), State (Default · Hover · Focus · Disabled · Current) |
+| pagination/item · pagination | `1119:3502` · `1119:3503` | 2 · Navegación | Type (Prev · Next · Page · Ellipsis), State (Default · Hover · Focus · Disabled · Current), Number, Show label · pagination/item **construido** (`<chint-pagination-item>`) |
 | button | `414:908` | 3 · Acciones | Type (Primary · Secondary · Tertiary), Tone (Default · On dark), Size (sm · md · lg), State (Default · Hover · Pressed · Focus · Disabled), Label, Show text, Show left icon, Left icon, Show right icon, Right icon · **construido** (`<chint-button>`) |
 | button/icon | `841:333` | 3 · Acciones | Size (sm · md · lg), Type (Primary · Secondary · Tertiary), State (Default · Hover · Focus · Pressed · Disabled), Icon (swap) · **construido** (`<chint-button-icon>`) |
 | search/bar · search/suggestion · search · search/results · search/results-heading | `812:3133` · `885:479` · `904:26954` · `1108:3345` · `1178:15256` | 3 · Acciones | |
@@ -544,8 +554,8 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | card/post | `573:1129` | 6 · Cards y bloques | |
 | card/download | `951:736` | 6 · Cards y bloques | |
 | card/blog-post · card/blog-article | `861:338` · `1246:3622` | 6 · Cards y bloques | card/blog-article: Type (Video · Article), Size (Default · Featured) |
-| carousel/arrow · carousel/dot | `761:170` · `1315:18480` | 7 · Media | |
-| tooltip | `520:119` | 8 · Overlays | |
+| carousel/arrow · carousel/dot | `761:170` · `1315:18480` | 7 · Media | Direction (Previous · Next) · State (Active · Inactive) · **construidos** (`<chint-carousel-arrow>`, `<chint-carousel-dot>`) |
+| tooltip | `520:119` | 8 · Overlays | Position (Top · Bottom), Title, Text · **construido** (`<chint-tooltip>`, con el disparador icon/info) |
 | modal/product-downloads | `1279:5586` | 8 · Overlays | |
 | product/summary · section/related-products · product/related-group | `1315:4993` · `1311:14102` · `1265:3484` | 9 · Ficha de producto | Size (Desktop · Desktop XL · Tablet · Mobile) |
 | article/step · callout/info · product/mini-card · cta/advisor · article/toc-item | `1246:3629` · `1246:3638` · `1246:3645` · `1246:3654` · `1246:3663` | Componentes — Blog | article/toc-item: State (Active · Default) |

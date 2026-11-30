@@ -12,6 +12,12 @@
 | control/checkbox | [`1174:3360`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3360) | [`doc/control-checkbox · 1358:3808`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1358-3808) | [`<chint-control-checkbox>`](../src/components/control-checkbox/README.md) | Construido · 2026-11-30 |
 | control/radio | [`1174:3365`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3365) | [`doc/control-radio · 1358:3863`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1358-3863) | [`<chint-control-radio>`](../src/components/control-radio/README.md) | Construido · 2026-11-30 |
 | chip/filter | [`453:117`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=453-117) | [`doc/chip-filter · 1358:3912`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1358-3912) | [`<chint-chip-filter>`](../src/components/chip-filter/README.md) | Construido · 2026-11-30 |
+| carousel/dot | [`1315:18480`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1315-18480) | [`doc/carousel-dot · 1369:3770`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3770) | [`<chint-carousel-dot>`](../src/components/carousel-dot/README.md) | Construido · 2026-11-30 |
+| carousel/arrow | [`761:170`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-170) | [`doc/carousel-arrow · 1369:3813`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3813) | [`<chint-carousel-arrow>`](../src/components/carousel-arrow/README.md) | Construido · 2026-11-30 |
+| pagination/item | [`1119:3502`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3502) | [`doc/pagination-item · 1369:3864`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3864) | [`<chint-pagination-item>`](../src/components/pagination-item/README.md) | Construido · 2026-11-30 |
+| tab | [`520:124`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=520-124) | [`doc/tab · 1369:3947`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3947) | [`<chint-tab>`](../src/components/tab/README.md) | Construido · 2026-11-30 |
+| tab/list | [`1178:15242`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1178-15242) | [`doc/tab-list · 1369:4008`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-4008) | [`<chint-tab-list>`](../src/components/tab-list/README.md) | Construido · 2026-11-30 |
+| tooltip | [`520:119`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=520-119) | [`doc/tooltip · 1369:4075`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-4075) | [`<chint-tooltip>`](../src/components/tooltip/README.md) | Construido · 2026-11-30 |
 
 ## button
 
@@ -49,3 +55,27 @@
 ## chip/filter
 
 > Chip interactivo para filtrar y seleccionar. Unifica los antiguos chip/interactivo y chip/filtro.
+
+## carousel/dot
+
+> Punto de paginación del carrusel. State=Active: pastilla ancha que marca la página visible. State=Inactive: resto de las páginas. Reemplaza a hero/punto.
+
+## carousel/arrow
+
+> Flecha de carrusel, 44×44 (área táctil mínima). Necesita aria-label "Anterior"/"Siguiente".
+
+## pagination/item
+
+> Ítem de paginación. Type=Page (número, con estado Current para la página actual), Prev/Next (anterior/siguiente; en mobile apagar “Show label” para dejar solo la flecha), Ellipsis (separador “…”, no interactivo). Estados alineados con el resto del sistema: Hover = color/bg/subtle, Focus = borde 2 px color/border/focus, Current = color/bg/brand. Disabled solo aplica a Prev/Next (primera o última página).
+
+## tab
+
+> Pestaña para cambiar de vista sin salir de la página (ficha de producto, segmentos del buscador). Size: sm = mobile, md = ficha, lg = segmentos de resultados. State=Active marca la pestaña visible. "Show count" muestra la cantidad entre paréntesis. En código: role="tab" dentro de role="tablist", navegación con flechas y aria-selected.
+
+## tab/list
+
+> Barra de pestañas: línea inferior y un slot "Tabs" donde van instancias de tab. Corta lo que no entra (en mobile se desplaza en horizontal).
+
+## tooltip
+
+> Tooltip de especificaciones. Position=Top: desktop (hover/foco sobre icon/info). Position=Bottom: mobile/tablet (tap), se cierra al tocar fuera. Máx. 280 px, la flecha apunta al centro del ícono (offset 19 px).

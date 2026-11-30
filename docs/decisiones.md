@@ -72,3 +72,11 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **chip/filter**: es un botón toggle (`aria-pressed`); alterna `selected` con cada clic y emite `change`. Muchos valores de Figma están en hex sin enlazar: se usan los semánticos más cercanos con `TODO`.
 - **text/eyebrow**: el host tiene rol `paragraph` por ElementInternals (la descripción pide un `<p>`). El texto va en caja normal y la mayúscula la pone el estilo.
 - **badge/certification**: el logo va por slot `logo` (`<img>` con `alt`). Borde real porque en Figma el trazo suma al tamaño (42 de alto).
+
+## 2026-11-30 · Átomos: carousel/dot, carousel/arrow, pagination/item, tab, tab/list, tooltip
+
+- **tab/list** se construyó junto con **tab** aunque no estaba en la lista de átomos: una pestaña necesita su `tablist` para el rol ARIA y la navegación con flechas. Ambos usan ElementInternals (rol `tab` / `tablist` en el host). La línea de 2 px de la pestaña está siempre (transparente en Default) para que no cambie el alto al activarse.
+- **tooltip** incluye su disparador `icon/info`. El estado Active de `icon/info` es un dibujo propio (no existe en Lucide): se exportó el SVG de Figma y se sumó a `src/base/icons.js` como `info-filled`; `icon()` ahora soporta íconos de relleno. La burbuja va en el top layer (`popover="manual"`) y se ubica por JS para que la flecha apunte al ícono. `position="auto"` usa Top con mouse y Bottom con táctil, como pide la descripción.
+- **pagination/item**: Prev/Next sin texto (en código `show-label` arranca apagado) llevan `aria-label` «Anterior» / «Siguiente», los textos de Figma. Ellipsis se oculta a lectores de pantalla.
+- **carousel/dot**: es un botón (lleva a su página) con área táctil agrandada a 24 de alto por `::before`.
+- **Arreglo de base**: los contenedores con desplazamiento interno (tab/list) llevan `min-inline-size: 0` en el host para no desbordar grillas y flex en Mobile.
