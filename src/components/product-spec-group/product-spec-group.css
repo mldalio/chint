@@ -1,0 +1,30 @@
+/* <chint-product-spec-group> · Figma: product/spec-group (1211:11521). Solo tokens semánticos. */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+  background: var(--chint-color-bg-page);
+  border: var(--chint-border-default) solid var(--chint-color-border-default);
+  border-radius: var(--chint-radius-sm);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* TODO (diseño): gap de 10 sin token; se usa space/gap/sm (8). */
+  gap: var(--chint-space-gap-sm);
+  /* TODO (diseño): padding vertical de 14 sin token; space/padding/sm-md + border/strong (12 + 2), como spec-row. */
+  padding: calc(var(--chint-space-padding-sm-md) + var(--chint-border-strong)) var(--chint-space-padding-lg);
+  background: var(--chint-color-bg-subtle);
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
+}
+.title { color: var(--chint-color-text-primary); }
+.count { color: var(--chint-color-text-tertiary); }
+/* Encabezado de la página (h2–h4) por slot: toma role/body-lg sin márgenes. */
+::slotted(:is(h2, h3, h4)) { margin: 0; font: inherit; color: inherit; }
+
+.rows { display: flex; flex-direction: column; }
+/* La última fila no lleva línea inferior (el borde del grupo la cierra). */
+::slotted(chint-product-spec-row:last-child) { border-block-end: none; }

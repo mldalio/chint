@@ -155,3 +155,14 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - variant/option Unavailable: el texto y el tachado pasan de `color/text/disabled` a `color/text/tertiary` en Figma y en código. La opción se puede elegir, así que necesita contraste AA (ahora ≈ 6:1 sobre `color/bg/subtle`; antes 1,86:1).
 - variant/option Selected: el borde de la variante pasa a 2 px enlazado a `border/strong`, como decía la descripción. El código ya lo dibujaba así.
 - control/view-switcher: la descripción del set suma los nombres accesibles («Lista», «Grilla», grupo «Vista»), que ahora están en Figma.
+
+## 2026-11-30 · product/spec-row, product/table-header y product/spec-group
+
+- **Cambio de diseño en Figma:** el valor de product/spec-row pasa de `role/body-strong` a `role/body`. Las 200 filas de la pantalla 06 Ficha (y las de product/spec-group) ya lo mostraban en regular; el set estaba desactualizado.
+- En Figma se enlazaron los valores sueltos: padding lateral de 24 → `space/padding/lg` y gap de 24 → `space/gap/lg` (24 en Desktop; la fila Mobile tiene sus propios valores), Mobile 16/12/4 → `space/padding/md`, `space/padding/sm-md`, `space/gap/xs`, gap de 8 → `space/gap/sm`, radio de 8 del grupo → `radius/sm`. Quedan sin token el padding vertical de 14 y el gap de 10.
+- Layout (Desktop · Mobile) no es prop: la fila se apila con `@media (max-width: 767px)`.
+- El ícono info de la fila es un `<chint-tooltip>` (ya construido) que la página pone en el slot `info` solo si hay explicación de la característica (`TODO` datos: campo con la explicación).
+- Semántica: las filas son `row` (característica `rowheader`, valor `cell`) dentro de un contenedor `role="table"` nombrado con el título del grupo. El rol de la fila va también como atributo en el host porque axe no lee ElementInternals.
+- La cantidad («5 datos») llega por slot: la arma la página con los datos.
+- product/table-header se usa en la pantalla 06 Ficha junto con product/spec-group, que tiene su propio encabezado. Se construyó igual y queda como pendiente confirmar si hace falta.
+- Fichas: `doc/product-spec-row` (`1421:4647`), `doc/product-table-header` (`1421:4725`) y `doc/product-spec-group` (`1421:4780`).

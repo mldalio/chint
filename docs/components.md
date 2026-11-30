@@ -31,6 +31,9 @@
 | variant/selector | [`1192:3409`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1192-3409) | [`doc/variant-selector · 1410:4591`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1410-4591) | [`<chint-variant-selector>`](../src/components/variant-selector/README.md) | Construido · 2026-11-30 |
 | variant/table-row | [`1192:4151`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1192-4151) | [`doc/variant-table-row · 1410:4686`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1410-4686) | [`<chint-variant-table-row>`](../src/components/variant-table-row/README.md) | Construido · 2026-11-30 |
 | control/view-switcher | [`446:2644`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=446-2644) | [`doc/control-view-switcher · 1414:4626`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1414-4626) | [`<chint-control-view-switcher>`](../src/components/control-view-switcher/README.md) | Construido · 2026-11-30 |
+| product/spec-row | [`520:139`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=520-139) | [`doc/product-spec-row · 1421:4647`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1421-4647) | [`<chint-product-spec-row>`](../src/components/product-spec-row/README.md) | Construido · 2026-11-30 |
+| product/table-header | [`757:149`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=757-149) | [`doc/product-table-header · 1421:4725`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1421-4725) | [`<chint-product-table-header>`](../src/components/product-table-header/README.md) | Construido · 2026-11-30 |
+| product/spec-group | [`1211:11521`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1211-11521) | [`doc/product-spec-group · 1421:4780`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1421-4780) | [`<chint-product-spec-group>`](../src/components/product-spec-group/README.md) | Construido · 2026-11-30 |
 
 ## button
 
@@ -165,3 +168,21 @@
 > Alterna resultados entre vista lista y grilla. Usar en Encabezado de segmento. Nombres accesibles: botones «Lista» y «Grilla» (aria-pressed en el activo); grupo «Vista».
 
 - Props: Active view (List · Grid). 2 variantes, con dos instancias de button/icon sm (Primary la activa, Tertiary la otra). En código: `active-view` y evento `change` (`detail.view`).
+
+## product/spec-row
+
+> Fila de la tabla de especificaciones a todo el ancho. Desktop/Tablet: etiqueta + ícono info (440 px) y valor a la derecha. Mobile: apilado.
+
+- Props: Label, Value, Layout (Desktop · Mobile). En código: slots `label`, `value` e `info` (un `<chint-tooltip>` si hay explicación); Layout por media query. Rol row.
+
+## product/table-header
+
+> Encabezado de grupo en la tabla de especificaciones (Generales, Eléctricas, etc.).
+
+- Props: Title. En código: contenido (texto o un h2–h4 de la página).
+
+## product/spec-group
+
+> Grupo de especificaciones de la ficha: encabezado (Title + Count, p. ej. "5 datos") y slot "Rows" con instancias de product/spec-row. Usar Layout=Mobile en las filas en mobile. Actualizar Count a mano según la cantidad de filas.
+
+- Props: Title, Count, slot Rows. En código: slots `title`, `count` y `rows`. Las filas van en un contenedor `role="table"` nombrado con el título.

@@ -1,0 +1,34 @@
+/* <chint-product-spec-row> · Figma: product/spec-row (520:139). Solo tokens semánticos.
+   Desktop: dos columnas iguales; Mobile: apilado. */
+:host {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--chint-space-gap-lg);
+  /* TODO (diseño): padding vertical de 14 sin token; se arma con space/padding/sm-md + border/strong (12 + 2), como tab. */
+  padding: calc(var(--chint-space-padding-sm-md) + var(--chint-border-strong)) var(--chint-space-padding-lg);
+  background: var(--chint-color-bg-page);
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  min-inline-size: 0;
+}
+.label {
+  color: var(--chint-color-text-tertiary);
+  overflow-wrap: anywhere;
+}
+.value { align-self: start; min-inline-size: 0; color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+
+/* Mobile: característica arriba (role/body-sm) y valor abajo. */
+@media (max-width: 767px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--chint-space-gap-xs);
+    padding: var(--chint-space-padding-sm-md) var(--chint-space-padding-md);
+  }
+  /* La etiqueta pasa de role/body a role/body-sm (mismo peso y familia). */
+  .label { font-size: var(--chint-type-body-sm-size); line-height: var(--chint-type-body-sm-leading); }
+}

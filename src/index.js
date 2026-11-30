@@ -31,3 +31,6 @@ import './components/variant-option/variant-option.js';
 import './components/variant-selector/variant-selector.js';
 import './components/variant-table-row/variant-table-row.js';
 import './components/control-view-switcher/control-view-switcher.js';
+import './components/product-spec-row/product-spec-row.js';
+import './components/product-table-header/product-table-header.js';
+import './components/product-spec-group/product-spec-group.js';

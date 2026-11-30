@@ -53,3 +53,4 @@
 .demo-panel-col { display: grid; align-content: start; gap: var(--chint-space-gap-xl); }
 .demo-table { display: grid; overflow-x: auto; border-radius: var(--chint-radius-md); }
 .demo-variant { max-inline-size: var(--chint-layout-measure-wide); }
+.demo-spec { display: grid; gap: var(--chint-space-gap-xl); max-inline-size: var(--chint-layout-max-width); }
