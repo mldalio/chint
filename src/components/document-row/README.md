@@ -1,6 +1,6 @@
 # chint-document-row
 
-Figma: [document/row · 1315:23949](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1315-23949)
+Figma: [document/row · 1315:23949](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1315-23949) · Ficha: [doc/document-row](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-5072) (página 00 Documentación)
 
 > Fila de la lista de documentos de un producto (ficha técnica, manual, certificado).
 > Title = nombre del documento; Meta = formato, peso e idioma (ej. "PDF · 1,2 MB · Español").

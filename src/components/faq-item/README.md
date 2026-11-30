@@ -1,6 +1,6 @@
 # chint-faq-item
 
-Figma: [faq/item · 573:1133](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=573-1133)
+Figma: [faq/item · 573:1133](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=573-1133) · Ficha: [doc/faq-item](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-4994) (página 00 Documentación)
 
 > Ítem de preguntas frecuentes (Home). Pregunta visible; la respuesta se despliega al abrir. En código: <button aria-expanded> + panel asociado con aria-controls.
 > Abierto: el ícono pasa de plus a minus y debajo de la pregunta aparece la respuesta (slot Answer en código: role/body en color/text/secondary, separada space/gap/sm). Pendiente: dibujar la variante abierta.

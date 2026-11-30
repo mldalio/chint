@@ -1,6 +1,6 @@
 # chint-section-heading
 
-Figma: [section/heading · 642:16384](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=642-16384)
+Figma: [section/heading · 642:16384](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=642-16384) · Ficha: [doc/section-heading](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-4897) (página 00 Documentación)
 
 > Encabezado de sección con acento, título y enlace opcional. Title y Link son editables desde las propiedades; Show link oculta el enlace. Breakpoint=Desktop: enlace a la derecha, título role/heading-2. Breakpoint=Mobile (menos de 768): enlace debajo del título, título role/heading-3. En código el título es un h2 de la página (slot) y el cambio es por media query. Reemplaza a section/header.
 > — descripción del componente en Figma
