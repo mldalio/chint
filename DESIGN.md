@@ -60,7 +60,7 @@ Además de variables, Figma tiene **estilos de texto** `role/*` (§6) y **estilo
 
 - Prefijo obligatorio: `--chint-`. Las barras pasan a guiones: `color/text/primary` → `--chint-color-text-primary`.
 - El nombre de la colección no forma parte del nombre CSS.
-- El nombre CSS sale **del nombre de la variable**, no del code syntax de Figma. `TODO` (diseño): el code syntax de Figma no lleva el prefijo y en tres casos no coincide con el nombre (`radius/md` dice `--radius-control`, `radius/full` dice `--radius-pill`, `type/body-sm` dice `--type-body-compact`); hay que alinearlo.
+- El nombre CSS sale **del nombre de la variable**. Desde 2026-11-30 el code syntax Web de todas las variables de Figma es el mismo nombre CSS (`var(--chint-radius-md)`), así Dev Mode muestra lo que se escribe en código.
 - `radius/full` existe como Primitive y como Semantic: en CSS hay una sola variable, `--chint-radius-full`.
 - **Unidades:** en Figma todo se mide en px; en `tokens.css` color sale en hex, texto, espaciado, íconos y layout en **rem** (base 16 px) para respetar el tamaño de fuente que elige el usuario. Radios, bordes, breakpoints y `layout/viewport` siguen en px.
 
@@ -249,7 +249,7 @@ Valores en px por modo (Mobile · Tablet · Desktop · Large · Wide). Cuando el
 | `space/padding/lg` · `xl` · `xl-2xl` · `2xl` · `3xl` · `4xl` · `5xl` · `6xl` | 20 · 24 · 32 · 32 · 48 · 56 · 64 · 96 | = Desktop | 24 · 32 · 40 · 48 · 64 · 80 · 96 · 128 | = Desktop | = Desktop | Relleno interno |
 
 - **gap** es la distancia *entre* elementos; **padding**, el aire *dentro* de un bloque; **section**, la distancia *entre* bloques de página.
-- `TODO` (diseño): la descripción de `space/section/padding-top` y `-bottom` en Figma pide `clamp(5rem, 9vw, 9rem)` y `clamp(3rem, 7vw, 7.5rem)`, que no coinciden con los valores por modo (Mobile 24 px vs. mínimo 80 px). En código se usa el `clamp()` calculado desde los valores de Figma. Corregir la descripción o los valores.
+- `space/section/padding-top` y `-bottom`: en código se usa el `clamp()` calculado desde los valores por modo de Figma (la descripción de Figma se corrigió el 2026-11-30 para que diga eso).
 
 ### Layout
 
@@ -296,7 +296,7 @@ Valores en px por modo (Mobile · Tablet · Desktop · Large · Wide). Cuando el
 | Estilo | CSS | Uso |
 | --- | --- | --- |
 | `elevation/card` | `--chint-elevation-card` | Sombra muy suave para cards; siempre combinar con borde `color/border/subtle` 1 px. |
-| `elevation/overlay` | `--chint-elevation-overlay` | Menús y paneles que se abren encima. `TODO` (diseño): descripción en Figma. |
+| `elevation/overlay` | `--chint-elevation-overlay` | Menús, desplegables, tooltips y paneles que se abren encima del contenido. |
 
 ### Gradientes (estilos de pintura)
 
@@ -350,7 +350,6 @@ Estilos de texto de Figma (tamaño/interlineado en px). En código son clases `.
 
 - Mínimo 12 px en Desktop y Mobile (`type/label-sm`, antes 10 px).
 - `TODO` (diseño): la página 00 Tokens muestra roles que no existen como estilos de texto (por ejemplo `role/heading-1-bold`, `role/heading-3-light`, `role/body-medium`, `role/caption`). En código solo existen los 18 de la tabla.
-- `TODO` (diseño): `role/label-lg-strong` toma el peso de `type/body-lg/weight-strong` en lugar de `type/label-lg/weight-strong` (mismo valor hoy).
 - No crear estilos por estado. **No cambiar el peso en hover**: hace saltar el layout.
 - Si un diseño tiene un tamaño fuera de la escala, se normaliza al rol más cercano.
 - Mayúsculas de interfaz: el dato va en caja normal y la mayúscula la pone el estilo (`text-transform`). Los textos que vienen de la base se muestran como llegan.
@@ -488,21 +487,19 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 
 - Confirmar qué páginas de pantallas están finales y cuáles son wireframe.
 - Figma: cambiar `font/family/sans` de Inter a Futura BT, pasar los estilos `role/*` a Futura y definir el fallback (§6).
-- Figma: alinear el code syntax de las variables (prefijo y los tres nombres distintos, §2).
-- Figma: descripción de `space/section/padding-top/bottom` contradice sus valores (§5).
-- Figma: roles de la página 00 Tokens que no existen como estilos; peso de `role/label-lg-strong` (§6).
-- Trazo de `icon/xl` y `icon/2xl`; descripción de `elevation/overlay`.
+- Figma: roles de la página 00 Tokens que no existen como estilos (§6).
+- Trazo de `icon/xl` y `icon/2xl`.
 - Tokens de movimiento.
 - Tokens de opacidad (§5).
 - Grosor del anillo de foco: la variante Focus del button dibuja 2 px pegado al borde; el token `border/focus` vale 1 y la regla de código lo separa 2 px.
 - button: Size=sm con padding y estilo de texto distintos según el estado; ícono de Tertiary Pressed enlazado a `bg/brand-hover`; Tertiary On dark Pressed en `text/disabled` al 80 %.
 - button/icon: la descripción nombra un estado Open que el set no tiene (en código usa el aspecto de Pressed); Disabled de Secondary y Tertiary igual a Default.
 - Logos de redes (`icon/social/*`): no son de Lucide; hacen falta los SVG propios para `src/base/icons.js`.
-- chip/filter: colores en hex sin enlazar en Selected, Selected hover, Focus y Disabled; borde de Hover en el primitivo `neutral/700`; sin semántico para brand/100; Size sm igual a md; radio 999 sin enlazar.
+- chip/filter: Selected hover (#DCE6FD, brand/100) y Disabled (#FAFAFA, #B8B8B8) en hex sin semántico; borde de Hover en el primitivo `neutral/700`; Size sm igual a md.
 - control/checkbox y control/radio: bordes de 1,5 px y anillo de 5 px sin token; área táctil de 16 px.
-- pagination/item: padding, gap y radio enlazados a primitivos; texto sin estilo `role/*`; Focus de 2 px pegado.
+- pagination/item: texto sin estilo `role/*`; Focus de 2 px pegado.
 - tab: padding de 14 y gap de 6 sin semánticos; Active 2 px más alto que Default. tab/list: gap en el primitivo `space/32`.
-- tooltip: padding, radio, flecha y offset sin enlazar; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
+- tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.
 - Ratios de imagen.

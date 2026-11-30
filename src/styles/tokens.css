@@ -146,7 +146,7 @@
   --chint-layout-card-min-wide: 21.25rem; /** Ancho mínimo de card ancha. */
   --chint-layout-navbar-height: 3.5rem; /** Alto del header. */
   --chint-elevation-card: 0px 1px 2px 0px #111f4a0a, 0px 4px 12px -2px #111f4a0a; /** Sombra muy suave para cards; siempre combinar con borde color/border/subtle 1px. */
-  --chint-elevation-overlay: 0px 16px 40px -8px #111f4a24;
+  --chint-elevation-overlay: 0px 16px 40px -8px #111f4a24; /** Menús, desplegables, tooltips y paneles que se abren encima del contenido. */
   --chint-gradient-brand: linear-gradient(90deg, #50c8ff 0%, #1e50c8 100%); /** Secondary gradient A (brandbook) · #50C8FF → #1E50C8 */
   --chint-gradient-brand-vertical: linear-gradient(180deg, #50c8ff 0%, #1e50c8 100%); /** Secondary gradient A vertical · barra de ítem activo */
   --chint-gradient-brand-hover: linear-gradient(90deg, #4ab8eb 0%, #1c4ab8 100%); /** gradient/brand oscurecido 8% · estado hover del botón Gradient. */
@@ -215,8 +215,8 @@
   --chint-space-section-md: clamp(var(--chint-space-56), 2.5714rem + 3.8095vw, var(--chint-space-96)); /** Separación vertical entre secciones de página (section). */
   --chint-space-section-lg: clamp(var(--chint-space-96), 5.2571rem + 3.0476vw, var(--chint-space-128)); /** Separación vertical entre secciones de página (section). */
   --chint-space-section-xl: clamp(var(--chint-space-128), 7.2571rem + 3.0476vw, var(--chint-space-160)); /** Separación vertical entre secciones de página (section). */
-  --chint-space-section-padding-top: clamp(var(--chint-space-24), 0.5714rem + 3.8095vw, var(--chint-space-64)); /** En código es fluido: clamp(5rem, 9vw, 9rem). En Figma: valor calculado por breakpoint (Mobile 390, Tablet 768, Desktop 1440, Large 1920, Huge 2560). */
-  --chint-space-section-padding-bottom: clamp(var(--chint-space-24), 0.5714rem + 3.8095vw, var(--chint-space-64)); /** En código es fluido: clamp(3rem, 7vw, 7.5rem). En Figma: valor calculado por breakpoint (Mobile 390, Tablet 768, Desktop 1440, Large 1920, Huge 2560). */
+  --chint-space-section-padding-top: clamp(var(--chint-space-24), 0.5714rem + 3.8095vw, var(--chint-space-64)); /** Padding superior de una sección. Valor por modo: Mobile 24 · Tablet 48 · Desktop 64 · Large 80 · Wide 128. En código, entre Mobile y Desktop es fluido con clamp() (390 → 1440 px) y Large y Wide son escalones por media query. */
+  --chint-space-section-padding-bottom: clamp(var(--chint-space-24), 0.5714rem + 3.8095vw, var(--chint-space-64)); /** Padding inferior de una sección. Valor por modo: Mobile 24 · Tablet 48 · Desktop 64 · Large 80 · Wide 128. En código, entre Mobile y Desktop es fluido con clamp() (390 → 1440 px) y Large y Wide son escalones por media query. */
   --chint-space-gap-xs: var(--chint-space-4); /** Distancia entre elementos. */
   --chint-space-gap-sm: var(--chint-space-8); /** Distancia entre elementos. */
   --chint-space-gap-sm-md: var(--chint-space-12); /** Distancia entre elementos. */

@@ -9,7 +9,7 @@
       "alias": "font/size/64",
       "description": "Tamaño del estilo role/display.",
       "codeSyntax": {
-        "WEB": "var(--type-display-size)"
+        "WEB": "var(--chint-type-display-size)"
       }
     },
     {
@@ -18,7 +18,7 @@
       "alias": "font/leading/72",
       "description": "Interlineado del estilo role/display.",
       "codeSyntax": {
-        "WEB": "var(--type-display-leading)"
+        "WEB": "var(--chint-type-display-leading)"
       }
     },
     {
@@ -27,7 +27,7 @@
       "alias": "font/size/48",
       "description": "Tamaño del estilo role/display-sm.",
       "codeSyntax": {
-        "WEB": "var(--type-display-sm-size)"
+        "WEB": "var(--chint-type-display-sm-size)"
       }
     },
     {
@@ -36,7 +36,7 @@
       "alias": "font/leading/56",
       "description": "Interlineado del estilo role/display-sm.",
       "codeSyntax": {
-        "WEB": "var(--type-display-sm-leading)"
+        "WEB": "var(--chint-type-display-sm-leading)"
       }
     },
     {
@@ -45,7 +45,7 @@
       "alias": "font/size/40",
       "description": "Tamaño del estilo role/heading-1.",
       "codeSyntax": {
-        "WEB": "var(--type-heading-1-size)"
+        "WEB": "var(--chint-type-heading-1-size)"
       }
     },
     {
@@ -54,7 +54,7 @@
       "alias": "font/leading/48",
       "description": "Interlineado del estilo role/heading-1.",
       "codeSyntax": {
-        "WEB": "var(--type-heading-1-leading)"
+        "WEB": "var(--chint-type-heading-1-leading)"
       }
     },
     {
@@ -63,7 +63,7 @@
       "alias": "font/size/32",
       "description": "Tamaño del estilo role/heading-2.",
       "codeSyntax": {
-        "WEB": "var(--type-heading-2-size)"
+        "WEB": "var(--chint-type-heading-2-size)"
       }
     },
     {
@@ -72,7 +72,7 @@
       "alias": "font/leading/40",
       "description": "Interlineado del estilo role/heading-2.",
       "codeSyntax": {
-        "WEB": "var(--type-heading-2-leading)"
+        "WEB": "var(--chint-type-heading-2-leading)"
       }
     },
     {
@@ -81,7 +81,7 @@
       "alias": "font/size/24",
       "description": "Tamaño del estilo role/heading-3.",
       "codeSyntax": {
-        "WEB": "var(--type-heading-3-size)"
+        "WEB": "var(--chint-type-heading-3-size)"
       }
     },
     {
@@ -90,7 +90,7 @@
       "alias": "font/leading/32",
       "description": "Interlineado del estilo role/heading-3.",
       "codeSyntax": {
-        "WEB": "var(--type-heading-3-leading)"
+        "WEB": "var(--chint-type-heading-3-leading)"
       }
     },
     {
@@ -99,7 +99,7 @@
       "alias": "font/size/20",
       "description": "Tamaño del estilo role/body-xl.",
       "codeSyntax": {
-        "WEB": "var(--type-body-xl-size)"
+        "WEB": "var(--chint-type-body-xl-size)"
       }
     },
     {
@@ -108,7 +108,7 @@
       "alias": "font/leading/28",
       "description": "Interlineado del estilo role/body-xl.",
       "codeSyntax": {
-        "WEB": "var(--type-body-xl-leading)"
+        "WEB": "var(--chint-type-body-xl-leading)"
       }
     },
     {
@@ -117,7 +117,7 @@
       "alias": "font/size/16",
       "description": "Tamaño del estilo role/body.",
       "codeSyntax": {
-        "WEB": "var(--type-body-size)"
+        "WEB": "var(--chint-type-body-size)"
       }
     },
     {
@@ -126,7 +126,7 @@
       "alias": "font/leading/24",
       "description": "Interlineado del estilo role/body.",
       "codeSyntax": {
-        "WEB": "var(--type-body-leading)"
+        "WEB": "var(--chint-type-body-leading)"
       }
     },
     {
@@ -135,7 +135,7 @@
       "alias": "font/size/14",
       "description": "Tamaño del estilo role/body-compact.",
       "codeSyntax": {
-        "WEB": "var(--type-body-compact-size)"
+        "WEB": "var(--chint-type-body-sm-size)"
       }
     },
     {
@@ -144,7 +144,7 @@
       "alias": "font/leading/24",
       "description": "Interlineado del estilo role/body-compact.",
       "codeSyntax": {
-        "WEB": "var(--type-body-compact-leading)"
+        "WEB": "var(--chint-type-body-sm-leading)"
       }
     },
     {
@@ -153,7 +153,7 @@
       "alias": "font/size/14",
       "description": "Tamaño del estilo role/label-lg.",
       "codeSyntax": {
-        "WEB": "var(--type-label-lg-size)"
+        "WEB": "var(--chint-type-label-lg-size)"
       }
     },
     {
@@ -162,7 +162,7 @@
       "alias": "font/leading/16",
       "description": "Interlineado del estilo role/label-lg.",
       "codeSyntax": {
-        "WEB": "var(--type-label-lg-leading)"
+        "WEB": "var(--chint-type-label-lg-leading)"
       }
     },
     {
@@ -171,7 +171,7 @@
       "alias": "font/size/12",
       "description": "Tamaño del estilo role/label.",
       "codeSyntax": {
-        "WEB": "var(--type-label-size)"
+        "WEB": "var(--chint-type-label-size)"
       }
     },
     {
@@ -180,7 +180,7 @@
       "alias": "font/leading/16",
       "description": "Interlineado del estilo role/label.",
       "codeSyntax": {
-        "WEB": "var(--type-label-leading)"
+        "WEB": "var(--chint-type-label-leading)"
       }
     },
     {
@@ -189,7 +189,7 @@
       "alias": "font/size/12",
       "description": "Mínimo 12 px en Desktop y Mobile (antes 10 px). En Wide sube a 18 como el resto de los tamaños chicos.",
       "codeSyntax": {
-        "WEB": "var(--type-label-sm-size)"
+        "WEB": "var(--chint-type-label-sm-size)"
       }
     },
     {
@@ -198,7 +198,7 @@
       "alias": "font/leading/16",
       "description": "Interlineado del estilo role/label-sm.",
       "codeSyntax": {
-        "WEB": "var(--type-label-sm-leading)"
+        "WEB": "var(--chint-type-label-sm-leading)"
       }
     },
     {
@@ -207,7 +207,7 @@
       "alias": "font/size/18",
       "description": "Tamaño del estilo role/body-lg.",
       "codeSyntax": {
-        "WEB": "var(--type-body-lg-size)"
+        "WEB": "var(--chint-type-body-lg-size)"
       }
     },
     {
@@ -216,43 +216,64 @@
       "alias": "font/leading/28",
       "description": "Interlineado del estilo role/body-lg.",
       "codeSyntax": {
-        "WEB": "var(--type-body-lg-leading)"
+        "WEB": "var(--chint-type-body-lg-leading)"
       }
     },
     {
       "name": "type/body-xl/weight-strong",
       "type": "STRING",
-      "alias": "font/weight/bold"
+      "alias": "font/weight/bold",
+      "codeSyntax": {
+        "WEB": "var(--chint-type-body-xl-weight-strong)"
+      }
     },
     {
       "name": "type/body-lg/weight-strong",
       "type": "STRING",
-      "alias": "font/weight/bold"
+      "alias": "font/weight/bold",
+      "codeSyntax": {
+        "WEB": "var(--chint-type-body-lg-weight-strong)"
+      }
     },
     {
       "name": "type/body/weight-strong",
       "type": "STRING",
-      "alias": "font/weight/bold"
+      "alias": "font/weight/bold",
+      "codeSyntax": {
+        "WEB": "var(--chint-type-body-weight-strong)"
+      }
     },
     {
       "name": "type/body-sm/weight-strong",
       "type": "STRING",
-      "alias": "font/weight/bold"
+      "alias": "font/weight/bold",
+      "codeSyntax": {
+        "WEB": "var(--chint-type-body-sm-weight-strong)"
+      }
     },
     {
       "name": "type/label-lg/weight-strong",
       "type": "STRING",
-      "alias": "font/weight/bold"
+      "alias": "font/weight/bold",
+      "codeSyntax": {
+        "WEB": "var(--chint-type-label-lg-weight-strong)"
+      }
     },
     {
       "name": "type/label/weight-strong",
       "type": "STRING",
-      "alias": "font/weight/bold"
+      "alias": "font/weight/bold",
+      "codeSyntax": {
+        "WEB": "var(--chint-type-label-weight-strong)"
+      }
     },
     {
       "name": "type/label-sm/weight-strong",
       "type": "STRING",
-      "alias": "font/weight/bold"
+      "alias": "font/weight/bold",
+      "codeSyntax": {
+        "WEB": "var(--chint-type-label-sm-weight-strong)"
+      }
     }
   ]
 }

@@ -12,6 +12,7 @@
     },
     {
       "name": "elevation/overlay",
+      "description": "Menús, desplegables, tooltips y paneles que se abren encima del contenido.",
       "effects": [
         { "type": "DROP_SHADOW", "color": [0.067, 0.122, 0.29, 0.14], "offset": { "x": 0, "y": 16 }, "radius": 40, "spread": -8 }
       ]

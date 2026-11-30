@@ -35,7 +35,6 @@ Figma: [pagination/item · 1119:3502](https://www.figma.com/design/nXF3np2alZS19
 
 ## Pendientes (TODO)
 
-- Padding, gap y radio enlazados a primitivos (`space/8`, `space/12`, `space/4`, `radius/4`): se usan los semánticos del mismo valor.
 - El texto no tiene estilo `role/*` (Inter 16): se usa `role/body`.
 - Focus: la descripción pide borde de 2 px; se usa el anillo estándar (AGENTS.md).
 - Page sin `aria-label` («Página 2»): no hay texto en Figma.

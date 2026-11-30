@@ -6,12 +6,18 @@
     {
       "name": "border/1",
       "type": "FLOAT",
-      "value": 1
+      "value": 1,
+      "codeSyntax": {
+        "WEB": "var(--chint-border-1)"
+      }
     },
     {
       "name": "border/2",
       "type": "FLOAT",
-      "value": 2
+      "value": 2,
+      "codeSyntax": {
+        "WEB": "var(--chint-border-2)"
+      }
     }
   ]
 }

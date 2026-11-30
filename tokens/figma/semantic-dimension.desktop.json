@@ -9,7 +9,7 @@
       "alias": "space/32",
       "description": "Separación vertical entre secciones de página (section).",
       "codeSyntax": {
-        "WEB": "var(--space-section-2xs)"
+        "WEB": "var(--chint-space-section-2xs)"
       }
     },
     {
@@ -18,7 +18,7 @@
       "alias": "space/48",
       "description": "Separación vertical entre secciones de página (section).",
       "codeSyntax": {
-        "WEB": "var(--space-section-xs)"
+        "WEB": "var(--chint-space-section-xs)"
       }
     },
     {
@@ -27,7 +27,7 @@
       "alias": "space/64",
       "description": "Separación vertical entre secciones de página (section).",
       "codeSyntax": {
-        "WEB": "var(--space-section-sm)"
+        "WEB": "var(--chint-space-section-sm)"
       }
     },
     {
@@ -36,7 +36,7 @@
       "alias": "space/96",
       "description": "Separación vertical entre secciones de página (section).",
       "codeSyntax": {
-        "WEB": "var(--space-section-md)"
+        "WEB": "var(--chint-space-section-md)"
       }
     },
     {
@@ -45,7 +45,7 @@
       "alias": "space/128",
       "description": "Separación vertical entre secciones de página (section).",
       "codeSyntax": {
-        "WEB": "var(--space-section-lg)"
+        "WEB": "var(--chint-space-section-lg)"
       }
     },
     {
@@ -54,7 +54,7 @@
       "alias": "space/160",
       "description": "Separación vertical entre secciones de página (section).",
       "codeSyntax": {
-        "WEB": "var(--space-section-xl)"
+        "WEB": "var(--chint-space-section-xl)"
       }
     },
     {
@@ -63,7 +63,7 @@
       "alias": "space/4",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
-        "WEB": "var(--space-gap-xs)"
+        "WEB": "var(--chint-space-gap-xs)"
       }
     },
     {
@@ -72,7 +72,7 @@
       "alias": "space/8",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
-        "WEB": "var(--space-gap-sm)"
+        "WEB": "var(--chint-space-gap-sm)"
       }
     },
     {
@@ -81,7 +81,7 @@
       "alias": "space/12",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
-        "WEB": "var(--space-gap-sm-md)"
+        "WEB": "var(--chint-space-gap-sm-md)"
       }
     },
     {
@@ -90,7 +90,7 @@
       "alias": "space/16",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
-        "WEB": "var(--space-gap-md)"
+        "WEB": "var(--chint-space-gap-md)"
       }
     },
     {
@@ -99,7 +99,7 @@
       "alias": "space/24",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
-        "WEB": "var(--space-gap-lg)"
+        "WEB": "var(--chint-space-gap-lg)"
       }
     },
     {
@@ -108,7 +108,7 @@
       "alias": "space/32",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
-        "WEB": "var(--space-gap-xl)"
+        "WEB": "var(--chint-space-gap-xl)"
       }
     },
     {
@@ -117,7 +117,7 @@
       "alias": "space/40",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
-        "WEB": "var(--space-gap-xl-2xl)"
+        "WEB": "var(--chint-space-gap-xl-2xl)"
       }
     },
     {
@@ -126,7 +126,7 @@
       "alias": "space/48",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
-        "WEB": "var(--space-gap-2xl)"
+        "WEB": "var(--chint-space-gap-2xl)"
       }
     },
     {
@@ -135,7 +135,7 @@
       "alias": "space/64",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
-        "WEB": "var(--space-gap-3xl)"
+        "WEB": "var(--chint-space-gap-3xl)"
       }
     },
     {
@@ -144,7 +144,7 @@
       "alias": "space/80",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
-        "WEB": "var(--space-gap-4xl)"
+        "WEB": "var(--chint-space-gap-4xl)"
       }
     },
     {
@@ -153,7 +153,7 @@
       "alias": "space/96",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
-        "WEB": "var(--space-gap-5xl)"
+        "WEB": "var(--chint-space-gap-5xl)"
       }
     },
     {
@@ -162,7 +162,7 @@
       "alias": "space/128",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
-        "WEB": "var(--space-gap-6xl)"
+        "WEB": "var(--chint-space-gap-6xl)"
       }
     },
     {
@@ -171,7 +171,7 @@
       "alias": "space/3",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-2xs)"
+        "WEB": "var(--chint-space-padding-2xs)"
       }
     },
     {
@@ -180,7 +180,7 @@
       "alias": "space/4",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-xs)"
+        "WEB": "var(--chint-space-padding-xs)"
       }
     },
     {
@@ -189,7 +189,7 @@
       "alias": "space/8",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-sm)"
+        "WEB": "var(--chint-space-padding-sm)"
       }
     },
     {
@@ -198,7 +198,7 @@
       "alias": "space/12",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-sm-md)"
+        "WEB": "var(--chint-space-padding-sm-md)"
       }
     },
     {
@@ -207,7 +207,7 @@
       "alias": "space/16",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-md)"
+        "WEB": "var(--chint-space-padding-md)"
       }
     },
     {
@@ -216,7 +216,7 @@
       "alias": "space/24",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-lg)"
+        "WEB": "var(--chint-space-padding-lg)"
       }
     },
     {
@@ -225,7 +225,7 @@
       "alias": "space/32",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-xl)"
+        "WEB": "var(--chint-space-padding-xl)"
       }
     },
     {
@@ -234,7 +234,7 @@
       "alias": "space/40",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-xl-2xl)"
+        "WEB": "var(--chint-space-padding-xl-2xl)"
       }
     },
     {
@@ -243,7 +243,7 @@
       "alias": "space/48",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-2xl)"
+        "WEB": "var(--chint-space-padding-2xl)"
       }
     },
     {
@@ -252,7 +252,7 @@
       "alias": "space/64",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-3xl)"
+        "WEB": "var(--chint-space-padding-3xl)"
       }
     },
     {
@@ -261,7 +261,7 @@
       "alias": "space/80",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-4xl)"
+        "WEB": "var(--chint-space-padding-4xl)"
       }
     },
     {
@@ -270,7 +270,7 @@
       "alias": "space/96",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-5xl)"
+        "WEB": "var(--chint-space-padding-5xl)"
       }
     },
     {
@@ -279,7 +279,7 @@
       "alias": "space/128",
       "description": "Relleno interno.",
       "codeSyntax": {
-        "WEB": "var(--space-padding-6xl)"
+        "WEB": "var(--chint-space-padding-6xl)"
       }
     },
     {
@@ -288,7 +288,7 @@
       "alias": "radius/12",
       "description": "12 · Elementos de 40–50px: botones, buscador, inputs, botón de ícono, ítems de menú de 40–48px.",
       "codeSyntax": {
-        "WEB": "var(--radius-control)"
+        "WEB": "var(--chint-radius-md)"
       }
     },
     {
@@ -297,7 +297,7 @@
       "alias": "radius/full",
       "description": "Círculo o pastilla completa: redes sociales, avatares, íconos circulares.",
       "codeSyntax": {
-        "WEB": "var(--radius-pill)"
+        "WEB": "var(--chint-radius-full)"
       }
     },
     {
@@ -306,7 +306,7 @@
       "alias": "border/1",
       "description": "Grosor de bordes y divisores.",
       "codeSyntax": {
-        "WEB": "var(--border-default)"
+        "WEB": "var(--chint-border-default)"
       }
     },
     {
@@ -315,7 +315,7 @@
       "alias": "border/1",
       "description": "Grosor del anillo de foco.",
       "codeSyntax": {
-        "WEB": "var(--border-focus)"
+        "WEB": "var(--chint-border-focus)"
       }
     },
     {
@@ -324,7 +324,7 @@
       "alias": "border/2",
       "description": "Elemento seleccionado.",
       "codeSyntax": {
-        "WEB": "var(--border-strong)"
+        "WEB": "var(--chint-border-strong)"
       }
     },
     {
@@ -333,7 +333,7 @@
       "alias": "space/16",
       "description": "16 · trazo 1.5px. Chevrons de listas y menús, links, íconos junto a texto de 14–16px, botones sm.",
       "codeSyntax": {
-        "WEB": "var(--icon-sm)"
+        "WEB": "var(--chint-icon-sm)"
       }
     },
     {
@@ -342,7 +342,7 @@
       "alias": "space/20",
       "description": "20 · trazo 1.75px. Íconos de button lg, ítems con texto de 20px, redes sociales.",
       "codeSyntax": {
-        "WEB": "var(--icon-md)"
+        "WEB": "var(--chint-icon-md)"
       }
     },
     {
@@ -351,7 +351,7 @@
       "alias": "space/24",
       "description": "24 · trazo 2px. button/icon md y lg (buscar, cerrar, menú).",
       "codeSyntax": {
-        "WEB": "var(--icon-lg)"
+        "WEB": "var(--chint-icon-lg)"
       }
     },
     {
@@ -360,7 +360,7 @@
       "alias": "space/24",
       "description": "Tamaño de ícono xl.",
       "codeSyntax": {
-        "WEB": "var(--icon-xl)"
+        "WEB": "var(--chint-icon-xl)"
       }
     },
     {
@@ -369,7 +369,7 @@
       "alias": "space/32",
       "description": "Tamaño de ícono 2xl.",
       "codeSyntax": {
-        "WEB": "var(--icon-2xl)"
+        "WEB": "var(--chint-icon-2xl)"
       }
     },
     {
@@ -378,7 +378,7 @@
       "alias": "space/40",
       "description": "Margen lateral de la página.",
       "codeSyntax": {
-        "WEB": "var(--layout-gutter)"
+        "WEB": "var(--chint-layout-gutter)"
       }
     },
     {
@@ -387,7 +387,7 @@
       "value": 1792,
       "description": "Ancho máximo del contenido.",
       "codeSyntax": {
-        "WEB": "var(--layout-max-width)"
+        "WEB": "var(--chint-layout-max-width)"
       }
     },
     {
@@ -396,7 +396,7 @@
       "value": 400,
       "description": "Ancho máximo de texto corto.",
       "codeSyntax": {
-        "WEB": "var(--layout-measure)"
+        "WEB": "var(--chint-layout-measure)"
       }
     },
     {
@@ -405,7 +405,7 @@
       "value": 520,
       "description": "Ancho máximo de párrafos.",
       "codeSyntax": {
-        "WEB": "var(--layout-measure-wide)"
+        "WEB": "var(--chint-layout-measure-wide)"
       }
     },
     {
@@ -414,7 +414,7 @@
       "value": 280,
       "description": "Ancho mínimo de card en grillas.",
       "codeSyntax": {
-        "WEB": "var(--layout-card-min)"
+        "WEB": "var(--chint-layout-card-min)"
       }
     },
     {
@@ -423,7 +423,7 @@
       "value": 340,
       "description": "Ancho mínimo de card ancha.",
       "codeSyntax": {
-        "WEB": "var(--layout-card-min-wide)"
+        "WEB": "var(--chint-layout-card-min-wide)"
       }
     },
     {
@@ -432,7 +432,7 @@
       "value": 56,
       "description": "Alto del header.",
       "codeSyntax": {
-        "WEB": "var(--layout-navbar-height)"
+        "WEB": "var(--chint-layout-navbar-height)"
       }
     },
     {
@@ -441,83 +441,113 @@
       "alias": "breakpoint/xl",
       "description": "Ancho de referencia del modo.",
       "codeSyntax": {
-        "WEB": "var(--layout-viewport)"
+        "WEB": "var(--chint-layout-viewport)"
       }
     },
     {
       "name": "space/section/padding-top",
       "type": "FLOAT",
       "alias": "space/64",
-      "description": "En código es fluido: clamp(5rem, 9vw, 9rem). En Figma: valor calculado por breakpoint (Mobile 390, Tablet 768, Desktop 1440, Large 1920, Huge 2560).",
+      "description": "Padding superior de una sección. Valor por modo: Mobile 24 · Tablet 48 · Desktop 64 · Large 80 · Wide 128. En código, entre Mobile y Desktop es fluido con clamp() (390 → 1440 px) y Large y Wide son escalones por media query.",
       "codeSyntax": {
-        "WEB": "var(--space-section-padding-top)"
+        "WEB": "var(--chint-space-section-padding-top)"
       }
     },
     {
       "name": "space/section/padding-bottom",
       "type": "FLOAT",
       "alias": "space/64",
-      "description": "En código es fluido: clamp(3rem, 7vw, 7.5rem). En Figma: valor calculado por breakpoint (Mobile 390, Tablet 768, Desktop 1440, Large 1920, Huge 2560).",
+      "description": "Padding inferior de una sección. Valor por modo: Mobile 24 · Tablet 48 · Desktop 64 · Large 80 · Wide 128. En código, entre Mobile y Desktop es fluido con clamp() (390 → 1440 px) y Large y Wide son escalones por media query.",
       "codeSyntax": {
-        "WEB": "var(--space-section-padding-bottom)"
+        "WEB": "var(--chint-space-section-padding-bottom)"
       }
     },
     {
       "name": "radius/none",
       "type": "FLOAT",
       "alias": "radius/0",
-      "description": "0 · Sin redondeo. Bloques a sangre: header, franjas y fondos de sección."
+      "description": "0 · Sin redondeo. Bloques a sangre: header, franjas y fondos de sección.",
+      "codeSyntax": {
+        "WEB": "var(--chint-radius-none)"
+      }
     },
     {
       "name": "radius/xs",
       "type": "FLOAT",
       "alias": "radius/4",
-      "description": "4 · Elementos ≤ 20px de alto: tags, badges, checkbox."
+      "description": "4 · Elementos ≤ 20px de alto: tags, badges, checkbox.",
+      "codeSyntax": {
+        "WEB": "var(--chint-radius-xs)"
+      }
     },
     {
       "name": "radius/sm",
       "type": "FLOAT",
       "alias": "radius/8",
-      "description": "8 · Elementos ~32px (botón volver, chips) e imágenes dentro de una card (xl − padding)."
+      "description": "8 · Elementos ~32px (botón volver, chips) e imágenes dentro de una card (xl − padding).",
+      "codeSyntax": {
+        "WEB": "var(--chint-radius-sm)"
+      }
     },
     {
       "name": "radius/lg",
       "type": "FLOAT",
       "alias": "radius/16",
-      "description": "16 · Elementos de 56–64px: filas de lista e ítems de menú mobile."
+      "description": "16 · Elementos de 56–64px: filas de lista e ítems de menú mobile.",
+      "codeSyntax": {
+        "WEB": "var(--chint-radius-lg)"
+      }
     },
     {
       "name": "radius/xl",
       "type": "FLOAT",
       "alias": "radius/24",
-      "description": "24 · Contenedores ≥ 80px: cards, tarjetas, paneles. Tope de la escala."
+      "description": "24 · Contenedores ≥ 80px: cards, tarjetas, paneles. Tope de la escala.",
+      "codeSyntax": {
+        "WEB": "var(--chint-radius-xl)"
+      }
     },
     {
       "name": "space/gap/none",
       "type": "FLOAT",
       "alias": "space/0",
-      "description": "Sin separación. Para elementos que van pegados (ej. imagen + chevron en card/family)."
+      "description": "Sin separación. Para elementos que van pegados (ej. imagen + chevron en card/family).",
+      "codeSyntax": {
+        "WEB": "var(--chint-space-gap-none)"
+      }
     },
     {
       "name": "radius/2xs",
       "type": "FLOAT",
       "alias": "radius/2",
-      "description": "2 · Detalles mínimos: indicadores, barras de selección, marcas finas."
+      "description": "2 · Detalles mínimos: indicadores, barras de selección, marcas finas.",
+      "codeSyntax": {
+        "WEB": "var(--chint-radius-2xs)"
+      }
     },
     {
       "name": "space/padding/none",
       "type": "FLOAT",
-      "alias": "space/0"
+      "alias": "space/0",
+      "codeSyntax": {
+        "WEB": "var(--chint-space-padding-none)"
+      }
     },
     {
       "name": "space/padding/md-lg",
       "type": "FLOAT",
-      "alias": "space/20"
+      "alias": "space/20",
+      "codeSyntax": {
+        "WEB": "var(--chint-space-padding-md-lg)"
+      }
     },
     {
       "name": "space/gap/md-lg",
       "type": "FLOAT",
-      "alias": "space/20"
+      "alias": "space/20",
+      "codeSyntax": {
+        "WEB": "var(--chint-space-gap-md-lg)"
+      }
     }
   ]
 }

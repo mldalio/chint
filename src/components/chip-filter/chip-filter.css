@@ -1,5 +1,5 @@
 /* <chint-chip-filter> · Figma: chip/filter (453:117). Solo tokens semánticos.
-   Varios valores de Figma no están enlazados a variables: se usa el token más cercano con TODO. */
+   Los valores sin semántico en Figma usan el token más cercano con TODO. */
 :host {
   display: inline-flex;
   vertical-align: middle;
@@ -21,7 +21,7 @@
   padding-block: var(--chint-space-padding-xs);
   padding-inline: var(--chint-space-padding-md);
   border: var(--chint-border-default) solid var(--_border);
-  border-radius: var(--chint-radius-full); /* Figma: 999 sin enlazar */
+  border-radius: var(--chint-radius-full);
   background: var(--_bg);
   color: var(--_fg);
 
@@ -54,7 +54,6 @@
 
 /* Selected */
 .chip[aria-pressed="true"] {
-  /* Figma: #EEF3FE sin enlazar = color/bg/brand-subtle */
   --_bg: var(--chint-color-bg-brand-subtle);
   --_border: var(--chint-color-border-brand);
   --_fg: var(--chint-color-text-brand);

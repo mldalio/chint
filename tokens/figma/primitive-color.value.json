@@ -13,7 +13,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-white)"
+        "WEB": "var(--chint-color-white)"
       }
     },
     {
@@ -26,7 +26,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-black)"
+        "WEB": "var(--chint-color-black)"
       }
     },
     {
@@ -39,7 +39,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-brand-50)"
+        "WEB": "var(--chint-color-brand-50)"
       }
     },
     {
@@ -52,7 +52,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-brand-100)"
+        "WEB": "var(--chint-color-brand-100)"
       }
     },
     {
@@ -65,7 +65,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-brand-200)"
+        "WEB": "var(--chint-color-brand-200)"
       }
     },
     {
@@ -78,7 +78,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-brand-300)"
+        "WEB": "var(--chint-color-brand-300)"
       }
     },
     {
@@ -91,7 +91,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-brand-400)"
+        "WEB": "var(--chint-color-brand-400)"
       }
     },
     {
@@ -104,7 +104,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-brand-500)"
+        "WEB": "var(--chint-color-brand-500)"
       }
     },
     {
@@ -117,7 +117,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-brand-600)"
+        "WEB": "var(--chint-color-brand-600)"
       }
     },
     {
@@ -130,7 +130,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-brand-700)"
+        "WEB": "var(--chint-color-brand-700)"
       }
     },
     {
@@ -143,7 +143,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-brand-800)"
+        "WEB": "var(--chint-color-brand-800)"
       }
     },
     {
@@ -156,7 +156,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-brand-900)"
+        "WEB": "var(--chint-color-brand-900)"
       }
     },
     {
@@ -169,7 +169,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-brand-950)"
+        "WEB": "var(--chint-color-brand-950)"
       }
     },
     {
@@ -182,7 +182,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-indigo-50)"
+        "WEB": "var(--chint-color-indigo-50)"
       }
     },
     {
@@ -195,7 +195,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-indigo-100)"
+        "WEB": "var(--chint-color-indigo-100)"
       }
     },
     {
@@ -208,7 +208,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-indigo-200)"
+        "WEB": "var(--chint-color-indigo-200)"
       }
     },
     {
@@ -221,7 +221,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-indigo-300)"
+        "WEB": "var(--chint-color-indigo-300)"
       }
     },
     {
@@ -234,7 +234,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-indigo-400)"
+        "WEB": "var(--chint-color-indigo-400)"
       }
     },
     {
@@ -247,7 +247,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-indigo-500)"
+        "WEB": "var(--chint-color-indigo-500)"
       }
     },
     {
@@ -260,7 +260,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-indigo-600)"
+        "WEB": "var(--chint-color-indigo-600)"
       }
     },
     {
@@ -273,7 +273,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-indigo-700)"
+        "WEB": "var(--chint-color-indigo-700)"
       }
     },
     {
@@ -286,7 +286,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-indigo-800)"
+        "WEB": "var(--chint-color-indigo-800)"
       }
     },
     {
@@ -299,7 +299,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-indigo-900)"
+        "WEB": "var(--chint-color-indigo-900)"
       }
     },
     {
@@ -312,7 +312,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-indigo-950)"
+        "WEB": "var(--chint-color-indigo-950)"
       }
     },
     {
@@ -325,7 +325,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-light-blue-50)"
+        "WEB": "var(--chint-color-light-blue-50)"
       }
     },
     {
@@ -338,7 +338,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-light-blue-100)"
+        "WEB": "var(--chint-color-light-blue-100)"
       }
     },
     {
@@ -351,7 +351,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-light-blue-200)"
+        "WEB": "var(--chint-color-light-blue-200)"
       }
     },
     {
@@ -364,7 +364,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-light-blue-300)"
+        "WEB": "var(--chint-color-light-blue-300)"
       }
     },
     {
@@ -377,7 +377,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-light-blue-400)"
+        "WEB": "var(--chint-color-light-blue-400)"
       }
     },
     {
@@ -390,7 +390,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-light-blue-500)"
+        "WEB": "var(--chint-color-light-blue-500)"
       }
     },
     {
@@ -403,7 +403,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-light-blue-600)"
+        "WEB": "var(--chint-color-light-blue-600)"
       }
     },
     {
@@ -416,7 +416,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-light-blue-700)"
+        "WEB": "var(--chint-color-light-blue-700)"
       }
     },
     {
@@ -429,7 +429,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-light-blue-800)"
+        "WEB": "var(--chint-color-light-blue-800)"
       }
     },
     {
@@ -442,7 +442,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-light-blue-900)"
+        "WEB": "var(--chint-color-light-blue-900)"
       }
     },
     {
@@ -455,7 +455,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-light-blue-950)"
+        "WEB": "var(--chint-color-light-blue-950)"
       }
     },
     {
@@ -468,7 +468,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-neutral-50)"
+        "WEB": "var(--chint-color-neutral-50)"
       }
     },
     {
@@ -481,7 +481,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-neutral-100)"
+        "WEB": "var(--chint-color-neutral-100)"
       }
     },
     {
@@ -494,7 +494,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-neutral-200)"
+        "WEB": "var(--chint-color-neutral-200)"
       }
     },
     {
@@ -507,7 +507,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-neutral-300)"
+        "WEB": "var(--chint-color-neutral-300)"
       }
     },
     {
@@ -520,7 +520,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-neutral-400)"
+        "WEB": "var(--chint-color-neutral-400)"
       }
     },
     {
@@ -533,7 +533,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-neutral-500)"
+        "WEB": "var(--chint-color-neutral-500)"
       }
     },
     {
@@ -546,7 +546,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-neutral-600)"
+        "WEB": "var(--chint-color-neutral-600)"
       }
     },
     {
@@ -559,7 +559,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-neutral-700)"
+        "WEB": "var(--chint-color-neutral-700)"
       }
     },
     {
@@ -572,7 +572,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-neutral-800)"
+        "WEB": "var(--chint-color-neutral-800)"
       }
     },
     {
@@ -585,7 +585,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-neutral-900)"
+        "WEB": "var(--chint-color-neutral-900)"
       }
     },
     {
@@ -598,7 +598,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-neutral-950)"
+        "WEB": "var(--chint-color-neutral-950)"
       }
     },
     {
@@ -611,7 +611,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-success-50)"
+        "WEB": "var(--chint-color-success-50)"
       }
     },
     {
@@ -624,7 +624,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-success-100)"
+        "WEB": "var(--chint-color-success-100)"
       }
     },
     {
@@ -637,7 +637,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-success-500)"
+        "WEB": "var(--chint-color-success-500)"
       }
     },
     {
@@ -650,7 +650,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-success-600)"
+        "WEB": "var(--chint-color-success-600)"
       }
     },
     {
@@ -663,7 +663,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-success-700)"
+        "WEB": "var(--chint-color-success-700)"
       }
     },
     {
@@ -676,7 +676,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-warning-50)"
+        "WEB": "var(--chint-color-warning-50)"
       }
     },
     {
@@ -689,7 +689,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-warning-100)"
+        "WEB": "var(--chint-color-warning-100)"
       }
     },
     {
@@ -702,7 +702,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-warning-500)"
+        "WEB": "var(--chint-color-warning-500)"
       }
     },
     {
@@ -715,7 +715,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-warning-600)"
+        "WEB": "var(--chint-color-warning-600)"
       }
     },
     {
@@ -728,7 +728,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-warning-700)"
+        "WEB": "var(--chint-color-warning-700)"
       }
     },
     {
@@ -741,7 +741,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-error-50)"
+        "WEB": "var(--chint-color-error-50)"
       }
     },
     {
@@ -754,7 +754,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-error-100)"
+        "WEB": "var(--chint-color-error-100)"
       }
     },
     {
@@ -767,7 +767,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-error-500)"
+        "WEB": "var(--chint-color-error-500)"
       }
     },
     {
@@ -780,7 +780,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-error-600)"
+        "WEB": "var(--chint-color-error-600)"
       }
     },
     {
@@ -793,7 +793,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-error-700)"
+        "WEB": "var(--chint-color-error-700)"
       }
     },
     {
@@ -806,7 +806,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-red-50)"
+        "WEB": "var(--chint-color-red-50)"
       }
     },
     {
@@ -819,7 +819,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-red-100)"
+        "WEB": "var(--chint-color-red-100)"
       }
     },
     {
@@ -832,7 +832,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-red-200)"
+        "WEB": "var(--chint-color-red-200)"
       }
     },
     {
@@ -845,7 +845,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-red-300)"
+        "WEB": "var(--chint-color-red-300)"
       }
     },
     {
@@ -858,7 +858,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-red-400)"
+        "WEB": "var(--chint-color-red-400)"
       }
     },
     {
@@ -871,7 +871,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-red-500)"
+        "WEB": "var(--chint-color-red-500)"
       }
     },
     {
@@ -884,7 +884,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-red-600)"
+        "WEB": "var(--chint-color-red-600)"
       }
     },
     {
@@ -897,7 +897,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-red-700)"
+        "WEB": "var(--chint-color-red-700)"
       }
     },
     {
@@ -910,7 +910,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-red-800)"
+        "WEB": "var(--chint-color-red-800)"
       }
     },
     {
@@ -923,7 +923,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-red-900)"
+        "WEB": "var(--chint-color-red-900)"
       }
     },
     {
@@ -936,7 +936,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-secondary-green)"
+        "WEB": "var(--chint-color-secondary-green)"
       }
     },
     {
@@ -949,7 +949,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-secondary-lime)"
+        "WEB": "var(--chint-color-secondary-lime)"
       }
     },
     {
@@ -962,7 +962,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-secondary-teal)"
+        "WEB": "var(--chint-color-secondary-teal)"
       }
     },
     {
@@ -975,7 +975,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-secondary-mint)"
+        "WEB": "var(--chint-color-secondary-mint)"
       }
     },
     {
@@ -988,7 +988,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-secondary-sage)"
+        "WEB": "var(--chint-color-secondary-sage)"
       }
     },
     {
@@ -1001,7 +1001,7 @@
         1
       ],
       "codeSyntax": {
-        "WEB": "var(--color-secondary-mist)"
+        "WEB": "var(--chint-color-secondary-mist)"
       }
     }
   ]

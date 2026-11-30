@@ -6,32 +6,50 @@
     {
       "name": "breakpoint/sm",
       "type": "FLOAT",
-      "value": 480
+      "value": 480,
+      "codeSyntax": {
+        "WEB": "var(--chint-breakpoint-sm)"
+      }
     },
     {
       "name": "breakpoint/md",
       "type": "FLOAT",
-      "value": 768
+      "value": 768,
+      "codeSyntax": {
+        "WEB": "var(--chint-breakpoint-md)"
+      }
     },
     {
       "name": "breakpoint/lg",
       "type": "FLOAT",
-      "value": 1024
+      "value": 1024,
+      "codeSyntax": {
+        "WEB": "var(--chint-breakpoint-lg)"
+      }
     },
     {
       "name": "breakpoint/xl",
       "type": "FLOAT",
-      "value": 1440
+      "value": 1440,
+      "codeSyntax": {
+        "WEB": "var(--chint-breakpoint-xl)"
+      }
     },
     {
       "name": "breakpoint/2xl",
       "type": "FLOAT",
-      "value": 1920
+      "value": 1920,
+      "codeSyntax": {
+        "WEB": "var(--chint-breakpoint-2xl)"
+      }
     },
     {
       "name": "breakpoint/3xl",
       "type": "FLOAT",
-      "value": 2560
+      "value": 2560,
+      "codeSyntax": {
+        "WEB": "var(--chint-breakpoint-3xl)"
+      }
     }
   ]
 }

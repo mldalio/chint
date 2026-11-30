@@ -35,5 +35,5 @@ Figma: [tooltip · 520:119](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/
 
 ## Pendientes (TODO)
 
-- Padding 12/14, radio 8, flecha 14 × 7 y offset de 19 sin enlazar: se usan tokens cercanos (padding 12, flecha 12 × 6, offset 16).
+- Padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token: se usan tokens cercanos (padding 12, flecha 12 × 6, offset 16). Padding vertical, gap y radio ya están enlazados en Figma.
 - Ancho máximo 280 sin token: se usa `layout/card-min` (280 en Desktop; en Mobile baja a 160).

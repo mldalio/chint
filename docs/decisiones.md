@@ -80,3 +80,11 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **pagination/item**: Prev/Next sin texto (en código `show-label` arranca apagado) llevan `aria-label` «Anterior» / «Siguiente», los textos de Figma. Ellipsis se oculta a lectores de pantalla.
 - **carousel/dot**: es un botón (lleva a su página) con área táctil agrandada a 24 de alto por `::before`.
 - **Arreglo de base**: los contenedores con desplazamiento interno (tab/list) llevan `min-inline-size: 0` en el host para no desbordar grillas y flex en Mobile.
+
+## 2026-11-30 · Limpieza de Figma después de los átomos
+
+- Code syntax Web de las 276 variables Primitive y Semantic = nombre CSS (`var(--chint-…)`). Se resolvieron los tres nombres distintos (`--radius-control`, `--radius-pill`, `--type-body-compact`).
+- Descripción de `space/section/padding-top` y `-bottom` corregida: describe los valores por modo y el `clamp()` de código (manda el valor, no la fórmula vieja).
+- `elevation/overlay` tiene descripción. `role/label-lg-strong` toma el peso de `type/label-lg/weight-strong`.
+- En chip/filter, tooltip, pagination/item y tab se enlazaron a semánticos los valores sueltos o en primitivos que tenían un semántico de igual valor en todos los modos (gap, padding, radio, borde de 1 px, colores). Sin cambios visuales.
+- Quedan sin tocar, porque requieren crear tokens o decidir un valor: padding de 14 y gap de 6, opacidades, borde de 1,5 px y anillo de 5 px, anillos de foco de 2 px, ancho máximo de 280 del tooltip, brand/100 y los grises del chip Disabled, gap de 32 de tab/list (el semántico más cercano cambia en Mobile) y la familia tipográfica (Futura BT no está disponible en el entorno de Figma del MCP).

@@ -101,7 +101,7 @@
 
 .role-label-lg-strong {
   font-family: var(--chint-font-family-sans);
-  font-weight: var(--chint-type-body-lg-weight-strong);
+  font-weight: var(--chint-type-label-lg-weight-strong);
   font-size: var(--chint-type-label-lg-size);
   line-height: var(--chint-type-label-lg-leading);
 }

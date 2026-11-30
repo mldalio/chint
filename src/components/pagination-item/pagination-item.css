@@ -1,6 +1,5 @@
 /* <chint-pagination-item> · Figma: pagination/item (1119:3502). Solo tokens semánticos.
-   En Figma el padding, el gap y el radio están enlazados a primitivos (space/8, space/12, space/4,
-   radius/4): se usan los semánticos de igual valor. TODO (diseño): enlazarlos a semánticos. */
+   Padding, gap, radio y borde enlazados en Figma a space/padding/sm, sm-md, space/gap/xs, radius/xs y border/default. */
 :host { display: inline-flex; vertical-align: middle; }
 
 .item {
