@@ -11,15 +11,14 @@
 .description { display: none; color: var(--chint-color-text-secondary); }
 :host([show-description]) .description { display: block; }
 
-/* Style=Card (por defecto): caja con fondo, sin gap entre textos. */
+/* Type=Card (por defecto): caja con fondo, sin gap entre textos. */
 :host(:not([type="divider"])) {
   padding: var(--chint-space-padding-md) var(--chint-space-padding-lg);
   background: var(--chint-color-bg-subtle);
   border-radius: var(--chint-radius-md);
 }
 
-/* Style=Divider: línea de 2 a la izquierda. Padding 16 · 24 en primitivos en Figma: TODO (token);
-   se usan padding/md y padding/lg (24 en Desktop, 20 en Mobile). */
+/* Type=Divider: línea de 2 a la izquierda. */
 :host([type="divider"]) {
   gap: var(--chint-space-gap-sm);
   padding: var(--chint-space-padding-md) var(--chint-space-padding-lg);

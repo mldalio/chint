@@ -228,3 +228,8 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Layout no es prop: Inline en Desktop y Tablet, Stacked con `@media (max-width: 767px)`.
 - El botón es `<chint-button>` Primary md con ícono `download` y `href` al archivo; sin `href` no se muestra. Su nombre accesible suma el título del documento, porque todas las filas dicen «Descargar».
 - El ícono de archivo es un vector propio de Figma (dice «PDF»): se exportó a `src/base/icons.js` como `file-pdf`, en su grilla de 36 (nuevo mapa `VIEWBOX` para íconos que no usan la de 24).
+
+## 2026-11-30 · Ajustes en Figma de stat/item y product/compatibility-link (pedido del equipo)
+
+- stat/item: la prop «Style» pasa a **Type** (Card · Divider) en Figma, así coincide con el atributo `type` del código. El padding de Divider se enlaza a `space/padding/md` y `space/padding/lg` (en Mobile, 20 en vez de 24).
+- product/compatibility-link: los radios pasan de los primitivos `radius/8` y `radius/4` a `radius/sm` y `radius/xs` (mismo valor).
