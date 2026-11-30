@@ -66,3 +66,4 @@
   background: var(--chint-color-bg-subtle);
 }
 .demo-card-grid--plain { padding: 0; background: none; }
+.demo-bleed { margin-inline: calc(-1 * var(--chint-layout-gutter)); }

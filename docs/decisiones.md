@@ -256,3 +256,12 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - card/family Hover: título, detalle, fondo e imagen pasan de hex a `color/text/brand`, `color/text/secondary`, `color/bg/page` y `color/bg/muted`.
 - **menu/family**: la variante State=Hover pasa a State=Selected (la familia cuyas subfamilias se muestran), como ya decía su descripción. En código es el atributo `selected`.
 - menu/primary Desktop Hover sigue sin estilo `role/*` (variables de `role/body` enlazadas): si se aplica el estilo, el subrayado del Hover se propaga a todas las variantes del set.
+
+## 2026-11-30 · Navbar y mega menú (pedido del equipo)
+
+- **Familias del mega menú:** Nivel 1 = `Macro_Familia`, Nivel 2 = `Familia` del CSV, con la cantidad de productos. `scripts/familias.mjs` arma `demo/fixtures/familias.json`; `src/data/familias.js` (`getMenuFamilies`) lo lee. Con Typesense será una consulta facetada con la misma interfaz.
+- **Nombres visibles:** la base trae códigos en mayúsculas. Provisorio: `src/data/nombres-familias.json` (código → nombre y orden), con los nombres de Figma. Lo que no está en la tabla se muestra con el código de la base, al final.
+- **Imagen de cada subfamilia:** la base no tiene campo; provisorio: la `URL_Imagen` del primer producto de la familia que tiene imagen. Si no carga, la card queda sin imagen.
+- **URLs:** `/productos/<familia>/<subfamilia>`, con la regla de slug del SKU (`docs/urls.md`).
+- **Apertura del mega menú:** con clic o Enter en Productos (no con hover); Esc, clic afuera o salir con Tab lo cierran. Pasar el puntero o el foco por una familia la selecciona.
+- Los links del navbar llegan desde el HTML (`<a slot="links">`) para que sean indexables; el componente arma con ellos la barra y el drawer.

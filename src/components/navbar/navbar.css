@@ -1,0 +1,213 @@
+/* <chint-navbar> · Figma: navbar (395:147) y 02 Mega menu (648:374). Solo tokens semánticos.
+   Capa 4 (DESIGN.md §2 · Capas): la barra y el mega menú quedan sobre el contenido. El drawer es un <dialog> (top layer). */
+:host {
+  position: relative;
+  z-index: 4;
+  display: block;
+}
+[hidden] { display: none !important; }
+ul { margin: 0; padding: 0; list-style: none; }
+p { margin: 0; }
+
+/* ── Barra ─────────────────────────────────────────
+   Alto 80: padding superior space/padding/md + botón de 48 + padding inferior (md − borde) + borde. */
+.bar {
+  background: var(--chint-color-bg-page);
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
+}
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--chint-space-gap-md);
+  max-inline-size: var(--chint-layout-max-width);
+  margin-inline: auto;
+  padding-block: var(--chint-space-padding-md) calc(var(--chint-space-padding-md) - var(--chint-border-default));
+  padding-inline: var(--chint-layout-gutter);
+}
+.home {
+  display: inline-flex;
+  flex: none;
+  border-radius: var(--chint-radius-xs);
+  -webkit-tap-highlight-color: transparent;
+}
+.home:focus-visible,
+.area-head :focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+.logo-md { display: none; }
+
+/* TODO (diseño): el espacio de 42 entre el menú y el botón de búsqueda no tiene token; se usa space/gap/2xl (40). */
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-2xl);
+}
+.menu {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-lg);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+}
+.menu-button { display: none; }
+
+/* ── Mega menú (Desktop) ───────────────────────────
+   Columna de familias de layout/card-min (280) y área de subfamilias en color/bg/subtle que sigue a sangre
+   hasta el borde derecho de la pantalla. */
+.mega {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  overflow: hidden;
+  background: var(--chint-color-bg-page);
+}
+.mega-inner {
+  display: grid;
+  /* TODO (diseño): el ancho de 280 de la columna de familias no tiene token propio; se usa layout/card-min. */
+  grid-template-columns: var(--chint-layout-card-min) minmax(0, 1fr);
+  max-inline-size: var(--chint-layout-max-width);
+  margin-inline: auto;
+  padding-inline: var(--chint-layout-gutter);
+}
+/* TODO (diseño): el gap de 7 entre familias no tiene token; se usa space/gap/sm (8). */
+.families {
+  display: grid;
+  align-content: start;
+  gap: var(--chint-space-gap-sm);
+  padding-block: var(--chint-space-padding-xl-2xl);
+  padding-inline-end: var(--chint-space-padding-md);
+}
+.area {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--chint-space-gap-lg);
+  padding-block: var(--chint-space-padding-xl-2xl);
+  padding-inline-start: var(--chint-space-padding-xl-2xl);
+  background: var(--chint-color-bg-subtle);
+}
+.area::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 100%;
+  inline-size: 100vw;
+  background: var(--chint-color-bg-subtle);
+}
+.area-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--chint-space-gap-md);
+  min-inline-size: 0;
+}
+.area-title { color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--chint-layout-card-min-wide)), 1fr));
+  gap: var(--chint-space-gap-sm-md);
+}
+.cards > li,
+.level-list > li { display: grid; }
+
+/* ── Mobile y Tablet (< 1024): logo md, buscar y hamburguesa; sin mega menú. ── */
+@media (max-width: 1023px) {
+  .logo-lg { display: none; }
+  .logo-md { display: inline-flex; }
+  .nav { display: none; }
+  .menu-button { display: inline-flex; }
+  .mega { display: none !important; }
+}
+@media (max-width: 767px) {
+  .container { padding-inline: var(--chint-space-padding-md); }
+}
+
+/* ── Drawer ────────────────────────────────────── */
+.drawer {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  overflow: hidden;
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+}
+.drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.drawer-top {
+  flex: none;
+  inline-size: 100%;
+  box-sizing: border-box;
+  max-inline-size: none;
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
+}
+.drawer-body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.view { min-block-size: 100%; display: flex; flex-direction: column; }
+.view-body {
+  flex: 1 1 auto;
+  padding: var(--chint-space-padding-md);
+  background: var(--chint-color-bg-subtle);
+}
+.level-list {
+  display: grid;
+  align-content: start;
+  gap: var(--chint-space-gap-sm);
+}
+
+/* Barra de nivel: Volver (button/icon Secondary sm), título y «Ver todo» (button Tertiary md).
+   TODO (diseño): el padding vertical de 14 no tiene token; se usa space/padding/sm-md (12). */
+.level-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--chint-space-gap-md);
+  padding-block: var(--chint-space-padding-sm-md);
+  padding-inline: var(--chint-space-padding-xl);
+  background: var(--chint-color-bg-page);
+}
+.level-back {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm-md);
+  min-inline-size: 0;
+}
+.level-title { overflow-wrap: anywhere; }
+
+/* Pie (solo Nivel 0): button Primary md a todo el ancho y texto del representante. */
+.drawer-footer {
+  flex: none;
+  display: grid;
+  gap: var(--chint-space-gap-lg);
+  padding-block: var(--chint-space-padding-md) var(--chint-space-padding-xl);
+  padding-inline: var(--chint-space-padding-md);
+  background: var(--chint-color-bg-page);
+}
+.cta { display: flex; }
+.legal { color: var(--chint-color-text-secondary); }
+
+/* Tablet: más aire lateral y subfamilias en dos columnas.
+   TODO (diseño): el padding lateral de 24 de Tablet se aproxima con space/padding/xl (fluido). */
+@media (min-width: 768px) {
+  .view-body,
+  .drawer-footer { padding-inline: var(--chint-space-padding-xl); }
+  .level-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--chint-space-gap-md);
+  }
+}

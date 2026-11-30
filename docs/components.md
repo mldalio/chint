@@ -46,6 +46,7 @@
 | menu/primary | [`804:1284`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=804-1284) | [`doc/menu-primary · 1471:5101`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1471-5101) | [`<chint-menu-primary>`](../src/components/menu-primary/README.md) | Construido · 2026-11-30 |
 | menu/family | [`682:628`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=682-628) | [`doc/menu-family · 1471:5214`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1471-5214) | [`<chint-menu-family>`](../src/components/menu-family/README.md) | Construido · 2026-11-30 |
 | card/family | [`625:3121`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=625-3121) | [`doc/card-family · 1471:5312`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1471-5312) | [`<chint-card-family>`](../src/components/card-family/README.md) | Construido · 2026-11-30 |
+| navbar | [`395:147`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=395-147) | [`doc/navbar · 1476:6274`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1476-6274) | [`<chint-navbar>`](../src/components/navbar/README.md) | Construido · 2026-11-30 |
 | document/row | [`1315:23949`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1315-23949) | [`doc/document-row · 1448:5072`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-5072) | [`<chint-document-row>`](../src/components/document-row/README.md) | Construido · 2026-11-30 |
 
 ## button
@@ -284,3 +285,9 @@
 > Card de familia/categoría. Size sm: mega menú (listas densas). Size md: secciones «Explorar por familia» (Descargas, Blog). Estilo base: cards del Blog (radio 24/16, padding generoso).
 
 - Props: Title, Detail, Size (sm · md), State (Default · Hover), Layout (Trailing · Leading), Show image, Show arrow. En código: contenido, slots `detail` e `image`, `size`, `layout`, `show-image`, `show-arrow`, `href`.
+
+## navbar
+
+> Barra de navegación principal del sitio. Size define el breakpoint: Desktop 1440, Desktop XL 1920, Wide 2560, Tablet 768 y Mobile 390 (en tablet/mobile, button/icon para buscar y menú hamburguesa). En código: <header> con <nav aria-label="Principal">.
+
+- Incluye el mega menú (Desktop) y el drawer de tres niveles (Mobile y Tablet) de la página 02 Mega menu (`648:374`). Links por `<a slot="links">`; familias desde `src/data/familias.js`.

@@ -47,3 +47,4 @@ import './components/logo/logo.js';
 import './components/menu-primary/menu-primary.js';
 import './components/menu-family/menu-family.js';
 import './components/card-family/card-family.js';
+import './components/navbar/navbar.js';

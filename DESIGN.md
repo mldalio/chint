@@ -475,6 +475,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-menu-primary>` | Label (contenido), `device` (desktop · mobile), `submenu`, `open`, `current`, `href`, `aria-controls` | Desktop: `role/body`, padding `space/padding/xs` · `sm`, `radius/sm`; Open `role/body-strong` en `text/brand`; Current línea inferior `border/strong` `border/brand`. Mobile: `role/body-xl-strong`, padding `space/padding/md`, `radius/lg`; Current barra izquierda. `<a>` con href, `<button>` con submenú (`aria-expanded`) |
 | `<chint-menu-family>` | Label (contenido), `device` (desktop · mobile), `selected`, `href` | Desktop: `role/body`, padding `space/padding/sm`, `radius/md`; Selected acento `size/accent-sm-*` en `gradient/brand-vertical` + `role/body-strong` en `text/brand`. Mobile: `role/body-strong`, `radius/lg`, chevron; Pressed `bg/brand-subtle` |
 | `<chint-card-family>` | Title (contenido), slots `detail` e `image`, `size` (sm · md), `layout` (trailing · leading), `show-image`, `show-arrow`, `href` | `bg/page`, `radius/xl`; Hover borde `gradient/brand-vertical` y título `text/brand`. sm: imagen `size/thumbnail-lg`, `role/body-strong`; md: imagen `size/thumbnail`, `role/body-lg-strong`, borde `border/subtle`. Toda la card es un link |
+| `<chint-navbar>` | `<a slot="links">` (Productos con `data-chint-menu="products"`), slots `cta` y `legal`, `home-href`; `openMega()`, `openDrawer()`; evento `chint:search` | `<header>` + `<nav aria-label="Principal">`. Desktop (≥ 1024): logo lg, menu/primary, button/icon Primary md; mega menú con menu/family y card/family sm Leading sobre `bg/subtle` a sangre. Mobile y Tablet: `<dialog>` de tres niveles (menu/primary, menu/family, card/family sm Trailing). Capa 4 |
 | `<chint-document-row>` | Title (contenido), slots `meta` y `action-label`; `format` (pdf · other), `href`, `target` | Ícono `file-pdf` (Pdf) o `file-text` (Other) en `icon/brand` sobre `bg/subtle` de `size/thumbnail`; título `role/body-lg-strong`, meta `role/body-sm` en `text/tertiary`; button Primary md con `download`. Stacked en Mobile (media query), botón a todo el ancho |
 
 ### Accesorios
@@ -556,6 +557,8 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - product/spec-row y product/spec-group: padding vertical de 14 y gap de 10 sin token. product/table-header: confirmar si sigue haciendo falta (spec-group tiene su propio encabezado).
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
+- navbar: gap de 42 (menú → Buscar), columna de familias de 280, gap de 7 entre familias, padding vertical de 14 de la barra de nivel del drawer y padding de 24 en Tablet sin token; `layout/navbar-height` (56) no coincide con la barra (80).
+- Mega menú: nombres visibles de familias y su imagen no están en la base (provisorio en `src/data/`); URLs de redes del drawer; componente search.
 - Token de scrim para overlays.
 - Ratios de imagen.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios y descargas). Mientras tanto, CSV → `demo/fixtures/`.
@@ -573,7 +576,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | --- | --- | --- | --- |
 | Íconos (Navigation, Actions, Contact and social, Other) | `953:537` · `953:538` · `953:539` · `953:540` | 1 · Fundamentos | |
 | accent | `421:2476` | 1 · Fundamentos | |
-| navbar | `395:147` | 2 · Navegación | |
+| navbar | `395:147` | 2 · Navegación | Size (Desktop · Desktop XL · Wide · Tablet · Mobile) · **construido** (`<chint-navbar>`, con el mega menú y el drawer de 02 Mega menu) |
 | logo | `836:217` | 2 · Navegación | Size (lg · md), Tone (Default · On dark) · **construido** (`<chint-logo>`) |
 | menu/primary | `804:1284` | 2 · Navegación | Label, Submenu, Device (Desktop · Mobile), State (Default · Hover · Focus · Pressed · Open · Current page) · **construido** (`<chint-menu-primary>`) |
 | menu/family | `682:628` | 2 · Navegación | Label, Device (Desktop · Mobile), State (Default · Selected · Pressed) · **construido** (`<chint-menu-family>`) |
