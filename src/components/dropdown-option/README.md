@@ -37,6 +37,4 @@ Va dentro de `<chint-dropdown-menu>` o de `<chint-field-dropdown>`, con `slot="o
 
 ## Pendientes (TODO)
 
-- El radio está enlazado al primitivo `radius/8` (en código `radius/sm`, mismo valor).
-- El check de Selected no tiene color enlazado (se ve azul): en código `color/icon/brand`.
 - Focus: Figma dibuja un borde de 2 px pegado; en código, el anillo estándar separado.

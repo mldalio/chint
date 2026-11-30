@@ -35,4 +35,4 @@ Normalmente no se usa suelto: lo arma `<chint-field-dropdown>`.
 
 ## Pendientes (TODO)
 
-- El radio está enlazado al primitivo `radius/16` (en código `radius/lg`, mismo valor).
+- Ninguno.

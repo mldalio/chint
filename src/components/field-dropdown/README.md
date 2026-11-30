@@ -50,7 +50,5 @@ Figma: [field/dropdown · 1154:3601](https://www.figma.com/design/nXF3np2alZS19q
 
 ## Pendientes (TODO)
 
-- La descripción pide `color/border/control`, pero el set está enlazado a `color/border/default`. En código se usa `border/control` (accesibilidad, DESIGN.md §4).
 - Gap de 6 entre la etiqueta interna y el valor, sin token: se usa `space/gap/xs` (4).
-- Radio enlazado al primitivo `radius/16` (en código `radius/lg`, mismo valor).
 - Figma no tiene Hover, Focus ni Disabled del control, ni variante Mobile: el foco usa el anillo estándar.

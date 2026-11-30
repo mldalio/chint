@@ -124,3 +124,10 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Radios: Figma enlaza los primitivos `radius/8` y `radius/16`; en código `radius/sm` y `radius/lg` (mismo valor).
 - El alto máximo del menú (308 = 6 opciones + 5 gaps) se calcula con los tokens de la opción. La lista tiene un margen interno del tamaño del anillo de foco para que el desplazamiento no lo recorte.
 - Fichas: `doc/dropdown-option` (`1402:4375`), `doc/dropdown-menu` (`1402:4472`) y `doc/field-dropdown` (`1402:4565`).
+
+## 2026-11-30 · Enlaces a semánticos en field/dropdown, dropdown/menu y dropdown/option
+
+- En Figma, el borde del control de field/dropdown pasa de `color/border/default` a `color/border/control`, como pide su descripción (≥3:1, WCAG 1.4.11). Es el único cambio visual: el borde queda más oscuro.
+- Radios: `radius/8` → `radius/sm` (dropdown/option) y `radius/16` → `radius/lg` (dropdown/menu y control). Mismo valor.
+- El check de dropdown/option Selected queda enlazado a `color/icon/brand`.
+- Siguen pendientes: el gap de 6 entre la etiqueta interna y el valor (no hay semántico) y los estados del control que Figma no dibuja.
