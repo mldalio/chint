@@ -375,6 +375,33 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-spec">
+    <h2 id="demo-spec" class="role-heading-3">product/spec-row · product/table-header · product/spec-group</h2>
+    <p class="role-body-sm demo-muted">Figma 520:139 · 757:149 · 1211:11521. La fila es de dos columnas en Desktop y apilada en Mobile. El ícono info es un chint-tooltip en el slot "info" (solo si hay explicación).</p>
+    <div class="demo-spec">
+      <chint-product-spec-group>
+        <h3 slot="title">Generales</h3>
+        <span slot="count">5 datos</span>
+        <chint-product-spec-row slot="rows"><span slot="label">Modelo</span><span slot="value">Bobina de recambio 220 VCA</span></chint-product-spec-row>
+        <chint-product-spec-row slot="rows"><span slot="label">Tensión de bobina</span><chint-tooltip slot="info"><span slot="title">Tensión de bobina</span>Tensión de alimentación de la bobina del contactor.</chint-tooltip><span slot="value">220 VCA</span></chint-product-spec-row>
+        <chint-product-spec-row slot="rows"><span slot="label">Compatible con</span><span slot="value">Contactores CHINT NXC del rango 25-38A</span></chint-product-spec-row>
+        <chint-product-spec-row slot="rows"><span slot="label">Frecuencia</span><span slot="value">50 Hz</span></chint-product-spec-row>
+        <chint-product-spec-row slot="rows"><span slot="label">SKU</span><span slot="value">NXC-25-38 COIL 220V 50Hz</span></chint-product-spec-row>
+      </chint-product-spec-group>
+      <chint-product-spec-group>
+        <h3 slot="title">Texto largo</h3>
+        <span slot="count">2 datos</span>
+        <chint-product-spec-row slot="rows"><span slot="label">Una característica con un nombre muy largo que no entra en una línea</span><chint-tooltip slot="info"><span slot="title">Una característica con un nombre muy largo que no entra en una línea</span>Explicación de la característica.</chint-tooltip><span slot="value">Un valor también largo: interruptor termomagnético de caja moldeada con protección electrónica regulable</span></chint-product-spec-row>
+        <chint-product-spec-row slot="rows"><span slot="label">Sin ícono info</span><span slot="value">Valor</span></chint-product-spec-row>
+      </chint-product-spec-group>
+      <chint-product-spec-group>
+        <h3 slot="title">Vacío</h3>
+        <span slot="count">0 datos</span>
+      </chint-product-spec-group>
+      <chint-product-table-header><h3>Eléctricas</h3></chint-product-table-header>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-nav">
     <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item</h2>
     <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502.</p>

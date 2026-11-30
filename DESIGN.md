@@ -438,6 +438,9 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-variant-selector>` | slots `attribute`, `value`, `control`, `hint`; `show-value`, `show-control`, `show-hint` | «Atributo: Valor» (`role/body` + `role/body-strong`); el valor sigue a la opción elegida. Control: variant/option o field/dropdown |
 | `<chint-variant-table-row>` | `type` (header · row), `selected`, slots `code` y `attr-1` a `attr-4`, `show-attr-3`, `show-attr-4` | Alto 48, `role/body-sm`; Selected `bg/brand-subtle`. Row es un radio; Header, `aria-hidden` |
 | `<chint-control-view-switcher>` | `active-view` (list · grid) | Dos `<chint-button-icon>` sm (Primary activo, Tertiary); `bg/page`, borde `border/subtle`, `radius/md`. `aria-pressed`; evento `change` |
+| `<chint-product-spec-row>` | slots `label`, `value`, `info` (`<chint-tooltip>`) | Dos columnas (`space/gap/lg`, `space/padding/lg`); apilada en Mobile. Característica `role/body` en `text/tertiary`, valor `role/body`. Rol row |
+| `<chint-product-table-header>` | Title (contenido) | `bg/subtle`, `role/body-lg`, padding `space/padding/md` · `lg` |
+| `<chint-product-spec-group>` | slots `title`, `count`, `rows` | Borde `border/default`, `radius/sm`; encabezado `bg/subtle` con título `role/body-lg` y cantidad `role/label`. Filas en `role="table"` |
 
 ### Accesorios
 
@@ -516,6 +519,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - filter/drawer: título en negro puro sin variable; ancho de 400 en Tablet sin token (se usa `layout/measure`); overlay sin scrim.
 - field/dropdown: gap de 6 sin token; sin Hover, Focus ni Disabled del control. dropdown/option: Focus de 2 px pegado.
 - variant/option: ancho mínimo de 72 sin token. variant/table-row: columna del código de 220 sin token; sin variante Mobile.
+- product/spec-row y product/spec-group: padding vertical de 14 y gap de 10 sin token. product/table-header: confirmar si sigue haciendo falta (spec-group tiene su propio encabezado).
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.
@@ -552,7 +556,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | control/checkbox · control/radio | `1174:3360` · `1174:3365` | 4 · Controles y formularios | Checked (False · True), State (Default · Disabled) · **construidos** (`<chint-control-checkbox>`, `<chint-control-radio>`) |
 | filter/option · filter/group-header · filter/group · filter/panel-header · filter/panel · filter/drawer | `1174:3436` · `1174:3445` · `1174:3446` · `1174:3471` · `1294:12682` · `1295:4108` | 4 · Controles y formularios | filter/option: Control (Checkbox · Radio · None), State (Default · Hover · Selected · Disabled), Label, Count, Show count, Show icon, Icon · filter/group-header: Title, State (Expanded · Collapsed) · filter/group: slot Options, Show options, Show divider · filter/panel-header: Title, Clear label, Show clear · filter/panel: Show header, slot Groups · filter/drawer: Title · **construidos** (`<chint-filter-option>`, `<chint-filter-group-header>`, `<chint-filter-group>`, `<chint-filter-panel-header>`, `<chint-filter-panel>`, `<chint-filter-drawer>`) |
 | variant/option · variant/selector · variant/table-row | `1192:3404` · `1192:3409` · `1192:4151` | 4 · Controles y formularios | variant/option: Label, State (Default · Hover · Selected · Unavailable) · variant/selector: slot Control, Attribute, Value, Show value, Show control, Hint, Show hint · variant/table-row: Type (Header · Row), State (Default · Hover · Selected), Code, Attr 1 a 4, Show attr 3, Show attr 4 · **construidos** (`<chint-variant-option>`, `<chint-variant-selector>`, `<chint-variant-table-row>`) |
-| product/spec-row · product/table-header · product/spec-group | `520:139` · `757:149` · `1211:11521` | 5 · Contenido y datos | |
+| product/spec-row · product/table-header · product/spec-group | `520:139` · `757:149` · `1211:11521` | 5 · Contenido y datos | product/spec-row: Label, Value, Layout (Desktop · Mobile) · product/table-header: Title · product/spec-group: Title, Count, slot Rows · **construidos** (`<chint-product-spec-row>`, `<chint-product-table-header>`, `<chint-product-spec-group>`) |
 | product/related-row · product/see-more · product/group-header | `757:114` · `761:173` · `1328:4658` | 5 · Contenido y datos | |
 | product/compatibility-link · list/check-item | `761:118` · `761:177` | 5 · Contenido y datos | |
 | document/row | `1315:23949` | 5 · Contenido y datos | |

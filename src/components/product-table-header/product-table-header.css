@@ -1,0 +1,11 @@
+/* <chint-product-table-header> · Figma: product/table-header (757:149). Solo tokens semánticos. */
+:host {
+  display: flex;
+  align-items: center;
+  padding: var(--chint-space-padding-md) var(--chint-space-padding-lg);
+  background: var(--chint-color-bg-subtle);
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
+}
+.title { min-inline-size: 0; color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+/* Encabezado de la página (h2–h4) por slot: toma el estilo de role/body-lg sin márgenes. */
+::slotted(:is(h2, h3, h4)) { margin: 0; font: inherit; color: inherit; }
