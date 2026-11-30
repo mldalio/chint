@@ -102,8 +102,17 @@ export class ChintFieldDropdown extends ChintElement {
     this.update();
   }
 
+  /** Etiqueta: el slot "label" o, si no hay, la que pone el contenedor (variant/selector). */
   get labelText() {
-    return this._labelSlot.assignedNodes({ flatten: true }).map((n) => n.textContent).join('').trim();
+    const slotted = this._labelSlot?.assignedNodes({ flatten: true }).map((n) => n.textContent).join('').trim();
+    return slotted || this._fallbackLabel || '';
+  }
+
+  /** Nombre accesible cuando el campo va sin etiqueta propia (lo usa <chint-variant-selector>). */
+  set fallbackLabel(v) {
+    if (v === this._fallbackLabel) return;
+    this._fallbackLabel = v;
+    if (this._rendered) this.update();
   }
 
   update() {

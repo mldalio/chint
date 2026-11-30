@@ -309,6 +309,62 @@
     </form>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-variant">
+    <h2 id="demo-variant" class="role-heading-3">variant/option · variant/selector · variant/table-row</h2>
+    <p class="role-body-sm demo-muted">Figma 1192:3404 · 1192:3409 · 1192:4151. Selección única con clic, Espacio y flechas. Unavailable se puede elegir (la página cambia los otros atributos). Form-associated.</p>
+    <form class="demo-variant" id="demo-variant-form">
+      <div class="demo-panel-col">
+        <chint-variant-selector show-value show-control>
+          <span slot="attribute">Tensión de bobina:</span>
+          <chint-variant-option slot="control" name="v-tension" value="24">24 VCA</chint-variant-option>
+          <chint-variant-option slot="control" name="v-tension" value="110">110 VCA</chint-variant-option>
+          <chint-variant-option slot="control" name="v-tension" value="220" selected>220 VCA</chint-variant-option>
+          <chint-variant-option slot="control" name="v-tension" value="380" unavailable>380 VCA</chint-variant-option>
+        </chint-variant-selector>
+        <chint-variant-selector show-value show-control show-hint>
+          <span slot="attribute">Contactos auxiliares:</span>
+          <chint-variant-option slot="control" name="v-aux" value="1na1nc" selected>1NA + 1NC</chint-variant-option>
+          <chint-variant-option slot="control" name="v-aux" value="2na2nc" unavailable>2NA + 2NC</chint-variant-option>
+          <span slot="hint">2NA + 2NC no está disponible con 380 VCA.</span>
+        </chint-variant-selector>
+        <chint-variant-selector show-value show-control>
+          <span slot="attribute">Corriente nominal:</span>
+          <chint-field-dropdown slot="control" name="v-corriente">
+            <chint-dropdown-option slot="options" value="6">6 A</chint-dropdown-option>
+            <chint-dropdown-option slot="options" value="10">10 A</chint-dropdown-option>
+            <chint-dropdown-option slot="options" value="16" selected>16 A</chint-dropdown-option>
+            <chint-dropdown-option slot="options" value="20">20 A</chint-dropdown-option>
+            <chint-dropdown-option slot="options" value="25">25 A</chint-dropdown-option>
+            <chint-dropdown-option slot="options" value="32">32 A</chint-dropdown-option>
+            <chint-dropdown-option slot="options" value="40">40 A</chint-dropdown-option>
+          </chint-field-dropdown>
+        </chint-variant-selector>
+        <chint-variant-selector show-value>
+          <span slot="attribute">Frecuencia:</span>
+          <span slot="value">50/60 Hz</span>
+        </chint-variant-selector>
+        <chint-variant-selector show-value show-control>
+          <span slot="attribute">Un atributo con nombre largo para probar el corte:</span>
+          <chint-variant-option slot="control" name="v-largo" value="a" selected>Interruptor diferencial tipo AC</chint-variant-option>
+          <chint-variant-option slot="control" name="v-largo" value="b">Tipo A</chint-variant-option>
+        </chint-variant-selector>
+        <output class="role-body-sm demo-muted" id="demo-variant-out"></output>
+      </div>
+    </form>
+    <div class="demo-table" role="radiogroup" aria-label="Todas las variantes">
+      <chint-variant-table-row show-attr-3 show-attr-4><span slot="code">Código</span><span slot="attr-1">Corriente</span><span slot="attr-2">Polos</span><span slot="attr-3">Curva</span><span slot="attr-4">Poder de corte</span></chint-variant-table-row>
+          <chint-variant-table-row type="row" name="v-fila" value="NXB-63 2P C20 6kA" show-attr-3 show-attr-4 selected><span slot="code">NXB-63 2P C20 6kA</span><span slot="attr-1">20 A</span><span slot="attr-2">2P</span><span slot="attr-3">C</span><span slot="attr-4">6 kA</span></chint-variant-table-row>
+          <chint-variant-table-row type="row" name="v-fila" value="NXB-63 2P C25 6kA" show-attr-3 show-attr-4><span slot="code">NXB-63 2P C25 6kA</span><span slot="attr-1">25 A</span><span slot="attr-2">2P</span><span slot="attr-3">C</span><span slot="attr-4">6 kA</span></chint-variant-table-row>
+          <chint-variant-table-row type="row" name="v-fila" value="NXB-63 3P C32 6kA" show-attr-3 show-attr-4><span slot="code">NXB-63 3P C32 6kA</span><span slot="attr-1">32 A</span><span slot="attr-2">3P</span><span slot="attr-3">C</span><span slot="attr-4">6 kA</span></chint-variant-table-row>
+          <chint-variant-table-row type="row" name="v-fila" value="NXB-63 4P D40 10kA con un código muy largo" show-attr-3 show-attr-4><span slot="code">NXB-63 4P D40 10kA con un código muy largo</span><span slot="attr-1">40 A</span><span slot="attr-2">4P</span><span slot="attr-3">D</span><span slot="attr-4">10 kA</span></chint-variant-table-row>
+    </div>
+    <div class="demo-table" role="radiogroup" aria-label="Variantes con 2 atributos">
+      <chint-variant-table-row><span slot="code">Código</span><span slot="attr-1">Corriente</span><span slot="attr-2">Polos</span></chint-variant-table-row>
+      <chint-variant-table-row type="row" name="v-fila2" value="a"><span slot="code">NXC-09</span><span slot="attr-1">9 A</span><span slot="attr-2">3P</span></chint-variant-table-row>
+      <chint-variant-table-row type="row" name="v-fila2" value="b"><span slot="code">NXC-12</span><span slot="attr-1">12 A</span><span slot="attr-2">3P</span></chint-variant-table-row>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-nav">
     <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item</h2>
     <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502.</p>

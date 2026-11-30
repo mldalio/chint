@@ -434,6 +434,9 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-dropdown-option>` | `selected`, `disabled`, `unavailable` (slot `meta`), `value` | Alto 48, `radius/sm`; Selected `bg/brand-subtle` + `role/body-strong` en `text/brand` + check. Rol option |
 | `<chint-dropdown-menu>` | slot `options` | `bg/page`, borde `border/subtle`, `radius/lg`, `elevation/overlay`. Listbox con foco itinerante; alto máximo 6 opciones. Evento `change` |
 | `<chint-field-dropdown>` | slot `label`, `show-label`, `label-inside`, `open`, slot `options`, `name` | Control de 58, borde `border/control`, `radius/lg`, `elevation/card`; menú 8 px debajo (capa 2). Form-associated; `input` y `change` |
+| `<chint-variant-option>` | `selected`, `unavailable`, `name`, `value` | Alto 58, `radius/lg`, `elevation/card`; Selected borde 2 px `border/brand`; Unavailable punteado y tachado. Rol radio, form-associated (`src/base/radio-control.js`) |
+| `<chint-variant-selector>` | slots `attribute`, `value`, `control`, `hint`; `show-value`, `show-control`, `show-hint` | «Atributo: Valor» (`role/body` + `role/body-strong`); el valor sigue a la opción elegida. Control: variant/option o field/dropdown |
+| `<chint-variant-table-row>` | `type` (header · row), `selected`, slots `code` y `attr-1` a `attr-4`, `show-attr-3`, `show-attr-4` | Alto 48, `role/body-sm`; Selected `bg/brand-subtle`. Row es un radio; Header, `aria-hidden` |
 
 ### Accesorios
 
@@ -511,6 +514,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - filter/option: padding vertical en el primitivo `space/5`; None con padding de 8 y alto fijo de 34 (el texto no entra). filter/group: gap entre opciones en el primitivo `space/6`.
 - filter/drawer: título en negro puro sin variable; ancho de 400 en Tablet sin token (se usa `layout/measure`); overlay sin scrim.
 - field/dropdown: gap de 6 sin token; sin Hover, Focus ni Disabled del control. dropdown/option: Focus de 2 px pegado.
+- variant/option: Unavailable se puede elegir y su texto (`color/text/disabled` sobre `color/bg/subtle`) da 1,86:1; Selected con borde de 1 px en la variante y 2 px en la descripción; ancho mínimo de 72 sin token. variant/table-row: columna del código de 220 sin token; sin variante Mobile.
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.
@@ -546,7 +550,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | control/view-switcher | `446:2644` | 4 · Controles y formularios | |
 | control/checkbox · control/radio | `1174:3360` · `1174:3365` | 4 · Controles y formularios | Checked (False · True), State (Default · Disabled) · **construidos** (`<chint-control-checkbox>`, `<chint-control-radio>`) |
 | filter/option · filter/group-header · filter/group · filter/panel-header · filter/panel · filter/drawer | `1174:3436` · `1174:3445` · `1174:3446` · `1174:3471` · `1294:12682` · `1295:4108` | 4 · Controles y formularios | filter/option: Control (Checkbox · Radio · None), State (Default · Hover · Selected · Disabled), Label, Count, Show count, Show icon, Icon · filter/group-header: Title, State (Expanded · Collapsed) · filter/group: slot Options, Show options, Show divider · filter/panel-header: Title, Clear label, Show clear · filter/panel: Show header, slot Groups · filter/drawer: Title · **construidos** (`<chint-filter-option>`, `<chint-filter-group-header>`, `<chint-filter-group>`, `<chint-filter-panel-header>`, `<chint-filter-panel>`, `<chint-filter-drawer>`) |
-| variant/option · variant/selector · variant/table-row | `1192:3404` · `1192:3409` · `1192:4151` | 4 · Controles y formularios | |
+| variant/option · variant/selector · variant/table-row | `1192:3404` · `1192:3409` · `1192:4151` | 4 · Controles y formularios | variant/option: Label, State (Default · Hover · Selected · Unavailable) · variant/selector: slot Control, Attribute, Value, Show value, Show control, Hint, Show hint · variant/table-row: Type (Header · Row), State (Default · Hover · Selected), Code, Attr 1 a 4, Show attr 3, Show attr 4 · **construidos** (`<chint-variant-option>`, `<chint-variant-selector>`, `<chint-variant-table-row>`) |
 | product/spec-row · product/table-header · product/spec-group | `520:139` · `757:149` · `1211:11521` | 5 · Contenido y datos | |
 | product/related-row · product/see-more · product/group-header | `757:114` · `761:173` · `1328:4658` | 5 · Contenido y datos | |
 | product/compatibility-link · list/check-item | `761:118` · `761:177` | 5 · Contenido y datos | |
