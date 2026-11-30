@@ -469,7 +469,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-stat-item>` | Type (card · divider), slots `value`, `label`, `description`; `show-description` | Value `role/body-xl-strong` en `text/brand`. Card `bg/subtle` + `radius/md`; Divider borde izquierdo de 2 `border/subtle`. Toma el ancho de su columna |
 | `<chint-section-heading>` | slots `title` (h2 de la página) y `link` (por defecto «Ver todos»), `show-link`, `href`, `target` | Acento `gradient/brand-vertical`; título `role/heading-2` (Mobile `role/heading-3`); enlace `role/label-lg-strong` en `text/link` con `arrow-up-right`. En Mobile el enlace va debajo (media query) |
 | `<chint-faq-item>` | Question (contenido), slot `answer` (Answer), `open` (State Closed · Open) | `<button aria-expanded>` con `role/body-strong`, ícono `plus` → `minus` (`icon/md`); respuesta `role/body` en `text/secondary`. Divisor `border/default`. Evento `toggle` |
-| `<chint-logo>` | `size` (lg · md) | SVG de Figma sin editar: lg 131 × 31, md 101 × 24. `role="img"`, no es link |
+| `<chint-logo>` | `size` (lg · md), `tone` (default · on-dark) | SVG de Figma sin editar: lg 131 × 31, md 101 × 24; On dark blanco sobre `bg/inverse`. `role="img"`, no es link |
 | `<chint-document-row>` | Title (contenido), slots `meta` y `action-label`; `format` (pdf · other), `href`, `target` | Ícono `file-pdf` (Pdf) o `file-text` (Other) en `icon/brand` sobre `bg/subtle` de `size/thumbnail`; título `role/body-lg-strong`, meta `role/body-sm` en `text/tertiary`; button Primary md con `download`. Stacked en Mobile (media query), botón a todo el ancho |
 
 ### Accesorios
@@ -551,7 +551,6 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - product/spec-row y product/spec-group: padding vertical de 14 y gap de 10 sin token. product/table-header: confirmar si sigue haciendo falta (spec-group tiene su propio encabezado).
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
-- logo: variantes `Size=Size3` y `Size=Size4` (logo blanco, iguales) sin nombre ni descripción; falta definir la versión para fondo oscuro.
 - Token de scrim para overlays.
 - Ratios de imagen.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios y descargas). Mientras tanto, CSV → `demo/fixtures/`.
@@ -570,7 +569,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | Íconos (Navigation, Actions, Contact and social, Other) | `953:537` · `953:538` · `953:539` · `953:540` | 1 · Fundamentos | |
 | accent | `421:2476` | 1 · Fundamentos | |
 | navbar | `395:147` | 2 · Navegación | |
-| logo | `836:217` | 2 · Navegación | Size (lg · md; Size3 y Size4 sin definir) · **construido** (`<chint-logo>`) |
+| logo | `836:217` | 2 · Navegación | Size (lg · md), Tone (Default · On dark) · **construido** (`<chint-logo>`) |
 | menu/primary | `804:1284` | 2 · Navegación | |
 | menu/family | `682:628` | 2 · Navegación | |
 | footer | `414:1837` | 2 · Navegación | |

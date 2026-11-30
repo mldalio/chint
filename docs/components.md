@@ -260,6 +260,6 @@
 
 ## logo
 
-> Logo CHINT a color. Size lg (131×31) para desktop, md (101×24) para tablet/mobile.
+> Logo CHINT. Size lg (131×31) para desktop, md (101×24) para tablet/mobile. Tone Default (a color) sobre fondos claros; Tone On dark (blanco con el punto rojo) sobre color/bg/inverse, por ejemplo el footer.
 
-- Props: Size (lg · md). En código: `size` (`lg` · `md`). El set tiene además `Size=Size3` y `Size=Size4` (logo blanco, iguales entre sí) que la descripción no nombra: no se construyen hasta que se definan.
+- Props: Size (lg · md), Tone (Default · On dark). En código: `size` (`lg` · `md`) y `tone` (`default` · `on-dark`). Desde 2026-11-30 (antes las variantes On dark se llamaban Size3 y Size4).
