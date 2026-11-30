@@ -1,0 +1,12 @@
+/* <chint-control-view-switcher> · Figma: control/view-switcher (446:2644). Solo tokens semánticos. */
+:host { display: inline-flex; }
+
+.group {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-xs);
+  padding: var(--chint-space-padding-sm);
+  background: var(--chint-color-bg-page);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-md);
+}

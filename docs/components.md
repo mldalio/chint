@@ -30,6 +30,7 @@
 | variant/option | [`1192:3404`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1192-3404) | [`doc/variant-option · 1410:4512`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1410-4512) | [`<chint-variant-option>`](../src/components/variant-option/README.md) | Construido · 2026-11-30 |
 | variant/selector | [`1192:3409`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1192-3409) | [`doc/variant-selector · 1410:4591`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1410-4591) | [`<chint-variant-selector>`](../src/components/variant-selector/README.md) | Construido · 2026-11-30 |
 | variant/table-row | [`1192:4151`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1192-4151) | [`doc/variant-table-row · 1410:4686`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1410-4686) | [`<chint-variant-table-row>`](../src/components/variant-table-row/README.md) | Construido · 2026-11-30 |
+| control/view-switcher | [`446:2644`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=446-2644) | [`doc/control-view-switcher · 1414:4626`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1414-4626) | [`<chint-control-view-switcher>`](../src/components/control-view-switcher/README.md) | Construido · 2026-11-30 |
 
 ## button
 
@@ -158,3 +159,9 @@
 > Fila de la tabla "Todas las variantes" de la ficha: radio para elegir la variante, código y hasta 4 atributos. Elegir una fila carga esa variante en la ficha (mismo resultado que los selectores). Type=Header para la fila de títulos. Usar cuando la familia tiene más de ~20 variantes.
 
 - Props: Type (Header · Row), State (Default · Hover · Selected), Code, Attr 1 a 4, Show attr 3, Show attr 4. 4 variantes. En código: `type`, `selected`, slots `code` y `attr-1` a `attr-4`, `show-attr-3`, `show-attr-4`, `name`, `value`. Row es un radio form-associated; Header es solo visual.
+
+## control/view-switcher
+
+> Alterna resultados entre vista lista y grilla. Usar en Encabezado de segmento.
+
+- Props: Active view (List · Grid). 2 variantes, con dos instancias de button/icon sm (Primary la activa, Tertiary la otra). En código: `active-view` y evento `change` (`detail.view`).
