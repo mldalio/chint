@@ -41,3 +41,4 @@ import './components/product-compatibility-link/product-compatibility-link.js';
 import './components/list-check-item/list-check-item.js';
 import './components/stat-item/stat-item.js';
 import './components/section-heading/section-heading.js';
+import './components/faq-item/faq-item.js';

@@ -215,3 +215,9 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - El acento (`accent`, Menu=Menu2) se dibuja dentro del componente como barra decorativa (`aria-hidden`) con `gradient/brand-vertical`; sus medidas (8 × 32) y el gap de 10 no tienen token.
 - section/header (`573:1114`) está deprecado en Figma: no se construye.
 - En Figma, los gaps de 16 y 8 del set se enlazaron a `space/gap/md` y `space/gap/sm`.
+
+## 2026-11-30 · faq/item (pedido del equipo)
+
+- El set no tenía estado abierto ni capa de respuesta. Pedido del equipo: se construye con slot `answer` y el ícono `minus` al abrir. La respuesta va en `role/body`, `color/text/secondary`, a `space/gap/sm` de la pregunta; quedó escrito en la descripción del componente en Figma, con el pendiente de dibujar la variante abierta.
+- La pregunta es un `<button aria-expanded>` y la respuesta una región nombrada por la pregunta, conectadas con `src/base/disclosure.js`. Atributo `open` y evento `toggle`; cada ítem abre y cierra por su cuenta.
+- En Figma, el texto de la pregunta (Inter 16 Bold suelto) pasa a `role/body-strong` y el padding vertical de 20 se enlaza a `space/padding/md-lg`.
