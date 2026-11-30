@@ -1,0 +1,42 @@
+/* <chint-control-checkbox> · Figma: control/checkbox (1174:3360). Solo tokens semánticos. */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  flex: none;
+  cursor: pointer;
+  border-radius: var(--chint-radius-2xs);
+  -webkit-tap-highlight-color: transparent;
+}
+:host([disabled]) { cursor: not-allowed; }
+
+/* Foco: anillo separado, solo con teclado. */
+:host(:focus-visible) {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--chint-icon-sm);
+  block-size: var(--chint-icon-sm);
+  border-radius: var(--chint-radius-2xs);
+  background: var(--chint-color-bg-page);
+  /* Borde interior (stroke INSIDE). TODO (diseño): Figma usa 1,5 px, sin token; se usa border/default. */
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-control);
+  color: var(--chint-color-icon-inverse);
+}
+.icon { visibility: hidden; }
+
+:host([checked]) .box {
+  background: var(--chint-color-bg-brand);
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand);
+}
+:host([checked]) .icon { visibility: visible; }
+
+:host([disabled]) .box {
+  background: var(--chint-color-bg-muted);
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-subtle);
+  color: var(--chint-color-icon-muted);
+}
