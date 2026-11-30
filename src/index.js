@@ -39,3 +39,4 @@ import './components/product-see-more/product-see-more.js';
 import './components/product-group-header/product-group-header.js';
 import './components/product-compatibility-link/product-compatibility-link.js';
 import './components/list-check-item/list-check-item.js';
+import './components/stat-item/stat-item.js';

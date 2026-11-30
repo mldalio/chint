@@ -198,3 +198,9 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - El set no tiene variante sin foto: si no llega imagen por el slot `image`, la miniatura no se muestra (regla de datos faltantes), en lugar de dibujar placeholder/image.
 - Miniatura de 48 sin token: se calcula como dos líneas de `role/body`. Imagen de 41 → padding `space/padding/2xs` (42). Gap de 2 entre textos → `space/gap/none`. Radios `radius/8` y `radius/4` (primitivos en Figma) → `radius/sm` y `radius/xs`.
 - **check-item**: el ✓ de Figma es un carácter de texto en `color/text/success`, no un ícono: se respeta, con `aria-hidden`. El host es `role="listitem"` y la página lo pone dentro de un `<ul role="list">` (con `role` explícito, axe acepta ítems que no son `<li>`).
+
+## 2026-11-30 · stat/item
+
+- La prop «Style» de Figma no puede ser atributo: `style` es global en HTML. En código es `type` (`card` · `divider`), el nombre que pide la convención de DESIGN.md §8; queda pendiente renombrarla en Figma.
+- Value, Label y Description llegan por slots con el mismo nombre (texto indexable desde el HTML).
+- Divider: el padding usa los primitivos `space/16` y `space/24` en Figma. En código, `space/padding/md` y `space/padding/lg` (en Mobile 20 en vez de 24, fluido).
