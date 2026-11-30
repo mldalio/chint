@@ -1,0 +1,39 @@
+/* <chint-control-radio> · Figma: control/radio (1174:3365). Solo tokens semánticos. */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  flex: none;
+  cursor: pointer;
+  border-radius: var(--chint-radius-full);
+  -webkit-tap-highlight-color: transparent;
+}
+:host([disabled]) { cursor: not-allowed; }
+
+:host(:focus-visible) {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.dot {
+  display: block;
+  inline-size: var(--chint-icon-sm);
+  block-size: var(--chint-icon-sm);
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-bg-page);
+  /* TODO (diseño): Figma usa 1,5 px, sin token; se usa border/default. */
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-control);
+}
+
+/* Marcado: anillo grueso que deja un punto central del color de fondo.
+   TODO (diseño): Figma usa un trazo de 5 px, sin token; se usa space/padding/xs (4). */
+:host([checked]) .dot {
+  box-shadow: inset 0 0 0 var(--chint-space-padding-xs) var(--chint-color-border-brand);
+}
+
+:host([disabled]) .dot {
+  background: var(--chint-color-bg-muted);
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-subtle);
+}
+:host([disabled][checked]) .dot {
+  box-shadow: inset 0 0 0 var(--chint-space-padding-xs) var(--chint-color-text-disabled);
+}
