@@ -41,7 +41,7 @@
 | list/check-item | [`761:177`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-177) | [`doc/list-check-item · 1441:4911`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1441-4911) | [`<chint-list-check-item>`](../src/components/list-check-item/README.md) | Construido · 2026-11-30 |
 | stat/item | [`860:309`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=860-309) | [`doc/stat-item · 1441:4961`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1441-4961) | [`<chint-stat-item>`](../src/components/stat-item/README.md) | Construido · 2026-11-30 |
 | section/heading | [`642:16384`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=642-16384) | [`doc/section-heading · 1448:4897`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-4897) | [`<chint-section-heading>`](../src/components/section-heading/README.md) | Construido · 2026-11-30 |
-| faq/item | [`573:1133`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=573-1133) | [`doc/faq-item · 1448:4994`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-4994) | [`<chint-faq-item>`](../src/components/faq-item/README.md) | Construido · 2026-11-30 |
+| faq/item | [`1454:10229`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1454-10229) | [`doc/faq-item · 1448:4994`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-4994) | [`<chint-faq-item>`](../src/components/faq-item/README.md) | Construido · 2026-11-30 |
 | document/row | [`1315:23949`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1315-23949) | [`doc/document-row · 1448:5072`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-5072) | [`<chint-document-row>`](../src/components/document-row/README.md) | Construido · 2026-11-30 |
 
 ## button
@@ -244,14 +244,15 @@
 ## faq/item
 
 > Ítem de preguntas frecuentes (Home). Pregunta visible; la respuesta se despliega al abrir. En código: <button aria-expanded> + panel asociado con aria-controls.
-> Abierto: el ícono pasa de plus a minus y debajo de la pregunta aparece la respuesta (slot Answer en código: role/body en color/text/secondary, separada space/gap/sm). Pendiente: dibujar la variante abierta.
+> State=Closed: ícono plus. State=Open: ícono minus y debajo la respuesta (Answer: role/body en color/text/secondary, a space/gap/sm de la pregunta).
 
-- Props: Question. En código: contenido, slot `answer`, `open` (`aria-expanded`, ícono plus → minus) y evento `toggle`.
+- Props: Question, Answer, State (Closed · Open). En código: contenido, slot `answer`, `open` (`aria-expanded`, ícono plus → minus) y evento `toggle`.
 
 ## document/row
 
 > Fila de la lista de documentos de un producto (ficha técnica, manual, certificado).
 > Title = nombre del documento; Meta = formato, peso e idioma (ej. "PDF · 1,2 MB · Español").
+> Format=Pdf: ícono de archivo PDF. Format=Other: icon/document para cualquier otro formato.
 > Una sola acción: Descargar, con el ícono download. Layout=Inline para desktop y tablet; Layout=Stacked para mobile (botón Descargar a todo el ancho).
 
-- Props: Title, Meta, Layout (Inline · Stacked). En código: contenido, slots `meta` y `action-label` (por defecto «Descargar»), `href` y `target`. Layout es media query.
+- Props: Title, Meta, Format (Pdf · Other), Layout (Inline · Stacked). En código: contenido, slots `meta` y `action-label` (por defecto «Descargar»), `format` (`pdf` · `other`), `href` y `target`. Layout es media query.

@@ -12,14 +12,13 @@
   box-shadow: var(--chint-elevation-card);
 }
 
-/* Miniatura: tan alta como los dos textos (role/body-lg + role/body-sm = 52 en Figma). */
+/* Miniatura size/thumbnail. */
 .thumb {
-  --_size: calc(var(--chint-type-body-lg-leading) + var(--chint-type-body-sm-leading));
   flex: none;
   display: grid;
   place-items: center;
-  inline-size: var(--_size);
-  block-size: var(--_size);
+  inline-size: var(--chint-size-thumbnail);
+  block-size: var(--chint-size-thumbnail);
   padding: var(--chint-space-padding-2xs);
   box-sizing: border-box;
   overflow: hidden;

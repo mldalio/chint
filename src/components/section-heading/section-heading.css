@@ -7,7 +7,6 @@
 }
 [hidden] { display: none !important; }
 
-/* Gap de 10 entre acento y título: TODO (token) sin semántico; se usa space/gap/sm. */
 .title-group {
   display: flex;
   align-items: center;
@@ -15,12 +14,11 @@
   min-inline-size: 0;
 }
 
-/* accent · Menu=Menu2: barra de 8 × 32 en gradient/brand-vertical. TODO (token): medidas sin semántico;
-   se usan space/gap/sm (8) e icon/2xl (32). */
+/* accent · Menu=Menu2: barra size/accent-width × size/accent-height en gradient/brand-vertical. */
 .accent {
   flex: none;
-  inline-size: var(--chint-space-gap-sm);
-  block-size: var(--chint-icon-2xl);
+  inline-size: var(--chint-size-accent-width);
+  block-size: var(--chint-size-accent-height);
   background: var(--chint-gradient-brand-vertical);
   border-radius: var(--chint-radius-xs);
 }

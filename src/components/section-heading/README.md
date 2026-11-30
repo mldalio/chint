@@ -26,10 +26,9 @@ Figma: [section/heading · 642:16384](https://www.figma.com/design/nXF3np2alZS19
 ## Tokens
 
 - Título `role/heading-2` (Mobile `role/heading-3`) en `color/text/primary`. Enlace `role/label-lg-strong` en `color/text/link` (hover `color/text/link-hover`), ícono `icon/sm`.
-- Acento `gradient/brand-vertical`, radio `radius/xs`. Gaps `space/gap/md` y `space/gap/sm`.
+- Acento `size/accent-width` × `size/accent-height` en `gradient/brand-vertical`, radio `radius/xs`. Gaps `space/gap/md` y `space/gap/sm`.
 
 ## Pendientes (TODO)
 
-- Gap de 10 entre acento y título sin token (en código `space/gap/sm`).
-- Acento de 8 × 32 sin token (en código `space/gap/sm` e `icon/2xl`). El componente accent (`421:2476`) no está construido aparte: se dibuja dentro de este.
+- El componente accent (`421:2476`) no está construido aparte: se dibuja dentro de este.
 - El texto del Link y el ícono «external-link» sugieren otra página; si abre en pestaña nueva, la página pone `target="_blank"`.
