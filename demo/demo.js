@@ -125,3 +125,6 @@ function updateMode() {
 }
 updateMode();
 addEventListener('resize', updateMode);
+
+// filter/group: evento toggle
+for (const g of document.querySelectorAll('chint-filter-group')) g.addEventListener('toggle', (e) => { document.querySelector('#demo-fg-out').textContent = 'toggle: ' + g.querySelector('[slot=title]').textContent + ' → ' + (e.detail.open ? 'abierto' : 'cerrado'); });

@@ -1,0 +1,22 @@
+/* <chint-filter-group> · Figma: filter/group (1174:3446). Solo tokens semánticos. */
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-sm-md);
+  background: var(--chint-color-bg-page);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  /* TODO (diseño): gap de 6 enlazado al primitivo space/6, sin semántico; se usa space/gap/xs (4). */
+  gap: var(--chint-space-gap-xs);
+}
+.options[hidden], .divider[hidden] { display: none; }
+
+/* Show divider: línea de 1 px en color/border/default debajo del grupo. */
+.divider {
+  display: block;
+  block-size: var(--chint-border-default);
+  background: var(--chint-color-border-default);
+}

@@ -426,6 +426,8 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-tab-list>` | slot `tabs` | Rol tablist, flechas, Inicio y Fin; desplazamiento horizontal. Evento `change` |
 | `<chint-tooltip>` | `position` (auto · top · bottom), slot `title` | Burbuja `bg/inverse` en el top layer; disparador `icon/info` (Active relleno) |
 | `<chint-filter-option>` | `control` (checkbox · radio · none), `selected`, `disabled`, `show-count` (slot `count`), `show-icon` + `icon`, `name`, `value` | Alto 34; None `bg/brand-subtle` seleccionado. La fila es el control (form-associated); dibuja un `<chint-control-*>` inerte |
+| `<chint-filter-group-header>` | `open` (State Expanded · Collapsed) | Botón con `aria-expanded`; título `role/body-lg-strong`, flecha `icon/sm`. Lo arma `<chint-filter-group>` |
+| `<chint-filter-group>` | `open` (Show options + State del header), `show-divider`, slots `title` y `options` | Gap `space/gap/sm-md`, divisor `color/border/default`. Disclosure (`src/base/disclosure.js`); evento `toggle` |
 
 ### Accesorios
 
@@ -447,7 +449,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - **Íconos:** Lucide, desde `src/base/icons.js`, trazo en `currentColor` (AGENTS.md · Íconos). Están todos los de la página 00 Componentes salvo los «Suggested» (se suman cuando un componente los usa) y los logos de redes. Los íconos propios que no existen en Lucide (por ahora `info-filled`, el estado Active de `icon/info`) se exportan como SVG de Figma y se dibujan con relleno.
 - **Botón o link:** `src/base/action-element.js` arma el elemento interno de button y button/icon: `<a>` si hay `href`, `<button>` si no.
 - **Cards:** todas claras. Toman el ancho de su columna (FILL); no se pisa el tamaño en la instancia.
-- **Desplegables:** un solo disclosure base en código.
+- **Desplegables:** un solo disclosure base en código: `src/base/disclosure.js` (disparador con `aria-expanded` y `ariaControlsElements`, panel con `hidden`). Lo usa `<chint-filter-group>`.
 - **Cantidades variables:** en Figma se ocultan las que sobran; en código la cantidad es libre (salvo el tope de 3 filas de accesorios y relacionados).
 
 ### Overlays
@@ -500,7 +502,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - control/checkbox y control/radio: bordes de 1,5 px y anillo de 5 px sin token; área táctil de 16 px.
 - pagination/item: texto sin estilo `role/*`; Focus de 2 px pegado.
 - tab: padding de 14 y gap de 6 sin semánticos; Active 2 px más alto que Default. tab/list: gap en el primitivo `space/32`.
-- filter/option: padding vertical en el primitivo `space/5`; None con padding de 8 y alto fijo de 34 (el texto no entra).
+- filter/option: padding vertical en el primitivo `space/5`; None con padding de 8 y alto fijo de 34 (el texto no entra). filter/group: gap entre opciones en el primitivo `space/6`.
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.
@@ -535,7 +537,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | chip/filter | `453:117` | 4 · Controles y formularios | Size (md · sm), State (Default · Hover · Pressed · Focus · Selected · Selected hover · Disabled), Label, Count, Show count, Show close · **construido** (`<chint-chip-filter>`) |
 | control/view-switcher | `446:2644` | 4 · Controles y formularios | |
 | control/checkbox · control/radio | `1174:3360` · `1174:3365` | 4 · Controles y formularios | Checked (False · True), State (Default · Disabled) · **construidos** (`<chint-control-checkbox>`, `<chint-control-radio>`) |
-| filter/option · filter/group-header · filter/group · filter/panel-header · filter/panel · filter/drawer | `1174:3436` · `1174:3445` · `1174:3446` · `1174:3471` · `1294:12682` · `1295:4108` | 4 · Controles y formularios | filter/option: Control (Checkbox · Radio · None), State (Default · Hover · Selected · Disabled), Label, Count, Show count, Show icon, Icon · **construido** (`<chint-filter-option>`) |
+| filter/option · filter/group-header · filter/group · filter/panel-header · filter/panel · filter/drawer | `1174:3436` · `1174:3445` · `1174:3446` · `1174:3471` · `1294:12682` · `1295:4108` | 4 · Controles y formularios | filter/option: Control (Checkbox · Radio · None), State (Default · Hover · Selected · Disabled), Label, Count, Show count, Show icon, Icon · filter/group-header: Title, State (Expanded · Collapsed) · filter/group: slot Options, Show options, Show divider · **construidos** (`<chint-filter-option>`, `<chint-filter-group-header>`, `<chint-filter-group>`) |
 | variant/option · variant/selector · variant/table-row | `1192:3404` · `1192:3409` · `1192:4151` | 4 · Controles y formularios | |
 | product/spec-row · product/table-header · product/spec-group | `520:139` · `757:149` · `1211:11521` | 5 · Contenido y datos | |
 | product/related-row · product/see-more · product/group-header | `757:114` · `761:173` · `1328:4658` | 5 · Contenido y datos | |

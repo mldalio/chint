@@ -1,0 +1,31 @@
+# chint-filter-group-header
+
+Figma: [filter/group-header · 1174:3445](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3445) · Ficha: [doc/filter-group-header](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1378-3959) (página 00 Documentación)
+
+> Encabezado de un grupo de filtros: título y flecha para abrir/cerrar. Se usa dentro de filter/group.
+> — descripción del componente en Figma
+
+Normalmente no se escribe a mano: `<chint-filter-group>` lo arma en su Shadow DOM y le pasa el título.
+
+```html
+<chint-filter-group-header open>Cantidad de polos</chint-filter-group-header>
+```
+
+## Props
+
+| Figma | En código | Valores | Por defecto | Notas |
+| --- | --- | --- | --- | --- |
+| Title | contenido (slot por defecto) | texto | — | |
+| State | `open` | booleano: Expanded = `open`, Collapsed = sin `open` | **Collapsed** | En Figma viene en Expanded. Pone `aria-expanded` en el botón y cambia la flecha (`chevron-up` / `chevron-down`). |
+
+## Comportamiento
+
+- Es un `<button>` (Tab, Enter, Espacio). El elemento no cambia `open` solo: lo maneja `<chint-filter-group>` con `src/base/disclosure.js`. La propiedad `.trigger` es el botón interno.
+
+## Tokens
+
+- Título `role/body-lg-strong` en `color/text/primary`; flecha `icon/sm` (16) en `color/icon/default`. Gap `space/gap/sm`. Alto 28 (interlineado de body-lg).
+
+## Pendientes (TODO)
+
+- Figma no tiene Hover ni Focus: el foco usa el anillo estándar.

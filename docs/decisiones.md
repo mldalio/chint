@@ -95,3 +95,11 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - State=Selected se escribe `selected` (como en Figma); en JS también responde a `.checked`, como un control nativo.
 - `ChintFormControl` refleja `aria-disabled` en el host además de ElementInternals: axe no lee ElementInternals y marcaba el contraste del texto deshabilitado, que WCAG exime. Aplica también a checkbox y radio.
 - En Figma se enlazaron a semánticos los primitivos de filter/option (gap `space/8` → `space/gap/sm`; padding 0, 8 y 12 → `space/padding/none`, `sm`, `sm-md`). `space/5` queda: no tiene semántico.
+
+## 2026-11-30 · filter/group-header y filter/group
+
+- Se crea `src/base/disclosure.js` (lo pedía AGENTS.md): conecta un disparador con su panel (`aria-expanded`, `ariaControlsElements`, `hidden`). Sin animación hasta que haya tokens de movimiento.
+- En Figma, cerrar un grupo son dos props (header en Collapsed y Show options apagado). En código es un solo atributo, `open`, para que no puedan quedar desincronizados. El State del header también se escribe `open` (Expanded), como los demás desplegables (DESIGN.md §7).
+- El slot Options de Figma es `slot="options"` y el título del header es `slot="title"` en el grupo.
+- El grupo emite `toggle` (`detail.open`) al abrirse o cerrarse desde el encabezado, como `<details>`.
+- En Figma se enlazaron los gaps del grupo y del header a `space/gap/sm-md` y `space/gap/sm` (antes primitivos `space/12` y `space/8`). El gap entre opciones (`space/6`) queda: no tiene semántico.

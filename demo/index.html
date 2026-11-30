@@ -161,6 +161,37 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-filter-group">
+    <h2 id="demo-filter-group" class="role-heading-3">filter/group-header · filter/group</h2>
+    <p class="role-body-sm demo-muted">Figma 1174:3445 · 1174:3446. El encabezado abre y cierra el grupo (open). Show divider en todos menos el último.</p>
+    <div class="demo-filter-grid">
+      <div class="demo-filter-col">
+        <chint-filter-group open show-divider id="fg1">
+          <span slot="title">Cantidad de polos</span>
+          <chint-filter-option slot="options" name="g-polos" value="1" show-count>1 polo <span slot="count">12</span></chint-filter-option>
+          <chint-filter-option slot="options" name="g-polos" value="2" show-count selected>2 polos <span slot="count">8</span></chint-filter-option>
+          <chint-filter-option slot="options" name="g-polos" value="3" show-count>3 polos <span slot="count">5</span></chint-filter-option>
+        </chint-filter-group>
+        <chint-filter-group show-divider>
+          <span slot="title">Curva (cerrado)</span>
+          <chint-filter-option slot="options" control="radio" name="g-curva" value="B" show-count>Curva B <span slot="count">12</span></chint-filter-option>
+          <chint-filter-option slot="options" control="radio" name="g-curva" value="C" show-count>Curva C <span slot="count">30</span></chint-filter-option>
+        </chint-filter-group>
+        <chint-filter-group open>
+          <span slot="title">Corriente nominal con un título largo que ocupa dos líneas</span>
+          <chint-filter-option slot="options" control="radio" name="g-in" value="10" show-count selected>10 A <span slot="count">40</span></chint-filter-option>
+          <chint-filter-option slot="options" control="radio" name="g-in" value="16" show-count>16 A <span slot="count">22</span></chint-filter-option>
+          <chint-filter-option slot="options" control="radio" name="g-in" value="20" show-count disabled>20 A <span slot="count">0</span></chint-filter-option>
+        </chint-filter-group>
+      </div>
+      <div class="demo-filter-col">
+        <chint-filter-group-header open>filter/group-header · Expanded</chint-filter-group-header>
+        <chint-filter-group-header>filter/group-header · Collapsed</chint-filter-group-header>
+        <output class="role-body-sm demo-muted" id="demo-fg-out"></output>
+      </div>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-nav">
     <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item</h2>
     <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502.</p>

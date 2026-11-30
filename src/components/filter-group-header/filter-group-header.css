@@ -1,0 +1,28 @@
+/* <chint-filter-group-header> · Figma: filter/group-header (1174:3445). Solo tokens semánticos. */
+:host { display: block; }
+
+.header {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--chint-color-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  text-align: start;
+
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  inline-size: 100%;
+  border-radius: var(--chint-radius-xs);
+}
+.header:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.title { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
+.chevron { color: var(--chint-color-icon-default); }
