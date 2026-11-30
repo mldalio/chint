@@ -1,0 +1,61 @@
+/* <chint-tooltip> · Figma: tooltip (520:119) + icon/info (953:540). Solo tokens semánticos.
+   Varios valores de la burbuja no están enlazados en Figma: se usan los tokens más cercanos con TODO. */
+:host { display: inline-flex; vertical-align: middle; }
+
+/* Disparador: icon/info de 24 (icon/lg). Default en color/icon/default; Active (abierto) relleno en color/icon/brand. */
+.trigger {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  display: inline-flex;
+  border-radius: var(--chint-radius-full);
+  color: var(--chint-color-icon-default);
+}
+.trigger .active { display: none; }
+.trigger[aria-expanded="true"] { color: var(--chint-color-icon-brand); }
+.trigger[aria-expanded="true"] .default { display: none; }
+.trigger[aria-expanded="true"] .active { display: block; }
+.trigger:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Burbuja (top layer). Reset de los estilos de [popover]. */
+.bubble {
+  --_gap: var(--chint-space-gap-xs);           /* distancia entre el ícono y la punta de la flecha */
+  --_caret-inset: var(--chint-space-padding-md); /* TODO (diseño): Figma 19 px desde el borde, sin token */
+  --_edge: var(--chint-space-padding-sm);       /* margen mínimo con el borde de la ventana */
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  overflow: visible;
+  box-sizing: border-box;
+  display: none;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xs);
+  /* TODO (diseño): padding 12 / 14 sin enlazar; 14 no tiene token, se usa space/padding/sm-md en los dos ejes. */
+  padding: var(--chint-space-padding-sm-md);
+  /* TODO (diseño): ancho máximo de 280 sin token; se usa layout/card-min (280 en Desktop, menos en Mobile). */
+  inline-size: max-content;
+  max-inline-size: min(var(--chint-layout-card-min), calc(100vw - var(--_edge) * 2));
+  border-radius: var(--chint-radius-sm); /* Figma: 8 sin enlazar */
+  background: var(--chint-color-bg-inverse);
+  color: var(--chint-color-text-inverse);
+  box-shadow: var(--chint-elevation-overlay);
+}
+.bubble:popover-open { display: flex; }
+
+/* Flecha: triángulo de 12 × 6. TODO (diseño): Figma 14 × 7 sin token. */
+.caret {
+  position: absolute;
+  inline-size: var(--chint-space-padding-sm-md);
+  block-size: calc(var(--chint-space-padding-sm-md) / 2);
+  background: var(--chint-color-bg-inverse);
+}
+.bubble[data-placement="top"] .caret { top: 100%; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.bubble[data-placement="bottom"] .caret { bottom: 100%; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
