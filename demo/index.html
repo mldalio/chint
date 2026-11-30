@@ -402,6 +402,35 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-related">
+    <h2 id="demo-related" class="role-heading-3">product/related-row · product/see-more · product/group-header</h2>
+    <p class="role-body-sm demo-muted">Figma 757:114 · 761:173 · 1328:4658. La fila entera es el link (href); «Ver» es solo visual. Sin imagen, placeholder/image. Datos de ejemplo del CSV.</p>
+    <div class="demo-spec">
+      <chint-product-group-header open show-count id="demo-gh">Telerruptores <span slot="count">4</span></chint-product-group-header>
+      <chint-product-related-row href="#njmc1-16-1p-ac230v" show-button>
+        <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/657077.png" alt="">
+        Telerruptor DIN 16 A 1P
+        <span slot="detail">Bobina 230 VCA · NJMC1-16/1P AC230V</span>
+      </chint-product-related-row>
+      <chint-product-related-row href="#njmc1-16-2p-ac24v" show-button>
+        Telerruptor DIN 16 A 2P (sin foto)
+        <span slot="detail">Bobina 24 VCA · NJMC1-16/2P AC24V</span>
+      </chint-product-related-row>
+      <chint-product-related-row href="#njmc1-16-2p-ac230v" show-arrow>
+        <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/657053.png" alt="">
+        Con flecha (resultados de búsqueda)
+        <span slot="detail">Bobina 230 VCA · NJMC1-16/2P AC230V</span>
+      </chint-product-related-row>
+      <chint-product-related-row href="#largo" show-button>
+        Interruptor termomagnético de caja moldeada con un nombre comercial muy largo que ocupa más de una línea
+        <span slot="detail">Un dato clave también largo · NM8N-250S TM 3P 250A 50kA con código extenso</span>
+      </chint-product-related-row>
+      <chint-product-see-more id="demo-see-more">Ver los 9 contactos auxiliares ↓</chint-product-see-more>
+      <chint-product-group-header>Productos compatibles (cerrado, sin cantidad)</chint-product-group-header>
+      <output class="role-body-sm demo-muted" id="demo-related-out"></output>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-nav">
     <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item</h2>
     <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502.</p>

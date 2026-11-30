@@ -1,0 +1,33 @@
+/* <chint-product-group-header> · Figma: product/group-header (1328:4658). Solo tokens semánticos.
+   Alto 61: padding md + interlineado de role/body-lg + padding md + línea inferior. */
+:host { display: block; }
+
+.header {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-md);
+  inline-size: 100%;
+  padding: var(--chint-space-padding-md);
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  color: var(--chint-color-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.header:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.title { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
+.meta { flex: none; display: flex; align-items: center; gap: var(--chint-space-gap-sm); }
+.count {
+  padding: var(--chint-space-padding-2xs) var(--chint-space-padding-sm);
+  background: var(--chint-color-bg-brand-subtle);
+  border-radius: var(--chint-radius-full);
+  color: var(--chint-color-text-brand);
+  white-space: nowrap;
+}
+.count[hidden] { display: none; }
+.chevron { color: var(--chint-color-icon-brand); }

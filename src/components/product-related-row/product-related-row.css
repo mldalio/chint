@@ -1,0 +1,60 @@
+/* <chint-product-related-row> · Figma: product/related-row (757:114). Solo tokens semánticos.
+   Alto 82: padding sm-md + botón lg (56) + padding sm-md + borde. */
+:host {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-md);
+  padding: var(--chint-space-padding-sm-md);
+  background: var(--chint-color-bg-page);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-sm);
+  box-shadow: var(--chint-elevation-card);
+}
+
+/* Miniatura: tan alta como los dos textos (role/body-lg + role/body-sm = 52 en Figma). */
+.thumb {
+  --_size: calc(var(--chint-type-body-lg-leading) + var(--chint-type-body-sm-leading));
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  /* TODO (diseño): la imagen mide 45 dentro de 52, sin token; se usa space/padding/2xs (3) alrededor. */
+  padding: var(--chint-space-padding-2xs);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--chint-color-bg-subtle);
+  border-radius: var(--chint-radius-xs);
+}
+::slotted([slot="image"]) { inline-size: 100%; block-size: 100%; object-fit: contain; }
+/* placeholder/image: icon/brand al 45 %. TODO (diseño): 28 de lado y opacidad de 45 % sin token
+   (se arma con icon/lg + space/padding/xs; opacidad escrita como en button). */
+.placeholder {
+  inline-size: calc(var(--chint-icon-lg) + var(--chint-space-padding-xs));
+  block-size: calc(var(--chint-icon-lg) + var(--chint-space-padding-xs));
+  color: var(--chint-color-icon-brand);
+  opacity: 0.45;
+}
+
+.texts { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.title { color: var(--chint-color-text-primary); text-decoration: none; }
+.detail { color: var(--chint-color-text-tertiary); }
+
+/* Toda la fila es el link: el área del <a> se estira sobre el host. */
+.title[href]::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.title:focus-visible { outline: none; }
+.title:focus-visible::after {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--chint-radius-sm);
+}
+
+.action { flex: none; }
+.action[hidden] { display: none; }
+.arrow { color: var(--chint-color-icon-default); }
+
+/* Hover: el título toma el color de link (Figma no dibuja Hover de la fila). */
+@media (hover: hover) and (pointer: fine) {
+  .title[href]:hover { color: var(--chint-color-text-link-hover); }
+}

@@ -158,3 +158,6 @@ customElements.whenDefined('chint-variant-selector').then(() => requestAnimation
 
 // Selector de vista
 document.querySelector('#demo-view').addEventListener('change', (e) => { document.querySelector('#demo-view-out').textContent = 'Vista: ' + e.detail.view; });
+
+// Grupos de productos: muestra el evento toggle
+for (const id of ['#demo-gh', '#demo-see-more']) document.querySelector(id).addEventListener('toggle', (e) => { document.querySelector('#demo-related-out').textContent = id + ' toggle: open=' + e.detail.open; });

@@ -34,6 +34,9 @@
 | product/spec-row | [`520:139`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=520-139) | [`doc/product-spec-row · 1421:4647`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1421-4647) | [`<chint-product-spec-row>`](../src/components/product-spec-row/README.md) | Construido · 2026-11-30 |
 | product/table-header | [`757:149`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=757-149) | [`doc/product-table-header · 1421:4725`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1421-4725) | [`<chint-product-table-header>`](../src/components/product-table-header/README.md) | Construido · 2026-11-30 |
 | product/spec-group | [`1211:11521`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1211-11521) | [`doc/product-spec-group · 1421:4780`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1421-4780) | [`<chint-product-spec-group>`](../src/components/product-spec-group/README.md) | Construido · 2026-11-30 |
+| product/related-row | [`757:114`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=757-114) | [`doc/product-related-row · 1425:4751`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1425-4751) | [`<chint-product-related-row>`](../src/components/product-related-row/README.md) | Construido · 2026-11-30 |
+| product/see-more | [`761:173`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-173) | [`doc/product-see-more · 1425:4851`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1425-4851) | [`<chint-product-see-more>`](../src/components/product-see-more/README.md) | Construido · 2026-11-30 |
+| product/group-header | [`1328:4658`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1328-4658) | [`doc/product-group-header · 1425:4914`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1425-4914) | [`<chint-product-group-header>`](../src/components/product-group-header/README.md) | Construido · 2026-11-30 |
 
 ## button
 
@@ -186,3 +189,24 @@
 > Grupo de especificaciones de la ficha: encabezado (Title + Count, p. ej. "5 datos") y slot "Rows" con instancias de product/spec-row. Usar Layout=Mobile en las filas en mobile. Actualizar Count a mano según la cantidad de filas.
 
 - Props: Title, Count, slot Rows. En código: slots `title`, `count` y `rows`. Las filas van en un contenedor `role="table"` nombrado con el título.
+
+## product/related-row
+
+> Fila de repuesto, accesorio o complemento dentro de un grupo. Title = nombre comercial, Detail = dato clave + código. Usar Image=No photo cuando no hay foto del producto. La fila completa es el área clickeable; el botón "Ver" es la acción visible.
+> Show arrow / Show button: la fila puede terminar en un botón o en una flecha (fila clickeable entera, usado en resultados de búsqueda).
+
+- Props: Title, Detail, Show arrow, Show button, Image (Photo · No photo). En código: contenido, slots `detail`, `image` y `action-label`; `show-button`, `show-arrow`, `href`. Sin imagen se dibuja placeholder/image (ícono propio `placeholder-image`).
+
+## product/see-more
+
+> Pie de grupo para expandir la lista completa. En código: <button aria-expanded>.
+> Solo se muestra si el grupo tiene más de 3 productos (ver product/related-group).
+> Texto: "Ver los/las [total] [productos del grupo]", con el mismo número que el contador del encabezado (ej.: "Ver las 6 bobinas").
+
+- Props: Text. En código: contenido, `open` (`aria-expanded`) y evento `toggle`.
+
+## product/group-header
+
+> Encabezado de grupo colapsable (acordeón) para la ficha de producto: accesorios y productos compatibles. No usar en los listados de Productos.
+
+- Props: Title, Count, Show count, State (Open · Closed). En código: contenido, slot `count`, `show-count`, `open` y evento `toggle`.
