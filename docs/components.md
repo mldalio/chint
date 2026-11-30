@@ -47,6 +47,7 @@
 | menu/family | [`682:628`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=682-628) | [`doc/menu-family · 1471:5214`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1471-5214) | [`<chint-menu-family>`](../src/components/menu-family/README.md) | Construido · 2026-11-30 |
 | card/family | [`625:3121`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=625-3121) | [`doc/card-family · 1471:5312`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1471-5312) | [`<chint-card-family>`](../src/components/card-family/README.md) | Construido · 2026-11-30 |
 | navbar | [`395:147`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=395-147) | [`doc/navbar · 1476:6274`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1476-6274) | [`<chint-navbar>`](../src/components/navbar/README.md) | Construido · 2026-11-30 |
+| footer | [`414:1837`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=414-1837) | [`doc/footer · 1478:5291`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1478-5291) | [`<chint-footer>`](../src/components/footer/README.md) | Construido · 2026-11-30 |
 | document/row | [`1315:23949`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1315-23949) | [`doc/document-row · 1448:5072`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-5072) | [`<chint-document-row>`](../src/components/document-row/README.md) | Construido · 2026-11-30 |
 
 ## button
@@ -291,3 +292,9 @@
 > Barra de navegación principal del sitio. Size define el breakpoint: Desktop 1440, Desktop XL 1920, Wide 2560, Tablet 768 y Mobile 390 (en tablet/mobile, button/icon para buscar y menú hamburguesa). En código: <header> con <nav aria-label="Principal">.
 
 - Incluye el mega menú (Desktop) y el drawer de tres niveles (Mobile y Tablet) de la página 02 Mega menu (`648:374`). Links por `<a slot="links">`; familias desde `src/data/familias.js`.
+
+## footer
+
+> Footer global. Usar la variante según breakpoint y estirar a ancho completo (Fill). Desktop sirve para 1440, 1920 y 2560.
+
+- Size (Desktop · Tablet · Mobile) es media query. Contenido por slots (`description`, `phone`, `column`, `bottom`); íconos de redes con `data-chint-icon`.

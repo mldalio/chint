@@ -1,0 +1,89 @@
+/* <chint-footer> · Figma: footer (414:1837). Solo tokens semánticos.
+   Banda oscura: color/bg/inverse con color/text/inverse y color/icon/inverse (DESIGN.md §2). */
+:host { display: block; }
+[hidden] { display: none !important; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.footer {
+  padding-block: var(--chint-space-padding-4xl) var(--chint-space-padding-xl-2xl);
+  padding-inline: var(--chint-layout-gutter);
+  background: var(--chint-color-bg-inverse);
+  color: var(--chint-color-text-inverse);
+}
+.inner {
+  display: grid;
+  gap: var(--chint-space-gap-3xl);
+  max-inline-size: var(--chint-layout-max-width);
+  margin-inline: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--chint-radius-xs);
+  -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* ── Fila principal: marca a la izquierda y columnas a la derecha ── */
+.main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--chint-space-gap-3xl);
+}
+.brand {
+  display: grid;
+  justify-items: start;
+  gap: var(--chint-space-gap-md);
+}
+.home { display: inline-flex; }
+/* TODO (diseño): el ancho de 360 del texto no tiene token; se usa layout/measure (400). */
+.description { max-inline-size: var(--chint-layout-measure); }
+
+.columns {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-5xl);
+}
+.column {
+  display: grid;
+  align-content: start;
+  gap: var(--chint-space-gap-md);
+  padding-inline: var(--chint-space-padding-lg);
+}
+.links {
+  display: grid;
+  gap: var(--chint-space-gap-md);
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+}
+.link .icon { color: var(--chint-color-icon-inverse); }
+
+/* ── Barra inferior ── */
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--chint-space-gap-sm);
+  padding-block-start: var(--chint-space-padding-lg);
+  border-block-start: var(--chint-border-default) solid var(--chint-color-border-subtle);
+}
+
+/* ── Tablet: marca arriba, columnas en fila; barra inferior en dos líneas ── */
+@media (max-width: 1023px) {
+  .main { flex-direction: column; }
+  .column { padding-inline: 0; }
+  .bottom { flex-direction: column; }
+}
+
+/* ── Mobile: columnas apiladas ── */
+@media (max-width: 767px) {
+  .columns { flex-direction: column; }
+}

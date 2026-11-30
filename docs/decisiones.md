@@ -265,3 +265,9 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **URLs:** `/productos/<familia>/<subfamilia>`, con la regla de slug del SKU (`docs/urls.md`).
 - **Apertura del mega menú:** con clic o Enter en Productos (no con hover); Esc, clic afuera o salir con Tab lo cierran. Pasar el puntero o el foco por una familia la selecciona.
 - Los links del navbar llegan desde el HTML (`<a slot="links">`) para que sean indexables; el componente arma con ellos la barra y el drawer.
+
+## 2026-11-30 · Footer (pedido del equipo)
+
+- El footer de Figma estaba enlazado a primitivos (`space/80`, `space/56`, `space/96`…). Pasa a semánticos fluidos: padding `space/padding/4xl` (arriba), `space/padding/xl-2xl` (abajo) y `layout/gutter` (lados); gap `space/gap/3xl` (antes 56, normalizado a 64 en Desktop); columnas `space/gap/5xl`; padding de columna `space/padding/lg`. Cada variante tiene su modo explícito de `2 · Semantic · Dimension` (Desktop, Tablet, Mobile): antes resolvían todas en Mobile.
+- Íconos de redes: en el footer de Figma Instagram tenía trazo gris y YouTube relleno blanco con trazo gris. Pasan los cuatro a trazo `color/icon/inverse` sin relleno. En código son `social-*` en `src/base/icons.js` (SVG de Figma, grilla de 20, trazo 1.75).
+- Contenido por slots desde el HTML (indexable); el componente lo dibuja con sus estilos para que no tome los de Webflow.
