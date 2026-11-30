@@ -21,3 +21,6 @@ import './components/tooltip/tooltip.js';
 import './components/filter-option/filter-option.js';
 import './components/filter-group-header/filter-group-header.js';
 import './components/filter-group/filter-group.js';
+import './components/filter-panel-header/filter-panel-header.js';
+import './components/filter-panel/filter-panel.js';
+import './components/filter-drawer/filter-drawer.js';

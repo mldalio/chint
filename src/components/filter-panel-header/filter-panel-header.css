@@ -1,0 +1,39 @@
+/* <chint-filter-panel-header> · Figma: filter/panel-header (1174:3471). Solo tokens semánticos. */
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* En Figma, gap enlazado al primitivo space/8: el semántico de igual valor es space/gap/sm. */
+  gap: var(--chint-space-gap-sm);
+  background: var(--chint-color-bg-page);
+}
+
+.title {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  color: var(--chint-color-text-primary);
+}
+
+.clear {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--chint-color-text-link);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  flex: none;
+  white-space: nowrap;
+  border-radius: var(--chint-radius-xs);
+}
+.clear[hidden] { display: none; }
+.clear:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+/* Figma no dibuja Hover: se usa el hover de link del sistema (color/text/link-hover). */
+@media (hover: hover) and (pointer: fine) {
+  .clear:hover { color: var(--chint-color-text-link-hover); }
+}

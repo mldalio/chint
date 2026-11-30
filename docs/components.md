@@ -21,6 +21,9 @@
 | filter/option | [`1174:3436`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3436) | [`doc/filter-option · 1376:3916`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1376-3916) | [`<chint-filter-option>`](../src/components/filter-option/README.md) | Construido · 2026-11-30 |
 | filter/group-header | [`1174:3445`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3445) | [`doc/filter-group-header · 1378:3959`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1378-3959) | [`<chint-filter-group-header>`](../src/components/filter-group-header/README.md) | Construido · 2026-11-30 |
 | filter/group | [`1174:3446`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3446) | [`doc/filter-group · 1378:4055`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1378-4055) | [`<chint-filter-group>`](../src/components/filter-group/README.md) | Construido · 2026-11-30 |
+| filter/panel-header | [`1174:3471`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3471) | pendiente | [`<chint-filter-panel-header>`](../src/components/filter-panel-header/README.md) | Construido · 2026-11-30 |
+| filter/panel | [`1294:12682`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1294-12682) | pendiente | [`<chint-filter-panel>`](../src/components/filter-panel/README.md) | Construido · 2026-11-30 |
+| filter/drawer | [`1295:4108`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1295-4108) | pendiente | [`<chint-filter-drawer>`](../src/components/filter-drawer/README.md) | Construido · 2026-11-30 |
 
 ## button
 
@@ -94,3 +97,21 @@
 ## filter/group
 
 > Grupo de filtros: encabezado (filter/group-header, con su estado expuesto) y un slot "Options" donde se agregan instancias de filter/option. Para cerrarlo, poner el encabezado en Collapsed y apagar "Show options". Show divider: línea debajo del grupo para separarlo del siguiente dentro de filter/panel (apagarla en el último grupo).
+
+## filter/panel-header
+
+> Encabezado del panel de filtros: título y acción para limpiar todos los filtros aplicados.
+
+- Props: Title, Clear label, Show clear. En código: slot por defecto (título), slot `clear-label` y `show-clear`. Emite `chint:clear`.
+
+## filter/panel
+
+> Panel de filtros completo: encabezado (filter/panel-header, expuesto), divisor y slot Groups con instancias de filter/group. En desktop va en la columna lateral (280 px). En tablet y mobile se usa dentro de filter/drawer.
+
+- Props: Show header, slot Groups (descripción del slot: «Grupos de filtros (filter/group). Prender Show divider en todos menos el último.»). En código: `show-header`, `show-clear`, slots `title`, `clear-label` y `groups`. «Limpiar filtros» destilda las opciones y emite `chint:clear`.
+
+## filter/drawer
+
+> Panel de filtros para tablet y mobile. Se abre desde el botón Filtros de results/toolbar. Mobile: pantalla completa (390 × alto de la pantalla). Tablet: panel lateral derecho de 400 px a todo el alto, con overlay. Body: filter/panel con Show header apagado (expuesto para editar los grupos). Footer fijo: Limpiar + "Ver N resultados" con la cantidad que resulta de los filtros elegidos.
+
+- Props: Title. Instancias: Close (button/icon md Tertiary, `x`), Panel (filter/panel sin header), Clear (button Secondary lg «Limpiar») y Apply (button Primary lg «Ver 36 resultados»). En código: `<dialog>` modal; slots `title`, `groups`, `clear-label` y `apply-label`; `open`, `show()`, `close()`; eventos `chint:clear`, `chint:apply` y `toggle`.
