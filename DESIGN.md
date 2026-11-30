@@ -506,7 +506,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - pagination/item: texto sin estilo `role/*`; Focus de 2 px pegado.
 - tab: padding de 14 y gap de 6 sin semánticos; Active 2 px más alto que Default. tab/list: gap en el primitivo `space/32`.
 - filter/option: padding vertical en el primitivo `space/5`; None con padding de 8 y alto fijo de 34 (el texto no entra). filter/group: gap entre opciones en el primitivo `space/6`.
-- filter/drawer: título en negro puro sin variable; ancho de 400 en Tablet sin token (se usa `layout/measure`); overlay sin scrim. filter/panel-header, filter/panel y filter/drawer: gaps, paddings y bordes sin enlazar en Figma (tienen semántico de igual valor).
+- filter/drawer: título en negro puro sin variable; ancho de 400 en Tablet sin token (se usa `layout/measure`); overlay sin scrim.
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.

@@ -1,6 +1,6 @@
 # chint-filter-panel
 
-Figma: [filter/panel · 1294:12682](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1294-12682) · Ficha: doc/filter-panel (página 00 Documentación)
+Figma: [filter/panel · 1294:12682](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1294-12682) · Ficha: [doc/filter-panel](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1389-4101) (página 00 Documentación)
 
 > Panel de filtros completo: encabezado (filter/panel-header, expuesto), divisor y slot Groups con instancias de filter/group. En desktop va en la columna lateral (280 px). En tablet y mobile se usa dentro de filter/drawer.
 > — descripción del componente en Figma
