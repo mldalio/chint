@@ -1,6 +1,6 @@
 # chint-logo
 
-Figma: [logo · 836:217](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=836-217) · Ficha: `TODO` (doc/logo en la página 00 Documentación)
+Figma: [logo · 836:217](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=836-217) · Ficha: [doc/logo](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1464-5068) (página 00 Documentación)
 
 > Logo CHINT. Size lg (131×31) para desktop, md (101×24) para tablet/mobile. Tone Default (a color) sobre fondos claros; Tone On dark (blanco con el punto rojo) sobre color/bg/inverse, por ejemplo el footer.
 > — descripción del componente en Figma
