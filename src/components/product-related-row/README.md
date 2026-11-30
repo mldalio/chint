@@ -21,7 +21,7 @@ Figma: [product/related-row · 757:114](https://www.figma.com/design/nXF3np2alZS
 | Title | contenido (slot por defecto) | texto | — | Nombre comercial. Es el texto del link. |
 | Detail | slot `detail` | texto | — | Dato clave + código. |
 | Image (Photo · No photo) | slot `image` | `<img alt="">` | — | Sin imagen se dibuja placeholder/image (No photo). El `alt` va vacío: el nombre ya está en el link. |
-| Show button | `show-button` | booleano | **apagado** | En Figma viene activado. Botón «Ver» (button Secondary lg con flecha). Texto por slot `action-label` (por defecto «Ver»). |
+| Show button | `show-button` | booleano | **apagado** | En Figma viene activado. Botón «Ver» (button Secondary lg con flecha). Texto por slot `action-label` (por defecto «Ver»). En Mobile (≤ 767) se muestra la flecha en su lugar. |
 | Show arrow | `show-arrow` | booleano | apagado | Flecha `arrow-right` (icon/md) en `color/icon/default`: resultados de búsqueda. |
 | — | `href` | URL | — | Ficha del producto. Toda la fila es el link. |
 
@@ -33,10 +33,9 @@ Figma: [product/related-row · 757:114](https://www.figma.com/design/nXF3np2alZS
 ## Tokens
 
 - `color/bg/page`, borde `border/default` en `color/border/subtle`, radio `radius/sm`, `elevation/card`, padding `space/padding/sm-md`, gap `space/gap/md`.
-- Miniatura `color/bg/subtle`, radio `radius/xs`, tan alta como los dos textos (52). placeholder/image en `color/icon/brand`.
+- Miniatura `color/bg/subtle`, radio `radius/xs`, padding `space/padding/2xs`, tan alta como los dos textos (52). placeholder/image de `icon/lg` en `color/icon/brand`.
 - Nombre `role/body-lg-strong` en `color/text/primary`; detalle `role/body-sm` en `color/text/tertiary`.
 
 ## Pendientes (TODO)
 
-- Sin token: imagen de 45 dentro de la miniatura (se usa `space/padding/2xs`), placeholder de 28 y su opacidad de 45 %.
-- Sin variante Mobile: en 390 el botón «Ver» deja poco espacio a los textos.
+- Opacidad de 45 % del placeholder sin token (como las de button).

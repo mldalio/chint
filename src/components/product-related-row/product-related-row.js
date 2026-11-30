@@ -1,6 +1,6 @@
 // <chint-product-related-row> · Figma: product/related-row (757:114). Ver README.md.
 // Fila de accesorio, repuesto o complemento: miniatura, nombre (Title), dato clave + código (Detail) y,
-// al final, el botón «Ver» (show-button) o una flecha (show-arrow). Toda la fila es el área clickeable:
+// al final, el botón «Ver» (show-button) o una flecha (show-arrow); en Mobile el botón pasa a flecha. Toda la fila es el área clickeable:
 // el nombre es un link (href) que se estira sobre la fila; el botón es solo visual (mismo destino).
 // Image=Photo / No photo: si no llega una imagen por el slot "image", se dibuja placeholder/image.
 import { ChintElement } from '../../base/chint-element.js';
@@ -60,8 +60,6 @@ export class ChintProductRelatedRow extends ChintElement {
     else this._link.removeAttribute('href');
     const hasImage = this._imageSlot.assignedElements({ flatten: true }).length > 0;
     this._placeholder.style.display = hasImage ? 'none' : '';
-    this._button.hidden = !this.hasAttribute('show-button');
-    this._arrow.style.display = this.hasAttribute('show-arrow') ? '' : 'none';
   }
 }
 

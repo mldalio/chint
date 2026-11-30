@@ -523,7 +523,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - field/dropdown: gap de 6 sin token; sin Hover, Focus ni Disabled del control. dropdown/option: Focus de 2 px pegado.
 - variant/option: ancho mínimo de 72 sin token. variant/table-row: columna del código de 220 sin token; sin variante Mobile.
 - product/spec-row y product/spec-group: padding vertical de 14 y gap de 10 sin token. product/table-header: confirmar si sigue haciendo falta (spec-group tiene su propio encabezado).
-- product/related-row: imagen de 45, placeholder de 28 y opacidad de 45 % sin token; sin variante Mobile. product/see-more: falta el texto con el grupo abierto.
+- product/related-row: opacidad de 45 % del placeholder sin token.
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.
