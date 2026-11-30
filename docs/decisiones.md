@@ -64,3 +64,11 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - El estado Open de la descripción de Figma no existe como variante: en código es el atributo `open`, que pone `aria-expanded="true"` y usa el aspecto de Pressed. Pendiente de confirmar con diseño.
 - `aria-controls` se pasa al botón interno por referencia de elemento (`ariaControlsElements`): un id de la página no se puede referenciar desde el Shadow DOM (axe lo marcaba como inválido).
 - Cambios en otros archivos: `src/base/action-element.js` (lógica de `<a>`/`<button>`, `href`, `target`, `disabled` y `aria-label`, compartida con button), `enumAttr()` en `ChintElement` y el catálogo completo de íconos de Figma en `src/base/icons.js`.
+
+## 2026-11-30 · Átomos: tag/feature, text/eyebrow, badge/certification, control/checkbox, control/radio, chip/filter
+
+- Nombre de los elementos: el nombre del set de Figma con `/` → `-` y el prefijo (`control/checkbox` → `<chint-control-checkbox>`), igual que `button/icon` → `<chint-button-icon>`.
+- **checkbox y radio**: el propio elemento es el control (`src/base/form-control.js`): form-associated (envía su valor en el `<form>`, `reset`, `<fieldset disabled>`, `<label>`), rol y `aria-checked` por ElementInternals, Tab y Espacio. Emiten `input` y `change` como los controles nativos (no `chint:*`, porque son eventos estándar de formulario). Radio: grupo por `name` con flechas y foco itinerante.
+- **chip/filter**: es un botón toggle (`aria-pressed`); alterna `selected` con cada clic y emite `change`. Muchos valores de Figma están en hex sin enlazar: se usan los semánticos más cercanos con `TODO`.
+- **text/eyebrow**: el host tiene rol `paragraph` por ElementInternals (la descripción pide un `<p>`). El texto va en caja normal y la mayúscula la pone el estilo.
+- **badge/certification**: el logo va por slot `logo` (`<img>` con `alt`). Borde real porque en Figma el trazo suma al tamaño (42 de alto).

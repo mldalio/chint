@@ -64,6 +64,16 @@ for (const name of iconNames) {
   iconsBox.append(b);
 }
 
+// Formulario de controles: muestra lo que se enviaría
+const form = document.querySelector('#demo-form');
+const out = document.querySelector('#demo-form-out');
+const showForm = () => { out.textContent = 'FormData: ' + ([...new FormData(form)].map(([k, v]) => `${k}=${v}`).join(' · ') || '(vacío)'); };
+form.addEventListener('change', showForm);
+form.addEventListener('submit', (e) => { e.preventDefault(); showForm(); });
+document.querySelector('#demo-submit').addEventListener('click', () => form.requestSubmit());
+document.querySelector('#demo-reset').addEventListener('click', () => { form.reset(); showForm(); });
+showForm();
+
 // Color
 const swatches = document.querySelector('[data-demo-swatches]');
 for (const { path, token } of leaves(semantic.color, ['color'])) {

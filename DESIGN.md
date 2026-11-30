@@ -414,6 +414,12 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | --- | --- | --- |
 | `<chint-button>` | Type (primary · secondary · tertiary), Tone (default · on-dark), Size (sm · md · lg), íconos izquierdo y derecho, `href`, `disabled` | `bg/brand` (primary), borde `gradient/brand-vertical` (secondary), `text/link` (tertiary). Alto 40 · 48 · 56; tertiary 24. Ver su README |
 | `<chint-button-icon>` | Type (primary · secondary · tertiary), Size (sm · md · lg), `icon`, `open`, `aria-controls`, `href`, `disabled` | `bg/brand-subtle` (primary), `bg/subtle` (secondary), sin fondo (tertiary). 32 · 48 · 56. `aria-label` obligatorio. Ver su README |
+| `<chint-tag-feature>` | Label (contenido) | `bg/subtle`, `role/label`, `radius/full`. Alto 24. No interactiva |
+| `<chint-text-eyebrow>` | Label (contenido, en caja normal) | `role/label-strong` en `text/brand`, mayúsculas por estilo. Rol paragraph |
+| `<chint-badge-certification>` | Label (contenido), slot `logo` | `bg/page`, borde `border/subtle`, `radius/sm`, `role/label-lg-strong`. Alto 42 |
+| `<chint-control-checkbox>` | `checked`, `disabled`, `name`, `value` | 16 × 16; `bg/brand` tildado. Form-associated (`src/base/form-control.js`) |
+| `<chint-control-radio>` | `checked`, `disabled`, `name`, `value` | 16 × 16; anillo `border/brand`. Grupo por `name`, flechas. Form-associated |
+| `<chint-chip-filter>` | `selected`, `disabled`, `size`, `show-count` (slot `count`), `show-close` | `bg/page` → `bg/brand-subtle` seleccionado, `radius/full`. Alto 34. Toggle con `aria-pressed` |
 
 ### Accesorios
 
@@ -486,6 +492,8 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - button: Size=sm con padding y estilo de texto distintos según el estado; ícono de Tertiary Pressed enlazado a `bg/brand-hover`; Tertiary On dark Pressed en `text/disabled` al 80 %.
 - button/icon: la descripción nombra un estado Open que el set no tiene (en código usa el aspecto de Pressed); Disabled de Secondary y Tertiary igual a Default.
 - Logos de redes (`icon/social/*`): no son de Lucide; hacen falta los SVG propios para `src/base/icons.js`.
+- chip/filter: colores en hex sin enlazar en Selected, Selected hover, Focus y Disabled; borde de Hover en el primitivo `neutral/700`; sin semántico para brand/100; Size sm igual a md; radio 999 sin enlazar.
+- control/checkbox y control/radio: bordes de 1,5 px y anillo de 5 px sin token; área táctil de 16 px.
 - Token de scrim para overlays.
 - Ratios de imagen.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios y descargas). Mientras tanto, CSV → `demo/fixtures/`.
@@ -515,21 +523,21 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | button/icon | `841:333` | 3 · Acciones | Size (sm · md · lg), Type (Primary · Secondary · Tertiary), State (Default · Hover · Focus · Pressed · Disabled), Icon (swap) · **construido** (`<chint-button-icon>`) |
 | search/bar · search/suggestion · search · search/results · search/results-heading | `812:3133` · `885:479` · `904:26954` · `1108:3345` · `1178:15256` | 3 · Acciones | |
 | field/dropdown · dropdown/option · dropdown/menu | `1154:3601` · `1083:3365` · `1083:3366` | 4 · Controles y formularios | |
-| chip/filter | `453:117` | 4 · Controles y formularios | |
+| chip/filter | `453:117` | 4 · Controles y formularios | Size (md · sm), State (Default · Hover · Pressed · Focus · Selected · Selected hover · Disabled), Label, Count, Show count, Show close · **construido** (`<chint-chip-filter>`) |
 | control/view-switcher | `446:2644` | 4 · Controles y formularios | |
-| control/checkbox · control/radio | `1174:3360` · `1174:3365` | 4 · Controles y formularios | |
+| control/checkbox · control/radio | `1174:3360` · `1174:3365` | 4 · Controles y formularios | Checked (False · True), State (Default · Disabled) · **construidos** (`<chint-control-checkbox>`, `<chint-control-radio>`) |
 | filter/option · filter/group-header · filter/group · filter/panel-header · filter/panel · filter/drawer | `1174:3436` · `1174:3445` · `1174:3446` · `1174:3471` · `1294:12682` · `1295:4108` | 4 · Controles y formularios | |
 | variant/option · variant/selector · variant/table-row | `1192:3404` · `1192:3409` · `1192:4151` | 4 · Controles y formularios | |
 | product/spec-row · product/table-header · product/spec-group | `520:139` · `757:149` · `1211:11521` | 5 · Contenido y datos | |
 | product/related-row · product/see-more · product/group-header | `757:114` · `761:173` · `1328:4658` | 5 · Contenido y datos | |
 | product/compatibility-link · list/check-item | `761:118` · `761:177` | 5 · Contenido y datos | |
 | document/row | `1315:23949` | 5 · Contenido y datos | |
-| tag/feature | `414:913` | 5 · Contenido y datos | |
+| tag/feature | `414:913` | 5 · Contenido y datos | Label, State (Default) · **construido** (`<chint-tag-feature>`) |
 | section/heading · section/header | `642:16384` · `573:1114` | 5 · Contenido y datos | |
 | faq/item | `573:1133` | 5 · Contenido y datos | |
-| text/eyebrow | `860:296` | 5 · Contenido y datos | |
+| text/eyebrow | `860:296` | 5 · Contenido y datos | Label · **construido** (`<chint-text-eyebrow>`) |
 | stat/item | `860:309` | 5 · Contenido y datos | |
-| badge/certification | `860:313` | 5 · Contenido y datos | |
+| badge/certification | `860:313` | 5 · Contenido y datos | Label, Logo · **construido** (`<chint-badge-certification>`) |
 | card/category | `573:1124` | 6 · Cards y bloques | |
 | card/product | `1291:14651` | 6 · Cards y bloques | |
 | card/family · card/family-tile | `625:3121` · `1302:4156` | 6 · Cards y bloques | card/family-tile: Size (Small · Large), State (Default · Hover) |

@@ -6,3 +6,9 @@ window.Chint = window.Chint ?? {};
 
 import './components/button/button.js';
 import './components/button-icon/button-icon.js';
+import './components/tag-feature/tag-feature.js';
+import './components/text-eyebrow/text-eyebrow.js';
+import './components/badge-certification/badge-certification.js';
+import './components/control-checkbox/control-checkbox.js';
+import './components/control-radio/control-radio.js';
+import './components/chip-filter/chip-filter.js';

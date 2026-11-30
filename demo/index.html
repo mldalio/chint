@@ -82,6 +82,59 @@
     <div class="demo-row" data-demo-icons></div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-tag">
+    <h2 id="demo-tag" class="role-heading-3">tag/feature · text/eyebrow · badge/certification</h2>
+    <p class="role-body-sm demo-muted">Figma 414:913 · 860:296 · 860:313. Informativos, no interactivos.</p>
+    <div class="demo-row" id="demo-tags">
+      <chint-tag-feature>220 VCA</chint-tag-feature>
+      <chint-tag-feature>6 kA</chint-tag-feature>
+      <chint-tag-feature>Curva C</chint-tag-feature>
+      <chint-tag-feature>IP20 · montaje en riel DIN 35 mm · 1 polo</chint-tag-feature>
+    </div>
+    <div class="demo-narrow"><chint-tag-feature>Texto muy largo que no entra en el ancho disponible de la columna</chint-tag-feature></div>
+    <div>
+      <chint-text-eyebrow id="demo-eyebrow">Nosotros</chint-text-eyebrow>
+      <h3 class="role-heading-2">Más de 30 años en energía eléctrica</h3>
+    </div>
+    <div class="demo-row" id="demo-badges">
+      <chint-badge-certification><img slot="logo" alt="ISO 9001" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='%231e50e6' stroke-width='2'/%3E%3C/svg%3E">ISO 9001</chint-badge-certification>
+      <chint-badge-certification>IEC 60898-1</chint-badge-certification>
+      <chint-badge-certification><img slot="logo" alt="CE" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='none' stroke='%231e50e6' stroke-width='2'/%3E%3C/svg%3E">CE</chint-badge-certification>
+    </div>
+  </section>
+
+  <section class="demo-section" aria-labelledby="demo-controls">
+    <h2 id="demo-controls" class="role-heading-3">control/checkbox · control/radio · chip/filter</h2>
+    <p class="role-body-sm demo-muted">Figma 1174:3360 · 1174:3365 · 453:117. Tab, Espacio y flechas (radio). El formulario muestra lo que se envía.</p>
+    <form id="demo-form" class="demo-form">
+      <div class="demo-row">
+        <label class="demo-check"><chint-control-checkbox id="cb1" name="polos" value="1"></chint-control-checkbox> 1 polo</label>
+        <label class="demo-check"><chint-control-checkbox id="cb2" name="polos" value="2" checked></chint-control-checkbox> 2 polos</label>
+        <label class="demo-check"><chint-control-checkbox name="polos" value="3" disabled></chint-control-checkbox> 3 polos (disabled)</label>
+        <label class="demo-check"><chint-control-checkbox name="polos" value="4" checked disabled></chint-control-checkbox> 4 polos (checked + disabled)</label>
+      </div>
+      <div class="demo-row" role="radiogroup" aria-label="Curva">
+        <label class="demo-check"><chint-control-radio id="rb1" name="curva" value="B"></chint-control-radio> Curva B</label>
+        <label class="demo-check"><chint-control-radio id="rb2" name="curva" value="C" checked></chint-control-radio> Curva C</label>
+        <label class="demo-check"><chint-control-radio name="curva" value="D"></chint-control-radio> Curva D</label>
+        <label class="demo-check"><chint-control-radio name="curva-x" value="K" disabled></chint-control-radio> Curva K (disabled)</label>
+        <label class="demo-check"><chint-control-radio name="curva-y" value="Z" checked disabled></chint-control-radio> Curva Z (checked + disabled)</label>
+      </div>
+      <div class="demo-row">
+        <chint-button type="secondary" size="sm" id="demo-submit">Enviar</chint-button>
+        <chint-button type="tertiary" size="md" id="demo-reset">Restablecer</chint-button>
+        <output class="role-body-sm demo-muted" id="demo-form-out"></output>
+      </div>
+    </form>
+    <div class="demo-row" id="demo-chips">
+      <chint-chip-filter id="chip1" show-count show-close>Termomagnéticas <span slot="count">(12)</span></chint-chip-filter>
+      <chint-chip-filter id="chip2" show-count show-close selected>Diferenciales <span slot="count">(8)</span></chint-chip-filter>
+      <chint-chip-filter show-close>Sin cantidad</chint-chip-filter>
+      <chint-chip-filter show-count disabled>Contactores <span slot="count">(0)</span></chint-chip-filter>
+      <chint-chip-filter size="sm" show-count show-close>Size sm <span slot="count">(3)</span></chint-chip-filter>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-color">
     <h2 id="demo-color" class="role-heading-3">Semantic · Color</h2>
     <div class="demo-swatches" data-demo-swatches></div>
