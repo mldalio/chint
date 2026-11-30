@@ -1,0 +1,66 @@
+/* <chint-pagination-item> · Figma: pagination/item (1119:3502). Solo tokens semánticos.
+   En Figma el padding, el gap y el radio están enlazados a primitivos (space/8, space/12, space/4,
+   radius/4): se usan los semánticos de igual valor. TODO (diseño): enlazarlos a semánticos. */
+:host { display: inline-flex; vertical-align: middle; }
+
+.item {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  text-decoration: none;
+  box-sizing: border-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--chint-space-gap-xs);
+  /* Page y Ellipsis: 40 × 40 (padding 8 + interlineado 24 + padding 8) */
+  min-inline-size: calc(var(--chint-space-padding-sm) * 2 + var(--chint-type-body-leading));
+  padding: var(--chint-space-padding-sm);
+  border-radius: var(--chint-radius-xs);
+  background: var(--_bg, var(--chint-color-bg-page));
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--_border, var(--chint-color-border-default)); /* stroke INSIDE */
+  color: var(--_fg, var(--chint-color-text-primary));
+  white-space: nowrap;
+}
+.item[data-type="prev"],
+.item[data-type="next"] { padding-inline: var(--chint-space-padding-sm-md); }
+
+.label[hidden] { display: none; }
+.icon-wrap { display: contents; }
+.icon { color: var(--_icon, var(--chint-color-icon-default)); }
+
+/* Current: página actual */
+.item[aria-current="page"] {
+  --_bg: var(--chint-color-bg-brand);
+  --_border: transparent;
+  --_fg: var(--chint-color-text-inverse);
+}
+
+/* Ellipsis: separador, sin fondo ni borde */
+.item[data-type="ellipsis"] {
+  cursor: default;
+  --_bg: transparent;
+  --_border: transparent;
+}
+
+/* Disabled (Prev/Next en la primera o última página) */
+.item:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  --_fg: var(--chint-color-text-disabled);
+  --_icon: var(--chint-color-text-disabled);
+}
+
+/* Focus: la descripción de Figma pide borde de 2 px color/border/focus; se usa el anillo estándar (AGENTS.md). */
+.item:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item:not([data-type="ellipsis"], [aria-current="page"], :disabled, [aria-disabled="true"]):hover {
+    --_bg: var(--chint-color-bg-subtle);
+  }
+}
