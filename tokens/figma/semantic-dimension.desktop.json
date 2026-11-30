@@ -593,6 +593,33 @@
       "codeSyntax": {
         "WEB": "var(--chint-opacity-placeholder)"
       }
+    },
+    {
+      "name": "size/thumbnail",
+      "type": "FLOAT",
+      "value": 52,
+      "description": "Lado de la miniatura de producto o archivo en filas de lista (product/related-row, product/compatibility-link, document/row).",
+      "codeSyntax": {
+        "WEB": "var(--chint-size-thumbnail)"
+      }
+    },
+    {
+      "name": "size/accent-width",
+      "type": "FLOAT",
+      "alias": "space/8",
+      "description": "Ancho del acento de títulos de sección (accent Menu=Menu2, en section/heading).",
+      "codeSyntax": {
+        "WEB": "var(--chint-size-accent-width)"
+      }
+    },
+    {
+      "name": "size/accent-height",
+      "type": "FLOAT",
+      "alias": "space/32",
+      "description": "Alto del acento de títulos de sección (accent Menu=Menu2, en section/heading).",
+      "codeSyntax": {
+        "WEB": "var(--chint-size-accent-height)"
+      }
     }
   ]
 }
