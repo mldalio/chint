@@ -51,3 +51,9 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Size=sm usa los valores de State=Default (padding 12/16, `role/label-lg-strong`), porque en Figma cambian según el estado.
 - El anillo de foco usa el token `border/focus` (1 px), no los 2 px que dibuja la variante Focus de Figma. Pendiente de confirmar con diseño.
 - Opacidades sin token (40, 80, 12 y 20 %) escritas en el CSS con `TODO`.
+
+## 2026-11-30 · Páginas Plan y Documentación en Figma · forma de trabajo
+
+- **00 Plan del proyecto** (`1344:3493`): copia en texto plano de DESIGN.md, AGENTS.md y CLAUDE.md (un texto por archivo, con la fecha y el commit de la copia). Se reemplaza entera cuando cambia alguno de los tres; si no coincide con el repo, manda el repo.
+- **00 Documentación** (`1344:3494`): una ficha `doc/<nombre>` por componente construido (muestra con instancias reales del set, cuándo usarlo, uso en Webflow, props Figma → código, tokens, estados, accesibilidad y pendientes). Las tablas usan el componente interno `_doc/table-row` (`1346:3501`), que no es parte del sitio. Primera ficha: `doc/button` (`1347:3493`).
+- Pedido del equipo: commit local por componente y merge local a `main`; `git push` recién cuando está terminado el set en curso (por ejemplo, todos los átomos). Los cambios que un componente nuevo exija en otros ya construidos o en la base se implementan en la misma tarea.
