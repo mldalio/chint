@@ -47,15 +47,14 @@ Size de Figma no es una prop: Desktop ≥ 1024 px (media query); por debajo, la 
 
 ## Tokens
 
-- Barra: `color/bg/page`, borde inferior `border/default` en `color/border/subtle`. Alto 80: padding `space/padding/md` arriba y `md − border/default` abajo + button/icon md. Padding lateral `layout/gutter` (Mobile `space/padding/md`), ancho máximo `layout/max-width`. Menú con gap `space/gap/lg`.
-- Mega menú: columna de familias `layout/card-min`, padding `space/padding/xl-2xl`, gap `space/gap/sm`; área `color/bg/subtle` con padding `space/padding/xl-2xl`, gap `space/gap/lg`; título `role/body-xl-strong`; grilla `repeat(auto-fill, minmax(layout/card-min-wide, 1fr))` con gap `space/gap/sm-md` (3 columnas en 1440, 4 desde 1920).
+- Barra: `color/bg/page`, borde inferior `border/default` en `color/border/subtle`. Alto 80: padding `space/padding/md` arriba y `md − border/default` abajo + button/icon md. Padding lateral `layout/gutter` (Mobile `space/padding/md`), ancho máximo `layout/max-width`. Menú con gap `space/gap/lg`; menú → Buscar `space/gap/xl-2xl`. Alto total = `layout/navbar-height` (80).
+- Mega menú: columna de familias `size/menu-column`, padding `space/padding/xl-2xl`, gap `space/gap/sm`; área `color/bg/subtle` con padding `space/padding/xl-2xl`, gap `space/gap/lg`; título `role/body-xl-strong`; grilla `repeat(auto-fill, minmax(layout/card-min-wide, 1fr))` con gap `space/gap/sm-md` (3 columnas en 1440, 4 desde 1920).
 - Drawer: cuerpo `color/bg/subtle` con padding `space/padding/md` (Tablet `space/padding/xl`), lista con gap `space/gap/sm`; barra de nivel `color/bg/page`; pie `color/bg/page` con gap `space/gap/lg`.
 - Capa 4 (barra y mega menú); el drawer va en el top layer.
 
 ## Pendientes (TODO)
 
-- Diseño: gap de 42 entre el menú y Buscar (se usa `space/gap/2xl`), ancho de 280 de la columna de familias (se usa `layout/card-min`), gap de 7 entre familias (`space/gap/sm`), padding vertical de 14 de la barra de nivel (`space/padding/sm-md`) y padding lateral de 24 en Tablet (`space/padding/xl`, fluido).
-- Diseño: `layout/navbar-height` vale 56 y la barra mide 80.
+- Diseño: el padding lateral de 24 del drawer en Tablet se aproxima con `space/padding/xl` (fluido, unos 27 a 768).
 - Redes del pie del drawer: faltan las URL (y los SVG en `src/base/icons.js`). No se muestran.
 - Buscador: Buscar emite `chint:search`; falta el componente search.
 - Datos: nombres visibles y orden de familias en `src/data/nombres-familias.json` (provisorio); AUTOMATISMO, CARGADOR DE AUTO ELECTRICO y las familias sin nombre en Figma se ven con el código de la base. Imagen de familia = foto del primer producto (provisorio).

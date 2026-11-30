@@ -45,6 +45,7 @@ El texto queda en el HTML (indexable) y el componente lo dibuja con sus estilos.
 
 ## Tokens
 
+- Descripción con ancho máximo `layout/measure`.
 - Fondo `color/bg/inverse`, texto `color/text/inverse`, íconos `color/icon/inverse`. Logo Tone On dark.
 - Padding `space/padding/4xl` arriba, `space/padding/xl-2xl` abajo y `layout/gutter` a los lados; ancho máximo `layout/max-width`. Gap `space/gap/3xl` (fila principal → barra inferior, y marca → columnas en Tablet y Mobile).
 - Columnas con gap `space/gap/5xl` y padding lateral `space/padding/lg` en Desktop; dentro de cada columna, gap `space/gap/md`; ícono + texto con `space/gap/sm`.
@@ -52,7 +53,6 @@ El texto queda en el HTML (indexable) y el componente lo dibuja con sus estilos.
 
 ## Pendientes (TODO)
 
-- Diseño: el ancho de 360 de la descripción no tiene token (se usa `layout/measure`, 400).
 - Diseño: en Mobile el footer usa el logo lg; la descripción del logo pide md para Mobile. Se deja lg, como en el footer.
 - Diseño: links sin estado Hover en Figma.
 - Equipo: URLs de las redes.
