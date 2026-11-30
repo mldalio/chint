@@ -472,6 +472,9 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-section-heading>` | slots `title` (h2 de la página) y `link` (por defecto «Ver todos»), `show-link`, `href`, `target` | Acento `gradient/brand-vertical`; título `role/heading-2` (Mobile `role/heading-3`); enlace `role/label-lg-strong` en `text/link` con `arrow-up-right`. En Mobile el enlace va debajo (media query) |
 | `<chint-faq-item>` | Question (contenido), slot `answer` (Answer), `open` (State Closed · Open) | `<button aria-expanded>` con `role/body-strong`, ícono `plus` → `minus` (`icon/md`); respuesta `role/body` en `text/secondary`. Divisor `border/default`. Evento `toggle` |
 | `<chint-logo>` | `size` (lg · md), `tone` (default · on-dark) | SVG de Figma sin editar: lg 131 × 31, md 101 × 24; On dark blanco sobre `bg/inverse`. `role="img"`, no es link |
+| `<chint-menu-primary>` | Label (contenido), `device` (desktop · mobile), `submenu`, `open`, `current`, `href`, `aria-controls` | Desktop: `role/body`, padding `space/padding/xs` · `sm`, `radius/sm`; Open `role/body-strong` en `text/brand`; Current línea inferior `border/strong` `border/brand`. Mobile: `role/body-xl-strong`, padding `space/padding/md`, `radius/lg`; Current barra izquierda. `<a>` con href, `<button>` con submenú (`aria-expanded`) |
+| `<chint-menu-family>` | Label (contenido), `device` (desktop · mobile), `selected`, `href` | Desktop: `role/body`, padding `space/padding/sm`, `radius/md`; Selected acento `size/accent-sm-*` en `gradient/brand-vertical` + `role/body-strong` en `text/brand`. Mobile: `role/body-strong`, `radius/lg`, chevron; Pressed `bg/brand-subtle` |
+| `<chint-card-family>` | Title (contenido), slots `detail` e `image`, `size` (sm · md), `layout` (trailing · leading), `show-image`, `show-arrow`, `href` | `bg/page`, `radius/xl`; Hover borde `gradient/brand-vertical` y título `text/brand`. sm: imagen `size/thumbnail-lg`, `role/body-strong`; md: imagen `size/thumbnail`, `role/body-lg-strong`, borde `border/subtle`. Toda la card es un link |
 | `<chint-document-row>` | Title (contenido), slots `meta` y `action-label`; `format` (pdf · other), `href`, `target` | Ícono `file-pdf` (Pdf) o `file-text` (Other) en `icon/brand` sobre `bg/subtle` de `size/thumbnail`; título `role/body-lg-strong`, meta `role/body-sm` en `text/tertiary`; button Primary md con `download`. Stacked en Mobile (media query), botón a todo el ancho |
 
 ### Accesorios
@@ -572,8 +575,8 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | accent | `421:2476` | 1 · Fundamentos | |
 | navbar | `395:147` | 2 · Navegación | |
 | logo | `836:217` | 2 · Navegación | Size (lg · md), Tone (Default · On dark) · **construido** (`<chint-logo>`) |
-| menu/primary | `804:1284` | 2 · Navegación | |
-| menu/family | `682:628` | 2 · Navegación | |
+| menu/primary | `804:1284` | 2 · Navegación | Label, Submenu, Device (Desktop · Mobile), State (Default · Hover · Focus · Pressed · Open · Current page) · **construido** (`<chint-menu-primary>`) |
+| menu/family | `682:628` | 2 · Navegación | Label, Device (Desktop · Mobile), State (Default · Selected · Pressed) · **construido** (`<chint-menu-family>`) |
 | footer | `414:1837` | 2 · Navegación | |
 | tab · tab/list | `520:124` · `1178:15242` | 2 · Navegación | tab: Size (md · sm · lg), State (Default · Active), Label, Count, Show count · tab/list: slot Tabs · **construidos** (`<chint-tab>`, `<chint-tab-list>`) |
 | breadcrumbs | `859:756` | 2 · Navegación | |
@@ -599,7 +602,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | badge/certification | `860:313` | 5 · Contenido y datos | Label, Logo · **construido** (`<chint-badge-certification>`) |
 | card/category | `573:1124` | 6 · Cards y bloques | |
 | card/product | `1291:14651` | 6 · Cards y bloques | |
-| card/family · card/family-tile | `625:3121` · `1302:4156` | 6 · Cards y bloques | card/family-tile: Size (Small · Large), State (Default · Hover) |
+| card/family · card/family-tile | `625:3121` · `1302:4156` | 6 · Cards y bloques | card/family: Title, Detail, Size (sm · md), State (Default · Hover), Layout (Trailing · Leading), Show image, Show arrow · **construido** (`<chint-card-family>`) · card/family-tile: Size (Small · Large), State (Default · Hover) |
 | card/post | `573:1129` | 6 · Cards y bloques | |
 | card/download | `951:736` | 6 · Cards y bloques | |
 | card/blog-post · card/blog-article | `861:338` · `1246:3622` | 6 · Cards y bloques | card/blog-article: Type (Video · Article), Size (Default · Featured) |

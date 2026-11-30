@@ -1,0 +1,112 @@
+/* <chint-card-family> · Figma: card/family (625:3121). Solo tokens semánticos.
+   Toma el ancho de su columna (FILL). */
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+[hidden] { display: none !important; }
+
+.card {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm-md);
+  inline-size: 100%;
+  block-size: 100%;
+  /* El borde suma al tamaño (Figma: sm 114 = 16 + 80 + 16 + 2 · borde). Lo dibuja ::before. */
+  border: var(--chint-border-default) solid transparent;
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.card[href] { cursor: pointer; }
+.card:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Borde de border/default dibujado en ::before con máscara para poder usar gradient/brand-vertical en Hover
+   (stroke INSIDE en Figma). sm: mismo color que el fondo (no se ve); md: color/border/subtle. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--chint-border-default));
+  z-index: -1;
+  border-radius: inherit;
+  padding: var(--chint-border-default);
+  background: var(--_stroke, var(--chint-color-bg-page));
+  mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xs);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.detail { color: var(--chint-color-text-secondary); }
+
+/* Imagen: color/bg/muted, radius/sm. */
+.media {
+  flex: none;
+  display: block;
+  overflow: hidden;
+  background: var(--chint-color-bg-muted);
+  border-radius: var(--chint-radius-sm);
+}
+::slotted([slot="image"]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.arrow { flex: none; display: block; color: var(--chint-color-icon-default); }
+
+/* ── Size=sm ────────────────────────────────────── */
+.card[data-size="sm"] {
+  padding-block: var(--chint-space-padding-md);
+  padding-inline: var(--chint-space-padding-md) var(--chint-space-padding-sm-md);
+}
+.card[data-size="sm"] .media {
+  inline-size: var(--chint-size-thumbnail-lg);
+  block-size: var(--chint-size-thumbnail-lg);
+}
+
+/* ── Size=md ────────────────────────────────────── */
+.card[data-size="md"] {
+  --_stroke: var(--chint-color-border-subtle);
+  gap: var(--chint-space-gap-md);
+  padding: var(--chint-space-padding-lg);
+}
+.card[data-size="md"] .media {
+  inline-size: var(--chint-size-thumbnail);
+  block-size: var(--chint-size-thumbnail);
+}
+
+/* ── Layout ─────────────────────────────────────── */
+/* Trailing: texto, imagen y flecha. En sm el texto va a la izquierda y la imagen y la flecha a la derecha
+   (space-between); en md el texto ocupa el espacio libre. */
+.card[data-layout="trailing"] .text { order: 0; flex: 1 1 0; }
+.card[data-layout="trailing"] .media { order: 1; }
+.card[data-layout="trailing"] .arrow { order: 2; }
+.card[data-size="sm"][data-layout="trailing"] { gap: var(--chint-space-gap-none); }
+.card[data-size="sm"][data-layout="trailing"] .text { margin-inline-end: var(--chint-space-gap-sm-md); }
+/* Leading: imagen, texto y flecha. */
+.card[data-layout="leading"] .media { order: 0; }
+.card[data-layout="leading"] .text { order: 1; flex: 1 1 0; }
+.card[data-layout="leading"] .arrow { order: 2; }
+
+/* ── State=Hover: borde gradient/brand-vertical, título en color/text/brand. ── */
+@media (hover: hover) and (pointer: fine) {
+  .card[href]:hover { --_stroke: var(--chint-gradient-brand-vertical); }
+  .card[href]:hover .title { color: var(--chint-color-text-brand); }
+  .card[href]:hover .arrow { color: var(--chint-color-icon-brand); }
+}

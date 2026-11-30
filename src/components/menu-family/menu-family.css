@@ -1,0 +1,71 @@
+/* <chint-menu-family> · Figma: menu/family (682:628). Solo tokens semánticos.
+   Toma el ancho de su columna. */
+:host {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.button {
+  /* reset */
+  appearance: none;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+  box-sizing: border-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm-md);
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--chint-color-text-primary);
+}
+.button:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.label {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* accent Menu=Default: barra en gradient/brand-vertical, solo en Selected. */
+.accent {
+  display: none;
+  flex: none;
+  inline-size: var(--chint-size-accent-sm-width);
+  block-size: var(--chint-size-accent-sm-height);
+  border-radius: var(--chint-radius-xs);
+  background: var(--chint-gradient-brand-vertical);
+}
+.chevron { display: none; color: var(--chint-color-icon-default); }
+
+/* ── Device=Desktop ─────────────────────────────── */
+.button[data-device="desktop"] {
+  padding: var(--chint-space-padding-sm);
+  border-radius: var(--chint-radius-md);
+}
+.button[data-device="desktop"][data-selected] { color: var(--chint-color-text-brand); }
+.button[data-device="desktop"][data-selected] .accent { display: block; }
+
+/* ── Device=Mobile ──────────────────────────────── */
+.button[data-device="mobile"] {
+  padding-block: var(--chint-space-padding-md);
+  padding-inline: var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-lg);
+  background: var(--chint-color-bg-page);
+}
+.button[data-device="mobile"] .chevron { display: block; }
+.button[data-device="mobile"]:active {
+  background: var(--chint-color-bg-brand-subtle);
+  color: var(--chint-color-text-brand);
+}
+.button[data-device="mobile"]:active .chevron { color: var(--chint-color-icon-brand); }

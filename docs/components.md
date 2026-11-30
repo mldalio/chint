@@ -43,6 +43,9 @@
 | section/heading | [`642:16384`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=642-16384) | [`doc/section-heading · 1448:4897`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-4897) | [`<chint-section-heading>`](../src/components/section-heading/README.md) | Construido · 2026-11-30 |
 | faq/item | [`1454:10229`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1454-10229) | [`doc/faq-item · 1448:4994`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-4994) | [`<chint-faq-item>`](../src/components/faq-item/README.md) | Construido · 2026-11-30 |
 | logo | [`836:217`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=836-217) | [`doc/logo · 1464:5068`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1464-5068) | [`<chint-logo>`](../src/components/logo/README.md) | Construido · 2026-11-30 |
+| menu/primary | [`804:1284`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=804-1284) | `TODO` | [`<chint-menu-primary>`](../src/components/menu-primary/README.md) | Construido · 2026-11-30 |
+| menu/family | [`682:628`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=682-628) | `TODO` | [`<chint-menu-family>`](../src/components/menu-family/README.md) | Construido · 2026-11-30 |
+| card/family | [`625:3121`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=625-3121) | `TODO` | [`<chint-card-family>`](../src/components/card-family/README.md) | Construido · 2026-11-30 |
 | document/row | [`1315:23949`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1315-23949) | [`doc/document-row · 1448:5072`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-5072) | [`<chint-document-row>`](../src/components/document-row/README.md) | Construido · 2026-11-30 |
 
 ## button
@@ -263,3 +266,21 @@
 > Logo CHINT. Size lg (131×31) para desktop, md (101×24) para tablet/mobile. Tone Default (a color) sobre fondos claros; Tone On dark (blanco con el punto rojo) sobre color/bg/inverse, por ejemplo el footer.
 
 - Props: Size (lg · md), Tone (Default · On dark). En código: `size` (`lg` · `md`) y `tone` (`default` · `on-dark`). Desde 2026-11-30 (antes las variantes On dark se llamaban Size3 y Size4).
+
+## menu/primary
+
+> Ítem del menú principal de la navbar. Device: Desktop o Mobile. State: Default, Hover (puntero encima), Focus (teclado, anillo color/border/focus), Pressed (clic o tap), Open (submenú desplegado) y Current page (sección en la que está el usuario).
+
+- Props: Label, Submenu, Device (Desktop · Mobile), State. En código: contenido, `submenu`, `device` (`desktop` · `mobile`), `open`, `current`, `href`, `aria-controls`.
+
+## menu/family
+
+> Ítem de la columna de familias del mega menú. Device: Desktop (columna del mega menú) o Mobile (drawer, Nivel 1). State: Default, Selected (familia cuyas subfamilias se están mostrando; acento + role/body-strong en color/text/brand) y Pressed (Mobile, clic o tap). Texto vía propiedad Label.
+
+- Props: Label, Device (Desktop · Mobile), State (Default · Selected · Pressed). En código: contenido, `device`, `selected`, `href`. Desde 2026-11-30 (antes State=Hover).
+
+## card/family
+
+> Card de familia/categoría. Size sm: mega menú (listas densas). Size md: secciones «Explorar por familia» (Descargas, Blog). Estilo base: cards del Blog (radio 24/16, padding generoso).
+
+- Props: Title, Detail, Size (sm · md), State (Default · Hover), Layout (Trailing · Leading), Show image, Show arrow. En código: contenido, slots `detail` e `image`, `size`, `layout`, `show-image`, `show-arrow`, `href`.

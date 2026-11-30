@@ -56,3 +56,13 @@
 .demo-spec { display: grid; gap: var(--chint-space-gap-xl); max-inline-size: var(--chint-layout-max-width); }
 .demo-check-list { display: grid; gap: var(--chint-space-gap-sm); margin: 0; padding: 0; list-style: none; }
 .demo-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--chint-layout-card-min), 1fr)); gap: var(--chint-space-gap-md); margin-block-end: var(--chint-space-gap-xl); }
+.demo-menu-col { display: grid; align-content: start; gap: var(--chint-space-gap-sm); max-inline-size: var(--chint-layout-measure); }
+.demo-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--chint-layout-card-min-wide)), 1fr));
+  gap: var(--chint-space-gap-sm-md);
+  padding: var(--chint-space-padding-xl);
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-subtle);
+}
+.demo-card-grid--plain { padding: 0; background: none; }
