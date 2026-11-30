@@ -1,0 +1,8 @@
+/* <chint-list-check-item> · Figma: list/check-item (761:177). Solo tokens semánticos. */
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-sm);
+}
+.check { flex: none; color: var(--chint-color-text-success); }
+.text { flex: 1 1 0; min-inline-size: 0; color: var(--chint-color-text-secondary); overflow-wrap: anywhere; }
