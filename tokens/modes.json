@@ -1,0 +1,55 @@
+{
+  "$description": "Cómo se pasan los modos de Figma a media queries. Desktop es la base (:root sin media query). Decisión del 2026-11-30 (docs/decisiones.md). Los cortes salen de 1 · Primitive · Breakpoint (md 768, lg 1024, 2xl 1920, 3xl 2560).",
+  "base": "Desktop",
+  "fluid": {
+    "$description": "Toda variable de dimensión (rem) que cambia entre Mobile y Desktop sale como clamp(): vale el valor Mobile hasta 390 px, el valor Desktop desde 1440 px (layout/viewport de cada modo) y se interpola entre ambos. Tablet queda cubierto por la interpolación si su valor cae entre los dos; si no, sigue como escalón. Large y Wide siguen como escalones por media query.",
+    "from": "Mobile",
+    "to": "Desktop",
+    "fromViewport": 390,
+    "toViewport": 1440
+  },
+  "order": [
+    "Desktop",
+    "Tablet",
+    "Mobile",
+    "Large",
+    "Wide"
+  ],
+  "modes": {
+    "Desktop": {
+      "media": null,
+      "dimension": "Desktop",
+      "type": "Desktop",
+      "color": "Light",
+      "viewport": 1440
+    },
+    "Tablet": {
+      "media": "(min-width: 768px) and (max-width: 1023px)",
+      "dimension": "Tablet",
+      "type": "Desktop",
+      "color": "Light",
+      "viewport": 768
+    },
+    "Mobile": {
+      "media": "(max-width: 767px)",
+      "dimension": "Mobile",
+      "type": "Mobile",
+      "color": "Light",
+      "viewport": 390
+    },
+    "Large": {
+      "media": "(min-width: 1920px)",
+      "dimension": "Large",
+      "type": "Desktop",
+      "color": "Light",
+      "viewport": 1920
+    },
+    "Wide": {
+      "media": "(min-width: 2560px)",
+      "dimension": "Wide",
+      "type": "Wide",
+      "color": "Light",
+      "viewport": 2560
+    }
+  }
+}

@@ -1,0 +1,523 @@
+{
+  "collection": "2 · Semantic · Dimension",
+  "mode": "Wide",
+  "source": "Figma nXF3np2alZS19qd64wv1LX · MCP use_figma · 2026-11-30",
+  "variables": [
+    {
+      "name": "space/section/2xs",
+      "type": "FLOAT",
+      "alias": "space/32",
+      "description": "Separación vertical entre secciones de página (section).",
+      "codeSyntax": {
+        "WEB": "var(--space-section-2xs)"
+      }
+    },
+    {
+      "name": "space/section/xs",
+      "type": "FLOAT",
+      "alias": "space/48",
+      "description": "Separación vertical entre secciones de página (section).",
+      "codeSyntax": {
+        "WEB": "var(--space-section-xs)"
+      }
+    },
+    {
+      "name": "space/section/sm",
+      "type": "FLOAT",
+      "alias": "space/64",
+      "description": "Separación vertical entre secciones de página (section).",
+      "codeSyntax": {
+        "WEB": "var(--space-section-sm)"
+      }
+    },
+    {
+      "name": "space/section/md",
+      "type": "FLOAT",
+      "alias": "space/96",
+      "description": "Separación vertical entre secciones de página (section).",
+      "codeSyntax": {
+        "WEB": "var(--space-section-md)"
+      }
+    },
+    {
+      "name": "space/section/lg",
+      "type": "FLOAT",
+      "alias": "space/128",
+      "description": "Separación vertical entre secciones de página (section).",
+      "codeSyntax": {
+        "WEB": "var(--space-section-lg)"
+      }
+    },
+    {
+      "name": "space/section/xl",
+      "type": "FLOAT",
+      "alias": "space/160",
+      "description": "Separación vertical entre secciones de página (section).",
+      "codeSyntax": {
+        "WEB": "var(--space-section-xl)"
+      }
+    },
+    {
+      "name": "space/gap/xs",
+      "type": "FLOAT",
+      "alias": "space/4",
+      "description": "Distancia entre elementos.",
+      "codeSyntax": {
+        "WEB": "var(--space-gap-xs)"
+      }
+    },
+    {
+      "name": "space/gap/sm",
+      "type": "FLOAT",
+      "alias": "space/8",
+      "description": "Distancia entre elementos.",
+      "codeSyntax": {
+        "WEB": "var(--space-gap-sm)"
+      }
+    },
+    {
+      "name": "space/gap/sm-md",
+      "type": "FLOAT",
+      "alias": "space/12",
+      "description": "Distancia entre elementos.",
+      "codeSyntax": {
+        "WEB": "var(--space-gap-sm-md)"
+      }
+    },
+    {
+      "name": "space/gap/md",
+      "type": "FLOAT",
+      "alias": "space/16",
+      "description": "Distancia entre elementos.",
+      "codeSyntax": {
+        "WEB": "var(--space-gap-md)"
+      }
+    },
+    {
+      "name": "space/gap/lg",
+      "type": "FLOAT",
+      "alias": "space/24",
+      "description": "Distancia entre elementos.",
+      "codeSyntax": {
+        "WEB": "var(--space-gap-lg)"
+      }
+    },
+    {
+      "name": "space/gap/xl",
+      "type": "FLOAT",
+      "alias": "space/32",
+      "description": "Distancia entre elementos.",
+      "codeSyntax": {
+        "WEB": "var(--space-gap-xl)"
+      }
+    },
+    {
+      "name": "space/gap/xl-2xl",
+      "type": "FLOAT",
+      "alias": "space/40",
+      "description": "Distancia entre elementos.",
+      "codeSyntax": {
+        "WEB": "var(--space-gap-xl-2xl)"
+      }
+    },
+    {
+      "name": "space/gap/2xl",
+      "type": "FLOAT",
+      "alias": "space/48",
+      "description": "Distancia entre elementos.",
+      "codeSyntax": {
+        "WEB": "var(--space-gap-2xl)"
+      }
+    },
+    {
+      "name": "space/gap/3xl",
+      "type": "FLOAT",
+      "alias": "space/64",
+      "description": "Distancia entre elementos.",
+      "codeSyntax": {
+        "WEB": "var(--space-gap-3xl)"
+      }
+    },
+    {
+      "name": "space/gap/4xl",
+      "type": "FLOAT",
+      "alias": "space/80",
+      "description": "Distancia entre elementos.",
+      "codeSyntax": {
+        "WEB": "var(--space-gap-4xl)"
+      }
+    },
+    {
+      "name": "space/gap/5xl",
+      "type": "FLOAT",
+      "alias": "space/96",
+      "description": "Distancia entre elementos.",
+      "codeSyntax": {
+        "WEB": "var(--space-gap-5xl)"
+      }
+    },
+    {
+      "name": "space/gap/6xl",
+      "type": "FLOAT",
+      "alias": "space/128",
+      "description": "Distancia entre elementos.",
+      "codeSyntax": {
+        "WEB": "var(--space-gap-6xl)"
+      }
+    },
+    {
+      "name": "space/padding/2xs",
+      "type": "FLOAT",
+      "alias": "space/3",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-2xs)"
+      }
+    },
+    {
+      "name": "space/padding/xs",
+      "type": "FLOAT",
+      "alias": "space/4",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-xs)"
+      }
+    },
+    {
+      "name": "space/padding/sm",
+      "type": "FLOAT",
+      "alias": "space/8",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-sm)"
+      }
+    },
+    {
+      "name": "space/padding/sm-md",
+      "type": "FLOAT",
+      "alias": "space/12",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-sm-md)"
+      }
+    },
+    {
+      "name": "space/padding/md",
+      "type": "FLOAT",
+      "alias": "space/16",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-md)"
+      }
+    },
+    {
+      "name": "space/padding/lg",
+      "type": "FLOAT",
+      "alias": "space/24",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-lg)"
+      }
+    },
+    {
+      "name": "space/padding/xl",
+      "type": "FLOAT",
+      "alias": "space/32",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-xl)"
+      }
+    },
+    {
+      "name": "space/padding/xl-2xl",
+      "type": "FLOAT",
+      "alias": "space/40",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-xl-2xl)"
+      }
+    },
+    {
+      "name": "space/padding/2xl",
+      "type": "FLOAT",
+      "alias": "space/48",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-2xl)"
+      }
+    },
+    {
+      "name": "space/padding/3xl",
+      "type": "FLOAT",
+      "alias": "space/64",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-3xl)"
+      }
+    },
+    {
+      "name": "space/padding/4xl",
+      "type": "FLOAT",
+      "alias": "space/80",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-4xl)"
+      }
+    },
+    {
+      "name": "space/padding/5xl",
+      "type": "FLOAT",
+      "alias": "space/96",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-5xl)"
+      }
+    },
+    {
+      "name": "space/padding/6xl",
+      "type": "FLOAT",
+      "alias": "space/128",
+      "description": "Relleno interno.",
+      "codeSyntax": {
+        "WEB": "var(--space-padding-6xl)"
+      }
+    },
+    {
+      "name": "radius/md",
+      "type": "FLOAT",
+      "alias": "radius/12",
+      "description": "12 · Elementos de 40–50px: botones, buscador, inputs, botón de ícono, ítems de menú de 40–48px.",
+      "codeSyntax": {
+        "WEB": "var(--radius-control)"
+      }
+    },
+    {
+      "name": "radius/full",
+      "type": "FLOAT",
+      "alias": "radius/full",
+      "description": "Círculo o pastilla completa: redes sociales, avatares, íconos circulares.",
+      "codeSyntax": {
+        "WEB": "var(--radius-pill)"
+      }
+    },
+    {
+      "name": "border/default",
+      "type": "FLOAT",
+      "alias": "border/1",
+      "description": "Grosor de bordes y divisores.",
+      "codeSyntax": {
+        "WEB": "var(--border-default)"
+      }
+    },
+    {
+      "name": "border/focus",
+      "type": "FLOAT",
+      "alias": "border/1",
+      "description": "Grosor del anillo de foco.",
+      "codeSyntax": {
+        "WEB": "var(--border-focus)"
+      }
+    },
+    {
+      "name": "border/strong",
+      "type": "FLOAT",
+      "alias": "border/2",
+      "description": "Elemento seleccionado.",
+      "codeSyntax": {
+        "WEB": "var(--border-strong)"
+      }
+    },
+    {
+      "name": "icon/sm",
+      "type": "FLOAT",
+      "alias": "space/16",
+      "description": "16 · trazo 1.5px. Chevrons de listas y menús, links, íconos junto a texto de 14–16px, botones sm.",
+      "codeSyntax": {
+        "WEB": "var(--icon-sm)"
+      }
+    },
+    {
+      "name": "icon/md",
+      "type": "FLOAT",
+      "alias": "space/20",
+      "description": "20 · trazo 1.75px. Íconos de button lg, ítems con texto de 20px, redes sociales.",
+      "codeSyntax": {
+        "WEB": "var(--icon-md)"
+      }
+    },
+    {
+      "name": "icon/lg",
+      "type": "FLOAT",
+      "alias": "space/24",
+      "description": "24 · trazo 2px. button/icon md y lg (buscar, cerrar, menú).",
+      "codeSyntax": {
+        "WEB": "var(--icon-lg)"
+      }
+    },
+    {
+      "name": "icon/xl",
+      "type": "FLOAT",
+      "alias": "space/24",
+      "description": "Tamaño de ícono xl.",
+      "codeSyntax": {
+        "WEB": "var(--icon-xl)"
+      }
+    },
+    {
+      "name": "icon/2xl",
+      "type": "FLOAT",
+      "alias": "space/32",
+      "description": "Tamaño de ícono 2xl.",
+      "codeSyntax": {
+        "WEB": "var(--icon-2xl)"
+      }
+    },
+    {
+      "name": "layout/gutter",
+      "type": "FLOAT",
+      "alias": "space/64",
+      "description": "Margen lateral de la página.",
+      "codeSyntax": {
+        "WEB": "var(--layout-gutter)"
+      }
+    },
+    {
+      "name": "layout/max-width",
+      "type": "FLOAT",
+      "value": 1792,
+      "description": "Ancho máximo del contenido.",
+      "codeSyntax": {
+        "WEB": "var(--layout-max-width)"
+      }
+    },
+    {
+      "name": "layout/measure",
+      "type": "FLOAT",
+      "value": 400,
+      "description": "Ancho máximo de texto corto.",
+      "codeSyntax": {
+        "WEB": "var(--layout-measure)"
+      }
+    },
+    {
+      "name": "layout/measure-wide",
+      "type": "FLOAT",
+      "value": 520,
+      "description": "Ancho máximo de párrafos.",
+      "codeSyntax": {
+        "WEB": "var(--layout-measure-wide)"
+      }
+    },
+    {
+      "name": "layout/card-min",
+      "type": "FLOAT",
+      "value": 280,
+      "description": "Ancho mínimo de card en grillas.",
+      "codeSyntax": {
+        "WEB": "var(--layout-card-min)"
+      }
+    },
+    {
+      "name": "layout/card-min-wide",
+      "type": "FLOAT",
+      "value": 340,
+      "description": "Ancho mínimo de card ancha.",
+      "codeSyntax": {
+        "WEB": "var(--layout-card-min-wide)"
+      }
+    },
+    {
+      "name": "layout/navbar-height",
+      "type": "FLOAT",
+      "value": 56,
+      "description": "Alto del header.",
+      "codeSyntax": {
+        "WEB": "var(--layout-navbar-height)"
+      }
+    },
+    {
+      "name": "layout/viewport",
+      "type": "FLOAT",
+      "alias": "breakpoint/3xl",
+      "description": "Ancho de referencia del modo.",
+      "codeSyntax": {
+        "WEB": "var(--layout-viewport)"
+      }
+    },
+    {
+      "name": "space/section/padding-top",
+      "type": "FLOAT",
+      "alias": "space/128",
+      "description": "En código es fluido: clamp(5rem, 9vw, 9rem). En Figma: valor calculado por breakpoint (Mobile 390, Tablet 768, Desktop 1440, Large 1920, Huge 2560).",
+      "codeSyntax": {
+        "WEB": "var(--space-section-padding-top)"
+      }
+    },
+    {
+      "name": "space/section/padding-bottom",
+      "type": "FLOAT",
+      "alias": "space/128",
+      "description": "En código es fluido: clamp(3rem, 7vw, 7.5rem). En Figma: valor calculado por breakpoint (Mobile 390, Tablet 768, Desktop 1440, Large 1920, Huge 2560).",
+      "codeSyntax": {
+        "WEB": "var(--space-section-padding-bottom)"
+      }
+    },
+    {
+      "name": "radius/none",
+      "type": "FLOAT",
+      "alias": "radius/0",
+      "description": "0 · Sin redondeo. Bloques a sangre: header, franjas y fondos de sección."
+    },
+    {
+      "name": "radius/xs",
+      "type": "FLOAT",
+      "alias": "radius/4",
+      "description": "4 · Elementos ≤ 20px de alto: tags, badges, checkbox."
+    },
+    {
+      "name": "radius/sm",
+      "type": "FLOAT",
+      "alias": "radius/8",
+      "description": "8 · Elementos ~32px (botón volver, chips) e imágenes dentro de una card (xl − padding)."
+    },
+    {
+      "name": "radius/lg",
+      "type": "FLOAT",
+      "alias": "radius/16",
+      "description": "16 · Elementos de 56–64px: filas de lista e ítems de menú mobile."
+    },
+    {
+      "name": "radius/xl",
+      "type": "FLOAT",
+      "alias": "radius/24",
+      "description": "24 · Contenedores ≥ 80px: cards, tarjetas, paneles. Tope de la escala."
+    },
+    {
+      "name": "space/gap/none",
+      "type": "FLOAT",
+      "alias": "space/0",
+      "description": "Sin separación. Para elementos que van pegados (ej. imagen + chevron en card/family)."
+    },
+    {
+      "name": "radius/2xs",
+      "type": "FLOAT",
+      "alias": "radius/2",
+      "description": "2 · Detalles mínimos: indicadores, barras de selección, marcas finas."
+    },
+    {
+      "name": "space/padding/none",
+      "type": "FLOAT",
+      "alias": "space/0"
+    },
+    {
+      "name": "space/padding/md-lg",
+      "type": "FLOAT",
+      "alias": "space/20"
+    },
+    {
+      "name": "space/gap/md-lg",
+      "type": "FLOAT",
+      "alias": "space/20"
+    }
+  ]
+}

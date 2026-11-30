@@ -1,0 +1,36 @@
+/* Estilos de la página de demo (no se publican). Usan solo tokens semánticos. */
+@import "../src/styles/roles.css";
+
+.demo {
+  margin: 0;
+  padding: var(--chint-space-section-padding-top) var(--chint-layout-gutter);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+}
+.demo h1, .demo h2, .demo p { margin: 0; }
+.demo-header { display: grid; gap: var(--chint-space-gap-sm); margin-block-end: var(--chint-space-section-sm); }
+.demo-muted { color: var(--chint-color-text-tertiary); }
+.demo-section { display: grid; gap: var(--chint-space-gap-lg); margin-block-end: var(--chint-space-section-sm); }
+
+.demo-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--chint-layout-card-min), 1fr));
+  gap: var(--chint-space-gap-md);
+}
+.demo-swatch {
+  display: grid;
+  gap: var(--chint-space-gap-xs);
+  padding: var(--chint-space-padding-sm);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-md);
+  box-shadow: var(--chint-elevation-card);
+}
+.demo-swatch-chip {
+  block-size: var(--chint-space-section-xs);
+  border-radius: var(--chint-radius-sm);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+}
+.demo-roles { display: grid; gap: var(--chint-space-gap-md); }
+.demo-role { display: grid; gap: var(--chint-space-gap-xs); }
+.demo-bar { block-size: var(--chint-space-gap-sm); background: var(--chint-color-bg-brand); border-radius: var(--chint-radius-2xs); }

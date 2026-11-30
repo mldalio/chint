@@ -1,0 +1,258 @@
+{
+  "collection": "2 · Semantic · Type",
+  "mode": "Desktop",
+  "source": "Figma nXF3np2alZS19qd64wv1LX · MCP use_figma · 2026-11-30",
+  "variables": [
+    {
+      "name": "type/display/size",
+      "type": "FLOAT",
+      "alias": "font/size/64",
+      "description": "Tamaño del estilo role/display.",
+      "codeSyntax": {
+        "WEB": "var(--type-display-size)"
+      }
+    },
+    {
+      "name": "type/display/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/72",
+      "description": "Interlineado del estilo role/display.",
+      "codeSyntax": {
+        "WEB": "var(--type-display-leading)"
+      }
+    },
+    {
+      "name": "type/display-sm/size",
+      "type": "FLOAT",
+      "alias": "font/size/48",
+      "description": "Tamaño del estilo role/display-sm.",
+      "codeSyntax": {
+        "WEB": "var(--type-display-sm-size)"
+      }
+    },
+    {
+      "name": "type/display-sm/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/56",
+      "description": "Interlineado del estilo role/display-sm.",
+      "codeSyntax": {
+        "WEB": "var(--type-display-sm-leading)"
+      }
+    },
+    {
+      "name": "type/heading-1/size",
+      "type": "FLOAT",
+      "alias": "font/size/40",
+      "description": "Tamaño del estilo role/heading-1.",
+      "codeSyntax": {
+        "WEB": "var(--type-heading-1-size)"
+      }
+    },
+    {
+      "name": "type/heading-1/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/48",
+      "description": "Interlineado del estilo role/heading-1.",
+      "codeSyntax": {
+        "WEB": "var(--type-heading-1-leading)"
+      }
+    },
+    {
+      "name": "type/heading-2/size",
+      "type": "FLOAT",
+      "alias": "font/size/32",
+      "description": "Tamaño del estilo role/heading-2.",
+      "codeSyntax": {
+        "WEB": "var(--type-heading-2-size)"
+      }
+    },
+    {
+      "name": "type/heading-2/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/40",
+      "description": "Interlineado del estilo role/heading-2.",
+      "codeSyntax": {
+        "WEB": "var(--type-heading-2-leading)"
+      }
+    },
+    {
+      "name": "type/heading-3/size",
+      "type": "FLOAT",
+      "alias": "font/size/24",
+      "description": "Tamaño del estilo role/heading-3.",
+      "codeSyntax": {
+        "WEB": "var(--type-heading-3-size)"
+      }
+    },
+    {
+      "name": "type/heading-3/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/32",
+      "description": "Interlineado del estilo role/heading-3.",
+      "codeSyntax": {
+        "WEB": "var(--type-heading-3-leading)"
+      }
+    },
+    {
+      "name": "type/body-xl/size",
+      "type": "FLOAT",
+      "alias": "font/size/20",
+      "description": "Tamaño del estilo role/body-xl.",
+      "codeSyntax": {
+        "WEB": "var(--type-body-xl-size)"
+      }
+    },
+    {
+      "name": "type/body-xl/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/28",
+      "description": "Interlineado del estilo role/body-xl.",
+      "codeSyntax": {
+        "WEB": "var(--type-body-xl-leading)"
+      }
+    },
+    {
+      "name": "type/body/size",
+      "type": "FLOAT",
+      "alias": "font/size/16",
+      "description": "Tamaño del estilo role/body.",
+      "codeSyntax": {
+        "WEB": "var(--type-body-size)"
+      }
+    },
+    {
+      "name": "type/body/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/24",
+      "description": "Interlineado del estilo role/body.",
+      "codeSyntax": {
+        "WEB": "var(--type-body-leading)"
+      }
+    },
+    {
+      "name": "type/body-sm/size",
+      "type": "FLOAT",
+      "alias": "font/size/14",
+      "description": "Tamaño del estilo role/body-compact.",
+      "codeSyntax": {
+        "WEB": "var(--type-body-compact-size)"
+      }
+    },
+    {
+      "name": "type/body-sm/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/24",
+      "description": "Interlineado del estilo role/body-compact.",
+      "codeSyntax": {
+        "WEB": "var(--type-body-compact-leading)"
+      }
+    },
+    {
+      "name": "type/label-lg/size",
+      "type": "FLOAT",
+      "alias": "font/size/14",
+      "description": "Tamaño del estilo role/label-lg.",
+      "codeSyntax": {
+        "WEB": "var(--type-label-lg-size)"
+      }
+    },
+    {
+      "name": "type/label-lg/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/16",
+      "description": "Interlineado del estilo role/label-lg.",
+      "codeSyntax": {
+        "WEB": "var(--type-label-lg-leading)"
+      }
+    },
+    {
+      "name": "type/label/size",
+      "type": "FLOAT",
+      "alias": "font/size/12",
+      "description": "Tamaño del estilo role/label.",
+      "codeSyntax": {
+        "WEB": "var(--type-label-size)"
+      }
+    },
+    {
+      "name": "type/label/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/16",
+      "description": "Interlineado del estilo role/label.",
+      "codeSyntax": {
+        "WEB": "var(--type-label-leading)"
+      }
+    },
+    {
+      "name": "type/label-sm/size",
+      "type": "FLOAT",
+      "alias": "font/size/12",
+      "description": "Mínimo 12 px en Desktop y Mobile (antes 10 px). En Wide sube a 18 como el resto de los tamaños chicos.",
+      "codeSyntax": {
+        "WEB": "var(--type-label-sm-size)"
+      }
+    },
+    {
+      "name": "type/label-sm/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/16",
+      "description": "Interlineado del estilo role/label-sm.",
+      "codeSyntax": {
+        "WEB": "var(--type-label-sm-leading)"
+      }
+    },
+    {
+      "name": "type/body-lg/size",
+      "type": "FLOAT",
+      "alias": "font/size/18",
+      "description": "Tamaño del estilo role/body-lg.",
+      "codeSyntax": {
+        "WEB": "var(--type-body-lg-size)"
+      }
+    },
+    {
+      "name": "type/body-lg/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/28",
+      "description": "Interlineado del estilo role/body-lg.",
+      "codeSyntax": {
+        "WEB": "var(--type-body-lg-leading)"
+      }
+    },
+    {
+      "name": "type/body-xl/weight-strong",
+      "type": "STRING",
+      "alias": "font/weight/bold"
+    },
+    {
+      "name": "type/body-lg/weight-strong",
+      "type": "STRING",
+      "alias": "font/weight/bold"
+    },
+    {
+      "name": "type/body/weight-strong",
+      "type": "STRING",
+      "alias": "font/weight/bold"
+    },
+    {
+      "name": "type/body-sm/weight-strong",
+      "type": "STRING",
+      "alias": "font/weight/bold"
+    },
+    {
+      "name": "type/label-lg/weight-strong",
+      "type": "STRING",
+      "alias": "font/weight/bold"
+    },
+    {
+      "name": "type/label/weight-strong",
+      "type": "STRING",
+      "alias": "font/weight/bold"
+    },
+    {
+      "name": "type/label-sm/weight-strong",
+      "type": "STRING",
+      "alias": "font/weight/bold"
+    }
+  ]
+}

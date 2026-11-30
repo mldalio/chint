@@ -1,0 +1,112 @@
+{
+  "collection": "1 · Primitive · Space",
+  "mode": "Value",
+  "source": "Figma nXF3np2alZS19qd64wv1LX · MCP use_figma · 2026-11-30",
+  "variables": [
+    {
+      "name": "space/0",
+      "type": "FLOAT",
+      "value": 0
+    },
+    {
+      "name": "space/2",
+      "type": "FLOAT",
+      "value": 2
+    },
+    {
+      "name": "space/3",
+      "type": "FLOAT",
+      "value": 3
+    },
+    {
+      "name": "space/4",
+      "type": "FLOAT",
+      "value": 4
+    },
+    {
+      "name": "space/5",
+      "type": "FLOAT",
+      "value": 5
+    },
+    {
+      "name": "space/6",
+      "type": "FLOAT",
+      "value": 6
+    },
+    {
+      "name": "space/8",
+      "type": "FLOAT",
+      "value": 8
+    },
+    {
+      "name": "space/12",
+      "type": "FLOAT",
+      "value": 12
+    },
+    {
+      "name": "space/14",
+      "type": "FLOAT",
+      "value": 14
+    },
+    {
+      "name": "space/16",
+      "type": "FLOAT",
+      "value": 16
+    },
+    {
+      "name": "space/20",
+      "type": "FLOAT",
+      "value": 20
+    },
+    {
+      "name": "space/24",
+      "type": "FLOAT",
+      "value": 24
+    },
+    {
+      "name": "space/32",
+      "type": "FLOAT",
+      "value": 32
+    },
+    {
+      "name": "space/40",
+      "type": "FLOAT",
+      "value": 40
+    },
+    {
+      "name": "space/48",
+      "type": "FLOAT",
+      "value": 48
+    },
+    {
+      "name": "space/56",
+      "type": "FLOAT",
+      "value": 56
+    },
+    {
+      "name": "space/64",
+      "type": "FLOAT",
+      "value": 64
+    },
+    {
+      "name": "space/80",
+      "type": "FLOAT",
+      "value": 80
+    },
+    {
+      "name": "space/96",
+      "type": "FLOAT",
+      "value": 96
+    },
+    {
+      "name": "space/128",
+      "type": "FLOAT",
+      "value": 128
+    },
+    {
+      "name": "space/160",
+      "type": "FLOAT",
+      "value": 160
+    }
+  ]
+}

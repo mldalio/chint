@@ -1,0 +1,20 @@
+{
+  "$description": "Valores que el código pisa respecto de Figma, con su motivo. Cada entrada es un pendiente: cuando Figma se corrija, se borra de acá. Decisión del 2026-11-30 (docs/decisiones.md).",
+  "values": {
+    "font/family/sans": {
+      "value": "\"Futura BT\", sans-serif",
+      "figma": "Inter",
+      "reason": "La familia del sitio es Futura BT (AGENTS.md). TODO (diseño): cambiar la variable en Figma y definir el fallback; sans-serif es solo el genérico."
+    },
+    "font/weight/regular": {
+      "value": 400,
+      "figma": "Regular",
+      "reason": "Figma guarda el nombre del estilo. En Futura BT, Regular corresponde a Book (400)."
+    },
+    "font/weight/bold": {
+      "value": 700,
+      "figma": "Bold",
+      "reason": "Figma guarda el nombre del estilo. Futura BT Bold = 700."
+    }
+  }
+}

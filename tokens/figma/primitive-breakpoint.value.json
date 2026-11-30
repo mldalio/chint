@@ -1,0 +1,37 @@
+{
+  "collection": "1 · Primitive · Breakpoint",
+  "mode": "Value",
+  "source": "Figma nXF3np2alZS19qd64wv1LX · MCP use_figma · 2026-11-30",
+  "variables": [
+    {
+      "name": "breakpoint/sm",
+      "type": "FLOAT",
+      "value": 480
+    },
+    {
+      "name": "breakpoint/md",
+      "type": "FLOAT",
+      "value": 768
+    },
+    {
+      "name": "breakpoint/lg",
+      "type": "FLOAT",
+      "value": 1024
+    },
+    {
+      "name": "breakpoint/xl",
+      "type": "FLOAT",
+      "value": 1440
+    },
+    {
+      "name": "breakpoint/2xl",
+      "type": "FLOAT",
+      "value": 1920
+    },
+    {
+      "name": "breakpoint/3xl",
+      "type": "FLOAT",
+      "value": 2560
+    }
+  ]
+}

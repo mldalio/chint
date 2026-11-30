@@ -1,0 +1,421 @@
+{
+  "collection": "2 · Semantic · Color",
+  "mode": "Light",
+  "source": "Figma nXF3np2alZS19qd64wv1LX · MCP use_figma · 2026-11-30",
+  "variables": [
+    {
+      "name": "color/bg/page",
+      "type": "COLOR",
+      "alias": "color/white",
+      "description": "Fondo principal de página, tarjetas y paneles.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-page)"
+      }
+    },
+    {
+      "name": "color/bg/subtle",
+      "type": "COLOR",
+      "alias": "color/neutral/50",
+      "description": "Bandas de sección, bloques destacados y filas alternas.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-subtle)"
+      }
+    },
+    {
+      "name": "color/bg/muted",
+      "type": "COLOR",
+      "alias": "color/neutral/100",
+      "description": "Inputs, chips y bloques secundarios.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-muted)"
+      }
+    },
+    {
+      "name": "color/bg/inverse",
+      "type": "COLOR",
+      "alias": "color/brand/950",
+      "description": "Footer y bandas oscuras. Siempre con text/inverse encima.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-inverse)"
+      }
+    },
+    {
+      "name": "color/bg/brand",
+      "type": "COLOR",
+      "alias": "color/brand/600",
+      "description": "CHINT Blue. Botón primario y bloques de marca. Con text/on-brand encima.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-brand)"
+      }
+    },
+    {
+      "name": "color/bg/brand-hover",
+      "type": "COLOR",
+      "alias": "color/brand/800",
+      "description": "Hover de bg/brand (botón primario).",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-brand-hover)"
+      }
+    },
+    {
+      "name": "color/bg/brand-pressed",
+      "type": "COLOR",
+      "alias": "color/brand/900",
+      "description": "Pressed de bg/brand (botón primario).",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-brand-pressed)"
+      }
+    },
+    {
+      "name": "color/bg/brand-subtle",
+      "type": "COLOR",
+      "alias": "color/brand/50",
+      "description": "Fondo suave de marca: avisos informativos, tags.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-brand-subtle)"
+      }
+    },
+    {
+      "name": "color/bg/accent",
+      "type": "COLOR",
+      "alias": "color/light-blue/700",
+      "description": "CHINT Light Blue. Botones y bloques de acento. Con text/on-accent encima.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-accent)"
+      }
+    },
+    {
+      "name": "color/bg/accent-hover",
+      "type": "COLOR",
+      "alias": "color/light-blue/800",
+      "description": "Hover de bg/accent.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-accent-hover)"
+      }
+    },
+    {
+      "name": "color/bg/accent-subtle",
+      "type": "COLOR",
+      "alias": "color/light-blue/50",
+      "description": "Fondo suave celeste.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-accent-subtle)"
+      }
+    },
+    {
+      "name": "color/bg/highlight",
+      "type": "COLOR",
+      "alias": "color/indigo/100",
+      "description": "Ítem activo o seleccionado: menú, filtros, filas.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-highlight)"
+      }
+    },
+    {
+      "name": "color/bg/indigo",
+      "type": "COLOR",
+      "alias": "color/indigo/600",
+      "description": "Franjas y barras decorativas.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-indigo)"
+      }
+    },
+    {
+      "name": "color/bg/success-subtle",
+      "type": "COLOR",
+      "alias": "color/success/50",
+      "description": "Fondo de avisos de éxito.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-success-subtle)"
+      }
+    },
+    {
+      "name": "color/bg/warning-subtle",
+      "type": "COLOR",
+      "alias": "color/warning/50",
+      "description": "Fondo de avisos de advertencia.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-warning-subtle)"
+      }
+    },
+    {
+      "name": "color/bg/error-subtle",
+      "type": "COLOR",
+      "alias": "color/error/50",
+      "description": "Fondo de avisos de error.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-error-subtle)"
+      }
+    },
+    {
+      "name": "color/bg/info-subtle",
+      "type": "COLOR",
+      "alias": "color/light-blue/100",
+      "description": "Fondo de avisos informativos.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-info-subtle)"
+      }
+    },
+    {
+      "name": "color/text/primary",
+      "type": "COLOR",
+      "alias": "color/neutral/900",
+      "description": "Títulos y texto principal (CHINT Black).",
+      "codeSyntax": {
+        "WEB": "var(--color-text-primary)"
+      }
+    },
+    {
+      "name": "color/text/secondary",
+      "type": "COLOR",
+      "alias": "color/neutral/800",
+      "description": "Texto de apoyo y descripciones.",
+      "codeSyntax": {
+        "WEB": "var(--color-text-secondary)"
+      }
+    },
+    {
+      "name": "color/text/tertiary",
+      "type": "COLOR",
+      "alias": "color/neutral/700",
+      "description": "Metadatos y placeholders. No para información importante.",
+      "codeSyntax": {
+        "WEB": "var(--color-text-tertiary)"
+      }
+    },
+    {
+      "name": "color/text/disabled",
+      "type": "COLOR",
+      "alias": "color/neutral/400",
+      "description": "Elementos inactivos. No para texto que se tenga que leer.",
+      "codeSyntax": {
+        "WEB": "var(--color-text-disabled)"
+      }
+    },
+    {
+      "name": "color/text/inverse",
+      "type": "COLOR",
+      "alias": "color/white",
+      "description": "Texto sobre bg/inverse.",
+      "codeSyntax": {
+        "WEB": "var(--color-text-inverse)"
+      }
+    },
+    {
+      "name": "color/text/brand",
+      "type": "COLOR",
+      "alias": "color/brand/600",
+      "description": "Texto destacado en azul de marca.",
+      "codeSyntax": {
+        "WEB": "var(--color-text-brand)"
+      }
+    },
+    {
+      "name": "color/text/link",
+      "type": "COLOR",
+      "alias": "color/brand/600",
+      "description": "Links en texto corrido.",
+      "codeSyntax": {
+        "WEB": "var(--color-text-link)"
+      }
+    },
+    {
+      "name": "color/text/link-hover",
+      "type": "COLOR",
+      "alias": "color/brand/800",
+      "description": "Hover de links.",
+      "codeSyntax": {
+        "WEB": "var(--color-text-link-hover)"
+      }
+    },
+    {
+      "name": "color/text/highlight",
+      "type": "COLOR",
+      "alias": "color/indigo/600",
+      "description": "Texto del ítem activo (con bg/highlight).",
+      "codeSyntax": {
+        "WEB": "var(--color-text-highlight)"
+      }
+    },
+    {
+      "name": "color/text/on-brand",
+      "type": "COLOR",
+      "alias": "color/white",
+      "description": "Texto sobre bg/brand.",
+      "codeSyntax": {
+        "WEB": "var(--color-text-on-brand)"
+      }
+    },
+    {
+      "name": "color/text/on-accent",
+      "type": "COLOR",
+      "alias": "color/neutral/900",
+      "description": "Texto sobre bg/accent (el blanco no da contraste).",
+      "codeSyntax": {
+        "WEB": "var(--color-text-on-accent)"
+      }
+    },
+    {
+      "name": "color/text/success",
+      "type": "COLOR",
+      "alias": "color/success/700",
+      "description": "Mensajes de éxito.",
+      "codeSyntax": {
+        "WEB": "var(--color-text-success)"
+      }
+    },
+    {
+      "name": "color/text/warning",
+      "type": "COLOR",
+      "alias": "color/warning/700",
+      "description": "Mensajes de advertencia.",
+      "codeSyntax": {
+        "WEB": "var(--color-text-warning)"
+      }
+    },
+    {
+      "name": "color/text/error",
+      "type": "COLOR",
+      "alias": "color/error/700",
+      "description": "Mensajes de error.",
+      "codeSyntax": {
+        "WEB": "var(--color-text-error)"
+      }
+    },
+    {
+      "name": "color/border/subtle",
+      "type": "COLOR",
+      "alias": "color/neutral/100",
+      "description": "Divisores suaves entre filas.",
+      "codeSyntax": {
+        "WEB": "var(--color-border-subtle)"
+      }
+    },
+    {
+      "name": "color/border/default",
+      "type": "COLOR",
+      "alias": "color/neutral/200",
+      "description": "Bordes de cards e inputs.",
+      "codeSyntax": {
+        "WEB": "var(--color-border-default)"
+      }
+    },
+    {
+      "name": "color/border/strong",
+      "type": "COLOR",
+      "alias": "color/neutral/300",
+      "description": "Bordes con más presencia: inputs en hover.",
+      "codeSyntax": {
+        "WEB": "var(--color-border-strong)"
+      }
+    },
+    {
+      "name": "color/border/brand",
+      "type": "COLOR",
+      "alias": "color/brand/600",
+      "description": "Botón secundario y elementos seleccionados.",
+      "codeSyntax": {
+        "WEB": "var(--color-border-brand)"
+      }
+    },
+    {
+      "name": "color/border/focus",
+      "type": "COLOR",
+      "alias": "color/brand/500",
+      "description": "Anillo de foco en todo elemento interactivo.",
+      "codeSyntax": {
+        "WEB": "var(--color-border-focus)"
+      }
+    },
+    {
+      "name": "color/border/error",
+      "type": "COLOR",
+      "alias": "color/error/500",
+      "description": "Inputs con error, siempre con mensaje en text/error.",
+      "codeSyntax": {
+        "WEB": "var(--color-border-error)"
+      }
+    },
+    {
+      "name": "color/icon/default",
+      "type": "COLOR",
+      "alias": "color/neutral/700",
+      "description": "Íconos generales.",
+      "codeSyntax": {
+        "WEB": "var(--color-icon-default)"
+      }
+    },
+    {
+      "name": "color/icon/muted",
+      "type": "COLOR",
+      "alias": "color/neutral/600",
+      "description": "Íconos secundarios y decorativos.",
+      "codeSyntax": {
+        "WEB": "var(--color-icon-muted)"
+      }
+    },
+    {
+      "name": "color/icon/brand",
+      "type": "COLOR",
+      "alias": "color/brand/600",
+      "description": "Íconos en azul de marca.",
+      "codeSyntax": {
+        "WEB": "var(--color-icon-brand)"
+      }
+    },
+    {
+      "name": "color/icon/highlight",
+      "type": "COLOR",
+      "alias": "color/indigo/600",
+      "description": "Ícono del ítem activo.",
+      "codeSyntax": {
+        "WEB": "var(--color-icon-highlight)"
+      }
+    },
+    {
+      "name": "color/icon/inverse",
+      "type": "COLOR",
+      "alias": "color/white",
+      "description": "Íconos sobre fondos oscuros.",
+      "codeSyntax": {
+        "WEB": "var(--color-icon-inverse)"
+      }
+    },
+    {
+      "name": "color/bg/attention",
+      "type": "COLOR",
+      "alias": "color/red/500",
+      "description": "CHINT Red. Solo badges y acentos puntuales, nunca fondos grandes.",
+      "codeSyntax": {
+        "WEB": "var(--color-bg-attention)"
+      }
+    },
+    {
+      "name": "color/text/attention",
+      "type": "COLOR",
+      "alias": "color/red/600",
+      "description": "CHINT Red en texto: ofertas, etiquetas. Tono 600 por contraste.",
+      "codeSyntax": {
+        "WEB": "var(--color-text-attention)"
+      }
+    },
+    {
+      "name": "color/icon/attention",
+      "type": "COLOR",
+      "alias": "color/red/500",
+      "description": "Íconos de acento en CHINT Red.",
+      "codeSyntax": {
+        "WEB": "var(--color-icon-attention)"
+      }
+    },
+    {
+      "name": "color/border/control",
+      "type": "COLOR",
+      "alias": "color/neutral/500",
+      "description": "Borde de controles de formulario (desplegables, chips, inputs). ≥3:1 sobre blanco (WCAG 1.4.11).",
+      "codeSyntax": {
+        "WEB": "var(--color-border-control)"
+      }
+    }
+  ]
+}

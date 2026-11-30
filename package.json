@@ -1,0 +1,18 @@
+{
+  "name": "chint",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Web Components del sitio de Chint Argentina, cargados en Webflow por jsDelivr.",
+  "scripts": {
+    "tokens:import": "node scripts/tokens-import.mjs",
+    "tokens": "node scripts/tokens-build.mjs",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "lucide": "^1.84.0",
+    "style-dictionary": "^5.8.0",
+    "vite": "^8.4.0"
+  }
+}

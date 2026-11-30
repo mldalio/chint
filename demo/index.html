@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chint · Demo de componentes</title>
+  <link rel="icon" href="data:,">
+  <style>
+    /* Solo para la demo local: en Webflow la fuente se carga en Project settings → Fonts.
+       Los archivos están en fonts/ (fuera del repo, licencia). */
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Light.TTF") format("truetype"); font-weight: 300; font-display: swap; }
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Book.TTF") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Bold.TTF") format("truetype"); font-weight: 700; font-display: swap; }
+  </style>
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="/src/index.js"></script>
+  <script type="module" src="./demo.js"></script>
+</head>
+<body class="demo">
+  <header class="demo-header">
+    <p class="role-label-strong demo-muted">Chint Argentina · Design system</p>
+    <h1 class="role-heading-1">Demo</h1>
+    <p class="role-body demo-muted">Modo activo: <strong data-demo-mode></strong> · gutter <span data-demo-gutter></span></p>
+  </header>
+
+  <section class="demo-section" aria-labelledby="demo-color">
+    <h2 id="demo-color" class="role-heading-3">Semantic · Color</h2>
+    <div class="demo-swatches" data-demo-swatches></div>
+  </section>
+
+  <section class="demo-section" aria-labelledby="demo-type">
+    <h2 id="demo-type" class="role-heading-3">Estilos de texto role/*</h2>
+    <div class="demo-roles" data-demo-roles></div>
+  </section>
+
+  <section class="demo-section" aria-labelledby="demo-space">
+    <h2 id="demo-space" class="role-heading-3">Semantic · Dimension</h2>
+    <div class="demo-roles" data-demo-space></div>
+  </section>
+</body>
+</html>

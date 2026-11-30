@@ -1,0 +1,55 @@
+// Arma las muestras de tokens de la demo a partir de tokens/tokens.json.
+import tokens from '../tokens/tokens.json';
+
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const varName = (path) => `--chint-${path.join('-')}`;
+
+function leaves(tree, path = []) {
+  return Object.entries(tree).flatMap(([k, v]) => (v.$value !== undefined ? [{ path: [...path, k], token: v }] : leaves(v, [...path, k])));
+}
+
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+
+const semantic = tokens.semantic.Desktop;
+
+// Color
+const swatches = document.querySelector('[data-demo-swatches]');
+for (const { path, token } of leaves(semantic.color, ['color'])) {
+  const card = el('div', 'demo-swatch');
+  const chip = el('div', 'demo-swatch-chip');
+  chip.style.background = `var(${varName(path)})`;
+  card.append(chip, el('code', 'role-label-strong', path.join('/')), el('span', 'role-label demo-muted', token.$description ?? ''));
+  swatches.append(card);
+}
+
+// Estilos de texto
+const roles = document.querySelector('[data-demo-roles]');
+for (const r of tokens.$roles) {
+  const row = el('div', 'demo-role');
+  row.append(el('span', 'role-label demo-muted', r.name), el('p', r.name.replace('/', '-'), 'Interruptor termomagnético NXB-63 1P C10 6kA'));
+  roles.append(row);
+}
+
+// Espaciado (cambia según el modo)
+const space = document.querySelector('[data-demo-space]');
+for (const { path } of leaves(semantic.space, ['space']).filter(({ path }) => path[1] === 'gap')) {
+  const row = el('div', 'demo-role');
+  const bar = el('div', 'demo-bar');
+  bar.style.inlineSize = `var(${varName(path)})`;
+  row.append(el('span', 'role-label demo-muted', path.join('/')), bar);
+  space.append(row);
+}
+
+// Modo activo
+const MODES = [['Wide', '(min-width: 2560px)'], ['Large', '(min-width: 1920px)'], ['Mobile', '(max-width: 767px)'], ['Tablet', '(min-width: 768px) and (max-width: 1023px)']];
+function updateMode() {
+  document.querySelector('[data-demo-mode]').textContent = MODES.find(([, q]) => matchMedia(q).matches)?.[0] ?? 'Desktop';
+  document.querySelector('[data-demo-gutter]').textContent = css('--chint-layout-gutter');
+}
+updateMode();
+addEventListener('resize', updateMode);

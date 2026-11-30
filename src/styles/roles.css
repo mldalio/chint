@@ -1,0 +1,128 @@
+/* Generado por npm run tokens desde tokens/tokens.json (Figma: Wireframes - CHINT). No editar a mano. */
+/* Estilos de texto role/* de Figma. Se adoptan dentro del Shadow DOM (ChintElement). */
+
+.role-display {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-bold);
+  font-size: var(--chint-type-display-size);
+  line-height: var(--chint-type-display-leading);
+}
+
+.role-display-sm {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-bold);
+  font-size: var(--chint-type-display-sm-size);
+  line-height: var(--chint-type-display-sm-leading);
+}
+
+.role-heading-1 {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-bold);
+  font-size: var(--chint-type-heading-1-size);
+  line-height: var(--chint-type-heading-1-leading);
+}
+
+.role-heading-2 {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-bold);
+  font-size: var(--chint-type-heading-2-size);
+  line-height: var(--chint-type-heading-2-leading);
+}
+
+.role-heading-3 {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-bold);
+  font-size: var(--chint-type-heading-3-size);
+  line-height: var(--chint-type-heading-3-leading);
+}
+
+.role-body-xl {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-regular);
+  font-size: var(--chint-type-body-xl-size);
+  line-height: var(--chint-type-body-xl-leading);
+}
+
+.role-body-xl-strong {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-type-body-xl-weight-strong);
+  font-size: var(--chint-type-body-xl-size);
+  line-height: var(--chint-type-body-xl-leading);
+}
+
+.role-body-lg {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-regular);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
+}
+
+.role-body-lg-strong {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-type-body-lg-weight-strong);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
+}
+
+.role-body {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-regular);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+}
+
+.role-body-strong {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-type-body-weight-strong);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+}
+
+.role-body-sm {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-regular);
+  font-size: var(--chint-type-body-sm-size);
+  line-height: var(--chint-type-body-sm-leading);
+}
+
+.role-body-sm-strong {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-type-body-sm-weight-strong);
+  font-size: var(--chint-type-body-sm-size);
+  line-height: var(--chint-type-body-sm-leading);
+}
+
+.role-label-lg {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-regular);
+  font-size: var(--chint-type-label-lg-size);
+  line-height: var(--chint-type-label-lg-leading);
+}
+
+.role-label-lg-strong {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-type-body-lg-weight-strong);
+  font-size: var(--chint-type-label-lg-size);
+  line-height: var(--chint-type-label-lg-leading);
+}
+
+.role-label {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-regular);
+  font-size: var(--chint-type-label-size);
+  line-height: var(--chint-type-label-leading);
+}
+
+.role-label-strong {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-type-label-weight-strong);
+  font-size: var(--chint-type-label-size);
+  line-height: var(--chint-type-label-leading);
+}
+
+.role-label-sm {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-regular);
+  font-size: var(--chint-type-label-sm-size);
+  line-height: var(--chint-type-label-sm-leading);
+}

@@ -1,0 +1,127 @@
+{
+  "collection": "1 · Primitive · Type",
+  "mode": "Value",
+  "source": "Figma nXF3np2alZS19qd64wv1LX · MCP use_figma · 2026-11-30",
+  "variables": [
+    {
+      "name": "font/size/10",
+      "type": "FLOAT",
+      "value": 10
+    },
+    {
+      "name": "font/size/12",
+      "type": "FLOAT",
+      "value": 12
+    },
+    {
+      "name": "font/size/14",
+      "type": "FLOAT",
+      "value": 14
+    },
+    {
+      "name": "font/size/16",
+      "type": "FLOAT",
+      "value": 16
+    },
+    {
+      "name": "font/size/20",
+      "type": "FLOAT",
+      "value": 20
+    },
+    {
+      "name": "font/size/24",
+      "type": "FLOAT",
+      "value": 24
+    },
+    {
+      "name": "font/size/32",
+      "type": "FLOAT",
+      "value": 32
+    },
+    {
+      "name": "font/size/40",
+      "type": "FLOAT",
+      "value": 40
+    },
+    {
+      "name": "font/size/48",
+      "type": "FLOAT",
+      "value": 48
+    },
+    {
+      "name": "font/size/64",
+      "type": "FLOAT",
+      "value": 64
+    },
+    {
+      "name": "font/leading/14",
+      "type": "FLOAT",
+      "value": 14
+    },
+    {
+      "name": "font/leading/16",
+      "type": "FLOAT",
+      "value": 16
+    },
+    {
+      "name": "font/leading/24",
+      "type": "FLOAT",
+      "value": 24
+    },
+    {
+      "name": "font/leading/28",
+      "type": "FLOAT",
+      "value": 28
+    },
+    {
+      "name": "font/leading/32",
+      "type": "FLOAT",
+      "value": 32
+    },
+    {
+      "name": "font/leading/40",
+      "type": "FLOAT",
+      "value": 40
+    },
+    {
+      "name": "font/leading/44",
+      "type": "FLOAT",
+      "value": 44
+    },
+    {
+      "name": "font/leading/48",
+      "type": "FLOAT",
+      "value": 48
+    },
+    {
+      "name": "font/leading/56",
+      "type": "FLOAT",
+      "value": 56
+    },
+    {
+      "name": "font/leading/72",
+      "type": "FLOAT",
+      "value": 72
+    },
+    {
+      "name": "font/family/sans",
+      "type": "STRING",
+      "value": "Inter"
+    },
+    {
+      "name": "font/size/18",
+      "type": "FLOAT",
+      "value": 18
+    },
+    {
+      "name": "font/weight/regular",
+      "type": "STRING",
+      "value": "Regular"
+    },
+    {
+      "name": "font/weight/bold",
+      "type": "STRING",
+      "value": "Bold"
+    }
+  ]
+}

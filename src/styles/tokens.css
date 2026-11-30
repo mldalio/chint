@@ -1,0 +1,326 @@
+/* Generado por npm run tokens desde tokens/tokens.json (Figma: Wireframes - CHINT). No editar a mano. */
+
+:root {
+  --chint-border-1: 1px;
+  --chint-border-2: 2px;
+  --chint-breakpoint-sm: 480px;
+  --chint-breakpoint-md: 768px;
+  --chint-breakpoint-lg: 1024px;
+  --chint-breakpoint-xl: 1440px;
+  --chint-breakpoint-2xl: 1920px;
+  --chint-breakpoint-3xl: 2560px;
+  --chint-color-white: #ffffff;
+  --chint-color-black: #000000;
+  --chint-color-brand-50: #eef3fe;
+  --chint-color-brand-100: #dce6fd;
+  --chint-color-brand-200: #bacdfb;
+  --chint-color-brand-300: #8dabf7;
+  --chint-color-brand-400: #5a83f1;
+  --chint-color-brand-500: #3463ec;
+  --chint-color-brand-600: #1e50e6;
+  --chint-color-brand-700: #1840c0;
+  --chint-color-brand-800: #17369a;
+  --chint-color-brand-900: #18317a;
+  --chint-color-brand-950: #081029;
+  --chint-color-indigo-50: #f3f4fd;
+  --chint-color-indigo-100: #e9ebf9;
+  --chint-color-indigo-200: #c9caf5;
+  --chint-color-indigo-300: #a3a2ee;
+  --chint-color-indigo-400: #7f7be5;
+  --chint-color-indigo-500: #615cdf;
+  --chint-color-indigo-600: #3d3ad9;
+  --chint-color-indigo-700: #3230b6;
+  --chint-color-indigo-800: #2a2992;
+  --chint-color-indigo-900: #262673;
+  --chint-color-indigo-950: #171644;
+  --chint-color-light-blue-50: #eef9ff;
+  --chint-color-light-blue-100: #d7f0ff;
+  --chint-color-light-blue-200: #beebff;
+  --chint-color-light-blue-300: #a0e6ff;
+  --chint-color-light-blue-400: #8ce1ff;
+  --chint-color-light-blue-500: #6ed7ff;
+  --chint-color-light-blue-600: #50c8ff;
+  --chint-color-light-blue-700: #1aa6e6;
+  --chint-color-light-blue-800: #1784ba;
+  --chint-color-light-blue-900: #176891;
+  --chint-color-light-blue-950: #10405a;
+  --chint-color-neutral-50: #f3f3f3;
+  --chint-color-neutral-100: #efefef;
+  --chint-color-neutral-200: #e1e1e1;
+  --chint-color-neutral-300: #d2d2d2;
+  --chint-color-neutral-400: #b4b4b4;
+  --chint-color-neutral-500: #919191;
+  --chint-color-neutral-600: #6e6e6e;
+  --chint-color-neutral-700: #5a5a5a;
+  --chint-color-neutral-800: #505050;
+  --chint-color-neutral-900: #333333;
+  --chint-color-neutral-950: #1f1f1f;
+  --chint-color-success-50: #ecfdf3;
+  --chint-color-success-100: #d1fadf;
+  --chint-color-success-500: #12b76a;
+  --chint-color-success-600: #079455;
+  --chint-color-success-700: #067647;
+  --chint-color-warning-50: #fffaeb;
+  --chint-color-warning-100: #fef0c7;
+  --chint-color-warning-500: #f79009;
+  --chint-color-warning-600: #dc6803;
+  --chint-color-warning-700: #b54708;
+  --chint-color-error-50: #fef3f2;
+  --chint-color-error-100: #fee4e2;
+  --chint-color-error-500: #f04438;
+  --chint-color-error-600: #d92d20;
+  --chint-color-error-700: #b42318;
+  --chint-color-red-50: #fff0f4;
+  --chint-color-red-100: #ffdce5;
+  --chint-color-red-200: #ffb3c8;
+  --chint-color-red-300: #ff809f;
+  --chint-color-red-400: #ff4d78;
+  --chint-color-red-500: #ff0a50;
+  --chint-color-red-600: #e0003f;
+  --chint-color-red-700: #b80034;
+  --chint-color-red-800: #8f002a;
+  --chint-color-red-900: #660020;
+  --chint-color-secondary-green: #14c832;
+  --chint-color-secondary-lime: #a0f000;
+  --chint-color-secondary-teal: #14dcc8;
+  --chint-color-secondary-mint: #46ffc8;
+  --chint-color-secondary-sage: #c8e6d7;
+  --chint-color-secondary-mist: #b4dce6;
+  --chint-radius-0: 0;
+  --chint-radius-2: 2px;
+  --chint-radius-4: 4px;
+  --chint-radius-8: 8px;
+  --chint-radius-12: 12px;
+  --chint-radius-16: 16px;
+  --chint-radius-24: 24px;
+  --chint-radius-full: 999px; /** Círculo o pastilla completa: redes sociales, avatares, íconos circulares. */
+  --chint-space-0: 0;
+  --chint-space-2: 0.125rem;
+  --chint-space-3: 0.1875rem;
+  --chint-space-4: 0.25rem;
+  --chint-space-5: 0.3125rem;
+  --chint-space-6: 0.375rem;
+  --chint-space-8: 0.5rem;
+  --chint-space-12: 0.75rem;
+  --chint-space-14: 0.875rem;
+  --chint-space-16: 1rem;
+  --chint-space-20: 1.25rem;
+  --chint-space-24: 1.5rem;
+  --chint-space-32: 2rem;
+  --chint-space-40: 2.5rem;
+  --chint-space-48: 3rem;
+  --chint-space-56: 3.5rem;
+  --chint-space-64: 4rem;
+  --chint-space-80: 5rem;
+  --chint-space-96: 6rem;
+  --chint-space-128: 8rem;
+  --chint-space-160: 10rem;
+  --chint-font-size-10: 0.625rem;
+  --chint-font-size-12: 0.75rem;
+  --chint-font-size-14: 0.875rem;
+  --chint-font-size-16: 1rem;
+  --chint-font-size-18: 1.125rem;
+  --chint-font-size-20: 1.25rem;
+  --chint-font-size-24: 1.5rem;
+  --chint-font-size-32: 2rem;
+  --chint-font-size-40: 2.5rem;
+  --chint-font-size-48: 3rem;
+  --chint-font-size-64: 4rem;
+  --chint-font-leading-14: 0.875rem;
+  --chint-font-leading-16: 1rem;
+  --chint-font-leading-24: 1.5rem;
+  --chint-font-leading-28: 1.75rem;
+  --chint-font-leading-32: 2rem;
+  --chint-font-leading-40: 2.5rem;
+  --chint-font-leading-44: 2.75rem;
+  --chint-font-leading-48: 3rem;
+  --chint-font-leading-56: 3.5rem;
+  --chint-font-leading-72: 4.5rem;
+  --chint-font-family-sans: "Futura BT", sans-serif;
+  --chint-font-weight-regular: 400;
+  --chint-font-weight-bold: 700;
+  --chint-layout-max-width: 112rem; /** Ancho máximo del contenido. */
+  --chint-layout-measure: 25rem; /** Ancho máximo de texto corto. */
+  --chint-layout-measure-wide: 32.5rem; /** Ancho máximo de párrafos. */
+  --chint-layout-card-min: clamp(10rem, 7.2143rem + 11.4286vw, 17.5rem); /** Ancho mínimo de card en grillas. */
+  --chint-layout-card-min-wide: 21.25rem; /** Ancho mínimo de card ancha. */
+  --chint-layout-navbar-height: 3.5rem; /** Alto del header. */
+  --chint-elevation-card: 0px 1px 2px 0px #111f4a0a, 0px 4px 12px -2px #111f4a0a; /** Sombra muy suave para cards; siempre combinar con borde color/border/subtle 1px. */
+  --chint-elevation-overlay: 0px 16px 40px -8px #111f4a24;
+  --chint-border-default: var(--chint-border-1); /** Grosor de bordes y divisores. */
+  --chint-border-focus: var(--chint-border-1); /** Grosor del anillo de foco. */
+  --chint-border-strong: var(--chint-border-2); /** Elemento seleccionado. */
+  --chint-color-bg-page: var(--chint-color-white); /** Fondo principal de página, tarjetas y paneles. */
+  --chint-color-bg-subtle: var(--chint-color-neutral-50); /** Bandas de sección, bloques destacados y filas alternas. */
+  --chint-color-bg-muted: var(--chint-color-neutral-100); /** Inputs, chips y bloques secundarios. */
+  --chint-color-bg-inverse: var(--chint-color-brand-950); /** Footer y bandas oscuras. Siempre con text/inverse encima. */
+  --chint-color-bg-brand: var(--chint-color-brand-600); /** CHINT Blue. Botón primario y bloques de marca. Con text/on-brand encima. */
+  --chint-color-bg-brand-hover: var(--chint-color-brand-800); /** Hover de bg/brand (botón primario). */
+  --chint-color-bg-brand-pressed: var(--chint-color-brand-900); /** Pressed de bg/brand (botón primario). */
+  --chint-color-bg-brand-subtle: var(--chint-color-brand-50); /** Fondo suave de marca: avisos informativos, tags. */
+  --chint-color-bg-accent: var(--chint-color-light-blue-700); /** CHINT Light Blue. Botones y bloques de acento. Con text/on-accent encima. */
+  --chint-color-bg-accent-hover: var(--chint-color-light-blue-800); /** Hover de bg/accent. */
+  --chint-color-bg-accent-subtle: var(--chint-color-light-blue-50); /** Fondo suave celeste. */
+  --chint-color-bg-highlight: var(--chint-color-indigo-100); /** Ítem activo o seleccionado: menú, filtros, filas. */
+  --chint-color-bg-indigo: var(--chint-color-indigo-600); /** Franjas y barras decorativas. */
+  --chint-color-bg-success-subtle: var(--chint-color-success-50); /** Fondo de avisos de éxito. */
+  --chint-color-bg-warning-subtle: var(--chint-color-warning-50); /** Fondo de avisos de advertencia. */
+  --chint-color-bg-error-subtle: var(--chint-color-error-50); /** Fondo de avisos de error. */
+  --chint-color-bg-info-subtle: var(--chint-color-light-blue-100); /** Fondo de avisos informativos. */
+  --chint-color-bg-attention: var(--chint-color-red-500); /** CHINT Red. Solo badges y acentos puntuales, nunca fondos grandes. */
+  --chint-color-text-primary: var(--chint-color-neutral-900); /** Títulos y texto principal (CHINT Black). */
+  --chint-color-text-secondary: var(--chint-color-neutral-800); /** Texto de apoyo y descripciones. */
+  --chint-color-text-tertiary: var(--chint-color-neutral-700); /** Metadatos y placeholders. No para información importante. */
+  --chint-color-text-disabled: var(--chint-color-neutral-400); /** Elementos inactivos. No para texto que se tenga que leer. */
+  --chint-color-text-inverse: var(--chint-color-white); /** Texto sobre bg/inverse. */
+  --chint-color-text-brand: var(--chint-color-brand-600); /** Texto destacado en azul de marca. */
+  --chint-color-text-link: var(--chint-color-brand-600); /** Links en texto corrido. */
+  --chint-color-text-link-hover: var(--chint-color-brand-800); /** Hover de links. */
+  --chint-color-text-highlight: var(--chint-color-indigo-600); /** Texto del ítem activo (con bg/highlight). */
+  --chint-color-text-on-brand: var(--chint-color-white); /** Texto sobre bg/brand. */
+  --chint-color-text-on-accent: var(--chint-color-neutral-900); /** Texto sobre bg/accent (el blanco no da contraste). */
+  --chint-color-text-success: var(--chint-color-success-700); /** Mensajes de éxito. */
+  --chint-color-text-warning: var(--chint-color-warning-700); /** Mensajes de advertencia. */
+  --chint-color-text-error: var(--chint-color-error-700); /** Mensajes de error. */
+  --chint-color-text-attention: var(--chint-color-red-600); /** CHINT Red en texto: ofertas, etiquetas. Tono 600 por contraste. */
+  --chint-color-border-subtle: var(--chint-color-neutral-100); /** Divisores suaves entre filas. */
+  --chint-color-border-default: var(--chint-color-neutral-200); /** Bordes de cards e inputs. */
+  --chint-color-border-strong: var(--chint-color-neutral-300); /** Bordes con más presencia: inputs en hover. */
+  --chint-color-border-brand: var(--chint-color-brand-600); /** Botón secundario y elementos seleccionados. */
+  --chint-color-border-focus: var(--chint-color-brand-500); /** Anillo de foco en todo elemento interactivo. */
+  --chint-color-border-error: var(--chint-color-error-500); /** Inputs con error, siempre con mensaje en text/error. */
+  --chint-color-border-control: var(--chint-color-neutral-500); /** Borde de controles de formulario (desplegables, chips, inputs). ≥3:1 sobre blanco (WCAG 1.4.11). */
+  --chint-color-icon-default: var(--chint-color-neutral-700); /** Íconos generales. */
+  --chint-color-icon-muted: var(--chint-color-neutral-600); /** Íconos secundarios y decorativos. */
+  --chint-color-icon-brand: var(--chint-color-brand-600); /** Íconos en azul de marca. */
+  --chint-color-icon-highlight: var(--chint-color-indigo-600); /** Ícono del ítem activo. */
+  --chint-color-icon-inverse: var(--chint-color-white); /** Íconos sobre fondos oscuros. */
+  --chint-color-icon-attention: var(--chint-color-red-500); /** Íconos de acento en CHINT Red. */
+  --chint-radius-md: var(--chint-radius-12); /** 12 · Elementos de 40–50px: botones, buscador, inputs, botón de ícono, ítems de menú de 40–48px. */
+  --chint-radius-none: var(--chint-radius-0); /** 0 · Sin redondeo. Bloques a sangre: header, franjas y fondos de sección. */
+  --chint-radius-xs: var(--chint-radius-4); /** 4 · Elementos ≤ 20px de alto: tags, badges, checkbox. */
+  --chint-radius-sm: var(--chint-radius-8); /** 8 · Elementos ~32px (botón volver, chips) e imágenes dentro de una card (xl − padding). */
+  --chint-radius-lg: var(--chint-radius-16); /** 16 · Elementos de 56–64px: filas de lista e ítems de menú mobile. */
+  --chint-radius-xl: var(--chint-radius-24); /** 24 · Contenedores ≥ 80px: cards, tarjetas, paneles. Tope de la escala. */
+  --chint-radius-2xs: var(--chint-radius-2); /** 2 · Detalles mínimos: indicadores, barras de selección, marcas finas. */
+  --chint-space-section-2xs: clamp(var(--chint-space-24), 1.3143rem + 0.7619vw, var(--chint-space-32)); /** Separación vertical entre secciones de página (section). */
+  --chint-space-section-xs: clamp(var(--chint-space-32), 1.6286rem + 1.5238vw, var(--chint-space-48)); /** Separación vertical entre secciones de página (section). */
+  --chint-space-section-sm: clamp(var(--chint-space-40), 1.9429rem + 2.2857vw, var(--chint-space-64)); /** Separación vertical entre secciones de página (section). */
+  --chint-space-section-md: clamp(var(--chint-space-56), 2.5714rem + 3.8095vw, var(--chint-space-96)); /** Separación vertical entre secciones de página (section). */
+  --chint-space-section-lg: clamp(var(--chint-space-96), 5.2571rem + 3.0476vw, var(--chint-space-128)); /** Separación vertical entre secciones de página (section). */
+  --chint-space-section-xl: clamp(var(--chint-space-128), 7.2571rem + 3.0476vw, var(--chint-space-160)); /** Separación vertical entre secciones de página (section). */
+  --chint-space-section-padding-top: clamp(var(--chint-space-24), 0.5714rem + 3.8095vw, var(--chint-space-64)); /** En código es fluido: clamp(5rem, 9vw, 9rem). En Figma: valor calculado por breakpoint (Mobile 390, Tablet 768, Desktop 1440, Large 1920, Huge 2560). */
+  --chint-space-section-padding-bottom: clamp(var(--chint-space-24), 0.5714rem + 3.8095vw, var(--chint-space-64)); /** En código es fluido: clamp(3rem, 7vw, 7.5rem). En Figma: valor calculado por breakpoint (Mobile 390, Tablet 768, Desktop 1440, Large 1920, Huge 2560). */
+  --chint-space-gap-xs: var(--chint-space-4); /** Distancia entre elementos. */
+  --chint-space-gap-sm: var(--chint-space-8); /** Distancia entre elementos. */
+  --chint-space-gap-sm-md: var(--chint-space-12); /** Distancia entre elementos. */
+  --chint-space-gap-md: var(--chint-space-16); /** Distancia entre elementos. */
+  --chint-space-gap-lg: clamp(var(--chint-space-20), 1.1571rem + 0.381vw, var(--chint-space-24)); /** Distancia entre elementos. */
+  --chint-space-gap-xl: clamp(var(--chint-space-24), 1.3143rem + 0.7619vw, var(--chint-space-32)); /** Distancia entre elementos. */
+  --chint-space-gap-xl-2xl: clamp(var(--chint-space-32), 1.8143rem + 0.7619vw, var(--chint-space-40)); /** Distancia entre elementos. */
+  --chint-space-gap-2xl: clamp(var(--chint-space-40), 2.3143rem + 0.7619vw, var(--chint-space-48)); /** Distancia entre elementos. */
+  --chint-space-gap-3xl: clamp(var(--chint-space-48), 2.6286rem + 1.5238vw, var(--chint-space-64)); /** Distancia entre elementos. */
+  --chint-space-gap-4xl: clamp(var(--chint-space-56), 2.9429rem + 2.2857vw, var(--chint-space-80)); /** Distancia entre elementos. */
+  --chint-space-gap-5xl: clamp(var(--chint-space-64), 3.2571rem + 3.0476vw, var(--chint-space-96)); /** Distancia entre elementos. */
+  --chint-space-gap-6xl: clamp(var(--chint-space-96), 5.2571rem + 3.0476vw, var(--chint-space-128)); /** Distancia entre elementos. */
+  --chint-space-gap-none: var(--chint-space-0); /** Sin separación. Para elementos que van pegados (ej. imagen + chevron en card/family). */
+  --chint-space-gap-md-lg: var(--chint-space-20);
+  --chint-space-padding-2xs: var(--chint-space-3); /** Relleno interno. */
+  --chint-space-padding-xs: var(--chint-space-4); /** Relleno interno. */
+  --chint-space-padding-sm: var(--chint-space-8); /** Relleno interno. */
+  --chint-space-padding-sm-md: var(--chint-space-12); /** Relleno interno. */
+  --chint-space-padding-md: var(--chint-space-16); /** Relleno interno. */
+  --chint-space-padding-lg: clamp(var(--chint-space-20), 1.1571rem + 0.381vw, var(--chint-space-24)); /** Relleno interno. */
+  --chint-space-padding-xl: clamp(var(--chint-space-24), 1.3143rem + 0.7619vw, var(--chint-space-32)); /** Relleno interno. */
+  --chint-space-padding-xl-2xl: clamp(var(--chint-space-32), 1.8143rem + 0.7619vw, var(--chint-space-40)); /** Relleno interno. */
+  --chint-space-padding-2xl: clamp(var(--chint-space-32), 1.6286rem + 1.5238vw, var(--chint-space-48)); /** Relleno interno. */
+  --chint-space-padding-3xl: clamp(var(--chint-space-48), 2.6286rem + 1.5238vw, var(--chint-space-64)); /** Relleno interno. */
+  --chint-space-padding-4xl: clamp(var(--chint-space-56), 2.9429rem + 2.2857vw, var(--chint-space-80)); /** Relleno interno. */
+  --chint-space-padding-5xl: clamp(var(--chint-space-64), 3.2571rem + 3.0476vw, var(--chint-space-96)); /** Relleno interno. */
+  --chint-space-padding-6xl: clamp(var(--chint-space-96), 5.2571rem + 3.0476vw, var(--chint-space-128)); /** Relleno interno. */
+  --chint-space-padding-none: var(--chint-space-0);
+  --chint-space-padding-md-lg: var(--chint-space-20);
+  --chint-type-display-size: clamp(var(--chint-font-size-40), 1.9429rem + 2.2857vw, var(--chint-font-size-64)); /** Tamaño del estilo role/display. */
+  --chint-type-display-leading: clamp(var(--chint-font-leading-44), 2.1rem + 2.6667vw, var(--chint-font-leading-72)); /** Interlineado del estilo role/display. */
+  --chint-type-display-sm-size: clamp(var(--chint-font-size-32), 1.6286rem + 1.5238vw, var(--chint-font-size-48)); /** Tamaño del estilo role/display-sm. */
+  --chint-type-display-sm-leading: clamp(var(--chint-font-leading-40), 2.1286rem + 1.5238vw, var(--chint-font-leading-56)); /** Interlineado del estilo role/display-sm. */
+  --chint-type-heading-1-size: clamp(var(--chint-font-size-32), 1.8143rem + 0.7619vw, var(--chint-font-size-40)); /** Tamaño del estilo role/heading-1. */
+  --chint-type-heading-1-leading: clamp(var(--chint-font-leading-40), 2.3143rem + 0.7619vw, var(--chint-font-leading-48)); /** Interlineado del estilo role/heading-1. */
+  --chint-type-heading-2-size: clamp(var(--chint-font-size-24), 1.3143rem + 0.7619vw, var(--chint-font-size-32)); /** Tamaño del estilo role/heading-2. */
+  --chint-type-heading-2-leading: clamp(var(--chint-font-leading-32), 1.8143rem + 0.7619vw, var(--chint-font-leading-40)); /** Interlineado del estilo role/heading-2. */
+  --chint-type-heading-3-size: clamp(var(--chint-font-size-20), 1.1571rem + 0.381vw, var(--chint-font-size-24)); /** Tamaño del estilo role/heading-3. */
+  --chint-type-heading-3-leading: clamp(var(--chint-font-leading-28), 1.6571rem + 0.381vw, var(--chint-font-leading-32)); /** Interlineado del estilo role/heading-3. */
+  --chint-type-body-xl-size: clamp(var(--chint-font-size-16), 0.9071rem + 0.381vw, var(--chint-font-size-20)); /** Tamaño del estilo role/body-xl. */
+  --chint-type-body-xl-leading: clamp(var(--chint-font-leading-24), 1.4071rem + 0.381vw, var(--chint-font-leading-28)); /** Interlineado del estilo role/body-xl. */
+  --chint-type-body-xl-weight-strong: var(--chint-font-weight-bold);
+  --chint-type-body-size: var(--chint-font-size-16); /** Tamaño del estilo role/body. */
+  --chint-type-body-leading: var(--chint-font-leading-24); /** Interlineado del estilo role/body. */
+  --chint-type-body-weight-strong: var(--chint-font-weight-bold);
+  --chint-type-body-sm-size: var(--chint-font-size-14); /** Tamaño del estilo role/body-compact. */
+  --chint-type-body-sm-leading: var(--chint-font-leading-24); /** Interlineado del estilo role/body-compact. */
+  --chint-type-body-sm-weight-strong: var(--chint-font-weight-bold);
+  --chint-type-label-lg-size: var(--chint-font-size-14); /** Tamaño del estilo role/label-lg. */
+  --chint-type-label-lg-leading: var(--chint-font-leading-16); /** Interlineado del estilo role/label-lg. */
+  --chint-type-label-lg-weight-strong: var(--chint-font-weight-bold);
+  --chint-type-label-size: var(--chint-font-size-12); /** Tamaño del estilo role/label. */
+  --chint-type-label-leading: var(--chint-font-leading-16); /** Interlineado del estilo role/label. */
+  --chint-type-label-weight-strong: var(--chint-font-weight-bold);
+  --chint-type-label-sm-size: var(--chint-font-size-12); /** Mínimo 12 px en Desktop y Mobile (antes 10 px). En Wide sube a 18 como el resto de los tamaños chicos. */
+  --chint-type-label-sm-leading: var(--chint-font-leading-16); /** Interlineado del estilo role/label-sm. */
+  --chint-type-label-sm-weight-strong: var(--chint-font-weight-bold);
+  --chint-type-body-lg-size: clamp(var(--chint-font-size-16), 0.9536rem + 0.1905vw, var(--chint-font-size-18)); /** Tamaño del estilo role/body-lg. */
+  --chint-type-body-lg-leading: clamp(var(--chint-font-leading-24), 1.4071rem + 0.381vw, var(--chint-font-leading-28)); /** Interlineado del estilo role/body-lg. */
+  --chint-type-body-lg-weight-strong: var(--chint-font-weight-bold);
+  --chint-icon-sm: var(--chint-space-16); /** 16 · trazo 1.5px. Chevrons de listas y menús, links, íconos junto a texto de 14–16px, botones sm. */
+  --chint-icon-md: var(--chint-space-20); /** 20 · trazo 1.75px. Íconos de button lg, ítems con texto de 20px, redes sociales. */
+  --chint-icon-lg: var(--chint-space-24); /** 24 · trazo 2px. button/icon md y lg (buscar, cerrar, menú). */
+  --chint-icon-xl: var(--chint-space-24); /** Tamaño de ícono xl. */
+  --chint-icon-2xl: var(--chint-space-32); /** Tamaño de ícono 2xl. */
+  --chint-layout-gutter: clamp(var(--chint-space-20), 0.7857rem + 1.9048vw, var(--chint-space-40)); /** Margen lateral de la página. */
+  --chint-layout-viewport: var(--chint-breakpoint-xl); /** Ancho de referencia del modo. */
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --chint-layout-viewport: var(--chint-breakpoint-md);
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  :root {
+    --chint-layout-viewport: 390px;
+  }
+}
+
+/* Large */
+@media (min-width: 1920px) {
+  :root {
+    --chint-space-section-padding-top: var(--chint-space-80);
+    --chint-space-section-padding-bottom: var(--chint-space-80);
+    --chint-layout-gutter: var(--chint-space-64);
+    --chint-layout-viewport: var(--chint-breakpoint-2xl);
+  }
+}
+
+/* Wide */
+@media (min-width: 2560px) {
+  :root {
+    --chint-space-section-padding-top: var(--chint-space-128);
+    --chint-space-section-padding-bottom: var(--chint-space-128);
+    --chint-type-body-size: var(--chint-font-size-18);
+    --chint-type-body-leading: var(--chint-font-leading-28);
+    --chint-type-body-sm-size: var(--chint-font-size-18);
+    --chint-type-body-sm-leading: var(--chint-font-leading-28);
+    --chint-type-label-lg-size: var(--chint-font-size-18);
+    --chint-type-label-lg-leading: var(--chint-font-leading-24);
+    --chint-type-label-size: var(--chint-font-size-18);
+    --chint-type-label-leading: var(--chint-font-leading-24);
+    --chint-type-label-sm-size: var(--chint-font-size-18);
+    --chint-type-label-sm-leading: var(--chint-font-leading-24);
+    --chint-type-body-lg-size: var(--chint-font-size-20);
+    --chint-layout-gutter: var(--chint-space-64);
+    --chint-layout-viewport: var(--chint-breakpoint-3xl);
+  }
+}
