@@ -1,0 +1,9 @@
+/* <chint-text-eyebrow> · Figma: text/eyebrow (860:296). Solo tokens semánticos.
+   La mayúscula la pone el estilo: el texto va en caja normal en el HTML (DESIGN.md §6). */
+:host { display: block; }
+
+.eyebrow {
+  display: block;
+  color: var(--chint-color-text-brand);
+  text-transform: uppercase;
+}
