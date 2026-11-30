@@ -32,11 +32,9 @@ Va en el slot `control` de `<chint-variant-selector>`. Todas las opciones de un 
 - Alto 58 (igual que field/dropdown): padding `space/padding/md` y `space/padding/md-lg`, `role/body`, borde `border/default` en `color/border/default`, radio `radius/lg`, `elevation/card`.
 - Hover `color/bg/subtle`.
 - Selected: `color/bg/brand-subtle`, borde de 2 px (`border/strong`) en `color/border/brand`, `role/body-strong` en `color/text/brand`, sin sombra.
-- Unavailable: `color/bg/subtle`, borde punteado, texto tachado en `color/text/disabled`, sin sombra.
+- Unavailable: `color/bg/subtle`, borde punteado, texto tachado en `color/text/tertiary` (se puede elegir, así que cumple 4.5:1), sin sombra.
 
 ## Pendientes (TODO)
 
-- **Contraste:** Unavailable se puede elegir, así que su texto tiene que cumplir 4.5:1; `color/text/disabled` sobre `color/bg/subtle` da 1,86:1 (axe lo marca).
-- Selected: la descripción pide borde de 2 px y la variante dibuja 1 px. En código, 2 px (`border/strong`, «Elemento seleccionado» en DESIGN.md §5).
 - Ancho mínimo de 72 sin token.
 - El punteado de Figma (4/4) no se puede elegir en CSS: `border-style: dashed`.

@@ -149,3 +149,9 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Nombres accesibles «Lista», «Grilla» y grupo «Vista»: Figma no tiene textos; salen de los valores de Active view y de la descripción de los íconos.
 - En Figma, el fondo blanco suelto de las dos variantes se enlazó a `color/bg/page` (mismo valor).
 - Ficha `doc/control-view-switcher` (`1414:4626`). Con esto queda construida toda la sección 4 · Controles y formularios.
+
+## 2026-11-30 · Cambios de diseño en variant/option y control/view-switcher (pedido del equipo)
+
+- variant/option Unavailable: el texto y el tachado pasan de `color/text/disabled` a `color/text/tertiary` en Figma y en código. La opción se puede elegir, así que necesita contraste AA (ahora ≈ 6:1 sobre `color/bg/subtle`; antes 1,86:1).
+- variant/option Selected: el borde de la variante pasa a 2 px enlazado a `border/strong`, como decía la descripción. El código ya lo dibujaba así.
+- control/view-switcher: la descripción del set suma los nombres accesibles («Lista», «Grilla», grupo «Vista»), que ahora están en Figma.

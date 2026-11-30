@@ -162,6 +162,6 @@
 
 ## control/view-switcher
 
-> Alterna resultados entre vista lista y grilla. Usar en Encabezado de segmento.
+> Alterna resultados entre vista lista y grilla. Usar en Encabezado de segmento. Nombres accesibles: botones «Lista» y «Grilla» (aria-pressed en el activo); grupo «Vista».
 
 - Props: Active view (List · Grid). 2 variantes, con dos instancias de button/icon sm (Primary la activa, Tertiary la otra). En código: `active-view` y evento `change` (`detail.view`).

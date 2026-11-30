@@ -28,4 +28,4 @@ Figma: [control/view-switcher · 446:2644](https://www.figma.com/design/nXF3np2a
 
 ## Pendientes (TODO)
 
-- Los nombres accesibles «Lista», «Grilla» y «Vista» no son textos de Figma: salen de los valores de Active view y de la descripción de los íconos.
+- Ninguno. Los nombres accesibles «Lista», «Grilla» y «Vista» están en la descripción del set en Figma.
