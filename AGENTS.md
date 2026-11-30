@@ -26,8 +26,8 @@ Archivo de Figma: [Wireframes - CHINT](https://www.figma.com/design/nXF3np2alZS1
 Orden de prioridad cuando algo se contradice:
 
 1. Variables y componentes de Figma, incluidas la **descripción de cada componente** y la de cada variable
-2. DESIGN.md (copia prevista en el frame DESIGN.md de la página Plan del proyecto, que todavía no existe)
-3. Fichas `doc/<nombre>` de la página Documentación (si se arma, como en Arq)
+2. DESIGN.md (copia en texto plano en la página 00 Plan del proyecto)
+3. Fichas `doc/<nombre>` de la página 00 Documentación (una por componente construido)
 4. Este archivo
 
 Excepción: cuando DESIGN.md o la descripción de un componente describen un comportamiento que una variante estática de Figma no puede mostrar, manda el texto.
@@ -50,8 +50,8 @@ Qué leer por el MCP de Figma: la página de componentes y la de pantallas final
 | 09 Contacto | `331:7150` |
 | Mapa de productos y accesorios | `86:2` (referencia de datos, no se construye) |
 | Demo | `985:22983` |
-| Documentación | no existe (`TODO` si se arma) |
-| Plan del proyecto | no existe (`TODO`) |
+| 00 Plan del proyecto | `1344:3493` (copia de DESIGN.md, AGENTS.md y CLAUDE.md) |
+| 00 Documentación | `1344:3494` (fichas `doc/<nombre>`) |
 
 - Componentes y pantallas viven en este mismo archivo, aunque se llame «Wireframes - CHINT».
 - `TODO` (diseño): marcar cuáles páginas de pantallas están finales; las que sigan siendo wireframe son solo referencia de estructura (no se construye desde wireframes).

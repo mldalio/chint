@@ -1,10 +1,10 @@
 # Componentes
 
-Índice de los componentes construidos, con la descripción que tienen en Figma (página 00 Componentes, `414:899`). Si la descripción de acá no coincide con Figma, manda Figma. El inventario completo de sets está en el Anexo A de DESIGN.md.
+Índice de los componentes construidos, con la descripción que tienen en Figma (página 00 Componentes, `414:899`). Si la descripción de acá no coincide con Figma, manda Figma. El inventario completo de sets está en el Anexo A de DESIGN.md. Cada componente construido tiene su ficha `doc/<nombre>` en la página 00 Documentación (`1344:3494`), armada con el componente interno `_doc/table-row` (`1346:3501`).
 
-| Componente | Figma | Código | Estado |
-| --- | --- | --- | --- |
-| button | [`414:908`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=414-908) | [`<chint-button>`](../src/components/button/README.md) | Construido · 2026-11-30 |
+| Componente | Figma | Ficha (00 Documentación) | Código | Estado |
+| --- | --- | --- | --- | --- |
+| button | [`414:908`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=414-908) | [`doc/button · 1347:3493`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1347-3493) | [`<chint-button>`](../src/components/button/README.md) | Construido · 2026-11-30 |
 
 ## button
 

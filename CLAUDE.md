@@ -22,4 +22,8 @@ Las reglas del proyecto están en AGENTS.md y el sistema de diseño en DESIGN.md
 - Correr `npm run build` y abrir la demo (`npm run dev`) sin errores en consola.
 - Revisar el componente en Desktop y Mobile, comparándolo con su nodo de Figma.
 - Si algo quedó con `TODO` (token, estilo o dato faltante), listarlo en el mensaje final.
-- Al terminar, si `npm run build` pasa y la demo no tiene errores en consola, mostrame el resumen y preguntame si commiteo, mergeo a main y subo. No commitees ni subas sin que te diga que sí. Nunca crees ni subas tags sin que te lo pida.
+- Al terminar un componente, si `npm run build` pasa y la demo no tiene errores en consola: commit local en su rama `feat/chint-<nombre>` y merge local a `main`, sin preguntar.
+- **No subir a GitHub componente por componente.** Se sube (`git push`) cuando está terminado el set completo en curso (por ejemplo, todos los átomos). Hasta entonces todo queda en commits locales.
+- Nunca crees ni subas tags sin que te lo pida.
+- **Cambios entre componentes:** si al construir un componente hace falta cambiar otro ya construido o la base (`src/base/`, tokens, demo), se implementa en la misma tarea y se avisa en el resumen. Lo mismo si un componente ya construido cambió en Figma.
+- Si cambian AGENTS.md, DESIGN.md o CLAUDE.md, actualizar también su copia en la página **00 Plan del proyecto** de Figma (`1344:3493`). Si cambia un componente, actualizar su ficha `doc/<nombre>` en la página **00 Documentación** (`1344:3494`).

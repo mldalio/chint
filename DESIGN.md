@@ -7,7 +7,7 @@ Referencia de diseño para todas las personas del equipo y todas las IAs (Claude
 - Si falta un token, un estado o un componente, **no se inventa**: se deja un `TODO` en el código y se avisa al equipo.
 - Los `TODO` de este archivo son decisiones o datos pendientes. Se completan a medida que el diseño en Figma pasa de wireframe a final.
 
-> Este archivo vive en el repo. Está prevista una copia en texto plano en el frame **DESIGN.md** de la página Plan del proyecto del Figma, pero esa página todavía no existe (`TODO`). Cuando exista, si este archivo cambia se actualizan los dos.
+> Este archivo vive en el repo. Hay una copia en texto plano en la sección **DESIGN.md** de la página 00 Plan del proyecto del Figma (`1344:3493`). Si este archivo cambia, se actualizan los dos; si no coinciden, manda el repo.
 
 ---
 
@@ -20,7 +20,8 @@ Referencia de diseño para todas las personas del equipo y todas las IAs (Claude
 | Componentes | Página **00 Componentes** (`414:899`) |
 | Pantallas | Una página por pantalla (lista en AGENTS.md · Fuente de verdad). `TODO` (diseño): confirmar cuáles están finales |
 | Recursos de marca | Página **00 Recursos brand** (`358:34`) |
-| Este documento, AGENTS.md y CLAUDE.md (copia) | Página **Plan del proyecto**: `TODO`, todavía no existe en el archivo |
+| Este documento, AGENTS.md y CLAUDE.md (copia) | Página **00 Plan del proyecto** (`1344:3493`) |
+| Fichas `doc/<nombre>` de cada componente | Página **00 Documentación** (`1344:3494`) |
 | Tokens en código | `tokens/figma/` (export) → `tokens/tokens.json` → `src/styles/tokens.css` y `roles.css` (no editar a mano) |
 
 - Figma manda sobre **cómo se ve** algo; el repo manda sobre **cómo se comporta**. Si el código y Figma no coinciden, es un bug.
@@ -471,7 +472,6 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 
 ## 12. Pendientes conocidos
 
-- Crear la página Plan del proyecto en Figma (copia de este archivo, AGENTS.md y CLAUDE.md).
 - Confirmar qué páginas de pantallas están finales y cuáles son wireframe.
 - Figma: cambiar `font/family/sans` de Inter a Futura BT, pasar los estilos `role/*` a Futura y definir el fallback (§6).
 - Figma: alinear el code syntax de las variables (prefijo y los tres nombres distintos, §2).
