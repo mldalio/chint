@@ -1,0 +1,42 @@
+# chint-product-related-row
+
+Figma: [product/related-row · 757:114](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=757-114) · Ficha: [doc/product-related-row](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1425-4751) (página 00 Documentación)
+
+> Fila de repuesto, accesorio o complemento dentro de un grupo. Title = nombre comercial, Detail = dato clave + código. Usar Image=No photo cuando no hay foto del producto. La fila completa es el área clickeable; el botón "Ver" es la acción visible.
+> Show arrow / Show button: la fila puede terminar en un botón o en una flecha (fila clickeable entera, usado en resultados de búsqueda).
+> — descripción del componente en Figma
+
+```html
+<chint-product-related-row href="/productos/njmc1-16-1p-ac230v" show-button>
+  <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/657077.png" alt="">
+  Telerruptor DIN 16 A 1P
+  <span slot="detail">Bobina 230 VCA · NJMC1-16/1P AC230V</span>
+</chint-product-related-row>
+```
+
+## Props
+
+| Figma | En código | Valores | Por defecto | Notas |
+| --- | --- | --- | --- | --- |
+| Title | contenido (slot por defecto) | texto | — | Nombre comercial. Es el texto del link. |
+| Detail | slot `detail` | texto | — | Dato clave + código. |
+| Image (Photo · No photo) | slot `image` | `<img alt="">` | — | Sin imagen se dibuja placeholder/image (No photo). El `alt` va vacío: el nombre ya está en el link. |
+| Show button | `show-button` | booleano | **apagado** | En Figma viene activado. Botón «Ver» (button Secondary lg con flecha). Texto por slot `action-label` (por defecto «Ver»). |
+| Show arrow | `show-arrow` | booleano | apagado | Flecha `arrow-right` (icon/md) en `color/icon/default`: resultados de búsqueda. |
+| — | `href` | URL | — | Ficha del producto. Toda la fila es el link. |
+
+## Comportamiento
+
+- El nombre es un `<a href>` cuya área se estira sobre toda la fila (un solo destino, un solo tabulador). El botón «Ver» es solo visual (`inert`, `aria-hidden`): no hay dos links al mismo lugar.
+- Foco: anillo alrededor de la fila. Hover (Figma no lo dibuja): el nombre toma `color/text/link-hover`.
+
+## Tokens
+
+- `color/bg/page`, borde `border/default` en `color/border/subtle`, radio `radius/sm`, `elevation/card`, padding `space/padding/sm-md`, gap `space/gap/md`.
+- Miniatura `color/bg/subtle`, radio `radius/xs`, tan alta como los dos textos (52). placeholder/image en `color/icon/brand`.
+- Nombre `role/body-lg-strong` en `color/text/primary`; detalle `role/body-sm` en `color/text/tertiary`.
+
+## Pendientes (TODO)
+
+- Sin token: imagen de 45 dentro de la miniatura (se usa `space/padding/2xs`), placeholder de 28 y su opacidad de 45 %.
+- Sin variante Mobile: en 390 el botón «Ver» deja poco espacio a los textos.

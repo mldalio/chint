@@ -166,3 +166,13 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - La cantidad («5 datos») llega por slot: la arma la página con los datos.
 - product/table-header se usa en la pantalla 06 Ficha junto con product/spec-group, que tiene su propio encabezado. Se construyó igual y queda como pendiente confirmar si hace falta.
 - Fichas: `doc/product-spec-row` (`1421:4647`), `doc/product-table-header` (`1421:4725`) y `doc/product-spec-group` (`1421:4780`).
+
+## 2026-11-30 · product/related-row, product/see-more y product/group-header
+
+- **related-row**: un solo link por fila. El nombre es un `<a href>` cuya área se estira sobre la fila con `::after`; el botón «Ver» (`<chint-button>` Secondary lg con flecha, como la instancia de Figma) es solo visual (`inert`, `aria-hidden`). Así toda la fila es clickeable sin anidar elementos interactivos ni repetir el link.
+- **placeholder/image** no es de Lucide: se exportó el SVG de Figma y se sumó a `src/base/icons.js` como `placeholder-image` (marco con trazo, sol y montaña rellenos), en `currentColor`. Su opacidad de 45 % y el lado de 28 no tienen token.
+- La miniatura de 52 no tiene token: se calcula como el alto de los dos textos de la fila (`role/body-lg` + `role/body-sm`), que es lo que mide en Figma.
+- **see-more** y **group-header** son `<button aria-expanded>` con atributo `open` y evento `toggle`. Quién muestra u oculta las filas es product/related-group (próximo) o la página.
+- `all: unset` en un `<button>` pisa la clase `role-*` si están en el mismo elemento (las dos son de una clase y la hoja del componente va después): el texto va en un `span` con la clase.
+- En Figma se enlazaron `radius/8` → `radius/sm` y `radius/4` → `radius/xs` (mismo valor) en related-row y see-more.
+- Fichas: `doc/product-related-row` (`1425:4751`), `doc/product-see-more` (`1425:4851`) y `doc/product-group-header` (`1425:4914`).

@@ -441,6 +441,9 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-product-spec-row>` | slots `label`, `value`, `info` (`<chint-tooltip>`) | Dos columnas (`space/gap/lg`, `space/padding/lg`); apilada en Mobile. Característica `role/body` en `text/tertiary`, valor `role/body`. Rol row |
 | `<chint-product-table-header>` | Title (contenido) | `bg/subtle`, `role/body-lg`, padding `space/padding/md` · `lg` |
 | `<chint-product-spec-group>` | slots `title`, `count`, `rows` | Borde `border/default`, `radius/sm`; encabezado `bg/subtle` con título `role/body-lg` y cantidad `role/label`. Filas en `role="table"` |
+| `<chint-product-related-row>` | Title (contenido), slots `detail`, `image`, `action-label`; `show-button`, `show-arrow`, `href` | `bg/page`, borde `border/subtle`, `radius/sm`, `elevation/card`. Toda la fila es el link; «Ver» (button Secondary lg) es visual. Sin imagen: placeholder/image |
+| `<chint-product-see-more>` | Text (contenido), `open` | `<button aria-expanded>` en `bg/brand-subtle`, `role/body-strong` en `text/link`. Evento `toggle` |
+| `<chint-product-group-header>` | Title (contenido), slot `count`, `show-count`, `open` | Acordeón: `role/body-lg-strong`, pastilla `bg/brand-subtle` con `role/label-strong`, chevron `icon/brand`. Evento `toggle` |
 
 ### Accesorios
 
@@ -459,7 +462,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 ### Reutilización
 
 - **Botones:** un solo button con Type. El ícono usa el color del texto (`currentColor`).
-- **Íconos:** Lucide, desde `src/base/icons.js`, trazo en `currentColor` (AGENTS.md · Íconos). Están todos los de la página 00 Componentes salvo los «Suggested» (se suman cuando un componente los usa) y los logos de redes. Los íconos propios que no existen en Lucide (por ahora `info-filled`, el estado Active de `icon/info`) se exportan como SVG de Figma y se dibujan con relleno.
+- **Íconos:** Lucide, desde `src/base/icons.js`, trazo en `currentColor` (AGENTS.md · Íconos). Están todos los de la página 00 Componentes salvo los «Suggested» (se suman cuando un componente los usa) y los logos de redes. Los íconos propios que no existen en Lucide (por ahora `info-filled`, el estado Active de `icon/info`, y `placeholder-image`, de `placeholder/image`) se exportan como SVG de Figma y se dibujan con relleno.
 - **Botón o link:** `src/base/action-element.js` arma el elemento interno de button y button/icon: `<a>` si hay `href`, `<button>` si no.
 - **Cards:** todas claras. Toman el ancho de su columna (FILL); no se pisa el tamaño en la instancia.
 - **Desplegables:** un solo disclosure base en código: `src/base/disclosure.js` (disparador con `aria-expanded` y `ariaControlsElements`, panel con `hidden`). Lo usa `<chint-filter-group>`.
@@ -520,6 +523,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - field/dropdown: gap de 6 sin token; sin Hover, Focus ni Disabled del control. dropdown/option: Focus de 2 px pegado.
 - variant/option: ancho mínimo de 72 sin token. variant/table-row: columna del código de 220 sin token; sin variante Mobile.
 - product/spec-row y product/spec-group: padding vertical de 14 y gap de 10 sin token. product/table-header: confirmar si sigue haciendo falta (spec-group tiene su propio encabezado).
+- product/related-row: imagen de 45, placeholder de 28 y opacidad de 45 % sin token; sin variante Mobile. product/see-more: falta el texto con el grupo abierto.
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.
@@ -557,7 +561,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | filter/option · filter/group-header · filter/group · filter/panel-header · filter/panel · filter/drawer | `1174:3436` · `1174:3445` · `1174:3446` · `1174:3471` · `1294:12682` · `1295:4108` | 4 · Controles y formularios | filter/option: Control (Checkbox · Radio · None), State (Default · Hover · Selected · Disabled), Label, Count, Show count, Show icon, Icon · filter/group-header: Title, State (Expanded · Collapsed) · filter/group: slot Options, Show options, Show divider · filter/panel-header: Title, Clear label, Show clear · filter/panel: Show header, slot Groups · filter/drawer: Title · **construidos** (`<chint-filter-option>`, `<chint-filter-group-header>`, `<chint-filter-group>`, `<chint-filter-panel-header>`, `<chint-filter-panel>`, `<chint-filter-drawer>`) |
 | variant/option · variant/selector · variant/table-row | `1192:3404` · `1192:3409` · `1192:4151` | 4 · Controles y formularios | variant/option: Label, State (Default · Hover · Selected · Unavailable) · variant/selector: slot Control, Attribute, Value, Show value, Show control, Hint, Show hint · variant/table-row: Type (Header · Row), State (Default · Hover · Selected), Code, Attr 1 a 4, Show attr 3, Show attr 4 · **construidos** (`<chint-variant-option>`, `<chint-variant-selector>`, `<chint-variant-table-row>`) |
 | product/spec-row · product/table-header · product/spec-group | `520:139` · `757:149` · `1211:11521` | 5 · Contenido y datos | product/spec-row: Label, Value, Layout (Desktop · Mobile) · product/table-header: Title · product/spec-group: Title, Count, slot Rows · **construidos** (`<chint-product-spec-row>`, `<chint-product-table-header>`, `<chint-product-spec-group>`) |
-| product/related-row · product/see-more · product/group-header | `757:114` · `761:173` · `1328:4658` | 5 · Contenido y datos | |
+| product/related-row · product/see-more · product/group-header | `757:114` · `761:173` · `1328:4658` | 5 · Contenido y datos | product/related-row: Title, Detail, Show arrow, Show button, Image (Photo · No photo) · product/see-more: Text · product/group-header: Title, Count, Show count, State (Open · Closed) · **construidos** (`<chint-product-related-row>`, `<chint-product-see-more>`, `<chint-product-group-header>`) |
 | product/compatibility-link · list/check-item | `761:118` · `761:177` | 5 · Contenido y datos | |
 | document/row | `1315:23949` | 5 · Contenido y datos | |
 | tag/feature | `414:913` | 5 · Contenido y datos | Label, State (Default) · **construido** (`<chint-tag-feature>`) |

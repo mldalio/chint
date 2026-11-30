@@ -1,0 +1,24 @@
+/* <chint-product-see-more> · Figma: product/see-more (761:173). Solo tokens semánticos. */
+:host { display: block; }
+
+.button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  inline-size: 100%;
+  padding: var(--chint-space-padding-sm-md) var(--chint-space-padding-lg);
+  background: var(--chint-color-bg-brand-subtle);
+  border-radius: var(--chint-radius-sm);
+  color: var(--chint-color-text-link);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  overflow-wrap: anywhere;
+}
+.button:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+/* Hover de link del sistema (Figma no dibuja Hover). */
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { color: var(--chint-color-text-link-hover); }
+}

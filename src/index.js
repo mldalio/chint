@@ -34,3 +34,6 @@ import './components/control-view-switcher/control-view-switcher.js';
 import './components/product-spec-row/product-spec-row.js';
 import './components/product-table-header/product-table-header.js';
 import './components/product-spec-group/product-spec-group.js';
+import './components/product-related-row/product-related-row.js';
+import './components/product-see-more/product-see-more.js';
+import './components/product-group-header/product-group-header.js';
