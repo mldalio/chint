@@ -1,0 +1,28 @@
+/* <chint-carousel-arrow> · Figma: carousel/arrow (761:170). Solo tokens semánticos.
+   44 × 44 = ícono icon/md (20) + padding space/padding/sm-md (12) por lado. */
+:host { display: inline-flex; vertical-align: middle; }
+
+.button {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-bg-brand-subtle);
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-bg-highlight); /* stroke INSIDE */
+  color: var(--chint-color-icon-brand);
+}
+.icon-wrap { display: contents; }
+
+.button:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+/* TODO (diseño): Figma no define Hover, Pressed ni Disabled. Disabled solo cambia el cursor. */
+.button:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
