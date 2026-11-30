@@ -24,6 +24,9 @@
 | filter/panel-header | [`1174:3471`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3471) | [`doc/filter-panel-header · 1389:4027`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1389-4027) | [`<chint-filter-panel-header>`](../src/components/filter-panel-header/README.md) | Construido · 2026-11-30 |
 | filter/panel | [`1294:12682`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1294-12682) | [`doc/filter-panel · 1389:4101`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1389-4101) | [`<chint-filter-panel>`](../src/components/filter-panel/README.md) | Construido · 2026-11-30 |
 | filter/drawer | [`1295:4108`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1295-4108) | [`doc/filter-drawer · 1389:4313`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1389-4313) | [`<chint-filter-drawer>`](../src/components/filter-drawer/README.md) | Construido · 2026-11-30 |
+| dropdown/option | [`1083:3365`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1083-3365) | [`doc/dropdown-option · 1402:4375`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1402-4375) | [`<chint-dropdown-option>`](../src/components/dropdown-option/README.md) | Construido · 2026-11-30 |
+| dropdown/menu | [`1083:3366`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1083-3366) | [`doc/dropdown-menu · 1402:4472`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1402-4472) | [`<chint-dropdown-menu>`](../src/components/dropdown-menu/README.md) | Construido · 2026-11-30 |
+| field/dropdown | [`1154:3601`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1154-3601) | [`doc/field-dropdown · 1402:4565`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1402-4565) | [`<chint-field-dropdown>`](../src/components/field-dropdown/README.md) | Construido · 2026-11-30 |
 
 ## button
 
@@ -115,3 +118,22 @@
 > Panel de filtros para tablet y mobile. Se abre desde el botón Filtros de results/toolbar. Mobile: pantalla completa (390 × alto de la pantalla). Tablet: panel lateral derecho de 400 px a todo el alto, con overlay. Body: filter/panel con Show header apagado (expuesto para editar los grupos). Footer fijo: Limpiar + "Ver N resultados" con la cantidad que resulta de los filtros elegidos.
 
 - Props: Title. Instancias: Close (button/icon md Tertiary, `x`), Panel (filter/panel sin header), Clear (button Secondary lg «Limpiar») y Apply (button Primary lg «Ver 36 resultados»). En código: `<dialog>` modal; slots `title`, `groups`, `clear-label` y `apply-label`; `open`, `show()`, `close()`; eventos `chint:clear`, `chint:apply` y `toggle`.
+
+## dropdown/option
+
+> Opción del desplegable (select). Reglas de estado compartidas con search/suggestion: Hover = fondo gris (color/bg/subtle); Focus = borde azul de 2 px (color/border/focus); Selected = fondo celeste (color/bg/brand-subtle) + texto azul en negrita + check. El celeste se reserva solo para el valor elegido. Se usa dentro de dropdown/menu.
+
+- Props: Label, State (Default · Hover · Pressed · Focus · Selected · Disabled · Unavailable). 7 variantes. En código: contenido, `selected`, `disabled`, `unavailable` (slot `meta` con «No disponible») y `value`. Rol option.
+
+## dropdown/menu
+
+> Lista de opciones que se abre debajo de field/dropdown, con el mismo ancho que el control y 8 px de separación. Slot "Options" con instancias de dropdown/option. Alto máximo del slot: 308 px (6 opciones); si hay más, scroll vertical interno (clip + overflow vertical en prototipo).
+
+- Props: slot Options. En código: slot `options`, rol listbox con foco itinerante; emite `change` (`detail.option`, `detail.changed`).
+
+## field/dropdown
+
+> Campo desplegable con etiqueta visible. Borde color/border/control (≥3:1, WCAG 1.4.11). En código: <label> asociada al <select> o combobox. State=Closed / Open: en el prototipo, clic en el control abre y cierra el menú.
+> Label: "Show Label" lo muestra arriba del control; "Label inside" lo muestra dentro, antes del valor ("Label: Valor"). Usar uno u otro. El menú abierto queda anclado 8 px debajo del control con o sin label.
+
+- Props: Label, Show Label, Label inside, State (Closed · Open). 2 variantes; el texto del valor está enlazado a la variable string `dropdown/value`. En código: slot `label`, `show-label`, `label-inside`, `open`, slot `options`; form-associated (`name`, `value`), emite `input` y `change`.

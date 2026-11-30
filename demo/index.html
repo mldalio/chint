@@ -261,6 +261,54 @@
     </form>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-dropdown">
+    <h2 id="demo-dropdown" class="role-heading-3">dropdown/option · dropdown/menu · field/dropdown</h2>
+    <p class="role-body-sm demo-muted">Figma 1083:3365 · 1083:3366 · 1154:3601. Clic, flechas o Enter abren; flechas, Inicio, Fin y letra inicial recorren; Enter o Espacio eligen; Esc cierra. Form-associated.</p>
+    <form class="demo-panel-grid" id="demo-dropdown-form">
+      <div class="demo-panel-col">
+        <chint-field-dropdown name="tipo" show-label>
+          <span slot="label">Tipo de contenido</span>
+          <chint-dropdown-option slot="options" value="todos">Todos los contenidos</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="fichas">Fichas técnicas</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="catalogos">Catálogos</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="manuales">Manuales</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="cad" unavailable>CAD</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="certificados">Certificados</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="videos" disabled>Videos</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="garantias">Garantías</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="normas">Normas y homologaciones</chint-dropdown-option>
+        </chint-field-dropdown>
+        <chint-field-dropdown name="orden" label-inside>
+          <span slot="label">Ordenar</span>
+          <chint-dropdown-option slot="options" value="relevancia">Relevancia</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="az" selected>Nombre A–Z</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="za">Nombre Z–A</chint-dropdown-option>
+        </chint-field-dropdown>
+        <chint-field-dropdown name="largo" show-label class="demo-narrow">
+          <span slot="label">Texto largo en un campo angosto</span>
+          <chint-dropdown-option slot="options" value="1">Interruptor termomagnético de caja moldeada NM8N</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="2">Contactor NXC</chint-dropdown-option>
+        </chint-field-dropdown>
+        <chint-field-dropdown name="vacio" show-label>
+          <span slot="label">Sin opciones (vacío)</span>
+        </chint-field-dropdown>
+        <div class="demo-row">
+          <chint-button type="secondary" size="sm" id="demo-dropdown-reset">Restablecer</chint-button>
+        </div>
+        <output class="role-body-sm demo-muted" id="demo-dropdown-out"></output>
+      </div>
+      <div class="demo-panel-col">
+        <chint-dropdown-menu aria-label="dropdown/menu suelto">
+          <chint-dropdown-option slot="options">Default</chint-dropdown-option>
+          <chint-dropdown-option slot="options" selected>Selected</chint-dropdown-option>
+          <chint-dropdown-option slot="options" disabled>Disabled</chint-dropdown-option>
+          <chint-dropdown-option slot="options" unavailable>Unavailable</chint-dropdown-option>
+          <chint-dropdown-option slot="options">Una opción con una etiqueta muy larga que ocupa dos líneas</chint-dropdown-option>
+        </chint-dropdown-menu>
+      </div>
+    </form>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-nav">
     <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item</h2>
     <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502.</p>

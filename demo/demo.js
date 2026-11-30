@@ -140,3 +140,11 @@ document.querySelector('#demo-panel-form').addEventListener('change', () => logP
 drawer.addEventListener('chint:clear', () => logPanel(`drawer · chint:clear → ${formData('#demo-drawer-form')}`));
 drawer.addEventListener('chint:apply', () => logPanel(`drawer · chint:apply → ${formData('#demo-drawer-form')}`));
 drawer.addEventListener('toggle', (e) => { if (!e.detail.open) panelOut.textContent += ' · drawer cerrado'; });
+
+// Desplegables: muestra lo que se enviaría
+const ddForm = document.querySelector('#demo-dropdown-form');
+const ddOut = document.querySelector('#demo-dropdown-out');
+const showDd = () => { ddOut.textContent = 'FormData: ' + [...new FormData(ddForm)].map(([k, v]) => `${k}=${v}`).join(' · '); };
+ddForm.addEventListener('change', showDd);
+document.querySelector('#demo-dropdown-reset').addEventListener('click', () => { ddForm.reset(); showDd(); });
+customElements.whenDefined('chint-field-dropdown').then(() => requestAnimationFrame(showDd));

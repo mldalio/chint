@@ -1,0 +1,57 @@
+/* <chint-field-dropdown> · Figma: field/dropdown (1154:3601). Solo tokens semánticos.
+   Control de 58 de alto: padding md + interlineado de role/body + padding md + borde. */
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-sm);
+  min-inline-size: 0;
+}
+
+.label { color: var(--chint-color-text-secondary); }
+.label[hidden], .inline-label[hidden] { display: none; }
+
+.control {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  /* TODO (diseño): gap de 6 sin token entre la etiqueta interna y el valor; se usa space/gap/xs (4). */
+  gap: var(--chint-space-gap-xs);
+  inline-size: 100%;
+  padding: var(--chint-space-padding-md);
+  background: var(--chint-color-bg-page);
+  /* La descripción de Figma y DESIGN.md §4 piden color/border/control (≥3:1, WCAG 1.4.11).
+     TODO (diseño): el set está enlazado a color/border/default. */
+  border: var(--chint-border-default) solid var(--chint-color-border-control);
+  /* Figma enlaza el primitivo radius/16; radius/lg vale lo mismo. */
+  border-radius: var(--chint-radius-lg);
+  box-shadow: var(--chint-elevation-card);
+  color: var(--chint-color-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.control:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.inline-label { flex: none; color: var(--chint-color-text-secondary); white-space: nowrap; }
+.value {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Chevron icon/md en color/icon/muted. Figma deja 16 entre el valor y el ícono (padding derecho 52). */
+.chevron { margin-inline-start: calc(var(--chint-space-gap-md) - var(--chint-space-gap-xs)); color: var(--chint-color-icon-muted); }
+
+/* Menú: 8 px debajo del control, mismo ancho. Capa 2 (menús desplegables, DESIGN.md §2). */
+.menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--chint-space-gap-sm));
+  inset-inline: 0;
+  z-index: 2;
+}
+.menu[hidden] { display: none; }

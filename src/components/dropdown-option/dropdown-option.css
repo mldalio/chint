@@ -1,0 +1,41 @@
+/* <chint-dropdown-option> · Figma: dropdown/option (1083:3365). Solo tokens semánticos.
+   Alto 48: space/padding/sm-md + interlineado de role/body (24) + space/padding/sm-md. */
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  padding: var(--chint-space-padding-sm-md) var(--chint-space-padding-md);
+  /* Figma enlaza el primitivo radius/8; radius/sm vale lo mismo. */
+  border-radius: var(--chint-radius-sm);
+  background: var(--_bg, transparent);
+  color: var(--chint-color-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+:host([disabled]), :host([unavailable]) { cursor: not-allowed; }
+
+/* Focus: Figma dibuja un borde de 2 px pegado; en código, el anillo estándar separado (solo con teclado). */
+:host(:focus-visible) {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.label { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
+.meta { flex: none; color: var(--chint-color-text-tertiary); white-space: nowrap; }
+.meta[hidden] { display: none; }
+/* TODO (diseño): el check de Selected no tiene color enlazado en Figma (se ve azul de marca); se usa color/icon/brand. */
+.check { color: var(--chint-color-icon-brand); }
+
+@media (hover: hover) and (pointer: fine) {
+  :host(:not([selected]):not([disabled]):not([unavailable]):hover) { --_bg: var(--chint-color-bg-subtle); }
+}
+:host(:not([selected]):not([disabled]):not([unavailable]):active) { --_bg: var(--chint-color-bg-muted); }
+
+/* Selected: fondo celeste solo para el valor elegido, texto azul en negrita (role/body-strong) y check. */
+:host([selected]) { --_bg: var(--chint-color-bg-brand-subtle); }
+:host([selected]) .label { color: var(--chint-color-text-brand); }
+
+/* Disabled y Unavailable: etiqueta en color/text/disabled; Unavailable suma «No disponible». */
+:host([disabled]) .label,
+:host([unavailable]) .label { color: var(--chint-color-text-disabled); }

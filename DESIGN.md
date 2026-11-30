@@ -431,6 +431,9 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-filter-panel-header>` | Title (contenido), `clear-label`, `show-clear` | Título `role/body-xl-strong`; acción `<button>` tipo link (`role/body-sm`, `text/link`). Emite `chint:clear` |
 | `<chint-filter-panel>` | `show-header`, `show-clear`, slots `title`, `clear-label` y `groups` | Gap `space/gap/md`, divisor `color/border/default`. «Limpiar filtros» destilda las opciones (`clear()`) |
 | `<chint-filter-drawer>` | slots `title`, `groups`, `clear-label`, `apply-label`; `open`, `show()`, `close()` | `<dialog>` modal: pantalla completa en Mobile, panel lateral desde 768. Footer con button Secondary y Primary lg. Eventos `chint:clear`, `chint:apply`, `toggle` |
+| `<chint-dropdown-option>` | `selected`, `disabled`, `unavailable` (slot `meta`), `value` | Alto 48, `radius/sm`; Selected `bg/brand-subtle` + `role/body-strong` en `text/brand` + check. Rol option |
+| `<chint-dropdown-menu>` | slot `options` | `bg/page`, borde `border/subtle`, `radius/lg`, `elevation/overlay`. Listbox con foco itinerante; alto máximo 6 opciones. Evento `change` |
+| `<chint-field-dropdown>` | slot `label`, `show-label`, `label-inside`, `open`, slot `options`, `name` | Control de 58, borde `border/control`, `radius/lg`, `elevation/card`; menú 8 px debajo (capa 2). Form-associated; `input` y `change` |
 
 ### Accesorios
 
@@ -507,6 +510,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - tab: padding de 14 y gap de 6 sin semánticos; Active 2 px más alto que Default. tab/list: gap en el primitivo `space/32`.
 - filter/option: padding vertical en el primitivo `space/5`; None con padding de 8 y alto fijo de 34 (el texto no entra). filter/group: gap entre opciones en el primitivo `space/6`.
 - filter/drawer: título en negro puro sin variable; ancho de 400 en Tablet sin token (se usa `layout/measure`); overlay sin scrim.
+- field/dropdown: la descripción pide `color/border/control` y el set usa `color/border/default`; gap de 6 sin token; radios en primitivos `radius/16` y `radius/8`; sin Hover, Focus ni Disabled del control. dropdown/option: check sin color enlazado; Focus de 2 px pegado.
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.
@@ -537,7 +541,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | button | `414:908` | 3 · Acciones | Type (Primary · Secondary · Tertiary), Tone (Default · On dark), Size (sm · md · lg), State (Default · Hover · Pressed · Focus · Disabled), Label, Show text, Show left icon, Left icon, Show right icon, Right icon · **construido** (`<chint-button>`) |
 | button/icon | `841:333` | 3 · Acciones | Size (sm · md · lg), Type (Primary · Secondary · Tertiary), State (Default · Hover · Focus · Pressed · Disabled), Icon (swap) · **construido** (`<chint-button-icon>`) |
 | search/bar · search/suggestion · search · search/results · search/results-heading | `812:3133` · `885:479` · `904:26954` · `1108:3345` · `1178:15256` | 3 · Acciones | |
-| field/dropdown · dropdown/option · dropdown/menu | `1154:3601` · `1083:3365` · `1083:3366` | 4 · Controles y formularios | |
+| field/dropdown · dropdown/option · dropdown/menu | `1154:3601` · `1083:3365` · `1083:3366` | 4 · Controles y formularios | field/dropdown: Label, Show Label, Label inside, State (Closed · Open) · dropdown/option: Label, State (Default · Hover · Pressed · Focus · Selected · Disabled · Unavailable) · dropdown/menu: slot Options · **construidos** (`<chint-field-dropdown>`, `<chint-dropdown-option>`, `<chint-dropdown-menu>`) |
 | chip/filter | `453:117` | 4 · Controles y formularios | Size (md · sm), State (Default · Hover · Pressed · Focus · Selected · Selected hover · Disabled), Label, Count, Show count, Show close · **construido** (`<chint-chip-filter>`) |
 | control/view-switcher | `446:2644` | 4 · Controles y formularios | |
 | control/checkbox · control/radio | `1174:3360` · `1174:3365` | 4 · Controles y formularios | Checked (False · True), State (Default · Disabled) · **construidos** (`<chint-control-checkbox>`, `<chint-control-radio>`) |

@@ -1,0 +1,29 @@
+/* <chint-dropdown-menu> · Figma: dropdown/menu (1083:3366). Solo tokens semánticos. */
+:host {
+  /* Espacio para que el anillo de foco de las opciones no lo recorte el desplazamiento interno. */
+  --_ring: calc(var(--chint-border-focus) + 2px);
+  /* Alto de una opción (dropdown/option): padding sm-md + interlineado de role/body + padding sm-md. */
+  --_option: calc(var(--chint-space-padding-sm-md) * 2 + var(--chint-type-body-leading));
+
+  display: block;
+  box-sizing: border-box;
+  padding: var(--chint-space-padding-sm);
+  background: var(--chint-color-bg-page);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  /* Figma enlaza el primitivo radius/16; radius/lg vale lo mismo. */
+  border-radius: var(--chint-radius-lg);
+  box-shadow: var(--chint-elevation-overlay);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xs);
+  /* Alto máximo: 6 opciones (308 en Figma); con más, desplazamiento vertical interno. */
+  max-block-size: calc(var(--_option) * 6 + var(--chint-space-gap-xs) * 5);
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--_ring);
+  margin: calc(var(--_ring) * -1);
+}
