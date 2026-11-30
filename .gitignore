@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+.env
+
+# Fuentes con licencia: el repo es público, no se suben
+fonts/

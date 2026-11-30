@@ -1,0 +1,251 @@
+Macro_Familia,Familia,Sub_Familia,,Productos,Filtros detectados en la subfamilia (ya son columna en Base Final),Filtros disponibles en Base Final (varían dentro de la subfamilia),Tipo (Variante / Categoría),Filtros que podrían agregarse dentro de la categoría
+AUTOMATISMO,PLC,Pantalla HMI Táctil,,4,,Tipo de protección (curva/clase),Categoría,Tipo de protección (curva/clase)
+COMANDO MOTOR,ACC. VARIADOR VELO.,Reactor de Entrada,,1,,,Categoría,
+,ACC. CONTACTORES,Contacto Auxiliar Lateral,,1,,,Categoría,
+,ACC. CONTACTORES,Contacto Auxiliar Frontal mini,,8,,Corriente,Categoría,Corriente
+,ACC. CONTACTORES,Contacto Auxiliar Frontal,,8,,Tipo de montaje,Categoría,Tipo de montaje
+,CONTACTORES,Contactor de Vacío,,7,,"Corriente, Tipo de protección (curva/clase)",Categoría,"Corriente, Tipo de protección (curva/clase)"
+,ACC. GUARDAMOTORES,Mando en puerta,,2,Tipo de montaje,,Variante,
+,ARRANQUE SUAVE,Marco de Display para puerta,,1,Tipo de montaje,,Variante,
+,ACC. VARIADOR VELO.,Marco de Display para puerta,,1,Tipo de montaje,,Variante,
+,ACC. CONTACTORES,Temporizador,,2,,Tipo de montaje,Categoría,Tipo de montaje
+,RELE AUXILIAR,Traba mecánica,,1,,,Categoría,
+,ARRANQUE SUAVE,3 x 380 - Control en tres fases,,20,Tensión,"Corriente, Potencia, Comunicación",Variante,
+,ESTRELLA - TRIANGULO,Multifunción,,3,,"Corriente, Potencia, Sección de cable, Tiempo de transferencia",Categoría,"Corriente, Potencia, Sección de cable, Tiempo de transferencia"
+,ESTRELLA - TRIANGULO,Automático,,1,,,Categoría,
+,ACC. CONTACTORES,Casetina IP55,,2,,Potencia,Categoría,Potencia
+,GUARDAMOTORES,Tamaño 25X / 32X,,11,,"Corriente, Potencia",Categoría,"Corriente, Potencia"
+,GUARDAMOTORES,Tamaño 32H,,1,,,Categoría,
+,GUARDAMOTORES,Tamaño 80,,4,,"Corriente, Potencia",Categoría,"Corriente, Potencia"
+,ACC. GUARDAMOTORES,Contacto auxiliar Frontal 25X / 32X / 80,,2,,,Categoría,
+,ACC. GUARDAMOTORES,Contacto auxiliar Lateral 25X / 32X,,2,,,Categoría,
+,ACC. GUARDAMOTORES,Relé 25X / 32X / 80,,3,,Tensión,Categoría,Tensión
+,VARIADOR VELOCIDAD,3 x 380,,38,Tensión,"Corriente, Potencia, Potencia HP, Tipo de protección (curva/clase)",Variante,
+,VARIADOR VELOCIDAD,2 x 220 / 3 x 220,,6,Tensión,"Corriente, Potencia, Potencia HP, Tipo de protección (curva/clase), Tipo de montaje, IP",Variante,
+,ACC. CONTACTORES,Bobina Contactor 06-22A,,4,Corriente,Tensión,Variante,
+,CONTACTORES,Contactor 9A,,4,Corriente,"Tensión, Tipo de protección (curva/clase)",Variante,
+,ACC. CONTACTORES,Enclavamiento mecánico,,3,,Tipo de protección (curva/clase),Categoría,Tipo de protección (curva/clase)
+,CONTACTORES,Contactor 100A,,4,Corriente,Tensión,Variante,
+,CONTACTORES,Contactor 12A,,4,Corriente,"Tensión, Tipo de protección (curva/clase)",Variante,
+,CONTACTORES,Contactor 120A,,3,Corriente,Tensión,Variante,
+,ACC. CONTACTORES,Bobina Contactor 120-225A,,3,Corriente,Tensión,Variante,
+,CONTACTORES,Contactor Mini 12A,,4,Corriente,"Polos, Tensión, Tipo de protección (curva/clase)",Variante,
+,CONTACTORES,Contactor 160A,,3,Corriente,Tensión,Variante,
+,CONTACTORES,Contactor mini 16A,,6,Corriente,Tipo de protección (curva/clase),Variante,
+,CONTACTORES,Contactor 18A,,4,Corriente,"Tensión, Tipo de protección (curva/clase)",Variante,
+,CONTACTORES,Contactor 185A,,1,Corriente,,Variante,
+,CONTACTORES,Contactor 225A,,1,Corriente,,Variante,
+,CONTACTORES,Contactor 25A,,4,Corriente,"Tensión, Tipo de protección (curva/clase)",Variante,
+,ACC. CONTACTORES,Bobina Contactor 25-38A,,4,Corriente,"Tensión, Tipo de protección (curva/clase)",Variante,
+,CONTACTORES,Contactor 265A,,1,Corriente,,Variante,
+,ACC. CONTACTORES,Bobina Contactor 265-400A,,3,Corriente,"Tensión, Tipo de protección (curva/clase)",Variante,
+,CONTACTORES,Contactor 32A,,4,Corriente,Tensión,Variante,
+,CONTACTORES,Contactor 330A,,1,Corriente,,Variante,
+,CONTACTORES,Contactor 40A,,4,Corriente,"Tensión, Tipo de protección (curva/clase)",Variante,
+,ACC. CONTACTORES,Bobina Contactor 40-65A,,4,Corriente,Tensión,Variante,
+,CONTACTORES,Contactor 400A,,1,Corriente,,Variante,
+,CONTACTORES,Contactor 50A,,4,Corriente,"Tensión, Tipo de protección (curva/clase)",Variante,
+,CONTACTORES,Contactor 500A,,1,Corriente,,Variante,
+,ACC. CONTACTORES,Bobina Contactor 500-630A,,3,Corriente,"Tensión, Tipo de protección (curva/clase)",Variante,
+,CONTACTORES,Contactor 630A,,1,Corriente,,Variante,
+,CONTACTORES,Contactor 65A,,4,Corriente,"Tensión, Tipo de protección (curva/clase)",Variante,
+,ACC. CONTACTORES,Bobina Contactor 75-100A,,3,Corriente,Tensión,Variante,
+,CONTACTORES,Contactor 85A,,4,Corriente,Tensión,Variante,
+,RELE AUXILIAR,2 inversores de 5A,,5,Corriente,"Tensión, Tipo de protección (curva/clase)",Variante,
+,RELE AUXILIAR,4 inversores de 3A,,5,Corriente,"Tensión, Tipo de protección (curva/clase)",Variante,
+,ACC. CONTACTORES,Casetina IP65,,2,,,Categoría,
+,R. TERMICO-CONTACTOR,Relé térmico Tamaño 40-100A,,6,Corriente,,Variante,
+,R. TERMICO-CONTACTOR,Relé térmico Mini 12A,,7,Corriente,,Variante,
+,R. TERMICO-CONTACTOR,Relé térmico Tamaño 120-225A,,1,Corriente,,Variante,
+,R. TERMICO-CONTACTOR,Relé térmico Tamaño 09-38A,,10,Corriente,Sección de cable,Variante,
+,R. TERMICO-CONTACTOR,RELE TERMICO TAMAÑO 125A-630A,,1,Corriente,,Variante,
+,R. TERMICO-CONTACTOR,Relé térmico Tamaño 265-630A,,2,Corriente,,Variante,
+,RELE AUXILIAR,Base Relé,,2,,Tipo de protección (curva/clase),Categoría,Tipo de protección (curva/clase)
+,ACC. CONTACTORES,Supresor de transitorios,,1,,,Categoría,
+,ACC. GUARDAMOTORES,Casetina IP65,,2,,Tipo de protección (curva/clase),Categoría,Tipo de protección (curva/clase)
+FACTOR DE POTENCIA,CONJUNTO ARMADO,Banco 2 pasos 450V,,10,Tensión,,Variante,
+,COMANDO DE CAPACITOR,Contactor para capacitores,,10,,"Corriente, Potencia, IP",Categoría,"Corriente, Potencia, IP"
+,COMANDO DE CAPACITOR,Relé Varimérico,,2,,,Categoría,
+,CAPACITOR,Capacitor trifasico 400V,,9,Tensión,"Corriente, Potencia, Tipo de montaje",Variante,
+,CAPACITOR,Capacitor trifasico 450V,,9,Tensión,"Corriente, Potencia",Variante,
+,CONJUNTO ARMADO,Controlador,,1,,,Categoría,
+FUSIBLE Y BASE,BASE FUSIBLE,Manija extractora,,1,,,Categoría,
+,FUSIBLE,Tamaño 10 x 38,,8,,"Corriente, Tipo de montaje",Categoría,"Corriente, Tipo de montaje"
+,FUSIBLE,Tamaño 14 x 51,,5,,"Corriente, Tipo de montaje",Categoría,"Corriente, Tipo de montaje"
+,BASE FUSIBLE,Base fusible 14 x 51,,3,,"Polos, Tipo de montaje",Categoría,"Polos, Tipo de montaje"
+,BASE FUSIBLE,Base fusible 10 x 38,,3,,Polos,Categoría,Polos
+,FUSIBLE,Tamaño NH 00,,13,,"Corriente, Tipo de montaje",Categoría,"Corriente, Tipo de montaje"
+,BASE FUSIBLE,Unipolar NH,,4,Polos,"Corriente, Tipo de montaje",Variante,
+,BASE FUSIBLE,Tripolar NH,,1,Polos,,Variante,
+,FUSIBLE,Tamaño NH 1,,7,,"Corriente, Tipo de montaje",Categoría,"Corriente, Tipo de montaje"
+,FUSIBLE,Tamaño NH 2,,8,,"Corriente, Tipo de montaje",Categoría,"Corriente, Tipo de montaje"
+,FUSIBLE,Tamaño NH 3,,5,,Corriente,Categoría,Corriente
+,FUSIBLE,Tamaño NH 4,,3,,Corriente,Categoría,Corriente
+INTERRUPTOR ABIERTO EN AIRE,ACC. INT. ABIERTO EN AIRE,Bloqueo,,6,,,Categoría,
+,ACC. INT. ABIERTO EN AIRE,Relé de baja tensión autocebante - ASUVT,,4,,"Tensión, Tipo de montaje",Categoría,"Tensión, Tipo de montaje"
+,ACC. INT. ABIERTO EN AIRE,Bobina de Cierre - CC,,1,,,Categoría,
+,ACC. INT. ABIERTO EN AIRE,Bobina de Apertura - ST,,1,,,Categoría,
+,INT. ABIERTO EN AIRE,Tetrapolar Extraíble,,4,"Polos, Tipo de montaje","Corriente, Tipo de protección (curva/clase)",Variante,
+,INT. ABIERTO EN AIRE,Tripolar fijo,,3,"Polos, Tipo de montaje","Corriente, Tipo de protección (curva/clase)",Variante,
+,INT. ABIERTO EN AIRE,Tetrapolar fijo,,6,"Polos, Tipo de montaje","Corriente, Tipo de protección (curva/clase)",Variante,
+,ACC. INT. ABIERTO EN AIRE,Relé de baja tensión - UVT,,2,,Tensión,Categoría,Tensión
+,ACC. INT. ABIERTO EN AIRE,Retardador para relé de baja tensión,,2,,Tensión,Categoría,Tensión
+,ACC. INT. ABIERTO EN AIRE,Unidad de prueba,,1,,,Categoría,
+,ACC. INT. CAJA MOLD.,Contacto auxiliar de falla,,11,,"Tipo de protección (curva/clase), Tipo de montaje",Categoría,"Tipo de protección (curva/clase), Tipo de montaje"
+,ACC. INT. CAJA MOLD.,Contacto auxiliar de posición,,11,,Tipo de montaje,Categoría,Tipo de montaje
+,ACC. INT. CAJA MOLD.,Contacto auxiliar posición + falla,,8,,"Tipo de protección (curva/clase), Tipo de montaje",Categoría,"Tipo de protección (curva/clase), Tipo de montaje"
+,ACC. INT. CAJA MOLD.,Manija rotativa,,11,,Tipo de protección (curva/clase),Categoría,Tipo de protección (curva/clase)
+,ACC. INT. CAJA MOLD.,Terminal prolongado tripolar,,7,Polos,"Tipo de protección (curva/clase), Tipo de montaje",Variante,
+,ACC. INT. CAJA MOLD.,Terminal prolongador tripolar,,2,Polos,,Variante,
+,ACC. INT. CAJA MOLD.,Terminal prolongado tetrapolar,,6,Polos,Tipo de protección (curva/clase),Variante,
+,ACC. INT. CAJA MOLD.,Mando motorizado 400VCA,,1,Tensión,,Variante,
+,ACC. INT. CAJA MOLD.,Mando motorizado 230VCA/VCC,,8,Tensión,,Variante,
+,ACC. INT. CAJA MOLD.,Enclavamiento mecánico tripolar,,3,Polos,,Variante,
+,ACC. INT. CAJA MOLD.,Enclavamiento mecánico tetrapolar,,2,Polos,,Variante,
+,CAJA MOLDEADA REG LI - 1150VCA,Tripolar,,2,Polos,Corriente,Variante,
+,CAJA MOLDEADA SECCIONADOR,Tripolar,,4,Polos,"Corriente, Tipo de protección (curva/clase)",Variante,
+,CAJA MOLDEADA SECCIONADOR,Tetrapolar,,4,Polos,"Corriente, Tipo de protección (curva/clase)",Variante,
+,CAJA MOLDEADA FIJA,Tripolar,,20,Polos,Corriente,Variante,
+,CAJA MOLDEADA FIJA,Tetrapolar,,18,Polos,Corriente,Variante,
+,CAJA MOLDEADA DIFERENCIAL,Tetrapolar instantáneo,,10,Polos,"Corriente, Tensión, Sensibilidad (mA)",Variante,
+,CAJA MOLDEADA DIFERENCIAL,Tetrapolar retadado 300ms,,8,Polos,"Corriente, Tensión",Variante,
+,CAJA MOLDEADA ELECTR,Tripolar,,11,Polos,Corriente,Variante,
+,CAJA MOLDEADA ELECTR,Tetrapolar,,13,Polos,Corriente,Variante,
+,ACC. INT. CAJA MOLD.,Relé de disparo remoto 230VCA,,9,Tensión,"Tipo de protección (curva/clase), Tipo de montaje",Variante,
+,ACC. INT. CAJA MOLD.,Relé de disparo remoto 400VCA,,9,Tensión,"Tipo de protección (curva/clase), Tipo de montaje",Variante,
+,ACC. INT. CAJA MOLD.,Relé de disparo remoto 24VCC,,8,Tensión,"Tipo de protección (curva/clase), Tipo de montaje",Variante,
+,ACC. INT. CAJA MOLD.,Relé de mínima tensión 230VCA,,7,Tensión,"Tipo de protección (curva/clase), Tipo de montaje",Variante,
+,ACC. INT. CAJA MOLD.,Relé de mínima tensión 400VCA,,7,Tensión,"Tipo de protección (curva/clase), Tipo de montaje",Variante,
+MEDICION,MULTIMEDIDOR,Transformador de corriente,,17,,"Corriente, Tipo de protección (curva/clase)",Categoría,"Corriente, Tipo de protección (curva/clase)"
+,SOLAR,,,7,,"Tensión, Potencia, Tipo de protección (curva/clase)",Categoría,"Tensión, Potencia, Tipo de protección (curva/clase)"
+,MULTIMEDIDOR,Medidor Riel DIN,,3,Tipo de montaje,"Polos, Corriente, Tensión",Variante,
+,RELE ELECTRONICO,Temporizador,,2,,"Corriente, Tensión",Categoría,"Corriente, Tensión"
+,RELE ELECTRONICO,Monitor de tensión,,19,,"Corriente, Tensión, Tipo de protección (curva/clase), Tipo de montaje",Categoría,"Corriente, Tensión, Tipo de protección (curva/clase), Tipo de montaje"
+,RELE ELECTRONICO,Nivel de agua,,1,,,Categoría,
+,RELE ELECTRONICO,Temporizador digital,,2,,Corriente,Categoría,Corriente
+,RELE ELECTRONICO,Temporizador retardado,,5,,"Corriente, Tensión",Categoría,"Corriente, Tensión"
+,RELE ELECTRONICO,Temporizador Escalera,,2,,"Corriente, Tensión",Categoría,"Corriente, Tensión"
+,RELE ELECTRONICO,Temporizador multifunción,,3,,Tensión,Categoría,Tensión
+,RELE ELECTRONICO,Temporizador Estrella triángulo,,3,,"Corriente, Tensión, Tipo de protección (curva/clase)",Categoría,"Corriente, Tensión, Tipo de protección (curva/clase)"
+,MULTIMEDIDOR,Medidor Panel,,3,Tipo de montaje,Entradas/Salidas,Variante,
+RIEL DIN,RIEL DIN-TERMICAS 6,Unipolar Curva C,,13,"Polos, Tipo de protección (curva/clase)",Corriente,Variante,
+,RIEL DIN-TERMICAS 6,Bipolar Curva C,,11,"Polos, Tipo de protección (curva/clase)",Corriente,Variante,
+,RIEL DIN-TERMICAS 6,Tripolar Curva C,,9,"Polos, Tipo de protección (curva/clase)",Corriente,Variante,
+,RIEL DIN-TERMICAS 6,Tetrapolar Curva C,,9,"Polos, Tipo de protección (curva/clase)","Corriente, Tipo de montaje",Variante,
+,RIEL DIN-TERMICAS 10,Unipolar Curva C,,3,"Polos, Tipo de protección (curva/clase)",Corriente,Variante,
+,RIEL DIN-TERMICAS 10,Bipolar Curva C,,11,"Polos, Tipo de protección (curva/clase)",Corriente,Variante,
+,RIEL DIN-TERMICAS 10,Bipolar Curva D,,10,"Polos, Tipo de protección (curva/clase)","Corriente, Tipo de montaje",Variante,
+,RIEL DIN-TERMICAS 10,Tripolar Curva C,,10,"Polos, Tipo de protección (curva/clase)","Corriente, Tipo de montaje",Variante,
+,RIEL DIN-TERMICAS 10,Tripolar Curva D,,3,"Polos, Tipo de protección (curva/clase)",Corriente,Variante,
+,RIEL DIN-TERMICAS 10,Tetrapolar Curva C,,11,"Polos, Tipo de protección (curva/clase)",Corriente,Variante,
+,RIEL DIN-TERMICAS 10,Tetrapolar Curva D,,10,"Polos, Tipo de protección (curva/clase)","Corriente, Tipo de montaje",Variante,
+,RIEL DIN-TERMICAS 10,Bipolar Curva B,,5,"Polos, Tipo de protección (curva/clase)","Corriente, Tipo de montaje",Variante,
+,RIEL DIN-TERMICAS 10,Tetrapolar Curva B,,8,"Polos, Tipo de protección (curva/clase)","Corriente, Tipo de montaje",Variante,
+,RIEL DIN - ACCESORIO,Bornera repartidora 125A,Polos / Salidas,4,Corriente,Polos,Categoría,Polos
+,RIEL DIN - ACCESORIO,Termomagnéticas 63A,,6,Corriente,"Tensión, Tipo de montaje, Activación",Categoría,"Tensión, Tipo de montaje, Activación"
+,RIEL DIN - ACCESORIO,Termomagnéticas 63A VCC,,1,"Corriente, Tensión",,Categoría,
+,RIEL DIN - ACCESORIO,Termomagnéticas 125A,,6,Corriente,"Tensión, Activación",Categoría,"Tensión, Activación"
+,RIEL DIN - ACCESORIO,Puente de conexión 1m,,7,,Polos,Categoría,Polos
+,RIEL DIN - ACCESORIO,Tapa para Puente de conexión,,7,,Polos,Categoría,Polos
+,RIEL DIN - ACCESORIO,Piloto Luminoso,,3,,,Categoría,
+,RIEL DIN - DISYUNTOR,Bipolar Clase A 100mA,,3,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Bipolar Clase AC 10mA,,1,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",,Variante,
+,RIEL DIN - DISYUNTOR,Bipolar Clase A 300mA,,3,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Bipolar Clase AC 30mA,,3,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Bipolar Clase A 30mA,,1,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",,Variante,
+,RIEL DIN - DISYUNTOR,Tetrapolar Clase A 100mA,,3,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Tetrapolar Clase A 300mA,,3,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Tetrapolar Superinmunizado Clase A 300mA,,3,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Tetrapolar Clase AC 30mA,,3,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Tetrapolar Clase A 30mA,,2,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Tetrapolar Selectivo Clase A 100mA,,2,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Tetrapolar Selectivo Clase A 300mA,,3,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Bipolar Superinmunizado Clase A 30mA,,3,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Tetrapolar Superinmunizado Clase A 30mA,,3,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Bipolar Clase B 30mA,,2,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Bipolar Clase B 300mA,,2,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Tetrapolar Clase B 300mA,,2,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",Corriente,Variante,
+,RIEL DIN - DISYUNTOR,Tetrapolar Clase B 30mA,,1,"Polos, Tipo de protección (curva/clase), Sensibilidad (mA)",,Variante,
+,RIEL DIN - AFDD,Bipolar Curva C,,5,"Polos, Tipo de protección (curva/clase)",Corriente,Variante,
+,RIEL DIN-TERMICAS DC,Bipolar Curva C,,11,"Polos, Tipo de protección (curva/clase)","Corriente, Tipo de montaje",Variante,
+,RIEL DIN-TERMICAS DC,Tetrapolar Curva C,,8,"Polos, Tipo de protección (curva/clase)",Corriente,Variante,
+,RIEL DIN - CONTACTOR,Contactor Modular Bipolar,,4,Polos,"Corriente, Tensión, Potencia",Variante,
+,RIEL DIN - CONTACTOR,Contactor Modular Tetrapolar,,6,Polos,"Corriente, Tensión, Potencia",Variante,
+,RIEL DIN - PROTECTOR,Trifásico,,4,,"Corriente, Modo de conexión",Categoría,"Corriente, Modo de conexión"
+,RIEL DIN - PROTECTOR,Monofásico,,3,,"Corriente, Tipo de protección (curva/clase), Modo de conexión",Categoría,"Corriente, Tipo de protección (curva/clase), Modo de conexión"
+,RIEL DIN - TELERRUPTOR,Unipolar,,2,Polos,Tensión,Variante,
+,RIEL DIN - TELERRUPTOR,Bipolar,,4,Polos,"Corriente, Tensión",Variante,
+,RIEL DIN - TELERRUPTOR,Tetrapolar,,4,Polos,"Corriente, Tensión",Variante,
+,RIEL DIN-DESCARGADOR,Corriente Continua,,3,,"Polos, Tensión",Categoría,"Polos, Tensión"
+,RIEL DIN-DESCARGADOR,Corriente Alterna,,5,,"Polos, Corriente, Tensión, Tipo de protección (curva/clase), Tipo de montaje, IP, Activación",Categoría,"Polos, Corriente, Tensión, Tipo de protección (curva/clase), Tipo de montaje, IP, Activación"
+,RIEL DIN-SECCIONADOR,Tetrapolar,,2,Polos,Corriente,Variante,
+,RIEL DIN - CONMUTADORA,Conmutador Riel Din 1 polo,,1,"Polos, Tipo de montaje",,Variante,
+,RIEL DIN - CONMUTADORA,Conmutador Riel Din 2 polo,,1,"Polos, Tipo de montaje",,Variante,
+SECCIONADOR Y CONMUTADOR,ACC. SECCIONADORES NF2,Manija a puerta con candado para DOB,,2,Tipo de montaje,,Variante,
+,SECCIONADOR NF2,En caja armada - IP66,,7,Tipo de montaje,"Corriente, Tipo de protección (curva/clase), Sección de cable",Variante,
+,SECCIONADOR NF2,Para riel DIN con manija directa,,5,Tipo de montaje,"Corriente, Tipo de protección (curva/clase), Sección de cable",Variante,
+,SECCIONADOR NF2,Para riel DIN con eje y manija en puerta,,7,Tipo de montaje,"Corriente, Tipo de protección (curva/clase), Sección de cable",Variante,
+,SECCIONADOR NF2,Para montaje en frente de tablero,,7,Tipo de montaje,"Corriente, Tipo de protección (curva/clase), Sección de cable",Variante,
+,CONMUTADOR NF2,Para riel DIN con manija directa,,3,Tipo de montaje,Corriente,Variante,
+,ACC. SECCIONADORES NF2,Polo neutro anticipado para riel DIN,,3,"Polos, Tipo de montaje",Corriente,Variante,
+,ACC. SECCIONADORES NF2,Polo neutro anticipado para frente de tablero,,3,"Polos, Tipo de montaje",Corriente,Variante,
+,ACC. SECCIONADORES NF2,Barra de tierra para riel DIN,,3,Tipo de montaje,Corriente,Variante,
+,ACC. SECCIONADORES NF2,Barra de tierra para frente de tablero,,3,Tipo de montaje,Corriente,Variante,
+,ACC. SECCIONADORES NF2,Barra de neutro fijo para riel DIN,,3,Tipo de montaje,Corriente,Variante,
+,ACC. SECCIONADORES NF2,Barra de neutro fijo para frente de tablero,,3,Tipo de montaje,Corriente,Variante,
+,ACC. SECCIONADORES NF2,Polo neutro para riel DIN,,2,"Polos, Tipo de montaje",Corriente,Variante,
+,ACC. SECCIONADORES NF2,Polo neutro para frente de tablero,,3,"Polos, Tipo de montaje","Corriente, Tipo de protección (curva/clase)",Variante,
+,ACC. SECCIONADORES NF2,Contacto auxiliar para riel DIN,,2,Tipo de montaje,,Variante,
+,SECCIONADOR NH40,Tripolar con manija montada,,1,Polos,,Variante,
+,CONMUTADOR NH40,Tripolar con manija directa,,1,Polos,,Variante,
+,CONMUTADOR NH40,Tripolar con eje y manija en puerta,,8,"Polos, Tipo de montaje","Corriente, Tipo de protección (curva/clase)",Variante,
+,CONMUTADOR MOTORIZAD,Tripolar,,7,Polos,"Corriente, Modo de conexión, Tiempo de transferencia",Variante,
+,SECCIONADOR NH40,Tripolar con eje y manija en puerta,,8,"Polos, Tipo de montaje","Corriente, Tipo de protección (curva/clase)",Variante,
+,SECCIONADOR NH40,Tetrapolar con manija directa,,1,Polos,,Variante,
+,CONMUTADOR NH40,Tetrapolar con manija directa,,1,Polos,,Variante,
+,CONMUTADOR NH40,Tetrapolar con eje y manija en puerta,,8,"Polos, Tipo de montaje",Corriente,Variante,
+,CONMUTADOR MOTORIZAD,Tetrapolar,,10,Polos,"Corriente, Potencia, Modo de conexión, Tiempo de transferencia",Variante,
+,SECCIONADOR NH40,Tetrapolar con eje y manija en puerta,,11,"Polos, Tipo de montaje","Corriente, Tipo de protección (curva/clase)",Variante,
+,SECCIONADOR FUSIBLE,Horizontal corte tripolar,,4,Polos,Corriente,Variante,
+,SECCIONADOR FUSIBLE,Tripolar rotativo con manija directa,,4,Polos,Corriente,Variante,
+,SECCIONADOR FUSIBLE,Tripolar rotativo con eje y manija en puerta,,4,"Polos, Tipo de montaje",Corriente,Variante,
+,SECCIONADOR FUSIBLE,Tetrapolar rotativo con manija directa,,3,Polos,Corriente,Variante,
+,SECCIONADOR FUSIBLE,Tetrapolar rotativo con eje y manija en puerta,,3,"Polos, Tipo de montaje",Corriente,Variante,
+,SECCIONADOR FUSIBLE,Vertical corte tripolar,,4,Polos,"Corriente, Tipo de protección (curva/clase)",Variante,
+,SECCIONADOR FUSIBLE,Vertical corte unipolar,,3,Polos,"Corriente, Tipo de protección (curva/clase)",Variante,
+,TRANSFERENCIA AUTO.,Tetrapolar,,3,Polos,"Corriente, Tiempo de transferencia",Variante,
+SEÑALIZACION,INDICADOR LUMINOSO,Indicador Luminoso 24V,,6,Tensión,Tipo de montaje,Variante,
+,INDICADOR LUMINOSO,Indicador Luminoso 230V,,7,Tensión,,Variante,
+,INDICADOR LUMINOSO,Zumbador Luminoso,,2,,Tensión,Categoría,Tensión
+,MEDIDOR LUMINOSO,Amperímetro,,2,,,Categoría,
+,MEDIDOR LUMINOSO,Multimedidor,,4,,IP,Categoría,IP
+,MEDIDOR LUMINOSO,Termómetro,,2,,,Categoría,
+,MEDIDOR LUMINOSO,Voltímetro,,2,,,Categoría,
+,PULSADOR Y SELECTORA,Pulsador,,7,,Corriente,Categoría,Corriente
+,PULSADOR Y SELECTORA,Selectora con retorno,,4,,Corriente,Categoría,Corriente
+,PULSADOR Y SELECTORA,Pulsador parada Emergencia,,2,,Corriente,Categoría,Corriente
+,PULSADOR Y SELECTORA,Accesorio,,5,,,Categoría,
+,PULSADOR Y SELECTORA,Selectora fija,,4,,,Categoría,
+,PULSADOR Y SELECTORA,Módulo contacto,,2,,,Categoría,
+,PULSADOR Y SELECTORA,Selectora fija con llave,,2,,,Categoría,
+,PULSADOR Y SELECTORA,Pulsador Luminoso 230V,,5,Tensión,,Variante,
+,PULSADOR Y SELECTORA,Pulsador Luminoso 24V,,5,Tensión,,Variante,
+,BOTONERA COLGANTE,Botonera colgante,,3,,Tipo de montaje,Categoría,Tipo de montaje
+,PULSADOR Y SELECTORA NP8,Módulo contacto - NP8,,2,,,Categoría,
+,PULSADOR Y SELECTORA NP8,Módulo LED 24V - NP8,,5,Tensión,,Variante,
+,PULSADOR Y SELECTORA NP8,Módulo LED 230V - NP8,,5,Tensión,,Variante,
+,PULSADOR Y SELECTORA NP8,Accesorio - NP8,,1,,,Categoría,
+,PULSADOR Y SELECTORA NP8,Pulsador - NP8,,7,,Activación,Categoría,Activación
+,PULSADOR Y SELECTORA NP8,Pulsador Luminoso 230V - NP8,,6,Tensión,,Variante,
+,PULSADOR Y SELECTORA NP8,Pulsador Luminoso 24V - NP8,,6,Tensión,,Variante,
+,PULSADOR Y SELECTORA NP8,Pulsador parada Emergencia - NP8,,4,,"Tensión, Activación",Categoría,"Tensión, Activación"
+,PULSADOR Y SELECTORA NP8,Selectora fija - NP8,,11,,Activación,Categoría,Activación
+,PULSADOR Y SELECTORA NP8,Selectora con retorno - NP8,,12,,Activación,Categoría,Activación
+,PULSADOR Y SELECTORA NP8,Selectora luminosa fija 230V - NP8,,4,Tensión,,Variante,
+,PULSADOR Y SELECTORA NP8,Selectora luminosa fija 24V - NP8,,4,Tensión,,Variante,
+,PULSADOR Y SELECTORA NP8,Selectora luminosa con retorno 24V - NP8,,4,Tensión,,Variante,
+,PULSADOR Y SELECTORA NP8,Selectora luminosa con retorno 230V - NP8,,4,Tensión,,Variante,
+,INDICADOR LUMINOSO NP8,Indicador Luminoso 230V - NP8,,5,Tensión,,Variante,
+,INDICADOR LUMINOSO NP8,Indicador Luminoso 24V - NP8,,5,Tensión,,Variante,
+,CAJA ESTANCA,Caja intemperie,,3,,,Categoría,
+,FINAL DE CARRERA,Cuerpo metalico,,9,,,Categoría,
