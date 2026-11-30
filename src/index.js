@@ -44,3 +44,6 @@ import './components/section-heading/section-heading.js';
 import './components/faq-item/faq-item.js';
 import './components/document-row/document-row.js';
 import './components/logo/logo.js';
+import './components/menu-primary/menu-primary.js';
+import './components/menu-family/menu-family.js';
+import './components/card-family/card-family.js';

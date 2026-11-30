@@ -1,0 +1,109 @@
+/* <chint-menu-primary> · Figma: menu/primary (804:1284). Solo tokens semánticos. */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  max-inline-size: 100%;
+}
+:host([device="mobile"]) { display: flex; }
+
+.button {
+  /* reset */
+  appearance: none;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+  box-sizing: border-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+.button:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chevron { display: contents; }
+.chevron[hidden] { display: none; }
+
+/* ── Device=Desktop ─────────────────────────────── */
+.button[data-device="desktop"] {
+  gap: var(--chint-space-gap-xs);
+  padding-block: var(--chint-space-padding-xs);
+  padding-inline: var(--chint-space-padding-sm);
+  border-radius: var(--chint-radius-sm);
+  color: var(--chint-color-text-primary);
+}
+.button[data-device="desktop"] .icon { color: var(--chint-color-icon-default); }
+
+/* Open: role/body-strong en color/text/brand. */
+.button[data-device="desktop"][data-open] { color: var(--chint-color-text-brand); }
+.button[data-device="desktop"][data-open] .icon { color: var(--chint-color-icon-brand); }
+
+/* Current page: línea inferior border/strong en color/border/brand; padding vertical sm-md, sin padding lateral. */
+.button[data-device="desktop"][aria-current="page"] {
+  padding-block: var(--chint-space-padding-sm-md);
+  padding-inline: 0;
+  border-radius: var(--chint-radius-sm) var(--chint-radius-sm) 0 0;
+  box-shadow: inset 0 calc(-1 * var(--chint-border-strong)) 0 var(--chint-color-border-brand);
+  color: var(--chint-color-text-brand);
+}
+.button[data-device="desktop"][aria-current="page"] .icon { color: var(--chint-color-icon-brand); }
+
+/* Pressed: fondo color/bg/brand-subtle, texto en color/text/brand. */
+.button[data-device="desktop"]:active {
+  background: var(--chint-color-bg-brand-subtle);
+  color: var(--chint-color-text-brand);
+}
+.button[data-device="desktop"]:active .icon { color: var(--chint-color-icon-brand); }
+
+@media (hover: hover) and (pointer: fine) {
+  /* Hover: texto en color/text/brand subrayado. */
+  .button[data-device="desktop"]:hover { color: var(--chint-color-text-brand); }
+  .button[data-device="desktop"]:hover .label { text-decoration: underline; }
+  .button[data-device="desktop"]:hover .icon { color: var(--chint-color-icon-brand); }
+}
+
+/* ── Device=Mobile ──────────────────────────────── */
+.button[data-device="mobile"] {
+  inline-size: 100%;
+  gap: var(--chint-space-gap-sm-md);
+  padding: var(--chint-space-padding-md);
+  border-radius: var(--chint-radius-lg);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+}
+.button[data-device="mobile"] .label { flex: 1 1 0; }
+.button[data-device="mobile"] .icon { color: var(--chint-color-icon-default); }
+
+/* Current page: barra izquierda border/strong en color/border/brand, sin radio; texto en color/text/brand. */
+.button[data-device="mobile"][aria-current="page"] {
+  border-radius: var(--chint-radius-none);
+  box-shadow: inset var(--chint-border-strong) 0 0 var(--chint-color-border-brand);
+  color: var(--chint-color-text-brand);
+}
+.button[data-device="mobile"][aria-current="page"] .icon { color: var(--chint-color-icon-brand); }
+
+/* Pressed: color/bg/brand-subtle, texto en color/text/brand. */
+.button[data-device="mobile"]:active {
+  background: var(--chint-color-bg-brand-subtle);
+  color: var(--chint-color-text-brand);
+}
+.button[data-device="mobile"]:active .icon { color: var(--chint-color-icon-brand); }
+
+@media (hover: hover) and (pointer: fine) {
+  /* Hover: color/bg/subtle. */
+  .button[data-device="mobile"]:not(:active):hover { background: var(--chint-color-bg-subtle); }
+}

@@ -517,6 +517,56 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-menu-primary">
+    <h2 id="demo-menu-primary" class="role-heading-3">menu/primary</h2>
+    <p class="role-body-sm demo-muted">Figma 804:1284. Device Desktop (barra del navbar) y Mobile (drawer de Mobile y Tablet). Hover, Pressed y Focus son de interacción: pasar el puntero, hacer clic o usar Tab.</p>
+    <div class="demo-row">
+      <chint-menu-primary submenu>Productos</chint-menu-primary>
+      <chint-menu-primary submenu open>Productos (open)</chint-menu-primary>
+      <chint-menu-primary href="#demo-menu-primary" current>Descargas (current)</chint-menu-primary>
+      <chint-menu-primary href="#demo-menu-primary">Nosotros</chint-menu-primary>
+      <chint-menu-primary href="#demo-menu-primary">Blog</chint-menu-primary>
+    </div>
+    <div class="demo-menu-col">
+      <chint-menu-primary device="mobile" submenu>Productos</chint-menu-primary>
+      <chint-menu-primary device="mobile" href="#demo-menu-primary" current>Descargas (current)</chint-menu-primary>
+      <chint-menu-primary device="mobile" href="#demo-menu-primary">Nosotros</chint-menu-primary>
+      <chint-menu-primary device="mobile" href="#demo-menu-primary">Texto muy largo de un ítem del menú que no entra en el ancho</chint-menu-primary>
+    </div>
+  </section>
+
+  <section class="demo-section" aria-labelledby="demo-menu-family">
+    <h2 id="demo-menu-family" class="role-heading-3">menu/family</h2>
+    <p class="role-body-sm demo-muted">Figma 682:628. Desktop: Default y Selected (la familia cuyas subfamilias se muestran). Mobile: Default y Pressed (clic o tap).</p>
+    <div class="demo-row" style="align-items: start">
+      <div class="demo-menu-col">
+        <chint-menu-family selected href="#demo-menu-family">Riel DIN</chint-menu-family>
+        <chint-menu-family href="#demo-menu-family">Contactores y relés</chint-menu-family>
+        <chint-menu-family href="#demo-menu-family">Interruptores de caja moldeada y protección de motores con nombre largo</chint-menu-family>
+      </div>
+      <div class="demo-menu-col">
+        <chint-menu-family device="mobile">Riel DIN</chint-menu-family>
+        <chint-menu-family device="mobile">Contactores y relés</chint-menu-family>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section" aria-labelledby="demo-card-family">
+    <h2 id="demo-card-family" class="role-heading-3">card/family</h2>
+    <p class="role-body-sm demo-muted">Figma 625:3121. Size sm (mega menú, sobre el fondo gris) y md; Layout Trailing y Leading. Hover: pasar el puntero. Sin imagen no se dibuja el recuadro; sin detalle, esa línea no se muestra.</p>
+    <div class="demo-card-grid">
+      <chint-card-family href="#demo-card-family" show-image show-arrow>Termomagnéticas<span slot="detail">48 productos</span><img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/657077.png" alt=""></chint-card-family>
+      <chint-card-family href="#demo-card-family" show-image show-arrow layout="leading">Contactores<span slot="detail">120 productos</span><img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/657053.png" alt=""></chint-card-family>
+      <chint-card-family href="#demo-card-family" show-image show-arrow>Sin imagen<span slot="detail">12 productos</span></chint-card-family>
+      <chint-card-family href="#demo-card-family" show-image show-arrow>Protección diferencial y supresores de sobretensión para tableros<span slot="detail">7 productos</span><img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/657077.png" alt=""></chint-card-family>
+      <chint-card-family href="#demo-card-family" show-arrow>Sin detalle ni imagen</chint-card-family>
+    </div>
+    <div class="demo-card-grid demo-card-grid--plain">
+      <chint-card-family size="md" href="#demo-card-family" show-image show-arrow>Riel DIN<span slot="detail">48 productos</span><img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/657053.png" alt=""></chint-card-family>
+      <chint-card-family size="md" layout="leading" href="#demo-card-family" show-image show-arrow>Contactores<span slot="detail">120 productos</span><img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/657077.png" alt=""></chint-card-family>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-nav">
     <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item</h2>
     <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502.</p>
