@@ -1,0 +1,38 @@
+/* <chint-badge-certification> · Figma: badge/certification (860:313). Solo tokens semánticos. */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  max-inline-size: 100%;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  min-inline-size: 0;
+  box-sizing: border-box;
+  padding-block: var(--chint-space-padding-sm);
+  padding-inline: var(--chint-space-padding-md);
+  border-radius: var(--chint-radius-sm);
+  background: var(--chint-color-bg-page);
+  /* En Figma el trazo suma al tamaño (42 de alto): borde real. */
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  color: var(--chint-color-text-primary);
+}
+
+/* Logo de 24 × 24 (en Figma, la capa Logo; se usa el token de ícono lg). */
+.logo { display: inline-flex; flex: none; }
+.logo[hidden] { display: none; }
+::slotted([slot="logo"]) {
+  display: block;
+  inline-size: var(--chint-icon-lg);
+  block-size: var(--chint-icon-lg);
+  object-fit: contain;
+}
+
+.label {
+  min-inline-size: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
