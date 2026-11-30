@@ -17,6 +17,23 @@ const el = (tag, cls, text) => {
 
 const semantic = tokens.semantic.Desktop;
 
+// button: Type × Size por Tone (Tertiary solo md y lg)
+for (const box of document.querySelectorAll('[data-demo-buttons]')) {
+  const tone = box.dataset.demoButtons;
+  for (const type of ['primary', 'secondary', 'tertiary']) {
+    const row = el('div', 'demo-row');
+    for (const size of type === 'tertiary' ? ['md', 'lg'] : ['sm', 'md', 'lg']) {
+      const b = el('chint-button', null, type === 'tertiary' ? 'Ver todo' : 'Botón');
+      b.setAttribute('type', type);
+      b.setAttribute('size', size);
+      b.setAttribute('show-right-icon', '');
+      if (tone === 'on-dark') b.setAttribute('tone', 'on-dark');
+      row.append(b);
+    }
+    box.append(row);
+  }
+}
+
 // Color
 const swatches = document.querySelector('[data-demo-swatches]');
 for (const { path, token } of leaves(semantic.color, ['color'])) {

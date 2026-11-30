@@ -23,6 +23,42 @@
     <p class="role-body demo-muted">Modo activo: <strong data-demo-mode></strong> · gutter <span data-demo-gutter></span></p>
   </header>
 
+  <section class="demo-section" aria-labelledby="demo-button">
+    <h2 id="demo-button" class="role-heading-3">button</h2>
+    <p class="role-body-sm demo-muted">Figma 414:908. Hover, Pressed y Focus son estados reales: pasá el mouse, hacé clic o navegá con Tab.</p>
+
+    <h3 class="role-label-strong demo-muted">Type × Size · Tone=Default</h3>
+    <div class="demo-matrix" data-demo-buttons="default"></div>
+
+    <h3 class="role-label-strong demo-muted">Type × Size · Tone=On dark</h3>
+    <div class="demo-matrix demo-on-dark" data-demo-buttons="on-dark"></div>
+
+    <h3 class="role-label-strong demo-muted">Disabled</h3>
+    <div class="demo-row">
+      <chint-button type="primary" show-right-icon disabled>Botón</chint-button>
+      <chint-button type="secondary" show-right-icon disabled>Botón</chint-button>
+      <chint-button type="tertiary" show-right-icon disabled>Ver todo</chint-button>
+      <chint-button type="primary" href="/productos" show-right-icon disabled>Link deshabilitado</chint-button>
+    </div>
+    <div class="demo-row demo-on-dark">
+      <chint-button type="primary" tone="on-dark" show-right-icon disabled>Botón</chint-button>
+      <chint-button type="secondary" tone="on-dark" show-right-icon disabled>Botón</chint-button>
+      <chint-button type="tertiary" tone="on-dark" show-right-icon disabled>Ver todo</chint-button>
+    </div>
+
+    <h3 class="role-label-strong demo-muted">Íconos, links y casos de borde</h3>
+    <div class="demo-row">
+      <chint-button type="secondary" show-left-icon>Filtros</chint-button>
+      <chint-button type="primary" show-right-icon right-icon="download">Descargar catálogo</chint-button>
+      <chint-button type="tertiary" href="#demo-button" show-right-icon>Ver todo (link)</chint-button>
+      <chint-button type="primary">Sin ícono</chint-button>
+      <chint-button type="secondary" show-right-icon aria-label="Siguiente"></chint-button>
+    </div>
+    <div class="demo-narrow">
+      <chint-button type="primary" show-right-icon>Interruptor termomagnético NXB-63 1P C10 6kA · ver ficha técnica completa</chint-button>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-color">
     <h2 id="demo-color" class="role-heading-3">Semantic · Color</h2>
     <div class="demo-swatches" data-demo-swatches></div>

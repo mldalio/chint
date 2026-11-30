@@ -1,0 +1,198 @@
+/* <chint-button> · Figma: button (414:908). Solo tokens semánticos.
+   Cada combinación Type × Tone fija variables internas (--_*) y la regla .button las usa. */
+
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  max-inline-size: 100%;
+}
+
+.button {
+  /* reset */
+  appearance: none;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  text-decoration: none;
+  box-sizing: border-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--chint-space-gap-sm);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding-block: var(--_py);
+  padding-inline: var(--_px);
+  border-radius: var(--chint-radius-md);
+  background: var(--_bg, transparent);
+  color: var(--_fg);
+  opacity: var(--_opacity, 1);
+}
+
+/* Borde: se dibuja en ::before con máscara para poder usar el gradiente de Figma
+   (gradient/brand-vertical) y cambiar su grosor sin mover el contenido (stroke INSIDE en Figma). */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: var(--_stroke-w, 0);
+  background: var(--_stroke, transparent);
+  mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.label[hidden],
+.icon-wrap[hidden] { display: none; }
+.icon-wrap { display: contents; }
+.icon { color: var(--_icon); }
+
+/* Foco: anillo separado, solo con teclado (--chint-focus-ring, src/base/input-modality.js). */
+.button:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--_focus, var(--chint-color-border-focus));
+  outline-offset: 2px;
+}
+
+/* ---------- Size ---------- */
+.button[data-size="sm"] { --_py: var(--chint-space-padding-sm-md); --_px: var(--chint-space-padding-md); }
+.button[data-size="md"] { --_py: var(--chint-space-padding-sm-md); --_px: var(--chint-space-padding-lg); }
+.button[data-size="lg"] { --_py: var(--chint-space-padding-md); --_px: var(--chint-space-padding-xl); }
+
+/* ---------- Type=Primary ---------- */
+.button[data-type="primary"] {
+  --_bg: var(--chint-color-bg-brand);
+  --_fg: var(--chint-color-text-on-brand);
+  --_icon: var(--chint-color-icon-inverse);
+}
+.button[data-type="primary"]:active { --_bg: var(--chint-color-bg-brand-pressed); }
+.button[data-type="primary"]:disabled,
+.button[data-type="primary"][aria-disabled="true"] {
+  --_bg: var(--chint-color-bg-muted);
+  --_fg: var(--chint-color-text-disabled);
+  --_icon: var(--chint-color-text-disabled);
+}
+
+/* ---------- Type=Secondary ---------- */
+.button[data-type="secondary"] {
+  --_bg: var(--chint-color-bg-page);
+  --_fg: var(--chint-color-text-brand);
+  --_icon: var(--chint-color-icon-brand);
+  --_stroke: var(--chint-gradient-brand-vertical);
+  --_stroke-w: var(--chint-border-default);
+}
+.button[data-type="secondary"]:active {
+  --_bg: var(--chint-color-bg-brand-subtle);
+  --_stroke-w: var(--chint-border-strong);
+}
+.button[data-type="secondary"]:disabled,
+.button[data-type="secondary"][aria-disabled="true"] {
+  --_bg: var(--chint-color-bg-page);
+  --_fg: var(--chint-color-text-disabled);
+  --_icon: var(--chint-color-text-disabled);
+  --_stroke: var(--chint-color-border-subtle);
+  --_stroke-w: var(--chint-border-default);
+}
+
+/* ---------- Type=Tertiary (link) ---------- */
+.button[data-type="tertiary"] {
+  --_py: var(--chint-space-padding-none);
+  --_px: var(--chint-space-padding-none);
+  --_fg: var(--chint-color-text-link);
+  --_icon: var(--chint-color-icon-brand);
+  gap: var(--chint-space-gap-xs);
+  justify-content: flex-start;
+  border-radius: var(--chint-radius-xs);
+}
+.button[data-type="tertiary"]:active {
+  --_fg: var(--chint-color-text-link-hover);
+  --_icon: var(--chint-color-bg-brand-hover); /* así está enlazado en Figma */
+}
+.button[data-type="tertiary"]:disabled,
+.button[data-type="tertiary"][aria-disabled="true"] {
+  --_fg: var(--chint-color-text-disabled);
+  --_icon: var(--chint-color-text-disabled);
+}
+
+/* ---------- Tone=On dark (sobre color/bg/inverse) ---------- */
+.button[data-tone="on-dark"] { --_focus: var(--chint-color-bg-page); }
+
+.button[data-tone="on-dark"][data-type="primary"] {
+  --_bg: var(--chint-color-bg-page);
+  --_fg: var(--chint-color-text-brand);
+  --_icon: var(--chint-color-icon-brand);
+}
+.button[data-tone="on-dark"][data-type="primary"]:active { --_bg: var(--chint-color-bg-subtle); }
+
+.button[data-tone="on-dark"][data-type="secondary"] {
+  --_bg: transparent;
+  --_fg: var(--chint-color-text-inverse);
+  --_icon: var(--chint-color-icon-inverse);
+  --_stroke: var(--chint-color-bg-page);
+  --_stroke-w: var(--chint-border-default);
+}
+/* TODO (diseño): el relleno al 20 % de color/bg/page no tiene token de opacidad. */
+.button[data-tone="on-dark"][data-type="secondary"]:active {
+  --_bg: color-mix(in srgb, var(--chint-color-bg-page) 20%, transparent);
+  --_stroke-w: var(--chint-border-default);
+}
+
+.button[data-tone="on-dark"][data-type="tertiary"] {
+  --_fg: var(--chint-color-text-inverse);
+  --_icon: var(--chint-color-icon-inverse);
+}
+/* TODO (diseño): Pressed On dark usa text/disabled + border/strong al 80 %, sin token de opacidad. */
+.button[data-tone="on-dark"][data-type="tertiary"]:active {
+  --_fg: var(--chint-color-text-disabled);
+  --_icon: var(--chint-color-border-strong);
+  --_opacity: 0.8;
+}
+
+/* Disabled On dark: Figma baja la opacidad al 40 % y mantiene los colores. TODO (diseño): token de opacidad. */
+.button[data-tone="on-dark"]:disabled,
+.button[data-tone="on-dark"][aria-disabled="true"] {
+  --_opacity: 0.4;
+}
+.button[data-tone="on-dark"][data-type="primary"]:is(:disabled, [aria-disabled="true"]) {
+  --_bg: var(--chint-color-bg-page);
+  --_fg: var(--chint-color-text-brand);
+  --_icon: var(--chint-color-icon-brand);
+}
+.button[data-tone="on-dark"][data-type="secondary"]:is(:disabled, [aria-disabled="true"]) {
+  --_bg: transparent;
+  --_fg: var(--chint-color-text-inverse);
+  --_icon: var(--chint-color-icon-inverse);
+  --_stroke: var(--chint-color-bg-page);
+}
+.button[data-tone="on-dark"][data-type="tertiary"]:is(:disabled, [aria-disabled="true"]) {
+  --_fg: var(--chint-color-text-inverse);
+  --_icon: var(--chint-color-icon-inverse);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] { cursor: not-allowed; }
+
+/* ---------- Hover (solo con mouse) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .button[data-type="primary"]:not(:disabled, [aria-disabled="true"], :active):hover { --_bg: var(--chint-color-bg-brand-hover); }
+  .button[data-type="secondary"]:not(:disabled, [aria-disabled="true"], :active):hover { --_bg: var(--chint-color-bg-brand-subtle); }
+  .button[data-type="tertiary"]:not(:disabled, [aria-disabled="true"]):hover .label { text-decoration: underline; }
+
+  .button[data-tone="on-dark"][data-type="primary"]:not(:disabled, [aria-disabled="true"], :active):hover { --_bg: var(--chint-color-bg-brand-subtle); }
+  /* TODO (diseño): el relleno al 12 % de color/bg/page no tiene token de opacidad. */
+  .button[data-tone="on-dark"][data-type="secondary"]:not(:disabled, [aria-disabled="true"], :active):hover {
+    --_bg: color-mix(in srgb, var(--chint-color-bg-page) 12%, transparent);
+  }
+}

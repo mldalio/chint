@@ -147,6 +147,12 @@
   --chint-layout-navbar-height: 3.5rem; /** Alto del header. */
   --chint-elevation-card: 0px 1px 2px 0px #111f4a0a, 0px 4px 12px -2px #111f4a0a; /** Sombra muy suave para cards; siempre combinar con borde color/border/subtle 1px. */
   --chint-elevation-overlay: 0px 16px 40px -8px #111f4a24;
+  --chint-gradient-brand: linear-gradient(90deg, #50c8ff 0%, #1e50c8 100%); /** Secondary gradient A (brandbook) · #50C8FF → #1E50C8 */
+  --chint-gradient-brand-vertical: linear-gradient(180deg, #50c8ff 0%, #1e50c8 100%); /** Secondary gradient A vertical · barra de ítem activo */
+  --chint-gradient-brand-hover: linear-gradient(90deg, #4ab8eb 0%, #1c4ab8 100%); /** gradient/brand oscurecido 8% · estado hover del botón Gradient. */
+  --chint-gradient-brand-pressed: linear-gradient(90deg, #43a8d6 0%, #1943a8 100%); /** gradient/brand oscurecido 16% · estado pressed del botón Gradient. */
+  --chint-gradient-indigo: linear-gradient(90deg, #1d50e6 0%, #3d3ad9 100%); /** Azul → índigo (hero, banners) */
+  --chint-gradient-green: linear-gradient(90deg, #a0f000 0%, #14c832 100%); /** Secondary gradient B (brandbook) · #A0F000 → #14C832 */
   --chint-border-default: var(--chint-border-1); /** Grosor de bordes y divisores. */
   --chint-border-focus: var(--chint-border-1); /** Grosor del anillo de foco. */
   --chint-border-strong: var(--chint-border-2); /** Elemento seleccionado. */

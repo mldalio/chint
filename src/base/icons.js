@@ -1,0 +1,47 @@
+// Íconos del sitio (Lucide). Se importan uno por uno para que Vite deje afuera el resto.
+// Nombre = nombre de Lucide. El trazo usa currentColor; el tamaño y el grosor salen de los tokens icon/*
+// (DESIGN.md §5): 16 → 1.5, 20 → 1.75, 24 → 2. Lucide dibuja en una grilla de 24, así que el grosor
+// se escala: stroke-width = trazo · 24 / tamaño.
+import { ArrowRight, Download, Funnel } from 'lucide';
+
+const ICONS = {
+  'arrow-right': ArrowRight,
+  download: Download,
+  funnel: Funnel,
+};
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/**
+ * Devuelve un <svg> del ícono, decorativo (aria-hidden). El tamaño lo pone el CSS del componente
+ * con width/height; el grosor, la clase del tamaño (ver iconStyles).
+ */
+export function icon(name) {
+  const node = ICONS[name];
+  if (!node) {
+    console.warn(`[chint] Ícono «${name}» no está en src/base/icons.js`);
+    return null;
+  }
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' })) svg.setAttribute(k, v);
+  svg.classList.add('icon');
+  for (const [tag, attrs] of node) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    svg.append(el);
+  }
+  return svg;
+}
+
+export const iconNames = Object.keys(ICONS);
+
+/**
+ * CSS compartido para íconos dentro del Shadow DOM. Tamaños según tokens icon/*; el grosor de trazo
+ * no es variable en Figma (sale de la descripción de cada token).
+ */
+export const iconStyles = `
+.icon { flex: none; display: block; inline-size: var(--icon-size); block-size: var(--icon-size); stroke-width: var(--icon-stroke); }
+.icon-sm { --icon-size: var(--chint-icon-sm); --icon-stroke: 2.25; }  /* 16 · trazo 1.5 → 1.5 × 24/16 */
+.icon-md { --icon-size: var(--chint-icon-md); --icon-stroke: 2.1; }   /* 20 · trazo 1.75 → 1.75 × 24/20 */
+.icon-lg { --icon-size: var(--chint-icon-lg); --icon-stroke: 2; }     /* 24 · trazo 2 */
+`;

@@ -112,6 +112,14 @@ for (const [codeMode, cfg] of Object.entries(modes.modes)) {
       .join(', ');
     setPath(tree, s.name, { $type: 'shadow', $value: value, ...(s.description ? { $description: s.description } : {}), $extensions: { chint: { level: 'semantic', figma: s.name, style: 'effect' } } });
   }
+  // Paint styles de gradiente → linear-gradient(). El ángulo sale de gradientTransform:
+  // el gradiente avanza en la dirección (a, b) de la primera fila; en CSS 0deg = arriba, 90deg = derecha.
+  for (const s of readJSON(join(FIGMA, 'paint-styles.json')).styles) {
+    const [a, b] = s.transform[0];
+    const angle = Math.round(((Math.atan2(a, -b) * 180) / Math.PI + 360) % 360);
+    const stops = s.stops.map((st) => `${toHex(st.color)} ${Math.round(st.position * 100)}%`).join(', ');
+    setPath(tree, s.name, { $type: 'gradient', $value: `linear-gradient(${angle}deg, ${stops})`, ...(s.description ? { $description: s.description } : {}), $extensions: { chint: { level: 'semantic', figma: s.name, style: 'paint' } } });
+  }
   semantic[codeMode] = tree;
 }
 

@@ -33,3 +33,21 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - `radius/full` existe como Primitive y como Semantic: se genera una sola variable (`--chint-radius-full: 999px`).
 - Las sombras `elevation/card` y `elevation/overlay` (effect styles) salen como `--chint-elevation-*`.
 - `tokens.css` incluye primitivos y semánticos (los semánticos referencian a los primitivos con `var()`); los componentes usan solo los semánticos.
+
+## 2026-11-30 · Gradientes y base de componentes
+
+- Los estilos de pintura `gradient/*` de Figma se exportan a `tokens/figma/paint-styles.json` y salen como `--chint-gradient-*`, igual que las elevaciones. El ángulo se calcula del `gradientTransform` de Figma. Los estilos de pintura `color/*` no se exportan porque repiten las variables.
+- `src/base/chint-element.js`: Shadow DOM con tres hojas adoptadas (base con la fuente en `:host`, `roles.css` y la del componente). Las variables `--chint-*` llegan por herencia desde `:root`.
+- `src/base/input-modality.js`: publica `--chint-focus-ring` (1 teclado, 0 puntero) en `:root`; los componentes multiplican el grosor del anillo por esa variable. Es lo único que se escribe en `<html>`.
+- `src/base/icons.js`: íconos de Lucide importados uno por uno. Como Lucide dibuja en una grilla de 24, el trazo de Figma se escala: `stroke-width = trazo × 24 / tamaño` (16 → 2.25, 20 → 2.1).
+- Accesibilidad: `axe-core` como dependencia de desarrollo para auditar la demo.
+
+## 2026-11-30 · chint-button
+
+- Construido desde el set `button` (`414:908`, 80 variantes). Detalle y pendientes en `src/components/button/README.md`.
+- `href` define el elemento: con `href` es un `<a>`, sin `href` un `<button>`. Un link deshabilitado pierde el `href` y lleva `aria-disabled`.
+- «Show text» de Figma no es atributo: el texto se muestra si el slot tiene contenido.
+- El borde va en `::before` con máscara para poder usar `gradient/brand-vertical` y engrosarlo en Pressed sin mover el contenido.
+- Size=sm usa los valores de State=Default (padding 12/16, `role/label-lg-strong`), porque en Figma cambian según el estado.
+- El anillo de foco usa el token `border/focus` (1 px), no los 2 px que dibuja la variante Focus de Figma. Pendiente de confirmar con diseño.
+- Opacidades sin token (40, 80, 12 y 20 %) escritas en el CSS con `TODO`.

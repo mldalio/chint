@@ -3,3 +3,5 @@
 import './styles/tokens.css';
 
 window.Chint = window.Chint ?? {};
+
+import './components/button/button.js';

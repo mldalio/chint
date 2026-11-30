@@ -70,6 +70,7 @@ Además de variables, Figma tiene **estilos de texto** `role/*` (§6) y **estilo
 | `type/body/size` | `--chint-type-body-size` |
 | `font/family/sans` | `--chint-font-family-sans` |
 | `elevation/card` (estilo de efecto) | `--chint-elevation-card` |
+| `gradient/brand` (estilo de pintura) | `--chint-gradient-brand` |
 
 ### Convivencia con Webflow
 
@@ -296,6 +297,24 @@ Valores en px por modo (Mobile · Tablet · Desktop · Large · Wide). Cuando el
 | `elevation/card` | `--chint-elevation-card` | Sombra muy suave para cards; siempre combinar con borde `color/border/subtle` 1 px. |
 | `elevation/overlay` | `--chint-elevation-overlay` | Menús y paneles que se abren encima. `TODO` (diseño): descripción en Figma. |
 
+### Gradientes (estilos de pintura)
+
+No son variables: son estilos de pintura de Figma (página 00 Tokens · Gradientes). Se exportan a `tokens/figma/paint-styles.json` y salen como `--chint-gradient-*` (`linear-gradient`).
+
+| Estilo | Valor | Uso |
+| --- | --- | --- |
+| `gradient/brand` | #50C8FF → #1E50C8, horizontal | Secondary gradient A (brandbook) |
+| `gradient/brand-vertical` | #50C8FF → #1E50C8, de arriba hacia abajo | Barra de ítem activo y borde del button Secondary |
+| `gradient/brand-hover` · `gradient/brand-pressed` | gradient/brand oscurecido 8 % · 16 % | Estados de un botón «Gradient» que hoy no existe en el set `button` |
+| `gradient/indigo` | #1D50E6 → #3D3AD9 | Hero, banners |
+| `gradient/green` | #A0F000 → #14C832 | Secondary gradient B (brandbook) |
+
+- Los estilos de pintura `color/*` repiten las variables de Semantic · Color: no se exportan.
+
+### Opacidad
+
+No hay tokens de opacidad. `TODO` (diseño): el button usa 40 % (Disabled On dark), 80 % (Tertiary On dark Pressed), 12 % y 20 % (relleno de Secondary On dark en Hover y Pressed); hoy están escritos en el CSS del componente con su `TODO`.
+
 ### Proporciones de imagen
 
 Los ratios no son variables: en código se aplican con `aspect-ratio`. `TODO` (diseño): ratios de card de producto, card de accesorio y galería de la ficha.
@@ -392,7 +411,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 
 | Componente | Variantes / propiedades | Tokens y notas |
 | --- | --- | --- |
-| `TODO` | | |
+| `<chint-button>` | Type (primary · secondary · tertiary), Tone (default · on-dark), Size (sm · md · lg), íconos izquierdo y derecho, `href`, `disabled` | `bg/brand` (primary), borde `gradient/brand-vertical` (secondary), `text/link` (tertiary). Alto 40 · 48 · 56; tertiary 24. Ver su README |
 
 ### Accesorios
 
@@ -460,6 +479,9 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Figma: roles de la página 00 Tokens que no existen como estilos; peso de `role/label-lg-strong` (§6).
 - Trazo de `icon/xl` y `icon/2xl`; descripción de `elevation/overlay`.
 - Tokens de movimiento.
+- Tokens de opacidad (§5).
+- Grosor del anillo de foco: la variante Focus del button dibuja 2 px pegado al borde; el token `border/focus` vale 1 y la regla de código lo separa 2 px.
+- button: Size=sm con padding y estilo de texto distintos según el estado; ícono de Tertiary Pressed enlazado a `bg/brand-hover`; Tertiary On dark Pressed en `text/disabled` al 80 %.
 - Token de scrim para overlays.
 - Ratios de imagen.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios y descargas). Mientras tanto, CSV → `demo/fixtures/`.
@@ -485,7 +507,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | tab · tab/list | `520:124` · `1178:15242` | 2 · Navegación | |
 | breadcrumbs | `859:756` | 2 · Navegación | |
 | pagination/item · pagination | `1119:3502` · `1119:3503` | 2 · Navegación | Type (Prev · Next · Page · Ellipsis), State (Default · Hover · Focus · Disabled · Current) |
-| button | `414:908` | 3 · Acciones | |
+| button | `414:908` | 3 · Acciones | Type (Primary · Secondary · Tertiary), Tone (Default · On dark), Size (sm · md · lg), State (Default · Hover · Pressed · Focus · Disabled), Label, Show text, Show left icon, Left icon, Show right icon, Right icon · **construido** (`<chint-button>`) |
 | button/icon | `841:333` | 3 · Acciones | |
 | search/bar · search/suggestion · search · search/results · search/results-heading | `812:3133` · `885:479` · `904:26954` · `1108:3345` · `1178:15256` | 3 · Acciones | |
 | field/dropdown · dropdown/option · dropdown/menu | `1154:3601` · `1083:3365` · `1083:3366` | 4 · Controles y formularios | |

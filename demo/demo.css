@@ -31,6 +31,17 @@
   border-radius: var(--chint-radius-sm);
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
 }
+.demo h3 { margin: 0; }
+.demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-md); }
+.demo-matrix { display: grid; gap: var(--chint-space-gap-md); }
+.demo-on-dark {
+  padding: var(--chint-space-padding-lg);
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-inverse);
+  color: var(--chint-color-text-inverse);
+}
+.demo-narrow { max-inline-size: var(--chint-layout-card-min); }
+
 .demo-roles { display: grid; gap: var(--chint-space-gap-md); }
 .demo-role { display: grid; gap: var(--chint-space-gap-xs); }
 .demo-bar { block-size: var(--chint-space-gap-sm); background: var(--chint-color-bg-brand); border-radius: var(--chint-radius-2xs); }
