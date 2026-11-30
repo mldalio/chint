@@ -192,6 +192,75 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-filter-panel">
+    <h2 id="demo-filter-panel" class="role-heading-3">filter/panel-header · filter/panel · filter/drawer</h2>
+    <p class="role-body-sm demo-muted">Figma 1174:3471 · 1294:12682 · 1295:4108. «Limpiar filtros» destilda todo el panel (chint:clear). El drawer es un &lt;dialog&gt; modal: pantalla completa en Mobile, panel lateral desde 768.</p>
+    <div class="demo-panel-grid">
+      <form class="demo-panel-col" id="demo-panel-form">
+        <chint-filter-panel show-header show-clear id="demo-panel">
+          <span slot="title">Filtrar</span>
+          <span slot="clear-label">Limpiar filtros</span>
+          <chint-filter-group slot="groups" open show-divider>
+            <span slot="title">Tipo de documento</span>
+            <chint-filter-option slot="options" name="p-tipo" value="catalogo" show-count>Catálogos <span slot="count">12</span></chint-filter-option>
+            <chint-filter-option slot="options" name="p-tipo" value="ficha" show-count selected>Fichas técnicas <span slot="count">34</span></chint-filter-option>
+            <chint-filter-option slot="options" name="p-tipo" value="manual" show-count>Manuales <span slot="count">28</span></chint-filter-option>
+            <chint-filter-option slot="options" name="p-tipo" value="certificado" show-count>Certificados <span slot="count">20</span></chint-filter-option>
+            <chint-filter-option slot="options" name="p-tipo" value="cad" show-count disabled>Planos CAD / 3D <span slot="count">0</span></chint-filter-option>
+          </chint-filter-group>
+          <chint-filter-group slot="groups" open show-divider>
+            <span slot="title">Formato</span>
+            <chint-filter-option slot="options" name="p-formato" value="pdf" show-count>PDF <span slot="count">36</span></chint-filter-option>
+            <chint-filter-option slot="options" name="p-formato" value="zip" show-count>ZIP <span slot="count">15</span></chint-filter-option>
+          </chint-filter-group>
+          <chint-filter-group slot="groups" open>
+            <span slot="title">Idioma</span>
+            <chint-filter-option slot="options" control="radio" name="p-idioma" value="es" show-count selected>Español <span slot="count">36</span></chint-filter-option>
+            <chint-filter-option slot="options" control="radio" name="p-idioma" value="en" show-count>Inglés <span slot="count">22</span></chint-filter-option>
+          </chint-filter-group>
+        </chint-filter-panel>
+      </form>
+      <div class="demo-panel-col">
+        <chint-filter-panel-header show-clear>Filtrar <span slot="clear-label">Limpiar filtros</span></chint-filter-panel-header>
+        <chint-filter-panel-header>filter/panel-header sin Show clear</chint-filter-panel-header>
+        <chint-filter-panel-header show-clear>Un título largo de panel de filtros que no entra en una línea <span slot="clear-label">Limpiar filtros</span></chint-filter-panel-header>
+        <chint-filter-panel show-header show-clear>
+          <span slot="title">Panel vacío</span>
+          <span slot="clear-label">Limpiar filtros</span>
+        </chint-filter-panel>
+        <div class="demo-row">
+          <chint-button type="secondary" show-left-icon id="demo-drawer-open">Filtros</chint-button>
+        </div>
+        <output class="role-body-sm demo-muted" id="demo-panel-out"></output>
+      </div>
+    </div>
+    <form id="demo-drawer-form">
+      <chint-filter-drawer id="demo-drawer">
+        <span slot="title">Filtros</span>
+          <chint-filter-group slot="groups" open show-divider>
+            <span slot="title">Tipo de documento</span>
+            <chint-filter-option slot="options" name="d-tipo" value="catalogo" show-count>Catálogos <span slot="count">12</span></chint-filter-option>
+            <chint-filter-option slot="options" name="d-tipo" value="ficha" show-count selected>Fichas técnicas <span slot="count">34</span></chint-filter-option>
+            <chint-filter-option slot="options" name="d-tipo" value="manual" show-count>Manuales <span slot="count">28</span></chint-filter-option>
+            <chint-filter-option slot="options" name="d-tipo" value="certificado" show-count>Certificados <span slot="count">20</span></chint-filter-option>
+            <chint-filter-option slot="options" name="d-tipo" value="cad" show-count disabled>Planos CAD / 3D <span slot="count">0</span></chint-filter-option>
+          </chint-filter-group>
+          <chint-filter-group slot="groups" open show-divider>
+            <span slot="title">Formato</span>
+            <chint-filter-option slot="options" name="d-formato" value="pdf" show-count>PDF <span slot="count">36</span></chint-filter-option>
+            <chint-filter-option slot="options" name="d-formato" value="zip" show-count>ZIP <span slot="count">15</span></chint-filter-option>
+          </chint-filter-group>
+          <chint-filter-group slot="groups" open>
+            <span slot="title">Idioma</span>
+            <chint-filter-option slot="options" control="radio" name="d-idioma" value="es" show-count selected>Español <span slot="count">36</span></chint-filter-option>
+            <chint-filter-option slot="options" control="radio" name="d-idioma" value="en" show-count>Inglés <span slot="count">22</span></chint-filter-option>
+          </chint-filter-group>
+        <span slot="clear-label">Limpiar</span>
+        <span slot="apply-label">Ver 36 resultados</span>
+      </chint-filter-drawer>
+    </form>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-nav">
     <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item</h2>
     <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502.</p>

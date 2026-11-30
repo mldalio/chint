@@ -103,3 +103,13 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - El slot Options de Figma es `slot="options"` y el título del header es `slot="title"` en el grupo.
 - El grupo emite `toggle` (`detail.open`) al abrirse o cerrarse desde el encabezado, como `<details>`.
 - En Figma se enlazaron los gaps del grupo y del header a `space/gap/sm-md` y `space/gap/sm` (antes primitivos `space/12` y `space/8`). El gap entre opciones (`space/6`) queda: no tiene semántico.
+
+## 2026-11-30 · filter/panel-header, filter/panel y filter/drawer
+
+- «Limpiar filtros» es un `<button>` con aspecto de link que emite `chint:clear`. El panel lo intercepta, destilda sus opciones y emite un solo `chint:clear` (no un `change` por opción). Hover con `color/text/link-hover`, el hover de link del sistema: Figma no dibuja Hover.
+- Los textos (título, «Limpiar filtros», «Limpiar», «Ver N resultados») llegan por slot desde el HTML. «Ver N resultados» lo actualiza la página con la cantidad que devuelve `src/data/`.
+- **filter/drawer** es un `<dialog>` con `showModal()` (DESIGN.md §2 · Capas): foco atrapado, Esc y clic en el fondo cierran, el foco vuelve al disparador. Limpiar no cierra; «Ver N resultados» emite `chint:apply` y cierra. El botón Cerrar lleva `aria-label` «Cerrar» (no hay texto en Figma).
+- Layout: base (≥ 768) panel lateral derecho a todo el alto; Mobile pantalla completa. En Desktop la página usa `<chint-filter-panel>` en la columna, no el drawer.
+- No se bloquea el scroll de la página de atrás: requiere estilar `html`/`body` (prohibido). Queda `overscroll-behavior: contain` en el body del drawer.
+- Ancho de 400 en Tablet con `layout/measure` (400) y scrim con el `::backdrop` nativo, ambos con `TODO`: no hay token.
+- En Figma quedan sin enlazar (no se pudo editar el archivo desde esta tarea): gap `space/8` del header (→ `space/gap/sm`), gaps de 16 del panel (→ `space/gap/md`), paddings, gap y bordes del drawer (→ `space/padding/sm`, `sm-md`, `md`, `space/gap/sm-md`, `border/default`). Todos tienen semántico de igual valor en todos los modos: el código ya los usa.

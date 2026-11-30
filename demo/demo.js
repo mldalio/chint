@@ -128,3 +128,15 @@ addEventListener('resize', updateMode);
 
 // filter/group: evento toggle
 for (const g of document.querySelectorAll('chint-filter-group')) g.addEventListener('toggle', (e) => { document.querySelector('#demo-fg-out').textContent = 'toggle: ' + g.querySelector('[slot=title]').textContent + ' → ' + (e.detail.open ? 'abierto' : 'cerrado'); });
+
+// filter/panel y filter/drawer: abre el drawer y muestra los eventos y el FormData
+const panelOut = document.querySelector('#demo-panel-out');
+const drawer = document.querySelector('#demo-drawer');
+const formData = (sel) => [...new FormData(document.querySelector(sel))].map(([k, v]) => `${k}=${v}`).join(' · ') || '(vacío)';
+const logPanel = (msg) => { panelOut.textContent = msg; };
+document.querySelector('#demo-drawer-open').addEventListener('click', () => drawer.show());
+document.querySelector('#demo-panel').addEventListener('chint:clear', () => logPanel(`panel · chint:clear → ${formData('#demo-panel-form')}`));
+document.querySelector('#demo-panel-form').addEventListener('change', () => logPanel(`panel · ${formData('#demo-panel-form')}`));
+drawer.addEventListener('chint:clear', () => logPanel(`drawer · chint:clear → ${formData('#demo-drawer-form')}`));
+drawer.addEventListener('chint:apply', () => logPanel(`drawer · chint:apply → ${formData('#demo-drawer-form')}`));
+drawer.addEventListener('toggle', (e) => { if (!e.detail.open) panelOut.textContent += ' · drawer cerrado'; });

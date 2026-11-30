@@ -49,3 +49,5 @@
 .demo-roles { display: grid; gap: var(--chint-space-gap-md); }
 .demo-role { display: grid; gap: var(--chint-space-gap-xs); }
 .demo-bar { block-size: var(--chint-space-gap-sm); background: var(--chint-color-bg-brand); border-radius: var(--chint-radius-2xs); }
+.demo-panel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--chint-layout-card-min), 1fr)); gap: var(--chint-space-gap-3xl); align-items: start; }
+.demo-panel-col { display: grid; align-content: start; gap: var(--chint-space-gap-xl); }

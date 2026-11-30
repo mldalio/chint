@@ -1,0 +1,71 @@
+/* <chint-filter-drawer> · Figma: filter/drawer (1295:4108). Solo tokens semánticos. */
+:host { display: contents; }
+
+.drawer {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  /* Tablet y más (la descripción de Figma): panel lateral derecho a todo el alto.
+     TODO (diseño): el ancho de 400 no tiene token de layout; se usa layout/measure (400). */
+  inset-block: 0;
+  inset-inline: auto 0;
+  inline-size: min(100%, var(--chint-layout-measure));
+  block-size: 100%;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  overflow: hidden;
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+}
+.drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+/* TODO (diseño): no hay token de scrim (DESIGN.md §8 · Overlays). Queda el ::backdrop nativo del navegador. */
+
+/* Mobile: pantalla completa. */
+@media (max-width: 767px) {
+  .drawer {
+    inset-inline: 0;
+    inline-size: 100%;
+  }
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* En Figma, 12 · 8 · 12 · 16 sin enlazar: semánticos de igual valor en todos los modos. */
+  padding-block: var(--chint-space-padding-sm-md);
+  padding-inline: var(--chint-space-padding-md) var(--chint-space-padding-sm);
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
+}
+.title {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  /* TODO (diseño): en Figma el título es negro puro sin variable; se usa color/text/primary. */
+  color: var(--chint-color-text-primary);
+}
+.close { flex: none; }
+
+.body {
+  flex: 1 1 0;
+  min-block-size: 0;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--chint-space-padding-md);
+}
+
+.footer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-sm-md);
+  padding-block: var(--chint-space-padding-sm-md) var(--chint-space-padding-md);
+  padding-inline: var(--chint-space-padding-md);
+  border-block-start: var(--chint-border-default) solid var(--chint-color-border-default);
+  background: var(--chint-color-bg-page);
+}
+.clear { flex: none; }
+.apply { flex: 1 1 0; min-inline-size: 0; }
