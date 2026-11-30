@@ -1,4 +1,4 @@
-/* <chint-faq-item> · Figma: faq/item (573:1133). Solo tokens semánticos. */
+/* <chint-faq-item> · Figma: faq/item (1454:10229). Solo tokens semánticos. */
 :host {
   display: block;
   border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
@@ -24,8 +24,7 @@
 .text { flex: 1 1 0; min-inline-size: 0; color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
 .icon { color: var(--chint-color-icon-default); }
 
-/* Abierto (descripción de Figma; la variante no está dibujada): respuesta en role/body,
-   color/text/secondary, a space/gap/sm de la pregunta. */
+/* State=Open: respuesta en role/body, color/text/secondary, a space/gap/sm de la pregunta. */
 :host([open]) .question { padding-block-end: var(--chint-space-gap-sm); }
 .answer {
   padding-block-end: var(--chint-space-padding-md-lg);

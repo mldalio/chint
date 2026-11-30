@@ -17,21 +17,21 @@
   gap: var(--chint-space-gap-md);
 }
 
-/* Miniatura de 52: TODO (token) sin semántico; se calcula como el alto de los dos textos
-   (role/body-lg + role/body-sm), como en product/related-row. Ícono de 36 = 52 − 2 × space/padding/sm. */
+/* Miniatura size/thumbnail. Format=Pdf: el ícono la llena con space/padding/sm (36).
+   Format=Other: icon/document en icon/lg, centrado. */
 .thumb {
-  --_size: calc(var(--chint-type-body-lg-leading) + var(--chint-type-body-sm-leading));
   flex: none;
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  inline-size: var(--_size);
-  block-size: var(--_size);
+  inline-size: var(--chint-size-thumbnail);
+  block-size: var(--chint-size-thumbnail);
   padding: var(--chint-space-padding-sm);
   background: var(--chint-color-bg-subtle);
   border-radius: var(--chint-radius-xs);
 }
-.file { inline-size: 100%; block-size: 100%; color: var(--chint-color-icon-brand); }
+.file { color: var(--chint-color-icon-brand); }
+.file-pdf { inline-size: 100%; block-size: 100%; }
 
 .texts { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
 .title { color: var(--chint-color-text-primary); }

@@ -4,6 +4,7 @@ Figma: [document/row · 1315:23949](https://www.figma.com/design/nXF3np2alZS19qd
 
 > Fila de la lista de documentos de un producto (ficha técnica, manual, certificado).
 > Title = nombre del documento; Meta = formato, peso e idioma (ej. "PDF · 1,2 MB · Español").
+> Format=Pdf: ícono de archivo PDF. Format=Other: icon/document para cualquier otro formato.
 > Una sola acción: Descargar, con el ícono download. Layout=Inline para desktop y tablet; Layout=Stacked para mobile (botón Descargar a todo el ancho).
 > — descripción del componente en Figma
 
@@ -20,6 +21,7 @@ Figma: [document/row · 1315:23949](https://www.figma.com/design/nXF3np2alZS19qd
 | --- | --- | --- | --- |
 | Title | contenido | texto | Nombre del documento. |
 | Meta | slot `meta` | texto | Formato, peso e idioma; lo arma la página con los datos. |
+| Format | `format` | `pdf` (por defecto) · `other` | Pdf: ícono propio `file-pdf`. Other: icon/document (`file-text`). La página lo pone según el formato del archivo. |
 | Layout | — | — | No es prop: Inline en Desktop y Tablet, Stacked con `@media (max-width: 767px)`. |
 | button · Label | slot `action-label` | texto | Por defecto «Descargar». |
 | — | `href`, `target` | URL | Archivo. Sin `href` no se muestra el botón. |
@@ -29,11 +31,9 @@ Figma: [document/row · 1315:23949](https://www.figma.com/design/nXF3np2alZS19qd
 ## Tokens
 
 - Fila: padding `space/padding/sm-md` y `space/padding/md`, gap `space/gap/md` (Stacked: `space/gap/sm-md`), divisor `border/default` en `color/border/subtle`.
-- Miniatura `color/bg/subtle`, `radius/xs`, padding `space/padding/sm`; ícono de archivo en `color/icon/brand`.
+- Miniatura `size/thumbnail` en `color/bg/subtle`, `radius/xs`; ícono de archivo en `color/icon/brand` (Pdf: llena la miniatura con padding `space/padding/sm`; Other: `icon/lg`).
 - Title `role/body-lg-strong` en `color/text/primary`; Meta `role/body-sm` en `color/text/tertiary`.
 
 ## Pendientes (TODO)
 
-- Miniatura de 52 e ícono de 36 sin token.
-- El ícono de archivo dice «PDF» (vector propio `file-pdf` en `src/base/icons.js`): falta un ícono por formato si hay documentos que no son PDF.
 - Campos de descargas en los datos (tipo, formato, peso, idioma, URL): `TODO` en `docs/typesense-schema.md`.

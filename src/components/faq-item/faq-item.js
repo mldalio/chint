@@ -1,7 +1,7 @@
-// <chint-faq-item> · Figma: faq/item (573:1133). Ver README.md.
+// <chint-faq-item> · Figma: faq/item (1454:10229). Ver README.md.
 // Ítem de preguntas frecuentes: la pregunta es un <button aria-expanded> asociado a la respuesta
 // (ariaControlsElements, src/base/disclosure.js). Abierto: el ícono pasa de plus a minus y se muestra
-// la respuesta (slot "answer"), como dice la descripción del componente en Figma.
+// la respuesta (slot "answer"): State=Open de Figma.
 // Atributo open; al hacer clic alterna y emite toggle (detail.open), como <details>.
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';

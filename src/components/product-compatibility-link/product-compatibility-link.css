@@ -20,15 +20,13 @@
   outline-offset: 2px;
 }
 
-/* Miniatura de 48: TODO (token) sin semántico; se calcula como dos líneas de role/body (2 × 24).
-   Imagen de 41 en Figma: se usa padding/2xs (42). */
+/* Miniatura size/thumbnail; la imagen la llena con padding/2xs. */
 .thumb {
-  --_size: calc(var(--chint-type-body-leading) * 2);
   flex: none;
   display: grid;
   place-items: center;
-  inline-size: var(--_size);
-  block-size: var(--_size);
+  inline-size: var(--chint-size-thumbnail);
+  block-size: var(--chint-size-thumbnail);
   box-sizing: border-box;
   padding: var(--chint-space-padding-2xs);
   overflow: hidden;
@@ -37,7 +35,6 @@
 }
 ::slotted([slot="image"]) { inline-size: 100%; block-size: 100%; object-fit: contain; }
 
-/* Gap de 2 entre Title y Detail: TODO (token) sin semántico; se usa gap/none, el más cercano. */
 .texts {
   flex: 1 1 0;
   min-inline-size: 0;

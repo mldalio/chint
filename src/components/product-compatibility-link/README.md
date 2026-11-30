@@ -27,10 +27,9 @@ Figma: [product/compatibility-link · 761:118](https://www.figma.com/design/nXF3
 ## Tokens
 
 - Fondo `color/bg/brand-subtle`, borde `border/default` en `color/border/brand`, radio `radius/sm`, padding `space/padding/md`, gap `space/gap/md`.
-- Miniatura `color/bg/subtle`, radio `radius/xs`, padding `space/padding/2xs`.
+- Miniatura `size/thumbnail` en `color/bg/subtle`, radio `radius/xs`, padding `space/padding/2xs` (la imagen la llena).
 - Title `role/body-strong` en `color/text/primary`; Detail `role/body-sm` en `color/text/secondary`; Action `role/body-sm` en `color/text/link` (hover `color/text/link-hover`, Figma no lo dibuja).
 
 ## Pendientes (TODO)
 
-- Miniatura de 48 sin token (se calcula como dos líneas de `role/body`); imagen de 41 (en código 42, con `space/padding/2xs`).
-- Gap de 2 entre Title y Detail sin token (en código `space/gap/none`).
+- Ninguno.

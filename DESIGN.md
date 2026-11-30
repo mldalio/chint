@@ -468,8 +468,8 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-list-check-item>` | Text (contenido) | ✓ decorativo en `text/success`, texto `role/body` en `text/secondary`. Host `role="listitem"` dentro de un `<ul role="list">` |
 | `<chint-stat-item>` | Type (card · divider), slots `value`, `label`, `description`; `show-description` | Value `role/body-xl-strong` en `text/brand`. Card `bg/subtle` + `radius/md`; Divider borde izquierdo de 2 `border/subtle`. Toma el ancho de su columna |
 | `<chint-section-heading>` | slots `title` (h2 de la página) y `link` (por defecto «Ver todos»), `show-link`, `href`, `target` | Acento `gradient/brand-vertical`; título `role/heading-2` (Mobile `role/heading-3`); enlace `role/label-lg-strong` en `text/link` con `arrow-up-right`. En Mobile el enlace va debajo (media query) |
-| `<chint-faq-item>` | Question (contenido), slot `answer`, `open` | `<button aria-expanded>` con `role/body-strong`, ícono `plus` → `minus` (`icon/md`); respuesta `role/body` en `text/secondary`. Divisor `border/default`. Evento `toggle` |
-| `<chint-document-row>` | Title (contenido), slots `meta` y `action-label`; `href`, `target` | Ícono propio `file-pdf` en `icon/brand` sobre `bg/subtle`; título `role/body-lg-strong`, meta `role/body-sm` en `text/tertiary`; button Primary md con `download`. Stacked en Mobile (media query), botón a todo el ancho |
+| `<chint-faq-item>` | Question (contenido), slot `answer` (Answer), `open` (State Closed · Open) | `<button aria-expanded>` con `role/body-strong`, ícono `plus` → `minus` (`icon/md`); respuesta `role/body` en `text/secondary`. Divisor `border/default`. Evento `toggle` |
+| `<chint-document-row>` | Title (contenido), slots `meta` y `action-label`; `format` (pdf · other), `href`, `target` | Ícono `file-pdf` (Pdf) o `file-text` (Other) en `icon/brand` sobre `bg/subtle` de `size/thumbnail`; título `role/body-lg-strong`, meta `role/body-sm` en `text/tertiary`; button Primary md con `download`. Stacked en Mobile (media query), botón a todo el ancho |
 
 ### Accesorios
 
@@ -552,10 +552,6 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.
 - Ratios de imagen.
-- product/compatibility-link: miniatura de 48 y gap de 2 sin token.
-- document/row: miniatura de 52 e ícono de 36 sin token; el ícono de archivo dice «PDF» (falta uno por formato).
-- faq/item: falta dibujar la variante abierta (la respuesta sale de la descripción).
-- section/heading: gap de 10 entre acento y título y acento de 8 × 32 sin token.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios y descargas). Mientras tanto, CSV → `demo/fixtures/`.
 - Configurar el webhook de n8n del formulario de contacto.
 - Qué pasa cuando los accesorios o relacionados superan 3 filas.
@@ -591,10 +587,10 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | product/spec-row · product/table-header · product/spec-group | `520:139` · `757:149` · `1211:11521` | 5 · Contenido y datos | product/spec-row: Label, Value, Layout (Desktop · Mobile) · product/table-header: Title · product/spec-group: Title, Count, slot Rows · **construidos** (`<chint-product-spec-row>`, `<chint-product-table-header>`, `<chint-product-spec-group>`) |
 | product/related-row · product/see-more · product/group-header | `757:114` · `761:173` · `1328:4658` | 5 · Contenido y datos | product/related-row: Title, Detail, Show arrow, Show button, Image (Photo · No photo) · product/see-more: Text · product/group-header: Title, Count, Show count, State (Open · Closed) · **construidos** (`<chint-product-related-row>`, `<chint-product-see-more>`, `<chint-product-group-header>`) |
 | product/compatibility-link · list/check-item | `761:118` · `761:177` | 5 · Contenido y datos | product/compatibility-link: Title, Detail, Action · list/check-item: Text · **construidos** (`<chint-product-compatibility-link>`, `<chint-list-check-item>`) |
-| document/row | `1315:23949` | 5 · Contenido y datos | Title, Meta, Layout (Inline · Stacked) · **construido** (`<chint-document-row>`) |
+| document/row | `1315:23949` | 5 · Contenido y datos | Title, Meta, Format (Pdf · Other), Layout (Inline · Stacked) · **construido** (`<chint-document-row>`) |
 | tag/feature | `414:913` | 5 · Contenido y datos | Label, State (Default) · **construido** (`<chint-tag-feature>`) |
 | section/heading · section/header | `642:16384` · `573:1114` | 5 · Contenido y datos | section/heading: Title, Link, Show link, Breakpoint (Desktop · Mobile) · **construido** (`<chint-section-heading>`) · section/header: deprecado, no se construye |
-| faq/item | `573:1133` | 5 · Contenido y datos | Question · **construido** (`<chint-faq-item>`, con slot `answer` y `open`) |
+| faq/item | `1454:10229` | 5 · Contenido y datos | Question, Answer, State (Closed · Open) · **construido** (`<chint-faq-item>`) |
 | text/eyebrow | `860:296` | 5 · Contenido y datos | Label · **construido** (`<chint-text-eyebrow>`) |
 | stat/item | `860:309` | 5 · Contenido y datos | Type (Card · Divider), Value, Label, Description, Show description · **construido** (`<chint-stat-item>`) |
 | badge/certification | `860:313` | 5 · Contenido y datos | Label, Logo · **construido** (`<chint-badge-certification>`) |

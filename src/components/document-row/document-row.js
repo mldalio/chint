@@ -2,25 +2,24 @@
 // Fila de la lista de documentos de un producto: ícono de archivo, nombre (Title), formato · peso · idioma
 // (Meta) y una sola acción, «Descargar» (button Primary md con ícono download), que es un link al archivo.
 // Layout no es prop: Inline en Desktop y Tablet; Stacked en Mobile (menos de 768), con media query.
-// Sin href (dato faltante) no se muestra el botón.
+// Format (pdf · other) elige el ícono de archivo. Sin href (dato faltante) no se muestra el botón.
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import '../button/button.js';
 import css from './document-row.css?inline';
 
+const FORMATS = ['pdf', 'other'];
+
 export class ChintDocumentRow extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['href', 'target'];
+  static observedAttributes = ['format', 'href', 'target'];
 
   render() {
     const content = document.createElement('div');
     content.className = 'content';
-    const thumb = document.createElement('span');
+    const thumb = (this._thumb = document.createElement('span'));
     thumb.className = 'thumb';
     thumb.setAttribute('part', 'thumb');
-    const file = icon('file-pdf'); // TODO (diseño): un ícono por formato; hoy Figma dibuja solo PDF.
-    file.setAttribute('class', 'icon file');
-    thumb.append(file);
 
     const texts = document.createElement('div');
     texts.className = 'texts';
@@ -53,6 +52,14 @@ export class ChintDocumentRow extends ChintElement {
   }
 
   update() {
+    // Format=Pdf (por defecto en Figma): ícono propio file-pdf. Format=Other: icon/document (file-text).
+    const format = this.enumAttr('format', FORMATS, 'pdf');
+    if (this._thumb.dataset.format !== format) {
+      const file = icon(format === 'pdf' ? 'file-pdf' : 'file-text');
+      file.setAttribute('class', format === 'pdf' ? 'icon file file-pdf' : 'icon icon-lg file');
+      this._thumb.replaceChildren(file);
+      this._thumb.dataset.format = format;
+    }
     const href = this.getAttribute('href');
     this._button.hidden = !href;
     if (href) this._button.setAttribute('href', href);
