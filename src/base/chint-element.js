@@ -48,6 +48,12 @@ export class ChintElement extends HTMLElement {
   /** Arma el DOM interno una sola vez. */
   render() {}
 
+  /** Valor de un atributo con lista cerrada de valores (props de variante de Figma), en minúsculas. */
+  enumAttr(name, list, fallback) {
+    const v = (this.getAttribute(name) || '').toLowerCase();
+    return list.includes(v) ? v : fallback;
+  }
+
   /** Registra el elemento si todavía no existe (permite cargar el script dos veces sin error). */
   static define(tag) {
     if (!customElements.get(tag)) customElements.define(tag, this);

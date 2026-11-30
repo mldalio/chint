@@ -57,3 +57,10 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **00 Plan del proyecto** (`1344:3493`): copia en texto plano de DESIGN.md, AGENTS.md y CLAUDE.md (un texto por archivo, con la fecha y el commit de la copia). Se reemplaza entera cuando cambia alguno de los tres; si no coincide con el repo, manda el repo.
 - **00 Documentación** (`1344:3494`): una ficha `doc/<nombre>` por componente construido (muestra con instancias reales del set, cuándo usarlo, uso en Webflow, props Figma → código, tokens, estados, accesibilidad y pendientes). Las tablas usan el componente interno `_doc/table-row` (`1346:3501`), que no es parte del sitio. Primera ficha: `doc/button` (`1347:3493`).
 - Pedido del equipo: commit local por componente y merge local a `main`; `git push` recién cuando está terminado el set en curso (por ejemplo, todos los átomos). Los cambios que un componente nuevo exija en otros ya construidos o en la base se implementan en la misma tarea.
+
+## 2026-11-30 · chint-button-icon
+
+- Construido desde `button/icon` (`841:333`, 45 variantes). Ficha `doc/button-icon` (`1352:3588`).
+- El estado Open de la descripción de Figma no existe como variante: en código es el atributo `open`, que pone `aria-expanded="true"` y usa el aspecto de Pressed. Pendiente de confirmar con diseño.
+- `aria-controls` se pasa al botón interno por referencia de elemento (`ariaControlsElements`): un id de la página no se puede referenciar desde el Shadow DOM (axe lo marcaba como inválido).
+- Cambios en otros archivos: `src/base/action-element.js` (lógica de `<a>`/`<button>`, `href`, `target`, `disabled` y `aria-label`, compartida con button), `enumAttr()` en `ChintElement` y el catálogo completo de íconos de Figma en `src/base/icons.js`.

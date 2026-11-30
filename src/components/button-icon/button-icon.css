@@ -1,0 +1,110 @@
+/* <chint-button-icon> · Figma: button/icon (841:333). Solo tokens semánticos.
+   Cada Type fija variables internas (--_*); la regla .button las usa. */
+
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.button {
+  /* reset */
+  appearance: none;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  text-decoration: none;
+  box-sizing: border-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--_pad);
+  border-radius: var(--_radius);
+  background: var(--_bg, transparent);
+  color: var(--_icon);
+}
+
+/* Borde interior de Hover y Pressed (stroke INSIDE en Figma): en ::before para no mover el ícono. */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  border: var(--_stroke-w, 0) solid var(--_stroke, transparent);
+  pointer-events: none;
+}
+
+.icon-wrap { display: contents; }
+
+/* Foco: anillo separado, solo con teclado (--chint-focus-ring, src/base/input-modality.js). */
+.button:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Size ---------- */
+.button[data-size="sm"] { --_pad: var(--chint-space-padding-sm); --_radius: var(--chint-radius-sm); }
+.button[data-size="md"] { --_pad: var(--chint-space-padding-sm-md); --_radius: var(--chint-radius-md); }
+.button[data-size="lg"] { --_pad: var(--chint-space-padding-md); --_radius: var(--chint-radius-lg); }
+
+/* ---------- Type=Primary ---------- */
+.button[data-type="primary"] {
+  --_bg: var(--chint-color-bg-brand-subtle);
+  --_icon: var(--chint-color-icon-brand);
+}
+.button[data-type="primary"]:active,
+.button[data-type="primary"][aria-expanded="true"] {
+  --_bg: var(--chint-color-bg-brand);
+  --_icon: var(--chint-color-icon-inverse);
+  --_stroke: var(--chint-color-bg-brand);
+  --_stroke-w: var(--chint-border-default);
+}
+.button[data-type="primary"]:is(:disabled, [aria-disabled="true"]) {
+  --_bg: var(--chint-color-bg-muted);
+  --_icon: var(--chint-color-icon-brand);
+  --_stroke-w: 0;
+}
+
+/* ---------- Type=Secondary ---------- */
+.button[data-type="secondary"] {
+  --_bg: var(--chint-color-bg-subtle);
+  --_icon: var(--chint-color-icon-default);
+}
+.button[data-type="secondary"]:active,
+.button[data-type="secondary"][aria-expanded="true"] {
+  --_bg: var(--chint-color-bg-muted);
+  --_stroke: var(--chint-color-border-strong);
+  --_stroke-w: var(--chint-border-default);
+}
+/* TODO (diseño): Disabled se ve igual que Default en Figma. */
+.button[data-type="secondary"]:is(:disabled, [aria-disabled="true"]) {
+  --_bg: var(--chint-color-bg-subtle);
+  --_stroke-w: 0;
+}
+
+/* ---------- Type=Tertiary ---------- */
+.button[data-type="tertiary"] {
+  --_bg: transparent;
+  --_icon: var(--chint-color-icon-default);
+}
+.button[data-type="tertiary"]:active,
+.button[data-type="tertiary"][aria-expanded="true"] { --_bg: var(--chint-color-bg-subtle); }
+/* TODO (diseño): Disabled se ve igual que Default en Figma. */
+.button[data-type="tertiary"]:is(:disabled, [aria-disabled="true"]) { --_bg: transparent; }
+
+.button:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
+
+/* ---------- Hover (solo con mouse) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .button[data-type="primary"]:not(:disabled, [aria-disabled="true"], :active, [aria-expanded="true"]):hover {
+    --_stroke: var(--chint-color-border-brand);
+    --_stroke-w: var(--chint-border-default);
+  }
+  .button[data-type="secondary"]:not(:disabled, [aria-disabled="true"], :active, [aria-expanded="true"]):hover { --_bg: var(--chint-color-bg-muted); }
+  .button[data-type="tertiary"]:not(:disabled, [aria-disabled="true"], :active, [aria-expanded="true"]):hover { --_bg: var(--chint-color-bg-subtle); }
+}

@@ -1,5 +1,6 @@
 // Arma las muestras de tokens de la demo a partir de tokens/tokens.json.
 import tokens from '../tokens/tokens.json';
+import { iconNames } from '../src/base/icons.js';
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const varName = (path) => `--chint-${path.join('-')}`;
@@ -32,6 +33,35 @@ for (const box of document.querySelectorAll('[data-demo-buttons]')) {
     }
     box.append(row);
   }
+}
+
+// button/icon: Type × Size
+const biBox = document.querySelector('[data-demo-button-icons]');
+for (const type of ['primary', 'secondary', 'tertiary']) {
+  const row = el('div', 'demo-row');
+  for (const size of ['sm', 'md', 'lg']) {
+    const b = el('chint-button-icon');
+    b.id = `bi-${type[0]}${size}`;
+    b.setAttribute('type', type);
+    b.setAttribute('size', size);
+    b.setAttribute('icon', 'search');
+    b.setAttribute('aria-label', `Buscar (${type} ${size})`);
+    row.append(b);
+  }
+  biBox.append(row);
+}
+// Toggle de ejemplo: alterna open (aria-expanded)
+for (const t of document.querySelectorAll('[data-demo-toggle]')) t.addEventListener('click', () => t.toggleAttribute('open'));
+// Galería de íconos
+const iconsBox = document.querySelector('[data-demo-icons]');
+for (const name of iconNames) {
+  const b = el('chint-button-icon');
+  b.setAttribute('type', 'tertiary');
+  b.setAttribute('size', 'md');
+  b.setAttribute('icon', name);
+  b.setAttribute('aria-label', name);
+  b.title = name;
+  iconsBox.append(b);
 }
 
 // Color

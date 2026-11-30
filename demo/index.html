@@ -59,6 +59,29 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-button-icon">
+    <h2 id="demo-button-icon" class="role-heading-3">button/icon</h2>
+    <p class="role-body-sm demo-muted">Figma 841:333. Hover, Pressed y Focus son estados reales. Siempre con aria-label.</p>
+
+    <h3 class="role-label-strong demo-muted">Type × Size</h3>
+    <div class="demo-matrix" data-demo-button-icons></div>
+
+    <h3 class="role-label-strong demo-muted">Disabled · Open (aria-expanded) · link</h3>
+    <div class="demo-row">
+      <chint-button-icon type="primary" size="md" icon="search" aria-label="Buscar" disabled></chint-button-icon>
+      <chint-button-icon type="secondary" size="md" icon="search" aria-label="Buscar" disabled></chint-button-icon>
+      <chint-button-icon type="tertiary" size="md" icon="search" aria-label="Buscar" disabled></chint-button-icon>
+      <chint-button-icon type="primary" size="md" icon="menu" aria-label="Menú" aria-controls="demo-menu" open></chint-button-icon>
+      <chint-button-icon type="secondary" size="md" icon="menu" aria-label="Menú" aria-controls="demo-menu" data-demo-toggle></chint-button-icon>
+      <chint-button-icon type="tertiary" size="md" icon="x" aria-label="Cerrar" aria-controls="demo-menu" open></chint-button-icon>
+      <chint-button-icon type="tertiary" size="md" icon="arrow-up-right" href="#demo-button-icon" aria-label="Abrir en otra pestaña"></chint-button-icon>
+      <span id="demo-menu" class="role-label demo-muted">(panel de ejemplo)</span>
+    </div>
+
+    <h3 class="role-label-strong demo-muted">Íconos disponibles (src/base/icons.js)</h3>
+    <div class="demo-row" data-demo-icons></div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-color">
     <h2 id="demo-color" class="role-heading-3">Semantic · Color</h2>
     <div class="demo-swatches" data-demo-swatches></div>

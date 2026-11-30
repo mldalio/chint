@@ -1,6 +1,7 @@
 // <chint-button> · Figma: button (414:908). Ver README.md.
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
+import { actionElement, syncActionAttributes, actionAttributes } from '../../base/action-element.js';
 import css from './button.css?inline';
 
 const TYPES = ['primary', 'secondary', 'tertiary'];
@@ -12,7 +13,7 @@ const LABEL_ROLE = { sm: 'role-label-lg-strong', md: 'role-body-sm-strong', lg: 
 export class ChintButton extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
   static delegatesFocus = true;
-  static observedAttributes = ['type', 'tone', 'size', 'show-left-icon', 'left-icon', 'show-right-icon', 'right-icon', 'href', 'target', 'disabled', 'aria-label'];
+  static observedAttributes = ['type', 'tone', 'size', 'show-left-icon', 'left-icon', 'show-right-icon', 'right-icon', ...actionAttributes];
 
   render() {
     this._label = document.createElement('span');
@@ -25,54 +26,18 @@ export class ChintButton extends ChintElement {
     this._right.className = 'icon-wrap';
   }
 
-  /** Valor normalizado de un atributo con lista cerrada. */
-  _enum(name, list, fallback) {
-    const v = (this.getAttribute(name) || '').toLowerCase();
-    return list.includes(v) ? v : fallback;
-  }
-
   update() {
-    const type = this._enum('type', TYPES, 'primary');
+    const type = this.enumAttr('type', TYPES, 'primary');
     // Tertiary solo existe en md y lg (descripción de Figma).
-    let size = this._enum('size', SIZES, 'md');
+    let size = this.enumAttr('size', SIZES, 'md');
     if (type === 'tertiary' && size === 'sm') size = 'md';
-    const href = this.getAttribute('href');
-    const disabled = this.hasAttribute('disabled');
 
-    // <a> si navega, <button> si ejecuta una acción.
-    const tag = href !== null ? 'a' : 'button';
-    if (this._el?.localName !== tag) {
-      this._el?.remove();
-      this._el = document.createElement(tag);
-      this._el.className = 'button';
-      this._el.setAttribute('part', 'button');
-      this._el.append(this._left, this._label, this._right);
-      this.shadowRoot.append(this._el);
-    }
-    const el = this._el;
+    // <a> si navega, <button> si ejecuta una acción (src/base/action-element.js).
+    const el = (this._el = actionElement(this, this._el, [this._left, this._label, this._right]));
+    syncActionAttributes(this, el);
     el.dataset.type = type;
     el.dataset.size = size;
     el.dataset.tone = this.getAttribute('tone') === 'on-dark' ? 'on-dark' : 'default';
-
-    if (tag === 'button') {
-      el.type = 'button';
-      el.disabled = disabled;
-    } else {
-      // Un link deshabilitado no navega: sin href y con aria-disabled.
-      if (disabled) el.removeAttribute('href');
-      else el.setAttribute('href', href);
-      if (disabled) el.setAttribute('aria-disabled', 'true');
-      else el.removeAttribute('aria-disabled');
-      const target = this.getAttribute('target');
-      if (target && !disabled) el.setAttribute('target', target);
-      else el.removeAttribute('target');
-      if (target === '_blank') el.setAttribute('rel', 'noopener');
-      else el.removeAttribute('rel');
-    }
-
-    const label = this.getAttribute('aria-label');
-    if (label) el.setAttribute('aria-label', label);
-    else el.removeAttribute('aria-label');
 
     this._label.className = `label ${LABEL_ROLE[size]}`;
     // Ícono: 16 (icon/sm) en sm y md, y en todo Tertiary; 20 (icon/md) en lg.

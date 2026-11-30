@@ -413,6 +413,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | Componente | Variantes / propiedades | Tokens y notas |
 | --- | --- | --- |
 | `<chint-button>` | Type (primary · secondary · tertiary), Tone (default · on-dark), Size (sm · md · lg), íconos izquierdo y derecho, `href`, `disabled` | `bg/brand` (primary), borde `gradient/brand-vertical` (secondary), `text/link` (tertiary). Alto 40 · 48 · 56; tertiary 24. Ver su README |
+| `<chint-button-icon>` | Type (primary · secondary · tertiary), Size (sm · md · lg), `icon`, `open`, `aria-controls`, `href`, `disabled` | `bg/brand-subtle` (primary), `bg/subtle` (secondary), sin fondo (tertiary). 32 · 48 · 56. `aria-label` obligatorio. Ver su README |
 
 ### Accesorios
 
@@ -431,7 +432,8 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 ### Reutilización
 
 - **Botones:** un solo button con Type. El ícono usa el color del texto (`currentColor`).
-- **Íconos:** Lucide, desde `src/base/icons.js`, trazo en `currentColor` (AGENTS.md · Íconos).
+- **Íconos:** Lucide, desde `src/base/icons.js`, trazo en `currentColor` (AGENTS.md · Íconos). Están todos los de la página 00 Componentes salvo los «Suggested» (se suman cuando un componente los usa) y los logos de redes.
+- **Botón o link:** `src/base/action-element.js` arma el elemento interno de button y button/icon: `<a>` si hay `href`, `<button>` si no.
 - **Cards:** todas claras. Toman el ancho de su columna (FILL); no se pisa el tamaño en la instancia.
 - **Desplegables:** un solo disclosure base en código.
 - **Cantidades variables:** en Figma se ocultan las que sobran; en código la cantidad es libre (salvo el tope de 3 filas de accesorios y relacionados).
@@ -482,6 +484,8 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Tokens de opacidad (§5).
 - Grosor del anillo de foco: la variante Focus del button dibuja 2 px pegado al borde; el token `border/focus` vale 1 y la regla de código lo separa 2 px.
 - button: Size=sm con padding y estilo de texto distintos según el estado; ícono de Tertiary Pressed enlazado a `bg/brand-hover`; Tertiary On dark Pressed en `text/disabled` al 80 %.
+- button/icon: la descripción nombra un estado Open que el set no tiene (en código usa el aspecto de Pressed); Disabled de Secondary y Tertiary igual a Default.
+- Logos de redes (`icon/social/*`): no son de Lucide; hacen falta los SVG propios para `src/base/icons.js`.
 - Token de scrim para overlays.
 - Ratios de imagen.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios y descargas). Mientras tanto, CSV → `demo/fixtures/`.
@@ -508,7 +512,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | breadcrumbs | `859:756` | 2 · Navegación | |
 | pagination/item · pagination | `1119:3502` · `1119:3503` | 2 · Navegación | Type (Prev · Next · Page · Ellipsis), State (Default · Hover · Focus · Disabled · Current) |
 | button | `414:908` | 3 · Acciones | Type (Primary · Secondary · Tertiary), Tone (Default · On dark), Size (sm · md · lg), State (Default · Hover · Pressed · Focus · Disabled), Label, Show text, Show left icon, Left icon, Show right icon, Right icon · **construido** (`<chint-button>`) |
-| button/icon | `841:333` | 3 · Acciones | |
+| button/icon | `841:333` | 3 · Acciones | Size (sm · md · lg), Type (Primary · Secondary · Tertiary), State (Default · Hover · Focus · Pressed · Disabled), Icon (swap) · **construido** (`<chint-button-icon>`) |
 | search/bar · search/suggestion · search · search/results · search/results-heading | `812:3133` · `885:479` · `904:26954` · `1108:3345` · `1178:15256` | 3 · Acciones | |
 | field/dropdown · dropdown/option · dropdown/menu | `1154:3601` · `1083:3365` · `1083:3366` | 4 · Controles y formularios | |
 | chip/filter | `453:117` | 4 · Controles y formularios | |
