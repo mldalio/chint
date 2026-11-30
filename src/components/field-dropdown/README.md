@@ -1,0 +1,56 @@
+# chint-field-dropdown
+
+Figma: [field/dropdown · 1154:3601](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1154-3601) · Ficha: [doc/field-dropdown](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1402-4565) (página 00 Documentación)
+
+> Campo desplegable con etiqueta visible. Borde color/border/control (≥3:1, WCAG 1.4.11). En código: &lt;label&gt; asociada al &lt;select&gt; o combobox. State=Closed / Open: en el prototipo, clic en el control abre y cierra el menú.
+> Label: "Show Label" lo muestra arriba del control; "Label inside" lo muestra dentro, antes del valor ("Label: Valor"). Usar uno u otro. El menú abierto queda anclado 8 px debajo del control con o sin label.
+> — descripción del componente en Figma
+
+```html
+<chint-field-dropdown name="tipo" show-label>
+  <span slot="label">Tipo de contenido</span>
+  <chint-dropdown-option slot="options" value="todos">Todos los contenidos</chint-dropdown-option>
+  <chint-dropdown-option slot="options" value="fichas">Fichas técnicas</chint-dropdown-option>
+  <chint-dropdown-option slot="options" value="cad" unavailable>CAD</chint-dropdown-option>
+</chint-field-dropdown>
+
+<chint-field-dropdown name="orden" label-inside>
+  <span slot="label">Ordenar</span>
+  <chint-dropdown-option slot="options" value="az" selected>Nombre A–Z</chint-dropdown-option>
+  <chint-dropdown-option slot="options" value="za">Nombre Z–A</chint-dropdown-option>
+</chint-field-dropdown>
+```
+
+## Props
+
+| Figma | En código | Valores | Por defecto | Notas |
+| --- | --- | --- | --- | --- |
+| Label | slot `label` | texto | — | Siempre es el nombre accesible, aunque no se muestre. |
+| Show Label | `show-label` | booleano | **apagado** | En Figma viene activado. Etiqueta arriba del control. |
+| Label inside | `label-inside` | booleano | apagado | «Label: Valor» dentro del control. Usar uno u otro. |
+| State=Open | `open` | booleano | apagado | Lo cambia el usuario; también se puede poner por JS. |
+| (slot Options de dropdown/menu) | slot `options` | `<chint-dropdown-option>` | — | |
+| — | `name` · `value` · `form` | texto | `value` = la opción elegida | Form-associated: se envía en un `<form>` y vuelve a la opción inicial con `reset()`. |
+
+## Comportamiento
+
+- El control es un `<button>` con `aria-haspopup="listbox"`, `aria-expanded` y, como nombre accesible, la etiqueta y el valor.
+- Clic, Enter o Espacio abren y cierran; flecha abajo o arriba abren. Al abrir, el foco va a la opción elegida.
+- Elegir una opción cierra el menú, devuelve el foco al control y emite `input` y `change` (solo si cambió el valor).
+- Esc cierra y devuelve el foco. Clic afuera o Tab fuera del campo cierran sin elegir.
+- Como un `<select>`: si ninguna opción tiene `selected`, vale la primera que se puede elegir.
+- El menú se abre 8 px debajo del control, con su mismo ancho, en la capa 2 (DESIGN.md §2 · Capas).
+
+## Tokens
+
+- Etiqueta `role/body` en `color/text/secondary`; gap `space/gap/sm`.
+- Control: alto 58, padding `space/padding/md`, `color/bg/page`, borde `border/default` en `color/border/control`, radio `radius/lg`, `elevation/card`.
+- Valor `role/body` en `color/text/primary`, con puntos suspensivos si no entra. Etiqueta interna en `color/text/secondary`.
+- Chevron `chevron-down` / `chevron-up` (`icon/md`) en `color/icon/muted`, a 16 del valor.
+
+## Pendientes (TODO)
+
+- La descripción pide `color/border/control`, pero el set está enlazado a `color/border/default`. En código se usa `border/control` (accesibilidad, DESIGN.md §4).
+- Gap de 6 entre la etiqueta interna y el valor, sin token: se usa `space/gap/xs` (4).
+- Radio enlazado al primitivo `radius/16` (en código `radius/lg`, mismo valor).
+- Figma no tiene Hover, Focus ni Disabled del control, ni variante Mobile: el foco usa el anillo estándar.

@@ -113,3 +113,14 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - No se bloquea el scroll de la página de atrás: requiere estilar `html`/`body` (prohibido). Queda `overscroll-behavior: contain` en el body del drawer.
 - Ancho de 400 en Tablet con `layout/measure` (400) y scrim con el `::backdrop` nativo, ambos con `TODO`: no hay token.
 - En Figma se enlazaron a semánticos de igual valor en todos los modos: gap del header `space/8` → `space/gap/sm`; gaps de 16 del panel → `space/gap/md`; paddings, gap y bordes del drawer → `space/padding/sm`, `sm-md`, `md`, `space/gap/sm-md` y `border/default`. Sin cambios visuales. El color negro del título del drawer queda: requiere decidir el valor.
+
+## 2026-11-30 · dropdown/option, dropdown/menu y field/dropdown
+
+- Figma no tiene una lista de «moléculas»: se siguió con los sets sin construir de la sección 4 · Controles y formularios.
+- **field/dropdown** es un select de un valor armado como botón (`aria-haspopup="listbox"`, `aria-expanded`) + listbox con foco real en las opciones (foco itinerante), no un combobox con `aria-activedescendant`: las referencias por id no cruzan el Shadow DOM y Figma dibuja Focus en la opción. Es form-associated (envía el `value` de la opción elegida, `reset()`); si ninguna opción tiene `selected`, vale la primera que se puede elegir, como `<select>`.
+- El menú es `position: absolute` en la capa 2 (DESIGN.md §2 · Capas), 8 px debajo del control y con su ancho. Se cierra con Esc, clic afuera, Tab fuera del campo o al elegir.
+- **Borde del control**: la descripción de Figma y DESIGN.md §4 piden `color/border/control`; el set está enlazado a `color/border/default`. Se usa `border/control` (≥3:1) y queda como pendiente de diseño.
+- **Unavailable** (opción que existe pero no se puede elegir) es un atributo propio, `unavailable`; el texto «No disponible» de Figma va por defecto en el slot `meta`. Disabled y Unavailable se recorren con flechas pero no se eligen.
+- Radios: Figma enlaza los primitivos `radius/8` y `radius/16`; en código `radius/sm` y `radius/lg` (mismo valor).
+- El alto máximo del menú (308 = 6 opciones + 5 gaps) se calcula con los tokens de la opción. La lista tiene un margen interno del tamaño del anillo de foco para que el desplazamiento no lo recorte.
+- Fichas: `doc/dropdown-option` (`1402:4375`), `doc/dropdown-menu` (`1402:4472`) y `doc/field-dropdown` (`1402:4565`).

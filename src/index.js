@@ -24,3 +24,6 @@ import './components/filter-group/filter-group.js';
 import './components/filter-panel-header/filter-panel-header.js';
 import './components/filter-panel/filter-panel.js';
 import './components/filter-drawer/filter-drawer.js';
+import './components/dropdown-option/dropdown-option.js';
+import './components/dropdown-menu/dropdown-menu.js';
+import './components/field-dropdown/field-dropdown.js';
