@@ -39,6 +39,7 @@
 | product/group-header | [`1328:4658`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1328-4658) | [`doc/product-group-header · 1425:4914`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1425-4914) | [`<chint-product-group-header>`](../src/components/product-group-header/README.md) | Construido · 2026-11-30 |
 | product/compatibility-link | [`761:118`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-118) | — | [`<chint-product-compatibility-link>`](../src/components/product-compatibility-link/README.md) | Construido · 2026-11-30 |
 | list/check-item | [`761:177`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-177) | — | [`<chint-list-check-item>`](../src/components/list-check-item/README.md) | Construido · 2026-11-30 |
+| stat/item | [`860:309`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=860-309) | — | [`<chint-stat-item>`](../src/components/stat-item/README.md) | Construido · 2026-11-30 |
 
 ## button
 
@@ -224,3 +225,9 @@
 > Ítem de lista con check verde. El ✓ es decorativo: en código va en un <ul> con aria-hidden en el ícono.
 
 - Props: Text. En código: contenido. Host `role="listitem"`, dentro de un `<ul role="list">` de la página.
+
+## stat/item
+
+> Dato destacado (cifra + etiqueta). Style=Card: caja con fondo, para cifras del hero (años, productos, empleados). Style=Divider: con línea a la izquierda, para hitos con descripción (Show description). Estirar con Fill dentro de una fila.
+
+- Props: Value, Label, Description, Show description, Style (Card · Divider). En código: slots `value`, `label` y `description`, `show-description` y `type` (`card` · `divider`): `style` es un atributo global de HTML.

@@ -457,6 +457,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-product-group-header>` | Title (contenido), slot `count`, `show-count`, `open` | Acordeón: `role/body-lg-strong`, pastilla `bg/brand-subtle` con `role/label-strong`, chevron `icon/brand`. Evento `toggle` |
 | `<chint-product-compatibility-link>` | Title (contenido), slots `detail`, `action` (por defecto «Ver ↓»), `image`; `href` | `bg/brand-subtle`, borde `border/brand`, `radius/sm`. Todo el bloque es un solo `<a>` a la pestaña Compatibilidad. Sin imagen no hay miniatura |
 | `<chint-list-check-item>` | Text (contenido) | ✓ decorativo en `text/success`, texto `role/body` en `text/secondary`. Host `role="listitem"` dentro de un `<ul role="list">` |
+| `<chint-stat-item>` | Style → `type` (card · divider), slots `value`, `label`, `description`; `show-description` | Value `role/body-xl-strong` en `text/brand`. Card `bg/subtle` + `radius/md`; Divider borde izquierdo de 2 `border/subtle`. Toma el ancho de su columna |
 
 ### Accesorios
 
@@ -540,6 +541,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Token de scrim para overlays.
 - Ratios de imagen.
 - product/compatibility-link: radios en primitivos (`radius/8`, `radius/4`), miniatura de 48 y gap de 2 sin token.
+- stat/item: la prop «Style» choca con el atributo `style` de HTML (en código `type`; renombrar a «Type» en Figma); padding de Divider en los primitivos `space/16` y `space/24`.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios y descargas). Mientras tanto, CSV → `demo/fixtures/`.
 - Configurar el webhook de n8n del formulario de contacto.
 - Qué pasa cuando los accesorios o relacionados superan 3 filas.
@@ -580,7 +582,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | section/heading · section/header | `642:16384` · `573:1114` | 5 · Contenido y datos | |
 | faq/item | `573:1133` | 5 · Contenido y datos | |
 | text/eyebrow | `860:296` | 5 · Contenido y datos | Label · **construido** (`<chint-text-eyebrow>`) |
-| stat/item | `860:309` | 5 · Contenido y datos | |
+| stat/item | `860:309` | 5 · Contenido y datos | Style (Card · Divider), Value, Label, Description, Show description · **construido** (`<chint-stat-item>`, Style como `type`) |
 | badge/certification | `860:313` | 5 · Contenido y datos | Label, Logo · **construido** (`<chint-badge-certification>`) |
 | card/category | `573:1124` | 6 · Cards y bloques | |
 | card/product | `1291:14651` | 6 · Cards y bloques | |

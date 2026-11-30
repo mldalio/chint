@@ -55,3 +55,4 @@
 .demo-variant { max-inline-size: var(--chint-layout-measure-wide); }
 .demo-spec { display: grid; gap: var(--chint-space-gap-xl); max-inline-size: var(--chint-layout-max-width); }
 .demo-check-list { display: grid; gap: var(--chint-space-gap-sm); margin: 0; padding: 0; list-style: none; }
+.demo-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--chint-layout-card-min), 1fr)); gap: var(--chint-space-gap-md); margin-block-end: var(--chint-space-gap-xl); }

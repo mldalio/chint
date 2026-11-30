@@ -458,6 +458,21 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-stat">
+    <h2 id="demo-stat" class="role-heading-3">stat/item</h2>
+    <p class="role-body-sm demo-muted">Figma 860:309. Type card (por defecto) y divider, con y sin descripción. Cada ítem toma el ancho de su columna (Fill).</p>
+    <div class="demo-stat-row">
+      <chint-stat-item><span slot="value">+1.300</span><span slot="label">productos disponibles</span></chint-stat-item>
+      <chint-stat-item><span slot="value">+40</span><span slot="label">años de trayectoria</span></chint-stat-item>
+      <chint-stat-item><span slot="value">+140</span><span slot="label">países con presencia de la marca y una etiqueta larga que ocupa varias líneas</span></chint-stat-item>
+    </div>
+    <div class="demo-stat-row">
+      <chint-stat-item type="divider" show-description><span slot="value">1984</span><span slot="label">Fundación</span><span slot="description">Descripción breve del dato.</span></chint-stat-item>
+      <chint-stat-item type="divider" show-description><span slot="value">2008</span><span slot="label">Llegada a Argentina</span><span slot="description">Una descripción más larga para ver cómo se acomoda el texto cuando el hito necesita explicarse en dos o tres líneas.</span></chint-stat-item>
+      <chint-stat-item type="divider"><span slot="value">+1.300</span><span slot="label">sin descripción</span></chint-stat-item>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-nav">
     <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item</h2>
     <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502.</p>
