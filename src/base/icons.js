@@ -5,7 +5,7 @@
 //
 // Catálogo: página 00 Componentes · Íconos (Navigation, Actions, Contact and social, Other). El nombre de
 // Lucide sale de la descripción de cada icon/* en Figma (icon/close → x, icon/filters → funnel, etc.).
-// Los «Suggested» se suman cuando un componente los use. Los logos de redes no son de Lucide (TODO: SVG propios).
+// Los «Suggested» se suman cuando un componente los use. Los logos de redes (social-*) son SVG propios exportados de Figma.
 import {
   Search, Menu, X, ChevronLeft, ChevronRight, ChevronUp, ChevronDown,
   ArrowLeft, ArrowRight, ArrowUp, ArrowDown, ArrowUpRight,
@@ -64,8 +64,19 @@ const FILLED = {
   ],
 };
 
+// Logos de redes (icon/social/*, Figma 830:849 · 830:866 · 830:800 · 830:820): no existen en Lucide. Trazo exportado
+// de Figma en una grilla de 20 (ver VIEWBOX), grosor 1.75 (STROKE); se dibujan con currentColor como los de Lucide.
+const SOCIAL = {
+  'social-instagram': [['path', { d: 'M13.75 6.25V6.25833M3.33333 6.66667C3.33333 5.78261 3.68452 4.93477 4.30964 4.30964C4.93477 3.68452 5.78261 3.33333 6.66667 3.33333H13.3333C14.2174 3.33333 15.0652 3.68452 15.6904 4.30964C16.3155 4.93477 16.6667 5.78261 16.6667 6.66667V13.3333C16.6667 14.2174 16.3155 15.0652 15.6904 15.6904C15.0652 16.3155 14.2174 16.6667 13.3333 16.6667H6.66667C5.78261 16.6667 4.93477 16.3155 4.30964 15.6904C3.68452 15.0652 3.33333 14.2174 3.33333 13.3333V6.66667ZM7.5 10C7.5 10.663 7.76339 11.2989 8.23223 11.7678C8.70107 12.2366 9.33696 12.5 10 12.5C10.663 12.5 11.2989 12.2366 11.7678 11.7678C12.2366 11.2989 12.5 10.663 12.5 10C12.5 9.33696 12.2366 8.70107 11.7678 8.23223C11.2989 7.76339 10.663 7.5 10 7.5C9.33696 7.5 8.70107 7.76339 8.23223 8.23223C7.76339 8.70107 7.5 9.33696 7.5 10Z' }]],
+  'social-youtube': [['path', { d: 'M1.66667 6.66667C1.66667 5.78261 2.01786 4.93477 2.64298 4.30964C3.2681 3.68452 4.11594 3.33333 5 3.33333H15C15.8841 3.33333 16.7319 3.68452 17.357 4.30964C17.9821 4.93477 18.3333 5.78261 18.3333 6.66667V13.3333C18.3333 14.2174 17.9821 15.0652 17.357 15.6904C16.7319 16.3155 15.8841 16.6667 15 16.6667H5C4.11594 16.6667 3.2681 16.3155 2.64298 15.6904C2.01786 15.0652 1.66667 14.2174 1.66667 13.3333V6.66667ZM8.33333 7.5L12.5 10L8.33333 12.5V7.5Z' }]],
+  'social-linkedin': [['path', { d: 'M6.66667 9.16667V13.3333M6.66667 6.66667V6.675M10 13.3333V9.16667M13.3333 13.3333V10.8333C13.3333 10.3913 13.1577 9.96738 12.8452 9.65482C12.5326 9.34226 12.1087 9.16667 11.6667 9.16667C11.2246 9.16667 10.8007 9.34226 10.4882 9.65482C10.1756 9.96738 10 10.3913 10 10.8333M2.5 5.83333C2.5 4.94928 2.85119 4.10143 3.47631 3.47631C4.10143 2.85119 4.94928 2.5 5.83333 2.5H14.1667C15.0507 2.5 15.8986 2.85119 16.5237 3.47631C17.1488 4.10143 17.5 4.94928 17.5 5.83333V14.1667C17.5 15.0507 17.1488 15.8986 16.5237 16.5237C15.8986 17.1488 15.0507 17.5 14.1667 17.5H5.83333C4.94928 17.5 4.10143 17.1488 3.47631 16.5237C2.85119 15.8986 2.5 15.0507 2.5 14.1667V5.83333Z' }]],
+  'social-facebook': [['path', { d: 'M5.83333 8.33333V11.6667H8.33333V17.5H11.6667V11.6667H14.1667L15 8.33333H11.6667V6.66667C11.6667 6.44565 11.7545 6.23369 11.9107 6.07741C12.067 5.92113 12.279 5.83333 12.5 5.83333H15V2.5H12.5C11.3949 2.5 10.3351 2.93899 9.55372 3.72039C8.77232 4.50179 8.33333 5.5616 8.33333 6.66667V8.33333H5.83333Z' }]],
+};
+
 // Íconos propios que no usan la grilla de 24 de Lucide.
-const VIEWBOX = { 'file-pdf': '0 0 36 36' };
+const VIEWBOX = { 'file-pdf': '0 0 36 36', ...Object.fromEntries(Object.keys(SOCIAL).map((k) => [k, '0 0 20 20'])) };
+// Grosor propio (en unidades de su grilla) para los íconos que no son de Lucide.
+const STROKE = Object.fromEntries(Object.keys(SOCIAL).map((k) => [k, '1.75']));
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -75,7 +86,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
  */
 export function icon(name) {
   const filled = name in FILLED;
-  const node = ICONS[name] ?? FILLED[name];
+  const node = ICONS[name] ?? SOCIAL[name] ?? FILLED[name];
   if (!node) {
     console.warn(`[chint] Ícono «${name}» no está en src/base/icons.js`);
     return null;
@@ -84,6 +95,7 @@ export function icon(name) {
   const paint = filled ? { fill: 'currentColor', stroke: 'none' } : { fill: 'none', stroke: 'currentColor', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
   for (const [k, v] of Object.entries({ viewBox: VIEWBOX[name] ?? '0 0 24 24', ...paint, 'aria-hidden': 'true', focusable: 'false' })) svg.setAttribute(k, v);
   svg.classList.add('icon');
+  if (STROKE[name]) svg.style.setProperty('--icon-stroke', STROKE[name]);
   for (const [tag, attrs] of node) {
     const el = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
@@ -92,7 +104,7 @@ export function icon(name) {
   return svg;
 }
 
-export const iconNames = [...Object.keys(ICONS), ...Object.keys(FILLED)];
+export const iconNames = [...Object.keys(ICONS), ...Object.keys(SOCIAL), ...Object.keys(FILLED)];
 
 /**
  * CSS compartido para íconos dentro del Shadow DOM. Tamaños según tokens icon/*; el grosor de trazo

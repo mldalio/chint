@@ -476,6 +476,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-menu-family>` | Label (contenido), `device` (desktop · mobile), `selected`, `href` | Desktop: `role/body`, padding `space/padding/sm`, `radius/md`; Selected acento `size/accent-sm-*` en `gradient/brand-vertical` + `role/body-strong` en `text/brand`. Mobile: `role/body-strong`, `radius/lg`, chevron; Pressed `bg/brand-subtle` |
 | `<chint-card-family>` | Title (contenido), slots `detail` e `image`, `size` (sm · md), `layout` (trailing · leading), `show-image`, `show-arrow`, `href` | `bg/page`, `radius/xl`; Hover borde `gradient/brand-vertical` y título `text/brand`. sm: imagen `size/thumbnail-lg`, `role/body-strong`; md: imagen `size/thumbnail`, `role/body-lg-strong`, borde `border/subtle`. Toda la card es un link |
 | `<chint-navbar>` | `<a slot="links">` (Productos con `data-chint-menu="products"`), slots `cta` y `legal`, `home-href`; `openMega()`, `openDrawer()`; evento `chint:search` | `<header>` + `<nav aria-label="Principal">`. Desktop (≥ 1024): logo lg, menu/primary, button/icon Primary md; mega menú con menu/family y card/family sm Leading sobre `bg/subtle` a sangre. Mobile y Tablet: `<dialog>` de tres niveles (menu/primary, menu/family, card/family sm Trailing). Capa 4 |
+| `<chint-footer>` | slots `description`, `phone`, `column` (título + links) y `bottom`; `data-chint-icon` en los links de redes; `home-href`, `nav-label` | `bg/inverse` con `text/inverse` e `icon/inverse`, logo On dark. Padding `space/padding/4xl` · `xl-2xl` · `layout/gutter`, gap `space/gap/3xl`; columnas con `space/gap/5xl`. Barra inferior con borde `border/subtle` y `role/body-sm`. Desktop en fila, Tablet marca arriba, Mobile apilado |
 | `<chint-document-row>` | Title (contenido), slots `meta` y `action-label`; `format` (pdf · other), `href`, `target` | Ícono `file-pdf` (Pdf) o `file-text` (Other) en `icon/brand` sobre `bg/subtle` de `size/thumbnail`; título `role/body-lg-strong`, meta `role/body-sm` en `text/tertiary`; button Primary md con `download`. Stacked en Mobile (media query), botón a todo el ancho |
 
 ### Accesorios
@@ -495,7 +496,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 ### Reutilización
 
 - **Botones:** un solo button con Type. El ícono usa el color del texto (`currentColor`).
-- **Íconos:** Lucide, desde `src/base/icons.js`, trazo en `currentColor` (AGENTS.md · Íconos). Están todos los de la página 00 Componentes salvo los «Suggested» (se suman cuando un componente los usa) y los logos de redes. Los íconos propios que no existen en Lucide (por ahora `info-filled`, el estado Active de `icon/info`; `placeholder-image`, de `placeholder/image`, y `file-pdf`, el ícono de archivo de document/row) se exportan como SVG de Figma y se dibujan con relleno.
+- **Íconos:** Lucide, desde `src/base/icons.js`, trazo en `currentColor` (AGENTS.md · Íconos). Están todos los de la página 00 Componentes salvo los «Suggested» (se suman cuando un componente los usa). Los íconos propios que no existen en Lucide (por ahora `info-filled`, el estado Active de `icon/info`; `placeholder-image`, de `placeholder/image`, y `file-pdf`, el ícono de archivo de document/row) se exportan como SVG de Figma y se dibujan con relleno. Los logos de redes (`social-instagram`, `social-youtube`, `social-linkedin`, `social-facebook`, de `icon/social/*`) también salen de Figma, con trazo en `currentColor` en su grilla de 20.
 - **Botón o link:** `src/base/action-element.js` arma el elemento interno de button y button/icon: `<a>` si hay `href`, `<button>` si no.
 - **Cards:** todas claras. Toman el ancho de su columna (FILL); no se pisa el tamaño en la instancia.
 - **Desplegables:** un solo disclosure base en código: `src/base/disclosure.js` (disparador con `aria-expanded` y `ariaControlsElements`, panel con `hidden`). Lo usa `<chint-filter-group>`.
@@ -545,7 +546,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Grosor del anillo de foco: la variante Focus del button dibuja 2 px pegado al borde; el token `border/focus` vale 1 y la regla de código lo separa 2 px.
 - button: Size=sm con padding y estilo de texto distintos según el estado; ícono de Tertiary Pressed enlazado a `bg/brand-hover`; Tertiary On dark Pressed en `text/disabled` al 80 %.
 - button/icon: la descripción nombra un estado Open que el set no tiene (en código usa el aspecto de Pressed); Disabled de Secondary y Tertiary igual a Default.
-- Logos de redes (`icon/social/*`): no son de Lucide; hacen falta los SVG propios para `src/base/icons.js`.
+- footer: ancho de 360 de la descripción sin token; logo lg en Mobile (la descripción del logo pide md); links sin Hover; URLs de redes.
 - chip/filter: Selected hover (#DCE6FD, brand/100) y Disabled (#FAFAFA, #B8B8B8) en hex sin semántico; borde de Hover en el primitivo `neutral/700`; Size sm igual a md.
 - control/checkbox y control/radio: bordes de 1,5 px y anillo de 5 px sin token; área táctil de 16 px.
 - pagination/item: texto sin estilo `role/*`; Focus de 2 px pegado.
@@ -580,7 +581,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | logo | `836:217` | 2 · Navegación | Size (lg · md), Tone (Default · On dark) · **construido** (`<chint-logo>`) |
 | menu/primary | `804:1284` | 2 · Navegación | Label, Submenu, Device (Desktop · Mobile), State (Default · Hover · Focus · Pressed · Open · Current page) · **construido** (`<chint-menu-primary>`) |
 | menu/family | `682:628` | 2 · Navegación | Label, Device (Desktop · Mobile), State (Default · Selected · Pressed) · **construido** (`<chint-menu-family>`) |
-| footer | `414:1837` | 2 · Navegación | |
+| footer | `414:1837` | 2 · Navegación | Size (Desktop · Tablet · Mobile) · **construido** (`<chint-footer>`) |
 | tab · tab/list | `520:124` · `1178:15242` | 2 · Navegación | tab: Size (md · sm · lg), State (Default · Active), Label, Count, Show count · tab/list: slot Tabs · **construidos** (`<chint-tab>`, `<chint-tab-list>`) |
 | breadcrumbs | `859:756` | 2 · Navegación | |
 | pagination/item · pagination | `1119:3502` · `1119:3503` | 2 · Navegación | Type (Prev · Next · Page · Ellipsis), State (Default · Hover · Focus · Disabled · Current), Number, Show label · pagination/item **construido** (`<chint-pagination-item>`) |
