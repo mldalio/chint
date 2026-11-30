@@ -620,6 +620,33 @@
       "codeSyntax": {
         "WEB": "var(--chint-size-accent-height)"
       }
+    },
+    {
+      "name": "size/thumbnail-lg",
+      "type": "FLOAT",
+      "alias": "space/80",
+      "description": "Lado de la imagen de card/family Size sm (mega menú).",
+      "codeSyntax": {
+        "WEB": "var(--chint-size-thumbnail-lg)"
+      }
+    },
+    {
+      "name": "size/accent-sm-width",
+      "type": "FLOAT",
+      "alias": "space/6",
+      "description": "Ancho del acento de menú (accent Menu=Default, en menu/family Selected).",
+      "codeSyntax": {
+        "WEB": "var(--chint-size-accent-sm-width)"
+      }
+    },
+    {
+      "name": "size/accent-sm-height",
+      "type": "FLOAT",
+      "alias": "space/24",
+      "description": "Alto del acento de menú (accent Menu=Default, en menu/family Selected).",
+      "codeSyntax": {
+        "WEB": "var(--chint-size-accent-sm-height)"
+      }
     }
   ]
 }

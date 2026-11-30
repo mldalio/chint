@@ -297,6 +297,9 @@
   --chint-layout-viewport: var(--chint-breakpoint-xl); /** Ancho de referencia del modo. */
   --chint-size-accent-width: var(--chint-space-8); /** Ancho del acento de títulos de sección (accent Menu=Menu2, en section/heading). */
   --chint-size-accent-height: var(--chint-space-32); /** Alto del acento de títulos de sección (accent Menu=Menu2, en section/heading). */
+  --chint-size-thumbnail-lg: var(--chint-space-80); /** Lado de la imagen de card/family Size sm (mega menú). */
+  --chint-size-accent-sm-width: var(--chint-space-6); /** Ancho del acento de menú (accent Menu=Default, en menu/family Selected). */
+  --chint-size-accent-sm-height: var(--chint-space-24); /** Alto del acento de menú (accent Menu=Default, en menu/family Selected). */
 }
 
 /* Tablet */

@@ -247,3 +247,12 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **faq/item** pasa a set (`1454:10229`) con State (Closed · Open) y la prop de texto Answer. La pregunta y el ícono van en una fila (Header); la respuesta (`role/body`, `color/text/secondary`) se ve solo en Open, a `space/gap/sm`, y el ícono pasa a minus. La variante Closed conserva el id `573:1133`: las 5 instancias de la Home siguen enlazadas con sus preguntas.
 - **document/row** suma la prop Format (Pdf · Other): Other usa icon/document (`file-text`, `icon/lg`) en `color/icon/brand`. En código, atributo `format` (`pdf` por defecto, como en Figma); lo pone la página según el formato del archivo.
 - Pasan a `size/thumbnail`: product/related-row, product/compatibility-link (de 48 a 52) y document/row. section/heading usa `size/accent-width` y `size/accent-height`.
+
+## 2026-11-30 · Logo On dark y piezas del mega menú (pedido del equipo)
+
+- **logo** (`836:217`): las variantes Size3 y Size4 (logo blanco) pasan a la prop Tone (Default · On dark), como en button. Size4 se rehízo en tamaño md (101 × 24). En código, atributo `tone` (`default` · `on-dark`).
+- Nuevos semánticos en `2 · Semantic · Dimension` (scope Width/Height, alias en los 5 modos): `size/thumbnail-lg` (alias `space/80`, imagen de card/family sm), `size/accent-sm-width` y `size/accent-sm-height` (alias `space/6` y `space/24`, accent Menu=Default).
+- Normalizado en Figma: imagen de card/family md de 56 a `size/thumbnail` (52); padding de 10 de menu/family Desktop a `space/padding/sm`; borde izquierdo de 3 de menu/primary Mobile Current page a `border/strong` (2); radio de menu/primary Mobile Focus a `radius/lg` (como el resto de Mobile); gaps sueltos enlazados (`space/gap/xs` Desktop, `space/gap/sm-md` Mobile y menu/family).
+- card/family Hover: título, detalle, fondo e imagen pasan de hex a `color/text/brand`, `color/text/secondary`, `color/bg/page` y `color/bg/muted`.
+- **menu/family**: la variante State=Hover pasa a State=Selected (la familia cuyas subfamilias se muestran), como ya decía su descripción. En código es el atributo `selected`.
+- menu/primary Desktop Hover sigue sin estilo `role/*` (variables de `role/body` enlazadas): si se aplica el estilo, el subrayado del Hover se propaga a todas las variantes del set.
