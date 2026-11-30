@@ -1,6 +1,6 @@
 # chint-filter-drawer
 
-Figma: [filter/drawer · 1295:4108](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1295-4108) · Ficha: doc/filter-drawer (página 00 Documentación)
+Figma: [filter/drawer · 1295:4108](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1295-4108) · Ficha: [doc/filter-drawer](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1389-4313) (página 00 Documentación)
 
 > Panel de filtros para tablet y mobile. Se abre desde el botón Filtros de results/toolbar. Mobile: pantalla completa (390 × alto de la pantalla). Tablet: panel lateral derecho de 400 px a todo el alto, con overlay. Body: filter/panel con Show header apagado (expuesto para editar los grupos). Footer fijo: Limpiar + "Ver N resultados" con la cantidad que resulta de los filtros elegidos.
 > — descripción del componente en Figma

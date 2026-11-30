@@ -1,6 +1,6 @@
 # chint-filter-panel-header
 
-Figma: [filter/panel-header · 1174:3471](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3471) · Ficha: doc/filter-panel-header (página 00 Documentación)
+Figma: [filter/panel-header · 1174:3471](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3471) · Ficha: [doc/filter-panel-header](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1389-4027) (página 00 Documentación)
 
 > Encabezado del panel de filtros: título y acción para limpiar todos los filtros aplicados.
 > — descripción del componente en Figma
