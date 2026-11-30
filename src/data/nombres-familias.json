@@ -1,0 +1,27 @@
+{
+  "_nota": "PROVISORIO (decisión 2026-11-30): nombre visible y orden de cada familia mientras la base no tenga un campo de nombre visible. Clave = código de la base (Macro_Familia o Familia). Los nombres salen de Figma (02 Mega menu). Lo que no está acá se muestra con el código de la base y va al final, por cantidad de productos.",
+  "macro": {
+    "RIEL DIN": "Riel DIN",
+    "INTERRUPTOR CAJA MOLDEADA": "Interruptor caja moldeada",
+    "INTERRUPTOR ABIERTO EN AIRE": "Interruptor abierto en aire",
+    "FUSIBLE Y BASE": "Fusible y base",
+    "SECCIONADOR Y CONMUTADOR": "Seccionador y conmutador",
+    "COMANDO MOTOR": "Comando motor",
+    "SEÑALIZACION": "Señalización",
+    "FACTOR DE POTENCIA": "Factor de potencia",
+    "MEDICION": "Medición"
+  },
+  "familia": {
+    "RIEL DIN-TERMICAS 6": "Térmicas 6 kA",
+    "RIEL DIN-TERMICAS 10": "Térmicas 10 kA",
+    "RIEL DIN-TERMICAS DC": "Térmicas DC",
+    "RIEL DIN - DISYUNTOR": "Disyuntor",
+    "RIEL DIN - AFDD": "AFDD",
+    "RIEL DIN-SECCIONADOR": "Seccionador Riel DIN",
+    "RIEL DIN-DESCARGADOR": "Descargador",
+    "RIEL DIN - CONTACTOR": "Contactor",
+    "RIEL DIN - TELERRUPTOR": "Teleruptor",
+    "RIEL DIN - PROTECTOR": "Protector",
+    "RIEL DIN - ACCESORIO": "Accesorios Riel DIN"
+  }
+}
