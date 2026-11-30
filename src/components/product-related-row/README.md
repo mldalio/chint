@@ -38,4 +38,4 @@ Figma: [product/related-row · 757:114](https://www.figma.com/design/nXF3np2alZS
 
 ## Pendientes (TODO)
 
-- Opacidad de 45 % del placeholder sin token (como las de button).
+- Ninguno. (placeholder/image usa `opacity/placeholder`.)

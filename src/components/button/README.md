@@ -54,7 +54,7 @@ Figma: [button · 414:908](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/W
 
 ## Pendientes (TODO)
 
-- **Opacidades sin token:** Disabled On dark al 40 %, Tertiary On dark Pressed al 80 %, relleno de Secondary On dark al 12 % (Hover) y 20 % (Pressed). Están escritas en `button.css` con su `TODO`.
+- Opacidades con tokens (desde 2026-11-30): Disabled On dark `opacity/disabled`, Tertiary On dark Pressed `opacity/pressed`, relleno de Secondary On dark `opacity/overlay-hover` y `opacity/overlay-pressed` (en Figma esos dos rellenos siguen escritos: la opacidad de una pintura no se enlaza a variables).
 - **Anillo de foco:** en Figma la variante Focus tiene un trazo de 2 px pegado al botón; el token `border/focus` vale 1 y AGENTS.md pide separarlo 2 px. Se usa el token. Confirmar el grosor.
 - **Size=sm inconsistente en Figma:** según el estado cambia el padding (12 u 8) y el estilo de texto (`label-lg-strong`, `body-sm-strong` o `label-strong`). Se usa el de State=Default: padding 12/16 y `role/label-lg-strong`.
 - **Tertiary Pressed:** el ícono está enlazado a `color/bg/brand-hover` (mismo valor que `text/link-hover`). En On dark, Pressed usa `text/disabled` y `border/strong` al 80 %: confirmar que es intencional.
