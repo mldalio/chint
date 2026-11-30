@@ -1,0 +1,21 @@
+/* <chint-tag-feature> · Figma: tag/feature (414:913). Solo tokens semánticos. */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  max-inline-size: 100%;
+}
+
+.tag {
+  display: inline-block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding-block: var(--chint-space-padding-xs);
+  padding-inline: var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-bg-subtle);
+  color: var(--chint-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
