@@ -135,6 +135,32 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-filter-option">
+    <h2 id="demo-filter-option" class="role-heading-3">filter/option</h2>
+    <p class="role-body-sm demo-muted">Figma 1174:3436. Toda la fila es el control: clic, Espacio y flechas (Radio y None). Van dentro del formulario de arriba con form="demo-form".</p>
+    <div class="demo-filter-grid">
+      <div class="demo-filter-col" role="group" aria-label="Polos (Checkbox)">
+        <chint-filter-option form="demo-form" name="f-polos" value="1" show-count>1 polo <span slot="count">12</span></chint-filter-option>
+        <chint-filter-option form="demo-form" name="f-polos" value="2" show-count selected>2 polos <span slot="count">8</span></chint-filter-option>
+        <chint-filter-option form="demo-form" name="f-polos" value="3" show-count show-icon icon="file-text">Con ícono <span slot="count">5</span></chint-filter-option>
+        <chint-filter-option form="demo-form" name="f-polos" value="4" show-count disabled>4 polos (sin resultados) <span slot="count">0</span></chint-filter-option>
+        <chint-filter-option form="demo-form" name="f-polos" value="largo" show-count>Interruptor termomagnético de caja moldeada con etiqueta muy larga <span slot="count">1.204</span></chint-filter-option>
+      </div>
+      <div class="demo-filter-col" role="radiogroup" aria-label="Curva (Radio)">
+        <chint-filter-option form="demo-form" control="radio" name="f-curva" value="B" show-count>Curva B <span slot="count">12</span></chint-filter-option>
+        <chint-filter-option form="demo-form" control="radio" name="f-curva" value="C" show-count selected>Curva C <span slot="count">30</span></chint-filter-option>
+        <chint-filter-option form="demo-form" control="radio" name="f-curva" value="D" show-count>Curva D <span slot="count">4</span></chint-filter-option>
+        <chint-filter-option form="demo-form" control="radio" name="f-curva" value="K" show-count disabled>Curva K <span slot="count">0</span></chint-filter-option>
+      </div>
+      <div class="demo-filter-col" role="radiogroup" aria-label="Categoría (None)">
+        <chint-filter-option form="demo-form" control="none" name="f-cat" value="todas" show-count selected>Todas <span slot="count">48</span></chint-filter-option>
+        <chint-filter-option form="demo-form" control="none" name="f-cat" value="guias" show-count>Guías <span slot="count">12</span></chint-filter-option>
+        <chint-filter-option form="demo-form" control="none" name="f-cat" value="novedades">Sin cantidad</chint-filter-option>
+        <chint-filter-option form="demo-form" control="none" name="f-cat" value="eventos" show-count disabled>Eventos <span slot="count">0</span></chint-filter-option>
+      </div>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-nav">
     <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item</h2>
     <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502.</p>

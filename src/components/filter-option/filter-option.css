@@ -1,0 +1,51 @@
+/* <chint-filter-option> · Figma: filter/option (1174:3436). Solo tokens semánticos.
+   Alto 34 en todas las variantes: 5 + 24 (interlineado de role/body-sm) + 5. */
+:host {
+  display: block;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: var(--chint-radius-xs);
+}
+:host([disabled]) { cursor: not-allowed; }
+:host([data-chint-control="none"]) { border-radius: var(--chint-radius-sm); }
+
+/* Foco: anillo separado, solo con teclado. */
+:host(:focus-visible) {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  /* TODO (diseño): Figma usa el primitivo space/5, sin semántico; se arma con padding/xs + border/default (4 + 1). */
+  padding-block: calc(var(--chint-space-padding-xs) + var(--chint-border-default));
+  padding-inline: var(--chint-space-padding-none);
+  border-radius: inherit;
+  background: var(--_bg, transparent);
+  color: var(--chint-color-text-primary);
+}
+/* Control=None: fila resaltada con padding lateral. En Figma el padding vertical es 8 con alto fijo de 34
+   (el texto de 24 no entra); se mantiene el alto de 34 con el mismo padding vertical que las otras filas. */
+:host([data-chint-control="none"]) .row { padding-inline: var(--chint-space-padding-sm-md); }
+
+.control, .icon-wrap { display: inline-flex; flex: none; }
+.control[hidden], .icon-wrap[hidden], .count[hidden] { display: none; }
+.icon-wrap { color: var(--chint-color-icon-default); }
+
+.label { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
+.count { flex: none; color: var(--chint-color-text-secondary); white-space: nowrap; }
+
+/* Hover: Checkbox y Radio pasan la etiqueta a color/text/link; None pinta el fondo. */
+@media (hover: hover) and (pointer: fine) {
+  :host(:not([disabled]):not([data-chint-control="none"]):hover) .label { color: var(--chint-color-text-link); }
+  :host([data-chint-control="none"]:not([disabled]):not([selected]):hover) .row { --_bg: var(--chint-color-bg-subtle); }
+}
+
+/* Selected (None): fondo de marca suave; la etiqueta pasa a role/body-sm-strong (en el JS). */
+:host([data-chint-control="none"][selected]) .row { --_bg: var(--chint-color-bg-brand-subtle); }
+
+/* Disabled: opción sin resultados. */
+:host([disabled]) .label,
+:host([disabled]) .count { color: var(--chint-color-text-disabled); }

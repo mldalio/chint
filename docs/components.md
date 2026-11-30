@@ -18,6 +18,7 @@
 | tab | [`520:124`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=520-124) | [`doc/tab · 1369:3947`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3947) | [`<chint-tab>`](../src/components/tab/README.md) | Construido · 2026-11-30 |
 | tab/list | [`1178:15242`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1178-15242) | [`doc/tab-list · 1369:4008`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-4008) | [`<chint-tab-list>`](../src/components/tab-list/README.md) | Construido · 2026-11-30 |
 | tooltip | [`520:119`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=520-119) | [`doc/tooltip · 1369:4075`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-4075) | [`<chint-tooltip>`](../src/components/tooltip/README.md) | Construido · 2026-11-30 |
+| filter/option | [`1174:3436`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3436) | [`doc/filter-option · 1376:3916`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1376-3916) | [`<chint-filter-option>`](../src/components/filter-option/README.md) | Construido · 2026-11-30 |
 
 ## button
 
@@ -79,3 +80,7 @@
 ## tooltip
 
 > Tooltip de especificaciones. Position=Top: desktop (hover/foco sobre icon/info). Position=Bottom: mobile/tablet (tap), se cierra al tocar fuera. Máx. 280 px, la flecha apunta al centro del ícono (offset 19 px).
+
+## filter/option
+
+> Fila de opción de un filtro: control (checkbox, radio o ninguno), ícono opcional, etiqueta y cantidad de resultados. Checkbox = selección múltiple; Radio = selección única; None = lista de selección única resaltada (ej. sidebar del Blog). Selected tilda el control; Disabled = opción sin resultados.

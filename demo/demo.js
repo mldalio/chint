@@ -69,6 +69,7 @@ const form = document.querySelector('#demo-form');
 const out = document.querySelector('#demo-form-out');
 const showForm = () => { out.textContent = 'FormData: ' + ([...new FormData(form)].map(([k, v]) => `${k}=${v}`).join(' · ') || '(vacío)'); };
 form.addEventListener('change', showForm);
+document.querySelector('.demo-filter-grid').addEventListener('change', showForm);
 form.addEventListener('submit', (e) => { e.preventDefault(); showForm(); });
 document.querySelector('#demo-submit').addEventListener('click', () => form.requestSubmit());
 document.querySelector('#demo-reset').addEventListener('click', () => { form.reset(); showForm(); });

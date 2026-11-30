@@ -88,3 +88,10 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - `elevation/overlay` tiene descripción. `role/label-lg-strong` toma el peso de `type/label-lg/weight-strong`.
 - En chip/filter, tooltip, pagination/item y tab se enlazaron a semánticos los valores sueltos o en primitivos que tenían un semántico de igual valor en todos los modos (gap, padding, radio, borde de 1 px, colores). Sin cambios visuales.
 - Quedan sin tocar, porque requieren crear tokens o decidir un valor: padding de 14 y gap de 6, opacidades, borde de 1,5 px y anillo de 5 px, anillos de foco de 2 px, ancho máximo de 280 del tooltip, brand/100 y los grises del chip Disabled, gap de 32 de tab/list (el semántico más cercano cambia en Mobile) y la familia tipográfica (Futura BT no está disponible en el entorno de Figma del MCP).
+
+## 2026-11-30 · filter/option
+
+- La fila entera es el control de formulario (`ChintFormControl`): rol checkbox con Control=Checkbox y rol radio con Radio y None (None es selección única según la descripción de Figma). El checkbox o radio visible es un `<chint-control-*>` inerte dentro del Shadow DOM: se reutiliza su dibujo sin duplicar foco ni valor.
+- State=Selected se escribe `selected` (como en Figma); en JS también responde a `.checked`, como un control nativo.
+- `ChintFormControl` refleja `aria-disabled` en el host además de ElementInternals: axe no lee ElementInternals y marcaba el contraste del texto deshabilitado, que WCAG exime. Aplica también a checkbox y radio.
+- En Figma se enlazaron a semánticos los primitivos de filter/option (gap `space/8` → `space/gap/sm`; padding 0, 8 y 12 → `space/padding/none`, `sm`, `sm-md`). `space/5` queda: no tiene semántico.

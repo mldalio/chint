@@ -52,6 +52,10 @@ export class ChintFormControl extends ChintElement {
     const { checked, disabled } = this;
     this.internals.ariaChecked = String(checked);
     this.internals.ariaDisabled = String(disabled);
+    // También en el host: algunas herramientas (axe) no leen ElementInternals y medirían el contraste
+    // del texto deshabilitado, que WCAG exime.
+    if (disabled) this.setAttribute('aria-disabled', 'true');
+    else this.removeAttribute('aria-disabled');
     this.internals.setFormValue(checked ? this.value : null);
     this.updateTabIndex();
     this.syncState?.();

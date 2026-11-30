@@ -34,6 +34,4 @@ Figma: [chip/filter · 453:117](https://www.figma.com/design/nXF3np2alZS19qd64wv
 
 - Selected hover y Disabled usan colores en hex sin semántico (#DCE6FD, #FAFAFA, #B8B8B8): se usaron los semánticos más cercanos. El resto quedó enlazado en Figma (2026-11-30).
 - El borde de Hover está enlazado al primitivo `neutral/700`; se usa `color/icon/default` (mismo valor).
-- Selected hover (#DCE6FD = brand/100) no tiene semántico: se usa `bg/highlight`.
 - Size sm y md son iguales en Figma.
-- El radio (999) no está enlazado a `radius/full`.

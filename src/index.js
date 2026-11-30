@@ -18,3 +18,4 @@ import './components/pagination-item/pagination-item.js';
 import './components/tab/tab.js';
 import './components/tab-list/tab-list.js';
 import './components/tooltip/tooltip.js';
+import './components/filter-option/filter-option.js';
