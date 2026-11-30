@@ -515,7 +515,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - filter/option: padding vertical en el primitivo `space/5`; None con padding de 8 y alto fijo de 34 (el texto no entra). filter/group: gap entre opciones en el primitivo `space/6`.
 - filter/drawer: título en negro puro sin variable; ancho de 400 en Tablet sin token (se usa `layout/measure`); overlay sin scrim.
 - field/dropdown: gap de 6 sin token; sin Hover, Focus ni Disabled del control. dropdown/option: Focus de 2 px pegado.
-- variant/option: Unavailable se puede elegir y su texto (`color/text/disabled` sobre `color/bg/subtle`) da 1,86:1; Selected con borde de 1 px en la variante y 2 px en la descripción; ancho mínimo de 72 sin token. variant/table-row: columna del código de 220 sin token; sin variante Mobile.
+- variant/option: ancho mínimo de 72 sin token. variant/table-row: columna del código de 220 sin token; sin variante Mobile.
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
 - Token de scrim para overlays.
