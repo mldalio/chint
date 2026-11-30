@@ -10,7 +10,6 @@
   padding: var(--chint-space-padding-sm);
   background: var(--chint-color-bg-page);
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
-  /* Figma enlaza el primitivo radius/16; radius/lg vale lo mismo. */
   border-radius: var(--chint-radius-lg);
   box-shadow: var(--chint-elevation-overlay);
 }
