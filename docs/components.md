@@ -203,7 +203,7 @@
 > Solo se muestra si el grupo tiene más de 3 productos (ver product/related-group).
 > Texto: "Ver los/las [total] [productos del grupo]", con el mismo número que el contador del encabezado (ej.: "Ver las 6 bobinas").
 
-- Props: Text. En código: contenido, `open` (`aria-expanded`) y evento `toggle`.
+- Props: Text. En código: contenido, `open` (`aria-expanded`; abierto muestra «Ver menos ↑», slot `open-label`) y evento `toggle`.
 
 ## product/group-header
 

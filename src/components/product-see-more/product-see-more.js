@@ -17,10 +17,17 @@ export class ChintProductSeeMore extends ChintElement {
     b.className = 'button';
     b.setAttribute('part', 'button');
     // El estilo de texto va en un span: all: unset del botón pisaría la clase role-*.
-    const text = document.createElement('span');
+    const text = (this._closed = document.createElement('span'));
     text.className = 'role-body-strong';
     text.append(document.createElement('slot'));
-    b.append(text);
+    // Abierto: «Ver menos ↑» (descripción de Figma); se puede cambiar con slot="open-label".
+    const less = (this._opened = document.createElement('span'));
+    less.className = 'role-body-strong';
+    const lessSlot = document.createElement('slot');
+    lessSlot.name = 'open-label';
+    lessSlot.textContent = 'Ver menos ↑';
+    less.append(lessSlot);
+    b.append(text, less);
     b.addEventListener('click', () => {
       this.open = !this.open;
       this.dispatchEvent(new CustomEvent('toggle', { bubbles: true, detail: { open: this.open } }));
@@ -33,6 +40,8 @@ export class ChintProductSeeMore extends ChintElement {
 
   update() {
     this.trigger.setAttribute('aria-expanded', String(this.open));
+    this._closed.hidden = this.open;
+    this._opened.hidden = !this.open;
   }
 }
 

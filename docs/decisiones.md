@@ -176,3 +176,10 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - `all: unset` en un `<button>` pisa la clase `role-*` si están en el mismo elemento (las dos son de una clase y la hoja del componente va después): el texto va en un `span` con la clase.
 - En Figma se enlazaron `radius/8` → `radius/sm` y `radius/4` → `radius/xs` (mismo valor) en related-row y see-more.
 - Fichas: `doc/product-related-row` (`1425:4751`), `doc/product-see-more` (`1425:4851`) y `doc/product-group-header` (`1425:4914`).
+
+## 2026-11-30 · Cambios de diseño en product/related-row y product/see-more (pedido del equipo)
+
+- related-row en Mobile (menos de 768): con Show button, la fila termina en la flecha en lugar del botón «Ver», que no entraba junto al texto. Está en la descripción del set y en código con `@media (max-width: 767px)`.
+- related-row: la miniatura tiene padding `space/padding/2xs` y la imagen la llena (46 en vez de 45 fijo); placeholder/image pasa de 28 a 24, enlazado a `icon/lg`. Queda sin token la opacidad de 45 % del placeholder.
+- see-more: con el grupo abierto el texto pasa a «Ver menos ↑» (descripción del set; en código slot `open-label`).
+- Al escribir descripciones de componentes por la API de Figma hay que pasar texto plano: la lectura devuelve las comillas y los signos escapados (`&quot;`) y si se reescriben así quedan escapados dos veces.

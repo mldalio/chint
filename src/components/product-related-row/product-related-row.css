@@ -20,7 +20,6 @@
   place-items: center;
   inline-size: var(--_size);
   block-size: var(--_size);
-  /* TODO (diseño): la imagen mide 45 dentro de 52, sin token; se usa space/padding/2xs (3) alrededor. */
   padding: var(--chint-space-padding-2xs);
   box-sizing: border-box;
   overflow: hidden;
@@ -28,11 +27,10 @@
   border-radius: var(--chint-radius-xs);
 }
 ::slotted([slot="image"]) { inline-size: 100%; block-size: 100%; object-fit: contain; }
-/* placeholder/image: icon/brand al 45 %. TODO (diseño): 28 de lado y opacidad de 45 % sin token
-   (se arma con icon/lg + space/padding/xs; opacidad escrita como en button). */
+/* placeholder/image: icon/lg en icon/brand al 45 %. TODO (diseño): opacidad sin token (como en button). */
 .placeholder {
-  inline-size: calc(var(--chint-icon-lg) + var(--chint-space-padding-xs));
-  block-size: calc(var(--chint-icon-lg) + var(--chint-space-padding-xs));
+  inline-size: var(--chint-icon-lg);
+  block-size: var(--chint-icon-lg);
   color: var(--chint-color-icon-brand);
   opacity: 0.45;
 }
@@ -50,9 +48,17 @@
   border-radius: var(--chint-radius-sm);
 }
 
-.action { flex: none; }
-.action[hidden] { display: none; }
-.arrow { color: var(--chint-color-icon-default); }
+/* Final de la fila: botón «Ver» (show-button) o flecha (show-arrow). */
+.action { flex: none; display: none; }
+.arrow { display: none; color: var(--chint-color-icon-default); }
+:host([show-button]) .action { display: inline-flex; }
+:host([show-arrow]) .arrow { display: block; }
+
+/* Mobile: el botón no entra junto al texto; la fila termina en la flecha (descripción de Figma). */
+@media (max-width: 767px) {
+  :host([show-button]) .action { display: none; }
+  :host([show-button]) .arrow { display: block; }
+}
 
 /* Hover: el título toma el color de link (Figma no dibuja Hover de la fila). */
 @media (hover: hover) and (pointer: fine) {

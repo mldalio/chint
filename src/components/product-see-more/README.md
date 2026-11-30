@@ -16,7 +16,7 @@ Figma: [product/see-more · 761:173](https://www.figma.com/design/nXF3np2alZS19q
 | Figma | En código | Valores | Notas |
 | --- | --- | --- | --- |
 | Text | contenido | texto | Lo arma la página con el total del grupo. |
-| — | `open` | booleano | `aria-expanded`. Alterna con el clic. |
+| — | `open` | booleano | `aria-expanded`. Alterna con el clic. Abierto, el texto pasa a «Ver menos ↑» (slot `open-label` para cambiarlo). |
 | — | evento `toggle` | `detail.open` | Para que el grupo muestre u oculte las filas que sobran. |
 
 ## Tokens
@@ -25,4 +25,4 @@ Figma: [product/see-more · 761:173](https://www.figma.com/design/nXF3np2alZS19q
 
 ## Pendientes (TODO)
 
-- El texto con el grupo abierto («Ver menos» u otro) no está definido en Figma.
+- Ninguno.

@@ -14,6 +14,7 @@
   -webkit-tap-highlight-color: transparent;
   overflow-wrap: anywhere;
 }
+[hidden] { display: none !important; }
 .button:focus-visible {
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
