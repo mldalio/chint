@@ -1,0 +1,15 @@
+/* <chint-logo> · Figma: logo (836:217). Solo tokens semánticos.
+   El tamaño sale del ancho y alto propios de cada SVG (lg 131 × 31, md 101 × 24): no hay token de tamaño de logo. */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  line-height: 0;
+}
+
+.logo {
+  display: inline-flex;
+}
+
+.logo svg {
+  display: block;
+}

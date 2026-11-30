@@ -42,6 +42,7 @@
 | stat/item | [`860:309`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=860-309) | [`doc/stat-item · 1441:4961`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1441-4961) | [`<chint-stat-item>`](../src/components/stat-item/README.md) | Construido · 2026-11-30 |
 | section/heading | [`642:16384`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=642-16384) | [`doc/section-heading · 1448:4897`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-4897) | [`<chint-section-heading>`](../src/components/section-heading/README.md) | Construido · 2026-11-30 |
 | faq/item | [`1454:10229`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1454-10229) | [`doc/faq-item · 1448:4994`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-4994) | [`<chint-faq-item>`](../src/components/faq-item/README.md) | Construido · 2026-11-30 |
+| logo | [`836:217`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=836-217) | `TODO` | [`<chint-logo>`](../src/components/logo/README.md) | Construido · 2026-11-30 |
 | document/row | [`1315:23949`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1315-23949) | [`doc/document-row · 1448:5072`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1448-5072) | [`<chint-document-row>`](../src/components/document-row/README.md) | Construido · 2026-11-30 |
 
 ## button
@@ -256,3 +257,9 @@
 > Una sola acción: Descargar, con el ícono download. Layout=Inline para desktop y tablet; Layout=Stacked para mobile (botón Descargar a todo el ancho).
 
 - Props: Title, Meta, Format (Pdf · Other), Layout (Inline · Stacked). En código: contenido, slots `meta` y `action-label` (por defecto «Descargar»), `format` (`pdf` · `other`), `href` y `target`. Layout es media query.
+
+## logo
+
+> Logo CHINT a color. Size lg (131×31) para desktop, md (101×24) para tablet/mobile.
+
+- Props: Size (lg · md). En código: `size` (`lg` · `md`). El set tiene además `Size=Size3` y `Size=Size4` (logo blanco, iguales entre sí) que la descripción no nombra: no se construyen hasta que se definan.

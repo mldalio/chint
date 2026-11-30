@@ -43,3 +43,4 @@ import './components/stat-item/stat-item.js';
 import './components/section-heading/section-heading.js';
 import './components/faq-item/faq-item.js';
 import './components/document-row/document-row.js';
+import './components/logo/logo.js';
