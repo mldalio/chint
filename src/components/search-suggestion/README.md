@@ -1,6 +1,6 @@
 # chint-search-suggestion
 
-Figma: [search/suggestion · 885:479](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=885-479) · Flujo: [Buscador general · 406:1261](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=406-1261)
+Figma: [search/suggestion · 885:479](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=885-479) · Ficha: [doc/search-suggestion](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1531-6557) (página 00 Documentación) · Flujo: [Buscador general · 406:1261](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=406-1261)
 
 > Ítem de resultado del buscador (autocompletado). Comparte reglas de estado con dropdown/option: Hover = fondo gris (color/bg/subtle); Focus = borde azul de 2 px (color/border/focus), para navegación con teclado. No tiene estado Selected: elegir un resultado lleva a la ficha del producto, por eso usa flecha en vez de check. Loading muestra el skeleton mientras llegan resultados. Se usa dentro de search/results.
 > — descripción del componente en Figma
