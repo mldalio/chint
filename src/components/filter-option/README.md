@@ -30,7 +30,7 @@ Figma: [filter/option · 1174:3436](https://www.figma.com/design/nXF3np2alZS19qd
 | State=Disabled | `disabled` | booleano | apagado | Opción sin resultados. Sale del orden de tabulación. |
 | State=Hover | — | — | — | Pseudoclase. |
 | — | `name` · `value` · `form` | texto | `value` = `on` | Form-associated: se envía en un `<form>` como un checkbox o radio nativo y vuelve al estado inicial con `reset()`. |
-| — | `href` | URL | — | Solo con `control="none"`: la fila es un link de navegación (columna de subfamilias de 04 Productos y bottom sheet de subfamilias). No es control de formulario (sin rol radio ni valor); `selected` = página actual (`aria-current="page"`). Dentro de `<chint-filter-group>` las opciones-link forman una lista. |
+| — | `href` | URL | — | Con `control="none"` o `control="radio"`: la fila es un link de navegación (columna de subfamilias de 04 Productos; con Radio, detalle de Familia y Subfamilia del panel de filtros, donde el radio es decoración). No es control de formulario (sin rol radio ni valor); `selected` = página actual (`aria-current="page"`). Dentro de `<chint-filter-group>` las opciones-link forman una lista. |
 
 ## Comportamiento
 

@@ -62,10 +62,17 @@
 /* Navegación: sin caja, con el aire de la caja de los filtros (Figma: 16 arriba y abajo). */
 .aside > chint-filter-group { padding-block: var(--chint-space-padding-md); }
 .filters,
-.drawer-groups,
-.drawer-filters { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
-.filters:empty,
-.drawer-filters:empty { display: none; }
+.drawer-groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
+.filters:empty { display: none; }
+
+/* Panel de filtros de Tablet y Mobile (Figma filter/drawer): Lista de filter/menu-row y Detalle con sus opciones.
+   En el Detalle, la barra suma Volver (button/icon Secondary sm) antes del título. */
+.sheet-title { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); }
+.sheet-list,
+.sheet-pane { display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); }
+.sheet-list[hidden],
+.sheet-detail[hidden],
+.sheet-back[hidden] { display: none; }
 
 .main { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); min-inline-size: 0; }
 

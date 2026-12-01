@@ -1,0 +1,55 @@
+/* <chint-filter-menu-row> · Figma: filter/menu-row (1578:5059). Solo tokens semánticos.
+   Misma medida que menu/family Mobile: padding space/padding/md · sm-md, gap space/gap/sm-md, radius/lg (56 de alto). */
+:host {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.button {
+  /* reset */
+  appearance: none;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  text-align: start;
+  box-sizing: border-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm-md);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding-block: var(--chint-space-padding-md);
+  padding-inline: var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-lg);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+}
+.button:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.label { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
+/* Value: role/body en color/text/secondary; una línea de hasta media fila, con «…» si no entra.
+   Conserva su ancho: si el nombre es largo, corta línea el nombre. */
+.value {
+  flex: 0 0 auto;
+  min-inline-size: 0;
+  max-inline-size: 50%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--chint-color-text-secondary);
+}
+.value[hidden] { display: none; }
+.chevron { flex: none; color: var(--chint-color-icon-default); }
+
+/* State=Pressed */
+.button:active {
+  background: var(--chint-color-bg-brand-subtle);
+  color: var(--chint-color-text-brand);
+}
+.button:active .chevron { color: var(--chint-color-icon-brand); }

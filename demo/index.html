@@ -212,7 +212,7 @@
   </section>
 
   <section class="demo-section" aria-labelledby="demo-filter-panel">
-    <h2 id="demo-filter-panel" class="role-heading-3">filter/panel-header · filter/panel · filter/drawer</h2>
+    <h2 id="demo-filter-panel" class="role-heading-3">filter/panel-header · filter/panel · filter/drawer · filter/menu-row</h2>
     <p class="role-body-sm demo-muted">Figma 1174:3471 · 1294:12682 · 1295:4108. «Limpiar filtros» destilda todo el panel (chint:clear). El drawer es un &lt;dialog&gt; modal con scrim: bottom sheet en Mobile (grupos type=box), panel lateral desde 768.</p>
     <div class="demo-panel-grid">
       <form class="demo-panel-col" id="demo-panel-form">
@@ -277,22 +277,19 @@
         <span slot="clear-label">Borrar filtros</span>
         <span slot="apply-label">Ver 36 resultados</span>
       </chint-filter-drawer>
-      <chint-button type="tertiary" size="md" id="demo-subs-open">Ver subfamilias (bottom sheet de navegación, sin pie)</chint-button>
-      <chint-filter-drawer id="demo-subs">
-        <span slot="title">Subfamilias</span>
-        <div slot="groups" role="list" class="demo-nav-list">
-          <chint-filter-option role="listitem" control="none" show-count href="#sub-disyuntor">Disyuntor <span slot="count">12</span></chint-filter-option>
-          <chint-filter-option role="listitem" control="none" show-count href="#sub-t-rmicas">Térmicas <span slot="count">19</span></chint-filter-option>
-          <chint-filter-option role="listitem" control="none" show-count href="#sub-afdd">AFDD <span slot="count">5</span></chint-filter-option>
-          <chint-filter-option role="listitem" control="none" show-count href="#sub-descargador">Descargador <span slot="count">8</span></chint-filter-option>
-          <chint-filter-option role="listitem" control="none" show-count href="#sub-contactor">Contactor <span slot="count">10</span></chint-filter-option>
-          <chint-filter-option role="listitem" control="none" show-count href="#sub-telerruptor">Telerruptor <span slot="count">10</span></chint-filter-option>
-          <chint-filter-option role="listitem" control="none" show-count href="#sub-protector">Protector <span slot="count">7</span></chint-filter-option>
-          <chint-filter-option role="listitem" control="none" show-count href="#sub-seccionador">Seccionador <span slot="count">2</span></chint-filter-option>
-          <chint-filter-option role="listitem" control="none" show-count href="#sub-conmutadora">Conmutadora <span slot="count">2</span></chint-filter-option>
-          <chint-filter-option role="listitem" control="none" show-count href="#sub-accesorios-riel-din">Accesorios Riel DIN <span slot="count">35</span></chint-filter-option>
-        </div>
-      </chint-filter-drawer>
+      <h3 class="role-body-lg-strong">filter/menu-row (Lista del panel en Tablet y Mobile)</h3>
+      <div class="demo-nav-list" style="max-inline-size: var(--chint-layout-measure)">
+        <chint-filter-menu-row show-value>Familia<span slot="value">Riel DIN</span></chint-filter-menu-row>
+        <chint-filter-menu-row>Subfamilia<span slot="value"></span></chint-filter-menu-row>
+        <chint-filter-menu-row show-value>Tipo de protección<span slot="value">CLASE A - CORRIENTE ALTERNA Y CORRIENTE CONTINUA PULSANTE, CLASE A-S - SELECTIVO</span></chint-filter-menu-row>
+        <chint-filter-menu-row show-value>Rango de tensión de arranque con un nombre de filtro muy largo<span slot="value">2P, 4P</span></chint-filter-menu-row>
+      </div>
+      <h3 class="role-body-lg-strong">filter/option Radio con href (Detalle de Familia y Subfamilia)</h3>
+      <div class="demo-nav-list" role="list" style="max-inline-size: var(--chint-layout-measure)">
+        <chint-filter-option role="listitem" control="radio" show-count href="#sub-termicas">Térmicas 6 kA <span slot="count">42</span></chint-filter-option>
+        <chint-filter-option role="listitem" control="radio" show-count selected href="#sub-disyuntor">Disyuntor <span slot="count">43</span></chint-filter-option>
+        <chint-filter-option role="listitem" control="radio" show-count href="#sub-afdd">AFDD <span slot="count">5</span></chint-filter-option>
+      </div>
     </form>
   </section>
 

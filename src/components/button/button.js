@@ -24,7 +24,7 @@ export class ChintButton extends ChintElement {
     this._left.className = 'icon-wrap';
     this._right = document.createElement('span');
     this._right.className = 'icon-wrap';
-    // Counter (Figma «Show counter» + «Counter», solo en Size=sm): cantidad junto al ícono, p. ej. filtros aplicados.
+    // Counter (Figma «Show counter» + «Counter», en Size=sm y md): cantidad junto al ícono, p. ej. filtros aplicados.
     this._counter = document.createElement('span');
     this._counter.className = 'counter role-label-strong';
     this._counter.append(Object.assign(document.createElement('slot'), { name: 'counter' }));
@@ -49,7 +49,7 @@ export class ChintButton extends ChintElement {
     this._setIcon(this._left, this.hasAttribute('show-left-icon'), this.getAttribute('left-icon') || 'funnel', iconSize);
     this._setIcon(this._right, this.hasAttribute('show-right-icon'), this.getAttribute('right-icon') || 'arrow-right', iconSize);
     // El contador existe solo en Size=sm (Figma); en md y lg no se muestra.
-    this._counter.hidden = !(this.hasAttribute('show-counter') && size === 'sm');
+    this._counter.hidden = !(this.hasAttribute('show-counter') && (size === 'sm' || size === 'md'));
     this._syncText();
   }
 

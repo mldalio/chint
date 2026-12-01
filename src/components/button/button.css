@@ -59,7 +59,7 @@
 .icon-wrap[hidden],
 .counter[hidden] { display: none; }
 
-/* Counter (Figma «Show counter», Size=sm): pastilla radius/full con role/label-strong.
+/* Counter (Figma «Show counter», Size=sm y md): pastilla radius/full con role/label-strong.
    Secondary: bg/brand + text/on-brand; Primary: bg/page + text/brand.
    TODO (token): Figma usa padding horizontal de 5 y alto/ancho mínimo de 18 sin variable;
    se usa space/padding/xs (4) y el interlineado de role/label (16) + border/strong (2). */

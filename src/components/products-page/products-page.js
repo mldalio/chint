@@ -18,6 +18,8 @@ import '../dropdown-option/dropdown-option.js';
 import '../filter-group/filter-group.js';
 import '../filter-option/filter-option.js';
 import '../filter-drawer/filter-drawer.js';
+import '../filter-menu-row/filter-menu-row.js';
+import '../button-icon/button-icon.js';
 import '../card-product/card-product.js';
 import '../product-related-row/product-related-row.js';
 import '../tag-feature/tag-feature.js';
@@ -38,6 +40,7 @@ const fmt = new Intl.NumberFormat('es-AR');
 // Textos de interfaz: los de Figma (04 Productos).
 const T = {
   filters: 'Filtros',
+  back: 'Volver',
   filtersCount: (n) => `Filtros (${n})`,
   clear: 'Borrar filtros',
   apply: (n) => `Ver ${fmt.format(n)} resultados`,
@@ -238,7 +241,7 @@ export class ChintProductsPage extends ChintElement {
     });
     const toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-search': true, 'show-count': true, 'show-sort': true, 'show-view': true, 'show-filters': L.nav || L.filters.length ? true : null, 'active-view': this._view },
       this._search, this._countText, this._sortField);
-    toolbar.addEventListener('chint:filters', () => this._drawer.show());
+    toolbar.addEventListener('chint:filters', () => { this._showSheetList(); this._drawer.show(); });
     toolbar.addEventListener('chint:clear', () => this._setSelection({}));
     toolbar.addEventListener('chint:view', (e) => {
       this._view = e.detail.view;
@@ -247,14 +250,26 @@ export class ChintProductsPage extends ChintElement {
     });
     this._toolbar = toolbar;
 
-    // Drawer de filtros (Mobile y Tablet): la misma columna que en Desktop, en cajas. Primero la navegación
-    // (Familia · Subfamilia: links al nivel siguiente), después los filtros técnicos. El pie («Borrar filtros» ·
-    // «Ver N resultados») aplica a los filtros: solo se muestra si el nivel tiene filtros.
+    // Drawer de filtros (Mobile y Tablet), como Macroled (Figma filter/drawer y filter/menu-row). Dos pantallas:
+    //   Lista: una fila por nivel (Familia, Subfamilia: con el valor actual) y por filtro técnico (con lo elegido).
+    //   Detalle: Volver + título; Familia y Subfamilia como radios que llevan a ese nivel; filtros como checkboxes.
+    // El pie («Borrar filtros» · «Ver N resultados») aplica a los filtros: solo si el nivel tiene filtros.
     this._drawerApply = el('span', { slot: 'apply-label' });
-    this._drawerFilters = el('div', { class: 'drawer-filters' });
-    const drawerNav = L.nav ? el('chint-filter-group', { type: 'box', open: true }, el('span', { slot: 'title' }, L.nav.title), this._navOptions(L.nav)) : null;
+    this._sheetBack = el('chint-button-icon', { type: 'secondary', size: 'sm', icon: 'chevron-left', 'aria-label': T.back, class: 'sheet-back', hidden: true });
+    this._sheetBack.addEventListener('click', () => this._showSheetList());
+    this._sheetTitle = el('span', {}, T.filters);
+    this._sheetList = el('div', { class: 'sheet-list' });
+    this._sheetDetail = el('div', { class: 'sheet-detail', hidden: true });
+    this._sheetRows = new Map();
+    this._sheetPanes = new Map();
+    for (const h of L.hierarchy) {
+      this._addSheetRow(h.key, h.title, h.value);
+      this._sheetPanes.set(h.key, el('div', { class: 'sheet-pane', role: 'list', 'aria-label': h.title },
+        h.options.map((o) => el('chint-filter-option', { control: 'radio', role: 'listitem', href: o.href, selected: o.selected || null, 'show-count': true }, o.label, el('span', { slot: 'count' }, fmt.format(o.count))))));
+    }
     this._drawer = el('chint-filter-drawer', { 'show-footer': L.filters.length ? true : null },
-      el('span', { slot: 'title' }, T.filters), el('div', { slot: 'groups', class: 'drawer-groups' }, drawerNav, this._drawerFilters),
+      el('span', { slot: 'title', class: 'sheet-title' }, this._sheetBack, this._sheetTitle),
+      el('div', { slot: 'groups', class: 'drawer-groups' }, this._sheetList, this._sheetDetail),
       el('span', { slot: 'clear-label' }, T.clear), this._drawerApply);
     this._drawer.addEventListener('chint:clear', () => this._setSelection({}));
 
@@ -281,6 +296,39 @@ export class ChintProductsPage extends ChintElement {
     );
     this._renderFilters();
     this._renderResults();
+  }
+
+  // ---------- Panel de filtros de Tablet y Mobile (Lista y Detalle) ----------
+
+  _addSheetRow(key, label, value) {
+    const valueEl = el('span', { slot: 'value' }, value ?? '');
+    const row = el('chint-filter-menu-row', { 'show-value': value ? true : null, 'data-key': key }, label, valueEl);
+    row.addEventListener('click', () => this._showSheetDetail(key, label));
+    this._sheetList.append(row);
+    this._sheetRows.set(key, { row, valueEl });
+  }
+
+  _showSheetList() {
+    if (!this._sheetList) return;
+    const from = this._sheetKey;
+    this._sheetKey = null;
+    this._sheetDetail.hidden = true;
+    this._sheetList.hidden = false;
+    this._sheetBack.hidden = true;
+    this._sheetTitle.textContent = T.filters;
+    // Volver deja el foco en la fila que se había abierto.
+    if (from) this._sheetRows.get(from)?.row.focus();
+  }
+
+  _showSheetDetail(key, label) {
+    this._sheetKey = key;
+    this._sheetDetail.replaceChildren(this._sheetPanes.get(key));
+    this._sheetList.hidden = true;
+    this._sheetDetail.hidden = false;
+    this._sheetBack.hidden = false;
+    this._sheetTitle.textContent = label;
+    this._sheetDetail.firstElementChild?.firstElementChild?.scrollIntoView({ block: 'nearest' });
+    this._sheetBack.focus();
   }
 
   _navOptions(nav) {
@@ -310,7 +358,16 @@ export class ChintProductsPage extends ChintElement {
       }));
     };
     build(this._asideFilters, false);
-    build(this._drawerFilters, true);
+    // Panel de Tablet y Mobile: una fila por filtro en la Lista y sus opciones (checkbox) en el Detalle.
+    for (const g of groups) {
+      if (!this._sheetRows.has(g.key)) this._addSheetRow(g.key, g.label, null);
+      this._sheetPanes.set(g.key, el('div', { class: 'sheet-pane', role: 'group', 'aria-label': g.label }, g.options.map((o) => {
+        const opt = el('chint-filter-option', { name: `drawer-${g.key}`, value: o.value, 'show-count': true }, o.value, el('span', { slot: 'count' }, ''));
+        opt.addEventListener('change', () => this._toggle(g.key, o.value, opt.checked));
+        this._options.push({ key: g.key, value: o.value, el: opt });
+        return opt;
+      })));
+    }
     this._syncFilters();
   }
 
@@ -353,6 +410,14 @@ export class ChintProductsPage extends ChintElement {
       return chip;
     }));
     this._toolbar.toggleAttribute('show-applied', applied.length > 0);
+    // Filas del panel: lo elegido en cada filtro.
+    for (const f of this._listing.filters) {
+      const r = this._sheetRows?.get(f.key);
+      if (!r) continue;
+      const values = this._selection[f.key] ?? [];
+      r.valueEl.textContent = values.join(', ');
+      r.row.toggleAttribute('show-value', values.length > 0);
+    }
     // Botón Filtros (Tablet y Mobile): con filtros aplicados, ícono + contador (Figma).
     if (applied.length) this._toolbar.setAttribute('filters-count', applied.length);
     else this._toolbar.removeAttribute('filters-count');

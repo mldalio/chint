@@ -212,6 +212,15 @@
 - Props: Title. Instancias: Close (button/icon md Tertiary, `x`), Panel (filter/panel sin header), Clear (button Secondary lg «Limpiar») y Apply (button Primary lg «Ver 36 resultados»). En código: `<dialog>` modal; slots `title`, `groups`, `clear-label` y `apply-label`; `open`, `show()`, `close()`; eventos `chint:clear`, `chint:apply` y `toggle`.
 
 - 2026-12-01: Mobile pasa a bottom sheet con handle y scrim; grupos Type=Box; pie con «Borrar filtros» (Tertiary) y Primary md.
+- 2026-12-01 (segunda versión): dos pantallas, Lista (filter/menu-row) y Detalle (Volver + título); descripción actualizada en Figma.
+
+## filter/menu-row
+
+> Fila del panel de filtros en Tablet y Mobile (filter/drawer), como en Macroled. Pantalla Lista: una fila por nivel del catálogo (Familia, Subfamilia) y por filtro técnico; Label = nombre del filtro (role/body-strong), Value = lo elegido (role/body en color/text/secondary; Show value apagado si no hay nada elegido) y chevron-right. Al tocarla se abre la pantalla Detalle del mismo panel: barra con Volver (button/icon Secondary sm, chevron-left) y el título, y las opciones: filter/option Radio para Familia y Subfamilia (elegir lleva a ese nivel) y filter/option Checkbox para los filtros técnicos (se aplican con «Ver N resultados»). State: Default y Pressed (tap). Misma medida y tokens que menu/family Mobile (56 de alto, radius/lg).
+
+- Props: Label, Value, Show value, State (Default · Pressed). En código: contenido, slot `value`, `show-value`; Pressed es `:active`. Es un `<button>`.
+- 2026-12-01: nuevo (pedido del equipo: panel de filtros de 04 Productos como Macroled). Se basa en menu/family Mobile. filter/option acepta `href` también con Control=Radio (radio decorativo, para Familia y Subfamilia). button suma Show counter en Size=md (Filtros de 48 en results/toolbar).
+
 ## dropdown/option
 
 > Opción del desplegable (select). Reglas de estado compartidas con search/suggestion: Hover = fondo gris (color/bg/subtle); Focus = borde azul de 2 px (color/border/focus); Selected = fondo celeste (color/bg/brand-subtle) + texto azul en negrita + check. El celeste se reserva solo para el valor elegido. Se usa dentro de dropdown/menu.

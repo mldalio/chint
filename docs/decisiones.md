@@ -417,10 +417,22 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Mismo comportamiento que en una familia: conteos, opciones en 0 deshabilitadas, chips, URL (`?polos=2P`) y bottom sheet de filtros en Tablet y Mobile.
 - Cuando la base tenga las columnas normalizadas, la lista puede pasar a armarse sola desde los datos.
 
-## 2026-12-01 · Navegación dentro de Filtros (Tablet y Mobile)
+## 2026-12-01 · Navegación dentro de Filtros (Tablet y Mobile) (reemplazada: ver «Panel de filtros como Macroled»)
 
 - Pedido del equipo: «Ver familias / Ver subfamilias» deja de ser un botón aparte junto al título. La navegación va dentro del panel de Filtros.
 - Diseño elegido: **una sola columna, sin pestañas.** El bottom sheet repite la columna de Desktop: el grupo Familia o Subfamilia (links al nivel siguiente) primero, los filtros técnicos debajo, en cajas, en un solo desplazamiento. Motivos: lo mismo se ve y se comporta igual en todas las medidas; con pestañas, los filtros quedan escondidos detrás de una que no se ve; y el pie «Ver N resultados» aplica a los filtros, no a los links.
 - El pie («Borrar filtros» · «Ver N resultados») solo aparece si el nivel tiene filtros (en Productos, el panel tiene solo Familia).
 - results/toolbar, variante Mobile: Filtros · «Ordenar por» (ocupa lo que queda) · vista (Tablet) en una fila; los chips debajo. Filtros se muestra en todo nivel con navegación o filtros.
 - Figma: results/toolbar (`1558:9689`, variante Mobile y descripción); en 04 Productos se ocultaron los botones «Ver familias / Ver subfamilias» de Mobile y Tablet, se encendió Show filters en sus barras y los bottom sheets abiertos pasan a «Filtros» con el encabezado del grupo (y Polos en Riel DIN).
+
+## 2026-12-01 · Panel de filtros como Macroled (Tablet y Mobile)
+
+- Pedido del equipo: el panel de Filtros tiene el mismo menú para elegir familia que el listado de Macroled en mobile (macroled.com.ar/productos). Reemplaza la columna repetida de la decisión anterior.
+- **Dos pantallas** en el mismo `<chint-filter-drawer>`:
+  - **Lista:** una `filter/menu-row` por nivel del catálogo (Familia = `Macro_Familia`, Subfamilia = `Familia`) con el valor actual, y una por filtro técnico con lo elegido.
+  - **Detalle:** al tocar una fila, la barra suma Volver (button/icon Secondary sm, `chevron-left`) y el título pasa a ser el de la fila. Familia y Subfamilia: filter/option Radio que son links (elegir lleva a ese nivel, como en Macroled). Filtros técnicos: filter/option Checkbox; filtran en vivo y «Ver N resultados» cierra.
+- En una familia, la fila Subfamilia permite pasar a otra familia de la misma categoría sin volver por las migas.
+- Componente nuevo `filter/menu-row` (`1578:5059`), basado en menu/family Mobile. `filter/option` acepta `href` con Control=Radio (el radio es decoración; `aria-current` en el actual).
+- **Tamaños:** la fila Filtros · Ordenar por · vista mide 48 en todos sus controles: button suma Show counter en Size=md (Figma y código) y Filtros pasa a md.
+- Desktop no cambia: la columna lateral sigue con la navegación y los filtros.
+- Figma: 04 Productos · Mobile, «2 · Riel DIN — Mobile · Filtros (lista)» y «… (detalle Subfamilia)»; descripción de filter/drawer.

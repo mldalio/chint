@@ -29,10 +29,11 @@ export class ChintResultsToolbar extends ChintElement {
   render() {
     this._search = el('div', { class: 'search' }, slot('search'));
 
-    // Filtros: button Secondary sm con icon/filters y contador (Figma: instancia Filters, Size=sm).
+    // Filtros: button Secondary md (48, a la altura de «Ordenar por» y la vista) con icon/filters y contador
+    // (Figma: instancia Filters, Size=md).
     this._counter = el('span', { slot: 'counter' });
     this._filtersText = el('span', {}, slot('filters-label', 'Filtros'));
-    this._filters = el('chint-button', { type: 'secondary', size: 'sm', 'show-left-icon': true, class: 'filters' }, this._counter, this._filtersText);
+    this._filters = el('chint-button', { type: 'secondary', size: 'md', 'show-left-icon': true, class: 'filters' }, this._counter, this._filtersText);
     this._filters.addEventListener('click', () => this.dispatchEvent(new CustomEvent('chint:filters', { bubbles: true, composed: true })));
 
     // Applied: chips (chip/filter Selected con ×) + «Borrar filtros» (button Tertiary md).

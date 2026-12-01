@@ -53,6 +53,8 @@ const item = (p) => ({
  *   breadcrumbs: Array<{ label: string, href?: string }>,
  *   nav: null | { title: string, options: Array<{ label: string, count: number, href: string }> },
  *   filters: Array<{ key: string, label: string }>,
+ *   hierarchy: Array<{ key: 'category' | 'family', title: string, value: string | null,
+ *     options: Array<{ label: string, count: number, href: string, selected: boolean }> }>,
  *   products: Array<object>,
  * }>} null si el slug no existe.
  */
@@ -60,15 +62,32 @@ export async function getListing({ category = null, family = null } = {}) {
   const { data } = await loadCatalog();
   const all = data.products;
   const crumbs = [{ label: 'Inicio', href: '/' }];
+  const macros = ordered(countBy(all, 'macro'), names.macro);
+  // Jerarquía para el panel de filtros de Tablet y Mobile (filter/menu-row, como Macroled): Familia (Macro_Familia)
+  // y, dentro de una, Subfamilia (Familia). Cada nivel con su valor actual y todas sus opciones.
+  const categoryLevel = (macroCode) => ({
+    key: 'category',
+    title: 'Familia',
+    value: macroCode ? macroName(macroCode) : null,
+    options: macros.map((m) => ({ label: macroName(m.code), count: m.count, href: familyHref(skuToSlug(m.code)), selected: m.code === macroCode })),
+  });
+  const familyLevel = (macroCode, inMacro, famCode) => ({
+    key: 'family',
+    title: 'Subfamilia',
+    value: famCode ? familyName(famCode) : null,
+    options: ordered(countBy(inMacro, 'family'), names.familia).map((f) => ({
+      label: familyName(f.code), count: f.count, href: familyHref(skuToSlug(macroCode), skuToSlug(f.code)), selected: f.code === famCode,
+    })),
+  });
 
   if (!category) {
-    const macros = ordered(countBy(all, 'macro'), names.macro);
     return {
       level: 'all',
       title: 'Productos',
       breadcrumbs: [...crumbs, { label: 'Productos' }],
       nav: { title: 'Familia', options: macros.map((m) => ({ label: macroName(m.code), count: m.count, href: familyHref(skuToSlug(m.code)) })) },
       filters: [],
+      hierarchy: [categoryLevel(null)],
       products: all.map(item),
     };
   }
@@ -89,6 +108,7 @@ export async function getListing({ category = null, family = null } = {}) {
       filters: (categoryFilters[macroCode] ?? [])
         .filter((key) => new Set(inMacro.map((p) => p.specs?.[key]).filter(Boolean)).size > 1)
         .map((key) => ({ key, label: data.labels[key] ?? key })),
+      hierarchy: [categoryLevel(macroCode), familyLevel(macroCode, inMacro, null)],
       products: inMacro.map(item),
     };
   }
@@ -107,6 +127,7 @@ export async function getListing({ category = null, family = null } = {}) {
       ...(info.types ? [{ key: TYPE_FILTER, label: 'Tipo de producto' }] : []),
       ...info.filters.map((key) => ({ key, label: data.labels[key] ?? key })),
     ],
+    hierarchy: [categoryLevel(macroCode), familyLevel(macroCode, inMacro, famCode)],
     products: inFamily.map(item),
   };
 }

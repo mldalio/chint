@@ -3,8 +3,8 @@
 // Control=Checkbox → rol checkbox (selección múltiple); Radio y None → rol radio (selección única
 // dentro del grupo con el mismo name). El checkbox o radio que se ve es <chint-control-*> inerte:
 // solo dibuja; el foco, el teclado y el valor son de la fila.
-// Control=None con href: la fila es un link de navegación (columna de subfamilias de 04 Productos y bottom sheet
-// de subfamilias en Mobile). No es control de formulario: sin rol radio ni valor; selected = página actual.
+// Control=None o Radio con href: la fila es un link de navegación (columna de subfamilias de 04 Productos; detalle
+// de Familia y Subfamilia en filter/drawer, con el radio como decoración). Sin rol radio ni valor; selected = página actual.
 import { ChintFormControl } from '../../base/form-control.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import '../control-checkbox/control-checkbox.js';
@@ -61,7 +61,9 @@ export class ChintFilterOption extends ChintFormControl {
 
   update(name) {
     const control = this.control;
-    const href = control === 'none' ? this.getAttribute('href') : null;
+    // href: Control=None o Radio (el radio se dibuja como decoración; p. ej. Familia y Subfamilia en el detalle
+    // de filter/drawer, donde elegir lleva a ese nivel).
+    const href = control !== 'checkbox' ? this.getAttribute('href') : null;
     this.passive = Boolean(href);
     this.internals.role = href ? null : this.single ? 'radio' : 'checkbox';
     this._syncLink(href);
