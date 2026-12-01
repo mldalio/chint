@@ -3,7 +3,7 @@
 // Arriba de todo, en su propia fila, la cantidad (slot count).
 // Desktop (≥ 1024): buscador (slot search, todo el ancho que queda) · «Ordenar por» (slot sort) · vista; debajo, solo
 // con filtros aplicados, los chips (slot applied) y «Borrar filtros».
-// Mobile (< 1024, variante Mobile también en Tablet): buscador; Filtros + chips; orden a todo el ancho (+ vista en Tablet).
+// Mobile (< 1024, variante Mobile también en Tablet): buscador; Filtros · orden (lo que queda) · vista en Tablet; chips.
 // Breakpoint de Figma = media query. Las áreas de la grilla se arman según lo visible, así no quedan filas vacías.
 import { ChintElement } from '../../base/chint-element.js';
 import '../button/button.js';
@@ -39,7 +39,7 @@ export class ChintResultsToolbar extends ChintElement {
     this._clear = el('chint-button', { type: 'tertiary', class: 'clear' }, slot('clear-label', 'Borrar filtros'));
     this._clear.addEventListener('click', () => this.dispatchEvent(new CustomEvent('chint:clear', { bubbles: true, composed: true })));
     this._applied = el('div', { class: 'applied' }, el('div', { class: 'chips' }, slot('applied')), this._clear);
-    this._first = el('div', { class: 'first' }, this._filters, this._applied);
+    this._first = el('div', { class: 'first' }, this._applied);
 
     // Count: role/body en color/text/secondary. Se anuncia al cambiar (filtrar, buscar).
     this._count = el('p', { class: 'count role-body', 'aria-live': 'polite' }, slot('count'));
@@ -70,7 +70,7 @@ export class ChintResultsToolbar extends ChintElement {
     this._compact.addEventListener('change', relayout);
     this._mobile.addEventListener('change', relayout);
 
-    this._toolbar = el('div', { class: 'toolbar', part: 'toolbar' }, this._search, this._first, this._count, this._sort, this._view);
+    this._toolbar = el('div', { class: 'toolbar', part: 'toolbar' }, this._search, this._filters, this._first, this._count, this._sort, this._view);
     this.shadowRoot.append(this._toolbar);
   }
 
@@ -100,7 +100,8 @@ export class ChintResultsToolbar extends ChintElement {
     const view = !this._view.hidden && !this._mobile.matches;
     const search = !this._search.hidden;
     // En Desktop, Filtros no se muestra (los filtros están en la columna lateral).
-    const first = !this._applied.hidden || (compact && !this._filters.hidden);
+    const filters = compact && !this._filters.hidden;
+    const first = !this._applied.hidden;
     this._first.hidden = !first;
     this._toolbar.toggleAttribute('data-compact', compact);
     const count = !this._count.hidden;
@@ -110,12 +111,12 @@ export class ChintResultsToolbar extends ChintElement {
     let rows;
     let cols;
     if (compact) {
-      // Cantidad; buscador; Filtros + chips; orden a todo el ancho (+ vista en Tablet).
-      cols = view ? 2 : 1;
+      // Cantidad; buscador; Filtros · orden (ocupa lo que queda) · vista en Tablet, en una fila; chips.
+      const controls = [filters && 'filters', sort ? 'sort' : '.', view && 'view'].filter(Boolean);
+      cols = controls.length;
       const full = (a) => row(...Array(cols).fill(a));
-      const bottom = sort || view ? row(...(sort ? ['sort'] : ['.']), ...(view ? ['view'] : [])) : null;
-      rows = [count && full('count'), search && full('search'), first && full('first'), bottom];
-      this._toolbar.style.gridTemplateColumns = view ? 'minmax(0, 1fr) auto' : 'minmax(0, 1fr)';
+      rows = [count && full('count'), search && full('search'), (filters || sort || view) && row(...controls), first && full('first')];
+      this._toolbar.style.gridTemplateColumns = controls.map((a) => (a === 'sort' || a === '.' ? 'minmax(0, 1fr)' : 'auto')).join(' ');
     } else {
       // Cantidad; buscador (todo el ancho que queda) · orden · vista; chips.
       const main = [search ? 'search' : '.', sort && 'sort', view && 'view'].filter(Boolean);

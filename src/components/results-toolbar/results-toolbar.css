@@ -9,6 +9,7 @@
   gap: var(--chint-space-gap-md) var(--chint-space-gap-sm);
 }
 .search { grid-area: search; min-inline-size: 0; }
+.filters { grid-area: filters; }
 .first { grid-area: first; display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
 .count { grid-area: count; }
 .sort { grid-area: sort; }
@@ -32,7 +33,7 @@
 .toolbar:not([data-compact]) .filters { display: none; }
 /* «Borrar filtros» va en el pie del panel de filtros en Tablet y Mobile. */
 .toolbar[data-compact] .clear { display: none; }
-/* Variante Mobile (Tablet y Mobile): el orden ocupa su fila (Figma: Sort FILL). */
+/* Variante Mobile (Tablet y Mobile): el orden ocupa lo que queda de la fila de controles (Figma: Sort FILL). */
 .toolbar[data-compact] .sort { inline-size: auto; }
 
 @media (max-width: 767px) {
