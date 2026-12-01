@@ -450,6 +450,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-carousel-arrow>` | `direction` (previous · next) | 44 × 44, `bg/brand-subtle`, ícono `icon/md`. aria-label «Anterior» / «Siguiente» |
 | `<chint-pagination-item>` | `type` (prev · next · page · ellipsis), `current`, `show-label`, `disabled`, `href` | Alto 40, `radius/xs`, `role/body-strong`; Current `bg/brand` |
 | `<chint-pagination>` | `current`, `total`, `href-template`, `nav-label` (o ítems hijos) | `<nav>` con pagination/item, gap `space/gap/sm`; primera, última y vecinas de la actual con «…». Prev/Next sin texto en Mobile. Evento `chint:page` |
+| `<chint-search-bar>` | `layout` (horizontal · compact), `placeholder`, `value`, `name`, `clear-label` | `<form role="search">` + `<input type="search">`. Alto 64, `radius/lg`, `elevation/card`; borde `border/subtle` → `border/default` con texto → `border/focus` con foco (Compact Typing 2 px). Limpiar: button/icon Tertiary sm. Eventos `input` y `chint:search-submit` |
 | `<chint-tab>` | `size` (sm · md · lg), `active`, `show-count` (slot `count`), `disabled` | Línea inferior `border/brand` de 2 px. Rol tab. Va dentro de `<chint-tab-list>` |
 | `<chint-tab-list>` | slot `tabs` | Rol tablist, flechas, Inicio y Fin; desplazamiento horizontal. Evento `change` |
 | `<chint-tooltip>` | `position` (auto · top · bottom), slot `title` | Burbuja `bg/inverse` en el top layer; disparador `icon/info` (Active relleno) |
@@ -574,6 +575,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - product/spec-row y product/spec-group: padding vertical de 14 y gap de 10 sin token. product/table-header: confirmar si sigue haciendo falta (spec-group tiene su propio encabezado).
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled.
+- search/bar: la descripción pide botón Buscar en Horizontal, texto regular y limpiar lg en Compact; las variantes no (se construyó como las variantes). Show scope sin comportamiento definido. Grosor de borde sin variable.
 - card/product: gap entre pills en el primitivo `space/4`; alto de imagen de 160 (1 column) y 140 (2 columns) sin token; la descripción dice que Mobile va sin borde ni radio pero la variante 1 column los tiene.
 - product/related-group: padding y gap de las filas en el primitivo `space/8`.
 - section/related-products y product/summary: paddings verticales sin variable enlazada en Figma (las variantes no tienen modo propio; valores fijos 48 · 32 · 24 que coinciden con `space/section/padding-*`) y gap de 32 fijo sin variable.
@@ -609,7 +611,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | pagination/item · pagination | `1119:3502` · `1119:3503` | 2 · Navegación | Type (Prev · Next · Page · Ellipsis), State (Default · Hover · Focus · Disabled · Current), Number, Show label · **construidos** (`<chint-pagination-item>`, `<chint-pagination>`) |
 | button | `414:908` | 3 · Acciones | Type (Primary · Secondary · Tertiary), Tone (Default · On dark), Size (sm · md · lg), State (Default · Hover · Pressed · Focus · Disabled), Label, Show text, Show left icon, Left icon, Show right icon, Right icon · **construido** (`<chint-button>`) |
 | button/icon | `841:333` | 3 · Acciones | Size (sm · md · lg), Type (Primary · Secondary · Tertiary), State (Default · Hover · Focus · Pressed · Disabled), Icon (swap) · **construido** (`<chint-button-icon>`) |
-| search/bar · search/suggestion · search · search/results · search/results-heading | `812:3133` · `885:479` · `904:26954` · `1108:3345` · `1178:15256` | 3 · Acciones | |
+| search/bar · search/suggestion · search · search/results · search/results-heading | `812:3133` · `885:479` · `904:26954` · `1108:3345` · `1178:15256` | 3 · Acciones | search/bar: Layout (Horizontal · Compact), State (Empty · Focus · Filled · Typing), Placeholder, Value, Show scope, Scope · search/bar **construido** (`<chint-search-bar>`). Flujo: Buscador general `406:1261` |
 | field/dropdown · dropdown/option · dropdown/menu | `1154:3601` · `1083:3365` · `1083:3366` | 4 · Controles y formularios | field/dropdown: Label, Show Label, Label inside, State (Closed · Open) · dropdown/option: Label, State (Default · Hover · Pressed · Focus · Selected · Disabled · Unavailable) · dropdown/menu: slot Options · **construidos** (`<chint-field-dropdown>`, `<chint-dropdown-option>`, `<chint-dropdown-menu>`) |
 | chip/filter | `453:117` | 4 · Controles y formularios | Size (md · sm), State (Default · Hover · Pressed · Focus · Selected · Selected hover · Disabled), Label, Count, Show count, Show close · **construido** (`<chint-chip-filter>`) |
 | control/view-switcher | `446:2644` | 4 · Controles y formularios | Active view (List · Grid) · **construido** (`<chint-control-view-switcher>`) |

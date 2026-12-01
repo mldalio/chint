@@ -1,0 +1,86 @@
+/* <chint-search-bar> · Figma: search/bar (812:3133). Solo tokens semánticos.
+   Alto 64: padding space/padding/sm + campo de 48 (padding space/padding/sm-md + interlineado 24). */
+:host { display: block; }
+
+.bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  background: var(--chint-color-bg-page);
+  border-radius: var(--chint-radius-lg);
+  /* Borde interior (stroke INSIDE en Figma) + elevation/card. El grosor cambia sin mover el contenido. */
+  box-shadow: inset 0 0 0 var(--_bw, var(--chint-border-default)) var(--_bc, var(--chint-color-border-subtle)), var(--chint-elevation-card);
+  padding-block: var(--chint-space-padding-sm);
+  padding-inline: var(--chint-space-padding-none) var(--chint-space-padding-sm);
+  overflow: hidden;
+}
+
+/* Empty → Filled: el borde pasa de subtle a default. Focus y Typing: color/border/focus. */
+.bar[data-filled] { --_bc: var(--chint-color-border-default); }
+.bar:focus-within { --_bc: var(--chint-color-border-focus); }
+
+.field {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm-md);
+  padding-inline: var(--chint-space-padding-md);
+  cursor: text;
+}
+
+.search-icon { color: var(--chint-color-icon-muted); }
+
+.input {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--chint-color-text-primary);
+  appearance: none;
+  padding-block: var(--chint-space-padding-sm-md);
+  padding-inline: var(--chint-space-padding-none);
+  text-overflow: ellipsis;
+  /* Horizontal: placeholder role/body; texto escrito role/body-strong. */
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-type-body-weight-strong);
+}
+.input::placeholder {
+  color: var(--chint-color-text-tertiary);
+  font-weight: var(--chint-font-weight-regular);
+  opacity: 1;
+}
+/* El foco se ve en el borde de la barra (variante Focus de Figma), no en el input. */
+.input:focus { outline: none; }
+/* Sin la cruz nativa: el botón de limpiar es el de Figma. */
+.input::-webkit-search-cancel-button,
+.input::-webkit-search-decoration { appearance: none; }
+
+/* ---------- Compact (mobile) ---------- */
+.bar[data-layout="compact"] {
+  /* En Figma el botón de limpiar está dentro del campo, a space/gap/sm-md del texto. */
+  gap: var(--chint-space-gap-sm-md);
+  padding: var(--chint-space-padding-sm);
+  --_bc: var(--chint-color-border-default);
+}
+.bar[data-layout="compact"]:focus-within { --_bc: var(--chint-color-border-focus); }
+/* Typing (con foco y texto): borde de 2 px. */
+.bar[data-layout="compact"][data-filled]:focus-within { --_bw: var(--chint-border-strong); }
+.bar[data-layout="compact"] .field { padding-inline: var(--chint-space-padding-sm-md); }
+/* Con texto, el botón de limpiar va pegado al campo. */
+.bar[data-layout="compact"][data-filled] .field { padding-inline-end: var(--chint-space-padding-none); }
+.bar[data-layout="compact"] .input {
+  /* Compact: placeholder role/label-lg; texto escrito role/body-sm-strong. */
+  font-size: var(--chint-type-body-sm-size);
+  line-height: var(--chint-type-body-sm-leading);
+  font-weight: var(--chint-type-body-sm-weight-strong);
+}
+.bar[data-layout="compact"] .input::placeholder {
+  font-size: var(--chint-type-label-lg-size);
+}
+
+.clear { flex: none; }
