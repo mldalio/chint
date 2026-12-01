@@ -2,7 +2,7 @@
 
 Figma: [variant/option · 1192:3404](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1192-3404) · Ficha: [doc/variant-option](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1410-4512) (página 00 Documentación)
 
-> Opción de un atributo de variante en la ficha (ej. tensión de bobina). Selección única. Selected: borde de marca de 2 px y texto en negrita. Unavailable: la combinación no existe con lo ya elegido; queda visible, apagada y tachada, y al elegirla lleva al producto que tiene ese valor. Misma altura y radio que field/dropdown. Usar para hasta 6 opciones con etiquetas cortas.
+> Opción de un atributo de variante en la ficha (ej. tensión de bobina). Selección única. Selected: borde de marca de 2 px y texto en negrita. Unavailable: la combinación no existe con lo ya elegido; queda visible, apagada y tachada (borde punteado claro, texto disabled) y al elegirla lleva al producto que tiene ese valor. Misma altura y radio que field/dropdown. Usar para hasta 6 opciones con etiquetas cortas.
 > — descripción del componente en Figma
 
 ```html
@@ -38,4 +38,5 @@ Va en el slot `control` de `<chint-variant-selector>`. Todas las opciones de un 
 
 - Ancho mínimo de 72 sin token.
 - Largo (8) y separación (4) de los guiones sin token: se usan `space/padding/sm` y `space/padding/xs`.
+- En Figma el tachado es una línea (`strike`, en `color/text/disabled`) y no `textDecoration`: el texto está enlazado a la propiedad Label y el tachado se copiaba a todas las variantes.
 - `color/text/disabled` no llega a 4.5:1 sobre blanco y la opción se puede elegir (decisión del equipo 2026-12-01; el nombre se lee igual y los lectores de pantalla reciben «No disponible»).
