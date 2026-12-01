@@ -3,7 +3,15 @@
 import { getListing } from '../src/data/listado.js';
 import { config } from '../src/config.js';
 
-const [category = '', family = ''] = location.pathname.replace(/^\/productos\/?/, '').split('/').filter(Boolean);
+// Dos formas de abrir la demo:
+//   /productos/<categoría>/<familia>                       (npm run dev reescribe estas URLs, vite.config.js)
+//   /demo/productos.html?categoria=<slug>&familia=<slug>   (sin parámetros: Productos, todas las categorías)
+const q = new URLSearchParams(location.search);
+const fromPath = /^\/productos(\/|$)/.test(location.pathname)
+  ? location.pathname.replace(/^\/productos\/?/, '').split('/').filter(Boolean)
+  : [];
+const category = fromPath[0] ?? q.get('categoria') ?? '';
+const family = fromPath[1] ?? q.get('familia') ?? '';
 const page = document.querySelector('chint-products-page');
 const h1 = page.querySelector('h1');
 
