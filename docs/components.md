@@ -310,3 +310,9 @@
 > Card de producto. Layout=Desktop: card con borde para grillas. Layout=Mobile: sin borde ni radio, ocupa todo el ancho de la pantalla, botones apilados y una línea divisoria inferior. Pill 1–4: activá las pills que necesitás (máx. 4). Ancho: Fill.
 
 - Props: Layout (Desktop · Mobile · 1 column · Mobile · 2 columns), Pill 1–4, Show pills, Show description, Show copy code, Show downloads button. En código: `layout`, slots `pills`, `description`, `image`, `show-copy-code`, `show-downloads`, `href`; evento `chint:downloads`.
+
+## product/related-group
+
+> Grupo de productos relacionados (repuestos, accesorios) con encabezado, filas en un slot y pie "Ver todo" opcional. Items: slot para product/related-row; el espaciado y los radios ya están resueltos, solo hay que soltar filas. Header y See more están expuestos para editar título, categoría, contador, descripción y texto del pie desde la instancia. Regla: Items muestra hasta 3 filas. Show see more = true solo si el total del grupo (Count) es mayor a 3; con 3 o menos se muestran todas las filas y no hay pie.
+
+- En código: slots `title` y `see-more`, filas hijas, `open` (acordeón), `expanded` (lista completa). La cantidad es la cantidad de filas.
