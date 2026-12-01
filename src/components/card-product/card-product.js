@@ -55,7 +55,7 @@ export class ChintCardProduct extends ChintElement {
 
     this._downloads = el('chint-button', { type: 'secondary', class: 'downloads' }, slot('downloads-label', 'Descargas'));
     this._downloads.addEventListener('click', () => {
-      // TODO (diseño): modal/product-downloads (1279:5586) todavía no está construido; la página escucha este evento.
+      // La página escucha este evento y abre <chint-modal-product-downloads> con los datos del producto (getProductDownloads).
       this.dispatchEvent(new CustomEvent('chint:downloads', { bubbles: true, composed: true }));
     });
     this._view = el('chint-button', { type: 'primary', class: 'view' }, slot('action-label', 'Ver producto'));

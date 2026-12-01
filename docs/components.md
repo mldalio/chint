@@ -20,6 +20,8 @@
 | search | [`904:26954`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=904-26954) | [`doc/search · 1531:6718`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1531-6718) | [`<chint-search>`](../src/components/search/README.md) | Construido · 2026-12-01 |
 | search/results | [`1108:3345`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1108-3345) | [`doc/search-results · 1531:6826`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1531-6826) | [`<chint-search-results>`](../src/components/search-results/README.md) | Construido · 2026-12-01 |
 | card/blog-article | [`1246:3622`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1246-3622) | — | [`<chint-card-blog-article>`](../src/components/card-blog-article/README.md) | Construido · 2026-12-01 |
+| download/row | [`1543:16297`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1543-16297) | — | [`<chint-download-row>`](../src/components/download-row/README.md) | Construido · 2026-12-01 |
+| modal/product-downloads | [`1279:5586`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1279-5586) | — | [`<chint-modal-product-downloads>`](../src/components/modal-product-downloads/README.md) | Construido · 2026-12-01 |
 | pagination/item | [`1119:3502`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3502) | [`doc/pagination-item · 1369:3864`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3864) | [`<chint-pagination-item>`](../src/components/pagination-item/README.md) | Construido · 2026-11-30 |
 | tab | [`520:124`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=520-124) | [`doc/tab · 1369:3947`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3947) | [`<chint-tab>`](../src/components/tab/README.md) | Construido · 2026-11-30 |
 | tab/list | [`1178:15242`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1178-15242) | [`doc/tab-list · 1369:4008`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-4008) | [`<chint-tab-list>`](../src/components/tab-list/README.md) | Construido · 2026-11-30 |
@@ -144,6 +146,18 @@
 
 - Props: Type (Video · Article), Size (Default · Featured), Category, Type label, Title, Meta, Products label, Product 1–3, Show products, Show product 2–3.
 - 2026-12-01: el set se enlazó a variables y estilos (antes tenía hex y tamaños sueltos); token nuevo `size/play`.
+
+## download/row
+
+> Fila de una descarga dentro de modal/product-downloads: ícono del tipo de archivo (Icon: icon/document, icon/catalog, icon/manual, icon/certificate, icon/cad) sobre color/bg/brand-subtle, nombre (Title), formato (Format) y acción. Breakpoint=Desktop: button Secondary md «Descargar». Breakpoint=Mobile: button/icon Secondary md con icon/download (aria-label «Descargar …»). Toda la acción es un link al archivo.
+
+- Props: Title, Format, Icon (swap), Breakpoint (Desktop · Mobile). Creado el 2026-12-01 a partir de «Modal de descargas · pruebas» (1367:12613).
+
+## modal/product-downloads
+
+> Lista todas las descargas de un producto. Se abre desde «Descargas» en card/product. Size=Desktop: modal centrado de layout/modal-width (560) como máximo. Size=Mobile: bottom sheet anclado abajo, a todo el ancho, con handle. Detrás, scrim color/bg/inverse a opacity/scrim. Header: imagen, nombre (Product name) y descripción (Description) del producto, y Cerrar (button/icon Secondary md). Downloads: slot con download/row (Breakpoint según el tamaño). Show image se edita desde la instancia.
+
+- Props: Product name, Description, Show image, Downloads (slot), Size (Desktop · Mobile). 2026-12-01: rediseñado según «Modal de descargas · pruebas» (antes usaba document/row y document/row-compact).
 
 ## tab
 

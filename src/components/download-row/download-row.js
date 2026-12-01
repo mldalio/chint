@@ -1,0 +1,87 @@
+// <chint-download-row> · Figma: download/row (1543:16297). Ver README.md.
+// Fila de una descarga en modal/product-downloads: ícono del tipo de archivo sobre color/bg/brand-subtle,
+// nombre (Title), formato (Format) y la acción «Descargar», que es un link al archivo.
+// Breakpoint no es prop: Desktop y Tablet con button Secondary md; Mobile (menos de 768) con button/icon
+// Secondary md e icon/download (media query). Sin href (dato faltante) no hay acción.
+import { ChintElement } from '../../base/chint-element.js';
+import { icon, iconStyles } from '../../base/icons.js';
+import '../button/button.js';
+import '../button-icon/button-icon.js';
+import css from './download-row.css?inline';
+
+// Icon (swap de Figma): icon/document, icon/catalog, icon/manual, icon/certificate, icon/cad → nombre de Lucide.
+const ICONS = ['file-text', 'book-open', 'book', 'badge-check', 'drafting-compass'];
+const T = { action: 'Descargar' };
+
+export class ChintDownloadRow extends ChintElement {
+  static styles = `${iconStyles}\n${css}`;
+  static observedAttributes = ['icon', 'href', 'target'];
+
+  render() {
+    this._box = document.createElement('span');
+    this._box.className = 'icon-box';
+    this._box.setAttribute('part', 'icon-box');
+
+    const texts = document.createElement('div');
+    texts.className = 'texts';
+    const title = document.createElement('span');
+    title.className = 'title role-body-lg-strong';
+    this._titleSlot = document.createElement('slot');
+    this._titleSlot.addEventListener('slotchange', () => this.update());
+    title.append(this._titleSlot);
+    const format = document.createElement('span');
+    format.className = 'format role-body-sm';
+    const formatSlot = document.createElement('slot');
+    formatSlot.name = 'format';
+    format.append(formatSlot);
+    texts.append(title, format);
+
+    // Desktop: button Secondary md «Descargar».
+    this._button = document.createElement('chint-button');
+    this._button.className = 'action action-text';
+    this._button.setAttribute('type', 'secondary');
+    this._button.setAttribute('size', 'md');
+    this._labelSlot = document.createElement('slot');
+    this._labelSlot.name = 'action-label';
+    this._labelSlot.textContent = T.action;
+    this._labelSlot.addEventListener('slotchange', () => this.update());
+    this._button.append(this._labelSlot);
+    // Mobile: button/icon Secondary md con icon/download.
+    this._iconButton = document.createElement('chint-button-icon');
+    this._iconButton.className = 'action action-icon';
+    this._iconButton.setAttribute('type', 'secondary');
+    this._iconButton.setAttribute('size', 'md');
+    this._iconButton.setAttribute('icon', 'download');
+    this._iconButton.setAttribute('aria-label', T.action);
+
+    this.shadowRoot.append(this._box, texts, this._button, this._iconButton);
+  }
+
+  update() {
+    const name = this.enumAttr('icon', ICONS, 'file-text');
+    if (this._box.dataset.icon !== name) {
+      const svg = icon(name);
+      svg.setAttribute('class', 'icon icon-lg');
+      this._box.replaceChildren(svg);
+      this._box.dataset.icon = name;
+    }
+    const href = this.getAttribute('href');
+    const target = this.getAttribute('target');
+    for (const b of [this._button, this._iconButton]) {
+      b.hidden = !href;
+      if (href) b.setAttribute('href', href);
+      else b.removeAttribute('href');
+      if (target) b.setAttribute('target', target);
+      else b.removeAttribute('target');
+    }
+    // Cada fila repite «Descargar»: el nombre accesible suma el nombre del archivo.
+    const text = (slot) => slot.assignedNodes({ flatten: true }).map((n) => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
+    const title = text(this._titleSlot);
+    const action = text(this._labelSlot) || this._labelSlot.textContent.trim();
+    const label = title ? `${action}: ${title}` : action;
+    this._button.setAttribute('aria-label', label);
+    this._iconButton.setAttribute('aria-label', label);
+  }
+}
+
+ChintDownloadRow.define('chint-download-row');

@@ -261,6 +261,7 @@ Valores en px por modo (Mobile · Tablet · Desktop · Large · Wide). Cuando el
 | --- | --- | --- | --- | --- | --- | --- |
 | `layout/gutter` | 20 | 32 | 40 | 64 | 64 | Margen lateral de la página. Lo aplica la sección, no cada componente |
 | `layout/max-width` | 1792 | | | | | Ancho máximo del contenido |
+| `layout/modal-width` | 560 | | | | | Ancho máximo de un modal centrado (modal/product-downloads). Desde 2026-12-01 |
 | `layout/measure` · `measure-wide` | 400 · 520 | | | | | Ancho máximo de texto corto · de párrafos |
 | `layout/card-min` | 160 | 280 | 280 | 280 | 280 | Ancho mínimo de card en grillas |
 | `layout/card-min-wide` | 340 | | | | | Ancho mínimo de card ancha |
@@ -495,6 +496,8 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-breadcrumbs>` | un hijo `<a>`/`<span>` por nivel (Levels 2–5), `nav-label` | `<nav><ol>` con un `<li>` por hijo (slots con asignación manual); `role/body-sm`, niveles `text/tertiary`, separador `text/disabled`, actual `text/brand` con `aria-current` |
 | `<chint-card-product>` | `layout` (desktop · mobile-1-column · mobile-2-columns), Name (contenido), slots `pills` (`<chint-tag-feature>`), `description`, `image`; `show-copy-code`, `show-downloads`, `href` | `bg/page`, borde `border/subtle`, `radius/xl`; nombre `role/body-lg-strong`; «Copiar código» con aviso «Copiado»; Descargas (button Secondary) emite `chint:downloads`; Ver producto (button Primary) es el link. 2 columns sin radio, bordes derecho e inferior |
 | `<chint-card-blog-article>` | `type` (video · article), `size` (default · featured), slots `image`, `category`, `type-label`, `title` (h3), `meta`, `products-label`, `products` (links); `show-products`, `href` | `bg/page`, borde `border/subtle`, `radius/xl`; media 323:190 (Featured 502:300) con play `size/play`; padding `space/padding/xl` · `lg`; título `role/body-lg` (Featured `role/heading-3`). El link del título cubre la card; los productos son links propios |
+| `<chint-download-row>` | Title (contenido), slots `format` y `action-label`; `icon` (file-text · book-open · book · badge-check · drafting-compass), `href`, `target` | Card `bg/page`, borde `border/subtle`, `radius/lg`, `elevation/card`; ícono `icon/lg` sobre `bg/brand-subtle` `radius/md`; título `role/body-lg-strong`, formato `role/body-sm` en `text/secondary`. Acción: button Secondary md; en Mobile, button/icon Secondary md con `download` |
+| `<chint-modal-product-downloads>` | slots `image`, `name`, `description`, filas `<chint-download-row>`; `show-image`, `open`, `show()`, `close()` | `<dialog>` modal con scrim: centrado de `layout/modal-width`, `radius/xl`, `elevation/overlay`, padding `space/padding/lg`; en Mobile, bottom sheet con handle. Evento `toggle` |
 | `<chint-product-related-group>` | slots `title` y `see-more`, filas hijas, `open`, `expanded` | Caja `bg/container`, borde `border/default`, `radius/lg`. Acordeón con product/group-header; hasta 3 filas y pie product/see-more que expande en el lugar. Cantidad = filas |
 | `<chint-section-related-products>` | slots `title` y `link`, `href`, `show-link`, cards hijas | Banda `bg/subtle` a sangre; section/heading; track con scroll-snap de 5 · 3 · 1 cards por página (media queries), carousel/arrow y carousel/dot |
 | `<chint-product-summary>` | slots `breadcrumbs`, `image`, `category`, `title` (h1), `summary`, `variants`, `actions` | Dos columnas (`space/gap/3xl`) desde 1024; foto arriba por debajo. Foto: `<chint-product-media>` en el slot `image`, independiente del alto de los datos y sticky debajo del navbar en Desktop. Nombre `role/heading-1`, categoría `role/body` en `text/brand`, resumen `role/body-lg` en `text/secondary`; divisores `border/default` |
@@ -530,7 +533,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 
 - Sombra: `elevation/overlay`.
 - Scrim: `color/bg/inverse` a `opacity/scrim`, detrás de lo que se abre encima (`::backdrop` de los `<dialog>`).
-- Modal de descargas: `TODO` (diseño) posición y tamaño en Desktop y Mobile (set `modal/product-downloads`, Anexo A).
+- Modal de descargas: centrado de `layout/modal-width` en Desktop y Tablet; bottom sheet con handle en Mobile (set `modal/product-downloads`, Anexo A).
 
 ---
 
@@ -644,7 +647,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | card/blog-post · card/blog-article | `861:338` · `1246:3622` | 6 · Cards y bloques | card/blog-article: Type (Video · Article), Size (Default · Featured), Category, Type label, Title, Meta, Products label, Product 1–3, Show products · **construido** (`<chint-card-blog-article>`) |
 | carousel/arrow · carousel/dot | `761:170` · `1315:18480` | 7 · Media | Direction (Previous · Next) · State (Active · Inactive) · **construidos** (`<chint-carousel-arrow>`, `<chint-carousel-dot>`) |
 | tooltip | `520:119` | 8 · Overlays | Position (Top · Bottom), Title, Text · **construido** (`<chint-tooltip>`, con el disparador icon/info) |
-| modal/product-downloads | `1279:5586` | 8 · Overlays | |
+| modal/product-downloads · download/row | `1279:5586` · `1543:16297` | 8 · Overlays | modal/product-downloads: Product name, Description, Show image, Downloads (slot), Size (Desktop · Mobile) · download/row: Title, Format, Icon, Breakpoint (Desktop · Mobile) · **construidos** (`<chint-modal-product-downloads>`, `<chint-download-row>`) |
 | product/media · product/media-viewer | `1510:4979` · `1510:5008` | 9 · Ficha de producto | product/media: Breakpoint (Desktop · Mobile), State (Default · Zoom), Show share · product/media-viewer: Breakpoint (Desktop · Mobile) · **construido** (`<chint-product-media>`, con el visor) |
 | product/summary · section/related-products · product/related-group | `1315:4993` · `1311:14102` · `1265:3484` | 9 · Ficha de producto | product/summary y section/related-products: Size (Desktop · Desktop XL · Tablet · Mobile) · product/related-group: slot Items, Show see more · **construidos** (`<chint-product-summary>`, `<chint-section-related-products>`, `<chint-product-related-group>`); la ficha completa es `<chint-product-page>` (06 Ficha, `513:2429`) |
 | article/step · callout/info · product/mini-card · cta/advisor · article/toc-item | `1246:3629` · `1246:3638` · `1246:3645` · `1246:3654` · `1246:3663` | Componentes — Blog | article/toc-item: State (Active · Default) |

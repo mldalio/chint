@@ -31,7 +31,7 @@ Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd
 ## Comportamiento
 
 - Botones: `sm` (40) en Desktop y 2 columns; `md` (48) en 1 column, como en Figma.
-- «Descargas» todavía no abre nada: el modal `modal/product-downloads` no está construido. La página escucha `chint:downloads`.
+- «Descargas» emite `chint:downloads`: la página lo escucha y abre [`<chint-modal-product-downloads>`](../modal-product-downloads/README.md) con `getProductDownloads` (`src/data/productos.js`).
 - Los textos vienen de los datos: si falta la descripción o las pills, esa parte no se muestra.
 
 ## Tokens
@@ -49,4 +49,3 @@ Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd
 - La descripción de Figma dice que Layout=Mobile va sin borde ni radio, pero la variante Mobile · 1 column tiene borde y radio. Se siguió la variante.
 - Borde del button Secondary en Figma: hex #50C8FF (es el inicio de `gradient/brand-vertical`); se usa el button Secondary tal cual.
 - Hover de la card: no está en Figma.
-- Destino de «Descargas»: modal/product-downloads sin construir.

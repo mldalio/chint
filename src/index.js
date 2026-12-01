@@ -48,6 +48,8 @@ import './components/stat-item/stat-item.js';
 import './components/section-heading/section-heading.js';
 import './components/faq-item/faq-item.js';
 import './components/document-row/document-row.js';
+import './components/download-row/download-row.js';
+import './components/modal-product-downloads/modal-product-downloads.js';
 import './components/logo/logo.js';
 import './components/menu-primary/menu-primary.js';
 import './components/menu-family/menu-family.js';
