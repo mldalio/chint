@@ -178,13 +178,23 @@ export class ChintProductPage extends ChintElement {
         return opt;
       });
     } else {
-      const dd = el('chint-field-dropdown', { slot: 'control', name, 'aria-label': axis.label },
-        ...axis.options.map((o) => el('chint-dropdown-option', { slot: 'options', value: o.slug, selected: o.selected, unavailable: o.unavailable }, o.label)));
-      dd.addEventListener('change', () => go(dd.value));
-      control = [dd];
+      // En el dropdown solo van las combinaciones que existen con lo ya elegido (decisión 2026-12-01): con muchas
+      // opciones, las no disponibles eran la mayoría y tapaban las válidas. Si no hay alternativa, no hay control:
+      // queda «Atributo: Valor» (variant/selector Show control = false).
+      const valid = axis.options.filter((o) => !o.unavailable);
+      if (valid.length > 1) {
+        const dd = el('chint-field-dropdown', { slot: 'control', name, 'aria-label': axis.label },
+          ...valid.map((o) => el('chint-dropdown-option', { slot: 'options', value: o.slug, selected: o.selected }, o.label)));
+        dd.addEventListener('change', () => go(dd.value));
+        control = [dd];
+      } else {
+        control = [];
+      }
     }
-    return el('chint-variant-selector', { slot: 'variants', 'show-value': Boolean(axis.value), 'show-control': true },
+    if (!control.length && !axis.value) return null;
+    return el('chint-variant-selector', { slot: 'variants', 'show-value': Boolean(axis.value), 'show-control': control.length > 0 },
       el('span', { slot: 'attribute' }, `${axis.label}:`),
+      control.length ? null : el('span', { slot: 'value' }, axis.value),
       ...control);
   }
 
