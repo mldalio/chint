@@ -170,31 +170,27 @@ export class ChintProductPage extends ChintElement {
   _variantSelector(axis, i) {
     const name = `chint-variant-${i}`;
     const go = (slug) => { if (slug) location.assign(this._href(slug)); };
+    // Hasta 6 opciones: todas como variant/option, las combinaciones inexistentes en Unavailable (tachadas).
+    // Con más de 6 se cuentan solo las válidas (decisión 2026-12-01): las no disponibles eran la mayoría y tapaban
+    // las válidas. 6 válidas o menos: variant/option solo con las válidas; más: field/dropdown solo con las válidas.
+    const valid = axis.options.filter((o) => !o.unavailable);
+    const shown = axis.options.length <= MAX_OPTIONS ? axis.options : valid;
+    if (!shown.length) return null;
     let control;
-    if (axis.options.length <= MAX_OPTIONS) {
-      control = axis.options.map((o) => {
+    if (shown.length <= MAX_OPTIONS) {
+      control = shown.map((o) => {
         const opt = el('chint-variant-option', { slot: 'control', name, value: o.slug, selected: o.selected, unavailable: o.unavailable }, o.label);
         opt.addEventListener('change', () => { if (!o.selected) go(o.slug); });
         return opt;
       });
     } else {
-      // En el dropdown solo van las combinaciones que existen con lo ya elegido (decisión 2026-12-01): con muchas
-      // opciones, las no disponibles eran la mayoría y tapaban las válidas. Si no hay alternativa, no hay control:
-      // queda «Atributo: Valor» (variant/selector Show control = false).
-      const valid = axis.options.filter((o) => !o.unavailable);
-      if (valid.length > 1) {
-        const dd = el('chint-field-dropdown', { slot: 'control', name, 'aria-label': axis.label },
-          ...valid.map((o) => el('chint-dropdown-option', { slot: 'options', value: o.slug, selected: o.selected }, o.label)));
-        dd.addEventListener('change', () => go(dd.value));
-        control = [dd];
-      } else {
-        control = [];
-      }
+      const dd = el('chint-field-dropdown', { slot: 'control', name, 'aria-label': axis.label },
+        ...shown.map((o) => el('chint-dropdown-option', { slot: 'options', value: o.slug, selected: o.selected }, o.label)));
+      dd.addEventListener('change', () => go(dd.value));
+      control = [dd];
     }
-    if (!control.length && !axis.value) return null;
-    return el('chint-variant-selector', { slot: 'variants', 'show-value': Boolean(axis.value), 'show-control': control.length > 0 },
+    return el('chint-variant-selector', { slot: 'variants', 'show-value': Boolean(axis.value), 'show-control': true },
       el('span', { slot: 'attribute' }, `${axis.label}:`),
-      control.length ? null : el('span', { slot: 'value' }, axis.value),
       ...control);
   }
 
