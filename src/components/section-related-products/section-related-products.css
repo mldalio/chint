@@ -1,0 +1,59 @@
+/* <chint-section-related-products> · Figma: section/related-products (1311:14102). Solo tokens semánticos.
+   Banda color/bg/subtle a sangre; contenido centrado con layout/max-width (Desktop XL). */
+:host {
+  display: block;
+  min-inline-size: 0;
+  /* TODO: Figma usa 60 (Desktop) y 24 (Tablet y Mobile) sin variable; se usa space/section/padding-top y -bottom. */
+  padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom);
+  padding-inline: var(--chint-layout-gutter);
+  background: var(--chint-color-bg-subtle);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* TODO: 32 fijo en todos los tamaños, sin variable; se usa space/gap/xl (24 → 32). */
+  gap: var(--chint-space-gap-xl);
+  max-inline-size: var(--chint-layout-max-width);
+  margin-inline: auto;
+}
+chint-section-heading { align-self: stretch; }
+
+.carousel {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-md);
+  inline-size: 100%;
+}
+.arrow { flex: none; }
+.arrow[hidden], .dots[hidden] { display: none; }
+
+/* Track: cards por página en --per-page (lo lee el JS para paginar). */
+.track {
+  --per-page: 5;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--per-page) - 1) * var(--chint-space-gap-md)) / var(--per-page));
+  align-items: start;
+  gap: var(--chint-space-gap-md);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar { display: none; }
+::slotted(*) { scroll-snap-align: start; min-inline-size: 0; }
+
+.dots { display: flex; align-items: center; justify-content: center; gap: var(--chint-space-gap-sm); }
+
+/* Tablet (768–1023): 3 cards. */
+@media (max-width: 1023px) {
+  .track { --per-page: 3; }
+}
+/* Mobile: 1 card. */
+@media (max-width: 767px) {
+  .track { --per-page: 1; }
+}

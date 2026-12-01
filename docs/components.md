@@ -316,3 +316,9 @@
 > Grupo de productos relacionados (repuestos, accesorios) con encabezado, filas en un slot y pie "Ver todo" opcional. Items: slot para product/related-row; el espaciado y los radios ya están resueltos, solo hay que soltar filas. Header y See more están expuestos para editar título, categoría, contador, descripción y texto del pie desde la instancia. Regla: Items muestra hasta 3 filas. Show see more = true solo si el total del grupo (Count) es mayor a 3; con 3 o menos se muestran todas las filas y no hay pie.
 
 - En código: slots `title` y `see-more`, filas hijas, `open` (acordeón), `expanded` (lista completa). La cantidad es la cantidad de filas.
+
+## section/related-products
+
+> Sección "Productos relacionados" de la ficha: encabezado, carrusel de card/product y paginación. Size=Desktop para 1440; Desktop XL para 1920 y 2560 (el contenido se centra con ancho máximo de 1792); Tablet para 768; Mobile para 390. Las cards están dentro de Track: editar textos e imágenes desde la instancia. En la ficha va siempre entre el contenido de la pestaña y el footer.
+
+- Size es media query (5 · 3 · 1 cards por página). En código: slots `title` y `link`, `href`, `show-link`, cards hijas.
