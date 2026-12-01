@@ -40,8 +40,8 @@ valores crudos      roles con modos     usa SOLO Semantic
 
 | Nivel | Colecciones en Figma | ¿Se usa en componentes? |
 | --- | --- | --- |
-| 1 · Primitive | `Color` (77), `Space` (21), `Radius` (8), `Border` (2), `Type` (24), `Breakpoint` (6), `Opacity` (5). Un solo modo (`Value`) | Nunca directo |
-| 2 · Semantic | `Color` (46, modo Light), `Dimension` (69, modos Mobile · Tablet · Desktop · Large · Wide), `Type` (31, modos Desktop · Mobile · Wide) | Sí: es lo único que usan los componentes |
+| 1 · Primitive | `Color` (79), `Space` (21), `Radius` (8), `Border` (2), `Type` (24), `Breakpoint` (6), `Opacity` (5). Un solo modo (`Value`) | Nunca directo |
+| 2 · Semantic | `Color` (48, modo Light), `Dimension` (69, modos Mobile · Tablet · Desktop · Large · Wide), `Type` (31, modos Desktop · Mobile · Wide) | Sí: es lo único que usan los componentes |
 
 Sin nivel de componente (Mapped), igual que en Macroled Arq: cada componente se enlaza directo a los semánticos. Si un componente necesita un valor que no existe, se agrega un semántico nuevo que sirva para todos.
 
@@ -144,7 +144,7 @@ La configuración está en `tokens/modes.json`. Desktop es la base (`:root` sin 
 
 Estos valores **no se usan en componentes**. Están acá para entender de dónde salen los semánticos. Fuente: CHINT Brand VI Visual Identity Guidelines (3.2 y 3.4), según la página 00 Tokens.
 
-- **Color** (`color/*`): `white`, `black`; escalas de 50 a 950 de `brand` (CHINT Blue, 600 = #1e50e6), `indigo`, `light-blue` (700 = #1aa6e6) y `neutral` (900 = #333333, CHINT Black); `red` de 50 a 900 (CHINT Red, 500 = #ff0a50); estados `success`, `warning` y `error` (50, 100, 500, 600, 700); secundarios `secondary/green`, `lime`, `teal`, `mint`, `sage` y `mist`.
+- **Color** (`color/*`): `white`, `black`; escalas de 50 a 950 de `brand` (CHINT Blue, 600 = #1e50e6), `indigo`, `light-blue` (700 = #1aa6e6) y `neutral` (900 = #333333, CHINT Black; además `neutral/10` #fdfdfd y `neutral/25` #f9f9f9, desde 2026-12-01); `red` de 50 a 900 (CHINT Red, 500 = #ff0a50); estados `success`, `warning` y `error` (50, 100, 500, 600, 700); secundarios `secondary/green`, `lime`, `teal`, `mint`, `sage` y `mist`.
 - **Espaciado** (`space/*`): 0, 2, 3, 4, 5, 6, 8, 12, 14, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 128, 160.
 - **Radio** (`radius/*`): 0, 2, 4, 8, 12, 16, 24 y `full` (999).
 - **Borde** (`border/*`): 1 y 2.
@@ -171,6 +171,8 @@ Cómo elegir un token:
 | `color/bg/page` | `white` #ffffff | Fondo principal de página, tarjetas y paneles. |
 | `color/bg/subtle` | `neutral/50` #f3f3f3 | Bandas de sección, bloques destacados y filas alternas. |
 | `color/bg/muted` | `neutral/100` #efefef | Inputs, chips y bloques secundarios. |
+| `color/bg/table-header` | `neutral/25` #f9f9f9 | Encabezado de tablas y grupos de especificaciones (product/spec-group, product/table-header). Más claro que bg/subtle. |
+| `color/bg/container` | `neutral/10` #fdfdfd | Fondo de contenedores con filas encima (product/related-group). Casi blanco: las filas se separan por borde y sombra. |
 | `color/bg/inverse` | `brand/950` #081029 | Footer y bandas oscuras. Siempre con text/inverse encima. |
 | `color/bg/brand` | `brand/600` #1e50e6 | CHINT Blue. Botón primario y bloques de marca. Con text/on-brand encima. |
 | `color/bg/brand-hover` | `brand/800` #17369a | Hover de bg/brand (botón primario). |
@@ -462,8 +464,8 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-variant-table-row>` | `type` (header · row), `selected`, slots `code` y `attr-1` a `attr-4`, `show-attr-3`, `show-attr-4` | Alto 48, `role/body-sm`; Selected `bg/brand-subtle`. Row es un radio; Header, `aria-hidden` |
 | `<chint-control-view-switcher>` | `active-view` (list · grid) | Dos `<chint-button-icon>` sm (Primary activo, Tertiary); `bg/page`, borde `border/subtle`, `radius/md`. `aria-pressed`; evento `change` |
 | `<chint-product-spec-row>` | slots `label`, `value`, `info` (`<chint-tooltip>`) | Dos columnas (`space/gap/lg`, `space/padding/lg`); apilada en Mobile. Característica `role/body` en `text/tertiary`, valor `role/body-strong`. Rol row |
-| `<chint-product-table-header>` | Title (contenido) | `bg/subtle`, `role/body-lg`, padding `space/padding/md` · `lg` |
-| `<chint-product-spec-group>` | slots `title`, `rows`, `open` | Borde `border/default`, `radius/sm`; encabezado `bg/subtle` con título `role/body-lg-strong` y chevron `icon/brand` (acordeón, abierto en la ficha), sin cantidad de datos. Filas en `role="table"` |
+| `<chint-product-table-header>` | Title (contenido) | `bg/table-header`, `role/body-lg`, padding `space/padding/md` · `lg` |
+| `<chint-product-spec-group>` | slots `title`, `rows`, `open` | Borde `border/default`, `radius/sm`; encabezado `bg/table-header` con título `role/body-lg-strong` y chevron `icon/brand` (acordeón, abierto en la ficha), sin cantidad de datos. Filas en `role="table"` |
 | `<chint-product-related-row>` | Title (contenido), slots `detail`, `image`, `action-label`; `show-button`, `show-arrow`, `href` | `bg/page`, borde `border/subtle`, `radius/sm`, `elevation/card`. Toda la fila es el link; «Ver» (button Secondary lg) es visual. Sin imagen: placeholder/image |
 | `<chint-product-see-more>` | Text (contenido), `open` | `<button aria-expanded>` en `bg/brand-subtle`, `role/body-strong` en `text/link`. Evento `toggle` |
 | `<chint-product-group-header>` | Title (contenido), slot `count`, `show-count`, `open` | Acordeón: `role/body-lg-strong`, pastilla `bg/brand` con `role/label-strong` en `text/on-brand`, chevron `icon/brand`. Evento `toggle` |
@@ -481,7 +483,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-document-row>` | Title (contenido), slots `meta` y `action-label`; `format` (pdf · other), `href`, `target` | Ícono `file-pdf` (Pdf) o `file-text` (Other) en `icon/brand` sobre `bg/subtle` de `size/thumbnail`; título `role/body-lg-strong`, meta `role/body-sm` en `text/tertiary`; button Primary md con `download`. Stacked en Mobile (media query), botón a todo el ancho |
 | `<chint-breadcrumbs>` | un hijo `<a>`/`<span>` por nivel (Levels 2–5), `nav-label` | `<nav><ol>` con un `<li>` por hijo (slots con asignación manual); `role/body-sm`, niveles `text/tertiary`, separador `text/disabled`, actual `text/brand` con `aria-current` |
 | `<chint-card-product>` | `layout` (desktop · mobile-1-column · mobile-2-columns), Name (contenido), slots `pills` (`<chint-tag-feature>`), `description`, `image`; `show-copy-code`, `show-downloads`, `href` | `bg/page`, borde `border/subtle`, `radius/xl`; nombre `role/body-lg-strong`; «Copiar código» con aviso «Copiado»; Descargas (button Secondary) emite `chint:downloads`; Ver producto (button Primary) es el link. 2 columns sin radio, bordes derecho e inferior |
-| `<chint-product-related-group>` | slots `title` y `see-more`, filas hijas, `open`, `expanded` | Caja `bg/subtle`, borde `border/default`, `radius/lg`. Acordeón con product/group-header; hasta 3 filas y pie product/see-more que expande en el lugar. Cantidad = filas |
+| `<chint-product-related-group>` | slots `title` y `see-more`, filas hijas, `open`, `expanded` | Caja `bg/container`, borde `border/default`, `radius/lg`. Acordeón con product/group-header; hasta 3 filas y pie product/see-more que expande en el lugar. Cantidad = filas |
 | `<chint-section-related-products>` | slots `title` y `link`, `href`, `show-link`, cards hijas | Banda `bg/subtle` a sangre; section/heading; track con scroll-snap de 5 · 3 · 1 cards por página (media queries), carousel/arrow y carousel/dot |
 | `<chint-product-summary>` | slots `breadcrumbs`, `image`, `category`, `title` (h1), `summary`, `variants`, `actions` | Dos columnas (`space/gap/3xl`) desde 1024; foto arriba por debajo. Nombre `role/heading-1`, categoría `role/body` en `text/brand`, resumen `role/body-lg` en `text/secondary`; divisores `border/default` |
 | `<chint-product-page>` | `data-product` (slug), slot `title` (h1 del CMS), `href-template` | Ficha completa (06 Ficha, `513:2429`): product/summary, tab/list con paneles Especificaciones · Accesorios · Compatibilidad · Documentos, section/related-products. Datos de `src/data/productos.js` |

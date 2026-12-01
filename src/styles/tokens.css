@@ -44,6 +44,8 @@
   --chint-color-light-blue-800: #1784ba;
   --chint-color-light-blue-900: #176891;
   --chint-color-light-blue-950: #10405a;
+  --chint-color-neutral-10: #fdfdfd;
+  --chint-color-neutral-25: #f9f9f9;
   --chint-color-neutral-50: #f3f3f3;
   --chint-color-neutral-100: #efefef;
   --chint-color-neutral-200: #e1e1e1;
@@ -166,6 +168,8 @@
   --chint-color-bg-page: var(--chint-color-white); /** Fondo principal de página, tarjetas y paneles. */
   --chint-color-bg-subtle: var(--chint-color-neutral-50); /** Bandas de sección, bloques destacados y filas alternas. */
   --chint-color-bg-muted: var(--chint-color-neutral-100); /** Inputs, chips y bloques secundarios. */
+  --chint-color-bg-table-header: var(--chint-color-neutral-25); /** Encabezado de tablas y grupos de especificaciones (product/spec-group, product/table-header). Más claro que bg/subtle. */
+  --chint-color-bg-container: var(--chint-color-neutral-10); /** Fondo de contenedores con filas encima (product/related-group). Casi blanco: las filas se separan por borde y sombra. */
   --chint-color-bg-inverse: var(--chint-color-brand-950); /** Footer y bandas oscuras. Siempre con text/inverse encima. */
   --chint-color-bg-brand: var(--chint-color-brand-600); /** CHINT Blue. Botón primario y bloques de marca. Con text/on-brand encima. */
   --chint-color-bg-brand-hover: var(--chint-color-brand-800); /** Hover de bg/brand (botón primario). */

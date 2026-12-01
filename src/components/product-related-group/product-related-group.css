@@ -1,8 +1,8 @@
 /* <chint-product-related-group> · Figma: product/related-group (1265:3484). Solo tokens semánticos.
-   Caja color/bg/subtle con borde border/default y radius/lg; filas con aire de 8 y pie en color/bg/brand-subtle. */
+   Caja color/bg/container con borde border/default y radius/lg; filas con aire de 8 y pie en color/bg/brand-subtle. */
 :host {
   display: block;
-  background: var(--chint-color-bg-subtle);
+  background: var(--chint-color-bg-container);
   border: var(--chint-border-default) solid var(--chint-color-border-default);
   border-radius: var(--chint-radius-lg);
   overflow: hidden;
