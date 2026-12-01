@@ -19,7 +19,7 @@ Figma: [control/checkbox · 1174:3360](https://www.figma.com/design/nXF3np2alZS1
 
 ## Tokens
 
-- 16 × 16 (`icon/sm`), radio `radius/2xs`.
+- 20 × 20 (`icon/md`, desde 2026-12-01; antes 16), radio `radius/2xs`, check de `icon/sm`.
 - Apagado: `color/bg/page` con borde `color/border/control`. Tildado: `color/bg/brand`, borde `color/border/brand`, check (`check` de Lucide) en `color/icon/inverse`.
 - Disabled: `color/bg/muted`, borde `color/border/subtle`, check `color/icon/muted`.
 

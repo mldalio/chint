@@ -19,8 +19,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: var(--chint-icon-sm);
-  block-size: var(--chint-icon-sm);
+  /* 20 × 20 (Figma desde 2026-12-01), con el check de icon/sm adentro. */
+  inline-size: var(--chint-icon-md);
+  block-size: var(--chint-icon-md);
   border-radius: var(--chint-radius-2xs);
   background: var(--chint-color-bg-page);
   /* Borde interior (stroke INSIDE). TODO (diseño): Figma usa 1,5 px, sin token; se usa border/default. */

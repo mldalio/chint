@@ -95,7 +95,7 @@ El z-index no es un token: es una escala fija de código.
 | 2 | Menús desplegables (select, buscador) |
 | 3 | Barras fijas dentro de la página |
 | 4 | navbar (con su menú y buscador) |
-| top layer | Diálogos nativos (`showModal`): modal de descargas, panel de filtros, visor de fotos |
+| top layer | Diálogos nativos (`showModal`): modal de descargas, panel de filtros, visor de fotos. Scrim `color/bg/inverse` a `opacity/scrim` |
 
 - Un componente que ordena sus propias piezas con z-index se aísla con `isolation: isolate` y queda en la capa 0.
 - Lo que se abre encima de todo va en un `<dialog>` con `showModal()`, no con un z-index alto.
@@ -447,7 +447,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-tag-feature>` | Label (contenido) | `bg/subtle`, `role/label`, `radius/full`. Alto 24. No interactiva |
 | `<chint-text-eyebrow>` | Label (contenido, en caja normal) | `role/label-strong` en `text/brand`, mayúsculas por estilo y tracking de 6 %. Rol paragraph |
 | `<chint-badge-certification>` | Label (contenido), slot `logo` | `bg/page`, borde `border/subtle`, `radius/sm`, `role/label-lg-strong`. Alto 42 |
-| `<chint-control-checkbox>` | `checked`, `disabled`, `name`, `value` | 16 × 16; `bg/brand` tildado. Form-associated (`src/base/form-control.js`) |
+| `<chint-control-checkbox>` | `checked`, `disabled`, `name`, `value` | 20 × 20; `bg/brand` tildado. Form-associated (`src/base/form-control.js`) |
 | `<chint-control-radio>` | `checked`, `disabled`, `name`, `value` | 16 × 16; anillo `border/brand`. Grupo por `name`, flechas. Form-associated |
 | `<chint-chip-filter>` | `selected`, `disabled`, `size`, `show-count` (slot `count`), `show-close` | `bg/page` → `bg/brand-subtle` seleccionado, `radius/full`. Alto 34. Toggle con `aria-pressed` |
 | `<chint-carousel-dot>` | `active`, `aria-label` | 8 × 8 `border/default`; activo 24 × 8 `border/brand`. Área táctil de 24 |
@@ -463,10 +463,10 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-tooltip>` | `position` (auto · top · bottom), slot `title` | Burbuja `bg/inverse` en el top layer; disparador `icon/info` (Active relleno) |
 | `<chint-filter-option>` | `control` (checkbox · radio · none), `selected`, `disabled`, `show-count` (slot `count`), `show-icon` + `icon`, `name`, `value` | Alto 34; None `bg/brand-subtle` seleccionado. La fila es el control (form-associated); dibuja un `<chint-control-*>` inerte |
 | `<chint-filter-group-header>` | `open` (State Expanded · Collapsed) | Botón con `aria-expanded`; título `role/body-lg-strong`, flecha `icon/sm`. Lo arma `<chint-filter-group>` |
-| `<chint-filter-group>` | `open` (Show options + State del header), `show-divider`, slots `title` y `options` | Gap `space/gap/sm-md`, divisor `color/border/default`. Disclosure (`src/base/disclosure.js`); evento `toggle` |
+| `<chint-filter-group>` | `type` (divider · box), `open` (Show options + State del header), `show-divider`, slots `title` y `options` | Gap `space/gap/sm-md`, divisor `color/border/default`; Box: `bg/container`, `radius/lg`, padding `space/padding/md`. Disclosure (`src/base/disclosure.js`); evento `toggle` |
 | `<chint-filter-panel-header>` | Title (contenido), `clear-label`, `show-clear` | Título `role/body-xl-strong`; acción `<button>` tipo link (`role/body-sm`, `text/link`). Emite `chint:clear` |
 | `<chint-filter-panel>` | `show-header`, `show-clear`, slots `title`, `clear-label` y `groups` | Gap `space/gap/md`, divisor `color/border/default`. «Limpiar filtros» destilda las opciones (`clear()`) |
-| `<chint-filter-drawer>` | slots `title`, `groups`, `clear-label`, `apply-label`; `open`, `show()`, `close()` | `<dialog>` modal con título `role/body-xl-strong` (como filter/panel-header): pantalla completa en Mobile, panel lateral desde 768. Footer con button Secondary y Primary lg. Eventos `chint:clear`, `chint:apply`, `toggle` |
+| `<chint-filter-drawer>` | slots `title`, `groups`, `clear-label`, `apply-label`; `open`, `show()`, `close()` | `<dialog>` modal con título `role/body-xl-strong` (como filter/panel-header) y scrim: bottom sheet con handle en Mobile, panel lateral desde 768. Grupos Type=Box. Footer con «Borrar filtros» (button Tertiary) y Primary md. Eventos `chint:clear`, `chint:apply`, `toggle` |
 | `<chint-dropdown-option>` | `selected`, `disabled`, `unavailable` (slot `meta`), `value` | Alto 48, `radius/sm`; Selected `bg/brand-subtle` + `role/body-strong` en `text/brand` + check. Rol option |
 | `<chint-dropdown-menu>` | slot `options` | `bg/page`, borde `border/subtle`, `radius/lg`, `elevation/overlay`. Listbox con foco itinerante; alto máximo 6 opciones. Evento `change` |
 | `<chint-field-dropdown>` | slot `label`, `show-label`, `label-inside`, `open`, slot `options`, `name` | Control de 58, borde `border/control`, `radius/lg`, `elevation/card`; menú 8 px debajo (capa 2). Form-associated; `input` y `change` |
@@ -573,11 +573,11 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - button/icon: la descripción nombra un estado Open que el set no tiene (en código usa el aspecto de Pressed); Disabled de Secondary y Tertiary igual a Default.
 - footer: logo lg en Mobile (la descripción del logo pide md); links sin Hover; URLs de redes.
 - chip/filter: Selected hover (#DCE6FD, brand/100) y Disabled (#FAFAFA, #B8B8B8) en hex sin semántico; borde de Hover en el primitivo `neutral/700`; Size sm igual a md.
-- control/checkbox y control/radio: bordes de 1,5 px y anillo de 5 px sin token; área táctil de 16 px.
+- control/checkbox y control/radio: bordes de 1,5 px y anillo de 5 px sin token; área táctil de 20 px (checkbox) y 16 px (radio).
 - pagination/item: Focus de 2 px pegado.
 - tab: padding de 14 y gap de 6 sin semánticos; Active 2 px más alto que Default. tab/list: gap en el primitivo `space/32`.
 - filter/option: padding vertical en el primitivo `space/5`; None con padding de 8 y alto fijo de 34 (el texto no entra). filter/group: gap entre opciones en el primitivo `space/6`.
-- filter/drawer: título en negro puro sin variable; ancho de 400 en Tablet sin token (se usa `layout/measure`); overlay sin scrim.
+- filter/drawer: ancho de 400 en Tablet sin token (se usa `layout/measure`).
 - field/dropdown: gap de 6 sin token; sin Hover, Focus ni Disabled del control. dropdown/option: Focus de 2 px pegado.
 - variant/option: ancho mínimo de 72 sin token. variant/table-row: columna del código de 220 sin token; sin variante Mobile.
 - product/spec-row y product/spec-group: padding vertical de 14 y gap de 10 sin token. product/table-header: confirmar si sigue haciendo falta (spec-group tiene su propio encabezado).
@@ -590,7 +590,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Ficha: paneles de pestañas en 48 · 32 · 24 sin variable enlazada en Figma (coinciden con `space/section/padding-*`); padding de la barra de pestañas (24) sin variable; accesorios divididos en Repuestos · Accesorios · Complementos sin dato en la base; textos de tooltip de especificaciones (hoy un borrador provisorio en `src/data/ayudas-especificaciones.js`, a revisar por el equipo).
 - breadcrumbs: sin Hover.
 - navbar: padding lateral de 24 del drawer en Tablet (en código `space/padding/xl`, fluido).
-- product/media: tokens de movimiento del zoom; factor de zoom (250 %) y tope de alto de la foto a confirmar; scrim del visor.
+- product/media: tokens de movimiento del zoom; factor de zoom (250 %) y tope de alto de la foto a confirmar.
 - Mega menú: nombres visibles de familias y su imagen no están en la base (provisorio en `src/data/`); URLs de redes del drawer.
 - Buscador (flujo 406:1261): URL de la página de resultados; búsquedas frecuentes cuando haya datos.
 - Ratios de imagen.
@@ -624,7 +624,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | chip/filter | `453:117` | 4 · Controles y formularios | Size (md · sm), State (Default · Hover · Pressed · Focus · Selected · Selected hover · Disabled), Label, Count, Show count, Show close · **construido** (`<chint-chip-filter>`) |
 | control/view-switcher | `446:2644` | 4 · Controles y formularios | Active view (List · Grid) · **construido** (`<chint-control-view-switcher>`) |
 | control/checkbox · control/radio | `1174:3360` · `1174:3365` | 4 · Controles y formularios | Checked (False · True), State (Default · Disabled) · **construidos** (`<chint-control-checkbox>`, `<chint-control-radio>`) |
-| filter/option · filter/group-header · filter/group · filter/panel-header · filter/panel · filter/drawer | `1174:3436` · `1174:3445` · `1174:3446` · `1174:3471` · `1294:12682` · `1295:4108` | 4 · Controles y formularios | filter/option: Control (Checkbox · Radio · None), State (Default · Hover · Selected · Disabled), Label, Count, Show count, Show icon, Icon · filter/group-header: Title, State (Expanded · Collapsed) · filter/group: slot Options, Show options, Show divider · filter/panel-header: Title, Clear label, Show clear · filter/panel: Show header, slot Groups · filter/drawer: Title · **construidos** (`<chint-filter-option>`, `<chint-filter-group-header>`, `<chint-filter-group>`, `<chint-filter-panel-header>`, `<chint-filter-panel>`, `<chint-filter-drawer>`) |
+| filter/option · filter/group-header · filter/group · filter/panel-header · filter/panel · filter/drawer | `1174:3436` · `1174:3445` · `1541:16520` · `1174:3471` · `1294:12682` · `1295:4108` | 4 · Controles y formularios | filter/option: Control (Checkbox · Radio · None), State (Default · Hover · Selected · Disabled), Label, Count, Show count, Show icon, Icon · filter/group-header: Title, State (Expanded · Collapsed) · filter/group: Type (Divider · Box), slot Options, Show options, Show divider · filter/panel-header: Title, Clear label, Show clear · filter/panel: Show header, slot Groups · filter/drawer: Title · **construidos** (`<chint-filter-option>`, `<chint-filter-group-header>`, `<chint-filter-group>`, `<chint-filter-panel-header>`, `<chint-filter-panel>`, `<chint-filter-drawer>`) |
 | variant/option · variant/selector · variant/table-row | `1192:3404` · `1192:3409` · `1192:4151` | 4 · Controles y formularios | variant/option: Label, State (Default · Hover · Selected · Unavailable) · variant/selector: slot Control, Attribute, Value, Show value, Show control, Hint, Show hint · variant/table-row: Type (Header · Row), State (Default · Hover · Selected), Code, Attr 1 a 4, Show attr 3, Show attr 4 · **construidos** (`<chint-variant-option>`, `<chint-variant-selector>`, `<chint-variant-table-row>`) |
 | product/spec-row · product/table-header · product/spec-group | `520:139` · `757:149` · `1211:11521` | 5 · Contenido y datos | product/spec-row: Label, Value, Layout (Desktop · Mobile) · product/table-header: Title · product/spec-group: Title, slot Rows · **construidos** (`<chint-product-spec-row>`, `<chint-product-table-header>`, `<chint-product-spec-group>`) |
 | product/related-row · product/see-more · product/group-header | `757:114` · `761:173` · `1328:4658` | 5 · Contenido y datos | product/related-row: Title, Detail, Show arrow, Show button, Show pills, Pill 1–2, Image (Photo · No photo) · product/see-more: Text · product/group-header: Title, Count, Show count, State (Open · Closed) · **construidos** (`<chint-product-related-row>`, `<chint-product-see-more>`, `<chint-product-group-header>`) |

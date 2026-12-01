@@ -163,7 +163,7 @@
 
   <section class="demo-section" aria-labelledby="demo-filter-group">
     <h2 id="demo-filter-group" class="role-heading-3">filter/group-header · filter/group</h2>
-    <p class="role-body-sm demo-muted">Figma 1174:3445 · 1174:3446. El encabezado abre y cierra el grupo (open). Show divider en todos menos el último.</p>
+    <p class="role-body-sm demo-muted">Figma 1174:3445 · 1174:3446. El encabezado abre y cierra el grupo (open). Type=Divider: show-divider en todos menos el último. Type=Box: cada grupo en su caja (columna de filtros de 04 Productos).</p>
     <div class="demo-filter-grid">
       <div class="demo-filter-col">
         <chint-filter-group open show-divider id="fg1">
@@ -185,6 +185,15 @@
         </chint-filter-group>
       </div>
       <div class="demo-filter-col">
+        <chint-filter-group type="box" open>
+          <span slot="title">Polos (type=box)</span>
+          <chint-filter-option slot="options" name="b-polos" value="2" show-count selected>Bipolar <span slot="count">10</span></chint-filter-option>
+          <chint-filter-option slot="options" name="b-polos" value="4" show-count>Tetrapolar <span slot="count">25</span></chint-filter-option>
+        </chint-filter-group>
+        <chint-filter-group type="box">
+          <span slot="title">Sensibilidad (type=box, cerrado)</span>
+          <chint-filter-option slot="options" name="b-sens" value="30" show-count>30 mA <span slot="count">9</span></chint-filter-option>
+        </chint-filter-group>
         <chint-filter-group-header open>filter/group-header · Expanded</chint-filter-group-header>
         <chint-filter-group-header>filter/group-header · Collapsed</chint-filter-group-header>
         <output class="role-body-sm demo-muted" id="demo-fg-out"></output>
@@ -194,7 +203,7 @@
 
   <section class="demo-section" aria-labelledby="demo-filter-panel">
     <h2 id="demo-filter-panel" class="role-heading-3">filter/panel-header · filter/panel · filter/drawer</h2>
-    <p class="role-body-sm demo-muted">Figma 1174:3471 · 1294:12682 · 1295:4108. «Limpiar filtros» destilda todo el panel (chint:clear). El drawer es un &lt;dialog&gt; modal: pantalla completa en Mobile, panel lateral desde 768.</p>
+    <p class="role-body-sm demo-muted">Figma 1174:3471 · 1294:12682 · 1295:4108. «Limpiar filtros» destilda todo el panel (chint:clear). El drawer es un &lt;dialog&gt; modal con scrim: bottom sheet en Mobile (grupos type=box), panel lateral desde 768.</p>
     <div class="demo-panel-grid">
       <form class="demo-panel-col" id="demo-panel-form">
         <chint-filter-panel show-header show-clear id="demo-panel">
@@ -237,7 +246,7 @@
     <form id="demo-drawer-form">
       <chint-filter-drawer id="demo-drawer">
         <span slot="title">Filtros</span>
-          <chint-filter-group slot="groups" open show-divider>
+          <chint-filter-group slot="groups" type="box" open>
             <span slot="title">Tipo de documento</span>
             <chint-filter-option slot="options" name="d-tipo" value="catalogo" show-count>Catálogos <span slot="count">12</span></chint-filter-option>
             <chint-filter-option slot="options" name="d-tipo" value="ficha" show-count selected>Fichas técnicas <span slot="count">34</span></chint-filter-option>
@@ -245,17 +254,17 @@
             <chint-filter-option slot="options" name="d-tipo" value="certificado" show-count>Certificados <span slot="count">20</span></chint-filter-option>
             <chint-filter-option slot="options" name="d-tipo" value="cad" show-count disabled>Planos CAD / 3D <span slot="count">0</span></chint-filter-option>
           </chint-filter-group>
-          <chint-filter-group slot="groups" open show-divider>
+          <chint-filter-group slot="groups" type="box" open>
             <span slot="title">Formato</span>
             <chint-filter-option slot="options" name="d-formato" value="pdf" show-count>PDF <span slot="count">36</span></chint-filter-option>
             <chint-filter-option slot="options" name="d-formato" value="zip" show-count>ZIP <span slot="count">15</span></chint-filter-option>
           </chint-filter-group>
-          <chint-filter-group slot="groups" open>
+          <chint-filter-group slot="groups" type="box" open>
             <span slot="title">Idioma</span>
             <chint-filter-option slot="options" control="radio" name="d-idioma" value="es" show-count selected>Español <span slot="count">36</span></chint-filter-option>
             <chint-filter-option slot="options" control="radio" name="d-idioma" value="en" show-count>Inglés <span slot="count">22</span></chint-filter-option>
           </chint-filter-group>
-        <span slot="clear-label">Limpiar</span>
+        <span slot="clear-label">Borrar filtros</span>
         <span slot="apply-label">Ver 36 resultados</span>
       </chint-filter-drawer>
     </form>

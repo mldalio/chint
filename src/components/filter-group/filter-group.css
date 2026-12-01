@@ -6,6 +6,13 @@
   background: var(--chint-color-bg-page);
 }
 
+/* Type=Box: color/bg/container, radius/lg, padding space/padding/md. */
+:host([type="box"]) {
+  padding: var(--chint-space-padding-md);
+  border-radius: var(--chint-radius-lg);
+  background: var(--chint-color-bg-container);
+}
+
 .options {
   display: flex;
   flex-direction: column;
