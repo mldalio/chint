@@ -1,6 +1,6 @@
 # chint-breadcrumbs
 
-Figma: [breadcrumbs · 859:756](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=859-756)
+Figma: [breadcrumbs · 859:756](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=859-756) · Ficha: [doc/breadcrumbs](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1493-5358) (página 00 Documentación)
 
 > Miga de pan de 2 a 5 niveles (Levels). Level 1 es siempre Inicio y Current la página actual. En código: `<nav aria-label="Migas de pan">` con `<ol>`; separadores con aria-hidden y el actual con aria-current="page".
 > — descripción del componente en Figma

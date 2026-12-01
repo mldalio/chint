@@ -1,6 +1,6 @@
 # chint-section-related-products
 
-Figma: [section/related-products · 1311:14102](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1311-14102)
+Figma: [section/related-products · 1311:14102](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1311-14102) · Ficha: [doc/section-related-products](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1494-5753) (página 00 Documentación)
 
 > Sección "Productos relacionados" de la ficha: encabezado, carrusel de card/product y paginación. Size=Desktop para 1440; Desktop XL para 1920 y 2560 (el contenido se centra con ancho máximo de 1792); Tablet para 768; Mobile para 390. Las cards están dentro de Track: editar textos e imágenes desde la instancia. En la ficha va siempre entre el contenido de la pestaña y el footer.
 > — descripción del componente en Figma

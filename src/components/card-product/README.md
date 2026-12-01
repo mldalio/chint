@@ -1,6 +1,6 @@
 # chint-card-product
 
-Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1291-14651)
+Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1291-14651) · Ficha: [doc/card-product](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1493-5506) (página 00 Documentación)
 
 > Card de producto. Layout=Desktop: card con borde para grillas. Layout=Mobile: sin borde ni radio, ocupa todo el ancho de la pantalla, botones apilados y una línea divisoria inferior. Pill 1–4: activá las pills que necesitás (máx. 4). Ancho: Fill.
 > — descripción del componente en Figma
