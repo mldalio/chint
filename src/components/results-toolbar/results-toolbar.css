@@ -1,0 +1,39 @@
+/* <chint-results-toolbar> · Figma: results/toolbar (1558:9689). Solo tokens semánticos.
+   Breakpoint=Desktop (≥ 1024): una fila. Start (Filtros · Applied · Count, gap space/gap/md) y End (Sort · View,
+   gap space/gap/sm) separados (SPACE_BETWEEN).
+   Breakpoint=Mobile (< 1024): dos filas con gap space/gap/md: Filtros + chips (gap space/gap/sm) y Count + Sort. */
+:host { display: block; min-inline-size: 0; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm) var(--chint-space-gap-md); }
+/* Primera fila de Mobile; en Desktop sus piezas siguen en la misma fila. */
+.first { display: contents; }
+
+.applied { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm) var(--chint-space-gap-md); min-inline-size: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-sm); }
+.count { margin: 0; color: var(--chint-color-text-secondary); }
+
+/* End: el orden empuja el bloque a la derecha; entre orden y vista, space/gap/sm (el gap general es md). */
+.sort { margin-inline-start: auto; inline-size: var(--chint-layout-card-min); }
+.view { margin-inline-start: calc(var(--chint-space-gap-sm) - var(--chint-space-gap-md)); }
+::slotted([slot="sort"]) { display: block; inline-size: 100%; }
+
+.toolbar [hidden] { display: none !important; }
+
+/* Filtros solo en Tablet y Mobile: en Desktop los filtros están en la columna lateral. */
+.filters { display: none; }
+
+@media (max-width: 1023px) {
+  .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--chint-space-gap-md); align-items: center; }
+  .first { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm); grid-column: 1 / -1; }
+  .filters { display: inline-flex; }
+  /* «Borrar filtros» va en el pie del panel de filtros (filter/drawer). */
+  .clear { display: none; }
+  .sort, .view { margin: 0; }
+}
+
+@media (max-width: 767px) {
+  .toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+  .view { display: none !important; }
+  /* Figma Mobile: el orden mide 216 sin variable. TODO (token): layout/card-min (160 en Mobile) + space/padding/2xl (32). */
+  .sort { inline-size: calc(var(--chint-layout-card-min) + var(--chint-space-padding-2xl)); }
+}

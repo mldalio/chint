@@ -388,3 +388,9 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **button:** Figma sumó Show counter + Counter (Size=sm) para el botón Filtros con filtros aplicados. En código: `show-counter` y slot `counter`.
 - **Tablet:** 2 cards por fila, como Figma (por `clamp()`, `layout/card-min` a 768 dejaría 3 cards con los botones cortados).
 - **Demo:** con `npm run dev`, las URLs `/productos/…` sirven `demo/productos.html` (`vite.config.js`, solo en desarrollo).
+
+## 2026-12-01 · Buscador y «Ordenar por» en el listado (aprobado por el equipo)
+
+- **Buscador del nivel:** search/bar debajo del título en las 20 pantallas de 04 Productos (Compact en Mobile). Busca dentro del nivel actual por código y descripción, sin mayúsculas ni tildes, todas las palabras. Filtra la grilla en el lugar (sin cambiar de página) y recalcula los conteos de los filtros. Queda en la URL como `?q=`. El buscador del navbar sigue buscando en todo el catálogo.
+- **Ordenar por:** Recomendados (orden de la base, por defecto) · Código A–Z · Código Z–A. Con texto buscado se suma «Más relevantes» y pasa a ser el de por defecto (código que empieza igual, código que lo contiene, descripción). En la URL como `?orden=` solo si no es el de por defecto.
+- **results/toolbar** pasa a 00 Componentes (antes local de 03) y es la barra de 03 Resultados y 04 Productos: Filtros (Tablet y Mobile), chips + «Borrar filtros», cantidad, orden y vista. En Mobile y Tablet, dos filas y el orden solo con el valor. Cambia de lugar la cantidad en 04 Desktop: ahora va a la izquierda, después de los chips (como en 03).

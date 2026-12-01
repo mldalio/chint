@@ -5,12 +5,15 @@
 // En Productos y en una categoría, la columna muestra el nivel siguiente (navegación); en una familia, los filtros.
 // navbar y footer no son parte de este componente: van en la página. La banda de videos y notas llega por slot.
 import { ChintElement } from '../../base/chint-element.js';
-import { getListing, applyFilters } from '../../data/listado.js';
+import { getListing, applyFilters, SORTS } from '../../data/listado.js';
 import { getProductDownloads } from '../../data/productos.js';
 import '../breadcrumbs/breadcrumbs.js';
 import '../button/button.js';
 import '../chip-filter/chip-filter.js';
-import '../control-view-switcher/control-view-switcher.js';
+import '../results-toolbar/results-toolbar.js';
+import '../search-bar/search-bar.js';
+import '../field-dropdown/field-dropdown.js';
+import '../dropdown-option/dropdown-option.js';
 import '../filter-group/filter-group.js';
 import '../filter-option/filter-option.js';
 import '../filter-drawer/filter-drawer.js';
@@ -45,6 +48,13 @@ const T = {
   loadMore: 'Cargar más productos',
   results: 'Productos',
   empty: 'No hay productos con estos filtros.',
+  emptyQuery: (q) => `No encontramos productos para “${q}”. Probá con otro código o modelo.`,
+  // Buscador del nivel (Figma 04 Productos): Desktop y Tablet con «por código o descripción»; Mobile, corto.
+  searchPlaceholder: (L, compact) => (L.level === 'all'
+    ? (compact ? 'Buscar productos' : 'Buscar productos por código o descripción')
+    : (compact ? `Buscar en ${L.title}` : `Buscar en ${L.title} por código o descripción`)),
+  searchLabel: (L) => (L.level === 'all' ? 'Buscar productos' : `Buscar en ${L.title}`),
+  sort: 'Ordenar por',
   loading: 'Cargando productos…',
   error: 'No se pudieron cargar los productos.',
   notFound: 'No encontramos esta categoría.',
@@ -78,7 +88,7 @@ export class ChintProductsPage extends ChintElement {
     this._mobile = matchMedia('(max-width: 767px)');
     // Columna lateral desde 1024; por debajo, «Ver subfamilias» y «Filtros» abren el drawer (nota de Figma).
     this._compact = matchMedia('(max-width: 1023px)');
-    this._mobile.addEventListener('change', () => this._renderResults());
+    this._mobile.addEventListener('change', () => { this._layoutSearch(); this._renderResults(); });
 
     this._status = el('p', { class: 'status role-body', role: 'status' });
     this._root = el('div', { class: 'page' });
@@ -146,6 +156,9 @@ export class ChintProductsPage extends ChintElement {
     const page = Math.max(1, parseInt(q.get('pagina'), 10) || 1);
     this._from = page;
     this._to = page;
+    this._query = q.get('q') ?? '';
+    // Orden: el de la URL si es válido; si no, el de por defecto (con texto buscado, «Más relevantes»).
+    this._sort = SORTS.some((s) => s.value === q.get('orden')) ? q.get('orden') : null;
     let view = 'grid';
     try { view = localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'grid'; } catch { /* sin almacenamiento */ }
     this._view = view;
@@ -157,9 +170,31 @@ export class ChintProductsPage extends ChintElement {
     for (const [key, values] of Object.entries(this._selection)) for (const v of values) q.append(paramOf(key), v);
     if (this._to > 1) q.set('pagina', this._to);
     else q.delete('pagina');
+    if (this._query.trim()) q.set('q', this._query.trim());
+    else q.delete('q');
+    if (this._sort && this._sort !== this._defaultSort()) q.set('orden', this._sort);
+    else q.delete('orden');
     const s = q.toString();
     history.replaceState(history.state, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
   }
+
+  /** search/bar: Layout=Compact y placeholder corto en Mobile (descripción de search/bar en Figma). */
+  _layoutSearch() {
+    if (!this._search || !this._listing) return;
+    const compact = this._mobile.matches;
+    this._search.setAttribute('layout', compact ? 'compact' : 'horizontal');
+    this._search.setAttribute('placeholder', T.searchPlaceholder(this._listing, compact));
+  }
+
+  _defaultSort() { return this._query.trim() ? 'relevancia' : 'recomendados'; }
+
+  /** Orden vigente: el elegido si sigue disponible (Más relevantes solo con texto); si no, el de por defecto. */
+  _currentSort() {
+    const s = SORTS.find((o) => o.value === this._sort);
+    return s && (!s.needsQuery || this._query.trim()) ? s.value : this._defaultSort();
+  }
+
+  _opts() { return { query: this._query, sort: this._currentSort() }; }
 
   // ---------- Estructura ----------
 
@@ -169,7 +204,23 @@ export class ChintProductsPage extends ChintElement {
 
     // Encabezado: el <h1> del CMS (slot title); sin él (demo), el nombre del nivel.
     // Mobile y Tablet: «Ver familias / Ver subfamilias» abre el bottom sheet de navegación (no en una familia).
-    const header = el('div', { class: 'header' }, el('div', { class: 'title' }, el('slot', { name: 'title' }, el('span', { class: 'fallback-title' }, L.title))));
+    const titleRow = el('div', { class: 'title-row' }, el('div', { class: 'title' }, el('slot', { name: 'title' }, el('span', { class: 'fallback-title' }, L.title))));
+    // Buscador del nivel (Figma: search/bar debajo del título; Compact en Mobile). Filtra la grilla en el lugar.
+    this._search = el('chint-search-bar', { class: 'search', name: 'q', value: this._query || null, 'aria-label': T.searchLabel(L) });
+    let timer;
+    const search = () => {
+      clearTimeout(timer);
+      if (this._search.value === this._query) return;
+      this._query = this._search.value;
+      this._from = this._to = 1;
+      this._writeState();
+      this._syncFilters();
+      this._renderResults();
+    };
+    this._search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 250); });
+    this._search.addEventListener('chint:search-submit', search);
+    const header = el('div', { class: 'header' }, titleRow, this._search);
+    this._layoutSearch();
     if (L.nav) {
       // Bottom sheet de navegación (Figma 1443:15385 · 1443:15549): título en plural y la lista de links, sin caja.
       this._navDrawer = el('chint-filter-drawer', {}, el('span', { slot: 'title' }, T.navSheet[L.level]),
@@ -180,7 +231,8 @@ export class ChintProductsPage extends ChintElement {
         })));
       const open = el('chint-button', { type: 'tertiary', class: 'nav-button', 'show-right-icon': true, 'right-icon': 'chevron-down' }, T.nav[L.level]);
       open.addEventListener('click', () => this._navDrawer.show());
-      header.append(open, this._navDrawer);
+      titleRow.append(open);
+      header.append(this._navDrawer);
     }
 
     // Columna lateral (≥ 1024): navegación (Productos, categoría) o filtros técnicos (familia).
@@ -189,24 +241,25 @@ export class ChintProductsPage extends ChintElement {
     this._asideFilters = el('div', { class: 'filters' });
     aside.append(this._asideFilters);
 
-    // Barra de resultados.
-    this._chips = el('div', { class: 'chips' });
-    this._clear = el('chint-button', { type: 'tertiary', class: 'clear' }, T.clear);
-    this._clear.addEventListener('click', () => this._setSelection({}));
-    this._countText = el('p', { class: 'count role-body-sm', 'aria-live': 'polite' });
-    this._switcher = el('chint-control-view-switcher', { 'active-view': this._view });
-    this._switcher.addEventListener('change', (e) => {
+    // Barra de resultados: results/toolbar (chips, cantidad, Ordenar por, vista; Filtros en Tablet y Mobile).
+    this._countText = el('span', { slot: 'count' });
+    this._sortField = el('chint-field-dropdown', { slot: 'sort', name: 'orden', 'label-inside': true }, el('span', { slot: 'label' }, T.sort));
+    this._sortField.addEventListener('change', () => {
+      this._sort = this._sortField.value;
+      this._from = this._to = 1;
+      this._writeState();
+      this._renderResults();
+    });
+    const toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-count': true, 'show-sort': true, 'show-view': true, 'show-filters': L.filters.length ? true : null, 'active-view': this._view },
+      this._countText, this._sortField);
+    toolbar.addEventListener('chint:filters', () => this._drawer.show());
+    toolbar.addEventListener('chint:clear', () => this._setSelection({}));
+    toolbar.addEventListener('chint:view', (e) => {
       this._view = e.detail.view;
       try { localStorage.setItem(VIEW_KEY, this._view); } catch { /* sin almacenamiento */ }
       this._renderResults();
     });
-    // Mobile y Tablet: botón Filtros (button Secondary sm con icon/filters y contador) que abre el drawer.
-    this._filtersButton = el('chint-button', { type: 'secondary', size: 'sm', class: 'filters-button', 'show-left-icon': true }, el('span', { slot: 'counter' }));
-    this._filtersButton.addEventListener('click', () => this._drawer.show());
-    this._applied = el('div', { class: 'applied' }, this._filtersButton, this._chips, this._clear);
-    const toolbar = el('div', { class: 'toolbar' },
-      this._applied,
-      el('div', { class: 'meta' }, this._countText, this._switcher));
+    this._toolbar = toolbar;
 
     // Drawer de filtros (Mobile y Tablet): mismos grupos que la columna, en cajas, con pie.
     this._drawerApply = el('span', { slot: 'apply-label' });
@@ -289,9 +342,9 @@ export class ChintProductsPage extends ChintElement {
     this._renderResults();
   }
 
-  /** Conteos, deshabilitadas (sin resultados), tildadas y chips. */
+  /** Conteos, deshabilitadas (sin resultados), tildadas, chips y opciones de orden. */
   _syncFilters() {
-    const { groups, applied, products } = applyFilters(this._listing, this._selection);
+    const { groups, applied, products } = applyFilters(this._listing, this._selection, this._opts());
     const byKey = new Map(groups.map((g) => [g.key, new Map(g.options.map((o) => [o.value, o]))]));
     for (const { key, value, el: opt } of this._options ?? []) {
       const o = byKey.get(key)?.get(value);
@@ -302,38 +355,39 @@ export class ChintProductsPage extends ChintElement {
       opt.toggleAttribute('disabled', o.count === 0 && !o.selected);
     }
 
-    // Chips de lo aplicado, con × (el único lugar donde se usan chips) y «Borrar filtros».
-    this._chips.replaceChildren(...applied.map(({ key, value }) => {
-      const chip = el('chint-chip-filter', { selected: true, 'show-close': true, 'aria-label': T.removeChip(value) }, value);
+    // Chips de lo aplicado, con × (el único lugar donde se usan chips); «Borrar filtros» lo pone results/toolbar.
+    for (const c of this._toolbar.querySelectorAll('[slot="applied"]')) c.remove();
+    this._toolbar.append(...applied.map(({ key, value }) => {
+      const chip = el('chint-chip-filter', { slot: 'applied', selected: true, 'show-close': true, 'aria-label': T.removeChip(value) }, value);
       chip.addEventListener('change', () => this._toggle(key, value, false));
       return chip;
     }));
-    this._chips.hidden = !applied.length;
-    this._clear.hidden = !applied.length;
-
-    // Botón Filtros: solo si el nivel tiene filtros. Con filtros aplicados muestra el contador (Figma, Mobile).
-    const n = applied.length;
-    this._filtersButton.hidden = !this._listing.filters.length;
-    // Sin filtros en el nivel (Productos, categoría), la fila no ocupa lugar.
-    this._applied.hidden = !this._listing.filters.length;
-    this._filtersButton.toggleAttribute('show-counter', n > 0);
-    this._filtersButton.querySelector('[slot="counter"]').textContent = n ? String(n) : '';
-    this._setLabel(this._filtersButton, n ? '' : T.filters);
-    if (n) this._filtersButton.setAttribute('aria-label', T.filtersCount(n));
-    else this._filtersButton.removeAttribute('aria-label');
+    this._toolbar.toggleAttribute('show-applied', applied.length > 0);
+    // Botón Filtros (Tablet y Mobile): con filtros aplicados, ícono + contador (Figma).
+    if (applied.length) this._toolbar.setAttribute('filters-count', applied.length);
+    else this._toolbar.removeAttribute('filters-count');
     this._drawerApply.textContent = T.apply(products.length);
+    this._syncSort();
   }
 
-  _setLabel(button, text) {
-    for (const node of [...button.childNodes]) if (node.nodeType === Node.TEXT_NODE) node.remove();
-    if (text) button.prepend(text);
+  /** Opciones de «Ordenar por»: «Más relevantes» solo con texto buscado. */
+  _syncSort() {
+    const current = this._currentSort();
+    const options = SORTS.filter((s) => !s.needsQuery || this._query.trim());
+    const key = options.map((o) => o.value).join('|');
+    if (this._sortKey !== key) {
+      this._sortKey = key;
+      for (const o of this._sortField.querySelectorAll('[slot="options"]')) o.remove();
+      this._sortField.append(...options.map((o) => el('chint-dropdown-option', { slot: 'options', value: o.value }, o.label)));
+    }
+    for (const o of this._sortField.querySelectorAll('[slot="options"]')) o.toggleAttribute('selected', o.getAttribute('value') === current);
   }
 
   // ---------- Resultados ----------
 
   _renderResults() {
     if (!this._listing) return;
-    const { products } = applyFilters(this._listing, this._selection);
+    const { products } = applyFilters(this._listing, this._selection, this._opts());
     const total = products.length;
     const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
     this._to = Math.min(this._to, pages);
@@ -348,13 +402,13 @@ export class ChintProductsPage extends ChintElement {
     this._pagination.hidden = pages <= 1 || this._mobile.matches;
     this._pagination.setAttribute('total', pages);
     this._pagination.setAttribute('current', this._to);
-    this._switcher.setAttribute('active-view', this._view);
+    this._toolbar.setAttribute('active-view', this._view);
 
     // En Mobile no hay selector de vista (oculto en Figma): siempre grilla de 2 columnas.
     const list = this._view === 'list' && !this._mobile.matches;
     this._list.dataset.view = list ? 'list' : 'grid';
     if (!shown.length) {
-      this._list.replaceChildren(el('p', { class: 'empty role-body' }, T.empty));
+      this._list.replaceChildren(el('p', { class: 'empty role-body' }, this._query.trim() ? T.emptyQuery(this._query.trim()) : T.empty));
       return;
     }
     this._list.replaceChildren(...shown.map((p) => (list ? this._row(p) : this._card(p))));

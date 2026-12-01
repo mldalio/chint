@@ -2,7 +2,8 @@
 // Hoy lee el mismo JSON que la ficha (loadCatalog, generado por scripts/productos.mjs); con Typesense será una
 // búsqueda facetada por Macro_Familia / Familia con los mismos filtros. La interfaz no cambia:
 //   getListing({ category, family }) → la página (título, migas, navegación, filtros y productos)
-//   applyFilters(listing, selection)  → productos que cumplen la selección y conteo de cada opción
+//   applyFilters(listing, selection, { query, sort }) → productos que cumplen la búsqueda y la selección, ordenados,
+//                                                       y conteo de cada opción
 // Niveles (decisión 2026-12-01, nota de Figma «Datos Macroled → CHINT»):
 //   Productos (todas) → Categoría (Macro_Familia, p. ej. Riel DIN) → Familia (Familia, p. ej. Disyuntor).
 //   En Productos y en una categoría, la columna muestra el nivel siguiente (navegación). Los filtros técnicos
@@ -108,6 +109,32 @@ export async function getListing({ category = null, family = null } = {}) {
 
 const valueOf = (p, key) => (key === TYPE_FILTER ? p.subfamily : p.specs?.[key]) ?? null;
 
+/** Opciones de «Ordenar por» (Figma, results/toolbar). «Más relevantes» solo con texto buscado. */
+export const SORTS = [
+  { value: 'relevancia', label: 'Más relevantes', needsQuery: true },
+  { value: 'recomendados', label: 'Recomendados' },
+  { value: 'codigo-asc', label: 'Código A–Z' },
+  { value: 'codigo-desc', label: 'Código Z–A' },
+];
+
+// Búsqueda dentro del nivel (PROVISORIO hasta Typesense): sin mayúsculas ni tildes; todas las palabras tienen que
+// aparecer en el código o en la descripción.
+const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const words = (q) => norm(q).split(/\s+/).filter(Boolean);
+const matchesQuery = (p, terms) => {
+  if (!terms.length) return true;
+  const hay = `${norm(p.sku)} ${norm(p.description)}`;
+  return terms.every((t) => hay.includes(t));
+};
+// Relevancia: código que empieza igual, código que lo contiene, descripción (como src/data/buscar.js).
+const relevance = (p, q) => {
+  const sku = norm(p.sku);
+  const nq = norm(q).trim();
+  if (sku.startsWith(nq)) return 0;
+  if (sku.includes(nq)) return 1;
+  return 2;
+};
+
 /**
  * Aplica la selección de filtros y cuenta cada opción.
  * Entre opciones de un mismo filtro es «o»; entre filtros, «y». El conteo de una opción es cuántos productos habría
@@ -115,16 +142,25 @@ const valueOf = (p, key) => (key === TYPE_FILTER ? p.subfamily : p.specs?.[key])
  * (Figma: deshabilitada, no oculta).
  * @param {{ filters: Array<{ key, label }>, products: Array<object> }} listing
  * @param {Record<string, string[]>} selection valores elegidos por clave de filtro
+ * @param {{ query?: string, sort?: string }} [options] texto buscado dentro del nivel y orden (SORTS)
  * @returns {{ products: Array<object>, groups: Array<{ key, label, options: Array<{ value, count, selected }> }>, applied: Array<{ key, value }> }}
  */
-export function applyFilters(listing, selection = {}) {
+export function applyFilters(listing, selection = {}, { query = '', sort = 'recomendados' } = {}) {
+  const terms = words(query);
+  const base = terms.length ? listing.products.filter((p) => matchesQuery(p, terms)) : listing.products;
   const active = listing.filters.filter((f) => selection[f.key]?.length);
   const match = (p, except) => active.every((f) => f.key === except || selection[f.key].includes(valueOf(p, f.key)));
-  const products = listing.products.filter((p) => match(p));
+  let products = base.filter((p) => match(p));
+  if (sort === 'codigo-asc' || sort === 'codigo-desc') {
+    products = [...products].sort((a, b) => collator.compare(a.sku, b.sku) * (sort === 'codigo-desc' ? -1 : 1));
+  } else if (sort === 'relevancia' && terms.length) {
+    products = products.map((p, i) => [p, relevance(p, query), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([p]) => p);
+  }
 
   const groups = listing.filters.map((f) => {
+    // Las opciones son las del nivel (no desaparecen al buscar); los conteos, los de lo buscado.
     const values = new Set(listing.products.map((p) => valueOf(p, f.key)).filter(Boolean));
-    const pool = listing.products.filter((p) => match(p, f.key));
+    const pool = base.filter((p) => match(p, f.key));
     const options = [...values].sort(collator.compare).map((value) => ({
       value,
       count: pool.filter((p) => valueOf(p, f.key) === value).length,

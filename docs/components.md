@@ -176,6 +176,13 @@
 
 > Fila de opción de un filtro: control (checkbox, radio o ninguno), ícono opcional, etiqueta y cantidad de resultados. Checkbox = selección múltiple; Radio = selección única; None = lista de selección única resaltada (ej. sidebar del Blog). Selected tilda el control; Disabled = opción sin resultados.
 
+## results/toolbar
+
+> Barra superior de un listado de resultados (03 Resultados y 04 Productos). Start: botón Filtros (Show filters, abre el panel de filtros en tablet y mobile), slot Applied con los chips de lo aplicado (chip/filter Selected con ×) y «Borrar filtros» (button Tertiary), y la cantidad (Count, role/body en color/text/secondary). End: «Ordenar por» (field/dropdown con Label inside: Recomendados · Código A–Z · Código Z–A; con texto buscado se suma «Más relevantes») y el selector de vista (Show view, control/view-switcher). Breakpoint=Mobile: dos filas, Filtros + chips arriba y cantidad + orden abajo (el orden solo con el valor); sin selector de vista. En código, Breakpoint es media query.
+
+- Props: Breakpoint (Desktop · Mobile), Count, Show count, Show sort, Show filters, Applied (slot), Show applied, Show view. En código: `show-filters`, `filters-count`, `show-applied` + slot `applied`, `show-count` + slot `count`, `show-sort` + slot `sort`, `show-view` + `active-view`; eventos `chint:filters`, `chint:clear`, `chint:view`.
+- 2026-12-01: pasó de componente local de 03 Buscador y resultados a 00 Componentes (4 · Controles y formularios), como set con Breakpoint; suma el slot Applied y el selector de vista. Lo usan 03 Resultados y las 20 pantallas de 04 Productos.
+
 ## filter/group-header
 
 > Encabezado de un grupo de filtros: título y flecha para abrir/cerrar. Se usa dentro de filter/group.
@@ -419,4 +426,4 @@
 
 > Página 04 Productos (`8:2`): secciones Desktop · 1440 (`1321:44155`), Desktop · 1920 (`1360:7784`), Wide · 2560 (`1360:10328`), Tablet · 768 (`1420:12659`) y Mobile · 390 (`1362:11743`). No es un componente de la página 00 Componentes: es la composición del listado.
 
-- `<chint-products-page data-category="<slug>" data-family="<slug>">` con el `<h1 slot="title">` de la página y la banda de videos por los slots `articles-title` y `articles`. Usa breadcrumbs, filter/group, filter/option, filter/drawer, chip/filter, control/view-switcher, card/product, product/related-row (vista lista provisoria), pagination, button y modal/product-downloads. Datos: `src/data/listado.js`.
+- `<chint-products-page data-category="<slug>" data-family="<slug>">` con el `<h1 slot="title">` de la página y la banda de videos por los slots `articles-title` y `articles`. Usa breadcrumbs, search/bar (buscador del nivel), results/toolbar (chips, cantidad, Ordenar por, vista), filter/group, filter/option, filter/drawer, chip/filter, card/product, product/related-row (vista lista provisoria), pagination, button y modal/product-downloads. Datos: `src/data/listado.js`.

@@ -33,11 +33,11 @@ Listado de productos de un nivel: Productos (todas las categorías) → categor�
 | Parte (Figma) | Componente | Notas |
 | --- | --- | --- |
 | Migas de pan | `<chint-breadcrumbs>` | Inicio · Productos · categoría · familia. |
+| Buscador | `<chint-search-bar>` | Debajo del título. Busca dentro del nivel por código y descripción y filtra la grilla en el lugar (conteos incluidos). Placeholder «Buscar en <nivel> por código o descripción»; en Mobile, Compact y «Buscar en <nivel>». |
 | Encabezado | slot `title` (`role/heading-2`) | Mobile y Tablet: «Ver familias» / «Ver subfamilias» (button Tertiary con `chevron-down`) abre el bottom sheet de navegación (`<chint-filter-drawer>` sin pie). En una familia no hay botón: se vuelve por las migas. |
 | Columna lateral (≥ 1024) | `<chint-filter-group>` + `<chint-filter-option control="none" href>` | Productos y categoría: navegación al nivel siguiente, con cantidad, sin opción marcada. |
 | Filtros (familia) | `<chint-filter-group type="box">` + `<chint-filter-option>` | «Tipo de producto» (si las subfamilias son tipos, p. ej. Accesorios Riel DIN) y los filtros técnicos de la familia. Abiertos los 3 primeros. Siempre con conteo; sin resultados, deshabilitada (no oculta). |
-| Barra de resultados | `<chint-chip-filter selected show-close>` · button Tertiary «Borrar filtros» · `<chint-control-view-switcher>` | Chips de lo aplicado (quitan con un clic). «N productos» o «24 de N productos». |
-| Botón Filtros (< 1024) | `<chint-button type="secondary" size="sm" show-left-icon show-counter>` | Abre `<chint-filter-drawer show-footer>` con los mismos grupos; pie «Borrar filtros» · «Ver N resultados». Con filtros aplicados, solo ícono y contador (`aria-label` «Filtros (n)»). |
+| Barra de resultados | `<chint-results-toolbar>` | Chips de lo aplicado (`<chint-chip-filter>`, quitan con un clic) y «Borrar filtros», «N productos» o «24 de N productos», «Ordenar por» (`<chint-field-dropdown label-inside>`: Recomendados · Código A–Z · Código Z–A; con texto buscado, «Más relevantes» primero y por defecto) y vista. Por debajo de 1024, botón Filtros con contador que abre `<chint-filter-drawer show-footer>` (pie «Borrar filtros» · «Ver N resultados»). |
 | Grilla | `<chint-card-product>` | Desktop: columnas por `layout/card-min` (3 en 1440); Tablet: 2; Mobile: 2 columnas a sangre (Layout Mobile · 2 columns). «Descargas» abre `<chint-modal-product-downloads>`. |
 | Vista lista | `<chint-product-related-row show-button>` | **Provisoria** (decisión 2026-12-01): Figma no tiene la vista Lista. En Mobile no hay selector (oculto en Figma): siempre grilla. |
 | Paginación híbrida | texto «Mostrando N de T» · button Secondary «Cargar más productos» · `<chint-pagination>` | 24 por página. «Cargar más» suma la página siguiente; los números van a una página y suben al inicio de la grilla. En Mobile, solo «Cargar más». |
@@ -45,13 +45,13 @@ Listado de productos de un nivel: Productos (todas las categorías) → categor�
 
 ## Estado en la URL
 
-Filtros y página quedan en la URL (`history.replaceState`), así al volver de una ficha el listado reaparece igual: `?polos=2P&polos=4P&pagina=2`. Clave = columna sin `U_` en minúsculas; «Tipo de producto» = `tipo`. La vista elegida (lista · grilla) se recuerda en `localStorage` (`chint:vista-productos`).
+Filtros, texto buscado, orden y página quedan en la URL (`history.replaceState`), así al volver de una ficha el listado reaparece igual: `?polos=2P&polos=4P&q=nxl&orden=codigo-asc&pagina=2`. Clave = columna sin `U_` en minúsculas; «Tipo de producto» = `tipo`. La vista elegida (lista · grilla) se recuerda en `localStorage` (`chint:vista-productos`).
 
 ## Estados
 
 - Cargando: `aria-busy="true"` y «Cargando productos…» (`role="status"`).
 - Error de datos: «No se pudieron cargar los productos.» · Slug inexistente: «No encontramos esta categoría.»
-- Sin resultados con los filtros: «No hay productos con estos filtros.» (las opciones en 0 quedan deshabilitadas, así que solo pasa con una URL armada a mano).
+- Sin resultados con los filtros: «No hay productos con estos filtros.» (las opciones en 0 quedan deshabilitadas, así que solo pasa con una URL armada a mano). Sin resultados para el texto buscado: «No encontramos productos para “…”. Probá con otro código o modelo.» (como el buscador del navbar).
 - Imagen de la base que no carga: se quita y se ve placeholder/image.
 
 ## Accesibilidad
@@ -67,4 +67,4 @@ Filtros y página quedan en la URL (`history.replaceState`), así al volver de u
 - Nombres visibles de los filtros y sus valores salen de la base tal cual («Tipo de protección», «CLASE A - CORRIENTE ALTERNA…»); Figma muestra «Tipo (clase)» y «A».
 - Columna lateral de 250 sin token (se usa `size/menu-column`, 280); «Mostrando N de T» en #5b6472 sin variable (se usa `color/text/secondary`).
 - La banda de videos depende del CMS del blog (sin fuente de datos todavía).
-- Ordenar por: la regla de Figma lo menciona (dropdown) pero no está en las pantallas finales: no se construyó.
+- Búsqueda y relevancia provisorias en `src/data/listado.js` hasta Typesense.
