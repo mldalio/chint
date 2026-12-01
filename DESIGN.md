@@ -479,12 +479,18 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-navbar>` | `<a slot="links">` (Productos con `data-chint-menu="products"`), slots `cta` y `legal`, `home-href`; `openMega()`, `openDrawer()`; evento `chint:search` | `<header>` + `<nav aria-label="Principal">`. Desktop (≥ 1024): logo lg, menu/primary, button/icon Primary md; mega menú con menu/family y card/family sm Leading sobre `bg/subtle` a sangre. Mobile y Tablet: `<dialog>` de tres niveles (menu/primary, menu/family, card/family sm Trailing). Capa 4 |
 | `<chint-footer>` | slots `description`, `phone`, `column` (título + links) y `bottom`; `data-chint-icon` en los links de redes; `home-href`, `nav-label` | `bg/inverse` con `text/inverse` e `icon/inverse`, logo On dark. Padding `space/padding/4xl` · `xl-2xl` · `layout/gutter`, gap `space/gap/3xl`; columnas con `space/gap/5xl`. Barra inferior con borde `border/subtle` y `role/body-sm`. Desktop en fila, Tablet marca arriba, Mobile apilado |
 | `<chint-document-row>` | Title (contenido), slots `meta` y `action-label`; `format` (pdf · other), `href`, `target` | Ícono `file-pdf` (Pdf) o `file-text` (Other) en `icon/brand` sobre `bg/subtle` de `size/thumbnail`; título `role/body-lg-strong`, meta `role/body-sm` en `text/tertiary`; button Primary md con `download`. Stacked en Mobile (media query), botón a todo el ancho |
+| `<chint-breadcrumbs>` | un hijo `<a>`/`<span>` por nivel (Levels 2–5), `nav-label` | `<nav><ol>` con un `<li>` por hijo (slots con asignación manual); `role/body-sm`, niveles `text/tertiary`, separador `text/disabled`, actual `text/brand` con `aria-current` |
+| `<chint-card-product>` | `layout` (desktop · mobile-1-column · mobile-2-columns), Name (contenido), slots `pills` (`<chint-tag-feature>`), `description`, `image`; `show-copy-code`, `show-downloads`, `href` | `bg/page`, borde `border/subtle`, `radius/xl`; nombre `role/body-lg-strong`; «Copiar código» con aviso «Copiado»; Descargas (button Secondary) emite `chint:downloads`; Ver producto (button Primary) es el link. 2 columns sin radio, bordes derecho e inferior |
+| `<chint-product-related-group>` | slots `title` y `see-more`, filas hijas, `open`, `expanded` | Caja `bg/subtle`, borde `border/default`, `radius/lg`. Acordeón con product/group-header; hasta 3 filas y pie product/see-more que expande en el lugar. Cantidad = filas |
+| `<chint-section-related-products>` | slots `title` y `link`, `href`, `show-link`, cards hijas | Banda `bg/subtle` a sangre; section/heading; track con scroll-snap de 5 · 3 · 1 cards por página (media queries), carousel/arrow y carousel/dot |
+| `<chint-product-summary>` | slots `breadcrumbs`, `image`, `category`, `title` (h1), `summary`, `variants`, `actions` | Dos columnas (`space/gap/3xl`) desde 1024; foto arriba por debajo. Nombre `role/heading-1`, categoría `role/body` en `text/brand`, resumen `role/body-lg` en `text/secondary`; divisores `border/default` |
+| `<chint-product-page>` | `data-product` (slug), slot `title` (h1 del CMS), `href-template` | Ficha completa (06 Ficha, `513:2429`): product/summary, tab/list con paneles Especificaciones · Accesorios · Compatibilidad · Documentos, section/related-products. Datos de `src/data/productos.js` |
 
 ### Accesorios
 
 - Un **accesorio** es otro producto del catálogo vinculado a un producto. Reemplaza al término «despiece» en todo el sitio (textos, nombres de componentes, campos y código).
 - No hay vista explotada ni lista de piezas.
-- En la ficha, los accesorios y los productos relacionados se muestran en grupos de cards con **un máximo de 3 filas**. `TODO` (diseño): qué pasa si hay más (link «Ver todos», carrusel u otra solución).
+- En la ficha, los accesorios y los productos compatibles se muestran en grupos (product/related-group) con **un máximo de 3 filas**; si hay más, el pie «Ver los N…» (product/see-more) expande la lista en el lugar (regla de Figma). Los productos relacionados van en un carrusel (section/related-products).
 - Cada accesorio usa la misma card de producto y lleva a su ficha.
 
 ### Descargas
@@ -558,14 +564,19 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - variant/option: ancho mínimo de 72 sin token. variant/table-row: columna del código de 220 sin token; sin variante Mobile.
 - product/spec-row y product/spec-group: padding vertical de 14 y gap de 10 sin token. product/table-header: confirmar si sigue haciendo falta (spec-group tiene su propio encabezado).
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
-- carousel/arrow: sin Hover, Pressed ni Disabled. Carrusel completo y paneles de pestañas: no están en Figma.
+- carousel/arrow: sin Hover, Pressed ni Disabled.
+- card/product: gap entre pills en el primitivo `space/4`; alto de imagen de 160 (1 column) y 140 (2 columns) sin token; la descripción dice que Mobile va sin borde ni radio pero la variante 1 column los tiene.
+- product/related-group: padding y gap de las filas en el primitivo `space/8`.
+- section/related-products y product/summary: paddings verticales (60, 48, 24) y gap de 32 fijo sin variable; ratio de la foto de la ficha en Tablet y Mobile.
+- Ficha: paddings de los paneles de pestañas (60 · 48/72) y de la barra de pestañas (24) sin variable; accesorios divididos en Repuestos · Accesorios · Complementos sin dato en la base; textos de tooltip de especificaciones.
+- breadcrumbs: sin Hover.
 - navbar: padding lateral de 24 del drawer en Tablet (en código `space/padding/xl`, fluido).
 - Mega menú: nombres visibles de familias y su imagen no están en la base (provisorio en `src/data/`); URLs de redes del drawer; componente search.
 - Token de scrim para overlays.
 - Ratios de imagen.
-- Configurar Typesense: fuente maestra y esquema (incluidos accesorios y descargas). Mientras tanto, CSV → `demo/fixtures/`.
+- Configurar Typesense: fuente maestra y esquema (incluidos accesorios, descargas, grupo de cada característica, variantes, relacionados, nombre comercial y resumen). Mientras tanto, CSV → `demo/fixtures/` (decisiones 2026-11-30 y 2026-12-01).
+- Estructura de URL de la ficha (`docs/urls.md`).
 - Configurar el webhook de n8n del formulario de contacto.
-- Qué pasa cuando los accesorios o relacionados superan 3 filas.
 - Contenido y agrupación del modal de descargas.
 
 ---
@@ -584,7 +595,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | menu/family | `682:628` | 2 · Navegación | Label, Device (Desktop · Mobile), State (Default · Selected · Pressed) · **construido** (`<chint-menu-family>`) |
 | footer | `414:1837` | 2 · Navegación | Size (Desktop · Tablet · Mobile) · **construido** (`<chint-footer>`) |
 | tab · tab/list | `520:124` · `1178:15242` | 2 · Navegación | tab: Size (md · sm · lg), State (Default · Active), Label, Count, Show count · tab/list: slot Tabs · **construidos** (`<chint-tab>`, `<chint-tab-list>`) |
-| breadcrumbs | `859:756` | 2 · Navegación | |
+| breadcrumbs | `859:756` | 2 · Navegación | Levels (2 · 3 · 4 · 5), Level 1–4, Current · **construido** (`<chint-breadcrumbs>`) |
 | pagination/item · pagination | `1119:3502` · `1119:3503` | 2 · Navegación | Type (Prev · Next · Page · Ellipsis), State (Default · Hover · Focus · Disabled · Current), Number, Show label · pagination/item **construido** (`<chint-pagination-item>`) |
 | button | `414:908` | 3 · Acciones | Type (Primary · Secondary · Tertiary), Tone (Default · On dark), Size (sm · md · lg), State (Default · Hover · Pressed · Focus · Disabled), Label, Show text, Show left icon, Left icon, Show right icon, Right icon · **construido** (`<chint-button>`) |
 | button/icon | `841:333` | 3 · Acciones | Size (sm · md · lg), Type (Primary · Secondary · Tertiary), State (Default · Hover · Focus · Pressed · Disabled), Icon (swap) · **construido** (`<chint-button-icon>`) |
@@ -606,7 +617,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | stat/item | `860:309` | 5 · Contenido y datos | Type (Card · Divider), Value, Label, Description, Show description · **construido** (`<chint-stat-item>`) |
 | badge/certification | `860:313` | 5 · Contenido y datos | Label, Logo · **construido** (`<chint-badge-certification>`) |
 | card/category | `573:1124` | 6 · Cards y bloques | |
-| card/product | `1291:14651` | 6 · Cards y bloques | |
+| card/product | `1291:14651` | 6 · Cards y bloques | Layout (Desktop · Mobile · 1 column · Mobile · 2 columns), Pill 1–4, Show pills, Show description, Show copy code, Show downloads button · **construido** (`<chint-card-product>`) |
 | card/family · card/family-tile | `625:3121` · `1302:4156` | 6 · Cards y bloques | card/family: Title, Detail, Size (sm · md), State (Default · Hover), Layout (Trailing · Leading), Show image, Show arrow · **construido** (`<chint-card-family>`) · card/family-tile: Size (Small · Large), State (Default · Hover) |
 | card/post | `573:1129` | 6 · Cards y bloques | |
 | card/download | `951:736` | 6 · Cards y bloques | |
@@ -614,5 +625,5 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | carousel/arrow · carousel/dot | `761:170` · `1315:18480` | 7 · Media | Direction (Previous · Next) · State (Active · Inactive) · **construidos** (`<chint-carousel-arrow>`, `<chint-carousel-dot>`) |
 | tooltip | `520:119` | 8 · Overlays | Position (Top · Bottom), Title, Text · **construido** (`<chint-tooltip>`, con el disparador icon/info) |
 | modal/product-downloads | `1279:5586` | 8 · Overlays | |
-| product/summary · section/related-products · product/related-group | `1315:4993` · `1311:14102` · `1265:3484` | 9 · Ficha de producto | Size (Desktop · Desktop XL · Tablet · Mobile) |
+| product/summary · section/related-products · product/related-group | `1315:4993` · `1311:14102` · `1265:3484` | 9 · Ficha de producto | product/summary y section/related-products: Size (Desktop · Desktop XL · Tablet · Mobile) · product/related-group: slot Items, Show see more · **construidos** (`<chint-product-summary>`, `<chint-section-related-products>`, `<chint-product-related-group>`); la ficha completa es `<chint-product-page>` (06 Ficha, `513:2429`) |
 | article/step · callout/info · product/mini-card · cta/advisor · article/toc-item | `1246:3629` · `1246:3638` · `1246:3645` · `1246:3654` · `1246:3663` | Componentes — Blog | article/toc-item: State (Active · Default) |
