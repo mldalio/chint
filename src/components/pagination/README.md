@@ -54,4 +54,4 @@ Anterior queda `disabled` en la primera página y Siguiente en la última.
 
 ## Pendientes (TODO)
 
-- En Figma el gap está enlazado al primitivo `space/8`; en código se usa el semántico `space/gap/sm` (mismo valor).
+- Con muchas páginas, en Mobile la fila pasa a dos líneas (Figma no muestra ese caso).

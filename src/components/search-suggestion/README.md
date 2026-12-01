@@ -34,13 +34,11 @@ El host toma `role="listitem"`: va dentro de un `role="list"` (search/results o 
 ## Tokens
 
 - md: padding `space/padding/md`, gap `space/gap/sm-md`, nombre `role/body-xl`. sm: padding `space/padding/sm-md`, gap `space/gap/sm`, nombre `role/body`. Meta `role/body-sm` en `color/text/secondary`; textos con gap `space/gap/xs`.
-- Miniatura `color/bg/brand-subtle`, `radius/xs`, con placeholder/image en `color/icon/brand` a `opacity/placeholder`.
+- Miniatura `size/thumbnail-sm` (md) · `size/thumbnail-xs` (sm), `color/bg/brand-subtle`, `radius/xs`, con placeholder/image de `icon/lg` · `icon/md` en `color/icon/brand` a `opacity/placeholder`.
 - Flecha `icon/arrow-right` en `icon/md`, `color/icon/default`; con Hover y Focus, `color/icon/brand`. Hover `color/bg/subtle`. Radio `radius/sm`.
-- Loading: miniatura y barras en `color/bg/muted`.
+- Loading: miniatura y barras en `color/bg/muted`; barras de `space/padding/md` y `sm-md` de alto (sm: `sm-md` y `sm`), `radius/xs`.
 
 ## Pendientes (TODO)
 
-- Radio enlazado al primitivo `radius/8` (se usa `radius/sm`).
-- Miniatura de 40 (md) y 32 (sm) y placeholder de 28 y 22 sin token: se usan `icon/md` × 2, `icon/sm` × 2, `icon/lg` e `icon/md`.
-- Barras del esqueleto sin token (alto y ancho). Sin animación: no hay tokens de movimiento.
+- Sin animación del esqueleto: no hay tokens de movimiento (DESIGN.md §6).
 - Focus: Figma dibuja un borde de 2 px pegado; se usa el anillo estándar separado (AGENTS.md).

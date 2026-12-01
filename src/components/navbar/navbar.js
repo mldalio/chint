@@ -46,6 +46,7 @@ const T = {
   // Flujo Buscador general (406:1261) y descripción de search/bar.
   searchAll: (q) => `Ver todos los resultados para “${q}”`,
   searchPlaceholderShort: 'Código o modelo',
+  noResults: (q) => `No encontramos productos para “${q}”. Probá con otro código o modelo.`,
   suggestions: 'Sugerencias',
 };
 // Esqueleto solo si la respuesta tarda más de 300 ms (flujo 406:1261 · 3 · Cargando).
@@ -99,9 +100,11 @@ export class ChintNavbar extends ChintElement {
     this._searchBar = el('chint-search-bar', { name: 'q' });
     this._suggestions = el('div', { class: 'suggestions', role: 'list', 'aria-label': T.suggestions });
     this._searchAll = el('chint-search', { class: 'search-all' });
+    // Región viva (siempre en la página, cambia solo su texto): avisa «sin resultados» a lectores de pantalla.
+    this._noResults = el('p', { class: 'no-results role-body', 'aria-live': 'polite' });
     this._searchResults = el('div', { class: 'search-results', hidden: true }, this._suggestions, this._searchAll);
     this._searchPanel = el('div', { class: 'search-panel', id: this._ids.search, part: 'search', hidden: true },
-      el('div', { class: 'search-inner' }, this._searchBar, this._searchResults));
+      el('div', { class: 'search-inner' }, this._searchBar, this._searchResults, this._noResults));
     this._searchBar.addEventListener('input', () => this._onSearchInput());
     this._searchBar.addEventListener('chint:search-submit', (e) => {
       // Enter sin sugerencia resaltada: página de resultados (descripción de search). Cancelable desde la página.
@@ -257,6 +260,7 @@ export class ChintNavbar extends ChintElement {
     if (!query) {
       this._searchResults.hidden = true;
       this._suggestions.replaceChildren();
+      this._noResults.textContent = '';
       return;
     }
     this._loadingTimer = setTimeout(() => {
@@ -264,6 +268,7 @@ export class ChintNavbar extends ChintElement {
       this._suggestions.replaceChildren(...Array.from({ length: SKELETON_ROWS }, () =>
         el('chint-search-suggestion', { size: this._suggestionSize, loading: true, 'show-thumbnail': true, 'aria-hidden': 'true' })));
       this._suggestions.hidden = false;
+      this._noResults.textContent = '';
       this._searchResults.hidden = false;
     }, LOADING_DELAY);
     let result;
@@ -287,10 +292,13 @@ export class ChintNavbar extends ChintElement {
       }
       return s;
     }));
-    this._suggestions.hidden = result.items.length === 0;
+    // Sin resultados (flujo 406:1261 · 4): mensaje y sin enlace a la página de resultados.
+    const empty = result.items.length === 0;
+    this._noResults.textContent = empty ? T.noResults(query) : '';
+    this._suggestions.hidden = false;
     this._searchAll.setAttribute('href', this._resultsHref(query));
     this._searchAll.textContent = T.searchAll(query);
-    this._searchResults.hidden = false;
+    this._searchResults.hidden = empty;
   }
 
   /** ↑↓ recorren las sugerencias (foco real en cada link); ↑ desde la primera vuelve a la barra. */

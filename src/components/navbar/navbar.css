@@ -121,10 +121,8 @@ p { margin: 0; }
 .level-list > li { display: grid; }
 
 /* ── Panel de búsqueda (flujo Buscador general, 406:1261) ──
-   Debajo de la barra, en color/bg/page, con el ancho de contenido de la página (layout/max-width y layout/gutter).
-   TODO (diseño): en Figma los paddings (24 · 40 · 40, y 16 de lateral en Mobile) y los gaps (12 · 16 · 4) no están
-   enlazados a variables: se usan space/padding/xl, space/padding/xl-2xl, layout/gutter, space/gap/sm-md, md y xs.
-   TODO (diseño): sin token de scrim ni sombra: el panel no separa visualmente el contenido de abajo. */
+   Debajo de la barra, en color/bg/page con elevation/overlay, con el ancho de contenido de la página
+   (layout/max-width y layout/gutter). Padding space/padding/xl arriba y space/padding/xl-2xl abajo. */
 .search-panel {
   position: absolute;
   inset-inline: 0;
@@ -133,6 +131,7 @@ p { margin: 0; }
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--chint-color-bg-page);
+  box-shadow: var(--chint-elevation-overlay);
 }
 .search-inner {
   display: flex;
@@ -148,6 +147,14 @@ p { margin: 0; }
   flex-direction: column;
   align-items: flex-start;
   gap: var(--chint-space-gap-md);
+}
+/* Sin resultados (flujo 406:1261 · 4): role/body en color/text/secondary, con el padding de las sugerencias. */
+.no-results:empty { padding: 0; }
+.no-results {
+  margin: 0;
+  padding: var(--chint-space-padding-md);
+  color: var(--chint-color-text-secondary);
+  align-self: stretch;
 }
 .suggestions {
   display: flex;

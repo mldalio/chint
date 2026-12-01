@@ -570,7 +570,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - footer: logo lg en Mobile (la descripción del logo pide md); links sin Hover; URLs de redes.
 - chip/filter: Selected hover (#DCE6FD, brand/100) y Disabled (#FAFAFA, #B8B8B8) en hex sin semántico; borde de Hover en el primitivo `neutral/700`; Size sm igual a md.
 - control/checkbox y control/radio: bordes de 1,5 px y anillo de 5 px sin token; área táctil de 16 px.
-- pagination/item: texto sin estilo `role/*` aplicado (usa las variables de `type/body` en peso strong); Focus de 2 px pegado. pagination: gap en el primitivo `space/8`.
+- pagination/item: Focus de 2 px pegado.
 - tab: padding de 14 y gap de 6 sin semánticos; Active 2 px más alto que Default. tab/list: gap en el primitivo `space/32`.
 - filter/option: padding vertical en el primitivo `space/5`; None con padding de 8 y alto fijo de 34 (el texto no entra). filter/group: gap entre opciones en el primitivo `space/6`.
 - filter/drawer: título en negro puro sin variable; ancho de 400 en Tablet sin token (se usa `layout/measure`); overlay sin scrim.
@@ -579,7 +579,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - product/spec-row y product/spec-group: padding vertical de 14 y gap de 10 sin token. product/table-header: confirmar si sigue haciendo falta (spec-group tiene su propio encabezado).
 - tooltip: padding horizontal de 14, flecha de 14 × 7 y offset de 19 sin token; ancho máximo de 280 sin token (en Mobile hoy queda en 160).
 - carousel/arrow: sin Hover, Pressed ni Disabled.
-- search/bar: la descripción pide botón Buscar en Horizontal, texto regular y limpiar lg en Compact; las variantes no (se construyó como las variantes). Show scope sin comportamiento definido. Grosor de borde sin variable.
+- search/bar: Show scope sin comportamiento definido.
 - card/product: gap entre pills en el primitivo `space/4`; alto de imagen de 160 (1 column) y 140 (2 columns) sin token; la descripción dice que Mobile va sin borde ni radio pero la variante 1 column los tiene.
 - product/related-group: padding y gap de las filas en el primitivo `space/8`.
 - section/related-products y product/summary: paddings verticales sin variable enlazada en Figma (las variantes no tienen modo propio; valores fijos 48 · 32 · 24 que coinciden con `space/section/padding-*`) y gap de 32 fijo sin variable.
@@ -588,7 +588,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - navbar: padding lateral de 24 del drawer en Tablet (en código `space/padding/xl`, fluido).
 - product/media: tokens de movimiento del zoom; factor de zoom (250 %) y tope de alto de la foto a confirmar; scrim del visor.
 - Mega menú: nombres visibles de familias y su imagen no están en la base (provisorio en `src/data/`); URLs de redes del drawer.
-- Buscador (flujo 406:1261): paddings y gaps del panel sin variables; sin scrim ni sombra del panel; «búsquedas frecuentes» y «sin resultados» sin diseño; URL de la página de resultados. search/suggestion: radio en el primitivo `radius/8`, miniatura (40 · 32) y barras del esqueleto sin token. search: el set no tiene descripción.
+- Buscador (flujo 406:1261): URL de la página de resultados; búsquedas frecuentes cuando haya datos.
 - Token de scrim para overlays.
 - Ratios de imagen.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios, descargas, grupo de cada característica, variantes, relacionados, nombre comercial y resumen). Mientras tanto, CSV → `demo/fixtures/` (decisiones 2026-11-30 y 2026-12-01).
