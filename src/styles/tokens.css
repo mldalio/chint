@@ -231,8 +231,8 @@
   --chint-space-section-md: clamp(var(--chint-space-56), 2.5714rem + 3.8095vw, var(--chint-space-96)); /** Separación vertical entre secciones de página (section). */
   --chint-space-section-lg: clamp(var(--chint-space-96), 5.2571rem + 3.0476vw, var(--chint-space-128)); /** Separación vertical entre secciones de página (section). */
   --chint-space-section-xl: clamp(var(--chint-space-128), 7.2571rem + 3.0476vw, var(--chint-space-160)); /** Separación vertical entre secciones de página (section). */
-  --chint-space-section-padding-top: clamp(var(--chint-space-24), 0.5714rem + 3.8095vw, var(--chint-space-64)); /** Padding superior de una sección. Valor por modo: Mobile 24 · Tablet 48 · Desktop 64 · Large 80 · Wide 128. En código, entre Mobile y Desktop es fluido con clamp() (390 → 1440 px) y Large y Wide son escalones por media query. */
-  --chint-space-section-padding-bottom: clamp(var(--chint-space-24), 0.5714rem + 3.8095vw, var(--chint-space-64)); /** Padding inferior de una sección. Valor por modo: Mobile 24 · Tablet 48 · Desktop 64 · Large 80 · Wide 128. En código, entre Mobile y Desktop es fluido con clamp() (390 → 1440 px) y Large y Wide son escalones por media query. */
+  --chint-space-section-padding-top: clamp(var(--chint-space-24), 0.9429rem + 2.2857vw, var(--chint-space-48)); /** Padding superior de una sección de página (resumen de la ficha, panel de pestaña, banda de relacionados). Mobile 24 · Tablet 32 · Desktop 48 · Large 48 · Wide 48: desde 1440 no crece, como el texto. En código es fluido entre Mobile y Desktop con clamp() (390 → 1440 px). */
+  --chint-space-section-padding-bottom: clamp(var(--chint-space-24), 0.9429rem + 2.2857vw, var(--chint-space-48)); /** Padding inferior de una sección de página (resumen de la ficha, panel de pestaña, banda de relacionados). Mobile 24 · Tablet 32 · Desktop 48 · Large 48 · Wide 48: desde 1440 no crece, como el texto. En código es fluido entre Mobile y Desktop con clamp() (390 → 1440 px). */
   --chint-space-gap-xs: var(--chint-space-4); /** Distancia entre elementos. */
   --chint-space-gap-sm: var(--chint-space-8); /** Distancia entre elementos. */
   --chint-space-gap-sm-md: var(--chint-space-12); /** Distancia entre elementos. */
@@ -240,7 +240,7 @@
   --chint-space-gap-lg: clamp(var(--chint-space-20), 1.1571rem + 0.381vw, var(--chint-space-24)); /** Distancia entre elementos. */
   --chint-space-gap-xl: clamp(var(--chint-space-24), 1.3143rem + 0.7619vw, var(--chint-space-32)); /** Distancia entre elementos. */
   --chint-space-gap-xl-2xl: clamp(var(--chint-space-32), 1.8143rem + 0.7619vw, var(--chint-space-40)); /** Distancia entre elementos. */
-  --chint-space-gap-2xl: clamp(var(--chint-space-40), 2.3143rem + 0.7619vw, var(--chint-space-48)); /** Distancia entre elementos. */
+  --chint-space-gap-2xl: clamp(var(--chint-space-32), 1.6286rem + 1.5238vw, var(--chint-space-48)); /** Distancia entre elementos. */
   --chint-space-gap-3xl: clamp(var(--chint-space-48), 2.6286rem + 1.5238vw, var(--chint-space-64)); /** Distancia entre elementos. */
   --chint-space-gap-4xl: clamp(var(--chint-space-56), 2.9429rem + 2.2857vw, var(--chint-space-80)); /** Distancia entre elementos. */
   --chint-space-gap-5xl: clamp(var(--chint-space-64), 3.2571rem + 3.0476vw, var(--chint-space-96)); /** Distancia entre elementos. */
@@ -326,8 +326,6 @@
 /* Large */
 @media (min-width: 1920px) {
   :root {
-    --chint-space-section-padding-top: var(--chint-space-80);
-    --chint-space-section-padding-bottom: var(--chint-space-80);
     --chint-layout-gutter: var(--chint-space-64);
     --chint-layout-viewport: var(--chint-breakpoint-2xl);
   }
@@ -336,8 +334,6 @@
 /* Wide */
 @media (min-width: 2560px) {
   :root {
-    --chint-space-section-padding-top: var(--chint-space-128);
-    --chint-space-section-padding-bottom: var(--chint-space-128);
     --chint-layout-gutter: var(--chint-space-64);
     --chint-layout-viewport: var(--chint-breakpoint-3xl);
   }

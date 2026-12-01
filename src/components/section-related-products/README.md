@@ -35,7 +35,7 @@ Figma: [section/related-products · 1311:14102](https://www.figma.com/design/nXF
 
 ## Pendientes (TODO)
 
-- Padding vertical: Figma usa 60 (Desktop) y 24 (Tablet, Mobile) sin variable; se usa `space/section/padding-top` y `-bottom`.
+- Padding vertical `space/section/padding-top` y `-bottom` (24 → 48), el mismo ritmo que el resumen y el panel de pestaña. En Figma, valores fijos 48 · 32 · 24 sin variable enlazada.
 - Separación entre encabezado y carrusel: 32 fijo sin variable; se usa `space/gap/xl` (24 en Mobile).
 - En Figma Desktop los puntos quedan fuera del frame (posición absoluta); en código van debajo del carrusel, como en Tablet y Mobile.
 - carousel/arrow no tiene estado Disabled en Figma (DESIGN.md §12).

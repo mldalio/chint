@@ -37,7 +37,7 @@ Figma: [product/summary · 1315:4993](https://www.figma.com/design/nXF3np2alZS19
 
 ## Tokens
 
-- Padding `space/padding/2xl` · `layout/gutter`; gap `space/gap/xl` entre migas y contenido; columnas `space/gap/3xl`.
+- Padding `space/section/padding-top` y `-bottom` (24 → 48, el mismo ritmo que el panel de pestaña y relacionados) · `layout/gutter`; gap `space/gap/xl` entre migas y contenido; columnas `space/gap/3xl`.
 - Info con `space/gap/lg`; encabezado con `space/gap/sm-md`; acciones con `space/gap/sm-md`. Divisores `border/default` en `color/border/default`. Foto con `radius/sm`.
 
 ## Pendientes (TODO)
