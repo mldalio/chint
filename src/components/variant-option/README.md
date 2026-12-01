@@ -2,7 +2,7 @@
 
 Figma: [variant/option · 1192:3404](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1192-3404) · Ficha: [doc/variant-option](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1410-4512) (página 00 Documentación)
 
-> Opción de un atributo de variante en la ficha (ej. tensión de bobina). Selección única. Selected: borde de marca de 2 px y texto en negrita. Unavailable: la combinación no existe con lo ya elegido; queda visible con borde punteado (sin tachar) y al elegirla lleva al producto que tiene ese valor. Misma altura y radio que field/dropdown. Usar para hasta 6 opciones con etiquetas cortas.
+> Opción de un atributo de variante en la ficha (ej. tensión de bobina). Selección única. Selected: borde de marca de 2 px y texto en negrita. Unavailable: la combinación no existe con lo ya elegido; queda visible, apagada y tachada, y al elegirla lleva al producto que tiene ese valor. Misma altura y radio que field/dropdown. Usar para hasta 6 opciones con etiquetas cortas.
 > — descripción del componente en Figma
 
 ```html
@@ -32,9 +32,10 @@ Va en el slot `control` de `<chint-variant-selector>`. Todas las opciones de un 
 - Alto 58 (igual que field/dropdown): padding `space/padding/md` y `space/padding/md-lg`, `role/body`, borde `border/default` en `color/border/default`, radio `radius/lg`, `elevation/card`.
 - Hover `color/bg/subtle`.
 - Selected: `color/bg/brand-subtle`, borde de 2 px (`border/strong`) en `color/border/brand`, `role/body-strong` en `color/text/brand`, sin sombra.
-- Unavailable (desde 2026-12-01): `color/bg/page`, borde punteado en `color/border/control`, texto en `color/text/tertiary` sin tachar (se puede elegir, así que cumple 4.5:1), sin sombra.
+- Unavailable (desde 2026-12-01, pedido del equipo): `color/bg/page`, borde punteado claro en `color/border/default` con guiones de 8 y separación de 4, texto en `color/text/disabled` tachado, sin sombra. El punteado lo dibuja un `<rect>` SVG (`.frame`), porque `border-style: dashed` no deja elegir los guiones.
 
 ## Pendientes (TODO)
 
 - Ancho mínimo de 72 sin token.
-- El punteado de Figma (4/4) no se puede elegir en CSS: `border-style: dashed`.
+- Largo (8) y separación (4) de los guiones sin token: se usan `space/padding/sm` y `space/padding/xs`.
+- `color/text/disabled` no llega a 4.5:1 sobre blanco y la opción se puede elegir (decisión del equipo 2026-12-01; el nombre se lee igual y los lectores de pantalla reciben «No disponible»).

@@ -162,7 +162,7 @@
 
 ## variant/option
 
-> Opción de un atributo de variante en la ficha (ej. tensión de bobina). Selección única. Selected: borde de marca de 2 px y texto en negrita. Unavailable: la combinación no existe con lo ya elegido; queda visible con borde punteado (sin tachar) y al elegirla lleva al producto que tiene ese valor. Misma altura y radio que field/dropdown. Usar para hasta 6 opciones con etiquetas cortas.
+> Opción de un atributo de variante en la ficha (ej. tensión de bobina). Selección única. Selected: borde de marca de 2 px y texto en negrita. Unavailable: la combinación no existe con lo ya elegido; queda visible, apagada y tachada, y al elegirla lleva al producto que tiene ese valor. Misma altura y radio que field/dropdown. Usar para hasta 6 opciones con etiquetas cortas.
 
 - Props: Label, State (Default · Hover · Selected · Unavailable). 4 variantes. En código: contenido, `selected`, `unavailable`, `name`, `value`. Rol radio, form-associated.
 

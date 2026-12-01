@@ -17,7 +17,13 @@ export class ChintVariantOption extends ChintRadioControl {
     const sr = (this._sr = document.createElement('span'));
     sr.className = 'visually-hidden';
     sr.textContent = ', No disponible';
-    this.shadowRoot.append(label, sr);
+    // Borde punteado de Unavailable: un <rect> SVG para espaciar los guiones con tokens (ver el CSS).
+    const ns = 'http://www.w3.org/2000/svg';
+    const frame = document.createElementNS(ns, 'svg');
+    frame.setAttribute('class', 'frame');
+    frame.setAttribute('aria-hidden', 'true');
+    frame.append(document.createElementNS(ns, 'rect'));
+    this.shadowRoot.append(label, sr, frame);
   }
 
   get unavailable() { return this.hasAttribute('unavailable'); }
