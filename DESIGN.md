@@ -232,7 +232,7 @@ Cómo elegir un token:
 | `color/icon/inverse` | `white` #ffffff | Íconos sobre fondos oscuros. |
 | `color/icon/attention` | `red/500` #ff0a50 | Íconos de acento en CHINT Red. |
 
-- No hay token de scrim ni de overlay translúcido (`TODO`, ver §8 · Overlays).
+- Scrim (velo detrás de lo que se abre encima): `color/bg/inverse` a `opacity/scrim` (§5 · Opacidad, §8 · Overlays).
 
 ---
 
@@ -278,6 +278,7 @@ Desde 2026-11-30. Medidas fijas que comparten varios componentes y no son espaci
 | `size/thumbnail-lg` | 80 (alias `space/80`) | Imagen de card/family Size sm (mega menú). |
 | `size/thumbnail-sm` · `size/thumbnail-xs` | 40 · 32 (alias `space/40` · `space/32`) | Miniatura de search/suggestion Size md · sm. Desde 2026-12-01. |
 | `size/play` | 56 (alias `space/56`) | Ícono de play sobre la miniatura de un video (card/blog-article Type=Video). Desde 2026-12-01. |
+| `size/handle-width` · `size/handle-height` | 40 · 4 (alias `space/40` · `space/4`) | Handle de un bottom sheet (filter/drawer y modal/product-downloads en Mobile). Desde 2026-12-01. |
 | `size/accent-sm-width` · `size/accent-sm-height` | 6 · 24 (alias `space/6` · `space/24`) | Acento de menú (accent Menu=Default, en menu/family Selected). |
 | `size/menu-column` | 280 | Columna de familias del mega menú (menu/family Desktop). |
 
@@ -332,7 +333,7 @@ No son variables: son estilos de pintura de Figma (página 00 Tokens · Gradient
 
 ### Opacidad
 
-Desde 2026-11-30. Primitivos en la colección `1 · Primitive · Opacity` (`opacity/12`, `20`, `40`, `45`, `80`); los componentes usan los semánticos de `2 · Semantic · Dimension` (mismo valor en todos los modos). En Figma se guardan de 0 a 100; en CSS salen de 0 a 1.
+Desde 2026-11-30. Primitivos en la colección `1 · Primitive · Opacity` (`opacity/12`, `20`, `40`, `45`, `55`, `80`); los componentes usan los semánticos de `2 · Semantic · Dimension` (mismo valor en todos los modos). En Figma se guardan de 0 a 100; en CSS salen de 0 a 1.
 
 | Token | Valor | Uso |
 | --- | --- | --- |
@@ -341,6 +342,7 @@ Desde 2026-11-30. Primitivos en la colección `1 · Primitive · Opacity` (`opac
 | `opacity/overlay-hover` | 12 % | Velo claro de hover sobre fondo oscuro: `color/bg/page` a esta opacidad (button Secondary On dark Hover). |
 | `opacity/overlay-pressed` | 20 % | Velo claro de pressed sobre fondo oscuro (button Secondary On dark Pressed). |
 | `opacity/placeholder` | 45 % | Ilustraciones de reemplazo cuando falta un dato (placeholder/image). |
+| `opacity/scrim` | 55 % | Velo detrás de lo que se abre encima (bottom sheet, modal, panel de filtros, visor): `color/bg/inverse` a esta opacidad. Desde 2026-12-01. En CSS: `color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent)`. |
 
 - La opacidad de un relleno (pintura) no se puede enlazar a una variable en Figma: los velos de 12 y 20 % siguen escritos en el relleno, y en código usan `opacity/overlay-*` con `color-mix()`.
 
@@ -527,7 +529,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 ### Overlays
 
 - Sombra: `elevation/overlay`.
-- Fondo de scrim: `TODO` (token), detrás de lo que se abre encima.
+- Scrim: `color/bg/inverse` a `opacity/scrim`, detrás de lo que se abre encima (`::backdrop` de los `<dialog>`).
 - Modal de descargas: `TODO` (diseño) posición y tamaño en Desktop y Mobile (set `modal/product-downloads`, Anexo A).
 
 ---
@@ -591,7 +593,6 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - product/media: tokens de movimiento del zoom; factor de zoom (250 %) y tope de alto de la foto a confirmar; scrim del visor.
 - Mega menú: nombres visibles de familias y su imagen no están en la base (provisorio en `src/data/`); URLs de redes del drawer.
 - Buscador (flujo 406:1261): URL de la página de resultados; búsquedas frecuentes cuando haya datos.
-- Token de scrim para overlays.
 - Ratios de imagen.
 - Configurar Typesense: fuente maestra y esquema (incluidos accesorios, descargas, grupo de cada característica, variantes, relacionados, nombre comercial y resumen). Mientras tanto, CSV → `demo/fixtures/` (decisiones 2026-11-30 y 2026-12-01).
 - Estructura de URL de la ficha (`docs/urls.md`).
