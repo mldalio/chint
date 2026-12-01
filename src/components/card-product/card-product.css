@@ -9,6 +9,9 @@
   background: var(--chint-color-bg-page);
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
   border-radius: var(--chint-radius-xl);
+  /* elevation/card: su descripción la pide en toda card con borde border/subtle.
+     TODO (diseño): el set card/product de Figma todavía no tiene el estilo de efecto aplicado. */
+  box-shadow: var(--chint-elevation-card);
   overflow: hidden;
   min-inline-size: 0;
   box-sizing: border-box;
@@ -118,6 +121,7 @@
   padding-inline: var(--chint-space-padding-sm-md);
   border-width: 0 var(--chint-border-default) var(--chint-border-default) 0;
   border-radius: var(--chint-radius-none);
+  box-shadow: none; /* grilla con divisores, no cards sueltas */
 }
 :host([layout="mobile-2-columns" i]) .info { gap: var(--chint-space-gap-sm-md); }
 :host([layout="mobile-2-columns" i]) .code { align-items: flex-start; }

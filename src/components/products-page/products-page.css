@@ -94,14 +94,15 @@
 .results[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-sm); }
 .empty { grid-column: 1 / -1; margin: 0; color: var(--chint-color-text-tertiary); }
 
-/* Paginación híbrida: «Mostrando N de T», «Cargar más» y números (Figma: 16 arriba y entre piezas).
+/* Paginación híbrida: «Mostrando N de T», «Cargar más» y números. Con 16 quedaba muy junto (pedido del equipo,
+   2026-12-01): space/gap/xl y space/padding/xl (24 → 32) entre piezas y arriba. TODO (diseño): llevarlo a Figma.
    TODO (diseño): «Mostrando…» está en #5b6472 sin variable; se usa color/text/secondary. */
 .paging {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--chint-space-gap-md);
-  padding-block-start: var(--chint-space-padding-md);
+  gap: var(--chint-space-gap-xl);
+  padding-block-start: var(--chint-space-padding-xl);
   text-align: center;
 }
 
