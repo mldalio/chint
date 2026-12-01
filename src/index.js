@@ -53,5 +53,6 @@ import './components/breadcrumbs/breadcrumbs.js';
 import './components/card-product/card-product.js';
 import './components/product-related-group/product-related-group.js';
 import './components/section-related-products/section-related-products.js';
+import './components/product-media/product-media.js';
 import './components/product-summary/product-summary.js';
 import './components/product-page/product-page.js';

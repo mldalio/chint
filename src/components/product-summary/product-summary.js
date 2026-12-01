@@ -24,7 +24,7 @@ export class ChintProductSummary extends ChintElement {
     }
     this._placeholder = icon('placeholder-image');
     this._placeholder.setAttribute('class', 'icon placeholder');
-    const media = el('div', { class: 'media', part: 'media' }, s.image, this._placeholder);
+    const media = (this._media = el('div', { class: 'media', part: 'media' }, s.image, this._placeholder));
 
     this._category = el('div', { class: 'category role-body' }, s.category);
     this._summary = el('div', { class: 'summary role-body-lg' }, s.summary);
@@ -42,6 +42,7 @@ export class ChintProductSummary extends ChintElement {
   update() {
     const has = (name) => this._slots[name].assignedNodes({ flatten: true }).some((n) => n.nodeType === 1 || n.textContent.trim());
     this._placeholder.style.display = has('image') ? 'none' : '';
+    this._media.classList.toggle('empty', !has('image'));
     this._crumbs.hidden = !has('breadcrumbs');
     this._category.hidden = !has('category');
     this._summary.hidden = !has('summary');

@@ -6,6 +6,7 @@
 import { ChintElement } from '../../base/chint-element.js';
 import { getProductPage } from '../../data/productos.js';
 import '../breadcrumbs/breadcrumbs.js';
+import '../product-media/product-media.js';
 import '../product-summary/product-summary.js';
 import '../variant-selector/variant-selector.js';
 import '../variant-option/variant-option.js';
@@ -158,7 +159,8 @@ export class ChintProductPage extends ChintElement {
     const crumbs = el('chint-breadcrumbs', { slot: 'breadcrumbs' }, ...page.breadcrumbs.map((c) => (c.href ? el('a', { href: c.href }, c.label) : el('span', {}, c.label))));
     const summary = el('chint-product-summary', {},
       crumbs,
-      p.image ? img({ slot: 'image', src: p.image, alt: p.sku, decoding: 'async' }) : null,
+      // Foto del producto (siempre una, URL_Imagen): zoom, Ampliar y Compartir. Sin foto, placeholder del resumen.
+      p.image ? el('chint-product-media', { slot: 'image', 'share-title': p.sku }, img({ src: p.image, alt: p.sku, decoding: 'async' })) : null,
       p.category ? el('span', { slot: 'category' }, p.category) : null,
       // El <h1> del CMS pasa al resumen; sin él (demo), se muestra el SKU.
       el('slot', { name: 'title', slot: 'title' }, el('span', {}, p.sku)),

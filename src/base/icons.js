@@ -9,7 +9,7 @@
 import {
   Search, Menu, X, ChevronLeft, ChevronRight, ChevronUp, ChevronDown,
   ArrowLeft, ArrowRight, ArrowUp, ArrowDown, ArrowUpRight,
-  Download, Funnel, FunnelX, Plus, Minus, Copy, Check, TriangleAlert, FileText, LayoutGrid, List,
+  Download, Funnel, FunnelX, Plus, Minus, Copy, Check, Share2, ZoomIn, TriangleAlert, FileText, LayoutGrid, List,
   Phone, Mail, MapPin, Info,
 } from 'lucide';
 
@@ -34,6 +34,8 @@ const ICONS = {
   plus: Plus,
   minus: Minus,
   copy: Copy,
+  'zoom-in': ZoomIn, // icon/zoom-in: ampliar la foto (product/media)
+  'share-2': Share2, // icon/share: compartir la ficha (product/media)
   check: Check,
   'triangle-alert': TriangleAlert, // icon/alert
   'file-text': FileText, // icon/document

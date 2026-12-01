@@ -466,12 +466,22 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-product-media">
+    <h2 id="demo-product-media" class="role-heading-3">product/media</h2>
+    <p class="role-body-sm demo-muted">Foto del producto (siempre una): zoom al pasar el mouse (desde 1024), Ampliar (visor a pantalla completa, Esc cierra) y Compartir (copia el enlace; en pantallas táctiles, hoja nativa). Abajo: foto rota y sin foto.</p>
+    <div class="demo-gallery-grid">
+      <chint-product-media share-title="NXC-25"><img src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="Contactor NXC-25"></chint-product-media>
+      <chint-product-media share-title="Foto rota"><img src="https://s3.coresagroup.com/CHINT/B2B/no-existe.png" alt="Foto rota"></chint-product-media>
+      <chint-product-media share-title="Sin foto"></chint-product-media>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-product-summary">
     <h2 id="demo-product-summary" class="role-heading-3">product/summary</h2>
     <p class="role-body-sm demo-muted">Figma 1315:4993. Dos columnas desde 1024; foto arriba en Tablet y Mobile. Abajo: accesorio sin variantes y producto sin foto ni resumen.</p>
     <chint-product-summary>
       <chint-breadcrumbs slot="breadcrumbs"><a href="/">Inicio</a><a href="/productos">Productos</a><a href="/productos/comando-motor">Comando motor</a><a href="/productos/comando-motor/contactores">Contactores</a><span>NXC-25 220V 50/60Hz</span></chint-breadcrumbs>
-      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="Contactor NXC-25">
+      <chint-product-media slot="image" share-title="NXC-25"><img src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="Contactor NXC-25"></chint-product-media>
       <span slot="category">CONTACTORES</span>
       <h3 slot="title">NXC-25</h3>
       <span slot="summary">In: 25 A · 3 polos · Aux. incorporado: 1NA + 1NC</span>

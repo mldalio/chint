@@ -27,24 +27,33 @@
   align-items: start;
 }
 
-/* Foto: cuadro 1:1 (como las fotos de la base) con radius/sm y la imagen en object-contain. No se estira con
-   los datos: un producto con pocos datos no achica la foto. Con datos largos queda fija arriba (sticky)
-   mientras la columna de datos se desplaza (decisiones 2026-12-01). */
+/* Foto: en la ficha llega <chint-product-media> (zoom, ampliar y compartir). No se estira con los
+   datos y, con datos largos, queda fija (sticky) debajo del navbar fijo mientras la columna de datos se desplaza
+   (decisiones 2026-12-01). Capa 1: el zoom de la galería pasa por encima de la columna de datos. */
 .media {
   position: sticky;
-  inset-block-start: var(--chint-space-gap-xl);
+  z-index: 1;
+  inset-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-gap-xl));
   display: grid;
   place-items: center;
-  aspect-ratio: 1;
-  border-radius: var(--chint-radius-sm);
-  overflow: hidden;
+  min-inline-size: 0;
 }
-::slotted([slot="image"]) {
-  position: absolute;
-  inset: 0;
+/* Una <img> suelta (sin <chint-product-media>): el mismo panel 1:1 en color/bg/subtle, foto entera (contain). */
+::slotted(img[slot="image"]) {
+  box-sizing: border-box;
   inline-size: 100%;
-  block-size: 100%;
+  aspect-ratio: 1;
+  padding: var(--chint-space-padding-2xl);
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-subtle);
   object-fit: contain;
+}
+::slotted(chint-product-media) { inline-size: 100%; }
+.media.empty {
+  inline-size: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-subtle);
 }
 .placeholder {
   inline-size: var(--chint-icon-2xl);

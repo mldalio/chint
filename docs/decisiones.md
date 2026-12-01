@@ -337,3 +337,11 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Ahora la foto es un cuadro **1:1** en todos los tamaños, como las fotos de la base (750 × 750), con `object-fit: contain`. No depende del alto de los datos.
 - En Desktop la foto queda fija arriba (`position: sticky`) mientras se desplazan datos largos, como en la ficha de Macroled.
 - Figma: Media pasó a 1:1 y alineada arriba en las cuatro variantes de product/summary (`1315:4993`).
+
+## 2026-12-01 · Foto de la ficha en un panel, zoom, Ampliar y Compartir; navbar fijo (pedido del equipo)
+
+- Cada producto tiene **una sola foto** (`URL_Imagen`): no hay galería ni miniaturas.
+- `<chint-product-media>` (Figma product/media `1510:4979` y product/media-viewer `1510:5008`): la foto va en un panel 1:1 `color/bg/subtle` (`radius/xl`) a todo el ancho de su columna, que delimita la foto y la separa de los datos (propuesta A, elegida entre tres). La foto entra entera (`contain`, nunca recortada) aunque sea vertical o apaisada, y `mix-blend-mode: multiply` funde el fondo blanco de las fotos opacas con el panel: en la base hay fotos transparentes y fotos con fondo blanco, y así se ven iguales.
+- Zoom al pasar el mouse (Desktop), Ampliar (visor a pantalla completa) y Compartir (copia el enlace; en pantallas táctiles, hoja nativa), como en la ficha de Macroled. Se construyó primero en código y después se pasó a Figma, con los íconos que Figma ya tenía sugeridos (icon/zoom-in e icon/share).
+- Tamaño: el panel no supera el alto de la pantalla menos el navbar y 2 × `space/section/lg`, para que foto, migas y Compartir entren en pantalla. Para achicarla o agrandarla se cambia ese descuento.
+- El navbar queda fijo arriba (`position: fixed`; el host reserva `layout/navbar-height`). La foto del resumen es sticky debajo del navbar.
