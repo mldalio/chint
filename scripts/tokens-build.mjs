@@ -98,7 +98,19 @@ for (const [k, d] of byMode[F.to]) {
 }
 const between = (x, a, b) => x !== null && x >= Math.min(a, b) && x <= Math.max(a, b);
 
-css += `\n:root {\n${[...base].map(([k, d]) => `  ${k}: ${fluid.get(k) ?? d.value};${d.comment ? ` ${d.comment}` : ''}`).join('\n')}\n}\n`;
+// Tracking de los estilos role/* (letterSpacing en % en Figma → em). Una variable por familia de tamaño
+// (type/heading-1/tracking), para que los encabezados que llegan por slot puedan usarla sin la clase .role-*.
+const trackingName = (r) => r.fontSize.replace(/\/size$/, '/tracking');
+const tracking = new Map();
+for (const r of tokens.$roles) {
+  if (!r.letterSpacing) continue;
+  const name = `--${cssName(trackingName(r).split('/'))}`;
+  const value = `${num(r.letterSpacing / 100)}em`;
+  if (tracking.has(name) && tracking.get(name).value !== value) throw new Error(`Tracking distinto en estilos que comparten ${name}`);
+  tracking.set(name, { value, comment: `/** Tracking del estilo ${r.name.replace(/-strong$/, '')} (${r.letterSpacing} % en Figma). */` });
+}
+
+css += `\n:root {\n${[...base].map(([k, d]) => `  ${k}: ${fluid.get(k) ?? d.value};${d.comment ? ` ${d.comment}` : ''}`).join('\n')}\n${[...tracking].map(([k, t]) => `  ${k}: ${t.value}; ${t.comment}`).join('\n')}\n}\n`;
 
 const summary = [`${modes.base}: ${base.size} variables (${fluid.size} con clamp)`];
 for (const mode of modes.order.filter((m) => m !== modes.base)) {
@@ -123,7 +135,8 @@ writeFileSync(join(OUT, 'tokens.css'), css);
 const v = (figmaName) => `var(--${cssName(figmaName.split('/'))})`;
 let roles = `${header}/* Estilos de texto role/* de Figma. Se adoptan dentro del Shadow DOM (ChintElement). */\n`;
 for (const r of tokens.$roles) {
-  roles += `\n.${r.name.replace('/', '-')} {\n  font-family: ${v(r.fontFamily)};\n  font-weight: ${v(r.fontWeight)};\n  font-size: ${v(r.fontSize)};\n  line-height: ${v(r.lineHeight)};\n}\n`;
+  const ls = r.letterSpacing ? `  letter-spacing: ${v(trackingName(r))};\n` : '';
+  roles += `\n.${r.name.replace('/', '-')} {\n  font-family: ${v(r.fontFamily)};\n  font-weight: ${v(r.fontWeight)};\n  font-size: ${v(r.fontSize)};\n  line-height: ${v(r.lineHeight)};\n${ls}}\n`;
 }
 writeFileSync(join(OUT, 'roles.css'), roles);
 

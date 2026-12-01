@@ -6,6 +6,7 @@
   font-weight: var(--chint-font-weight-bold);
   font-size: var(--chint-type-display-size);
   line-height: var(--chint-type-display-leading);
+  letter-spacing: var(--chint-type-display-tracking);
 }
 
 .role-display-sm {
@@ -13,6 +14,7 @@
   font-weight: var(--chint-font-weight-bold);
   font-size: var(--chint-type-display-sm-size);
   line-height: var(--chint-type-display-sm-leading);
+  letter-spacing: var(--chint-type-display-sm-tracking);
 }
 
 .role-heading-1 {
@@ -20,6 +22,7 @@
   font-weight: var(--chint-font-weight-bold);
   font-size: var(--chint-type-heading-1-size);
   line-height: var(--chint-type-heading-1-leading);
+  letter-spacing: var(--chint-type-heading-1-tracking);
 }
 
 .role-heading-2 {
@@ -27,6 +30,7 @@
   font-weight: var(--chint-font-weight-bold);
   font-size: var(--chint-type-heading-2-size);
   line-height: var(--chint-type-heading-2-leading);
+  letter-spacing: var(--chint-type-heading-2-tracking);
 }
 
 .role-heading-3 {
@@ -34,6 +38,7 @@
   font-weight: var(--chint-font-weight-bold);
   font-size: var(--chint-type-heading-3-size);
   line-height: var(--chint-type-heading-3-leading);
+  letter-spacing: var(--chint-type-heading-3-tracking);
 }
 
 .role-body-xl {
@@ -118,11 +123,4 @@
   font-weight: var(--chint-type-label-weight-strong);
   font-size: var(--chint-type-label-size);
   line-height: var(--chint-type-label-leading);
-}
-
-.role-label-sm {
-  font-family: var(--chint-font-family-sans);
-  font-weight: var(--chint-font-weight-regular);
-  font-size: var(--chint-type-label-sm-size);
-  line-height: var(--chint-type-label-sm-leading);
 }

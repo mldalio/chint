@@ -1,7 +1,7 @@
 {
   "collection": "2 · Semantic · Type",
   "mode": "Mobile",
-  "source": "Figma nXF3np2alZS19qd64wv1LX · MCP use_figma · 2026-11-30",
+  "source": "Figma nXF3np2alZS19qd64wv1LX · MCP use_figma · 2026-12-01",
   "variables": [
     {
       "name": "type/display/size",
@@ -96,7 +96,7 @@
     {
       "name": "type/body-xl/size",
       "type": "FLOAT",
-      "alias": "font/size/16",
+      "alias": "font/size/18",
       "description": "Tamaño del estilo role/body-xl.",
       "codeSyntax": {
         "WEB": "var(--chint-type-body-xl-size)"
@@ -105,7 +105,7 @@
     {
       "name": "type/body-xl/leading",
       "type": "FLOAT",
-      "alias": "font/leading/24",
+      "alias": "font/leading/28",
       "description": "Interlineado del estilo role/body-xl.",
       "codeSyntax": {
         "WEB": "var(--chint-type-body-xl-leading)"
@@ -184,24 +184,6 @@
       }
     },
     {
-      "name": "type/label-sm/size",
-      "type": "FLOAT",
-      "alias": "font/size/12",
-      "description": "Mínimo 12 px en Desktop y Mobile (antes 10 px). En Wide sube a 18 como el resto de los tamaños chicos.",
-      "codeSyntax": {
-        "WEB": "var(--chint-type-label-sm-size)"
-      }
-    },
-    {
-      "name": "type/label-sm/leading",
-      "type": "FLOAT",
-      "alias": "font/leading/16",
-      "description": "Interlineado del estilo role/label-sm.",
-      "codeSyntax": {
-        "WEB": "var(--chint-type-label-sm-leading)"
-      }
-    },
-    {
       "name": "type/body-lg/size",
       "type": "FLOAT",
       "alias": "font/size/16",
@@ -265,14 +247,6 @@
       "alias": "font/weight/bold",
       "codeSyntax": {
         "WEB": "var(--chint-type-label-weight-strong)"
-      }
-    },
-    {
-      "name": "type/label-sm/weight-strong",
-      "type": "STRING",
-      "alias": "font/weight/bold",
-      "codeSyntax": {
-        "WEB": "var(--chint-type-label-sm-weight-strong)"
       }
     }
   ]

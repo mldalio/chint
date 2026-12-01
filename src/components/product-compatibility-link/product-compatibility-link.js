@@ -27,7 +27,7 @@ export class ChintProductCompatibilityLink extends ChintElement {
     const texts = document.createElement('span');
     texts.className = 'texts';
     const title = document.createElement('span');
-    title.className = 'title role-body-strong';
+    title.className = 'title role-body-lg-strong';
     title.append(document.createElement('slot'));
     const detail = document.createElement('span');
     detail.className = 'detail role-body-sm';

@@ -41,7 +41,7 @@ valores crudos      roles con modos     usa SOLO Semantic
 | Nivel | Colecciones en Figma | ¿Se usa en componentes? |
 | --- | --- | --- |
 | 1 · Primitive | `Color` (79), `Space` (21), `Radius` (8), `Border` (2), `Type` (24), `Breakpoint` (6), `Opacity` (5). Un solo modo (`Value`) | Nunca directo |
-| 2 · Semantic | `Color` (48, modo Light), `Dimension` (69, modos Mobile · Tablet · Desktop · Large · Wide), `Type` (31, modos Desktop · Mobile · Wide) | Sí: es lo único que usan los componentes |
+| 2 · Semantic | `Color` (48, modo Light), `Dimension` (69, modos Mobile · Tablet · Desktop · Large · Wide), `Type` (28, modos Desktop · Mobile · Wide; Wide = Desktop) | Sí: es lo único que usan los componentes |
 
 Sin nivel de componente (Mapped), igual que en Macroled Arq: cada componente se enlaza directo a los semánticos. Si un componente necesita un valor que no existe, se agrega un semántico nuevo que sirva para todos.
 
@@ -356,25 +356,26 @@ Familia única: **Futura BT** (Bitstream). Sin otra familia en el sitio.
 - En código, `--chint-font-family-sans` = `"Futura BT", sans-serif`. `TODO` (diseño): en Figma la variable `font/family/sans` todavía dice **Inter** y los estilos están en Inter; el código la pisa (`tokens/overrides.json`). Falta también definir la fuente de respaldo mientras carga (hoy `sans-serif` genérico).
 - Pesos: Figma guarda el nombre del estilo. **Regular → Book (400)**, **Bold → 700**.
 
-Estilos de texto de Figma (tamaño/interlineado en px). En código son clases `.role-*` en `src/styles/roles.css`. Los tamaños que cambian entre Mobile y Desktop son fluidos con `clamp()`; los de Wide son un escalón desde 2560 px.
+Estilos de texto de Figma (tamaño/interlineado en px). En código son clases `.role-*` en `src/styles/roles.css`. Los tamaños que cambian entre Mobile y Desktop son fluidos con `clamp()` (390 → 1440 px). **Desde 1440 px el texto no crece más** (Large y Wide valen lo mismo que Desktop, decisiones 2026-12-01): el tamaño del texto depende de la distancia de lectura, no del ancho de la pantalla; en pantallas grandes lo que crece es el aire (`layout/gutter`, `layout/max-width`).
 
-| Estilo | Peso | Mobile | Desktop | Wide |
+| Estilo | Peso | Mobile | Desktop, Large y Wide | Tracking |
 | --- | --- | --- | --- | --- |
-| role/display | Bold | 40/44 | 64/72 | 64/72 |
-| role/display-sm | Bold | 32/40 | 48/56 | 48/56 |
-| role/heading-1 | Bold | 32/40 | 40/48 | 40/48 |
-| role/heading-2 | Bold | 24/32 | 32/40 | 32/40 |
-| role/heading-3 | Bold | 20/28 | 24/32 | 24/32 |
-| role/body-xl · body-xl-strong | Book · Bold | 16/24 | 20/28 | 20/28 |
-| role/body-lg · body-lg-strong | Book · Bold | 16/24 | 18/28 | 20/28 |
-| role/body · body-strong | Book · Bold | 16/24 | 16/24 | 18/28 |
-| role/body-sm · body-sm-strong | Book · Bold | 14/24 | 14/24 | 18/28 |
-| role/label-lg · label-lg-strong | Book · Bold | 14/16 | 14/16 | 18/24 |
-| role/label · label-strong | Book · Bold | 12/16 | 12/16 | 18/24 |
-| role/label-sm | Book | 12/16 | 12/16 | 18/24 |
+| role/display | Bold | 40/44 | 64/72 | −2 % |
+| role/display-sm | Bold | 32/40 | 48/56 | −2 % |
+| role/heading-1 | Bold | 32/40 | 40/48 | −2 % |
+| role/heading-2 | Bold | 24/32 | 32/40 | −1 % |
+| role/heading-3 | Bold | 20/28 | 24/32 | −1 % |
+| role/body-xl · body-xl-strong | Book · Bold | 18/28 | 20/28 | 0 |
+| role/body-lg · body-lg-strong | Book · Bold | 16/24 | 18/28 | 0 |
+| role/body · body-strong | Book · Bold | 16/24 | 16/24 | 0 |
+| role/body-sm · body-sm-strong | Book · Bold | 14/24 | 14/24 | 0 |
+| role/label-lg · label-lg-strong | Book · Bold | 14/16 | 14/16 | 0 |
+| role/label · label-strong | Book · Bold | 12/16 | 12/16 | 0 |
 
-- Mínimo 12 px en Desktop y Mobile (`type/label-sm`, antes 10 px).
-- `TODO` (diseño): la página 00 Tokens muestra roles que no existen como estilos de texto (por ejemplo `role/heading-1-bold`, `role/heading-3-light`, `role/body-medium`, `role/caption`). En código solo existen los 18 de la tabla.
+- Mínimo 12 px (`role/label`). `role/label-sm` se borró el 2026-12-01: era idéntico a `role/label`.
+- **Tracking:** los títulos grandes en Futura Bold se cierran (negativo); el texto de lectura queda en 0. En Figma es el `letterSpacing` del estilo en % (no se puede enlazar a una variable en %). En código sale como `--chint-type-<rol>-tracking` (en em) en `tokens.css` y como `letter-spacing` en la clase `.role-*`; los encabezados que llegan por slot usan la variable. El eyebrow (text/eyebrow, en mayúsculas) lleva +6 % en su capa, no en el estilo.
+- `TODO` (diseño): la página 00 Tokens muestra roles que no existen como estilos de texto (por ejemplo `role/heading-1-bold`, `role/heading-3-light`, `role/body-medium`, `role/caption`). En código solo existen los 17 de la tabla.
+- `TODO` (diseño): `role/body-sm` sigue en 14/24 (interlineado de 1,71, suelto para metadatos de dos líneas). Pasarlo a 14/20 achica 4 px los controles que lo usan y ajustan al contenido (button md 48 → 44, sm 40 → 36, tab sm). Primero hay que darles a esos controles un rol propio de etiqueta o un alto fijo.
 - No crear estilos por estado. **No cambiar el peso en hover**: hace saltar el layout.
 - Si un diseño tiene un tamaño fuera de la escala, se normaliza al rol más cercano.
 - Mayúsculas de interfaz: el dato va en caja normal y la mayúscula la pone el estilo (`text-transform`). Los textos que vienen de la base se muestran como llegan.
@@ -439,7 +440,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-button>` | Type (primary · secondary · tertiary), Tone (default · on-dark), Size (sm · md · lg), íconos izquierdo y derecho, `href`, `disabled` | `bg/brand` (primary), borde `gradient/brand-vertical` (secondary), `text/link` (tertiary). Alto 40 · 48 · 56; tertiary 24. Ver su README |
 | `<chint-button-icon>` | Type (primary · secondary · tertiary), Size (sm · md · lg), `icon`, `open`, `aria-controls`, `href`, `disabled` | `bg/brand-subtle` (primary), `bg/subtle` (secondary), sin fondo (tertiary). 32 · 48 · 56. `aria-label` obligatorio. Ver su README |
 | `<chint-tag-feature>` | Label (contenido) | `bg/subtle`, `role/label`, `radius/full`. Alto 24. No interactiva |
-| `<chint-text-eyebrow>` | Label (contenido, en caja normal) | `role/label-strong` en `text/brand`, mayúsculas por estilo. Rol paragraph |
+| `<chint-text-eyebrow>` | Label (contenido, en caja normal) | `role/label-strong` en `text/brand`, mayúsculas por estilo y tracking de 6 %. Rol paragraph |
 | `<chint-badge-certification>` | Label (contenido), slot `logo` | `bg/page`, borde `border/subtle`, `radius/sm`, `role/label-lg-strong`. Alto 42 |
 | `<chint-control-checkbox>` | `checked`, `disabled`, `name`, `value` | 16 × 16; `bg/brand` tildado. Form-associated (`src/base/form-control.js`) |
 | `<chint-control-radio>` | `checked`, `disabled`, `name`, `value` | 16 × 16; anillo `border/brand`. Grupo por `name`, flechas. Form-associated |
@@ -455,7 +456,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-filter-group>` | `open` (Show options + State del header), `show-divider`, slots `title` y `options` | Gap `space/gap/sm-md`, divisor `color/border/default`. Disclosure (`src/base/disclosure.js`); evento `toggle` |
 | `<chint-filter-panel-header>` | Title (contenido), `clear-label`, `show-clear` | Título `role/body-xl-strong`; acción `<button>` tipo link (`role/body-sm`, `text/link`). Emite `chint:clear` |
 | `<chint-filter-panel>` | `show-header`, `show-clear`, slots `title`, `clear-label` y `groups` | Gap `space/gap/md`, divisor `color/border/default`. «Limpiar filtros» destilda las opciones (`clear()`) |
-| `<chint-filter-drawer>` | slots `title`, `groups`, `clear-label`, `apply-label`; `open`, `show()`, `close()` | `<dialog>` modal: pantalla completa en Mobile, panel lateral desde 768. Footer con button Secondary y Primary lg. Eventos `chint:clear`, `chint:apply`, `toggle` |
+| `<chint-filter-drawer>` | slots `title`, `groups`, `clear-label`, `apply-label`; `open`, `show()`, `close()` | `<dialog>` modal con título `role/body-xl-strong` (como filter/panel-header): pantalla completa en Mobile, panel lateral desde 768. Footer con button Secondary y Primary lg. Eventos `chint:clear`, `chint:apply`, `toggle` |
 | `<chint-dropdown-option>` | `selected`, `disabled`, `unavailable` (slot `meta`), `value` | Alto 48, `radius/sm`; Selected `bg/brand-subtle` + `role/body-strong` en `text/brand` + check. Rol option |
 | `<chint-dropdown-menu>` | slot `options` | `bg/page`, borde `border/subtle`, `radius/lg`, `elevation/overlay`. Listbox con foco itinerante; alto máximo 6 opciones. Evento `change` |
 | `<chint-field-dropdown>` | slot `label`, `show-label`, `label-inside`, `open`, slot `options`, `name` | Control de 58, borde `border/control`, `radius/lg`, `elevation/card`; menú 8 px debajo (capa 2). Form-associated; `input` y `change` |
@@ -469,11 +470,11 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-product-related-row>` | Title (contenido), slots `detail`, `image`, `pills` (tag/feature, máximo 2), `action-label`; `show-button`, `show-arrow`, `href` | `bg/page`, borde `border/subtle`, `radius/sm`, `elevation/card`. El área de clic es solo «Ver» (button Secondary lg, link con su hover) o la flecha; la fila no es clickeable. Chips junto al nombre (`space/gap/sm`). Sin imagen: placeholder/image |
 | `<chint-product-see-more>` | Text (contenido), `open` | `<button aria-expanded>` en `bg/brand-subtle`, `role/body-strong` en `text/link`. Evento `toggle` |
 | `<chint-product-group-header>` | Title (contenido), slot `count`, `show-count`, `open` | Acordeón: `role/body-lg-strong`, pastilla `bg/brand` con `role/label-strong` en `text/on-brand`, chevron `icon/brand`. Evento `toggle` |
-| `<chint-product-compatibility-link>` | Title (contenido), slots `detail`, `action` (por defecto «Ver ↓»), `image`; `href` | `bg/brand-subtle`, borde `border/brand`, `radius/sm`. Todo el bloque es un solo `<a>` a la pestaña Compatibilidad. Sin imagen no hay miniatura |
+| `<chint-product-compatibility-link>` | Title (contenido), slots `detail`, `action` (por defecto «Ver ↓»), `image`; `href` | Title `role/body-lg-strong` (como product/related-row); `bg/brand-subtle`, borde `border/brand`, `radius/sm`. Todo el bloque es un solo `<a>` a la pestaña Compatibilidad. Sin imagen no hay miniatura |
 | `<chint-list-check-item>` | Text (contenido) | ✓ decorativo en `text/success`, texto `role/body` en `text/secondary`. Host `role="listitem"` dentro de un `<ul role="list">` |
 | `<chint-stat-item>` | Type (card · divider), slots `value`, `label`, `description`; `show-description` | Value `role/body-xl-strong` en `text/brand`. Card `bg/subtle` + `radius/md`; Divider borde izquierdo de 2 `border/subtle`. Toma el ancho de su columna |
 | `<chint-section-heading>` | slots `title` (h2 de la página) y `link` (por defecto «Ver todos»), `show-link`, `href`, `target` | Acento `gradient/brand-vertical`; título `role/heading-2` (Mobile `role/heading-3`); enlace `role/label-lg-strong` en `text/link` con `arrow-up-right`. En Mobile el enlace va debajo (media query) |
-| `<chint-faq-item>` | Question (contenido), slot `answer` (Answer), `open` (State Closed · Open) | `<button aria-expanded>` con `role/body-strong`, ícono `plus` → `minus` (`icon/md`); respuesta `role/body` en `text/secondary`. Divisor `border/default`. Evento `toggle` |
+| `<chint-faq-item>` | Question (contenido), slot `answer` (Answer), `open` (State Closed · Open) | `<button aria-expanded>` con `role/body-lg-strong` (como los demás encabezados de acordeón), ícono `plus` → `minus` (`icon/md`); respuesta `role/body` en `text/secondary`. Divisor `border/default`. Evento `toggle` |
 | `<chint-logo>` | `size` (lg · md), `tone` (default · on-dark) | SVG de Figma sin editar: lg 131 × 31, md 101 × 24; On dark blanco sobre `bg/inverse`. `role="img"`, no es link |
 | `<chint-menu-primary>` | Label (contenido), `device` (desktop · mobile), `submenu`, `open`, `current`, `href`, `aria-controls` | Desktop: `role/body`, padding `space/padding/xs` · `sm`, `radius/sm`; Open `role/body-strong` en `text/brand`; Current línea inferior `border/strong` `border/brand`. Mobile: `role/body-xl-strong`, padding `space/padding/md`, `radius/lg`; Current barra izquierda. `<a>` con href, `<button>` con submenú (`aria-expanded`) |
 | `<chint-menu-family>` | Label (contenido), `device` (desktop · mobile), `selected`, `href` | Desktop: `role/body`, padding `space/padding/sm`, `radius/md`; Selected acento `size/accent-sm-*` en `gradient/brand-vertical` + `role/body-strong` en `text/brand`. Mobile: `role/body-strong`, `radius/lg`, chevron; Pressed `bg/brand-subtle` |
@@ -555,6 +556,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Figma: roles de la página 00 Tokens que no existen como estilos (§6).
 - Trazo de `icon/xl` y `icon/2xl`.
 - Tokens de movimiento.
+- Tipografía: `role/body-sm` en 14/20 cuando los controles que lo usan (button md y sm, tab sm) tengan un rol de etiqueta o un alto fijo (§6). Token de tracking para mayúsculas (hoy +6 % solo en la capa de text/eyebrow).
 - Grosor del anillo de foco: la variante Focus del button dibuja 2 px pegado al borde; el token `border/focus` vale 1 y la regla de código lo separa 2 px.
 - button: Size=sm con padding y estilo de texto distintos según el estado; ícono de Tertiary Pressed enlazado a `bg/brand-hover`; Tertiary On dark Pressed en `text/disabled` al 80 %.
 - button/icon: la descripción nombra un estado Open que el set no tiene (en código usa el aspecto de Pressed); Disabled de Secondary y Tertiary igual a Default.

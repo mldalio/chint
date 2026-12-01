@@ -54,15 +54,10 @@
   min-inline-size: 0;
   overflow-wrap: anywhere;
   color: var(--chint-color-text-primary);
-  font-size: var(--chint-type-body-lg-size);
-  line-height: var(--chint-type-body-lg-leading);
-  font-weight: var(--chint-type-body-lg-weight-strong);
 }
 ::slotted(:not([slot])) { margin: 0; font: inherit; color: inherit; }
 .description {
   color: var(--chint-color-text-secondary);
-  font-size: var(--chint-type-label-lg-size);
-  line-height: var(--chint-type-label-lg-leading);
   overflow-wrap: anywhere;
 }
 
@@ -126,15 +121,6 @@
 }
 :host([layout="mobile-2-columns" i]) .info { gap: var(--chint-space-gap-sm-md); }
 :host([layout="mobile-2-columns" i]) .code { align-items: flex-start; }
-:host([layout="mobile-2-columns" i]) .name {
-  font-size: var(--chint-type-body-size);
-  line-height: var(--chint-type-body-leading);
-  font-weight: var(--chint-type-body-weight-strong);
-}
-:host([layout="mobile-2-columns" i]) .description {
-  font-size: var(--chint-type-label-size);
-  line-height: var(--chint-type-label-leading);
-}
 /* TODO: imagen de 140 × 140 sin token (en Figma desborda el padding de 32 de la card de 195); se usa el ancho disponible. */
 :host([layout="mobile-2-columns" i]) .media { padding-inline: var(--chint-space-padding-none); }
 :host([layout="mobile-2-columns" i]) .actions { flex-direction: column; align-items: stretch; gap: var(--chint-space-gap-sm); }

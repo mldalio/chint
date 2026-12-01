@@ -18,7 +18,7 @@ Figma: [text/eyebrow · 860:296](https://www.figma.com/design/nXF3np2alZS19qd64w
 
 ## Tokens
 
-- `role/label-strong` en `color/text/brand`, en mayúsculas.
+- `role/label-strong` en `color/text/brand`, en mayúsculas, con tracking de 6 % (capa Label en Figma; `letter-spacing: 0.06em`).
 - El host tiene rol `paragraph` (ElementInternals): es un párrafo, no un encabezado.
 
 ## Pendientes (TODO)

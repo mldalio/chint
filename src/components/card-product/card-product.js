@@ -37,7 +37,7 @@ export class ChintCardProduct extends ChintElement {
 
     // Nombre (Código): el texto del HTML. El botón copia ese texto (descripción de icon/copy en Figma).
     this._nameSlot = slot();
-    const name = el('div', { class: 'name' }, this._nameSlot);
+    const name = (this._name = el('div', { class: 'name' }, this._nameSlot));
     this._copy = el('button', { type: 'button', class: 'copy', 'aria-label': 'Copiar código' });
     const copyIcon = icon('copy');
     copyIcon.classList.add('icon-sm');
@@ -72,6 +72,10 @@ export class ChintCardProduct extends ChintElement {
     const layout = this.enumAttr('layout', LAYOUTS, 'desktop');
     // Botones: sm (40) en Desktop y Mobile · 2 columns; md (48) en Mobile · 1 column (Figma).
     const size = layout === 'mobile-1-column' ? 'md' : 'sm';
+    // Textos: role/body-lg-strong + role/label-lg; Mobile · 2 columns baja a role/body-strong + role/label (Figma).
+    const twoColumns = layout === 'mobile-2-columns';
+    this._name.className = `name ${twoColumns ? 'role-body-strong' : 'role-body-lg-strong'}`;
+    this._desc.className = `description ${twoColumns ? 'role-label' : 'role-label-lg'}`;
     this._downloads.setAttribute('size', size);
     this._view.setAttribute('size', size);
     const href = this.getAttribute('href');
