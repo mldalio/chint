@@ -40,7 +40,7 @@ Listado de productos de un nivel: Productos (todas las categorías) → categor�
 | Barra de resultados | `<chint-results-toolbar>` | Chips de lo aplicado (`<chint-chip-filter>`, quitan con un clic) y «Borrar filtros», «N productos» o «24 de N productos», «Ordenar por» (`<chint-field-dropdown label-inside>`: Recomendados · Código A–Z · Código Z–A; con texto buscado, «Más relevantes» primero y por defecto) y vista. Por debajo de 1024, Filtros · Ordenar por · vista en una fila. Filtros (button md con contador) abre `<chint-filter-drawer>` con dos pantallas, como Macroled: Lista (`<chint-filter-menu-row>` por Familia, Subfamilia y cada filtro, con lo elegido) y Detalle (Volver + título; Familia y Subfamilia como `<chint-filter-option control="radio" href>`, filtros con checkbox). El pie («Borrar filtros» · «Ver N resultados») solo si el nivel tiene filtros. |
 | Grilla | `<chint-card-product>` | Desktop: columnas por `layout/card-min` (3 en 1440); Tablet: 2; Mobile: 2 columnas a sangre (Layout Mobile · 2 columns). «Descargas» abre `<chint-modal-product-downloads>`. |
 | Vista lista | `<chint-product-related-row show-button>` | **Provisoria** (decisión 2026-12-01): Figma no tiene la vista Lista. En Mobile no hay selector (oculto en Figma): siempre grilla. |
-| Paginación híbrida | texto «Mostrando N de T» · button Secondary «Cargar más productos» · `<chint-pagination>` | 24 por página. «Cargar más» suma la página siguiente; los números van a una página y suben al inicio de la grilla. En Mobile, solo «Cargar más». |
+| Paginación híbrida | button Secondary «Cargar más productos» · `<chint-pagination>` (sin «Mostrando N de T»: la cantidad está en la barra) | 24 por página. «Cargar más» suma la página siguiente; los números van a una página y suben al inicio de la grilla. En Mobile, solo «Cargar más». |
 | Videos y notas | slots `articles-title` y `articles` | Banda `color/bg/subtle` a sangre; 3 · 2 · 1 cards (`layout/card-min-wide`). |
 
 ## Estado en la URL
@@ -65,6 +65,6 @@ Filtros, texto buscado, orden y página quedan en la URL (`history.replaceState`
 - Vista Lista sin diseño en Figma: hoy filas de product/related-row (provisorio).
 - Filtros con más de 8 opciones: Figma pide 8 visibles + «Ver más (n)»; no hay componente. Hoy se muestran todas.
 - Nombres visibles de los filtros y sus valores salen de la base tal cual («Tipo de protección», «CLASE A - CORRIENTE ALTERNA…»); Figma muestra «Tipo (clase)» y «A».
-- Columna lateral de 250 sin token (se usa `size/menu-column`, 280); «Mostrando N de T» en #5b6472 sin variable (se usa `color/text/secondary`).
+- Columna lateral de 250 sin token (se usa `size/menu-column`, 280).
 - La banda de videos depende del CMS del blog (sin fuente de datos todavía).
 - Búsqueda y relevancia provisorias en `src/data/listado.js` hasta Typesense.

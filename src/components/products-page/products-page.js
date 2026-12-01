@@ -46,7 +46,6 @@ const T = {
   apply: (n) => `Ver ${fmt.format(n)} resultados`,
   removeChip: (v) => `Quitar filtro: ${v}`,
   count: (shown, total) => (shown === total ? `${fmt.format(total)} productos` : `${fmt.format(shown)} de ${fmt.format(total)} productos`),
-  showing: (shown, total) => `Mostrando ${fmt.format(shown)} de ${fmt.format(total)}`,
   loadMore: 'Cargar más productos',
   results: 'Productos',
   empty: 'No hay productos con estos filtros.',
@@ -276,7 +275,6 @@ export class ChintProductsPage extends ChintElement {
     this._list = el('div', { class: 'results', role: 'region', 'aria-label': T.results, tabindex: '-1' });
     this._more = el('chint-button', { type: 'secondary', class: 'more', 'show-right-icon': true }, T.loadMore);
     this._more.addEventListener('click', () => { this._to += 1; this._writeState(); this._renderResults(); });
-    this._showing = el('p', { class: 'showing role-body-sm' });
     this._pagination = el('chint-pagination', { class: 'pagination' });
     this._pagination.addEventListener('chint:page', (e) => {
       this._from = this._to = e.detail.page;
@@ -287,7 +285,7 @@ export class ChintProductsPage extends ChintElement {
       this._list.focus({ preventScroll: true });
     });
 
-    const main = el('div', { class: 'main' }, toolbar, this._list, el('div', { class: 'paging' }, this._showing, this._more, this._pagination));
+    const main = el('div', { class: 'main' }, toolbar, this._list, this._paging = el('div', { class: 'paging' }, this._more, this._pagination));
     this._root.append(
       el('div', { class: 'crumbs' }, crumbs),
       header,
@@ -451,10 +449,11 @@ export class ChintProductsPage extends ChintElement {
     const upTo = Math.min(this._to * PAGE_SIZE, total);
 
     this._countText.textContent = T.count(upTo, total);
-    this._showing.textContent = T.showing(upTo, total);
+    // Sin «Mostrando N de T» abajo (pedido del equipo, 2026-12-01): la cantidad ya está en la barra.
     this._more.hidden = this._to >= pages;
     // En celular, solo «Cargar más» (nota de Figma).
     this._pagination.hidden = pages <= 1 || this._mobile.matches;
+    this._paging.hidden = this._more.hidden && this._pagination.hidden;
     this._pagination.setAttribute('total', pages);
     this._pagination.setAttribute('current', this._to);
     this._toolbar.setAttribute('active-view', this._view);

@@ -78,8 +78,8 @@
 
 /* La barra de resultados es <chint-results-toolbar> (chips, cantidad, Ordenar por, vista, Filtros). */
 .more[hidden],
-.pagination[hidden] { display: none; }
-.showing { margin: 0; color: var(--chint-color-text-secondary); }
+.pagination[hidden],
+.paging[hidden] { display: none; }
 
 /* Grilla: columnas por ancho mínimo de card (layout/card-min), gap 16 (space/gap/md), como máximo 4 por fila
    (Figma: 3 en 1440, 4 en 1920 y 2560). Sin el tope entraban 5 cards de 282 y se cortaba el texto de los botones. */
@@ -94,9 +94,8 @@
 .results[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-sm); }
 .empty { grid-column: 1 / -1; margin: 0; color: var(--chint-color-text-tertiary); }
 
-/* Paginación híbrida: «Mostrando N de T», «Cargar más» y números. Con 16 quedaba muy junto (pedido del equipo,
-   2026-12-01): space/gap/xl y space/padding/xl (24 → 32) entre piezas y arriba. TODO (diseño): llevarlo a Figma.
-   TODO (diseño): «Mostrando…» está en #5b6472 sin variable; se usa color/text/secondary. */
+/* Paginación híbrida: «Cargar más» y números, sin «Mostrando N de T» (pedido del equipo,
+   2026-12-01). Aire space/gap/xl y space/padding/xl (24 → 32), con 16 quedaba muy junto. TODO (diseño): llevarlo a Figma. */
 .paging {
   display: flex;
   flex-direction: column;
