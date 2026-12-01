@@ -17,7 +17,7 @@ Figma: [product/table-header · 757:149](https://www.figma.com/design/nXF3np2alZ
 
 ## Tokens
 
-- `color/bg/subtle`, padding `space/padding/md` y `space/padding/lg`, línea inferior `border/default` en `color/border/default`.
+- `color/bg/table-header` (desde 2026-12-01), padding `space/padding/md` y `space/padding/lg`, línea inferior `border/default` en `color/border/default`.
 - Título `role/body-lg` en `color/text/primary`.
 
 ## Pendientes (TODO)

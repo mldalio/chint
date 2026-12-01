@@ -17,7 +17,7 @@
   gap: var(--chint-space-gap-sm);
   /* TODO (diseño): padding vertical de 14 sin token; space/padding/sm-md + border/strong (12 + 2), como spec-row. */
   padding: calc(var(--chint-space-padding-sm-md) + var(--chint-border-strong)) var(--chint-space-padding-lg);
-  background: var(--chint-color-bg-subtle);
+  background: var(--chint-color-bg-table-header);
   border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
 }
 .header { cursor: pointer; -webkit-tap-highlight-color: transparent; }

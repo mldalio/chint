@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   padding: var(--chint-space-padding-md) var(--chint-space-padding-lg);
-  background: var(--chint-color-bg-subtle);
+  background: var(--chint-color-bg-table-header);
   border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
 }
 .title { min-inline-size: 0; color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
