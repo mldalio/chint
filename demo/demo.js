@@ -161,3 +161,6 @@ document.querySelector('#demo-view').addEventListener('change', (e) => { documen
 
 // Grupos de productos: muestra el evento toggle
 for (const id of ['#demo-gh', '#demo-see-more']) document.querySelector(id).addEventListener('toggle', (e) => { document.querySelector('#demo-related-out').textContent = id + ' toggle: open=' + e.detail.open; });
+
+// Paginación armada: muestra el evento chint:page
+document.querySelector('#demo-pagination-built').addEventListener('chint:page', (e) => { document.querySelector('#demo-pagination-log').textContent = 'chint:page → página ' + e.detail.page; });

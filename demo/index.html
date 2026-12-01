@@ -785,8 +785,8 @@
   </section>
 
   <section class="demo-section" aria-labelledby="demo-nav">
-    <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item</h2>
-    <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502.</p>
+    <h2 id="demo-nav" class="role-heading-3">carousel/dot · carousel/arrow · pagination/item · pagination</h2>
+    <p class="role-body-sm demo-muted">Figma 1315:18480 · 761:170 · 1119:3502 · 1119:3503.</p>
     <div class="demo-row" id="demo-carousel">
       <chint-carousel-arrow id="arr-prev" direction="previous"></chint-carousel-arrow>
       <chint-carousel-dot id="dot1" aria-label="Página 1"></chint-carousel-dot>
@@ -809,6 +809,23 @@
       <chint-pagination-item type="page">2</chint-pagination-item>
       <chint-pagination-item type="next"></chint-pagination-item>
     </nav>
+    <h3 class="role-body-lg-strong">pagination</h3>
+    <p class="role-body-sm demo-muted">Armada con <code>total</code>: botones, cambia de página con chint:page (Prev/Next sin texto por debajo de 768).</p>
+    <chint-pagination id="demo-pagination-built" current="1" total="25"></chint-pagination>
+    <p class="role-body-sm demo-muted" id="demo-pagination-log" aria-live="polite"></p>
+    <p class="role-body-sm demo-muted">Con <code>href-template</code> (links), página del medio:</p>
+    <chint-pagination current="12" total="25" href-template="#pagina-{page}"></chint-pagination>
+    <p class="role-body-sm demo-muted">Última página · pocas páginas (sin «…») · una sola página:</p>
+    <chint-pagination current="25" total="25"></chint-pagination>
+    <chint-pagination current="2" total="4"></chint-pagination>
+    <chint-pagination current="1" total="1"></chint-pagination>
+    <p class="role-body-sm demo-muted">Manual (ítems hijos):</p>
+    <chint-pagination>
+      <chint-pagination-item type="prev" show-label disabled></chint-pagination-item>
+      <chint-pagination-item type="page" current>1</chint-pagination-item>
+      <chint-pagination-item type="page" href="#demo-nav">2</chint-pagination-item>
+      <chint-pagination-item type="next" show-label href="#demo-nav"></chint-pagination-item>
+    </chint-pagination>
   </section>
 
   <section class="demo-section" aria-labelledby="demo-tabs">

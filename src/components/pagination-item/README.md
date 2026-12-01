@@ -30,11 +30,11 @@ Figma: [pagination/item · 1119:3502](https://www.figma.com/design/nXF3np2alZS19
 ## Tokens
 
 - Alto 40: `space/padding/sm` + interlineado 24; Prev/Next con padding horizontal `space/padding/sm-md`; Page y Ellipsis 40 × 40.
-- Fondo `color/bg/page`, borde interior `color/border/default`, radio `radius/xs`, gap `space/gap/xs`. Texto `role/body`; chevron `icon/md` en `color/icon/default`.
+- Fondo `color/bg/page`, borde interior `color/border/default`, radio `radius/xs`, gap `space/gap/xs`. Texto `role/body-strong` (en Figma, tamaño e interlineado de `type/body` con `type/body/weight-strong`); chevron `icon/md` en `color/icon/default`.
 - Hover `color/bg/subtle`. Current `color/bg/brand` con `color/text/inverse`. Disabled `color/text/disabled`.
 
 ## Pendientes (TODO)
 
-- El texto no tiene estilo `role/*` (Inter 16): se usa `role/body`.
+- El texto no tiene estilo `role/*` aplicado (variables de `type/body` con peso strong): se usa `role/body-strong`.
 - Focus: la descripción pide borde de 2 px; se usa el anillo estándar (AGENTS.md).
 - Page sin `aria-label` («Página 2»): no hay texto en Figma.

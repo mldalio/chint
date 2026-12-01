@@ -14,6 +14,7 @@
 | chip/filter | [`453:117`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=453-117) | [`doc/chip-filter · 1358:3912`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1358-3912) | [`<chint-chip-filter>`](../src/components/chip-filter/README.md) | Construido · 2026-11-30 |
 | carousel/dot | [`1315:18480`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1315-18480) | [`doc/carousel-dot · 1369:3770`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3770) | [`<chint-carousel-dot>`](../src/components/carousel-dot/README.md) | Construido · 2026-11-30 |
 | carousel/arrow | [`761:170`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-170) | [`doc/carousel-arrow · 1369:3813`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3813) | [`<chint-carousel-arrow>`](../src/components/carousel-arrow/README.md) | Construido · 2026-11-30 |
+| pagination | [`1119:3503`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3503) | — | [`<chint-pagination>`](../src/components/pagination/README.md) | Construido · 2026-12-01 |
 | pagination/item | [`1119:3502`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3502) | [`doc/pagination-item · 1369:3864`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3864) | [`<chint-pagination-item>`](../src/components/pagination-item/README.md) | Construido · 2026-11-30 |
 | tab | [`520:124`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=520-124) | [`doc/tab · 1369:3947`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3947) | [`<chint-tab>`](../src/components/tab/README.md) | Construido · 2026-11-30 |
 | tab/list | [`1178:15242`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1178-15242) | [`doc/tab-list · 1369:4008`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-4008) | [`<chint-tab-list>`](../src/components/tab-list/README.md) | Construido · 2026-11-30 |
@@ -98,6 +99,13 @@
 ## pagination/item
 
 > Ítem de paginación. Type=Page (número, con estado Current para la página actual), Prev/Next (anterior/siguiente; en mobile apagar “Show label” para dejar solo la flecha), Ellipsis (separador “…”, no interactivo). Estados alineados con el resto del sistema: Hover = color/bg/subtle, Focus = borde 2 px color/border/focus, Current = color/bg/brand. Disabled solo aplica a Prev/Next (primera o última página).
+
+## pagination
+
+> Paginación de resultados. Las instancias de pagination/item están expuestas: cambiá números, estados (Current/Disabled) y apagá “Show label” en Prev/Next para la versión mobile (solo flechas). En una página contenedora, poner la instancia en Fill para que quede centrada.
+
+- En código arma los ítems con `current` y `total` (o recibe los ítems como hijos). Prev/Next sin texto en Mobile por media query. Evento `chint:page`.
+- 2026-12-01: pagination/item pasó a texto en peso strong (`role/body-strong`).
 
 ## tab
 
