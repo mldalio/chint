@@ -379,7 +379,7 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 
 ## 2026-12-01 · Listado de productos (04 Productos)
 
-- **Niveles:** Productos (todas) → categoría (`Macro_Familia`) → familia (`Familia`), con las URLs de `docs/urls.md`. En Productos y en una categoría, la columna lateral muestra el nivel siguiente (navegación, sin opción marcada). **Los filtros técnicos aparecen recién en una familia** (nota de Figma «Datos Macroled → CHINT»; aprobado por el equipo). La pantalla 2 de Figma (Riel DIN) muestra filtros técnicos en la categoría: no se siguió.
+- **Niveles:** Productos (todas) → categoría (`Macro_Familia`) → familia (`Familia`), con las URLs de `docs/urls.md`. En Productos y en una categoría, la columna lateral muestra el nivel siguiente (navegación, sin opción marcada). **Los filtros técnicos aparecen recién en una familia** (nota de Figma «Datos Macroled → CHINT»; aprobado por el equipo). La pantalla 2 de Figma (Riel DIN) muestra filtros técnicos en la categoría: no se siguió. (Cambiado el 2026-12-01: ver «Filtros en la categoría».)
 - **Filtros de una familia (PROVISORIO, `scripts/productos.mjs` → `families` en `productos.json`):** las columnas de filtro de sus subfamilias en `chint-filtros.csv` («detectadas» primero, después «disponibles»), solo las que tienen más de un valor en la familia. Si las subfamilias son tipos de producto («Categoría») y hay más de una, va primero el filtro «Tipo de producto» (Figma, Accesorios Riel DIN). Las subfamilias «Variante» no se muestran: se desarman en los filtros técnicos.
 - **Conteos:** entre opciones de un filtro es «o», entre filtros «y». El conteo de una opción no cuenta la selección de su propio filtro. Opción en 0: deshabilitada, no oculta (regla de filtros de Figma).
 - **Paginación híbrida:** 24 por página, «Cargar más productos» y números debajo; en Mobile solo «Cargar más». Filtros y página quedan en la URL (`?polos=2P&pagina=2`) para volver de una ficha al mismo lugar.
@@ -408,3 +408,11 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Pedido del equipo: en 04 Productos (y 03 Resultados) la cantidad («24 de 43 productos») va en su propia fila, arriba de la barra. En Desktop, el buscador ocupa todo el ancho que queda junto a «Ordenar por» y la vista.
 - En la variante Mobile (Tablet y Mobile): cantidad · buscador · Filtros + chips · «Ordenar por» a todo el ancho (+ vista en Tablet).
 - Se cambió primero el set results/toolbar (`1558:9689`) en Figma, con su descripción; las pantallas de 04 Productos lo heredan por instancia.
+
+## 2026-12-01 · Filtros en la categoría (provisorio)
+
+- Pedido del equipo: el nivel categoría (`Macro_Familia`) también muestra filtros técnicos, debajo de la navegación de subfamilias (Figma: 04 Productos, «2 · Riel DIN», Desktop · 1440).
+- Con los datos de hoy, sumar todo lo que comparten las familias da filtros ilegibles (Corriente con 99 valores en Comando Motor, «20 kA» dentro de Corriente, colores y descripciones dentro de «Tipo de protección»). Por eso se usa una **lista fija por categoría**, solo con características de pocos valores bien cargados: `src/data/filtros-categorias.json`.
+- Lista inicial (a confirmar por el equipo): Polos en Riel DIN, Interruptor caja moldeada y Seccionador y conmutador; Tensión en Factor de potencia; Tipo de montaje en Medición. Un filtro con un solo valor en la categoría no se muestra.
+- Mismo comportamiento que en una familia: conteos, opciones en 0 deshabilitadas, chips, URL (`?polos=2P`) y bottom sheet de filtros en Tablet y Mobile.
+- Cuando la base tenga las columnas normalizadas, la lista puede pasar a armarse sola desde los datos.

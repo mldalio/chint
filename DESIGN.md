@@ -603,7 +603,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Estructura de URL de la ficha (`docs/urls.md`).
 - Configurar el webhook de n8n del formulario de contacto.
 - Contenido y agrupación del modal de descargas.
-- 04 Productos: vista Lista sin diseño (en código, filas de product/related-row provisorias); «Ver más (n)» para filtros con más de 8 opciones sin componente; nombres visibles de filtros y valores (hoy los de la base); columna lateral de 250 sin token (se usa `size/menu-column`); «Mostrando N de T» en #5b6472 sin variable; ancho de «Ordenar por» (300 · 216) sin token; fuente de datos de la banda de videos y notas.
+- 04 Productos: vista Lista sin diseño (en código, filas de product/related-row provisorias); «Ver más (n)» para filtros con más de 8 opciones sin componente; filtros de la categoría con lista fija provisoria (`src/data/filtros-categorias.json`) hasta normalizar las columnas de la base; nombres visibles de filtros y valores (hoy los de la base); columna lateral de 250 sin token (se usa `size/menu-column`); «Mostrando N de T» en #5b6472 sin variable; ancho de «Ordenar por» (300 · 216) sin token; fuente de datos de la banda de videos y notas.
 - button: contador (Show counter) con padding de 5 y mínimo de 18 sin token.
 
 ---
