@@ -49,3 +49,4 @@ import './components/menu-family/menu-family.js';
 import './components/card-family/card-family.js';
 import './components/navbar/navbar.js';
 import './components/footer/footer.js';
+import './components/breadcrumbs/breadcrumbs.js';

@@ -1,0 +1,33 @@
+/* <chint-breadcrumbs> · Figma: breadcrumbs (859:756). Solo tokens semánticos.
+   role/body-sm; niveles en text/tertiary, separador en text/disabled, actual en text/brand. Gap space/gap/sm, con wrap. */
+:host { display: block; }
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item { display: inline-flex; align-items: center; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
+.separator { color: var(--chint-color-text-disabled); }
+
+::slotted(*) {
+  color: var(--chint-color-text-tertiary);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-radius: var(--chint-radius-xs);
+}
+.current ::slotted(*) { color: var(--chint-color-text-brand); }
+
+::slotted(a:focus-visible) {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Hover: Figma no lo dibuja; el link toma color/text/link-hover, como los demás links de texto. */
+@media (hover: hover) and (pointer: fine) {
+  ::slotted(a[href]:hover) { color: var(--chint-color-text-link-hover); }
+}

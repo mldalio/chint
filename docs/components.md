@@ -298,3 +298,9 @@
 > Footer global. Usar la variante según breakpoint y estirar a ancho completo (Fill). Desktop sirve para 1440, 1920 y 2560.
 
 - Size (Desktop · Tablet · Mobile) es media query. Contenido por slots (`description`, `phone`, `column`, `bottom`); íconos de redes con `data-chint-icon`.
+
+## breadcrumbs
+
+> Miga de pan de 2 a 5 niveles (Levels). Level 1 es siempre Inicio y Current la página actual. En código: <nav aria-label="Migas de pan"> con <ol>; separadores con aria-hidden y el actual con aria-current="page".
+
+- Props: Levels (2 · 3 · 4 · 5), Level 1 a 4, Current. En código: un hijo `<a>` o `<span>` por nivel (el último es el actual), `nav-label`.
