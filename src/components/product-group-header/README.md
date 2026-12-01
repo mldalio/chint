@@ -22,7 +22,7 @@ Figma: [product/group-header · 1328:4658](https://www.figma.com/design/nXF3np2a
 ## Tokens
 
 - Padding `space/padding/md`, gap `space/gap/md`, línea inferior `border/default` en `color/border/subtle`.
-- Título `role/body-lg-strong` en `color/text/primary`. Cantidad: pastilla `color/bg/brand-subtle`, `radius/full`, padding `space/padding/2xs` y `space/padding/sm`, `role/label-strong` en `color/text/brand`. Chevron icon/md en `color/icon/brand`.
+- Título `role/body-lg-strong` en `color/text/primary`. Cantidad: pastilla `color/bg/brand`, `radius/full`, padding `space/padding/2xs` y `space/padding/sm`, `role/label-strong` en `color/text/on-brand` (desde 2026-12-01, por contraste). Chevron icon/md en `color/icon/brand`.
 
 ## Pendientes (TODO)
 

@@ -24,9 +24,9 @@
 .meta { flex: none; display: flex; align-items: center; gap: var(--chint-space-gap-sm); }
 .count {
   padding: var(--chint-space-padding-2xs) var(--chint-space-padding-sm);
-  background: var(--chint-color-bg-brand-subtle);
+  background: var(--chint-color-bg-brand);
   border-radius: var(--chint-radius-full);
-  color: var(--chint-color-text-brand);
+  color: var(--chint-color-text-on-brand);
   white-space: nowrap;
 }
 .count[hidden] { display: none; }

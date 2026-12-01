@@ -81,7 +81,8 @@ function bySubfamily(list) {
   return [...map].map(([title, items]) => ({ title, items })).sort((a, b) => b.items.length - a.items.length);
 }
 
-const card = (p) => ({ sku: p.sku, slug: p.slug, description: p.description, image: p.image, subfamily: p.subfamily });
+// pills: chips de la card (PROVISORIO, decisión 2026-12-01): valores de los filtros de la subfamilia, hasta 4.
+const card = (p) => ({ sku: p.sku, slug: p.slug, description: p.description, image: p.image, subfamily: p.subfamily, pills: p.pills ?? [] });
 
 /**
  * Todo lo que necesita la ficha de un producto.

@@ -8,6 +8,7 @@
  * Además infiere los grupos de variantes:
  *   - Grupo = Familia + Sub_Familia, solo si chint-filtros.csv marca la subfamilia como «Variante» y tiene más de un SKU.
  *   - Ejes = columnas de filtro de esa subfamilia (chint-filtros.csv) cuyo valor cambia dentro del grupo.
+ * Y los chips de la card (pills): los valores de las columnas de filtro de su subfamilia, hasta 4 (decisión 2026-12-01).
  *
  * Uso: node scripts/productos.mjs
  * Salida: demo/fixtures/productos.json
@@ -73,6 +74,8 @@ const specCols = header
 // URL con espacios sin codificar en la base (docs/typesense-schema.md): se codifica acá, sin tocar lo ya codificado.
 const url = (u) => (u ? encodeURI(decodeURI(u)) : null);
 const num = (v) => (v === '' ? null : v);
+// Clave Familia|Sub_Familia normalizada (NFC): los dos CSV codifican distinto algunas tildes (p. ej. «Vacío»).
+const subKey = (fam, sub) => `${(fam ?? '').trim()}|${(sub ?? '').trim()}`.normalize('NFC');
 
 const products = rows.map((r) => {
   const specs = {};
@@ -97,14 +100,24 @@ const products = rows.map((r) => {
 // Variantes: subfamilias «Variante» de chint-filtros.csv.
 const [, ...frows] = parseCsv(fs.readFileSync(FILTERS, 'utf8')).filter((r) => r.length > 1);
 const variantSubfamilies = new Map();
+const subfamilyFilters = new Map();
 for (const r of frows) {
+  const cols = [r[5], r[6]].join(',').split(',').map((s) => FILTER_COLUMN[s.trim()]).filter(Boolean);
+  subfamilyFilters.set(subKey(r[1], r[2]), [...new Set(cols)]);
   if ((r[7] || '').trim() !== 'Variante') continue;
   const filters = [r[5], r[6]].join(',').split(',').map((s) => s.trim()).filter(Boolean);
-  variantSubfamilies.set(`${r[1].trim()}|${r[2].trim()}`, filters.map((f) => FILTER_COLUMN[f]).filter(Boolean));
+  variantSubfamilies.set(subKey(r[1], r[2]), filters.map((f) => FILTER_COLUMN[f]).filter(Boolean));
 }
+// Chips de la card: valores de las columnas de filtro de la subfamilia, en el orden de chint-filtros.csv, hasta 4.
+for (const p of products) {
+  const cols = subfamilyFilters.get(subKey(p.family, p.subfamily)) ?? [];
+  const pills = [...new Set(cols.map((c) => p.specs[c]).filter(Boolean))].slice(0, 4);
+  if (pills.length) p.pills = pills;
+}
+
 const groups = new Map();
 for (const p of products) {
-  const k = `${p.family}|${p.subfamily}`;
+  const k = subKey(p.family, p.subfamily);
   if (!variantSubfamilies.has(k)) continue;
   if (!groups.has(k)) groups.set(k, []);
   groups.get(k).push(p);

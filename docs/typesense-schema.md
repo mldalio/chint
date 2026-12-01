@@ -63,6 +63,8 @@ Columnas vacías en todas las filas (se ignoran): `Material`, `Color`, `Soporte`
 
 ## Calidad de datos (para corregir en la base, no en el código)
 
+- **Imágenes:** 298 productos se ven sin foto (control del 2026-12-01): 35 sin `URL_Imagen` y 263 con una URL que no responde (262 devuelven 403: el archivo no existe en el bucket; casi todas de `imagescoresabucket`, con espacios o caracteres raros en el nombre). Lista en `docs/imagenes-revision.csv`. El sitio muestra placeholder/image.
+
 - **Códigos de barras:** valores repetidos en distintos productos (`6901800838678` ×5, `6901800632269` ×3, `6941498964952` ×2, entre otros) y valores que no son códigos (`N`, `-`, `0`, `11`, `AX-M6 L`, códigos internos de 6 dígitos).
 - **`U_Tipo_proteccion`:** 21 valores que no corresponden a la columna («VERDE», «ROJO», «CURVA B» en contactos auxiliares, «HONGO DE EMERGENCIA» en seccionadores, «TESTER BUSCAPOLO…», descripciones de otros productos).
 - **`Certificado`:** mezcla categorías de empleo (`AC-15`), letras (`Y`, `N`) y SKU copiados.
