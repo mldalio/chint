@@ -406,7 +406,7 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 ## 2026-12-01 · results/toolbar: cantidad arriba
 
 - Pedido del equipo: en 04 Productos (y 03 Resultados) la cantidad («24 de 43 productos») va en su propia fila, arriba de la barra. En Desktop, el buscador ocupa todo el ancho que queda junto a «Ordenar por» y la vista.
-- En la variante Mobile (Tablet y Mobile): cantidad · buscador · Filtros + chips · «Ordenar por» a todo el ancho (+ vista en Tablet).
+- En la variante Mobile (Tablet y Mobile): cantidad · buscador · Filtros + chips · «Ordenar por» a todo el ancho (+ vista en Tablet). (Cambiado el 2026-12-01: ver «Navegación dentro de Filtros».)
 - Se cambió primero el set results/toolbar (`1558:9689`) en Figma, con su descripción; las pantallas de 04 Productos lo heredan por instancia.
 
 ## 2026-12-01 · Filtros en la categoría (provisorio)
@@ -416,3 +416,11 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Lista inicial (a confirmar por el equipo): Polos en Riel DIN, Interruptor caja moldeada y Seccionador y conmutador; Tensión en Factor de potencia; Tipo de montaje en Medición. Un filtro con un solo valor en la categoría no se muestra.
 - Mismo comportamiento que en una familia: conteos, opciones en 0 deshabilitadas, chips, URL (`?polos=2P`) y bottom sheet de filtros en Tablet y Mobile.
 - Cuando la base tenga las columnas normalizadas, la lista puede pasar a armarse sola desde los datos.
+
+## 2026-12-01 · Navegación dentro de Filtros (Tablet y Mobile)
+
+- Pedido del equipo: «Ver familias / Ver subfamilias» deja de ser un botón aparte junto al título. La navegación va dentro del panel de Filtros.
+- Diseño elegido: **una sola columna, sin pestañas.** El bottom sheet repite la columna de Desktop: el grupo Familia o Subfamilia (links al nivel siguiente) primero, los filtros técnicos debajo, en cajas, en un solo desplazamiento. Motivos: lo mismo se ve y se comporta igual en todas las medidas; con pestañas, los filtros quedan escondidos detrás de una que no se ve; y el pie «Ver N resultados» aplica a los filtros, no a los links.
+- El pie («Borrar filtros» · «Ver N resultados») solo aparece si el nivel tiene filtros (en Productos, el panel tiene solo Familia).
+- results/toolbar, variante Mobile: Filtros · «Ordenar por» (ocupa lo que queda) · vista (Tablet) en una fila; los chips debajo. Filtros se muestra en todo nivel con navegación o filtros.
+- Figma: results/toolbar (`1558:9689`, variante Mobile y descripción); en 04 Productos se ocultaron los botones «Ver familias / Ver subfamilias» de Mobile y Tablet, se encendió Show filters en sus barras y los bottom sheets abiertos pasan a «Filtros» con el encabezado del grupo (y Polos en Riel DIN).

@@ -37,8 +37,6 @@ const fmt = new Intl.NumberFormat('es-AR');
 
 // Textos de interfaz: los de Figma (04 Productos).
 const T = {
-  nav: { all: 'Ver familias', category: 'Ver subfamilias' },
-  navSheet: { all: 'Familias', category: 'Subfamilias' },
   filters: 'Filtros',
   filtersCount: (n) => `Filtros (${n})`,
   clear: 'Borrar filtros',
@@ -204,7 +202,6 @@ export class ChintProductsPage extends ChintElement {
     const crumbs = el('chint-breadcrumbs', {}, L.breadcrumbs.map((c) => (c.href ? el('a', { href: c.href }, c.label) : el('span', {}, c.label))));
 
     // Encabezado: el <h1> del CMS (slot title); sin él (demo), el nombre del nivel.
-    // Mobile y Tablet: «Ver familias / Ver subfamilias» abre el bottom sheet de navegación (no en una familia).
     const titleRow = el('div', { class: 'title-row' }, el('div', { class: 'title' }, el('slot', { name: 'title' }, el('span', { class: 'fallback-title' }, L.title))));
     // Buscador del nivel: search/bar Size=sm dentro de results/toolbar (Compact en Mobile). Filtra la grilla en el lugar.
     this._search = el('chint-search-bar', { slot: 'search', size: 'sm', name: 'q', value: this._query || null, 'aria-label': T.searchLabel(L) });
@@ -222,19 +219,6 @@ export class ChintProductsPage extends ChintElement {
     this._search.addEventListener('chint:search-submit', search);
     const header = el('div', { class: 'header' }, titleRow);
     this._layoutSearch();
-    if (L.nav) {
-      // Bottom sheet de navegación (Figma 1443:15385 · 1443:15549): título en plural y la lista de links, sin caja.
-      this._navDrawer = el('chint-filter-drawer', {}, el('span', { slot: 'title' }, T.navSheet[L.level]),
-        el('div', { slot: 'groups', role: 'list', class: 'nav-list' }, this._navOptions(L.nav).map((o) => {
-          o.removeAttribute('slot');
-          o.setAttribute('role', 'listitem');
-          return o;
-        })));
-      const open = el('chint-button', { type: 'tertiary', class: 'nav-button', 'show-right-icon': true, 'right-icon': 'chevron-down' }, T.nav[L.level]);
-      open.addEventListener('click', () => this._navDrawer.show());
-      titleRow.append(open);
-      header.append(this._navDrawer);
-    }
 
     // Columna lateral (≥ 1024): navegación (Productos, categoría) y, debajo, los filtros técnicos (categoría, familia).
     const aside = el('aside', { class: 'aside', 'aria-label': L.nav ? L.nav.title : T.filters });
@@ -242,7 +226,8 @@ export class ChintProductsPage extends ChintElement {
     this._asideFilters = el('div', { class: 'filters' });
     aside.append(this._asideFilters);
 
-    // Barra de resultados: results/toolbar (buscador, cantidad, Ordenar por, vista; chips debajo; Filtros en Tablet y Mobile).
+    // Barra de resultados: results/toolbar (cantidad; buscador, Ordenar por, vista; chips debajo). En Tablet y Mobile,
+    // Filtros · Ordenar por · vista en una fila; Filtros abre el bottom sheet con la navegación y los filtros.
     this._countText = el('span', { slot: 'count' });
     this._sortField = el('chint-field-dropdown', { slot: 'sort', name: 'orden', 'label-inside': true }, el('span', { slot: 'label' }, T.sort));
     this._sortField.addEventListener('change', () => {
@@ -251,7 +236,7 @@ export class ChintProductsPage extends ChintElement {
       this._writeState();
       this._renderResults();
     });
-    const toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-search': true, 'show-count': true, 'show-sort': true, 'show-view': true, 'show-filters': L.filters.length ? true : null, 'active-view': this._view },
+    const toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-search': true, 'show-count': true, 'show-sort': true, 'show-view': true, 'show-filters': L.nav || L.filters.length ? true : null, 'active-view': this._view },
       this._search, this._countText, this._sortField);
     toolbar.addEventListener('chint:filters', () => this._drawer.show());
     toolbar.addEventListener('chint:clear', () => this._setSelection({}));
@@ -262,11 +247,15 @@ export class ChintProductsPage extends ChintElement {
     });
     this._toolbar = toolbar;
 
-    // Drawer de filtros (Mobile y Tablet): mismos grupos que la columna, en cajas, con pie.
+    // Drawer de filtros (Mobile y Tablet): la misma columna que en Desktop, en cajas. Primero la navegación
+    // (Familia · Subfamilia: links al nivel siguiente), después los filtros técnicos. El pie («Borrar filtros» ·
+    // «Ver N resultados») aplica a los filtros: solo se muestra si el nivel tiene filtros.
     this._drawerApply = el('span', { slot: 'apply-label' });
-    this._drawerFilters = el('div', { slot: 'groups', class: 'drawer-groups' });
-    this._drawer = el('chint-filter-drawer', { 'show-footer': true },
-      el('span', { slot: 'title' }, T.filters), this._drawerFilters, el('span', { slot: 'clear-label' }, T.clear), this._drawerApply);
+    this._drawerFilters = el('div', { class: 'drawer-filters' });
+    const drawerNav = L.nav ? el('chint-filter-group', { type: 'box', open: true }, el('span', { slot: 'title' }, L.nav.title), this._navOptions(L.nav)) : null;
+    this._drawer = el('chint-filter-drawer', { 'show-footer': L.filters.length ? true : null },
+      el('span', { slot: 'title' }, T.filters), el('div', { slot: 'groups', class: 'drawer-groups' }, drawerNav, this._drawerFilters),
+      el('span', { slot: 'clear-label' }, T.clear), this._drawerApply);
     this._drawer.addEventListener('chint:clear', () => this._setSelection({}));
 
     this._list = el('div', { class: 'results', role: 'region', 'aria-label': T.results, tabindex: '-1' });

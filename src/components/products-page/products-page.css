@@ -62,10 +62,10 @@
 /* Navegación: sin caja, con el aire de la caja de los filtros (Figma: 16 arriba y abajo). */
 .aside > chint-filter-group { padding-block: var(--chint-space-padding-md); }
 .filters,
-.drawer-groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
-.filters:empty { display: none; }
-/* Bottom sheet de navegación: lista de filter/option Control=None (gap space/gap/xs). */
-.nav-list { display: grid; gap: var(--chint-space-gap-xs); }
+.drawer-groups,
+.drawer-filters { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
+.filters:empty,
+.drawer-filters:empty { display: none; }
 
 .main { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); min-inline-size: 0; }
 
@@ -73,9 +73,6 @@
 .more[hidden],
 .pagination[hidden] { display: none; }
 .showing { margin: 0; color: var(--chint-color-text-secondary); }
-
-/* «Ver familias / Ver subfamilias»: solo Mobile y Tablet. */
-.nav-button { display: none; }
 
 /* Grilla: columnas por ancho mínimo de card (layout/card-min), gap 16 (space/gap/md), como máximo 4 por fila
    (Figma: 3 en 1440, 4 en 1920 y 2560). Sin el tope entraban 5 cards de 282 y se cortaba el texto de los botones. */
@@ -120,7 +117,6 @@
 @media (max-width: 1023px) {
   .body { grid-template-columns: minmax(0, 1fr); }
   .aside { display: none; }
-  .nav-button { display: inline-flex; }
   .main { gap: var(--chint-space-gap-md); }
 }
 
