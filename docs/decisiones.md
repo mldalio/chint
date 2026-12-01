@@ -289,3 +289,12 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **Accesorios y compatibilidad:** `demo/fixtures/accesorios-inferidos.json` (decisión 2026-11-30), agrupados por `Sub_Familia` del producto vinculado.
 - **Ficha de un accesorio:** si el producto es accesorio de otros (y no tiene accesorios propios), la pestaña activa es Compatibilidad, como en Figma.
 - **URL de la ficha:** sigue sin definir (`docs/urls.md`). El componente usa `href-template` (por defecto `/productos/{slug}`).
+
+## 2026-12-01 · Ajustes de la ficha (pedido del equipo)
+
+- **product/group-header:** la cantidad pasa a una pastilla sólida `color/bg/brand` con el número en `color/text/on-brand` (antes `bg/brand-subtle` + `text/brand`, poco contraste sobre `bg/subtle`). Cambiado en Figma y en código.
+- **product/spec-group:** sin cantidad de datos en el encabezado. En Figma se quitó la propiedad Count; en código, el slot `count`.
+- **variant/option Unavailable:** fondo `color/bg/page`, borde punteado en `color/border/control` (visible) y texto en `color/text/tertiary`, sin tachado. Al elegirla lleva a la ficha del producto que tiene ese valor (ya era así). Cambiado en Figma (variante y descripción) y en código.
+- **Chips de card/product (PROVISORIO):** la base no dice qué atributos mostrar. Se usan los valores de las columnas de filtro de la subfamilia del producto (`chint-filtros.csv`, columnas «Filtros detectados» y «Filtros disponibles», en ese orden), hasta 4. Los genera `scripts/productos.mjs` (campo `pills`); 1133 productos tienen chips.
+- **Claves Familia|Sub_Familia normalizadas (NFC):** los dos CSV codifican distinto algunas tildes (por ejemplo «Contactor de Vacío»); sin normalizar, esas subfamilias no encontraban sus filtros.
+- **Imágenes rotas:** 298 productos sin foto (35 sin URL, 263 con URL que no responde). Lista para el equipo en `docs/imagenes-revision.csv`.

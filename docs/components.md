@@ -162,7 +162,7 @@
 
 ## variant/option
 
-> Opción de un atributo de variante en la ficha (ej. tensión de bobina). Selección única. Selected: borde de marca de 2 px y texto en negrita. Unavailable: la combinación no existe con lo ya elegido; queda visible, tachada y con borde punteado, y al elegirla se cambian los otros atributos. Misma altura y radio que field/dropdown. Usar para hasta 6 opciones con etiquetas cortas.
+> Opción de un atributo de variante en la ficha (ej. tensión de bobina). Selección única. Selected: borde de marca de 2 px y texto en negrita. Unavailable: la combinación no existe con lo ya elegido; queda visible con borde punteado (sin tachar) y al elegirla lleva al producto que tiene ese valor. Misma altura y radio que field/dropdown. Usar para hasta 6 opciones con etiquetas cortas.
 
 - Props: Label, State (Default · Hover · Selected · Unavailable). 4 variantes. En código: contenido, `selected`, `unavailable`, `name`, `value`. Rol radio, form-associated.
 
@@ -198,9 +198,9 @@
 
 ## product/spec-group
 
-> Grupo de especificaciones de la ficha: encabezado (Title + Count, p. ej. "5 datos") y slot "Rows" con instancias de product/spec-row. Usar Layout=Mobile en las filas en mobile. Actualizar Count a mano según la cantidad de filas.
+> Grupo de especificaciones de la ficha: encabezado (Title) y slot «Rows» con instancias de product/spec-row. Usar Layout=Mobile en las filas en mobile. Sin cantidad de datos en el encabezado.
 
-- Props: Title, Count, slot Rows. En código: slots `title`, `count` y `rows`. Las filas van en un contenedor `role="table"` nombrado con el título.
+- Props: Title, slot Rows (Count se quitó el 2026-12-01). En código: slots `title` y `rows`. Las filas van en un contenedor `role="table"` nombrado con el título.
 
 ## product/related-row
 

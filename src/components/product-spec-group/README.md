@@ -2,13 +2,12 @@
 
 Figma: [product/spec-group · 1211:11521](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1211-11521) · Ficha: [doc/product-spec-group](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1421-4780) (página 00 Documentación)
 
-> Grupo de especificaciones de la ficha: encabezado (Title + Count, p. ej. "5 datos") y slot "Rows" con instancias de product/spec-row. Usar Layout=Mobile en las filas en mobile. Actualizar Count a mano según la cantidad de filas.
+> Grupo de especificaciones de la ficha: encabezado (Title) y slot «Rows» con instancias de product/spec-row. Usar Layout=Mobile en las filas en mobile. Sin cantidad de datos en el encabezado.
 > — descripción del componente en Figma
 
 ```html
 <chint-product-spec-group>
   <h3 slot="title">Generales</h3>
-  <span slot="count">5 datos</span>
   <chint-product-spec-row slot="rows">
     <span slot="label">Modelo</span><span slot="value">Bobina de recambio 220 VCA</span>
   </chint-product-spec-row>
@@ -21,7 +20,6 @@ Figma: [product/spec-group · 1211:11521](https://www.figma.com/design/nXF3np2al
 | Figma | En código | Valores | Notas |
 | --- | --- | --- | --- |
 | Title | slot `title` | texto o un `h2`–`h4` de la página | También es el nombre de la tabla. |
-| Count | slot `count` | texto | La página lo arma con la cantidad de filas que devuelve `src/data/`. |
 | Rows (slot) | slot `rows` | `<chint-product-spec-row>` | Cantidad libre. El Layout de las filas lo resuelve la media query. |
 
 ## Comportamiento

@@ -2,7 +2,7 @@
 
 Figma: [variant/option · 1192:3404](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1192-3404) · Ficha: [doc/variant-option](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1410-4512) (página 00 Documentación)
 
-> Opción de un atributo de variante en la ficha (ej. tensión de bobina). Selección única. Selected: borde de marca de 2 px y texto en negrita. Unavailable: la combinación no existe con lo ya elegido; queda visible, tachada y con borde punteado, y al elegirla se cambian los otros atributos. Misma altura y radio que field/dropdown. Usar para hasta 6 opciones con etiquetas cortas.
+> Opción de un atributo de variante en la ficha (ej. tensión de bobina). Selección única. Selected: borde de marca de 2 px y texto en negrita. Unavailable: la combinación no existe con lo ya elegido; queda visible con borde punteado (sin tachar) y al elegirla lleva al producto que tiene ese valor. Misma altura y radio que field/dropdown. Usar para hasta 6 opciones con etiquetas cortas.
 > — descripción del componente en Figma
 
 ```html
@@ -32,7 +32,7 @@ Va en el slot `control` de `<chint-variant-selector>`. Todas las opciones de un 
 - Alto 58 (igual que field/dropdown): padding `space/padding/md` y `space/padding/md-lg`, `role/body`, borde `border/default` en `color/border/default`, radio `radius/lg`, `elevation/card`.
 - Hover `color/bg/subtle`.
 - Selected: `color/bg/brand-subtle`, borde de 2 px (`border/strong`) en `color/border/brand`, `role/body-strong` en `color/text/brand`, sin sombra.
-- Unavailable: `color/bg/subtle`, borde punteado, texto tachado en `color/text/tertiary` (se puede elegir, así que cumple 4.5:1), sin sombra.
+- Unavailable (desde 2026-12-01): `color/bg/page`, borde punteado en `color/border/control`, texto en `color/text/tertiary` sin tachar (se puede elegir, así que cumple 4.5:1), sin sombra.
 
 ## Pendientes (TODO)
 

@@ -22,6 +22,7 @@ import '../product-related-row/product-related-row.js';
 import '../document-row/document-row.js';
 import '../section-related-products/section-related-products.js';
 import '../card-product/card-product.js';
+import '../tag-feature/tag-feature.js';
 import css from './product-page.css?inline';
 
 // Textos de interfaz: los de Figma (ficha 06).
@@ -33,7 +34,6 @@ const T = {
   documents: 'Documentos',
   related: 'Productos relacionados',
   datasheet: 'Ficha técnica',
-  count: (n) => `${n} ${n === 1 ? 'dato' : 'datos'}`,
   seeMore: (n) => `Ver los ${n} productos de este grupo ↓`,
   loading: 'Cargando producto…',
   error: 'No se pudo cargar el producto.',
@@ -193,7 +193,6 @@ export class ChintProductPage extends ChintElement {
     for (const g of page.specGroups) {
       wrap.append(el('chint-product-spec-group', {},
         el('h2', { slot: 'title' }, g.title),
-        el('span', { slot: 'count' }, T.count(g.rows.length)),
         ...g.rows.map((r) => el('chint-product-spec-row', { slot: 'rows' }, el('span', { slot: 'label' }, r.label), el('span', { slot: 'value' }, r.value)))));
     }
     return wrap;
@@ -223,6 +222,7 @@ export class ChintProductPage extends ChintElement {
   _card(r) {
     return el('chint-card-product', { href: this._href(r.slug), 'show-copy-code': true },
       r.image ? img({ slot: 'image', src: r.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
+      ...r.pills.map((p) => el('chint-tag-feature', { slot: 'pills' }, p)),
       r.sku,
       r.description ? el('span', { slot: 'description' }, r.description) : null);
   }

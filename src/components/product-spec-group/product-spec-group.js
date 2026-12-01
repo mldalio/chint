@@ -19,12 +19,7 @@ export class ChintProductSpecGroup extends ChintElement {
     titleSlot.name = 'title';
     titleSlot.addEventListener('slotchange', () => this.update());
     title.append(titleSlot);
-    const count = document.createElement('span');
-    count.className = 'count role-label';
-    const countSlot = document.createElement('slot');
-    countSlot.name = 'count';
-    count.append(countSlot);
-    header.append(title, count);
+    header.append(title);
 
     const rows = (this._rows = document.createElement('div'));
     rows.className = 'rows';

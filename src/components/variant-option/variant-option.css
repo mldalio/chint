@@ -46,13 +46,14 @@
 }
 :host([selected]) .label { color: var(--chint-color-text-brand); }
 
-/* Unavailable: visible, tachada y con borde punteado, en color/text/tertiary (se puede elegir: necesita contraste). Sin sombra. */
+/* Unavailable: visible, con borde punteado en color/border/control y texto en color/text/tertiary, sin tachar
+   (Figma 2026-12-01). Se puede elegir: lleva al producto que tiene ese valor. Sin sombra. */
 :host([unavailable]:not([selected])) {
-  --_bg: var(--chint-color-bg-subtle);
+  --_bg: var(--chint-color-bg-page);
+  --_border: var(--chint-color-border-control);
   --_border-style: dashed;
   --_shadow: none;
 }
 :host([unavailable]:not([selected])) .label {
   color: var(--chint-color-text-tertiary);
-  text-decoration: line-through var(--chint-border-default) var(--chint-color-text-tertiary);
 }
