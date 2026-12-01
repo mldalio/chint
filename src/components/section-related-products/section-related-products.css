@@ -37,8 +37,12 @@ chint-section-heading { align-self: stretch; }
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - (var(--per-page) - 1) * var(--chint-space-gap-md)) / var(--per-page));
-  align-items: start;
+  /* Todas las cards de la misma altura: la fila de la grilla estira cada card y sus acciones quedan abajo. */
+  align-items: stretch;
   gap: var(--chint-space-gap-md);
+  /* Aire para la sombra de las cards (el scroll horizontal recorta lo que sale del track); el margen negativo lo compensa. */
+  padding-block: var(--chint-space-padding-md);
+  margin-block: calc(var(--chint-space-padding-md) * -1);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
