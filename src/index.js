@@ -16,6 +16,7 @@ import './components/carousel-dot/carousel-dot.js';
 import './components/carousel-arrow/carousel-arrow.js';
 import './components/pagination-item/pagination-item.js';
 import './components/pagination/pagination.js';
+import './components/search-bar/search-bar.js';
 import './components/tab/tab.js';
 import './components/tab-list/tab-list.js';
 import './components/tooltip/tooltip.js';

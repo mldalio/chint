@@ -43,6 +43,7 @@
 .demo-filter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--chint-layout-card-min), 1fr)); gap: var(--chint-space-gap-xl); }
 .demo-filter-col { display: grid; align-content: start; gap: var(--chint-space-gap-xs); }
 .demo-narrow { max-inline-size: var(--chint-layout-card-min); }
+.demo-measure { max-inline-size: var(--chint-layout-measure); }
 .demo-form { display: grid; gap: var(--chint-space-gap-md); }
 .demo-check { display: inline-flex; align-items: center; gap: var(--chint-space-gap-sm); cursor: pointer; }
 

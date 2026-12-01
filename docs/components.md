@@ -15,6 +15,7 @@
 | carousel/dot | [`1315:18480`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1315-18480) | [`doc/carousel-dot · 1369:3770`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3770) | [`<chint-carousel-dot>`](../src/components/carousel-dot/README.md) | Construido · 2026-11-30 |
 | carousel/arrow | [`761:170`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-170) | [`doc/carousel-arrow · 1369:3813`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3813) | [`<chint-carousel-arrow>`](../src/components/carousel-arrow/README.md) | Construido · 2026-11-30 |
 | pagination | [`1119:3503`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3503) | — | [`<chint-pagination>`](../src/components/pagination/README.md) | Construido · 2026-12-01 |
+| search/bar | [`812:3133`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=812-3133) | — | [`<chint-search-bar>`](../src/components/search-bar/README.md) | Construido · 2026-12-01 |
 | pagination/item | [`1119:3502`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3502) | [`doc/pagination-item · 1369:3864`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3864) | [`<chint-pagination-item>`](../src/components/pagination-item/README.md) | Construido · 2026-11-30 |
 | tab | [`520:124`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=520-124) | [`doc/tab · 1369:3947`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3947) | [`<chint-tab>`](../src/components/tab/README.md) | Construido · 2026-11-30 |
 | tab/list | [`1178:15242`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1178-15242) | [`doc/tab-list · 1369:4008`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-4008) | [`<chint-tab-list>`](../src/components/tab-list/README.md) | Construido · 2026-11-30 |
@@ -106,6 +107,13 @@
 
 - En código arma los ítems con `current` y `total` (o recibe los ítems como hijos). Prev/Next sin texto en Mobile por media query. Evento `chint:page`.
 - 2026-12-01: pagination/item pasó a texto en peso strong (`role/body-strong`).
+
+## search/bar
+
+> Barra de búsqueda. Layout=Horizontal para desktop (con botón Buscar). Layout=Compact para mobile: sin botón (se envía con la tecla Buscar del teclado: type="search" + enterkeyhint="search"), texto escrito en peso regular y botón de limpiar neutro (button/icon Tertiary, lg) con área táctil amplia. En mobile usar el placeholder corto “Código o modelo”.
+
+- Props: Layout (Horizontal · Compact), Placeholder, Value, Show scope, Scope, State (Empty · Focus · Filled · Typing). En código State sale del valor y del foco; Show scope y Scope no se construyeron.
+- Flujo de uso: Buscador general (406:1261, página 03 Buscador y resultados): la lupa del navbar abre un panel con la barra, sugerencias en vivo (search/suggestion), esqueleto de carga y «Ver todos los resultados».
 
 ## tab
 
