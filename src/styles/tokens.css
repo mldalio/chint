@@ -92,6 +92,7 @@
   --chint-opacity-20: 0.2; /** 20 %. Primitivo: usar los semánticos opacity/*. */
   --chint-opacity-40: 0.4; /** 40 %. Primitivo: usar los semánticos opacity/*. */
   --chint-opacity-45: 0.45; /** 45 %. Primitivo: usar los semánticos opacity/*. */
+  --chint-opacity-55: 0.55; /** 55 %. Primitivo: usar los semánticos opacity/*. */
   --chint-opacity-80: 0.8; /** 80 %. Primitivo: usar los semánticos opacity/*. */
   --chint-radius-0: 0;
   --chint-radius-2: 2px;
@@ -218,6 +219,7 @@
   --chint-opacity-overlay-hover: var(--chint-opacity-12); /** Velo claro de hover sobre fondo oscuro: color/bg/page a esta opacidad (button Secondary On dark Hover). */
   --chint-opacity-overlay-pressed: var(--chint-opacity-20); /** Velo claro de pressed sobre fondo oscuro: color/bg/page a esta opacidad (button Secondary On dark Pressed). */
   --chint-opacity-placeholder: var(--chint-opacity-45); /** Ilustraciones de reemplazo cuando falta un dato, como placeholder/image. */
+  --chint-opacity-scrim: var(--chint-opacity-55); /** Velo oscuro detrás de lo que se abre encima (bottom sheet, modal, panel de filtros, visor): color/bg/inverse a esta opacidad. */
   --chint-radius-md: var(--chint-radius-12); /** 12 · Elementos de 40–50px: botones, buscador, inputs, botón de ícono, ítems de menú de 40–48px. */
   --chint-radius-none: var(--chint-radius-0); /** 0 · Sin redondeo. Bloques a sangre: header, franjas y fondos de sección. */
   --chint-radius-xs: var(--chint-radius-4); /** 4 · Elementos ≤ 20px de alto: tags, badges, checkbox. */
@@ -303,6 +305,8 @@
   --chint-size-thumbnail-sm: var(--chint-space-40); /** Lado de la miniatura de search/suggestion Size md (40). */
   --chint-size-thumbnail-xs: var(--chint-space-32); /** Lado de la miniatura de search/suggestion Size sm (32). */
   --chint-size-play: var(--chint-space-56); /** Lado del ícono de play sobre la miniatura de un video (card/blog-article Type=Video). */
+  --chint-size-handle-width: var(--chint-space-40); /** Ancho del handle de un bottom sheet (filter/drawer y modal/product-downloads en Mobile). */
+  --chint-size-handle-height: var(--chint-space-4); /** Alto del handle de un bottom sheet. */
   --chint-size-accent-sm-width: var(--chint-space-6); /** Ancho del acento de menú (accent Menu=Default, en menu/family Selected). */
   --chint-size-accent-sm-height: var(--chint-space-24); /** Alto del acento de menú (accent Menu=Default, en menu/family Selected). */
   --chint-type-display-tracking: -0.02em; /** Tracking del estilo role/display (-2 % en Figma). */

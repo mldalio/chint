@@ -595,6 +595,15 @@
       }
     },
     {
+      "name": "opacity/scrim",
+      "type": "FLOAT",
+      "alias": "opacity/55",
+      "description": "Velo oscuro detrás de lo que se abre encima (bottom sheet, modal, panel de filtros, visor): color/bg/inverse a esta opacidad.",
+      "codeSyntax": {
+        "WEB": "var(--chint-opacity-scrim)"
+      }
+    },
+    {
       "name": "size/thumbnail",
       "type": "FLOAT",
       "value": 52,
@@ -655,6 +664,24 @@
       "description": "Lado del ícono de play sobre la miniatura de un video (card/blog-article Type=Video).",
       "codeSyntax": {
         "WEB": "var(--chint-size-play)"
+      }
+    },
+    {
+      "name": "size/handle-width",
+      "type": "FLOAT",
+      "alias": "space/40",
+      "description": "Ancho del handle de un bottom sheet (filter/drawer y modal/product-downloads en Mobile).",
+      "codeSyntax": {
+        "WEB": "var(--chint-size-handle-width)"
+      }
+    },
+    {
+      "name": "size/handle-height",
+      "type": "FLOAT",
+      "alias": "space/4",
+      "description": "Alto del handle de un bottom sheet.",
+      "codeSyntax": {
+        "WEB": "var(--chint-size-handle-height)"
       }
     },
     {
