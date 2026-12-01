@@ -15,7 +15,7 @@ export class ChintPaginationItem extends ChintElement {
 
   render() {
     this._label = document.createElement('span');
-    this._label.className = 'label role-body';
+    this._label.className = 'label role-body-strong';
     this._slot = document.createElement('slot');
     this._label.append(this._slot);
     this._iconWrap = document.createElement('span');
@@ -30,7 +30,7 @@ export class ChintPaginationItem extends ChintElement {
       this._el = null;
       if (!this._ellipsis) {
         this._ellipsis = document.createElement('span');
-        this._ellipsis.className = 'item role-body';
+        this._ellipsis.className = 'item role-body-strong';
         this._ellipsis.dataset.type = 'ellipsis';
         this._ellipsis.textContent = '…';
         this._ellipsis.setAttribute('aria-hidden', 'true');

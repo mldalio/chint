@@ -448,7 +448,8 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-chip-filter>` | `selected`, `disabled`, `size`, `show-count` (slot `count`), `show-close` | `bg/page` → `bg/brand-subtle` seleccionado, `radius/full`. Alto 34. Toggle con `aria-pressed` |
 | `<chint-carousel-dot>` | `active`, `aria-label` | 8 × 8 `border/default`; activo 24 × 8 `border/brand`. Área táctil de 24 |
 | `<chint-carousel-arrow>` | `direction` (previous · next) | 44 × 44, `bg/brand-subtle`, ícono `icon/md`. aria-label «Anterior» / «Siguiente» |
-| `<chint-pagination-item>` | `type` (prev · next · page · ellipsis), `current`, `show-label`, `disabled`, `href` | Alto 40, `radius/xs`; Current `bg/brand` |
+| `<chint-pagination-item>` | `type` (prev · next · page · ellipsis), `current`, `show-label`, `disabled`, `href` | Alto 40, `radius/xs`, `role/body-strong`; Current `bg/brand` |
+| `<chint-pagination>` | `current`, `total`, `href-template`, `nav-label` (o ítems hijos) | `<nav>` con pagination/item, gap `space/gap/sm`; primera, última y vecinas de la actual con «…». Prev/Next sin texto en Mobile. Evento `chint:page` |
 | `<chint-tab>` | `size` (sm · md · lg), `active`, `show-count` (slot `count`), `disabled` | Línea inferior `border/brand` de 2 px. Rol tab. Va dentro de `<chint-tab-list>` |
 | `<chint-tab-list>` | slot `tabs` | Rol tablist, flechas, Inicio y Fin; desplazamiento horizontal. Evento `change` |
 | `<chint-tooltip>` | `position` (auto · top · bottom), slot `title` | Burbuja `bg/inverse` en el top layer; disparador `icon/info` (Active relleno) |
@@ -564,7 +565,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - footer: logo lg en Mobile (la descripción del logo pide md); links sin Hover; URLs de redes.
 - chip/filter: Selected hover (#DCE6FD, brand/100) y Disabled (#FAFAFA, #B8B8B8) en hex sin semántico; borde de Hover en el primitivo `neutral/700`; Size sm igual a md.
 - control/checkbox y control/radio: bordes de 1,5 px y anillo de 5 px sin token; área táctil de 16 px.
-- pagination/item: texto sin estilo `role/*`; Focus de 2 px pegado.
+- pagination/item: texto sin estilo `role/*` aplicado (usa las variables de `type/body` en peso strong); Focus de 2 px pegado. pagination: gap en el primitivo `space/8`.
 - tab: padding de 14 y gap de 6 sin semánticos; Active 2 px más alto que Default. tab/list: gap en el primitivo `space/32`.
 - filter/option: padding vertical en el primitivo `space/5`; None con padding de 8 y alto fijo de 34 (el texto no entra). filter/group: gap entre opciones en el primitivo `space/6`.
 - filter/drawer: título en negro puro sin variable; ancho de 400 en Tablet sin token (se usa `layout/measure`); overlay sin scrim.
@@ -605,7 +606,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | footer | `414:1837` | 2 · Navegación | Size (Desktop · Tablet · Mobile) · **construido** (`<chint-footer>`) |
 | tab · tab/list | `520:124` · `1178:15242` | 2 · Navegación | tab: Size (md · sm · lg), State (Default · Active), Label, Count, Show count · tab/list: slot Tabs · **construidos** (`<chint-tab>`, `<chint-tab-list>`) |
 | breadcrumbs | `859:756` | 2 · Navegación | Levels (2 · 3 · 4 · 5), Level 1–4, Current · **construido** (`<chint-breadcrumbs>`) |
-| pagination/item · pagination | `1119:3502` · `1119:3503` | 2 · Navegación | Type (Prev · Next · Page · Ellipsis), State (Default · Hover · Focus · Disabled · Current), Number, Show label · pagination/item **construido** (`<chint-pagination-item>`) |
+| pagination/item · pagination | `1119:3502` · `1119:3503` | 2 · Navegación | Type (Prev · Next · Page · Ellipsis), State (Default · Hover · Focus · Disabled · Current), Number, Show label · **construidos** (`<chint-pagination-item>`, `<chint-pagination>`) |
 | button | `414:908` | 3 · Acciones | Type (Primary · Secondary · Tertiary), Tone (Default · On dark), Size (sm · md · lg), State (Default · Hover · Pressed · Focus · Disabled), Label, Show text, Show left icon, Left icon, Show right icon, Right icon · **construido** (`<chint-button>`) |
 | button/icon | `841:333` | 3 · Acciones | Size (sm · md · lg), Type (Primary · Secondary · Tertiary), State (Default · Hover · Focus · Pressed · Disabled), Icon (swap) · **construido** (`<chint-button-icon>`) |
 | search/bar · search/suggestion · search · search/results · search/results-heading | `812:3133` · `885:479` · `904:26954` · `1108:3345` · `1178:15256` | 3 · Acciones | |
