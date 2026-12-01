@@ -1,8 +1,8 @@
 # chint-filter-group
 
-Figma: [filter/group · 1174:3446](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3446) · Ficha: [doc/filter-group](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1378-4055) (página 00 Documentación)
+Figma: [filter/group · 1541:16520](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1541-16520) · Ficha: [doc/filter-group](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1378-4055) (página 00 Documentación)
 
-> Grupo de filtros: encabezado (filter/group-header, con su estado expuesto) y un slot "Options" donde se agregan instancias de filter/option. Para cerrarlo, poner el encabezado en Collapsed y apagar "Show options". Show divider: línea debajo del grupo para separarlo del siguiente dentro de filter/panel (apagarla en el último grupo).
+> Grupo de filtros: encabezado (filter/group-header, con su estado expuesto) y un slot "Options" donde se agregan instancias de filter/option. Para cerrarlo, poner el encabezado en Collapsed y apagar "Show options". Show divider: línea debajo del grupo para separarlo del siguiente dentro de filter/panel (apagarla en el último grupo). Type=Divider: grupos separados por línea dentro de filter/panel. Type=Box: cada grupo en su caja (color/bg/container, radius/lg, padding space/padding/md), como la columna de filtros de 04 Productos y el panel de filtros en Mobile; sin divisor.
 > — descripción del componente en Figma
 
 ```html
@@ -20,7 +20,8 @@ Figma: [filter/group · 1174:3446](https://www.figma.com/design/nXF3np2alZS19qd6
 | Header · Title | slot `title` | texto | — | Es también el nombre accesible del grupo de opciones. |
 | Options (slot) | slot `options` | `<chint-filter-option>` | — | Cantidad libre. |
 | Show options + Header State | `open` | booleano | **cerrado** | En Figma son dos props (Collapsed y Show options apagado para cerrar); en código, un solo atributo. En Figma viene abierto. |
-| Show divider | `show-divider` | booleano | apagado | Apagarlo en el último grupo del panel. |
+| Type | `type` | `divider` · `box` | `divider` | Box: cada grupo en su caja; no lleva divisor. |
+| Show divider | `show-divider` | booleano | apagado | Solo Type=Divider. Apagarlo en el último grupo del panel. |
 
 ## Comportamiento
 
@@ -33,6 +34,7 @@ Figma: [filter/group · 1174:3446](https://www.figma.com/design/nXF3np2alZS19qd6
 
 - Fondo `color/bg/page`. Gap `space/gap/sm-md` entre encabezado, opciones y divisor.
 - Divisor: 1 px (`border/default`) en `color/border/default`.
+- Type=Box: `color/bg/container`, `radius/lg`, padding `space/padding/md`.
 
 ## Pendientes (TODO)
 

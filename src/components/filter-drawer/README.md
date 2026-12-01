@@ -2,7 +2,7 @@
 
 Figma: [filter/drawer · 1295:4108](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1295-4108) · Ficha: [doc/filter-drawer](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1389-4313) (página 00 Documentación)
 
-> Panel de filtros para tablet y mobile. Se abre desde el botón Filtros de results/toolbar. Mobile: pantalla completa (390 × alto de la pantalla). Tablet: panel lateral derecho de 400 px a todo el alto, con overlay. Body: filter/panel con Show header apagado (expuesto para editar los grupos). Footer fijo: Limpiar + "Ver N resultados" con la cantidad que resulta de los filtros elegidos.
+> Panel de filtros para tablet y mobile. Se abre desde el botón Filtros de la barra de resultados. Mobile: bottom sheet anclado abajo, a todo el ancho, con handle (size/handle-*), esquinas superiores radius/xl y alto según el contenido hasta el 88 % de la pantalla (el cuerpo se desplaza). Tablet: panel lateral derecho de 400 px a todo el alto. Detrás, scrim color/bg/inverse a opacity/scrim. Body: filter/panel con Show header apagado y grupos filter/group Type=Box. Footer fijo: «Borrar filtros» (button Tertiary) + «Ver N resultados» (button Primary md) con la cantidad que resulta de los filtros elegidos.
 > — descripción del componente en Figma
 
 ```html
@@ -10,9 +10,9 @@ Figma: [filter/drawer · 1295:4108](https://www.figma.com/design/nXF3np2alZS19qd
 
 <chint-filter-drawer id="filtros">
   <span slot="title">Filtros</span>
-  <chint-filter-group slot="groups" open show-divider>…</chint-filter-group>
-  <chint-filter-group slot="groups" open>…</chint-filter-group>
-  <span slot="clear-label">Limpiar</span>
+  <chint-filter-group slot="groups" type="box" open>…</chint-filter-group>
+  <chint-filter-group slot="groups" type="box">…</chint-filter-group>
+  <span slot="clear-label">Borrar filtros</span>
   <span slot="apply-label">Ver 36 resultados</span>
 </chint-filter-drawer>
 
@@ -27,30 +27,31 @@ Figma: [filter/drawer · 1295:4108](https://www.figma.com/design/nXF3np2alZS19qd
 | --- | --- | --- | --- | --- |
 | Title | slot `title` | texto | — | Es el nombre accesible del diálogo. |
 | Body · Panel · Groups | slot `groups` | `<chint-filter-group>` | — | Se pasan al `<chint-filter-panel>` interno (sin encabezado). |
-| Footer · Clear · Label | slot `clear-label` | texto | — | button Secondary lg. |
-| Footer · Apply · Label | slot `apply-label` | texto | — | button Primary lg. «Ver N resultados»: la cantidad la calcula la página con los datos y actualiza este texto. |
+| Footer · Clear · Label | slot `clear-label` | texto | — | button Tertiary md («Borrar filtros»). |
+| Footer · Apply · Label | slot `apply-label` | texto | — | button Primary md. «Ver N resultados»: la cantidad la calcula la página con los datos y actualiza este texto. |
 | — | `open` | booleano | cerrado | Abierto = `<dialog>` con `showModal()`. También `show()` y `close()`. |
 
 ## Comportamiento
 
 - `<dialog>` modal en el top layer: foco atrapado, Esc cierra, clic en el fondo cierra, y al cerrar el foco vuelve al botón que lo abrió. El foco inicial va al botón Cerrar (`<chint-button-icon>` Tertiary md, ícono `x`, `aria-label` «Cerrar»).
-- **Limpiar**: destilda todas las opciones y emite `chint:clear`. No cierra.
+- **Borrar filtros**: destilda todas las opciones y emite `chint:clear`. No cierra.
 - **Ver N resultados**: emite `chint:apply` y cierra.
 - Al abrirse o cerrarse emite `toggle` (`event.detail.open`).
-- Mobile (≤ 767): pantalla completa. Desde 768: panel lateral derecho a todo el alto. En Desktop la página usa `<chint-filter-panel>` en la columna lateral, no el drawer.
+- Mobile (≤ 767): bottom sheet anclado abajo con handle, alto según el contenido hasta el 88 % de la pantalla. Desde 768: panel lateral derecho a todo el alto. Detrás, scrim. En Desktop la página usa `<chint-filter-panel>` en la columna lateral, no el drawer.
 - Body con desplazamiento propio; encabezado y footer quedan fijos.
 - No bloquea el desplazamiento de la página de atrás: haría falta estilar `html`/`body`, que está prohibido (AGENTS.md). El body del drawer usa `overscroll-behavior: contain`.
 - Sin animación de entrada: no hay tokens de movimiento.
 
 ## Tokens
 
-- Fondo `color/bg/page`. Bordes de 1 px (`border/default`) en `color/border/default` debajo del encabezado y arriba del footer.
+- Fondo `color/bg/page`. Bordes de 1 px (`border/default`) en `color/border/default` debajo del encabezado (solo Tablet) y arriba del footer.
+- Scrim: `color/bg/inverse` a `opacity/scrim`.
+- Mobile: esquinas superiores `radius/xl`; handle `size/handle-width` × `size/handle-height` en `color/border/strong`, `radius/2xs`, a `space/padding/sm-md` del borde; encabezado con `space/padding/sm` arriba; footer con `space/padding/xl` abajo.
 - Encabezado: padding `space/padding/sm-md` (vertical), `md` (izquierda) y `sm` (derecha); título `role/body-xl-strong` (el mismo que filter/panel-header).
 - Body: padding `space/padding/md`.
 - Footer: padding `sm-md` arriba y `md` en el resto; gap `space/gap/sm-md`. Limpiar ajusta a su texto; Ver resultados ocupa el resto.
 
 ## Pendientes (TODO)
 
-- El título es negro puro en Figma, sin variable: se usa `color/text/primary`.
 - El ancho de 400 en Tablet no tiene token: se usa `layout/measure` (400).
-- Overlay de Tablet: no hay token de scrim; queda el `::backdrop` nativo del navegador.
+- Sin arrastre para cerrar el bottom sheet (el handle es decorativo).

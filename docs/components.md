@@ -26,7 +26,7 @@
 | tooltip | [`520:119`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=520-119) | [`doc/tooltip · 1369:4075`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-4075) | [`<chint-tooltip>`](../src/components/tooltip/README.md) | Construido · 2026-11-30 |
 | filter/option | [`1174:3436`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3436) | [`doc/filter-option · 1376:3916`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1376-3916) | [`<chint-filter-option>`](../src/components/filter-option/README.md) | Construido · 2026-11-30 |
 | filter/group-header | [`1174:3445`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3445) | [`doc/filter-group-header · 1378:3959`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1378-3959) | [`<chint-filter-group-header>`](../src/components/filter-group-header/README.md) | Construido · 2026-11-30 |
-| filter/group | [`1174:3446`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3446) | [`doc/filter-group · 1378:4055`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1378-4055) | [`<chint-filter-group>`](../src/components/filter-group/README.md) | Construido · 2026-11-30 |
+| filter/group | [`1174:3446`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1541-16520) | [`doc/filter-group · 1378:4055`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1378-4055) | [`<chint-filter-group>`](../src/components/filter-group/README.md) | Construido · 2026-11-30 |
 | filter/panel-header | [`1174:3471`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3471) | [`doc/filter-panel-header · 1389:4027`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1389-4027) | [`<chint-filter-panel-header>`](../src/components/filter-panel-header/README.md) | Construido · 2026-11-30 |
 | filter/panel | [`1294:12682`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1294-12682) | [`doc/filter-panel · 1389:4101`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1389-4101) | [`<chint-filter-panel>`](../src/components/filter-panel/README.md) | Construido · 2026-11-30 |
 | filter/drawer | [`1295:4108`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1295-4108) | [`doc/filter-drawer · 1389:4313`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1389-4313) | [`<chint-filter-drawer>`](../src/components/filter-drawer/README.md) | Construido · 2026-11-30 |
@@ -85,6 +85,7 @@
 
 > Casilla de verificación para selección múltiple (filtros, listas). Usar dentro de filter/option; tildada = opción seleccionada.
 
+- 2026-12-01: pasa a 20 × 20 en Figma.
 ## control/radio
 
 > Botón de opción para selección única. Usar dentro de filter/option cuando el grupo admite una sola opción.
@@ -166,8 +167,9 @@
 
 ## filter/group
 
-> Grupo de filtros: encabezado (filter/group-header, con su estado expuesto) y un slot "Options" donde se agregan instancias de filter/option. Para cerrarlo, poner el encabezado en Collapsed y apagar "Show options". Show divider: línea debajo del grupo para separarlo del siguiente dentro de filter/panel (apagarla en el último grupo).
+> Grupo de filtros: encabezado (filter/group-header, con su estado expuesto) y un slot "Options" donde se agregan instancias de filter/option. Para cerrarlo, poner el encabezado en Collapsed y apagar "Show options". Show divider: línea debajo del grupo para separarlo del siguiente dentro de filter/panel (apagarla en el último grupo). Type=Divider: grupos separados por línea dentro de filter/panel. Type=Box: cada grupo en su caja (color/bg/container, radius/lg, padding space/padding/md), como la columna de filtros de 04 Productos y el panel de filtros en Mobile; sin divisor.
 
+- 2026-12-01: el componente pasó a set (1541:16520) con Type=Divider (el de antes) y Type=Box.
 ## filter/panel-header
 
 > Encabezado del panel de filtros: título y acción para limpiar todos los filtros aplicados.
@@ -182,10 +184,11 @@
 
 ## filter/drawer
 
-> Panel de filtros para tablet y mobile. Se abre desde el botón Filtros de results/toolbar. Mobile: pantalla completa (390 × alto de la pantalla). Tablet: panel lateral derecho de 400 px a todo el alto, con overlay. Body: filter/panel con Show header apagado (expuesto para editar los grupos). Footer fijo: Limpiar + "Ver N resultados" con la cantidad que resulta de los filtros elegidos.
+> Panel de filtros para tablet y mobile. Se abre desde el botón Filtros de la barra de resultados. Mobile: bottom sheet anclado abajo, a todo el ancho, con handle (size/handle-*), esquinas superiores radius/xl y alto según el contenido hasta el 88 % de la pantalla (el cuerpo se desplaza). Tablet: panel lateral derecho de 400 px a todo el alto. Detrás, scrim color/bg/inverse a opacity/scrim. Body: filter/panel con Show header apagado y grupos filter/group Type=Box. Footer fijo: «Borrar filtros» (button Tertiary) + «Ver N resultados» (button Primary md) con la cantidad que resulta de los filtros elegidos.
 
 - Props: Title. Instancias: Close (button/icon md Tertiary, `x`), Panel (filter/panel sin header), Clear (button Secondary lg «Limpiar») y Apply (button Primary lg «Ver 36 resultados»). En código: `<dialog>` modal; slots `title`, `groups`, `clear-label` y `apply-label`; `open`, `show()`, `close()`; eventos `chint:clear`, `chint:apply` y `toggle`.
 
+- 2026-12-01: Mobile pasa a bottom sheet con handle y scrim; grupos Type=Box; pie con «Borrar filtros» (Tertiary) y Primary md.
 ## dropdown/option
 
 > Opción del desplegable (select). Reglas de estado compartidas con search/suggestion: Hover = fondo gris (color/bg/subtle); Focus = borde azul de 2 px (color/border/focus); Selected = fondo celeste (color/bg/brand-subtle) + texto azul en negrita + check. El celeste se reserva solo para el valor elegido. Se usa dentro de dropdown/menu.

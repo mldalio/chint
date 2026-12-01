@@ -22,15 +22,23 @@
   display: flex;
   flex-direction: column;
 }
-/* TODO (diseño): no hay token de scrim (DESIGN.md §8 · Overlays). Queda el ::backdrop nativo del navegador. */
-
-/* Mobile: pantalla completa. */
-@media (max-width: 767px) {
-  .drawer {
-    inset-inline: 0;
-    inline-size: 100%;
-  }
+/* Scrim: color/bg/inverse a opacity/scrim. */
+.drawer::backdrop {
+  background: color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent);
 }
+
+/* Handle: solo en el bottom sheet (Mobile). size/handle-*, color/border/strong, radius/2xs. */
+.handle {
+  display: none;
+  align-self: center;
+  flex: none;
+  inline-size: var(--chint-size-handle-width);
+  block-size: var(--chint-size-handle-height);
+  margin-block-start: var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-2xs);
+  background: var(--chint-color-border-strong);
+}
+
 
 .top-bar {
   display: flex;
@@ -44,7 +52,6 @@
 .title {
   min-inline-size: 0;
   overflow-wrap: anywhere;
-  /* TODO (diseño): en Figma el título es negro puro sin variable; se usa color/text/primary. */
   color: var(--chint-color-text-primary);
 }
 .close { flex: none; }
@@ -60,7 +67,7 @@
 
 .footer {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--chint-space-gap-sm-md);
   padding-block: var(--chint-space-padding-sm-md) var(--chint-space-padding-md);
   padding-inline: var(--chint-space-padding-md);
@@ -69,3 +76,25 @@
 }
 .clear { flex: none; }
 .apply { flex: 1 1 0; min-inline-size: 0; }
+
+/* Mobile: bottom sheet anclado abajo, a todo el ancho, esquinas superiores radius/xl, alto según el contenido hasta
+   el 88 % de la pantalla (descripción de filter/drawer). */
+@media (max-width: 767px) {
+  .drawer {
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 88dvh;
+    border-start-start-radius: var(--chint-radius-xl);
+    border-start-end-radius: var(--chint-radius-xl);
+  }
+  .handle { display: block; }
+  .top-bar {
+    padding-block-start: var(--chint-space-padding-sm);
+    border-block-end: 0;
+  }
+  /* Alto según el contenido: el cuerpo crece hasta el tope y después se desplaza. */
+  .body { flex: 1 1 auto; padding-block-start: var(--chint-space-padding-none); }
+  .footer { padding-block-end: var(--chint-space-padding-xl); }
+}

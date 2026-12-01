@@ -1,8 +1,9 @@
 // <chint-filter-drawer> · Figma: filter/drawer (1295:4108). Ver README.md.
 // Panel de filtros para Tablet y Mobile. Es un <dialog> abierto con showModal() (top layer, foco
-// atrapado, Esc cierra). Mobile: pantalla completa. Tablet y más: panel lateral derecho a todo el alto.
-// Body: <chint-filter-panel> sin encabezado, con los grupos del slot groups.
-// Footer fijo: «Limpiar» (destilda todo, chint:clear) y «Ver N resultados» (chint:apply y cierra).
+// atrapado, Esc cierra). Mobile: bottom sheet anclado abajo con handle. Tablet y más: panel lateral derecho a todo
+// el alto. Detrás, scrim color/bg/inverse a opacity/scrim.
+// Body: <chint-filter-panel> sin encabezado, con los grupos del slot groups (en Figma, filter/group Type=Box).
+// Footer fijo: «Borrar filtros» (button Tertiary, destilda todo, chint:clear) y «Ver N resultados» (chint:apply y cierra).
 import { ChintElement } from '../../base/chint-element.js';
 import '../button/button.js';
 import '../button-icon/button-icon.js';
@@ -30,6 +31,9 @@ export class ChintFilterDrawer extends ChintElement {
     const dialog = (this._dialog = el('dialog', 'drawer', 'dialog'));
     dialog.setAttribute('aria-labelledby', 'title');
 
+    // Handle del bottom sheet (decorativo; solo en Mobile).
+    const handle = el('span', 'handle');
+    handle.setAttribute('aria-hidden', 'true');
     const top = el('div', 'top-bar', 'top-bar');
     const title = el('span', 'title role-body-xl-strong', 'title');
     title.id = 'title';
@@ -49,13 +53,13 @@ export class ChintFilterDrawer extends ChintElement {
 
     const footer = el('div', 'footer', 'footer');
     const clear = el('chint-button', 'clear', 'clear');
-    clear.setAttribute('type', 'secondary');
-    clear.setAttribute('size', 'lg');
+    clear.setAttribute('type', 'tertiary');
+    clear.setAttribute('size', 'md');
     clear.append(slot('clear-label'));
     clear.addEventListener('click', () => panel.clear());
     const apply = el('chint-button', 'apply', 'apply');
     apply.setAttribute('type', 'primary');
-    apply.setAttribute('size', 'lg');
+    apply.setAttribute('size', 'md');
     apply.append(slot('apply-label'));
     apply.addEventListener('click', () => {
       this.dispatchEvent(new CustomEvent('chint:apply', { bubbles: true, composed: true }));
@@ -63,7 +67,7 @@ export class ChintFilterDrawer extends ChintElement {
     });
     footer.append(clear, apply);
 
-    dialog.append(top, body, footer);
+    dialog.append(handle, top, body, footer);
     this.shadowRoot.append(dialog);
 
     // Cierre con Esc o desde close(): el atributo open sigue al <dialog>.

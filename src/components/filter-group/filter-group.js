@@ -2,6 +2,8 @@
 // Grupo de filtros: <chint-filter-group-header> (disparador) y el slot "options" con <chint-filter-option>.
 // En Figma, para cerrarlo se pone el encabezado en Collapsed y se apaga Show options: en código las dos
 // cosas son un solo atributo, open. Show divider: línea debajo del grupo (apagarla en el último).
+// Type: divider (por defecto, dentro de filter/panel) o box (cada grupo en su caja, como la columna de filtros
+// de 04 Productos y el panel de filtros en Mobile).
 import { ChintElement } from '../../base/chint-element.js';
 import { disclosure } from '../../base/disclosure.js';
 import '../filter-group-header/filter-group-header.js';
@@ -9,7 +11,7 @@ import css from './filter-group.css?inline';
 
 export class ChintFilterGroup extends ChintElement {
   static styles = css;
-  static observedAttributes = ['open', 'show-divider'];
+  static observedAttributes = ['open', 'show-divider', 'type'];
 
   render() {
     const header = (this._header = document.createElement('chint-filter-group-header'));
@@ -45,7 +47,9 @@ export class ChintFilterGroup extends ChintElement {
     const open = this.open;
     this._header.open = open;
     this._disclosure.set(open);
-    this._divider.hidden = !this.hasAttribute('show-divider');
+    // Type=Box: cada grupo en su caja, sin divisor.
+    const box = this.enumAttr('type', ['divider', 'box'], 'divider') === 'box';
+    this._divider.hidden = box || !this.hasAttribute('show-divider');
 
     // Las opciones forman un grupo con nombre (el título): radiogroup si son de selección única.
     const title = this._titleSlot.assignedNodes({ flatten: true }).map((n) => n.textContent).join('').trim();
