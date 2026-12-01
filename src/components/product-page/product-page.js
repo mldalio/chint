@@ -35,6 +35,8 @@ const T = {
   related: 'Productos relacionados',
   datasheet: 'Ficha técnica',
   seeMore: (n) => `Ver los ${n} productos de este grupo ↓`,
+  // Fila de serie en Compatibilidad (descripción de product/related-row en Figma).
+  variants: (n) => `${n} variantes`,
   loading: 'Cargando producto…',
   error: 'No se pudo cargar el producto.',
   notFound: 'No encontramos este producto.',
@@ -215,8 +217,9 @@ export class ChintProductPage extends ChintElement {
         g.items.length > 3 ? el('span', { slot: 'see-more' }, T.seeMore(g.items.length)) : null,
         ...g.items.map((r) => el('chint-product-related-row', { href: this._href(r.slug), 'show-button': true },
           r.image ? img({ slot: 'image', src: r.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
-          r.description ?? r.sku,
-          el('span', { slot: 'detail' }, r.sku))));
+          r.title ?? r.description ?? r.sku,
+          el('span', { slot: 'detail' }, r.variants ? [r.code, T.variants(r.variants)].filter(Boolean).join(' · ') : r.sku),
+          ...(r.tags ?? []).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)))));
       wrap.append(group);
     }
     return wrap;

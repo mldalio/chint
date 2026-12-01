@@ -72,15 +72,48 @@ function variantAxes(p, group, bySku) {
   });
 }
 
-/** Agrupa productos por subfamilia (título del grupo); los grupos más grandes primero. */
-function bySubfamily(list) {
+/** Máximo de chips por fila de accesorio o de producto compatible (decisión 2026-12-01). */
+const MAX_TAGS = 2;
+
+/**
+ * Agrupa filas por `groupOf(row)` (título del grupo); los grupos más grandes primero.
+ * Cada fila trae candidatas en `row.tags`; se muestran solo las que la diferencian dentro de su grupo
+ * (una etiqueta que tienen todas las filas del grupo no dice nada) y como mucho MAX_TAGS.
+ */
+function groupRows(list, groupOf) {
   const map = new Map();
-  for (const p of list) {
-    const k = p.subfamily ?? p.family ?? '';
+  for (const r of list) {
+    const k = groupOf(r) ?? '';
     if (!map.has(k)) map.set(k, []);
-    map.get(k).push(p);
+    map.get(k).push(r);
   }
-  return [...map].map(([title, items]) => ({ title, items })).sort((a, b) => b.items.length - a.items.length);
+  return [...map].map(([title, items]) => {
+    const shared = items.length > 1 ? items[0].tags.filter((t) => items.every((r) => r.tags.includes(t))) : items[0].tags;
+    return { title, items: items.map((r) => ({ ...r, tags: r.tags.filter((t) => !shared.includes(t)).slice(0, MAX_TAGS) })) };
+  }).sort((a, b) => b.items.length - a.items.length);
+}
+
+/** Prefijo común de los SKU de una serie, sin separadores al final («NXC-09 110V» + «NXC-09 220V» → «NXC-09»). */
+function commonCode(skus) {
+  let prefix = skus[0];
+  for (const s of skus) while (!s.startsWith(prefix)) prefix = prefix.slice(0, -1);
+  return prefix.replace(/[\s\-/(]+$/, '') || null;
+}
+
+/**
+ * Junta productos de la misma serie (grupo de variantes) en una fila: title = subfamilia (nombre de la serie),
+ * code = código común, variants = cantidad de SKU. Los productos sin grupo quedan como una fila de un SKU.
+ */
+function toSeries(list) {
+  const rows = new Map();
+  for (const p of list) {
+    const k = p.variantGroup ?? `sku:${p.sku}`;
+    if (!rows.has(k)) rows.set(k, { ...card(p), family: p.family, tags: [], skus: [] });
+    rows.get(k).skus.push(p.sku);
+  }
+  return [...rows.values()].map((r) => (r.skus.length > 1
+    ? { ...r, title: r.subfamily ?? null, code: commonCode(r.skus), variants: r.skus.length }
+    : r));
 }
 
 // pills: chips de la card (PROVISORIO, decisión 2026-12-01): valores de los filtros de la subfamilia, hasta 4.
@@ -101,6 +134,12 @@ export async function getProductPage(slug) {
   const accessories = (acc?.accesoriosPorProducto?.[p.sku] ?? []).map((s) => bySku.get(s)).filter(Boolean);
   const compatible = (acc?.productosPorAccesorio?.[p.sku] ?? []).map((s) => bySku.get(s)).filter(Boolean);
 
+  // Compatibilidad por serie (decisión 2026-12-01): una fila por grupo de variantes (la serie), no una por SKU.
+  // La fila lleva a la ficha de la primera variante compatible; ahí el selector de variantes elige el resto.
+  const compatibleSeries = toSeries(compatible);
+  const compatibleGroups = groupRows(compatibleSeries, (r) => (r.family ? familyName(r.family) : r.subfamily))
+    .map((g) => ({ ...g, items: g.items.sort((a, b) => (a.title ?? a.sku).localeCompare(b.title ?? b.sku, 'es', { numeric: true })) }));
+
   // PROVISORIO: la base no tiene «productos relacionados». Se muestran otros productos de la misma Familia
   // (sin las variantes del mismo producto), hasta 10.
   const related = data.products.filter((o) => o.family === p.family && !siblings.has(o.sku)).slice(0, 10);
@@ -119,10 +158,14 @@ export async function getProductPage(slug) {
     familyHref: p.family ? familyHref(macroSlug, famSlug) : null,
     specGroups: specGroups(p, data.labels),
     variants: variantAxes(p, group, bySku),
-    accessories: bySubfamily(accessories.map(card)),
+    // PROVISORIO (decisión 2026-12-01): accesorios por «Grupo_accesorio» con sus «Etiquetas_accesorio»
+    // (acc.grupos, scripts/accesorios-grupos.mjs); compatibles por Familia, con la subfamilia como etiqueta.
+    accessories: groupRows(
+      accessories.map((a) => ({ ...card(a), group: acc?.grupos?.[a.sku]?.group ?? a.subfamily, tags: acc?.grupos?.[a.sku]?.tags ?? [] })),
+      (r) => r.group),
     accessoriesCount: accessories.length,
-    compatible: bySubfamily(compatible.map(card)),
-    compatibleCount: compatible.length,
+    compatible: compatibleGroups,
+    compatibleCount: compatibleSeries.length,
     // TODO (datos): la base solo tiene un archivo por producto (URL_Datasheet); faltan tipos, peso e idioma.
     documents: p.datasheet ? [{ title: 'Ficha técnica', format: 'pdf', href: p.datasheet }] : [],
     related: related.map(card),
