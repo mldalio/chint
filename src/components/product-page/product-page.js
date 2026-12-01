@@ -197,9 +197,12 @@ export class ChintProductPage extends ChintElement {
   _specsPanel(page) {
     const wrap = el('div', { class: 'groups' });
     for (const g of page.specGroups) {
-      wrap.append(el('chint-product-spec-group', {},
+      wrap.append(el('chint-product-spec-group', { open: true },
         el('h2', { slot: 'title' }, g.title),
-        ...g.rows.map((r) => el('chint-product-spec-row', { slot: 'rows' }, el('span', { slot: 'label' }, r.label), el('span', { slot: 'value' }, r.value)))));
+        ...g.rows.map((r) => el('chint-product-spec-row', { slot: 'rows' },
+          el('span', { slot: 'label' }, r.label),
+          r.help ? el('chint-tooltip', { slot: 'info' }, el('span', { slot: 'title' }, r.label), r.help) : null,
+          el('span', { slot: 'value' }, r.value)))));
     }
     return wrap;
   }
