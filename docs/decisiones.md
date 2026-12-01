@@ -368,11 +368,11 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 
 ## 2026-12-01 · Buscador del navbar y tokens de sus componentes (pedido del equipo)
 
-- El buscador es el del flujo **Buscador general** (03 Buscador y resultados, ): la lupa del navbar abre un panel debajo de la barra en todas las medidas. Las pantallas Desktop de 04 Productos que mostraban la search/bar dentro de la barra pasaron a la instancia de  (lupa).
+- El buscador es el del flujo **Buscador general** (03 Buscador y resultados, `406:1261`): la lupa del navbar abre un panel debajo de la barra en todas las medidas. Las pantallas Desktop de 04 Productos que mostraban la search/bar dentro de la barra pasaron a la instancia de `navbar` (lupa).
 - search/bar: manda lo construido (variantes). La descripción de Figma se actualizó: sin botón Buscar, texto escrito en peso strong y limpiar con button/icon Tertiary sm.
-- Panel:  (como los demás paneles que se abren encima). Paddings y gaps enlazados en Figma:  arriba,  abajo,  a los lados (también en Mobile), gaps ,  y .
+- Panel: `elevation/overlay` (como los demás paneles que se abren encima). Paddings y gaps enlazados en Figma: `space/padding/xl` arriba, `space/padding/xl-2xl` abajo, `layout/gutter` a los lados (también en Mobile), gaps `space/gap/sm-md`, `md` y `xs`.
 - Sin resultados (estado 4 nuevo en el flujo): «No encontramos productos para “…”. Probá con otro código o modelo.», sin enlace a resultados.
 - Sin «búsquedas frecuentes» en el estado 1 hasta que haya datos que las alimenten.
-- Tokens nuevos  (40) y  (32) para la miniatura de search/suggestion; el placeholder pasa a  ·  y las barras del esqueleto a alturas de .
-- pagination/item lleva el estilo ; el gap de pagination, .
-- Ranking provisorio de sugerencias (): código que empieza igual, código que lo contiene, familia que empieza igual, descripción que empieza igual. Lo reemplaza Typesense.
+- Tokens nuevos `size/thumbnail-sm` (40) y `size/thumbnail-xs` (32) para la miniatura de search/suggestion; el placeholder pasa a `icon/lg` · `icon/md` y las barras del esqueleto a alturas de `space/padding/*`.
+- pagination/item lleva el estilo `role/body-strong`; el gap de pagination, `space/gap/sm`.
+- Ranking provisorio de sugerencias (`src/data/buscar.js`): código que empieza igual, código que lo contiene, familia que empieza igual, descripción que empieza igual. Lo reemplaza Typesense.
