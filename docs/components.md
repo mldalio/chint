@@ -205,8 +205,8 @@
 
 ## product/related-row
 
-> Fila de repuesto, accesorio o complemento dentro de un grupo. Title = nombre comercial, Detail = dato clave + código. Usar Image=No photo cuando no hay foto del producto. La fila completa es el área clickeable; el botón "Ver" es la acción visible.
-> Show arrow / Show button: la fila puede terminar en un botón o en una flecha (fila clickeable entera, usado en resultados de búsqueda).
+> Fila de repuesto, accesorio o complemento dentro de un grupo. Title = nombre comercial, Detail = dato clave + código. Usar Image=No photo cuando no hay foto del producto. El área de clic es solo la acción: el botón "Ver" (con su Hover, Pressed y Focus de button Secondary) o la flecha. La fila y el nombre no son clickeables (desde 2026-12-01).
+> Show arrow / Show button: la fila puede terminar en un botón o en una flecha (la flecha es el link; usado en resultados de búsqueda).
 
 > Show pills / Pill 1–2: chips (tag/feature) junto al nombre con lo que diferencia la fila dentro de su grupo. Máximo 2; si todas las filas del grupo comparten un valor, ese chip no se muestra.
 > Fila de serie (Compatibilidad): Title = nombre de la serie, Detail = código común · «N variantes»; lleva a la ficha de la primera variante.

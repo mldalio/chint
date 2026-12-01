@@ -1,7 +1,7 @@
 /* <chint-product-related-row> · Figma: product/related-row (757:114). Solo tokens semánticos.
    Alto 82: padding sm-md + botón lg (56) + padding sm-md + borde. */
+/* El área de clic es solo la acción (botón «Ver» o flecha), desde 2026-12-01. */
 :host {
-  position: relative;
   display: flex;
   align-items: center;
   gap: var(--chint-space-gap-md);
@@ -35,23 +35,28 @@
 }
 
 .texts { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
-.title { color: var(--chint-color-text-primary); text-decoration: none; }
+.title { color: var(--chint-color-text-primary); }
 .detail { color: var(--chint-color-text-tertiary); }
 /* Nombre + chips en una línea (gap space/gap/sm); si no entran, los chips bajan. */
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-xs) var(--chint-space-gap-sm); }
 
-/* Toda la fila es el link: el área del <a> se estira sobre el host. */
-.title[href]::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-.title:focus-visible { outline: none; }
-.title:focus-visible::after {
-  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
-  outline-offset: 2px;
-  border-radius: var(--chint-radius-sm);
-}
 
 /* Final de la fila: botón «Ver» (show-button) o flecha (show-arrow). */
 .action { flex: none; display: none; }
-.arrow { display: none; color: var(--chint-color-icon-default); }
+/* Flecha: link propio con área táctil de 24 (icon/md + space/padding/2xs por lado). */
+.arrow {
+  display: none;
+  flex: none;
+  padding: var(--chint-space-padding-2xs);
+  color: var(--chint-color-icon-default);
+  border-radius: var(--chint-radius-xs);
+}
+.arrow:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+.arrow:not(:focus-visible) { outline: none; }
+.arrow svg { display: block; }
 :host([show-button]) .action { display: inline-flex; }
 :host([show-arrow]) .arrow { display: block; }
 
@@ -61,7 +66,7 @@
   :host([show-button]) .arrow { display: block; }
 }
 
-/* Hover: el título toma el color de link (Figma no dibuja Hover de la fila). */
+/* Hover de la flecha (Figma no lo dibuja): color de link, como el resto de los links. El botón usa su propio Hover. */
 @media (hover: hover) and (pointer: fine) {
-  .title[href]:hover { color: var(--chint-color-text-link-hover); }
+  .arrow[href]:hover { color: var(--chint-color-text-link-hover); }
 }
