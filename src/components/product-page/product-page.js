@@ -35,7 +35,7 @@ const T = {
   related: 'Productos relacionados',
   datasheet: 'Ficha técnica',
   seeMore: (n) => `Ver los ${n} productos de este grupo ↓`,
-  // PROPUESTA 2026-12-01 (fila de serie en Compatibilidad): pasa a Figma con product/related-row.
+  // Fila de serie en Compatibilidad (descripción de product/related-row en Figma).
   variants: (n) => `${n} variantes`,
   loading: 'Cargando producto…',
   error: 'No se pudo cargar el producto.',

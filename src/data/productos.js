@@ -72,7 +72,7 @@ function variantAxes(p, group, bySku) {
   });
 }
 
-/** Máximo de chips por fila de accesorio o de producto compatible (propuesta 2026-12-01). */
+/** Máximo de chips por fila de accesorio o de producto compatible (decisión 2026-12-01). */
 const MAX_TAGS = 2;
 
 /**
@@ -134,7 +134,7 @@ export async function getProductPage(slug) {
   const accessories = (acc?.accesoriosPorProducto?.[p.sku] ?? []).map((s) => bySku.get(s)).filter(Boolean);
   const compatible = (acc?.productosPorAccesorio?.[p.sku] ?? []).map((s) => bySku.get(s)).filter(Boolean);
 
-  // Compatibilidad por serie (PROPUESTA 2026-12-01): una fila por grupo de variantes (la serie), no una por SKU.
+  // Compatibilidad por serie (decisión 2026-12-01): una fila por grupo de variantes (la serie), no una por SKU.
   // La fila lleva a la ficha de la primera variante compatible; ahí el selector de variantes elige el resto.
   const compatibleSeries = toSeries(compatible);
   const compatibleGroups = groupRows(compatibleSeries, (r) => (r.family ? familyName(r.family) : r.subfamily))
@@ -158,7 +158,7 @@ export async function getProductPage(slug) {
     familyHref: p.family ? familyHref(macroSlug, famSlug) : null,
     specGroups: specGroups(p, data.labels),
     variants: variantAxes(p, group, bySku),
-    // PROVISORIO (propuesta 2026-12-01): accesorios por «Grupo_accesorio» con sus «Etiquetas_accesorio»
+    // PROVISORIO (decisión 2026-12-01): accesorios por «Grupo_accesorio» con sus «Etiquetas_accesorio»
     // (acc.grupos, scripts/accesorios-grupos.mjs); compatibles por Familia, con la subfamilia como etiqueta.
     accessories: groupRows(
       accessories.map((a) => ({ ...card(a), group: acc?.grupos?.[a.sku]?.group ?? a.subfamily, tags: acc?.grupos?.[a.sku]?.tags ?? [] })),
