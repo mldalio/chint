@@ -649,6 +649,15 @@
       }
     },
     {
+      "name": "size/play",
+      "type": "FLOAT",
+      "alias": "space/56",
+      "description": "Lado del ícono de play sobre la miniatura de un video (card/blog-article Type=Video).",
+      "codeSyntax": {
+        "WEB": "var(--chint-size-play)"
+      }
+    },
+    {
       "name": "size/accent-sm-width",
       "type": "FLOAT",
       "alias": "space/6",
