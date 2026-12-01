@@ -1,6 +1,6 @@
 # chint-modal-product-downloads
 
-Figma: [modal/product-downloads · 1279:5586](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1279-5586)
+Figma: [modal/product-downloads · 1279:5586](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1279-5586) · Ficha: [doc/modal-product-downloads](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6983) (página 00 Documentación)
 
 > Lista todas las descargas de un producto. Se abre desde «Descargas» en card/product.
 > Size=Desktop: modal centrado de layout/modal-width (560) como máximo. Size=Mobile: bottom sheet anclado abajo, a todo el ancho, con handle. Detrás, scrim color/bg/inverse a opacity/scrim.

@@ -1,6 +1,6 @@
 # chint-download-row
 
-Figma: [download/row · 1543:16297](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1543-16297)
+Figma: [download/row · 1543:16297](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1543-16297) · Ficha: [doc/download-row](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6862) (página 00 Documentación)
 
 > Fila de una descarga dentro de modal/product-downloads: ícono del tipo de archivo (Icon: icon/document, icon/catalog, icon/manual, icon/certificate, icon/cad) sobre color/bg/brand-subtle, nombre (Title), formato (Format) y acción. Breakpoint=Desktop: button Secondary md «Descargar». Breakpoint=Mobile: button/icon Secondary md con icon/download (aria-label «Descargar …»). Toda la acción es un link al archivo.
 > — descripción del componente en Figma

@@ -1,6 +1,6 @@
 # chint-card-blog-article
 
-Figma: [card/blog-article · 1246:3622](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1246-3622)
+Figma: [card/blog-article · 1246:3622](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1246-3622) · Ficha: [doc/card-blog-article](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6714) (página 00 Documentación)
 
 > Card de publicación del blog (video, guía o artículo): imagen o miniatura de video, categoría + tipo, título, fecha/duración y hasta 3 productos relacionados como links. Size=Featured para los destacados de la portada. Toda la card lleva a la publicación; los productos relacionados son links propios. Reemplazaría a card/blog-post cuando se unifique en 00 Componentes.
 > — descripción del componente en Figma
