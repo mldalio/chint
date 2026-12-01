@@ -205,8 +205,8 @@ export class ChintProductsPage extends ChintElement {
     // Encabezado: el <h1> del CMS (slot title); sin él (demo), el nombre del nivel.
     // Mobile y Tablet: «Ver familias / Ver subfamilias» abre el bottom sheet de navegación (no en una familia).
     const titleRow = el('div', { class: 'title-row' }, el('div', { class: 'title' }, el('slot', { name: 'title' }, el('span', { class: 'fallback-title' }, L.title))));
-    // Buscador del nivel (Figma: search/bar debajo del título; Compact en Mobile). Filtra la grilla en el lugar.
-    this._search = el('chint-search-bar', { class: 'search', name: 'q', value: this._query || null, 'aria-label': T.searchLabel(L) });
+    // Buscador del nivel: search/bar Size=sm dentro de results/toolbar (Compact en Mobile). Filtra la grilla en el lugar.
+    this._search = el('chint-search-bar', { slot: 'search', size: 'sm', name: 'q', value: this._query || null, 'aria-label': T.searchLabel(L) });
     let timer;
     const search = () => {
       clearTimeout(timer);
@@ -219,7 +219,7 @@ export class ChintProductsPage extends ChintElement {
     };
     this._search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 250); });
     this._search.addEventListener('chint:search-submit', search);
-    const header = el('div', { class: 'header' }, titleRow, this._search);
+    const header = el('div', { class: 'header' }, titleRow);
     this._layoutSearch();
     if (L.nav) {
       // Bottom sheet de navegación (Figma 1443:15385 · 1443:15549): título en plural y la lista de links, sin caja.
@@ -241,7 +241,7 @@ export class ChintProductsPage extends ChintElement {
     this._asideFilters = el('div', { class: 'filters' });
     aside.append(this._asideFilters);
 
-    // Barra de resultados: results/toolbar (chips, cantidad, Ordenar por, vista; Filtros en Tablet y Mobile).
+    // Barra de resultados: results/toolbar (buscador, cantidad, Ordenar por, vista; chips debajo; Filtros en Tablet y Mobile).
     this._countText = el('span', { slot: 'count' });
     this._sortField = el('chint-field-dropdown', { slot: 'sort', name: 'orden', 'label-inside': true }, el('span', { slot: 'label' }, T.sort));
     this._sortField.addEventListener('change', () => {
@@ -250,8 +250,8 @@ export class ChintProductsPage extends ChintElement {
       this._writeState();
       this._renderResults();
     });
-    const toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-count': true, 'show-sort': true, 'show-view': true, 'show-filters': L.filters.length ? true : null, 'active-view': this._view },
-      this._countText, this._sortField);
+    const toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-search': true, 'show-count': true, 'show-sort': true, 'show-view': true, 'show-filters': L.filters.length ? true : null, 'active-view': this._view },
+      this._search, this._countText, this._sortField);
     toolbar.addEventListener('chint:filters', () => this._drawer.show());
     toolbar.addEventListener('chint:clear', () => this._setSelection({}));
     toolbar.addEventListener('chint:view', (e) => {

@@ -5,8 +5,9 @@
   display: flex;
   align-items: flex-start;
   gap: var(--chint-space-gap-xs);
-  padding: var(--chint-space-padding-sm);
+  /* Alto 48 (Figma): el borde no suma al layout, así que el padding lo descuenta. */
+  padding: calc(var(--chint-space-padding-sm) - var(--chint-border-default));
   background: var(--chint-color-bg-page);
-  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border: var(--chint-border-default) solid var(--chint-color-border-default);
   border-radius: var(--chint-radius-md);
 }

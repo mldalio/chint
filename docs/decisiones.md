@@ -394,3 +394,11 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **Buscador del nivel:** search/bar debajo del título en las 20 pantallas de 04 Productos (Compact en Mobile). Busca dentro del nivel actual por código y descripción, sin mayúsculas ni tildes, todas las palabras. Filtra la grilla en el lugar (sin cambiar de página) y recalcula los conteos de los filtros. Queda en la URL como `?q=`. El buscador del navbar sigue buscando en todo el catálogo.
 - **Ordenar por:** Recomendados (orden de la base, por defecto) · Código A–Z · Código Z–A. Con texto buscado se suma «Más relevantes» y pasa a ser el de por defecto (código que empieza igual, código que lo contiene, descripción). En la URL como `?orden=` solo si no es el de por defecto.
 - **results/toolbar** pasa a 00 Componentes (antes local de 03) y es la barra de 03 Resultados y 04 Productos: Filtros (Tablet y Mobile), chips + «Borrar filtros», cantidad, orden y vista. En Mobile y Tablet, dos filas y el orden solo con el valor. Cambia de lugar la cantidad en 04 Desktop: ahora va a la izquierda, después de los chips (como en 03).
+
+## 2026-12-01 · Barra de resultados unificada (aprobado por el equipo)
+
+- El buscador del nivel pasa del encabezado a results/toolbar, en la fila de la cantidad, el orden y la vista, alineado con el borde de la grilla: filtra la grilla, así que va pegado a ella. El encabezado queda solo con el título.
+- Los controles de la barra miden 48 y comparten lenguaje: search/bar y field/dropdown suman **Size=sm** (radius/md, borde color/border/default, sin sombra); control/view-switcher pasa a 48 con border/default. Antes medían 64, 58 y 50 y el dropdown tenía border/control (#919191) con sombra, lo más llamativo de la página.
+- **border/control** se mantiene en field/dropdown md (formularios). En la barra se usa border/default: el texto «Ordenar por: …» y la flecha identifican el control (WCAG 1.4.11 pide contraste del borde solo cuando el borde es lo que identifica el control).
+- Chips de lo aplicado y «Borrar filtros» en una fila debajo, solo con filtros aplicados.
+- Grilla de 04: como máximo 4 columnas (Figma 1920 y 2560); con 5 se cortaba el texto de los botones.

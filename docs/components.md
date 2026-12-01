@@ -178,9 +178,10 @@
 
 ## results/toolbar
 
-> Barra superior de un listado de resultados (03 Resultados y 04 Productos). Start: botón Filtros (Show filters, abre el panel de filtros en tablet y mobile), slot Applied con los chips de lo aplicado (chip/filter Selected con ×) y «Borrar filtros» (button Tertiary), y la cantidad (Count, role/body en color/text/secondary). End: «Ordenar por» (field/dropdown con Label inside: Recomendados · Código A–Z · Código Z–A; con texto buscado se suma «Más relevantes») y el selector de vista (Show view, control/view-switcher). Breakpoint=Mobile: dos filas, Filtros + chips arriba y cantidad + orden abajo (el orden solo con el valor); sin selector de vista. En código, Breakpoint es media query.
+> Barra superior de un listado de resultados (03 Resultados y 04 Productos), justo arriba de la grilla. Desktop: buscador (search/bar sm) · cantidad · «Ordenar por» (field/dropdown sm) · vista, todos de 48; chips debajo solo con filtros aplicados. Mobile (Tablet y Mobile): buscador; Filtros + chips; cantidad + orden.
 
 - Props: Breakpoint (Desktop · Mobile), Count, Show count, Show sort, Show filters, Applied (slot), Show applied, Show view. En código: `show-filters`, `filters-count`, `show-applied` + slot `applied`, `show-count` + slot `count`, `show-sort` + slot `sort`, `show-view` + `active-view`; eventos `chint:filters`, `chint:clear`, `chint:view`.
+- 2026-12-01 (segunda versión): suma Show search y el buscador en la fila; search/bar y field/dropdown suman Size=sm (48, radius/md, border/default sin sombra) y control/view-switcher pasa a 48 con border/default.
 - 2026-12-01: pasó de componente local de 03 Buscador y resultados a 00 Componentes (4 · Controles y formularios), como set con Breakpoint; suma el slot Applied y el selector de vista. Lo usan 03 Resultados y las 20 pantallas de 04 Productos.
 
 ## filter/group-header

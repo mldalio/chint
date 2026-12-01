@@ -17,7 +17,7 @@ const T = { placeholder: 'Buscá por código, modelo o familia', label: 'Buscar'
 export class ChintSearchBar extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
   static delegatesFocus = true;
-  static observedAttributes = ['layout', 'placeholder', 'value', 'name', 'aria-label', 'clear-label'];
+  static observedAttributes = ['layout', 'size', 'placeholder', 'value', 'name', 'aria-label', 'clear-label'];
 
   render() {
     const form = (this._form = document.createElement('form'));
@@ -77,6 +77,8 @@ export class ChintSearchBar extends ChintElement {
 
   update(name) {
     this._form.dataset.layout = this.enumAttr('layout', LAYOUTS, 'horizontal');
+    // Size (Figma): md 64 (buscador principal) · sm 48 (dentro de results/toolbar).
+    this._form.dataset.size = this.enumAttr('size', ['md', 'sm'], 'md');
     this._input.placeholder = this.getAttribute('placeholder') ?? T.placeholder;
     this._input.setAttribute('aria-label', this.getAttribute('aria-label') || T.label);
     const n = this.getAttribute('name');
