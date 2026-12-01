@@ -391,6 +391,15 @@
       }
     },
     {
+      "name": "layout/modal-width",
+      "type": "FLOAT",
+      "value": 560,
+      "description": "Ancho máximo de un modal centrado (modal/product-downloads Desktop).",
+      "codeSyntax": {
+        "WEB": "var(--chint-layout-modal-width)"
+      }
+    },
+    {
       "name": "layout/measure",
       "type": "FLOAT",
       "value": 400,

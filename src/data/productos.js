@@ -172,5 +172,22 @@ export async function getProductPage(slug) {
   };
 }
 
+/**
+ * Descargas de un producto para modal/product-downloads.
+ * TODO (datos): la base solo tiene un archivo por producto (URL_Datasheet); faltan los demás tipos (catálogo, manual,
+ * certificados, CAD) y su formato. El ícono sale del tipo: file-text · book-open · book · badge-check · drafting-compass.
+ * @param {string} slug slug del SKU (skuToSlug)
+ * @returns {Promise<null | { product: { sku, description, image }, files: Array<{ title, format, icon, href }> }>}
+ */
+export async function getProductDownloads(slug) {
+  const { bySlug } = await load();
+  const p = bySlug.get(slug);
+  if (!p) return null;
+  return {
+    product: { sku: p.sku, description: p.description, image: p.image },
+    files: p.datasheet ? [{ title: 'Ficha técnica', format: 'PDF', icon: 'file-text', href: p.datasheet }] : [],
+  };
+}
+
 // Para otros accesos de src/data/ (buscador): la misma carga y los mismos nombres visibles de familia.
 export { load as loadCatalog, familyName, macroName };

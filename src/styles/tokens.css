@@ -148,6 +148,7 @@
   --chint-font-weight-regular: 400;
   --chint-font-weight-bold: 700;
   --chint-layout-max-width: 112rem; /** Ancho máximo del contenido. */
+  --chint-layout-modal-width: 35rem; /** Ancho máximo de un modal centrado (modal/product-downloads Desktop). */
   --chint-layout-measure: 25rem; /** Ancho máximo de texto corto. */
   --chint-layout-measure-wide: 32.5rem; /** Ancho máximo de párrafos. */
   --chint-layout-card-min: clamp(10rem, 7.2143rem + 11.4286vw, 17.5rem); /** Ancho mínimo de card en grillas. */

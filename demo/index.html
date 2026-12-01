@@ -948,6 +948,32 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-downloads">
+    <h2 id="demo-downloads" class="role-heading-3">download/row · modal/product-downloads</h2>
+    <p class="role-body-sm demo-muted">Figma 1543:16297 · 1279:5586. Fila con el ícono del tipo de archivo; en Mobile la acción es un button/icon. El modal es un &lt;dialog&gt; con scrim: centrado desde 768, bottom sheet en Mobile.</p>
+    <div class="demo-form demo-measure">
+      <chint-download-row icon="file-text" href="#ficha">Ficha técnica<span slot="format">PDF</span></chint-download-row>
+      <chint-download-row icon="drafting-compass" href="#cad">Plano CAD 2D con un nombre largo que ocupa dos líneas<span slot="format">DWG</span></chint-download-row>
+      <chint-download-row icon="book">Manual (sin href: sin acción)<span slot="format">PDF</span></chint-download-row>
+    </div>
+    <div class="demo-row">
+      <chint-button type="secondary" id="demo-modal-open">Abrir modal (ejemplo con 6 archivos)</chint-button>
+      <chint-button type="secondary" id="demo-modal-data">Abrir con datos (NXC-25 220V)</chint-button>
+    </div>
+    <chint-modal-product-downloads id="demo-modal" show-image>
+      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925727.png" alt="">
+      <span slot="name">NXC-25 110V 50/60Hz</span>
+      <span slot="description">Contactor 3 polos + Aux. 1NA</span>
+      <chint-download-row icon="file-text" href="#ficha">Ficha técnica<span slot="format">PDF</span></chint-download-row>
+      <chint-download-row icon="book-open" href="#catalogo">Catálogo<span slot="format">PDF</span></chint-download-row>
+      <chint-download-row icon="book" href="#manual">Manual de instalación<span slot="format">PDF</span></chint-download-row>
+      <chint-download-row icon="badge-check" href="#ce">Certificado CE<span slot="format">PDF</span></chint-download-row>
+      <chint-download-row icon="badge-check" href="#iram">Certificado IRAM<span slot="format">PDF</span></chint-download-row>
+      <chint-download-row icon="drafting-compass" href="#cad">Plano CAD 2D<span slot="format">DWG</span></chint-download-row>
+    </chint-modal-product-downloads>
+    <chint-modal-product-downloads id="demo-modal-2" show-image></chint-modal-product-downloads>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-tabs">
     <h2 id="demo-tabs" class="role-heading-3">tab · tab/list · tooltip</h2>
     <p class="role-body-sm demo-muted">Figma 520:124 · 1178:15242 · 520:119. Pestañas: clic, flechas, Inicio y Fin. Tooltip: hover o foco (mouse), toque (táctil), Esc.</p>

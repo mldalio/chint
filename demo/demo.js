@@ -168,5 +168,28 @@ const searchOut = document.querySelector('#demo-search-out');
 searchBar.addEventListener('input', () => { searchOut.textContent = 'input → «' + searchBar.value + '»'; });
 searchBar.addEventListener('chint:search-submit', (e) => { searchOut.textContent = 'chint:search-submit → «' + e.detail.query + '»'; });
 
+// Modal de descargas: ejemplo fijo y armado con src/data/ (getProductDownloads)
+import { getProductDownloads } from '../src/data/productos.js';
+document.querySelector('#demo-modal-open').addEventListener('click', () => document.querySelector('#demo-modal').show());
+document.querySelector('#demo-modal-data').addEventListener('click', async () => {
+  const modal = document.querySelector('#demo-modal-2');
+  const data = await getProductDownloads('nxc-25-220v-50-60hz');
+  if (!data) return;
+  const node = (tag, attrs, text) => Object.assign(document.createElement(tag), attrs, text != null ? { textContent: text } : {});
+  const rows = data.files.map((f) => {
+    const row = node('chint-download-row', {}, f.title);
+    row.setAttribute('icon', f.icon);
+    row.setAttribute('href', f.href);
+    row.setAttribute('target', '_blank');
+    row.append(Object.assign(node('span', {}, f.format), { slot: 'format' }));
+    return row;
+  });
+  const img = node('img', { src: data.product.image, alt: '' }); img.slot = 'image';
+  const name = node('span', {}, data.product.sku); name.slot = 'name';
+  const desc = node('span', {}, data.product.description); desc.slot = 'description';
+  modal.replaceChildren(img, name, desc, ...rows);
+  modal.show();
+});
+
 // Paginación armada: muestra el evento chint:page
 document.querySelector('#demo-pagination-built').addEventListener('chint:page', (e) => { document.querySelector('#demo-pagination-log').textContent = 'chint:page → página ' + e.detail.page; });

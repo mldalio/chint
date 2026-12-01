@@ -1,0 +1,112 @@
+/* <chint-modal-product-downloads> · Figma: modal/product-downloads (1279:5586). Solo tokens semánticos. */
+:host { display: contents; }
+[hidden] { display: none !important; }
+
+/* Size=Desktop (y Tablet): modal centrado, layout/modal-width como máximo, radius/xl, elevation/overlay. */
+.modal {
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  inline-size: min(100% - 2 * var(--chint-layout-gutter), var(--chint-layout-modal-width));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 2 * var(--chint-layout-gutter));
+  overflow: hidden;
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+  box-shadow: var(--chint-elevation-overlay);
+}
+.modal[open] { display: flex; flex-direction: column; }
+/* Scrim: color/bg/inverse a opacity/scrim. */
+.modal::backdrop {
+  background: color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-lg);
+  padding: var(--chint-space-padding-lg);
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Header: producto a la izquierda (imagen + nombre y descripción) y Cerrar. */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--chint-space-gap-md);
+}
+.product {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-md);
+}
+.image {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--chint-size-thumbnail-lg);
+  block-size: var(--chint-size-thumbnail-lg);
+  overflow: hidden;
+}
+.image > *, ::slotted([slot="image"]) { grid-area: 1 / 1; }
+::slotted([slot="image"]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+.placeholder {
+  inline-size: var(--chint-icon-2xl);
+  block-size: var(--chint-icon-2xl);
+  color: var(--chint-color-icon-brand);
+  opacity: var(--chint-opacity-placeholder);
+}
+.titles {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xs);
+  overflow-wrap: anywhere;
+}
+.name { color: var(--chint-color-text-primary); }
+.description { color: var(--chint-color-text-secondary); }
+.close { flex: none; }
+
+/* Downloads: download/row con gap space/gap/sm. */
+.downloads { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); }
+
+/* Handle: solo en el bottom sheet (Mobile). */
+.handle {
+  display: none;
+  align-self: center;
+  flex: none;
+  inline-size: var(--chint-size-handle-width);
+  block-size: var(--chint-size-handle-height);
+  margin-block-start: var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-2xs);
+  background: var(--chint-color-border-strong);
+}
+
+/* Size=Mobile: bottom sheet anclado abajo, a todo el ancho, esquinas superiores radius/xl. */
+@media (max-width: 767px) {
+  .modal {
+    margin: auto 0 0;
+    inline-size: 100%;
+    max-block-size: 88dvh;
+    border-radius: var(--chint-radius-xl) var(--chint-radius-xl) 0 0;
+  }
+  .handle { display: block; }
+  .body { gap: var(--chint-space-gap-md); padding: var(--chint-space-padding-md); }
+  .image {
+    inline-size: var(--chint-size-thumbnail);
+    block-size: var(--chint-size-thumbnail);
+  }
+}

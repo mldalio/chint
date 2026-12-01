@@ -1,0 +1,46 @@
+/* <chint-download-row> · Figma: download/row (1543:16297). Solo tokens semánticos.
+   Card color/bg/page, borde border/default en color/border/subtle, radius/lg, elevation/card; padding y gap
+   space/padding/sm-md · space/gap/sm-md. */
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm-md);
+  padding: var(--chint-space-padding-sm-md);
+  background: var(--chint-color-bg-page);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-lg);
+  box-shadow: var(--chint-elevation-card);
+  min-inline-size: 0;
+}
+[hidden] { display: none !important; }
+
+/* Ícono del tipo de archivo: icon/lg en color/icon/default sobre color/bg/brand-subtle, radius/md,
+   padding space/padding/sm-md (48). */
+.icon-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-md);
+  background: var(--chint-color-bg-brand-subtle);
+  color: var(--chint-color-icon-default);
+}
+
+.texts {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.title { color: var(--chint-color-text-primary); }
+.format { color: var(--chint-color-text-secondary); }
+
+.action { flex: none; }
+.action-icon { display: none; }
+
+/* Breakpoint=Mobile: button/icon con icon/download en lugar del botón con texto. */
+@media (max-width: 767px) {
+  .action-text { display: none; }
+  .action-icon:not([hidden]) { display: inline-flex; }
+}
