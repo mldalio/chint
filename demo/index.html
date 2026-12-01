@@ -457,6 +457,43 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-product-summary">
+    <h2 id="demo-product-summary" class="role-heading-3">product/summary</h2>
+    <p class="role-body-sm demo-muted">Figma 1315:4993. Dos columnas desde 1024; foto arriba en Tablet y Mobile. Abajo: accesorio sin variantes y producto sin foto ni resumen.</p>
+    <chint-product-summary>
+      <chint-breadcrumbs slot="breadcrumbs"><a href="/">Inicio</a><a href="/productos">Productos</a><a href="/productos/comando-motor">Comando motor</a><a href="/productos/comando-motor/contactores">Contactores</a><span>NXC-25 220V 50/60Hz</span></chint-breadcrumbs>
+      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="Contactor NXC-25">
+      <span slot="category">CONTACTORES</span>
+      <h3 slot="title">NXC-25</h3>
+      <span slot="summary">In: 25 A · 3 polos · Aux. incorporado: 1NA + 1NC</span>
+      <chint-variant-selector slot="variants" show-value show-control>
+        <span slot="attribute">Tensión de bobina:</span>
+        <chint-variant-option slot="control" name="demo-sum-t" value="24">24 VCA</chint-variant-option>
+        <chint-variant-option slot="control" name="demo-sum-t" value="110">110 VCA</chint-variant-option>
+        <chint-variant-option slot="control" name="demo-sum-t" value="220" selected>220 VCA</chint-variant-option>
+        <chint-variant-option slot="control" name="demo-sum-t" value="380">380 VCA</chint-variant-option>
+      </chint-variant-selector>
+      <chint-variant-selector slot="variants" show-value show-control>
+        <span slot="attribute">Frecuencia:</span>
+        <chint-variant-option slot="control" name="demo-sum-f" value="50">50 Hz</chint-variant-option>
+        <chint-variant-option slot="control" name="demo-sum-f" value="5060" selected>50/60 Hz</chint-variant-option>
+      </chint-variant-selector>
+      <chint-button slot="actions" type="primary" size="lg" href="https://s3.coresagroup.com/CHINT/datasheet/925735.pdf" target="_blank" show-right-icon right-icon="download">Ficha técnica</chint-button>
+      <chint-button slot="actions" type="secondary" size="lg" show-right-icon>Descargas</chint-button>
+    </chint-product-summary>
+    <chint-product-summary>
+      <chint-breadcrumbs slot="breadcrumbs" nav-label="Migas de pan (accesorio)"><a href="/">Inicio</a><a href="/productos">Productos</a><span>NXC-25-38 COIL 220V 50Hz</span></chint-breadcrumbs>
+      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/956875.png" alt="">
+      <span slot="category">ACC. CONTACTORES</span>
+      <h3 slot="title">NXC-25-38 COIL 220V 50Hz</h3>
+      <span slot="summary">BOBINA - P/NXC-25 - 220V 50Hz (956875)</span>
+      <chint-button slot="actions" type="primary" size="lg" show-right-icon right-icon="download">Ficha técnica</chint-button>
+    </chint-product-summary>
+    <chint-product-summary>
+      <h3 slot="title">Producto sin foto, sin categoría ni resumen, con un nombre largo NXM-125S/3300 100A</h3>
+    </chint-product-summary>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-related-products">
     <h2 id="demo-related-products" class="role-heading-3">section/related-products</h2>
     <p class="role-body-sm demo-muted">Figma 1311:14102. 5 cards por página (Desktop), 3 (Tablet), 1 (Mobile). Flechas, puntos, scroll y teclado. Abajo: 2 productos (sin paginación).</p>

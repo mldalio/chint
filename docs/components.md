@@ -322,3 +322,9 @@
 > Sección "Productos relacionados" de la ficha: encabezado, carrusel de card/product y paginación. Size=Desktop para 1440; Desktop XL para 1920 y 2560 (el contenido se centra con ancho máximo de 1792); Tablet para 768; Mobile para 390. Las cards están dentro de Track: editar textos e imágenes desde la instancia. En la ficha va siempre entre el contenido de la pestaña y el footer.
 
 - Size es media query (5 · 3 · 1 cards por página). En código: slots `title` y `link`, `href`, `show-link`, cards hijas.
+
+## product/summary
+
+> Encabezado de la ficha de producto: migas de pan, foto y datos principales. Category, Name y Summary son editables desde las propiedades. La foto se cambia reemplazando el relleno de Photo. Variants: slot para variant/selector (uno por atributo). Actions: slot para los botones (máximo 2). Size=Desktop 1440, Desktop XL 1920/2560 (ancho máximo 1792), Tablet 768 y Mobile 390 (foto arriba, datos abajo). breadcrumbs está expuesta para editar la ruta.
+
+- Size es media query. En código: slots `breadcrumbs`, `image`, `category`, `title` (h1), `summary`, `variants`, `actions`.
