@@ -1,6 +1,6 @@
 # chint-product-related-group
 
-Figma: [product/related-group · 1265:3484](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1265-3484)
+Figma: [product/related-group · 1265:3484](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1265-3484) · Ficha: [doc/product-related-group](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1494-5548) (página 00 Documentación)
 
 > Grupo de productos relacionados (repuestos, accesorios) con encabezado, filas en un slot y pie "Ver todo" opcional. Items: slot para product/related-row; el espaciado y los radios ya están resueltos, solo hay que soltar filas. Header y See more están expuestos para editar título, categoría, contador, descripción y texto del pie desde la instancia. Regla: Items muestra hasta 3 filas. Show see more = true solo si el total del grupo (Count) es mayor a 3; con 3 o menos se muestran todas las filas y no hay pie.
 > — descripción del componente en Figma
