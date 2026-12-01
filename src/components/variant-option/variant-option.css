@@ -1,6 +1,7 @@
 /* <chint-variant-option> · Figma: variant/option (1192:3404). Solo tokens semánticos.
    Alto 58, igual que field/dropdown: padding md + interlineado de role/body + padding md + borde. */
 :host {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -46,14 +47,39 @@
 }
 :host([selected]) .label { color: var(--chint-color-text-brand); }
 
-/* Unavailable: visible, con borde punteado en color/border/control y texto en color/text/tertiary, sin tachar
-   (Figma 2026-12-01). Se puede elegir: lleva al producto que tiene ese valor. Sin sombra. */
+/* Unavailable: borde punteado claro (color/border/default) con guiones largos y espaciados, texto en
+   color/text/disabled y tachado (pedido del equipo 2026-12-01, se pasa a Figma). Se puede elegir: lleva
+   al producto que tiene ese valor. Sin sombra. El borde lo dibuja .frame (SVG): border-style: dashed
+   no deja elegir el largo ni la separación de los guiones. */
+.frame { display: none; }
 :host([unavailable]:not([selected])) {
   --_bg: var(--chint-color-bg-page);
-  --_border: var(--chint-color-border-control);
-  --_border-style: dashed;
+  --_border: transparent;
   --_shadow: none;
 }
+:host([unavailable]:not([selected])) .frame {
+  display: block;
+  position: absolute;
+  inset-block-start: calc(var(--chint-border-default) * -1);
+  inset-inline-start: calc(var(--chint-border-default) * -1);
+  inline-size: calc(100% + var(--chint-border-default) * 2);
+  block-size: calc(100% + var(--chint-border-default) * 2);
+  overflow: visible;
+  pointer-events: none;
+}
+:host([unavailable]:not([selected])) .frame rect {
+  x: calc(var(--chint-border-default) / 2);
+  y: calc(var(--chint-border-default) / 2);
+  width: calc(100% - var(--chint-border-default));
+  height: calc(100% - var(--chint-border-default));
+  rx: calc(var(--chint-radius-lg) - var(--chint-border-default) / 2);
+  fill: none;
+  stroke: var(--chint-color-border-default);
+  stroke-width: var(--chint-border-default);
+  /* TODO (diseño): largo y separación de los guiones sin token; se usan space/padding/sm (8) y space/padding/xs (4). */
+  stroke-dasharray: var(--chint-space-padding-sm) var(--chint-space-padding-xs);
+}
 :host([unavailable]:not([selected])) .label {
-  color: var(--chint-color-text-tertiary);
+  color: var(--chint-color-text-disabled);
+  text-decoration: line-through;
 }
