@@ -302,6 +302,7 @@
   --chint-size-thumbnail-lg: var(--chint-space-80); /** Lado de la imagen de card/family Size sm (mega menú). */
   --chint-size-thumbnail-sm: var(--chint-space-40); /** Lado de la miniatura de search/suggestion Size md (40). */
   --chint-size-thumbnail-xs: var(--chint-space-32); /** Lado de la miniatura de search/suggestion Size sm (32). */
+  --chint-size-play: var(--chint-space-56); /** Lado del ícono de play sobre la miniatura de un video (card/blog-article Type=Video). */
   --chint-size-accent-sm-width: var(--chint-space-6); /** Ancho del acento de menú (accent Menu=Default, en menu/family Selected). */
   --chint-size-accent-sm-height: var(--chint-space-24); /** Alto del acento de menú (accent Menu=Default, en menu/family Selected). */
   --chint-type-display-tracking: -0.02em; /** Tracking del estilo role/display (-2 % en Figma). */
