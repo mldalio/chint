@@ -402,3 +402,9 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **border/control** se mantiene en field/dropdown md (formularios). En la barra se usa border/default: el texto «Ordenar por: …» y la flecha identifican el control (WCAG 1.4.11 pide contraste del borde solo cuando el borde es lo que identifica el control).
 - Chips de lo aplicado y «Borrar filtros» en una fila debajo, solo con filtros aplicados.
 - Grilla de 04: como máximo 4 columnas (Figma 1920 y 2560); con 5 se cortaba el texto de los botones.
+
+## 2026-12-01 · results/toolbar: cantidad arriba
+
+- Pedido del equipo: en 04 Productos (y 03 Resultados) la cantidad («24 de 43 productos») va en su propia fila, arriba de la barra. En Desktop, el buscador ocupa todo el ancho que queda junto a «Ordenar por» y la vista.
+- En la variante Mobile (Tablet y Mobile): cantidad · buscador · Filtros + chips · «Ordenar por» a todo el ancho (+ vista en Tablet).
+- Se cambió primero el set results/toolbar (`1558:9689`) en Figma, con su descripción; las pantallas de 04 Productos lo heredan por instancia.
