@@ -1,0 +1,113 @@
+/* <chint-card-blog-article> · Figma: card/blog-article (1246:3622). Solo tokens semánticos.
+   Card color/bg/page con borde border/default en color/border/subtle y radius/xl. Toma el ancho de su columna. */
+:host { display: block; min-inline-size: 0; }
+[hidden] { display: none !important; }
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  box-sizing: border-box;
+  background: var(--chint-color-bg-page);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-xl);
+  overflow: hidden;
+}
+/* Foco: el anillo rodea toda la card (el link del título la cubre entera). */
+.card:has(.link:focus-visible) {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Media: proporción de Figma (Default 323:190 · Featured 502:300). Sin imagen, color/bg/subtle. */
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 323 / 190;
+  background: var(--chint-color-bg-subtle);
+  overflow: hidden;
+}
+[data-size="featured"] .media { aspect-ratio: 502 / 300; }
+.media > *, ::slotted([slot="image"]) { grid-area: 1 / 1; }
+::slotted([slot="image"]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+/* Play: size/play, círculo color/bg/page y triángulo color/icon/default. Decorativo. */
+.play {
+  position: relative;
+  inline-size: var(--chint-size-play);
+  block-size: var(--chint-size-play);
+}
+.play .play-bg { fill: var(--chint-color-bg-page); }
+.play .play-fg { fill: var(--chint-color-icon-default); }
+
+/* Contenido: padding space/padding/xl · lg; gap space/gap/md (Featured space/gap/xl). */
+.content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-md);
+  padding: var(--chint-space-padding-xl) var(--chint-space-padding-lg);
+}
+[data-size="featured"] .content { gap: var(--chint-space-gap-xl); }
+/* Default: los productos van al pie (Spacer de Figma). */
+[data-size="default"] .products { margin-block-start: auto; }
+
+.header { display: flex; flex-direction: column; gap: var(--chint-space-gap-md); }
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--chint-space-gap-lg);
+}
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
+
+/* Categoría: chip color/bg/subtle, radius/sm, padding space/padding/xs · sm. Mayúsculas por estilo. */
+.category {
+  padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm);
+  border-radius: var(--chint-radius-sm);
+  background: var(--chint-color-bg-subtle);
+  color: var(--chint-color-text-primary);
+  text-transform: uppercase;
+}
+.type { color: var(--chint-color-text-tertiary); text-transform: uppercase; }
+.meta { color: var(--chint-color-text-tertiary); }
+[data-size="featured"] .meta { flex: none; }
+
+.text { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); }
+.title { color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+::slotted([slot="title"]) { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+.link { color: inherit; text-decoration: none; outline: none; }
+/* El link del título cubre toda la card. */
+.link::after { content: ""; position: absolute; inset: 0; z-index: 0; }
+
+/* Productos relacionados: por encima del link de la card. Gap space/gap/sm-md; links con gap space/gap/sm y
+   separador border/default en color/border/subtle. */
+.products {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-sm-md);
+}
+.products-label { color: var(--chint-color-text-tertiary); text-transform: uppercase; }
+.product-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm); }
+::slotted([slot="products"]) {
+  color: var(--chint-color-text-primary);
+  text-decoration: underline;
+  border-radius: var(--chint-radius-xs);
+}
+::slotted([slot="products"]:not(:last-child)) {
+  padding-inline-end: var(--chint-space-padding-sm);
+  border-inline-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
+}
+::slotted([slot="products"]:focus-visible) {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}

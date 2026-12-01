@@ -65,6 +65,12 @@ const FILLED = {
     ['circle', { cx: '8.25', cy: '9.25', r: '1.75' }],
     ['path', { d: 'M4.5 15.5L9 10.5L12 13.5L14.5 11.5L19.5 15.5H4.5Z' }],
   ],
+  // card/blog-article · Play icon (Figma 1246:3540): círculo y triángulo con relleno, grilla de 56 (ver VIEWBOX).
+  // Dos tonos: el círculo lleva la clase play-bg y el triángulo play-fg; el color lo pone el CSS del componente.
+  'play-badge': [
+    ['path', { class: 'play-bg', d: 'M28 55C42.9117 55 55 42.9117 55 28C55 13.0883 42.9117 1 28 1C13.0883 1 1 13.0883 1 28C1 42.9117 13.0883 55 28 55Z' }],
+    ['path', { class: 'play-fg', d: 'M23 18L39 28L23 38V18Z' }],
+  ],
   // document/row · File icon (Figma 1315:23930): hoja con «PDF». Grilla de 36 de Figma (ver VIEWBOX).
   'file-pdf': [
     ['path', { d: 'M33.75 20.25V18H27V29.25H29.25V24.75H32.625V22.5H29.25V20.25H33.75ZM21.375 29.25H16.875V18H21.375C22.2698 18.0009 23.1278 18.3568 23.7605 18.9895C24.3932 19.6222 24.7491 20.4802 24.75 21.375V25.875C24.7491 26.7698 24.3932 27.6278 23.7605 28.2605C23.1278 28.8932 22.2698 29.2491 21.375 29.25ZM19.125 27H21.375C21.6734 27 21.9595 26.8815 22.1705 26.6705C22.3815 26.4595 22.5 26.1734 22.5 25.875V21.375C22.5 21.0766 22.3815 20.7905 22.1705 20.5795C21.9595 20.3685 21.6734 20.25 21.375 20.25H19.125V27ZM12.375 18H6.75V29.25H9V25.875H12.375C12.9715 25.8741 13.5432 25.6368 13.965 25.215C14.3868 24.7932 14.6241 24.2215 14.625 23.625V20.25C14.625 19.6533 14.3879 19.081 13.966 18.659C13.544 18.2371 12.9717 18 12.375 18ZM9 23.625V20.25H12.375L12.3761 23.625H9Z' }],
@@ -82,7 +88,7 @@ const SOCIAL = {
 };
 
 // Íconos propios que no usan la grilla de 24 de Lucide.
-const VIEWBOX = { 'file-pdf': '0 0 36 36', ...Object.fromEntries(Object.keys(SOCIAL).map((k) => [k, '0 0 20 20'])) };
+const VIEWBOX = { 'file-pdf': '0 0 36 36', 'play-badge': '0 0 56 56', ...Object.fromEntries(Object.keys(SOCIAL).map((k) => [k, '0 0 20 20'])) };
 // Grosor propio (en unidades de su grilla) para los íconos que no son de Lucide.
 const STROKE = Object.fromEntries(Object.keys(SOCIAL).map((k) => [k, '1.75']));
 

@@ -19,6 +19,7 @@
 | search/suggestion | [`885:479`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=885-479) | [`doc/search-suggestion · 1531:6557`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1531-6557) | [`<chint-search-suggestion>`](../src/components/search-suggestion/README.md) | Construido · 2026-12-01 |
 | search | [`904:26954`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=904-26954) | [`doc/search · 1531:6718`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1531-6718) | [`<chint-search>`](../src/components/search/README.md) | Construido · 2026-12-01 |
 | search/results | [`1108:3345`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1108-3345) | [`doc/search-results · 1531:6826`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1531-6826) | [`<chint-search-results>`](../src/components/search-results/README.md) | Construido · 2026-12-01 |
+| card/blog-article | [`1246:3622`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1246-3622) | — | [`<chint-card-blog-article>`](../src/components/card-blog-article/README.md) | Construido · 2026-12-01 |
 | pagination/item | [`1119:3502`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3502) | [`doc/pagination-item · 1369:3864`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3864) | [`<chint-pagination-item>`](../src/components/pagination-item/README.md) | Construido · 2026-11-30 |
 | tab | [`520:124`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=520-124) | [`doc/tab · 1369:3947`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3947) | [`<chint-tab>`](../src/components/tab/README.md) | Construido · 2026-11-30 |
 | tab/list | [`1178:15242`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1178-15242) | [`doc/tab-list · 1369:4008`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-4008) | [`<chint-tab-list>`](../src/components/tab-list/README.md) | Construido · 2026-11-30 |
@@ -135,6 +136,13 @@
 > Panel de resultados del buscador. Usa la misma carcasa que dropdown/menu (fondo color/bg/page, borde color/border/subtle, radio 16, padding 8, gap 4, sombra) para que ambos paneles flotantes se vean de la misma familia. Contiene instancias de search/suggestion; showFooter muestra u oculta el link “Ver todos los resultados”.
 
 - El buscador del navbar (flujo 406:1261) no lo usa: las sugerencias van directo en el panel.
+
+## card/blog-article
+
+> Card de publicación del blog (video, guía o artículo): imagen o miniatura de video, categoría + tipo, título, fecha/duración y hasta 3 productos relacionados como links. Size=Featured para los destacados de la portada. Toda la card lleva a la publicación; los productos relacionados son links propios. Reemplazaría a card/blog-post cuando se unifique en 00 Componentes.
+
+- Props: Type (Video · Article), Size (Default · Featured), Category, Type label, Title, Meta, Products label, Product 1–3, Show products, Show product 2–3.
+- 2026-12-01: el set se enlazó a variables y estilos (antes tenía hex y tamaños sueltos); token nuevo `size/play`.
 
 ## tab
 

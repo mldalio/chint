@@ -56,6 +56,7 @@ import './components/navbar/navbar.js';
 import './components/footer/footer.js';
 import './components/breadcrumbs/breadcrumbs.js';
 import './components/card-product/card-product.js';
+import './components/card-blog-article/card-blog-article.js';
 import './components/product-related-group/product-related-group.js';
 import './components/section-related-products/section-related-products.js';
 import './components/product-media/product-media.js';
