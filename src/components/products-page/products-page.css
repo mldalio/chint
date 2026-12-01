@@ -77,8 +77,14 @@
 /* «Ver familias / Ver subfamilias»: solo Mobile y Tablet. */
 .nav-button { display: none; }
 
-/* Grilla: columnas por ancho mínimo de card (layout/card-min), gap 16 (space/gap/md). */
-.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--chint-layout-card-min), 1fr)); gap: var(--chint-space-gap-md); }
+/* Grilla: columnas por ancho mínimo de card (layout/card-min), gap 16 (space/gap/md), como máximo 4 por fila
+   (Figma: 3 en 1440, 4 en 1920 y 2560). Sin el tope entraban 5 cards de 282 y se cortaba el texto de los botones. */
+.results {
+  --max-cols: 4;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--chint-layout-card-min), (100% - (var(--max-cols) - 1) * var(--chint-space-gap-md)) / var(--max-cols)), 1fr));
+  gap: var(--chint-space-gap-md);
+}
 .results:focus { outline: none; }
 /* Vista lista PROVISORIA: filas de product/related-row (Figma no tiene la vista Lista). */
 .results[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-sm); }
