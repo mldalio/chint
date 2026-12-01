@@ -1,0 +1,155 @@
+/* <chint-products-page> · Figma: 04 Productos (8:2). Solo tokens semánticos.
+   Orden de Figma: migas → encabezado (h1) → columna lateral + listado (barra, grilla, paginación) → banda de videos. */
+:host { display: block; min-inline-size: 0; background: var(--chint-color-bg-page); }
+
+/* Cargando · error · no encontrado (estados de datos de la demo). */
+.status {
+  margin: 0;
+  padding: var(--chint-space-section-padding-top) var(--chint-layout-gutter);
+  color: var(--chint-color-text-tertiary);
+}
+.status[hidden] { display: none; }
+
+/* Contenido alineado: gutter a los lados y ancho máximo layout/max-width. */
+.crumbs,
+.header,
+.body {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--chint-layout-max-width) + 2 * var(--chint-layout-gutter));
+  margin-inline: auto;
+  padding-inline: var(--chint-layout-gutter);
+}
+
+/* Migas: Figma 32 arriba en Desktop, 24 en Mobile (space/padding/xl). */
+.crumbs { padding-block-start: var(--chint-space-padding-xl); }
+
+/* Encabezado: section/xs arriba, section/2xs abajo (Figma: 48 · 32 Desktop, 32 · 24 Mobile). */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--chint-space-gap-md);
+  padding-block: var(--chint-space-section-xs) var(--chint-space-section-2xs);
+}
+.title { min-inline-size: 0; }
+
+/* Título del nivel (h1 del CMS por slot): role/heading-2. */
+::slotted([slot="title"]),
+.fallback-title {
+  display: block;
+  margin: 0;
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-heading-2-size);
+  line-height: var(--chint-type-heading-2-leading);
+  letter-spacing: var(--chint-type-heading-2-tracking);
+  font-weight: var(--chint-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+/* Columna lateral + listado. TODO (token): Figma usa una columna de 250 sin variable; se usa size/menu-column (280),
+   el ancho que pide la descripción de filter/panel para la columna lateral. Gap 40 = space/gap/xl-2xl. */
+.body {
+  display: grid;
+  grid-template-columns: var(--chint-size-menu-column) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--chint-space-gap-xl-2xl);
+  padding-block-end: var(--chint-space-section-sm);
+}
+.aside { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); min-inline-size: 0; }
+/* Navegación: sin caja, con el aire de la caja de los filtros (Figma: 16 arriba y abajo). */
+.aside > chint-filter-group { padding-block: var(--chint-space-padding-md); }
+.filters,
+.drawer-groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
+.filters:empty { display: none; }
+/* Bottom sheet de navegación: lista de filter/option Control=None (gap space/gap/xs). */
+.nav-list { display: grid; gap: var(--chint-space-gap-xs); }
+
+.main { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); min-inline-size: 0; }
+
+/* Barra: chips + «Borrar filtros» a la izquierda; cantidad + vista a la derecha. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--chint-space-gap-sm) var(--chint-space-gap-md);
+}
+.applied { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm) var(--chint-space-gap-md); min-inline-size: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-sm); }
+.applied[hidden],
+.chips[hidden],
+.clear[hidden],
+.filters-button[hidden],
+.more[hidden],
+.pagination[hidden] { display: none; }
+.meta { display: flex; align-items: center; gap: var(--chint-space-gap-sm); margin-inline-start: auto; }
+.count, .showing { margin: 0; color: var(--chint-color-text-secondary); }
+
+/* Botones solo de Mobile y Tablet. */
+.nav-button,
+.filters-button { display: none; }
+
+/* Grilla: columnas por ancho mínimo de card (layout/card-min), gap 16 (space/gap/md). */
+.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--chint-layout-card-min), 1fr)); gap: var(--chint-space-gap-md); }
+.results:focus { outline: none; }
+/* Vista lista PROVISORIA: filas de product/related-row (Figma no tiene la vista Lista). */
+.results[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-sm); }
+.empty { grid-column: 1 / -1; margin: 0; color: var(--chint-color-text-tertiary); }
+
+/* Paginación híbrida: «Mostrando N de T», «Cargar más» y números (Figma: 16 arriba y entre piezas).
+   TODO (diseño): «Mostrando…» está en #5b6472 sin variable; se usa color/text/secondary. */
+.paging {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--chint-space-gap-md);
+  padding-block-start: var(--chint-space-padding-md);
+  text-align: center;
+}
+
+/* Banda «Videos y notas» (bg/subtle a sangre). Contenido: slots articles-title (section/heading) y articles (cards). */
+.articles { background: var(--chint-color-bg-subtle); }
+.articles[hidden] { display: none; }
+.articles-inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xl);
+  max-inline-size: calc(var(--chint-layout-max-width) + 2 * var(--chint-layout-gutter));
+  margin-inline: auto;
+  padding: var(--chint-space-section-padding-top) var(--chint-layout-gutter) var(--chint-space-section-padding-bottom);
+}
+/* 3 cards en Desktop, 2 en Tablet, 1 en Mobile (layout/card-min-wide). */
+.articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--chint-layout-card-min-wide)), 1fr)); gap: var(--chint-space-gap-md); }
+
+/* ---------- Tablet y Mobile (< 1024): sin columna; navegación y filtros en el drawer ---------- */
+@media (max-width: 1023px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .aside { display: none; }
+  .nav-button { display: inline-flex; }
+  .filters-button { display: inline-flex; }
+  /* Botón Filtros a la izquierda de los chips; la cantidad pasa a su propia fila (Figma Mobile y Tablet). */
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .meta { margin-inline-start: 0; justify-content: space-between; }
+  .clear { display: none; }
+  .main { gap: var(--chint-space-gap-md); }
+}
+
+/* ---------- Tablet (768–1023): 2 cards por fila (Figma 1420:12659). layout/card-min se interpola entre Mobile y
+   Desktop y a 768 dejaría entrar 3 cards angostas, con los botones cortados. ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .results[data-view="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Mobile (≤ 767): grilla de 2 columnas a sangre, sin selector de vista ---------- */
+@media (max-width: 767px) {
+  .body { padding-inline: 0; }
+  .toolbar, .paging { padding-inline: var(--chint-layout-gutter); }
+  .meta chint-control-view-switcher { display: none; }
+  /* card/product Layout=Mobile · 2 columns: sin gap, cada card con borde derecho e inferior. */
+  .results[data-view="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .results[data-view="list"] { padding-inline: var(--chint-layout-gutter); }
+  .empty { padding-inline: var(--chint-layout-gutter); }
+}

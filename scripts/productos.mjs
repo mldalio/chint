@@ -137,10 +137,39 @@ for (const [k, members] of groups) {
 }
 
 const labels = Object.fromEntries(specCols.map(({ key, label }) => [key, label]));
+// Filtros del listado (04 Productos) por Familia (decisión 2026-12-01):
+//   - filters: columnas de filtro de sus subfamilias (chint-filtros.csv; primero las «detectadas», después las
+//     «disponibles»), solo las que tienen más de un valor dentro de la Familia.
+//   - types: true si sus subfamilias son tipos de producto («Categoría») y hay más de una: el listado las muestra
+//     como el filtro «Tipo de producto». Las subfamilias «Variante» (p. ej. «Bipolar Clase A 30mA») no: se desarman
+//     en los filtros técnicos.
+const familyRows = new Map();
+for (const r of frows) {
+  const fam = (r[1] || '').trim();
+  if (!fam) continue;
+  if (!familyRows.has(fam)) familyRows.set(fam, []);
+  familyRows.get(fam).push(r);
+}
+const families = {};
+for (const [fam, frs] of familyRows) {
+  const members = products.filter((p) => p.family === fam);
+  if (!members.length) continue;
+  const cols = [];
+  for (const idx of [5, 6]) for (const r of frs) for (const s of (r[idx] || '').split(',')) {
+    const key = FILTER_COLUMN[s.trim()];
+    if (key && !cols.includes(key)) cols.push(key);
+  }
+  const filters = cols.filter((key) => new Set(members.map((p) => p.specs[key]).filter(Boolean)).size > 1);
+  const subfamilies = new Set(members.map((p) => p.subfamily).filter(Boolean));
+  const types = subfamilies.size > 1 && frs.every((r) => (r[7] || '').trim() !== 'Variante');
+  families[fam] = { filters, types };
+}
+
 const out = {
   _aviso: 'PROVISORIO. Generado con scripts/productos.mjs desde el CSV de la base. Solo para la demo; se reemplaza por Typesense.',
   generado: new Date().toISOString().slice(0, 10),
   labels,
+  families,
   variantGroups,
   products,
 };

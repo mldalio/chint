@@ -376,3 +376,15 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Tokens nuevos `size/thumbnail-sm` (40) y `size/thumbnail-xs` (32) para la miniatura de search/suggestion; el placeholder pasa a `icon/lg` · `icon/md` y las barras del esqueleto a alturas de `space/padding/*`.
 - pagination/item lleva el estilo `role/body-strong`; el gap de pagination, `space/gap/sm`.
 - Ranking provisorio de sugerencias (`src/data/buscar.js`): código que empieza igual, código que lo contiene, familia que empieza igual, descripción que empieza igual. Lo reemplaza Typesense.
+
+## 2026-12-01 · Listado de productos (04 Productos)
+
+- **Niveles:** Productos (todas) → categoría (`Macro_Familia`) → familia (`Familia`), con las URLs de `docs/urls.md`. En Productos y en una categoría, la columna lateral muestra el nivel siguiente (navegación, sin opción marcada). **Los filtros técnicos aparecen recién en una familia** (nota de Figma «Datos Macroled → CHINT»; aprobado por el equipo). La pantalla 2 de Figma (Riel DIN) muestra filtros técnicos en la categoría: no se siguió.
+- **Filtros de una familia (PROVISORIO, `scripts/productos.mjs` → `families` en `productos.json`):** las columnas de filtro de sus subfamilias en `chint-filtros.csv` («detectadas» primero, después «disponibles»), solo las que tienen más de un valor en la familia. Si las subfamilias son tipos de producto («Categoría») y hay más de una, va primero el filtro «Tipo de producto» (Figma, Accesorios Riel DIN). Las subfamilias «Variante» no se muestran: se desarman en los filtros técnicos.
+- **Conteos:** entre opciones de un filtro es «o», entre filtros «y». El conteo de una opción no cuenta la selección de su propio filtro. Opción en 0: deshabilitada, no oculta (regla de filtros de Figma).
+- **Paginación híbrida:** 24 por página, «Cargar más productos» y números debajo; en Mobile solo «Cargar más». Filtros y página quedan en la URL (`?polos=2P&pagina=2`) para volver de una ficha al mismo lugar.
+- **Vista lista (PROVISORIA, pedido del equipo):** Figma muestra el selector Lista/Grilla pero no tiene la vista Lista. Hasta que exista, la lista usa filas de product/related-row (miniatura, código, descripción, hasta 2 chips y «Ver»). En Mobile el selector está oculto en Figma: siempre grilla.
+- **Videos y notas:** la banda llega por slot desde el CMS del blog de Webflow (`articles-title` y `articles`); la base de productos no tiene artículos. Sin artículos, no se muestra.
+- **button:** Figma sumó Show counter + Counter (Size=sm) para el botón Filtros con filtros aplicados. En código: `show-counter` y slot `counter`.
+- **Tablet:** 2 cards por fila, como Figma (por `clamp()`, `layout/card-min` a 768 dejaría 3 cards con los botones cortados).
+- **Demo:** con `npm run dev`, las URLs `/productos/…` sirven `demo/productos.html` (`vite.config.js`, solo en desarrollo).

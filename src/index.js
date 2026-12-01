@@ -64,3 +64,4 @@ import './components/section-related-products/section-related-products.js';
 import './components/product-media/product-media.js';
 import './components/product-summary/product-summary.js';
 import './components/product-page/product-page.js';
+import './components/products-page/products-page.js';

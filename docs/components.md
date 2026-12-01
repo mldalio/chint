@@ -62,7 +62,8 @@
 
 > Botón de acción. Right icon intercambiable: flecha (ir/ver) o descarga. El ícono de filtros (Show filter icon, a la izquierda) se usa solo en botones que abren filtros. Type=Tertiary es el botón tipo link (sin fondo ni borde), para acciones secundarias como "Ver todo"; disponible en tamaños md y lg.
 
-- Props: Type (Primary · Secondary · Tertiary), Tone (Default · On dark), Size (sm · md · lg), State (Default · Hover · Pressed · Focus · Disabled), Label, Show text, Show left icon, Left icon, Show right icon, Right icon. 80 variantes.
+- Props: Type (Primary · Secondary · Tertiary), Tone (Default · On dark), Size (sm · md · lg), State (Default · Hover · Pressed · Focus · Disabled), Label, Show text, Show left icon, Left icon, Show right icon, Right icon, Show counter, Counter. 80 variantes.
+- 2026-12-01: Show counter + Counter (solo Size=sm): pastilla con la cantidad de filtros aplicados (botón Filtros de 04 Productos en Mobile y Tablet). En código: `show-counter` y slot `counter`.
 - Íconos del set: Right icon `icon/arrow-right` (Lucide `arrow-right`; también `download`), Left icon `icon/filters` (Lucide `funnel`).
 
 ## button/icon
@@ -413,3 +414,9 @@
 > Página 06 Ficha, sección «Ficha principal - Breakpoints» (`513:2429`). No es un componente de la página 00 Componentes: es la composición de la ficha.
 
 - `<chint-product-page data-product="<slug>">` con el `<h1 slot="title">` del CMS. Usa product/summary, tab/list, product/spec-group, product/related-group, document/row y section/related-products. Datos: `src/data/productos.js`.
+
+## Listado de productos (página)
+
+> Página 04 Productos (`8:2`): secciones Desktop · 1440 (`1321:44155`), Desktop · 1920 (`1360:7784`), Wide · 2560 (`1360:10328`), Tablet · 768 (`1420:12659`) y Mobile · 390 (`1362:11743`). No es un componente de la página 00 Componentes: es la composición del listado.
+
+- `<chint-products-page data-category="<slug>" data-family="<slug>">` con el `<h1 slot="title">` de la página y la banda de videos por los slots `articles-title` y `articles`. Usa breadcrumbs, filter/group, filter/option, filter/drawer, chip/filter, control/view-switcher, card/product, product/related-row (vista lista provisoria), pagination, button y modal/product-downloads. Datos: `src/data/listado.js`.

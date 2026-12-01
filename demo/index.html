@@ -21,6 +21,7 @@
     <p class="role-label-strong demo-muted">Chint Argentina · Design system</p>
     <h1 class="role-heading-1">Demo</h1>
     <p class="role-body demo-muted">Modo activo: <strong data-demo-mode></strong> · gutter <span data-demo-gutter></span></p>
+    <p class="role-body">Páginas: <a href="/productos">Productos (04)</a> · <a href="/productos/riel-din">Riel DIN</a> · <a href="/productos/riel-din/riel-din-disyuntor?polos=2P">Disyuntor filtrado</a> · <a href="./ficha.html">Ficha (06)</a></p>
   </header>
 
   <section class="demo-section" aria-labelledby="demo-button">
@@ -49,6 +50,9 @@
     <h3 class="role-label-strong demo-muted">Íconos, links y casos de borde</h3>
     <div class="demo-row">
       <chint-button type="secondary" show-left-icon>Filtros</chint-button>
+      <chint-button type="secondary" size="sm" show-left-icon show-counter aria-label="Filtros (1)"><span slot="counter">1</span></chint-button>
+      <chint-button type="secondary" size="sm" show-left-icon show-counter>Filtros<span slot="counter">12</span></chint-button>
+      <chint-button type="primary" size="sm" show-left-icon show-counter>Filtros<span slot="counter">3</span></chint-button>
       <chint-button type="primary" show-right-icon right-icon="download">Descargar catálogo</chint-button>
       <chint-button type="tertiary" href="#demo-button" show-right-icon>Ver todo (link)</chint-button>
       <chint-button type="primary">Sin ícono</chint-button>
