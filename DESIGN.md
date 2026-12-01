@@ -463,7 +463,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-control-view-switcher>` | `active-view` (list · grid) | Dos `<chint-button-icon>` sm (Primary activo, Tertiary); `bg/page`, borde `border/subtle`, `radius/md`. `aria-pressed`; evento `change` |
 | `<chint-product-spec-row>` | slots `label`, `value`, `info` (`<chint-tooltip>`) | Dos columnas (`space/gap/lg`, `space/padding/lg`); apilada en Mobile. Característica `role/body` en `text/tertiary`, valor `role/body-strong`. Rol row |
 | `<chint-product-table-header>` | Title (contenido) | `bg/subtle`, `role/body-lg`, padding `space/padding/md` · `lg` |
-| `<chint-product-spec-group>` | slots `title`, `rows` | Borde `border/default`, `radius/sm`; encabezado `bg/subtle` con título `role/body-lg-strong`, sin cantidad de datos. Filas en `role="table"` |
+| `<chint-product-spec-group>` | slots `title`, `rows`, `open` | Borde `border/default`, `radius/sm`; encabezado `bg/subtle` con título `role/body-lg-strong` y chevron `icon/brand` (acordeón, abierto en la ficha), sin cantidad de datos. Filas en `role="table"` |
 | `<chint-product-related-row>` | Title (contenido), slots `detail`, `image`, `action-label`; `show-button`, `show-arrow`, `href` | `bg/page`, borde `border/subtle`, `radius/sm`, `elevation/card`. Toda la fila es el link; «Ver» (button Secondary lg) es visual. Sin imagen: placeholder/image |
 | `<chint-product-see-more>` | Text (contenido), `open` | `<button aria-expanded>` en `bg/brand-subtle`, `role/body-strong` en `text/link`. Evento `toggle` |
 | `<chint-product-group-header>` | Title (contenido), slot `count`, `show-count`, `open` | Acordeón: `role/body-lg-strong`, pastilla `bg/brand` con `role/label-strong` en `text/on-brand`, chevron `icon/brand`. Evento `toggle` |
@@ -568,7 +568,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - card/product: gap entre pills en el primitivo `space/4`; alto de imagen de 160 (1 column) y 140 (2 columns) sin token; la descripción dice que Mobile va sin borde ni radio pero la variante 1 column los tiene.
 - product/related-group: padding y gap de las filas en el primitivo `space/8`.
 - section/related-products y product/summary: paddings verticales (60, 48, 24) y gap de 32 fijo sin variable; ratio de la foto de la ficha en Tablet y Mobile.
-- Ficha: paddings de los paneles de pestañas (60 · 48/72) y de la barra de pestañas (24) sin variable; accesorios divididos en Repuestos · Accesorios · Complementos sin dato en la base; textos de tooltip de especificaciones.
+- Ficha: paddings de los paneles de pestañas (60 · 48/72) y de la barra de pestañas (24) sin variable; accesorios divididos en Repuestos · Accesorios · Complementos sin dato en la base; textos de tooltip de especificaciones (hoy un borrador provisorio en `src/data/ayudas-especificaciones.js`, a revisar por el equipo).
 - breadcrumbs: sin Hover.
 - navbar: padding lateral de 24 del drawer en Tablet (en código `space/padding/xl`, fluido).
 - Mega menú: nombres visibles de familias y su imagen no están en la base (provisorio en `src/data/`); URLs de redes del drawer; componente search.

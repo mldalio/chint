@@ -198,9 +198,9 @@
 
 ## product/spec-group
 
-> Grupo de especificaciones de la ficha: encabezado (Title) y slot «Rows» con instancias de product/spec-row. Usar Layout=Mobile en las filas en mobile. Sin cantidad de datos en el encabezado.
+> Grupo de especificaciones de la ficha: encabezado (Title) con chevron y slot «Rows» con instancias de product/spec-row. Acordeón: el encabezado abre y cierra el grupo (chevron-up abierto, chevron-down cerrado; sin filas y sin línea inferior al cerrar); abierto por defecto. Usar Layout=Mobile en las filas en mobile. Sin cantidad de datos en el encabezado.
 
-- Props: Title, slot Rows (Count se quitó el 2026-12-01). En código: slots `title` y `rows`. Las filas van en un contenedor `role="table"` nombrado con el título.
+- Props: Title, slot Rows (Count se quitó el 2026-12-01). En código: slots `title` y `rows`, `open` (acordeón, desde 2026-12-01; evento `toggle`). Las filas van en un contenedor `role="table"` nombrado con el título.
 
 ## product/related-row
 

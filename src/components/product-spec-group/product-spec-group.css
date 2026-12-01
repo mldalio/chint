@@ -20,7 +20,26 @@
   background: var(--chint-color-bg-subtle);
   border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
 }
-.title { color: var(--chint-color-text-primary); }
+.header { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:host(:not([open])) .header { border-block-end: none; }
+.title { flex: 1 1 0; min-inline-size: 0; color: var(--chint-color-text-primary); }
+
+/* Chevron de acordeón como en product/group-header: icon/md en color/icon/brand. Área táctil ≥ 24
+   (20 del ícono + 2 × space/padding/2xs). */
+.toggle {
+  all: unset;
+  flex: none;
+  display: inline-flex;
+  padding: var(--chint-space-padding-2xs);
+  border-radius: var(--chint-radius-xs);
+  color: var(--chint-color-icon-brand);
+  cursor: pointer;
+}
+.toggle:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+.rows[hidden] { display: none; }
 /* Encabezado de la página (h2–h4) por slot: toma role/body-lg-strong sin márgenes. */
 ::slotted(:is(h2, h3, h4)) { margin: 0; font: inherit; color: inherit; }
 

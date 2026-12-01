@@ -8,6 +8,7 @@ import { skuToSlug } from './slug.js';
 import { familyHref } from './familias.js';
 import names from './nombres-familias.json';
 import { SPEC_GROUPS, SPEC_LABELS } from './grupos-especificaciones.js';
+import { SPEC_HELP } from './ayudas-especificaciones.js';
 
 let cache;
 async function load() {
@@ -43,7 +44,8 @@ function specGroups(p, labels) {
   };
   return SPEC_GROUPS.map((g) => ({
     title: g.title,
-    rows: g.keys.map((key) => ({ label: SPEC_LABELS[key] ?? labels[key] ?? key, value: value(key) })).filter((r) => r.value),
+    // help: texto del tooltip (BORRADOR PROVISORIO, ayudas-especificaciones.js).
+    rows: g.keys.map((key) => ({ label: SPEC_LABELS[key] ?? labels[key] ?? key, value: value(key), help: SPEC_HELP[key] ?? null })).filter((r) => r.value),
   })).filter((g) => g.rows.length);
 }
 
