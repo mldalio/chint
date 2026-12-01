@@ -33,7 +33,7 @@ Listado de productos de un nivel: Productos (todas las categorías) → categor�
 | Parte (Figma) | Componente | Notas |
 | --- | --- | --- |
 | Migas de pan | `<chint-breadcrumbs>` | Inicio · Productos · categoría · familia. |
-| Buscador | `<chint-search-bar>` | Debajo del título. Busca dentro del nivel por código y descripción y filtra la grilla en el lugar (conteos incluidos). Placeholder «Buscar en <nivel> por código o descripción»; en Mobile, Compact y «Buscar en <nivel>». |
+| Buscador | `<chint-search-bar size="sm">` en el slot `search` de results/toolbar | En la fila de la cantidad, el orden y la vista, alineado con la grilla. Busca dentro del nivel por código y descripción y filtra la grilla en el lugar (conteos incluidos). Placeholder «Buscar en <nivel> por código o descripción»; en Mobile, Compact y «Buscar en <nivel>». |
 | Encabezado | slot `title` (`role/heading-2`) | Mobile y Tablet: «Ver familias» / «Ver subfamilias» (button Tertiary con `chevron-down`) abre el bottom sheet de navegación (`<chint-filter-drawer>` sin pie). En una familia no hay botón: se vuelve por las migas. |
 | Columna lateral (≥ 1024) | `<chint-filter-group>` + `<chint-filter-option control="none" href>` | Productos y categoría: navegación al nivel siguiente, con cantidad, sin opción marcada. |
 | Filtros (familia) | `<chint-filter-group type="box">` + `<chint-filter-option>` | «Tipo de producto» (si las subfamilias son tipos, p. ej. Accesorios Riel DIN) y los filtros técnicos de la familia. Abiertos los 3 primeros. Siempre con conteo; sin resultados, deshabilitada (no oculta). |

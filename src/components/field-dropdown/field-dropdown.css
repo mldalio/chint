@@ -53,3 +53,13 @@
   z-index: 2;
 }
 .menu[hidden] { display: none; }
+
+/* ---------- Size=sm (48): en una barra (results/toolbar «Ordenar por») ----------
+   Padding space/padding/sm-md menos el borde (en Figma el borde no suma al layout), radius/md, borde
+   color/border/default sin sombra: el texto y la flecha identifican el control. */
+:host([size="sm"]) .control {
+  padding-block: calc(var(--chint-space-padding-sm-md) - var(--chint-border-default));
+  border-color: var(--chint-color-border-default);
+  border-radius: var(--chint-radius-md);
+  box-shadow: none;
+}

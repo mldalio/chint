@@ -23,7 +23,7 @@ Figma: [control/view-switcher · 446:2644](https://www.figma.com/design/nXF3np2a
 
 ## Tokens
 
-- `color/bg/page`, borde `border/default` en `color/border/subtle`, radio `radius/md`, padding `space/padding/sm`, gap `space/gap/xs`.
+- `color/bg/page`, borde `border/default` en `color/border/default`, radio `radius/md`, padding `space/padding/sm` menos el borde: alto 48, como search/bar sm y field/dropdown sm (2026-12-01), gap `space/gap/xs`.
 - Botones: los de button/icon sm (`bg/brand-subtle` e `icon/brand` en Primary; `icon/default` en Tertiary).
 
 ## Pendientes (TODO)

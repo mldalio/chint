@@ -21,6 +21,7 @@ Figma: [search/bar · 812:3133](https://www.figma.com/design/nXF3np2alZS19qd64wv
 | Figma | En código | Valores | Por defecto | Notas |
 | --- | --- | --- | --- | --- |
 | Layout | `layout` | `horizontal` · `compact` | `horizontal` | Compact para Mobile. Quien usa la barra elige el layout (no cambia solo por media query, porque el placeholder también cambia). |
+| Size | `size` | `md` · `sm` | `md` | md 64: buscador principal. sm 48: dentro de `<chint-results-toolbar>` (slot `search`), a la altura de field/dropdown sm y la vista; `radius/md`, borde `border/default` (`border/focus` con foco) y sin sombra. |
 | Placeholder | `placeholder` | texto | «Buscá por código, modelo o familia» | El de Figma. |
 | Value | `value` | texto | — | Valor inicial. También la propiedad `value`. |
 | State | — | Empty · Focus · Filled · Typing | — | No es atributo: Empty/Filled salen del valor; Focus/Typing, del foco (`:focus-within`). |

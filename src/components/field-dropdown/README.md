@@ -28,6 +28,7 @@ Figma: [field/dropdown · 1154:3601](https://www.figma.com/design/nXF3np2alZS19q
 | Label | slot `label` | texto | — | Siempre es el nombre accesible, aunque no se muestre. |
 | Show Label | `show-label` | booleano | **apagado** | En Figma viene activado. Etiqueta arriba del control. |
 | Label inside | `label-inside` | booleano | apagado | «Label: Valor» dentro del control. Usar uno u otro. |
+| Size | `size` | `md` · `sm` | `md` | md: control de 58 (formularios). sm: 48, `radius/md`, borde `border/default` sin sombra; «Ordenar por» en `<chint-results-toolbar>` (lo pone la barra). |
 | State=Open | `open` | booleano | apagado | Lo cambia el usuario; también se puede poner por JS. |
 | (slot Options de dropdown/menu) | slot `options` | `<chint-dropdown-option>` | — | |
 | — | `name` · `value` · `form` | texto | `value` = la opción elegida | Form-associated: se envía en un `<form>` y vuelve a la opción inicial con `reset()`. |

@@ -84,3 +84,15 @@
 }
 
 .clear { flex: none; }
+
+/* ---------- Size=sm (48): dentro de results/toolbar, a la altura de field/dropdown sm y la vista ----------
+   Sin padding vertical (el campo ya mide 48), radius/md, borde color/border/default (color/border/focus con foco)
+   y sin sombra. */
+.bar[data-size="sm"] {
+  padding-block: var(--chint-space-padding-none);
+  border-radius: var(--chint-radius-md);
+  --_bc: var(--chint-color-border-default);
+  box-shadow: inset 0 0 0 var(--_bw, var(--chint-border-default)) var(--_bc);
+}
+.bar[data-size="sm"]:focus-within { --_bc: var(--chint-color-border-focus); }
+.bar[data-size="sm"][data-layout="compact"] { padding-block: var(--chint-space-padding-none); }

@@ -25,7 +25,7 @@
 .crumbs { padding-block-start: var(--chint-space-padding-xl); }
 
 /* Encabezado: section/xs arriba, section/2xs abajo (Figma: 48 · 32 Desktop, 32 · 24 Mobile).
-   Título (y «Ver subfamilias» en Mobile y Tablet) y debajo el buscador del nivel, gap space/gap/md. */
+   Título y, en Mobile y Tablet, «Ver familias / Ver subfamilias». El buscador va en results/toolbar. */
 .header {
   display: flex;
   flex-direction: column;

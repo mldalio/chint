@@ -414,7 +414,8 @@
     <h2 id="demo-results-toolbar" class="role-heading-3">results/toolbar</h2>
     <p class="role-body-sm demo-muted">Figma 1558:9689. Breakpoint por media query: una fila desde 1024; por debajo, dos filas (Filtros + chips · cantidad + orden). Debajo: con filtros aplicados, solo cantidad y orden (03 Resultados), y cantidad larga.</p>
     <div class="demo-stack">
-      <chint-results-toolbar show-filters filters-count="2" show-applied show-count show-sort show-view active-view="grid">
+      <chint-results-toolbar show-search show-filters filters-count="2" show-applied show-count show-sort show-view active-view="grid">
+        <chint-search-bar slot="search" size="sm" name="q-demo" placeholder="Buscar en Disyuntor por código o descripción"></chint-search-bar>
         <chint-chip-filter slot="applied" selected show-close aria-label="Quitar filtro: 2P">2P</chint-chip-filter>
         <chint-chip-filter slot="applied" selected show-close aria-label="Quitar filtro: 30 mA">30 mA</chint-chip-filter>
         <span slot="count">10 productos</span>
@@ -906,6 +907,7 @@
     <div class="demo-form">
       <p class="role-body-sm demo-muted">Horizontal · Empty</p>
       <chint-search-bar id="demo-search" name="q"></chint-search-bar>
+      <chint-search-bar size="sm" name="q-sm" placeholder="Size=sm (48), en results/toolbar"></chint-search-bar>
       <p class="role-body-sm demo-muted" id="demo-search-out" aria-live="polite"></p>
       <p class="role-body-sm demo-muted">Horizontal · Filled</p>
       <chint-search-bar value="contactor"></chint-search-bar>
