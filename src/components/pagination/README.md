@@ -1,6 +1,6 @@
 # chint-pagination
 
-Figma: [pagination · 1119:3503](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3503)
+Figma: [pagination · 1119:3503](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3503) · Ficha: [doc/pagination](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1527-6441) (página 00 Documentación)
 
 > Paginación de resultados. Las instancias de pagination/item están expuestas: cambiá números, estados (Current/Disabled) y apagá “Show label” en Prev/Next para la versión mobile (solo flechas). En una página contenedora, poner la instancia en Fill para que quede centrada.
 > — descripción del componente en Figma
