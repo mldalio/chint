@@ -2,7 +2,8 @@
 // (1362:11743), Tablet · 768 (1420:12659), Desktop · 1920 (1360:7784) y Wide · 2560 (1360:10328). Ver README.md.
 // Arma el listado de un nivel con los datos de src/data/listado.js:
 //   Productos (todas) → Categoría (data-category) → Familia (data-category + data-family).
-// En Productos y en una categoría, la columna muestra el nivel siguiente (navegación); en una familia, los filtros.
+// En Productos y en una categoría, la columna muestra el nivel siguiente (navegación); en una categoría (lista fija,
+// src/data/filtros-categorias.json) y en una familia, también los filtros técnicos.
 // navbar y footer no son parte de este componente: van en la página. La banda de videos y notas llega por slot.
 import { ChintElement } from '../../base/chint-element.js';
 import { getListing, applyFilters, SORTS } from '../../data/listado.js';
@@ -235,7 +236,7 @@ export class ChintProductsPage extends ChintElement {
       header.append(this._navDrawer);
     }
 
-    // Columna lateral (≥ 1024): navegación (Productos, categoría) o filtros técnicos (familia).
+    // Columna lateral (≥ 1024): navegación (Productos, categoría) y, debajo, los filtros técnicos (categoría, familia).
     const aside = el('aside', { class: 'aside', 'aria-label': L.nav ? L.nav.title : T.filters });
     if (L.nav) aside.append(el('chint-filter-group', { open: true }, el('span', { slot: 'title' }, L.nav.title), this._navOptions(L.nav)));
     this._asideFilters = el('div', { class: 'filters' });

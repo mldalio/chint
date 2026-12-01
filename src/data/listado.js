@@ -6,12 +6,13 @@
 //                                                       y conteo de cada opción
 // Niveles (decisión 2026-12-01, nota de Figma «Datos Macroled → CHINT»):
 //   Productos (todas) → Categoría (Macro_Familia, p. ej. Riel DIN) → Familia (Familia, p. ej. Disyuntor).
-//   En Productos y en una categoría, la columna muestra el nivel siguiente (navegación). Los filtros técnicos
-//   aparecen recién en una familia.
+//   En Productos y en una categoría, la columna muestra el nivel siguiente (navegación). Los filtros técnicos son
+//   los de la familia; en una categoría, solo los de la lista fija y PROVISORIA filtros-categorias.json (2026-12-01).
 import { loadCatalog, familyName, macroName } from './productos.js';
 import { familyHref } from './familias.js';
 import { skuToSlug } from './slug.js';
 import names from './nombres-familias.json';
+import categoryFilters from './filtros-categorias.json';
 
 /** Clave del filtro «Tipo de producto» (subfamilias «Categoría» de una familia). */
 export const TYPE_FILTER = 'subfamily';
@@ -84,7 +85,10 @@ export async function getListing({ category = null, family = null } = {}) {
       title: macroName(macroCode),
       breadcrumbs: [...crumbs, { label: macroName(macroCode) }],
       nav: { title: 'Subfamilia', options: fams.map((f) => ({ label: familyName(f.code), count: f.count, href: familyHref(category, skuToSlug(f.code)) })) },
-      filters: [],
+      // Filtros de la categoría: lista fija y PROVISORIA (filtros-categorias.json), solo los que tienen más de un valor.
+      filters: (categoryFilters[macroCode] ?? [])
+        .filter((key) => new Set(inMacro.map((p) => p.specs?.[key]).filter(Boolean)).size > 1)
+        .map((key) => ({ key, label: data.labels[key] ?? key })),
       products: inMacro.map(item),
     };
   }
