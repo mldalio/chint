@@ -5,9 +5,16 @@
 //   subfamilia (card/family sm, Layout Leading) sobre un área color/bg/subtle a sangre.
 // - Mobile y Tablet (< 1024): logo md, buscar y hamburguesa. El menú es un <dialog> a pantalla completa
 //   con tres niveles: ítems (Nivel 0), familias (Nivel 1) y subfamilias (Nivel 2).
+// - Buscar (todas las medidas): la lupa abre el panel de búsqueda debajo de la barra (flujo Buscador general,
+//   406:1261): search/bar, sugerencias en vivo (search/suggestion), esqueleto si tarda más de 300 ms y el enlace
+//   «Ver todos los resultados» (search). ↑↓ recorren las sugerencias y Enter abre; Enter en la barra va a resultados.
 // Los links del menú llegan como <a slot="links"> desde el HTML (indexables); las familias salen de src/data/.
 import { ChintElement } from '../../base/chint-element.js';
 import { getMenuFamilies } from '../../data/familias.js';
+import { searchProducts } from '../../data/buscar.js';
+import '../search-bar/search-bar.js';
+import '../search-suggestion/search-suggestion.js';
+import '../search/search.js';
 import '../logo/logo.js';
 import '../menu-primary/menu-primary.js';
 import '../menu-family/menu-family.js';
@@ -36,17 +43,28 @@ const T = {
   back: 'Volver',
   seeAll: 'Ver todo',
   products: (n) => `${n} ${n === 1 ? 'producto' : 'productos'}`,
+  // Flujo Buscador general (406:1261) y descripción de search/bar.
+  searchAll: (q) => `Ver todos los resultados para “${q}”`,
+  searchPlaceholderShort: 'Código o modelo',
+  suggestions: 'Sugerencias',
 };
+// Esqueleto solo si la respuesta tarda más de 300 ms (flujo 406:1261 · 3 · Cargando).
+const LOADING_DELAY = 300;
+const INPUT_DELAY = 120;
+const SKELETON_ROWS = 3;
+// TODO (equipo): URL de la página de resultados y de la ficha (docs/urls.md).
+const RESULTS_HREF = '/buscar?q={query}';
+const PRODUCT_HREF = '/productos/{slug}';
 
 let uid = 0;
 
 export class ChintNavbar extends ChintElement {
   static styles = css;
-  static observedAttributes = ['home-href'];
+  static observedAttributes = ['home-href', 'results-href', 'product-href'];
 
   render() {
     const id = `chint-navbar-${++uid}`;
-    this._ids = { mega: `${id}-mega`, drawer: `${id}-drawer` };
+    this._ids = { mega: `${id}-mega`, drawer: `${id}-drawer`, search: `${id}-search` };
 
     // Fuentes por slot (no se muestran: el componente arma el menú con ellas).
     const sources = el('div', { class: 'sources', hidden: true });
@@ -61,8 +79,8 @@ export class ChintNavbar extends ChintElement {
       el('chint-logo', { class: 'logo-lg' }), el('chint-logo', { class: 'logo-md', size: 'md' }));
     this._menu = el('ul', { class: 'menu', role: 'list' });
     const nav = el('nav', { class: 'nav', 'aria-label': T.nav }, this._menu);
-    const search = el('chint-button-icon', { class: 'search', type: 'primary', size: 'md', icon: 'search', 'aria-label': T.search });
-    search.addEventListener('click', () => this.dispatchEvent(new CustomEvent('chint:search', { bubbles: true, composed: true })));
+    const search = (this._searchButton = el('chint-button-icon', { class: 'search', type: 'primary', size: 'md', icon: 'search', 'aria-label': T.search, 'aria-controls': this._ids.search }));
+    search.addEventListener('click', () => (this._searchPanel.hidden ? this.openSearch() : this.closeSearch()));
     this._menuButton = el('chint-button-icon', { class: 'menu-button', type: 'secondary', size: 'md', icon: 'menu', 'aria-label': T.openMenu });
     this._menuButton.addEventListener('click', () => this.openDrawer());
     const actions = el('div', { class: 'actions' }, search, this._menuButton);
@@ -77,7 +95,22 @@ export class ChintNavbar extends ChintElement {
     this._mega = el('div', { class: 'mega', id: this._ids.mega, part: 'mega', hidden: true },
       el('div', { class: 'mega-inner' }, this._families, area));
 
-    const header = el('header', { class: 'bar', part: 'bar' }, container, this._mega);
+    // ── Panel de búsqueda (flujo 406:1261) ──
+    this._searchBar = el('chint-search-bar', { name: 'q' });
+    this._suggestions = el('div', { class: 'suggestions', role: 'list', 'aria-label': T.suggestions });
+    this._searchAll = el('chint-search', { class: 'search-all' });
+    this._searchResults = el('div', { class: 'search-results', hidden: true }, this._suggestions, this._searchAll);
+    this._searchPanel = el('div', { class: 'search-panel', id: this._ids.search, part: 'search', hidden: true },
+      el('div', { class: 'search-inner' }, this._searchBar, this._searchResults));
+    this._searchBar.addEventListener('input', () => this._onSearchInput());
+    this._searchBar.addEventListener('chint:search-submit', (e) => {
+      // Enter sin sugerencia resaltada: página de resultados (descripción de search). Cancelable desde la página.
+      const href = this._resultsHref(e.detail.query);
+      queueMicrotask(() => { if (!e.defaultPrevented) location.assign(href); });
+    });
+    this._searchPanel.addEventListener('keydown', (e) => this._onSearchKey(e));
+
+    const header = el('header', { class: 'bar', part: 'bar' }, container, this._mega, this._searchPanel);
 
     // ── Drawer (Mobile y Tablet) ──
     this._drawer = el('dialog', { class: 'drawer', id: this._ids.drawer, 'aria-label': T.nav, part: 'drawer' });
@@ -86,7 +119,7 @@ export class ChintNavbar extends ChintElement {
     const drawerSearch = el('chint-button-icon', { type: 'primary', size: 'md', icon: 'search', 'aria-label': T.search });
     drawerSearch.addEventListener('click', () => {
       this.closeDrawer();
-      this.dispatchEvent(new CustomEvent('chint:search', { bubbles: true, composed: true }));
+      this.openSearch();
     });
     this._drawerHome = el('a', { class: 'home', 'aria-label': T.home }, el('chint-logo', { size: 'md' }));
     const drawerTop = el('div', { class: 'container drawer-top' }, this._drawerHome, el('div', { class: 'actions' }, drawerSearch, close));
@@ -109,12 +142,20 @@ export class ChintNavbar extends ChintElement {
 
     this.shadowRoot.append(sources, header, this._drawer);
 
-    // Cierre del mega menú: Esc, clic afuera o foco que sale del navbar.
-    this._onDocPointer = (e) => { if (!e.composedPath().includes(this)) this.closeMega(); };
+    // Cierre del mega menú y del panel de búsqueda: Esc, clic afuera o foco que sale del navbar.
+    this._onDocPointer = (e) => {
+      if (e.composedPath().includes(this)) return;
+      this.closeMega();
+      this.closeSearch();
+    };
     this._onKey = (e) => {
-      if (e.key === 'Escape' && !this._mega.hidden) {
+      if (e.key !== 'Escape') return;
+      if (!this._mega.hidden) {
         this.closeMega();
         this._productsItem?.focus();
+      } else if (!this._searchPanel.hidden) {
+        this.closeSearch();
+        this._searchButton.focus();
       }
     };
     this.addEventListener('focusout', (e) => {
@@ -122,7 +163,11 @@ export class ChintNavbar extends ChintElement {
     });
     // Al pasar a Desktop se cierra el drawer; al pasar a Mobile, el mega menú.
     this._mq = window.matchMedia('(min-width: 1024px)');
-    this._mq.addEventListener('change', () => { this.closeDrawer(); this.closeMega(); });
+    this._mq.addEventListener('change', () => { this.closeDrawer(); this.closeMega(); this._syncSearchLayout(); });
+    // search/bar Horizontal desde 768 (Tablet y Desktop), Compact en Mobile; sugerencias md solo en Desktop.
+    this._mqMobile = window.matchMedia('(max-width: 767px)');
+    this._mqMobile.addEventListener('change', () => this._syncSearchLayout());
+    this._syncSearchLayout();
 
     this._build();
     getMenuFamilies().then((families) => {
@@ -149,8 +194,25 @@ export class ChintNavbar extends ChintElement {
   }
 
   // ── API ──
+  /** Abre el panel de búsqueda. Antes emite chint:search (cancelable): la página puede usar su propio buscador. */
+  openSearch() {
+    const ev = new CustomEvent('chint:search', { bubbles: true, composed: true, cancelable: true });
+    if (!this.dispatchEvent(ev)) return;
+    this.closeMega();
+    this._searchPanel.hidden = false;
+    this._searchButton.setAttribute('open', '');
+    requestAnimationFrame(() => this._searchBar.focus());
+  }
+  closeSearch() {
+    if (this._searchPanel.hidden) return;
+    this._searchPanel.hidden = true;
+    this._searchButton.removeAttribute('open');
+    clearTimeout(this._inputTimer);
+    clearTimeout(this._loadingTimer);
+  }
   openMega() {
     if (!this._productsItem) return;
+    this.closeSearch();
     this._mega.hidden = false;
     this._productsItem.setAttribute('open', '');
   }
@@ -166,6 +228,84 @@ export class ChintNavbar extends ChintElement {
   }
   closeDrawer() {
     if (this._drawer.open) this._drawer.close();
+  }
+
+  // ── Buscador ──
+  _resultsHref(query) {
+    return (this.getAttribute('results-href') || RESULTS_HREF).replace('{query}', encodeURIComponent(query));
+  }
+
+  _syncSearchLayout() {
+    const mobile = this._mqMobile.matches;
+    this._searchBar.setAttribute('layout', mobile ? 'compact' : 'horizontal');
+    // Mobile: placeholder corto (descripción de search/bar).
+    if (mobile) this._searchBar.setAttribute('placeholder', T.searchPlaceholderShort);
+    else this._searchBar.removeAttribute('placeholder');
+    this._suggestionSize = this._mq.matches ? 'md' : 'sm';
+    for (const s of this._suggestions.children) s.setAttribute('size', this._suggestionSize);
+  }
+
+  _onSearchInput() {
+    clearTimeout(this._inputTimer);
+    this._inputTimer = setTimeout(() => this._runSearch(this._searchBar.value), INPUT_DELAY);
+  }
+
+  async _runSearch(value) {
+    const query = value.trim();
+    const run = (this._searchRun = (this._searchRun ?? 0) + 1);
+    clearTimeout(this._loadingTimer);
+    if (!query) {
+      this._searchResults.hidden = true;
+      this._suggestions.replaceChildren();
+      return;
+    }
+    this._loadingTimer = setTimeout(() => {
+      if (run !== this._searchRun) return;
+      this._suggestions.replaceChildren(...Array.from({ length: SKELETON_ROWS }, () =>
+        el('chint-search-suggestion', { size: this._suggestionSize, loading: true, 'show-thumbnail': true, 'aria-hidden': 'true' })));
+      this._suggestions.hidden = false;
+      this._searchResults.hidden = false;
+    }, LOADING_DELAY);
+    let result;
+    try {
+      result = await searchProducts(query);
+    } catch (err) {
+      console.error(err);
+      result = { query, total: 0, items: [] };
+    }
+    if (run !== this._searchRun) return;
+    clearTimeout(this._loadingTimer);
+    const productHref = this.getAttribute('product-href') || PRODUCT_HREF;
+    this._suggestions.replaceChildren(...result.items.map((item) => {
+      const s = el('chint-search-suggestion', { size: this._suggestionSize, 'show-thumbnail': true, href: productHref.replace('{slug}', encodeURIComponent(item.slug)) }, item.title);
+      if (item.meta) s.append(el('span', { slot: 'meta' }, item.meta));
+      if (item.image) {
+        // Si la imagen de la base no carga, queda placeholder/image.
+        const img = el('img', { slot: 'image', src: item.image, alt: '', loading: 'lazy', decoding: 'async' });
+        img.addEventListener('error', () => img.remove(), { once: true });
+        s.append(img);
+      }
+      return s;
+    }));
+    this._suggestions.hidden = result.items.length === 0;
+    this._searchAll.setAttribute('href', this._resultsHref(query));
+    this._searchAll.textContent = T.searchAll(query);
+    this._searchResults.hidden = false;
+  }
+
+  /** ↑↓ recorren las sugerencias (foco real en cada link); ↑ desde la primera vuelve a la barra. */
+  _onSearchKey(e) {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const items = [...this._suggestions.querySelectorAll('chint-search-suggestion:not([loading])')];
+    if (!items.length) return;
+    const active = this.shadowRoot.activeElement;
+    const i = items.indexOf(active);
+    let next = null;
+    if (active === this._searchBar) next = e.key === 'ArrowDown' ? items[0] : null;
+    else if (i >= 0) next = e.key === 'ArrowDown' ? items[Math.min(i + 1, items.length - 1)] : (i === 0 ? this._searchBar : items[i - 1]);
+    if (!next) return;
+    e.preventDefault();
+    next.focus();
   }
 
   // ── Construcción ──

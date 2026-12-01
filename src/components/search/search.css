@@ -1,0 +1,26 @@
+/* <chint-search> · Figma: search (904:26954). Solo tokens semánticos.
+   Padding space/padding/md, gap space/gap/sm; texto role/body-strong en color/text/link y flecha icon/sm. */
+:host { display: block; }
+
+.link {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  padding: var(--chint-space-padding-md);
+  color: var(--chint-color-text-link);
+  text-decoration: none;
+  border-radius: var(--chint-radius-sm);
+}
+.label { overflow-wrap: anywhere; }
+
+.link:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+/* Hover: color/text/link-hover y subrayado (State=Hover de Figma). */
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { color: var(--chint-color-text-link-hover); }
+  .link:hover .label { text-decoration: underline; }
+}

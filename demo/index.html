@@ -609,7 +609,8 @@
   <section class="demo-section" aria-labelledby="demo-navbar">
     <h2 id="demo-navbar" class="role-heading-3">navbar · mega menú</h2>
     <p class="role-body-sm demo-muted">Figma 395:147 y 02 Mega menu (648:374). Desktop (≥ 1024): Productos abre el mega menú; pasar el puntero o el foco por una familia muestra sus subfamilias. Mobile y Tablet: la hamburguesa abre el drawer (Nivel 0 → Productos → familia). Familias desde demo/fixtures/familias.json.</p>
-    <chint-navbar id="demo-navbar-el" class="demo-bleed">
+    <p class="role-body-sm demo-muted">Buscar (flujo 406:1261): la lupa abre el panel con search/bar, sugerencias en vivo desde demo/fixtures/productos.json (↑↓ recorren, Enter abre), esqueleto si tarda más de 300 ms y «Ver todos los resultados». Enter en la barra va a la página de resultados. Esc o clic afuera cierran.</p>
+    <chint-navbar id="demo-navbar-el" class="demo-bleed" results-href="#buscar-{query}" product-href="./ficha.html?producto={slug}">
       <a slot="links" href="#productos" data-chint-menu="products">Productos</a>
       <a slot="links" href="#descargas" aria-current="page">Descargas</a>
       <a slot="links" href="#blog">Blog</a>
@@ -845,6 +846,33 @@
       <chint-search-bar layout="compact" placeholder="Código o modelo"></chint-search-bar>
       <p class="role-body-sm demo-muted">Compact · Filled</p>
       <chint-search-bar layout="compact" value="contactor"></chint-search-bar>
+    </div>
+  </section>
+
+  <section class="demo-section" aria-labelledby="demo-search-parts">
+    <h2 id="demo-search-parts" class="role-heading-3">search/suggestion · search · search/results</h2>
+    <p class="role-body-sm demo-muted">Figma 885:479 · 904:26954 · 1108:3345. Hover y Focus con puntero y teclado. Debajo: Loading, sin imagen, texto largo y Size sm.</p>
+    <div class="demo-form">
+      <div role="list" class="demo-form">
+        <chint-search-suggestion show-thumbnail href="#nxc-25">NXC-25 220V 50/60Hz<span slot="meta">Comando motor · Contactores · 25 A</span><img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/956963.png" alt=""></chint-search-suggestion>
+        <chint-search-suggestion show-thumbnail href="#nxc-09">NXC-09 24V 50Hz (sin imagen)<span slot="meta">Comando motor · Contactores · 9 A</span></chint-search-suggestion>
+        <chint-search-suggestion href="#nxc-sin-miniatura">NXC-12 (sin show-thumbnail)<span slot="meta">Comando motor · Contactores · 12 A</span></chint-search-suggestion>
+        <chint-search-suggestion show-thumbnail href="#largo">Interruptor termomagnético NXB-63 1P C6 6kA curva C para riel DIN con contactos auxiliares<span slot="meta">Riel DIN · Térmicas · 1P · 6 A · Curva C · 6 kA · Con contactos auxiliares OF y SD montados</span></chint-search-suggestion>
+        <chint-search-suggestion show-thumbnail loading></chint-search-suggestion>
+      </div>
+      <div role="list" class="demo-form demo-measure">
+        <chint-search-suggestion size="sm" show-thumbnail href="#nxc-25">NXC-25 220V 50/60Hz<span slot="meta">Comando motor · Contactores · 25 A</span><img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/956963.png" alt=""></chint-search-suggestion>
+        <chint-search-suggestion size="sm" show-thumbnail href="#nxc-09">NXC-09 24V 50Hz<span slot="meta">Comando motor · Contactores · 9 A</span></chint-search-suggestion>
+        <chint-search-suggestion size="sm" show-thumbnail loading></chint-search-suggestion>
+      </div>
+      <chint-search href="#buscar-contactor">Ver todos los resultados para “contactor”</chint-search>
+      <p class="role-body-sm demo-muted">search/results (panel flotante, show-footer):</p>
+      <chint-search-results show-footer>
+        <chint-search-suggestion show-thumbnail href="#nxc-25">NXC-25 220V 50/60Hz<span slot="meta">Comando motor · Contactores · 25 A</span></chint-search-suggestion>
+        <chint-search-suggestion show-thumbnail href="#nxc-09">NXC-09 24V 50Hz<span slot="meta">Comando motor · Contactores · 9 A</span></chint-search-suggestion>
+        <chint-search-suggestion show-thumbnail href="#nxc-06m">NXC-06M 220V<span slot="meta">Comando motor · Contactor mini · 6 A</span></chint-search-suggestion>
+        <chint-search slot="footer" href="#buscar-contactor">Ver todos los resultados para “contactor”</chint-search>
+      </chint-search-results>
     </div>
   </section>
 

@@ -171,3 +171,6 @@ export async function getProductPage(slug) {
     related: related.map(card),
   };
 }
+
+// Para otros accesos de src/data/ (buscador): la misma carga y los mismos nombres visibles de familia.
+export { load as loadCatalog, familyName, macroName };

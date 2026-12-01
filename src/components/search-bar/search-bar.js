@@ -61,7 +61,7 @@ export class ChintSearchBar extends ChintElement {
       e.preventDefault();
       const query = this._input.value.trim();
       if (!query) return;
-      this.dispatchEvent(new CustomEvent('chint:search-submit', { bubbles: true, composed: true, detail: { query } }));
+      this.dispatchEvent(new CustomEvent('chint:search-submit', { bubbles: true, composed: true, cancelable: true, detail: { query } }));
     });
   }
 

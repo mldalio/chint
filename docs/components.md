@@ -16,6 +16,9 @@
 | carousel/arrow | [`761:170`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=761-170) | [`doc/carousel-arrow · 1369:3813`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3813) | [`<chint-carousel-arrow>`](../src/components/carousel-arrow/README.md) | Construido · 2026-11-30 |
 | pagination | [`1119:3503`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3503) | [`doc/pagination · 1527:6441`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1527-6441) | [`<chint-pagination>`](../src/components/pagination/README.md) | Construido · 2026-12-01 |
 | search/bar | [`812:3133`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=812-3133) | [`doc/search-bar · 1527:6567`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1527-6567) | [`<chint-search-bar>`](../src/components/search-bar/README.md) | Construido · 2026-12-01 |
+| search/suggestion | [`885:479`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=885-479) | — | [`<chint-search-suggestion>`](../src/components/search-suggestion/README.md) | Construido · 2026-12-01 |
+| search | [`904:26954`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=904-26954) | — | [`<chint-search>`](../src/components/search/README.md) | Construido · 2026-12-01 |
+| search/results | [`1108:3345`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1108-3345) | — | [`<chint-search-results>`](../src/components/search-results/README.md) | Construido · 2026-12-01 |
 | pagination/item | [`1119:3502`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3502) | [`doc/pagination-item · 1369:3864`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3864) | [`<chint-pagination-item>`](../src/components/pagination-item/README.md) | Construido · 2026-11-30 |
 | tab | [`520:124`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=520-124) | [`doc/tab · 1369:3947`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3947) | [`<chint-tab>`](../src/components/tab/README.md) | Construido · 2026-11-30 |
 | tab/list | [`1178:15242`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1178-15242) | [`doc/tab-list · 1369:4008`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-4008) | [`<chint-tab-list>`](../src/components/tab-list/README.md) | Construido · 2026-11-30 |
@@ -114,6 +117,24 @@
 
 - Props: Layout (Horizontal · Compact), Placeholder, Value, Show scope, Scope, State (Empty · Focus · Filled · Typing). En código State sale del valor y del foco; Show scope y Scope no se construyeron.
 - Flujo de uso: Buscador general (406:1261, página 03 Buscador y resultados): la lupa del navbar abre un panel con la barra, sugerencias en vivo (search/suggestion), esqueleto de carga y «Ver todos los resultados».
+
+## search/suggestion
+
+> Ítem de resultado del buscador (autocompletado). Comparte reglas de estado con dropdown/option: Hover = fondo gris (color/bg/subtle); Focus = borde azul de 2 px (color/border/focus), para navegación con teclado. No tiene estado Selected: elegir un resultado lleva a la ficha del producto, por eso usa flecha en vez de check. Loading muestra el skeleton mientras llegan resultados. Se usa dentro de search/results.
+
+- Props: Name, Meta, Show thumbnail, Size (md · sm), State (Default · Hover · Focus · Loading).
+
+## search
+
+> Enlace al pie de las sugerencias que lleva a la página de resultados con el término buscado. También se activa con Enter cuando no hay ninguna sugerencia resaltada.
+
+- Descripción de las variantes (el set no tiene descripción). Props: Label, State (Default · Hover).
+
+## search/results
+
+> Panel de resultados del buscador. Usa la misma carcasa que dropdown/menu (fondo color/bg/page, borde color/border/subtle, radio 16, padding 8, gap 4, sombra) para que ambos paneles flotantes se vean de la misma familia. Contiene instancias de search/suggestion; showFooter muestra u oculta el link “Ver todos los resultados”.
+
+- El buscador del navbar (flujo 406:1261) no lo usa: las sugerencias van directo en el panel.
 
 ## tab
 
