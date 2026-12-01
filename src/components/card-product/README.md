@@ -2,7 +2,7 @@
 
 Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1291-14651) · Ficha: [doc/card-product](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1493-5506) (página 00 Documentación)
 
-> Card de producto. Layout=Desktop: card con borde para grillas. Layout=Mobile: sin borde ni radio, ocupa todo el ancho de la pantalla, botones apilados y una línea divisoria inferior. Pill 1–4: activá las pills que necesitás (máx. 4). Ancho: Fill.
+> Card de producto. Layout=Desktop: card con borde para grillas. Layout=Mobile: sin borde ni radio, ocupa todo el ancho de la pantalla, botones apilados y una línea divisoria inferior. Pill 1–4: activá las pills que necesitás (máx. 4). Ancho: Fill. Copiar código (icon/copy) va pegado al nombre, a space/gap/sm; con nombres largos, el nombre corta línea y el ícono queda junto a la última línea.
 > — descripción del componente en Figma
 
 ```html
@@ -38,7 +38,7 @@ Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd
 
 - Card: `color/bg/page`, borde `border/default` `color/border/subtle`, `radius/xl`, padding `space/padding/xl` · `md`, gap `space/gap/xl-2xl`.
 - Imagen cuadrada con `space/padding/xl-2xl` a los lados, `radius/xs`. Pills con `space/gap/xs`. Descripción `role/label-lg` (2 columns `role/label`) en `color/text/secondary`.
-- Copiar: `icon/sm` en `color/icon/default`, área de `icon/lg`; hecho: `check` en `color/text/success`.
+- Copiar: `icon/sm` en `color/icon/default`, área de `icon/lg`, pegado al nombre a `space/gap/sm` (en línea: sigue a la última palabra; Figma: Nombre HUG); hecho: `check` en `color/text/success`.
 - 2 columns: sin radio, bordes derecho e inferior, padding `space/padding/xl` · `sm-md`, botones apilados con `space/gap/sm`.
 
 ## Pendientes (TODO)

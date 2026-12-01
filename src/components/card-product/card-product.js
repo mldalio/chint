@@ -37,6 +37,7 @@ export class ChintCardProduct extends ChintElement {
 
     // Nombre (Código): el texto del HTML. El botón copia ese texto (descripción de icon/copy en Figma).
     this._nameSlot = slot();
+    // El botón va dentro del bloque del nombre, en línea: queda pegado a la última palabra (Figma: Nombre HUG).
     const name = (this._name = el('div', { class: 'name' }, this._nameSlot));
     this._copy = el('button', { type: 'button', class: 'copy', 'aria-label': 'Copiar código' });
     const copyIcon = icon('copy');
@@ -45,7 +46,8 @@ export class ChintCardProduct extends ChintElement {
     checkIcon.classList.add('icon-sm', 'done');
     this._copy.append(copyIcon, checkIcon);
     this._copy.addEventListener('click', () => this._copyCode());
-    const code = el('div', { class: 'code' }, name, this._copy);
+    name.append(this._copy);
+    const code = el('div', { class: 'code' }, name);
 
     this._descSlot = slot('description');
     const desc = (this._desc = el('div', { class: 'description' }, this._descSlot));
