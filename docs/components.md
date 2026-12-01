@@ -304,3 +304,9 @@
 > Miga de pan de 2 a 5 niveles (Levels). Level 1 es siempre Inicio y Current la página actual. En código: <nav aria-label="Migas de pan"> con <ol>; separadores con aria-hidden y el actual con aria-current="page".
 
 - Props: Levels (2 · 3 · 4 · 5), Level 1 a 4, Current. En código: un hijo `<a>` o `<span>` por nivel (el último es el actual), `nav-label`.
+
+## card/product
+
+> Card de producto. Layout=Desktop: card con borde para grillas. Layout=Mobile: sin borde ni radio, ocupa todo el ancho de la pantalla, botones apilados y una línea divisoria inferior. Pill 1–4: activá las pills que necesitás (máx. 4). Ancho: Fill.
+
+- Props: Layout (Desktop · Mobile · 1 column · Mobile · 2 columns), Pill 1–4, Show pills, Show description, Show copy code, Show downloads button. En código: `layout`, slots `pills`, `description`, `image`, `show-copy-code`, `show-downloads`, `href`; evento `chint:downloads`.

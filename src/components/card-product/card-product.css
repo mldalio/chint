@@ -1,0 +1,140 @@
+/* <chint-card-product> · Figma: card/product (1291:14651). Solo tokens semánticos.
+   Desktop: borde border/subtle, radius/xl, padding space/padding/xl · md, gap xl-2xl entre contenido y acciones. */
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xl-2xl);
+  padding: var(--chint-space-padding-xl) var(--chint-space-padding-md);
+  background: var(--chint-color-bg-page);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-xl);
+  overflow: hidden;
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+
+.content { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); }
+
+/* Imagen: cuadrada, con aire lateral space/padding/xl-2xl. */
+.media {
+  display: grid;
+  place-items: center;
+  padding-inline: var(--chint-space-padding-xl-2xl);
+  border-radius: var(--chint-radius-xs);
+  overflow: hidden;
+}
+.media > * { grid-area: 1 / 1; }
+::slotted([slot="image"]) {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+/* Sin imagen: placeholder/image en un cuadro del mismo tamaño. */
+.placeholder {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  padding: 30%;
+  box-sizing: border-box;
+  color: var(--chint-color-icon-brand);
+  opacity: var(--chint-opacity-placeholder);
+}
+
+.info { display: flex; flex-direction: column; gap: var(--chint-space-gap-md); }
+/* Pills: <chint-tag-feature> por slot. TODO: gap de 4 en el primitivo space/4 (sin semántico): se usa space/gap/xs (4). */
+.pills { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-xs); }
+.pills[hidden], .description[hidden] { display: none; }
+
+.texts { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); }
+.code { display: flex; align-items: center; gap: var(--chint-space-gap-sm); }
+.name {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  color: var(--chint-color-text-primary);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
+  font-weight: var(--chint-type-body-lg-weight-strong);
+}
+::slotted(:not([slot])) { margin: 0; font: inherit; color: inherit; }
+.description {
+  color: var(--chint-color-text-secondary);
+  font-size: var(--chint-type-label-lg-size);
+  line-height: var(--chint-type-label-lg-leading);
+  overflow-wrap: anywhere;
+}
+
+/* Copiar código: ícono icon/sm en color/icon/default; área táctil de 24 (icon/lg) sin cambiar el alto de la línea. */
+.copy {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--chint-icon-lg);
+  block-size: var(--chint-icon-lg);
+  margin: calc(var(--chint-space-padding-xs) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--chint-radius-xs);
+  background: none;
+  color: var(--chint-color-icon-default);
+  cursor: pointer;
+}
+.copy[hidden] { display: none; }
+.copy > .icon { grid-area: 1 / 1; }
+.copy .done { visibility: hidden; color: var(--chint-color-text-success); }
+.copy.copied .done { visibility: visible; }
+.copy.copied .icon:not(.done) { visibility: hidden; }
+.copy:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .copy:hover { color: var(--chint-color-icon-brand); }
+}
+
+.actions { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); margin-block-start: auto; }
+.actions chint-button { flex: 1 1 0; min-inline-size: 0; }
+.actions chint-button[hidden] { display: none; }
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Layout=Mobile · 1 column: misma card, imagen de alto fijo y botones md. */
+:host([layout="mobile-1-column" i]) ::slotted([slot="image"]),
+:host([layout="mobile-1-column" i]) .placeholder {
+  /* TODO: alto de 160 sin token; se usa 2 × size/thumbnail-lg (80). */
+  aspect-ratio: auto;
+  block-size: calc(var(--chint-size-thumbnail-lg) * 2);
+}
+:host([layout="mobile-1-column" i]) .placeholder { padding: var(--chint-space-padding-2xl); inline-size: auto; }
+
+/* Layout=Mobile · 2 columns: sin radio, solo bordes inferior y derecho (grilla de dos columnas), padding sm-md,
+   nombre role/body-strong, descripción role/label, botones apilados a todo el ancho. */
+:host([layout="mobile-2-columns" i]) {
+  gap: var(--chint-space-gap-md);
+  padding-inline: var(--chint-space-padding-sm-md);
+  border-width: 0 var(--chint-border-default) var(--chint-border-default) 0;
+  border-radius: var(--chint-radius-none);
+}
+:host([layout="mobile-2-columns" i]) .info { gap: var(--chint-space-gap-sm-md); }
+:host([layout="mobile-2-columns" i]) .code { align-items: flex-start; }
+:host([layout="mobile-2-columns" i]) .name {
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-type-body-weight-strong);
+}
+:host([layout="mobile-2-columns" i]) .description {
+  font-size: var(--chint-type-label-size);
+  line-height: var(--chint-type-label-leading);
+}
+/* TODO: imagen de 140 × 140 sin token (en Figma desborda el padding de 32 de la card de 195); se usa el ancho disponible. */
+:host([layout="mobile-2-columns" i]) .media { padding-inline: var(--chint-space-padding-none); }
+:host([layout="mobile-2-columns" i]) .actions { flex-direction: column; align-items: stretch; gap: var(--chint-space-gap-sm); }
+:host([layout="mobile-2-columns" i]) .actions chint-button { flex: none; }
