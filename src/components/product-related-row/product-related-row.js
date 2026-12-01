@@ -33,8 +33,15 @@ export class ChintProductRelatedRow extends ChintElement {
     detail.className = 'detail role-body-sm';
     const detailSlot = document.createElement('slot');
     detailSlot.name = 'detail';
+    // Línea del detalle: código + chips (slot "pills", tag/feature) que diferencian la fila dentro de su grupo.
+    // PROPUESTA 2026-12-01: todavía no está en Figma (pendiente de aprobación).
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const pills = document.createElement('slot');
+    pills.name = 'pills';
+    meta.append(detail, pills);
     detail.append(detailSlot);
-    texts.append(link, detail);
+    texts.append(link, meta);
 
     // Botón «Ver» (button Secondary lg con flecha): visual, el clic lo toma el link estirado.
     const button = (this._button = document.createElement('chint-button'));

@@ -9,11 +9,13 @@
  * Salida:
  *   demo/fixtures/accesorios-inferidos.json  ← lo que lee src/data/ en la demo
  *   docs/accesorios-revision.csv             ← para que el equipo revise cada vínculo
+ *   docs/accesorios-grupos.csv               ← propuesta de planilla: grupo y etiquetas de cada accesorio
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { skuToSlug } from '../src/data/slug.js';
+import { classifyAccessory, GROUPS } from './accesorios-grupos.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(root, 'demo/fixtures/source/chint-productos.csv');
@@ -199,17 +201,29 @@ const slugs = {};
 for (const p of products) (slugs[skuToSlug(p.sku)] ||= []).push(p.sku);
 const collisions = Object.entries(slugs).filter(([, skus]) => skus.length > 1);
 
+// ---------- Grupos y etiquetas (propuesta de planilla) ----------
+const bySkuRow = new Map(products.map((p) => [p.sku, p]));
+const groupsBySku = {};
+for (const sku of Object.keys(byAccessory).sort()) groupsBySku[sku] = classifyAccessory(bySkuRow.get(sku));
+const outside = Object.entries(groupsBySku).filter(([, g]) => !GROUPS.includes(g.group));
+
 // ---------- Salida ----------
 fs.writeFileSync(path.join(root, 'demo/fixtures/accesorios-inferidos.json'), JSON.stringify({
   _aviso: 'PROVISORIO. Accesorios inferidos de las descripciones con scripts/accesorios-inferidos.mjs. Solo para pruebas; se reemplaza por el campo real de la base.',
   generado: new Date().toISOString().slice(0, 10),
   accesoriosPorProducto: byProduct,
   productosPorAccesorio: byAccessory,
+  // PROVISORIO (scripts/accesorios-grupos.mjs): grupo y etiquetas de cada accesorio.
+  grupos: groupsBySku,
 }, null, 2) + '\n');
 
 const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
 fs.writeFileSync(path.join(root, 'docs/accesorios-revision.csv'),
   ['accesorio_sku,descripcion,regla,cantidad_destinos,destinos', ...revision.map((r) => r.map(esc).join(','))].join('\n') + '\n');
+
+fs.writeFileSync(path.join(root, 'docs/accesorios-grupos.csv'),
+  ['SKU,Descripcion,Grupo_accesorio,Etiquetas_accesorio,Compatible_con',
+    ...Object.entries(groupsBySku).map(([sku, g]) => [sku, bySkuRow.get(sku).desc, g.group, g.tags.join('; '), byAccessory[sku].join('; ')].map(esc).join(','))].join('\n') + '\n');
 
 const accFamilyRows = products.filter(isAccessoryFamily);
 const missing = accFamilyRows.filter((a) => !byAccessory[a.sku]);
@@ -217,5 +231,7 @@ console.log(`Accesorios con vínculos: ${Object.keys(byAccessory).length}`);
 console.log(`Productos con al menos un accesorio: ${Object.keys(byProduct).length}`);
 console.log(`Filas de familias de accesorios sin vínculo: ${missing.length}`);
 missing.forEach((a) => console.log(`  - ${a.sku} | ${a.desc}`));
+console.log(`Accesorios con grupo fuera de la lista: ${outside.length}`);
+outside.forEach(([sku, g]) => console.log(`  - ${sku} | ${g.group}`));
 console.log(`Colisiones de slug: ${collisions.length}`);
 collisions.forEach(([s, skus]) => console.log(`  - ${s}: ${skus.join(' / ')}`));

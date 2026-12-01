@@ -23,6 +23,7 @@ Figma: [product/related-row · 757:114](https://www.figma.com/design/nXF3np2alZS
 | Image (Photo · No photo) | slot `image` | `<img alt="">` | — | Sin imagen se dibuja placeholder/image (No photo). El `alt` va vacío: el nombre ya está en el link. |
 | Show button | `show-button` | booleano | **apagado** | En Figma viene activado. Botón «Ver» (button Secondary lg con flecha). Texto por slot `action-label` (por defecto «Ver»). En Mobile (≤ 767) se muestra la flecha en su lugar. |
 | Show arrow | `show-arrow` | booleano | apagado | Flecha `arrow-right` (icon/md) en `color/icon/default`: resultados de búsqueda. |
+| — (propuesta) | slot `pills` | `<chint-tag-feature>` | — | **PROPUESTA 2026-12-01, sin nodo en Figma.** Etiquetas que diferencian la fila dentro de su grupo (máximo 2), en la línea del código. Ver docs/decisiones.md. |
 | — | `href` | URL | — | Ficha del producto. Toda la fila es el link. |
 
 ## Comportamiento

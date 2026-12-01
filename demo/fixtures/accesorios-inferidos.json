@@ -1,6 +1,6 @@
 {
   "_aviso": "PROVISORIO. Accesorios inferidos de las descripciones con scripts/accesorios-inferidos.mjs. Solo para pruebas; se reemplaza por el campo real de la base.",
-  "generado": "2026-11-30",
+  "generado": "2026-12-01",
   "accesoriosPorProducto": {
     "NVF2G-S-3.7/TS4": [
       "ACL-0010-EISC-2",
@@ -6678,5 +6678,1476 @@
       "BAGB 450-50(25+25)",
       "BAGB 450-60(30+30)"
     ]
+  },
+  "grupos": {
+    "ACL-0010-EISC-2": {
+      "group": "Reactores",
+      "tags": []
+    },
+    "AL-M1 R": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla",
+        "Derecho"
+      ]
+    },
+    "AL-M2 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla",
+        "Izquierdo"
+      ]
+    },
+    "AL-M2 R": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla",
+        "Derecho"
+      ]
+    },
+    "AL-M3 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla",
+        "Izquierdo"
+      ]
+    },
+    "AL-M4 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla",
+        "Izquierdo"
+      ]
+    },
+    "AL-M5 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla",
+        "Izquierdo"
+      ]
+    },
+    "AL-M5 L LE": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla",
+        "Izquierdo"
+      ]
+    },
+    "AL-M5 R": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla",
+        "Derecho"
+      ]
+    },
+    "AL-M5 R LE": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla",
+        "Derecho"
+      ]
+    },
+    "AL-M7 R": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla",
+        "Derecho"
+      ]
+    },
+    "AL-X1": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla",
+        "Lateral"
+      ]
+    },
+    "AL-X3": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Lateral"
+      ]
+    },
+    "AL21-M8": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla"
+      ]
+    },
+    "AX-3C/11": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Lateral"
+      ]
+    },
+    "AX-3M/ 02": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal mini"
+      ]
+    },
+    "AX-3M/ 04": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal mini"
+      ]
+    },
+    "AX-3M/ 11": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal mini"
+      ]
+    },
+    "AX-3M/ 13": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal mini"
+      ]
+    },
+    "AX-3M/ 20": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal mini"
+      ]
+    },
+    "AX-3M/ 22": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal mini"
+      ]
+    },
+    "AX-3M/ 31": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal mini"
+      ]
+    },
+    "AX-3M/ 40": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal mini"
+      ]
+    },
+    "AX-3X/02": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal"
+      ]
+    },
+    "AX-3X/04": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal"
+      ]
+    },
+    "AX-3X/11": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal"
+      ]
+    },
+    "AX-3X/13": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal"
+      ]
+    },
+    "AX-3X/20": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal"
+      ]
+    },
+    "AX-3X/22": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal"
+      ]
+    },
+    "AX-3X/31": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal"
+      ]
+    },
+    "AX-3X/40": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal"
+      ]
+    },
+    "AX-M1 R": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Derecho"
+      ]
+    },
+    "AX-M2 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Izquierdo"
+      ]
+    },
+    "AX-M2 R": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Derecho"
+      ]
+    },
+    "AX-M3 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Izquierdo"
+      ]
+    },
+    "AX-M3 R": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Derecho"
+      ]
+    },
+    "AX-M5 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Izquierdo"
+      ]
+    },
+    "AX-M5 R": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Derecho"
+      ]
+    },
+    "AX-M6 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Izquierdo"
+      ]
+    },
+    "AX-M6 R": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Derecho"
+      ]
+    },
+    "AX-M7 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Izquierdo"
+      ]
+    },
+    "AX-X1": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Lateral"
+      ]
+    },
+    "AX-X3": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Falla",
+        "Lateral"
+      ]
+    },
+    "AX/AL-M1 R": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición + falla",
+        "Derecho"
+      ]
+    },
+    "AX/AL-M2 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición + falla",
+        "Izquierdo"
+      ]
+    },
+    "AX/AL-M2 R": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición + falla",
+        "Derecho"
+      ]
+    },
+    "AX/AL-M3 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición + falla",
+        "Izquierdo"
+      ]
+    },
+    "AX/AL-M4 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición + falla",
+        "Izquierdo"
+      ]
+    },
+    "AX/AL-M5 L": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición + falla",
+        "Izquierdo"
+      ]
+    },
+    "AX/AL-M5 L LE": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición + falla",
+        "Izquierdo"
+      ]
+    },
+    "AX/AL-M5 R": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición + falla",
+        "Derecho"
+      ]
+    },
+    "AX21-M8": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición"
+      ]
+    },
+    "DD20-A1 3": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "EK1-E": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "EK1-E-50": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "EK2-E": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "EK3-E": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "EK3-E-50": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "EK4-E": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "EK4-E-50": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "ERH-M1": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "ERH-M1 LE": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "ERH-M2": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "ERH-M2 LE": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "ERH-M3": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "ERH-M3 LE": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "ERH-M4": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "ERH-M4 LE": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "ERH-M5": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "ERH-M6": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "ERH-M7": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "ERH02-S2": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "ERH08-S2": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "EXT.CAB NJR2(2M)": {
+      "group": "Cables y displays",
+      "tags": []
+    },
+    "EXT.CAB NVF2G(2M)": {
+      "group": "Cables y displays",
+      "tags": []
+    },
+    "Ex9LE RCD Blocks": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "F5-D2": {
+      "group": "Temporizadores",
+      "tags": [
+        "Retardo a la desconexión"
+      ]
+    },
+    "F5-T2": {
+      "group": "Temporizadores",
+      "tags": [
+        "Retardo a la conexión"
+      ]
+    },
+    "FCP 23-M8-3P": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tripolar"
+      ]
+    },
+    "FCP-M1 3P": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tripolar"
+      ]
+    },
+    "FCP-M2 3": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tripolar"
+      ]
+    },
+    "FCP-M2 4": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tetrapolar"
+      ]
+    },
+    "FCP-M3 3": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tripolar"
+      ]
+    },
+    "FCP-M3 4": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tetrapolar"
+      ]
+    },
+    "FCP-M4 3": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tripolar"
+      ]
+    },
+    "FCP-M4 4": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tetrapolar"
+      ]
+    },
+    "FCP-M5 3": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tripolar"
+      ]
+    },
+    "FCP-M5 4": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tetrapolar"
+      ]
+    },
+    "FCP-M6/(M5 LE) 3": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tripolar"
+      ]
+    },
+    "FCP-M6/(M5 LE) 4": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tetrapolar"
+      ]
+    },
+    "FCP-M7(1250) 3": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tripolar"
+      ]
+    },
+    "FCP-M7(1250) 4": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tetrapolar"
+      ]
+    },
+    "FCP-M7(1600) 3": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tripolar"
+      ]
+    },
+    "FCP-M7(1600) 4": {
+      "group": "Terminales prolongados",
+      "tags": [
+        "Tetrapolar"
+      ]
+    },
+    "LMI-12": {
+      "group": "Conmutación",
+      "tags": []
+    },
+    "LMI-XB": {
+      "group": "Conmutación",
+      "tags": []
+    },
+    "MD-M1 A2 AC400V": {
+      "group": "Mandos motorizados",
+      "tags": [
+        "400 VCA"
+      ]
+    },
+    "MD-M1 D3/A1 230V": {
+      "group": "Mandos motorizados",
+      "tags": [
+        "220 VCA / 230 VCC"
+      ]
+    },
+    "MD-M2 D3/A1 H AC230V": {
+      "group": "Mandos motorizados",
+      "tags": [
+        "220 VCA / 230 VCC"
+      ]
+    },
+    "MD-M2 D3/A1 S AC230V": {
+      "group": "Mandos motorizados",
+      "tags": [
+        "220 VCA / 230 VCC"
+      ]
+    },
+    "MD-M3 D3/A1 AC230V": {
+      "group": "Mandos motorizados",
+      "tags": [
+        "220 VCA / 230 VCC"
+      ]
+    },
+    "MD-M4 A1 AC230V": {
+      "group": "Mandos motorizados",
+      "tags": [
+        "220 VCA / 230 VCC"
+      ]
+    },
+    "MD-M5 D3/A1 AC230V": {
+      "group": "Mandos motorizados",
+      "tags": [
+        "220 VCA / 230 VCC"
+      ]
+    },
+    "MD-M6 D3/A1 AC230V": {
+      "group": "Mandos motorizados",
+      "tags": [
+        "220 VCA / 230 VCC"
+      ]
+    },
+    "MD-M7 D3/A1 AC230V": {
+      "group": "Mandos motorizados",
+      "tags": [
+        "220 VCA / 230 VCC"
+      ]
+    },
+    "MIT-M1 3P": {
+      "group": "Enclavamientos mecánicos",
+      "tags": [
+        "Tripolar"
+      ]
+    },
+    "MIT-M1 4P": {
+      "group": "Enclavamientos mecánicos",
+      "tags": [
+        "Tetrapolar"
+      ]
+    },
+    "MIT-M2 3P": {
+      "group": "Enclavamientos mecánicos",
+      "tags": [
+        "Tripolar"
+      ]
+    },
+    "MIT-M3 3P": {
+      "group": "Enclavamientos mecánicos",
+      "tags": [
+        "Tripolar"
+      ]
+    },
+    "MIT-M3 4P": {
+      "group": "Enclavamientos mecánicos",
+      "tags": [
+        "Tetrapolar"
+      ]
+    },
+    "NF2 BY": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "NF2 RY": {
+      "group": "Manijas y mandos a puerta",
+      "tags": []
+    },
+    "NF2-125PD": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Neutro anticipado",
+        "Riel DIN"
+      ]
+    },
+    "NF2-125PDR": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Neutro anticipado",
+        "Frente de tablero"
+      ]
+    },
+    "NF2-125PE": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Barra de tierra",
+        "Riel DIN"
+      ]
+    },
+    "NF2-125PER": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Barra de tierra",
+        "Frente de tablero"
+      ]
+    },
+    "NF2-125PN": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Barra de neutro",
+        "Riel DIN"
+      ]
+    },
+    "NF2-125PNR": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Barra de neutro",
+        "Frente de tablero"
+      ]
+    },
+    "NF2-125PS": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Polo neutro",
+        "Riel DIN"
+      ]
+    },
+    "NF2-125PSR": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Polo neutro",
+        "Frente de tablero"
+      ]
+    },
+    "NF2-40PD": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Neutro anticipado",
+        "Riel DIN"
+      ]
+    },
+    "NF2-40PDR": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Neutro anticipado",
+        "Frente de tablero"
+      ]
+    },
+    "NF2-40PE": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Barra de tierra",
+        "Riel DIN"
+      ]
+    },
+    "NF2-40PER": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Barra de tierra",
+        "Frente de tablero"
+      ]
+    },
+    "NF2-40PN": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Barra de neutro",
+        "Riel DIN"
+      ]
+    },
+    "NF2-40PNR": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Barra de neutro",
+        "Frente de tablero"
+      ]
+    },
+    "NF2-40PSR": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Polo neutro",
+        "Frente de tablero"
+      ]
+    },
+    "NF2-80PD": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Neutro anticipado",
+        "Riel DIN"
+      ]
+    },
+    "NF2-80PDR": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Neutro anticipado",
+        "Frente de tablero"
+      ]
+    },
+    "NF2-80PE": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Barra de tierra",
+        "Riel DIN"
+      ]
+    },
+    "NF2-80PER": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Barra de tierra",
+        "Frente de tablero"
+      ]
+    },
+    "NF2-80PN": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Barra de neutro",
+        "Riel DIN"
+      ]
+    },
+    "NF2-80PNR": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Barra de neutro",
+        "Frente de tablero"
+      ]
+    },
+    "NF2-80PS": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Polo neutro",
+        "Riel DIN"
+      ]
+    },
+    "NF2-80PSR": {
+      "group": "Polos y barras de neutro y tierra",
+      "tags": [
+        "Polo neutro",
+        "Frente de tablero"
+      ]
+    },
+    "NF2-P1": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Riel DIN"
+      ]
+    },
+    "NF2-P2": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Riel DIN"
+      ]
+    },
+    "NS2-AE11": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal"
+      ]
+    },
+    "NS2-AE20": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Frontal"
+      ]
+    },
+    "NS2-FA0110": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Lateral"
+      ]
+    },
+    "NS2-FA1010": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Lateral"
+      ]
+    },
+    "NS2-SH220": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "220-240 VCA"
+      ]
+    },
+    "NS2-UV220": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "220-240 VCA"
+      ]
+    },
+    "NS2-UV380": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "380-400 VCA"
+      ]
+    },
+    "NXA16 BUTTON PLATE": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "NXA16-ASUVT-230VAC": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión autoalimentado",
+        "230 VCA"
+      ]
+    },
+    "NXA16-ASUVT-400VAC": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión autoalimentado",
+        "400 VCA"
+      ]
+    },
+    "NXA16-CC-230VAC": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Cierre remoto",
+        "230 VCA"
+      ]
+    },
+    "NXA16-ST-230VAC": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "230 VCA"
+      ]
+    },
+    "NXA20-63 ON/OFF BUTTON COVER": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "NXA20-63-ASUVT AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión autoalimentado",
+        "230 VCA"
+      ]
+    },
+    "NXA20-63-ASUVT AC380V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión autoalimentado",
+        "380 VCA"
+      ]
+    },
+    "NXA20/40-UVT-230VAC": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "230 VCA"
+      ]
+    },
+    "NXA20/40-UVT-400VAC": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "400 VCA"
+      ]
+    },
+    "NXA20/40-UVTD-230VAC": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión con retardo",
+        "230 VCA"
+      ]
+    },
+    "NXA20/40-UVTD-400VAC": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión con retardo",
+        "400 VCA"
+      ]
+    },
+    "NXA20/63 BUTTON PLATE": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "NXC-06-22 COIL 110V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "110 V"
+      ]
+    },
+    "NXC-06-22 COIL 220V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "220 V"
+      ]
+    },
+    "NXC-06-22 COIL 24V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "24 V"
+      ]
+    },
+    "NXC-06-22 COIL 380V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "380 V"
+      ]
+    },
+    "NXC-09-38 Mechanical interlock": {
+      "group": "Enclavamientos mecánicos",
+      "tags": []
+    },
+    "NXC-120-225 COIL 110V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "110 V"
+      ]
+    },
+    "NXC-120-225 COIL 220V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "220 V"
+      ]
+    },
+    "NXC-120-225 COIL 380V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "380 V"
+      ]
+    },
+    "NXC-25-38 COIL 110V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "110 V"
+      ]
+    },
+    "NXC-25-38 COIL 220V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "220 V"
+      ]
+    },
+    "NXC-25-38 COIL 24V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "24 V"
+      ]
+    },
+    "NXC-25-38 COIL 380V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "380 V"
+      ]
+    },
+    "NXC-265-400 Coil AC/DC 220V-240V": {
+      "group": "Bobinas",
+      "tags": [
+        "220-240 VCA/CC"
+      ]
+    },
+    "NXC-40-65 COIL 110V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "110 V"
+      ]
+    },
+    "NXC-40-65 COIL 220V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "220 V"
+      ]
+    },
+    "NXC-40-65 COIL 24V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "24 V"
+      ]
+    },
+    "NXC-40-65 COIL 380V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "380 V"
+      ]
+    },
+    "NXC-40-65 Mechanical interlock": {
+      "group": "Enclavamientos mecánicos",
+      "tags": []
+    },
+    "NXC-500-630 Coil 220V-240V AC/DC": {
+      "group": "Bobinas",
+      "tags": [
+        "220-240 VCA/CC"
+      ]
+    },
+    "NXC-75-100 COIL 110V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "110 V"
+      ]
+    },
+    "NXC-75-100 COIL 220V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "220 V"
+      ]
+    },
+    "NXC-75-100 COIL 24V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "24 V"
+      ]
+    },
+    "NXC-75-100 COIL 380V 50Hz": {
+      "group": "Bobinas",
+      "tags": [
+        "380 V"
+      ]
+    },
+    "NXC-75-100 Mechanical interlock": {
+      "group": "Enclavamientos mecánicos",
+      "tags": []
+    },
+    "OUVT-X1": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Sobre y baja tensión",
+        "230 VCA"
+      ]
+    },
+    "OUVT-X3": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Sobre y baja tensión",
+        "230 VCA"
+      ]
+    },
+    "SHT-M1 A1 L AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "230 VCA",
+        "Izquierdo"
+      ]
+    },
+    "SHT-M1 A2 L AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "400 VCA",
+        "Izquierdo"
+      ]
+    },
+    "SHT-M1 D1 L DC24V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "24 VCC",
+        "Izquierdo"
+      ]
+    },
+    "SHT-M2 A1 L AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "230 VCA",
+        "Izquierdo"
+      ]
+    },
+    "SHT-M2 A1 R AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "230 VCA",
+        "Derecho"
+      ]
+    },
+    "SHT-M2 A2 L AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "400 VCA",
+        "Izquierdo"
+      ]
+    },
+    "SHT-M2 A2 R AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "400 VCA",
+        "Derecho"
+      ]
+    },
+    "SHT-M2 D1 L DC24V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "24 VCC",
+        "Izquierdo"
+      ]
+    },
+    "SHT-M2 D1 R DC24V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "24 VCC",
+        "Derecho"
+      ]
+    },
+    "SHT-M3 A1 L AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "230 VCA",
+        "Izquierdo"
+      ]
+    },
+    "SHT-M3 A1 R AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "230 VCA",
+        "Derecho"
+      ]
+    },
+    "SHT-M3 A2 L AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "400 VCA",
+        "Izquierdo"
+      ]
+    },
+    "SHT-M3 A2 R AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "400 VCA",
+        "Derecho"
+      ]
+    },
+    "SHT-M3 D1 R DC24V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "24 VCC",
+        "Derecho"
+      ]
+    },
+    "SHT-M4 A1 R AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "230 VCA",
+        "Derecho"
+      ]
+    },
+    "SHT-M4 D1 R DC24V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "24 VCC",
+        "Derecho"
+      ]
+    },
+    "SHT-M5 A1 R AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "230 VCA",
+        "Derecho"
+      ]
+    },
+    "SHT-M5 A2 R AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "400 VCA",
+        "Derecho"
+      ]
+    },
+    "SHT-M5 D1 R DC24V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "24 VCC",
+        "Derecho"
+      ]
+    },
+    "SHT-M6 A1 R AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "230 VCA",
+        "Derecho"
+      ]
+    },
+    "SHT-M6 A2 R AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "400 VCA",
+        "Derecho"
+      ]
+    },
+    "SHT-M6 D1 R DC24V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "24 VCC",
+        "Derecho"
+      ]
+    },
+    "SHT-M7 A1 L AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "220 VCA",
+        "Izquierdo"
+      ]
+    },
+    "SHT-M7 A2 L AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "400 VCA",
+        "Izquierdo"
+      ]
+    },
+    "SHT-M7 D1 L DC24V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "24 VCC",
+        "Izquierdo"
+      ]
+    },
+    "SHT-X1 AC230V/400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "230-400 VCA"
+      ]
+    },
+    "SHT-X1 AC24V/48V,DC24V/48V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "24-48 VCA/CC"
+      ]
+    },
+    "SHT-X3 AC230V/400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "230-400 VCA"
+      ]
+    },
+    "SHT-X3 AC24V/48V,DC24V/48V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Disparo remoto",
+        "24-48 VCA/CC"
+      ]
+    },
+    "SR2-C 100V-250V AC/DC": {
+      "group": "Supresores de transitorios",
+      "tags": []
+    },
+    "UVT-M1 A1 L AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "230 VCA",
+        "Izquierdo"
+      ]
+    },
+    "UVT-M1 A2 L AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "400 VCA",
+        "Izquierdo"
+      ]
+    },
+    "UVT-M2 A1 L AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "230 VCA",
+        "Izquierdo"
+      ]
+    },
+    "UVT-M2 A2 L AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "400 VCA",
+        "Izquierdo"
+      ]
+    },
+    "UVT-M3 A1 R AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "230 VCA",
+        "Derecho"
+      ]
+    },
+    "UVT-M3 A2 R AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "400 VCA",
+        "Derecho"
+      ]
+    },
+    "UVT-M4 A1 R AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "230 VCA",
+        "Derecho"
+      ]
+    },
+    "UVT-M4 A2 R AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "400 VCA",
+        "Derecho"
+      ]
+    },
+    "UVT-M5 A1 L AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "230 VCA",
+        "Izquierdo"
+      ]
+    },
+    "UVT-M5 A2 L AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "400 VCA",
+        "Izquierdo"
+      ]
+    },
+    "UVT-M6 A1 L AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "230 VCA",
+        "Izquierdo"
+      ]
+    },
+    "UVT-M6 A2 L AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "400 VCA",
+        "Izquierdo"
+      ]
+    },
+    "UVT-M7 A1 L AC230V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "230 VCA",
+        "Izquierdo"
+      ]
+    },
+    "UVT-M7 A2 L AC400V": {
+      "group": "Relés de disparo",
+      "tags": [
+        "Mínima tensión",
+        "400 VCA",
+        "Izquierdo"
+      ]
+    },
+    "VBP16-A1": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "VBP20-A1": {
+      "group": "Bloqueos y cubiertas",
+      "tags": []
+    },
+    "WPB-1 water-p(BLK-GRAY)": {
+      "group": "Cajas",
+      "tags": []
+    },
+    "WPB-1 water-p(RED-YEL)": {
+      "group": "Cajas",
+      "tags": []
+    },
+    "XF9": {
+      "group": "Contactos auxiliares",
+      "tags": [
+        "Posición",
+        "Lateral"
+      ]
+    },
+    "ZT-830GB": {
+      "group": "Controladores",
+      "tags": []
+    }
   }
 }

@@ -304,3 +304,16 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **product/spec-group acordeón:** chevron en el encabezado (como product/group-header); abierto por defecto en la ficha. El título sigue siendo el `h2` de la página y el disparador es el chevron (`<button aria-expanded>`); un clic en todo el encabezado también abre y cierra. En Figma el componente muestra el estado abierto y la descripción explica el cerrado.
 - **Tooltips de especificaciones (BORRADOR PROVISORIO):** la base no tiene la explicación de cada característica. Claude redactó un texto corto por característica en `src/data/ayudas-especificaciones.js` para que el equipo lo revise; se borra cuando exista el campo. Sin texto, la fila no muestra el ícono.
 - **Tokens `color/bg/table-header` y `color/bg/container`:** fondos más claros que `bg/subtle` para el encabezado de product/spec-group y product/table-header (`neutral/25` #f9f9f9) y para la caja de product/related-group (`neutral/10` #fdfdfd). Primitivos y semánticos nuevos creados en Figma, exportados y enlazados en los componentes. Las bandas de sección siguen en `bg/subtle`.
+
+## 2026-12-01 · PROPUESTA (pendiente de aprobación): grupos y etiquetas de accesorios y compatibilidad
+
+- **Problema:** los grupos salían de `Sub_Familia`, que en accesorios es casi una por SKU y a veces no corresponde (por ejemplo «Termomagnéticas 63A» mezcla contactos, relés y bloqueos). Un NXM-125 tenía 14 grupos de una fila.
+- **Planilla maestra (→ Typesense), hoja Productos, una fila por SKU. Columnas nuevas:**
+  - `Serie` (todos los productos): familia técnica a la que se vinculan los accesorios, por ejemplo `NXM-125`, `NXC-09-38`.
+  - `Grupo_accesorio` (solo accesorios): lista cerrada de 16 valores (`scripts/accesorios-grupos.mjs` · `GROUPS`).
+  - `Etiquetas_accesorio` (solo accesorios): de 1 a 3 valores cortos separados por `;`, en orden de prioridad: función, montaje, tensión, polos, lado.
+  - `Compatible_con` (solo accesorios): series separadas por `;` (no SKU: una serie cubre todas sus corrientes y tensiones).
+- **Typesense:** `serie: string`, `accesorio_grupo: string (facet)`, `accesorio_etiquetas: string[]`, `compatible_con: string[]`. Accesorios de un producto: `filter_by: compatible_con:=[<serie>]` + `group_by: accesorio_grupo`. Compatibilidad de un accesorio: `filter_by: serie:=[<compatible_con>]` + `group_by: familia`.
+- **Ficha:** accesorios agrupados por `Grupo_accesorio`; compatibilidad por `Familia`, con la subfamilia como etiqueta. Cada fila muestra solo las etiquetas que la diferencian dentro de su grupo (las que comparten todas las filas se ocultan), **máximo 2**, como tag/feature en la línea del código (slot `pills` de product/related-row, todavía sin nodo en Figma).
+- **Provisorio en la demo:** `scripts/accesorios-grupos.mjs` infiere grupo y etiquetas de la descripción; la salida va a `accesorios-inferidos.json` (`grupos`) y a `docs/accesorios-grupos.csv` (lista para pegar en la planilla y corregir). `Serie` y `Compatible_con` por serie todavía no se infieren (hoy `Compatible_con` lista SKU).
+- **Resultado:** grupos de accesorios por producto, promedio de 3,9 a 2,9 (máximo de 14 a 6); de compatibilidad, de 3,0 a 1,3 (máximo de 10 a 2).
