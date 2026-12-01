@@ -365,3 +365,14 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **`space/gap/2xl` Mobile 40 → 32**, igual que `space/padding/2xl`: con el mismo nombre, gap y padding valen lo mismo en todos los modos.
 - **Sin cambios:** el footer (padding `4xl` 80, columnas `gap/5xl` 96) mantiene el espaciado de su componente en Figma.
 - **06 Ficha (Figma):** el panel de cada pestaña de las 20 pantallas finales (sección `513:2429`) pasó de 60/60, 48/72 o 40/64 a 48 (1440, 1920 y 2560), 32 (Tablet) y 24 (Mobile). Los cuatro frames sueltos fuera de la sección son una versión anterior sin componentes y no se tocaron.
+
+## 2026-12-01 · Buscador del navbar y tokens de sus componentes (pedido del equipo)
+
+- El buscador es el del flujo **Buscador general** (03 Buscador y resultados, ): la lupa del navbar abre un panel debajo de la barra en todas las medidas. Las pantallas Desktop de 04 Productos que mostraban la search/bar dentro de la barra pasaron a la instancia de  (lupa).
+- search/bar: manda lo construido (variantes). La descripción de Figma se actualizó: sin botón Buscar, texto escrito en peso strong y limpiar con button/icon Tertiary sm.
+- Panel:  (como los demás paneles que se abren encima). Paddings y gaps enlazados en Figma:  arriba,  abajo,  a los lados (también en Mobile), gaps ,  y .
+- Sin resultados (estado 4 nuevo en el flujo): «No encontramos productos para “…”. Probá con otro código o modelo.», sin enlace a resultados.
+- Sin «búsquedas frecuentes» en el estado 1 hasta que haya datos que las alimenten.
+- Tokens nuevos  (40) y  (32) para la miniatura de search/suggestion; el placeholder pasa a  ·  y las barras del esqueleto a alturas de .
+- pagination/item lleva el estilo ; el gap de pagination, .
+- Ranking provisorio de sugerencias (): código que empieza igual, código que lo contiene, familia que empieza igual, descripción que empieza igual. Lo reemplaza Typesense.

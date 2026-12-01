@@ -7,6 +7,5 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  /* TODO (diseño): en Figma el gap está enlazado al primitivo space/8; se usa el semántico space/gap/sm (8). */
   gap: var(--chint-space-gap-sm);
 }

@@ -113,7 +113,7 @@
 
 ## search/bar
 
-> Barra de búsqueda. Layout=Horizontal para desktop (con botón Buscar). Layout=Compact para mobile: sin botón (se envía con la tecla Buscar del teclado: type="search" + enterkeyhint="search"), texto escrito en peso regular y botón de limpiar neutro (button/icon Tertiary, lg) con área táctil amplia. En mobile usar el placeholder corto “Código o modelo”.
+> Barra de búsqueda. Layout=Horizontal para desktop y tablet; Layout=Compact para mobile. Se envía con Enter o la tecla Buscar del teclado (type="search" + enterkeyhint="search"); no lleva botón Buscar. Con texto, el escrito va en peso strong y aparece el botón de limpiar (button/icon Tertiary sm). En mobile usar el placeholder corto “Código o modelo”. Se usa en el panel de búsqueda del navbar (flujo Buscador general, 406:1261).
 
 - Props: Layout (Horizontal · Compact), Placeholder, Value, Show scope, Scope, State (Empty · Focus · Filled · Typing). En código State sale del valor y del foco; Show scope y Scope no se construyeron.
 - Flujo de uso: Buscador general (406:1261, página 03 Buscador y resultados): la lupa del navbar abre un panel con la barra, sugerencias en vivo (search/suggestion), esqueleto de carga y «Ver todos los resultados».
@@ -128,7 +128,7 @@
 
 > Enlace al pie de las sugerencias que lleva a la página de resultados con el término buscado. También se activa con Enter cuando no hay ninguna sugerencia resaltada.
 
-- Descripción de las variantes (el set no tiene descripción). Props: Label, State (Default · Hover).
+- Props: Label, State (Default · Hover).
 
 ## search/results
 

@@ -2,7 +2,7 @@
 
 Figma: [search/bar · 812:3133](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=812-3133) · Ficha: [doc/search-bar](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1527-6567) (página 00 Documentación) · Flujo: [Buscador general · 406:1261](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=406-1261) (página 03 Buscador y resultados)
 
-> Barra de búsqueda. Layout=Horizontal para desktop (con botón Buscar). Layout=Compact para mobile: sin botón (se envía con la tecla Buscar del teclado: type="search" + enterkeyhint="search"), texto escrito en peso regular y botón de limpiar neutro (button/icon Tertiary, lg) con área táctil amplia. En mobile usar el placeholder corto “Código o modelo”.
+> Barra de búsqueda. Layout=Horizontal para desktop y tablet; Layout=Compact para mobile. Se envía con Enter o la tecla Buscar del teclado (type="search" + enterkeyhint="search"); no lleva botón Buscar. Con texto, el escrito va en peso strong y aparece el botón de limpiar (button/icon Tertiary sm). En mobile usar el placeholder corto “Código o modelo”. Se usa en el panel de búsqueda del navbar (flujo Buscador general, 406:1261).
 > — descripción del componente en Figma
 
 ```html
@@ -51,7 +51,5 @@ Las teclas (↑ ↓ Esc) burbujean desde la barra: el panel de sugerencias del f
 
 ## Pendientes (TODO)
 
-- La descripción y las variantes no coinciden: la descripción pide un botón Buscar en Horizontal (las variantes no lo tienen), texto escrito en peso regular en Compact (las variantes lo tienen en Bold) y el botón de limpiar en lg (las variantes usan sm). Se construyó como las variantes.
 - Show scope / Scope (selector «Todos los documentos ▾»): no se construye hasta que se definan sus opciones y comportamiento.
-- El grosor de los bordes no está enlazado a variables en Figma (1 y 2 px): se usan `border/default` y `border/strong`.
 - Texto del botón de limpiar («Limpiar», de la descripción) y del campo («Buscar»): no hay texto de accesibilidad en Figma.

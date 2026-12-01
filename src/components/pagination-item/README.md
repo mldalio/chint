@@ -35,6 +35,5 @@ Figma: [pagination/item · 1119:3502](https://www.figma.com/design/nXF3np2alZS19
 
 ## Pendientes (TODO)
 
-- El texto no tiene estilo `role/*` aplicado (variables de `type/body` con peso strong): se usa `role/body-strong`.
 - Focus: la descripción pide borde de 2 px; se usa el anillo estándar (AGENTS.md).
 - Page sin `aria-label` («Página 2»): no hay texto en Figma.
