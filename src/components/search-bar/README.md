@@ -1,6 +1,6 @@
 # chint-search-bar
 
-Figma: [search/bar · 812:3133](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=812-3133) · Flujo: [Buscador general · 406:1261](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=406-1261) (página 03 Buscador y resultados)
+Figma: [search/bar · 812:3133](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=812-3133) · Ficha: [doc/search-bar](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1527-6567) (página 00 Documentación) · Flujo: [Buscador general · 406:1261](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=406-1261) (página 03 Buscador y resultados)
 
 > Barra de búsqueda. Layout=Horizontal para desktop (con botón Buscar). Layout=Compact para mobile: sin botón (se envía con la tecla Buscar del teclado: type="search" + enterkeyhint="search"), texto escrito en peso regular y botón de limpiar neutro (button/icon Tertiary, lg) con área táctil amplia. En mobile usar el placeholder corto “Código o modelo”.
 > — descripción del componente en Figma
