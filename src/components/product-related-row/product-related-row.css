@@ -37,8 +37,8 @@
 .texts { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
 .title { color: var(--chint-color-text-primary); text-decoration: none; }
 .detail { color: var(--chint-color-text-tertiary); }
-/* Código + chips en una línea (gap space/gap/sm); si no entran, los chips bajan. PROPUESTA 2026-12-01, sin nodo en Figma. */
-.meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-xs) var(--chint-space-gap-sm); }
+/* Nombre + chips en una línea (gap space/gap/sm); si no entran, los chips bajan. */
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-xs) var(--chint-space-gap-sm); }
 
 /* Toda la fila es el link: el área del <a> se estira sobre el host. */
 .title[href]::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }

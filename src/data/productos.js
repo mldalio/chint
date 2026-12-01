@@ -93,6 +93,29 @@ function groupRows(list, groupOf) {
   }).sort((a, b) => b.items.length - a.items.length);
 }
 
+/** Prefijo común de los SKU de una serie, sin separadores al final («NXC-09 110V» + «NXC-09 220V» → «NXC-09»). */
+function commonCode(skus) {
+  let prefix = skus[0];
+  for (const s of skus) while (!s.startsWith(prefix)) prefix = prefix.slice(0, -1);
+  return prefix.replace(/[\s\-/(]+$/, '') || null;
+}
+
+/**
+ * Junta productos de la misma serie (grupo de variantes) en una fila: title = subfamilia (nombre de la serie),
+ * code = código común, variants = cantidad de SKU. Los productos sin grupo quedan como una fila de un SKU.
+ */
+function toSeries(list) {
+  const rows = new Map();
+  for (const p of list) {
+    const k = p.variantGroup ?? `sku:${p.sku}`;
+    if (!rows.has(k)) rows.set(k, { ...card(p), family: p.family, tags: [], skus: [] });
+    rows.get(k).skus.push(p.sku);
+  }
+  return [...rows.values()].map((r) => (r.skus.length > 1
+    ? { ...r, title: r.subfamily ?? null, code: commonCode(r.skus), variants: r.skus.length }
+    : r));
+}
+
 // pills: chips de la card (PROVISORIO, decisión 2026-12-01): valores de los filtros de la subfamilia, hasta 4.
 const card = (p) => ({ sku: p.sku, slug: p.slug, description: p.description, image: p.image, subfamily: p.subfamily, pills: p.pills ?? [] });
 
@@ -110,6 +133,12 @@ export async function getProductPage(slug) {
 
   const accessories = (acc?.accesoriosPorProducto?.[p.sku] ?? []).map((s) => bySku.get(s)).filter(Boolean);
   const compatible = (acc?.productosPorAccesorio?.[p.sku] ?? []).map((s) => bySku.get(s)).filter(Boolean);
+
+  // Compatibilidad por serie (PROPUESTA 2026-12-01): una fila por grupo de variantes (la serie), no una por SKU.
+  // La fila lleva a la ficha de la primera variante compatible; ahí el selector de variantes elige el resto.
+  const compatibleSeries = toSeries(compatible);
+  const compatibleGroups = groupRows(compatibleSeries, (r) => (r.family ? familyName(r.family) : r.subfamily))
+    .map((g) => ({ ...g, items: g.items.sort((a, b) => (a.title ?? a.sku).localeCompare(b.title ?? b.sku, 'es', { numeric: true })) }));
 
   // PROVISORIO: la base no tiene «productos relacionados». Se muestran otros productos de la misma Familia
   // (sin las variantes del mismo producto), hasta 10.
@@ -135,10 +164,8 @@ export async function getProductPage(slug) {
       accessories.map((a) => ({ ...card(a), group: acc?.grupos?.[a.sku]?.group ?? a.subfamily, tags: acc?.grupos?.[a.sku]?.tags ?? [] })),
       (r) => r.group),
     accessoriesCount: accessories.length,
-    compatible: groupRows(
-      compatible.map((c) => ({ ...card(c), family: c.family, tags: c.subfamily ? [c.subfamily] : [] })),
-      (r) => (r.family ? familyName(r.family) : r.subfamily)),
-    compatibleCount: compatible.length,
+    compatible: compatibleGroups,
+    compatibleCount: compatibleSeries.length,
     // TODO (datos): la base solo tiene un archivo por producto (URL_Datasheet); faltan tipos, peso e idioma.
     documents: p.datasheet ? [{ title: 'Ficha técnica', format: 'pdf', href: p.datasheet }] : [],
     related: related.map(card),
