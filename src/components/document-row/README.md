@@ -30,7 +30,7 @@ Figma: [document/row · 1315:23949](https://www.figma.com/design/nXF3np2alZS19qd
 
 ## Tokens
 
-- Fila: padding `space/padding/sm-md` y `space/padding/md`, gap `space/gap/md` (Stacked: `space/gap/sm-md`), divisor `border/default` en `color/border/subtle`.
+- Fila (desde 2026-12-01, la misma card que product/related-row): `color/bg/page`, borde `border/default` en `color/border/subtle`, `radius/sm`, `elevation/card`, padding `space/padding/sm-md`, gap `space/gap/md` (Stacked: `space/gap/sm-md`). En la ficha, las filas se separan con `space/gap/sm`.
 - Miniatura `size/thumbnail` en `color/bg/subtle`, `radius/xs`; ícono de archivo en `color/icon/brand` (Pdf: llena la miniatura con padding `space/padding/sm`; Other: `icon/lg`).
 - Title `role/body-lg-strong` en `color/text/primary`; Meta `role/body-sm` en `color/text/tertiary`.
 

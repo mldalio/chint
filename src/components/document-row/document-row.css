@@ -1,11 +1,14 @@
 /* <chint-document-row> · Figma: document/row (1315:23949). Solo tokens semánticos. */
-/* Layout=Inline (Desktop y Tablet). */
+/* Layout=Inline (Desktop y Tablet). Misma card que product/related-row (desde 2026-12-01). */
 :host {
   display: flex;
   align-items: center;
   gap: var(--chint-space-gap-md);
-  padding: var(--chint-space-padding-sm-md) var(--chint-space-padding-md) var(--chint-space-padding-sm-md) var(--chint-space-padding-sm-md);
-  border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  padding: var(--chint-space-padding-sm-md);
+  background: var(--chint-color-bg-page);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-sm);
+  box-shadow: var(--chint-elevation-card);
 }
 [hidden] { display: none !important; }
 

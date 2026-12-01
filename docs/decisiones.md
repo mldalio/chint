@@ -319,3 +319,8 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **Nombres:** las filas usan `Descripcion` del CSV (no hay nombre comercial en la base), las de serie la `Sub_Familia`; los títulos de Compatibilidad, el nombre visible de la familia (`nombres-familias.json`) o, si falta, el código de la base (por ejemplo «CONTACTORES»).
 - **Provisorio en la demo:** `scripts/accesorios-grupos.mjs` infiere grupo y etiquetas de la descripción; la salida va a `accesorios-inferidos.json` (`grupos`) y a `docs/accesorios-grupos.csv` (lista para pegar en la planilla y corregir). `Serie` y `Compatible_con` por serie todavía no se infieren (hoy `Compatible_con` lista SKU).
 - **Resultado:** grupos de accesorios por producto, promedio de 3,9 a 2,9 (máximo de 14 a 6); de compatibilidad, de 3,0 a 1,3 (máximo de 10 a 2).
+
+## 2026-12-01 · Documentos y encabezados de la ficha (pedido del equipo)
+
+- **document/row:** pasa a la misma card que product/related-row (`color/bg/page`, borde `color/border/subtle`, `radius/sm`, `elevation/card`, padding `space/padding/sm-md`) en lugar de la fila con divisor inferior. Mantiene su acción «Descargar». En la ficha, las filas se separan con `space/gap/sm`, como en los grupos de accesorios. Cambiado en Figma (las 4 variantes y la descripción) y en código.
+- **product/spec-group:** el encabezado pasa de `color/bg/table-header` a `color/bg/container`, el mismo tono que product/related-group (antes se veía más oscuro). `color/bg/table-header` queda solo para product/table-header. Cambiado en Figma y en código.

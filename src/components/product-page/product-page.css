@@ -49,4 +49,4 @@
   margin-inline: auto;
 }
 /* Documentos: filas separadas por space/gap/sm-md (Figma: 12). */
-.documents { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
+.documents { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); }
