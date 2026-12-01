@@ -29,7 +29,8 @@ export class ChintElement extends HTMLElement {
     super();
     const ctor = this.constructor;
     if (!componentSheets.has(ctor)) componentSheets.set(ctor, sheet(ctor.styles));
-    this.attachShadow({ mode: 'open', delegatesFocus: ctor.delegatesFocus ?? false });
+    // slotAssignment 'manual': el componente reparte sus hijos en slots propios (slot.assign), p. ej. un <li> por link.
+    this.attachShadow({ mode: 'open', delegatesFocus: ctor.delegatesFocus ?? false, slotAssignment: ctor.slotAssignment ?? 'named' });
     this.shadowRoot.adoptedStyleSheets = [baseSheet, rolesSheet, componentSheets.get(ctor)];
   }
 
