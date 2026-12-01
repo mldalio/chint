@@ -1,7 +1,8 @@
 // <chint-product-related-row> · Figma: product/related-row (757:114). Ver README.md.
-// Fila de accesorio, repuesto o complemento: miniatura, nombre (Title), dato clave + código (Detail) y,
-// al final, el botón «Ver» (show-button) o una flecha (show-arrow); en Mobile el botón pasa a flecha. Toda la fila es el área clickeable:
-// el nombre es un link (href) que se estira sobre la fila; el botón es solo visual (mismo destino).
+// Fila de accesorio, repuesto, complemento o producto compatible: miniatura, nombre (Title) con chips (pills),
+// dato clave + código (Detail) y, al final, el botón «Ver» (show-button) o una flecha (show-arrow); en Mobile el botón
+// pasa a flecha. Desde 2026-12-01 el área de clic es solo la acción (botón «Ver» o flecha), no toda la fila:
+// el botón es un link real (href) con su propio hover y foco; el nombre es texto.
 // Image=Photo / No photo: si no llega una imagen por el slot "image", se dibuja placeholder/image.
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
@@ -25,45 +26,59 @@ export class ChintProductRelatedRow extends ChintElement {
 
     const texts = document.createElement('div');
     texts.className = 'texts';
-    const link = (this._link = document.createElement('a'));
-    link.className = 'title role-body-lg-strong';
-    link.setAttribute('part', 'link');
-    link.append(document.createElement('slot'));
+    const title = document.createElement('span');
+    title.className = 'title role-body-lg-strong';
+    this._titleSlot = document.createElement('slot');
+    this._titleSlot.addEventListener('slotchange', () => this.update());
+    title.append(this._titleSlot);
     const detail = document.createElement('span');
     detail.className = 'detail role-body-sm';
     const detailSlot = document.createElement('slot');
     detailSlot.name = 'detail';
+    detail.append(detailSlot);
     // Línea del nombre: Title + chips (slot "pills", tag/feature) que diferencian la fila dentro de su grupo.
     const head = document.createElement('div');
     head.className = 'head';
     const pills = document.createElement('slot');
     pills.name = 'pills';
-    head.append(link, pills);
-    detail.append(detailSlot);
+    head.append(title, pills);
     texts.append(head, detail);
 
-    // Botón «Ver» (button Secondary lg con flecha): visual, el clic lo toma el link estirado.
+    // Botón «Ver» (button Secondary lg con flecha): link a la ficha, con su hover, pressed y foco.
     const button = (this._button = document.createElement('chint-button'));
     button.className = 'action';
     button.setAttribute('type', 'secondary');
     button.setAttribute('size', 'lg');
     button.setAttribute('show-right-icon', '');
-    button.inert = true;
-    button.setAttribute('aria-hidden', 'true');
-    const label = document.createElement('slot');
-    label.name = 'action-label';
-    label.textContent = 'Ver';
-    button.append(label);
+    this._labelSlot = document.createElement('slot');
+    this._labelSlot.name = 'action-label';
+    this._labelSlot.textContent = 'Ver';
+    this._labelSlot.addEventListener('slotchange', () => this.update());
+    button.append(this._labelSlot);
 
-    const arrow = (this._arrow = icon('arrow-right'));
-    arrow.setAttribute('class', 'icon icon-md arrow');
+    // Flecha (show-arrow, y Mobile con show-button): mismo destino, link propio.
+    const arrow = (this._arrow = document.createElement('a'));
+    arrow.className = 'arrow';
+    arrow.setAttribute('part', 'arrow');
+    const arrowIcon = icon('arrow-right');
+    arrowIcon.setAttribute('class', 'icon icon-md');
+    arrow.append(arrowIcon);
     this.shadowRoot.append(thumb, texts, button, arrow);
   }
 
   update() {
     const href = this.getAttribute('href');
-    if (href) this._link.setAttribute('href', href);
-    else this._link.removeAttribute('href');
+    for (const el of [this._button, this._arrow]) {
+      if (href) el.setAttribute('href', href);
+      else el.removeAttribute('href');
+    }
+    // «Ver» y la flecha se repiten en cada fila: el nombre accesible suma el nombre del producto.
+    const text = (slot) => slot.assignedNodes({ flatten: true }).map((n) => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
+    const title = text(this._titleSlot);
+    const action = text(this._labelSlot) || this._labelSlot.textContent.trim();
+    const label = title ? `${action}: ${title}` : action;
+    this._button.setAttribute('aria-label', label);
+    this._arrow.setAttribute('aria-label', label);
     const hasImage = this._imageSlot.assignedElements({ flatten: true }).length > 0;
     this._placeholder.style.display = hasImage ? 'none' : '';
   }

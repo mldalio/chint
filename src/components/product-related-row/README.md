@@ -2,8 +2,8 @@
 
 Figma: [product/related-row · 757:114](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=757-114) · Ficha: [doc/product-related-row](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1425-4751) (página 00 Documentación)
 
-> Fila de repuesto, accesorio o complemento dentro de un grupo. Title = nombre comercial, Detail = dato clave + código. Usar Image=No photo cuando no hay foto del producto. La fila completa es el área clickeable; el botón "Ver" es la acción visible.
-> Show arrow / Show button: la fila puede terminar en un botón o en una flecha (fila clickeable entera, usado en resultados de búsqueda).
+> Fila de repuesto, accesorio o complemento dentro de un grupo. Title = nombre comercial, Detail = dato clave + código. Usar Image=No photo cuando no hay foto del producto. El área de clic es solo la acción: el botón "Ver" (con su Hover, Pressed y Focus de button Secondary) o la flecha. La fila y el nombre no son clickeables (desde 2026-12-01).
+> Show arrow / Show button: la fila puede terminar en un botón o en una flecha (la flecha es el link; usado en resultados de búsqueda).
 > — descripción del componente en Figma
 
 ```html
@@ -18,18 +18,18 @@ Figma: [product/related-row · 757:114](https://www.figma.com/design/nXF3np2alZS
 
 | Figma | En código | Valores | Por defecto | Notas |
 | --- | --- | --- | --- | --- |
-| Title | contenido (slot por defecto) | texto | — | Nombre comercial. Es el texto del link. |
+| Title | contenido (slot por defecto) | texto | — | Nombre comercial. Es texto (no link); suma al nombre accesible del botón. |
 | Detail | slot `detail` | texto | — | Dato clave + código. |
 | Image (Photo · No photo) | slot `image` | `<img alt="">` | — | Sin imagen se dibuja placeholder/image (No photo). El `alt` va vacío: el nombre ya está en el link. |
 | Show button | `show-button` | booleano | **apagado** | En Figma viene activado. Botón «Ver» (button Secondary lg con flecha). Texto por slot `action-label` (por defecto «Ver»). En Mobile (≤ 767) se muestra la flecha en su lugar. |
 | Show arrow | `show-arrow` | booleano | apagado | Flecha `arrow-right` (icon/md) en `color/icon/default`: resultados de búsqueda. |
 | Show pills · Pill 1–2 | slot `pills` | `<chint-tag-feature>` | sin chips | Junto al nombre: lo que diferencia la fila dentro de su grupo, máximo 2 (las que comparten todas las filas no se muestran; lo resuelve `src/data/`). Si no entran, bajan. En Figma vienen activados. |
-| — | `href` | URL | — | Ficha del producto. Toda la fila es el link. |
+| — | `href` | URL | — | Ficha del producto. Lo llevan el botón «Ver» y la flecha (no la fila). |
 
 ## Comportamiento
 
-- El nombre es un `<a href>` cuya área se estira sobre toda la fila (un solo destino, un solo tabulador). El botón «Ver» es solo visual (`inert`, `aria-hidden`): no hay dos links al mismo lugar.
-- Foco: anillo alrededor de la fila. Hover (Figma no lo dibuja): el nombre toma `color/text/link-hover`.
+- Desde 2026-12-01 el área de clic es **solo la acción**: el botón «Ver» (`<chint-button href>`, un `<a>` con su Hover, Pressed y foco de button Secondary) o, con `show-arrow` y en Mobile, la flecha (`<a>` con área táctil de 24). La fila y el nombre no son clickeables.
+- Nombre accesible de la acción: «Ver: <nombre>» (se repite en cada fila). Hover de la flecha (Figma no lo dibuja): `color/text/link-hover`.
 
 ## Tokens
 
