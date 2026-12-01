@@ -811,16 +811,16 @@
     </nav>
     <h3 class="role-body-lg-strong">pagination</h3>
     <p class="role-body-sm demo-muted">Armada con <code>total</code>: botones, cambia de página con chint:page (Prev/Next sin texto por debajo de 768).</p>
-    <chint-pagination id="demo-pagination-built" current="1" total="25"></chint-pagination>
+    <chint-pagination id="demo-pagination-built" current="1" total="25" nav-label="Paginación armada"></chint-pagination>
     <p class="role-body-sm demo-muted" id="demo-pagination-log" aria-live="polite"></p>
     <p class="role-body-sm demo-muted">Con <code>href-template</code> (links), página del medio:</p>
-    <chint-pagination current="12" total="25" href-template="#pagina-{page}"></chint-pagination>
+    <chint-pagination current="12" total="25" href-template="#pagina-{page}" nav-label="Paginación con links"></chint-pagination>
     <p class="role-body-sm demo-muted">Última página · pocas páginas (sin «…») · una sola página:</p>
-    <chint-pagination current="25" total="25"></chint-pagination>
-    <chint-pagination current="2" total="4"></chint-pagination>
-    <chint-pagination current="1" total="1"></chint-pagination>
+    <chint-pagination current="25" total="25" nav-label="Paginación en la última página"></chint-pagination>
+    <chint-pagination current="2" total="4" nav-label="Paginación corta"></chint-pagination>
+    <chint-pagination current="1" total="1" nav-label="Paginación de una página"></chint-pagination>
     <p class="role-body-sm demo-muted">Manual (ítems hijos):</p>
-    <chint-pagination>
+    <chint-pagination nav-label="Paginación manual">
       <chint-pagination-item type="prev" show-label disabled></chint-pagination-item>
       <chint-pagination-item type="page" current>1</chint-pagination-item>
       <chint-pagination-item type="page" href="#demo-nav">2</chint-pagination-item>
