@@ -10,6 +10,7 @@ import {
   Search, Menu, X, ChevronLeft, ChevronRight, ChevronUp, ChevronDown,
   ArrowLeft, ArrowRight, ArrowUp, ArrowDown, ArrowUpRight,
   Download, Funnel, FunnelX, Plus, Minus, Copy, Check, Share2, ZoomIn, TriangleAlert, FileText, LayoutGrid, List,
+  BookOpen, Book, BadgeCheck, DraftingCompass,
   Phone, Mail, MapPin, Info,
 } from 'lucide';
 
@@ -39,6 +40,11 @@ const ICONS = {
   check: Check,
   'triangle-alert': TriangleAlert, // icon/alert
   'file-text': FileText, // icon/document
+  // Tipos de archivo de descarga (modal/product-downloads)
+  'book-open': BookOpen, // icon/catalog
+  book: Book, // icon/manual
+  'badge-check': BadgeCheck, // icon/certificate
+  'drafting-compass': DraftingCompass, // icon/cad
   'layout-grid': LayoutGrid, // icon/view-grid
   list: List, // icon/view-list
   // Contact
