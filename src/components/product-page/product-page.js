@@ -1,0 +1,231 @@
+// <chint-product-page> · Figma: página 06 Ficha, sección «Ficha principal - Breakpoints» (513:2429). Ver README.md.
+// Arma la ficha completa con los datos de src/data/productos.js: product/summary, tab/list con sus paneles
+// (Especificaciones · Accesorios · Compatibilidad · Documentos) y section/related-products.
+// El template del CMS imprime el slug (data-product) y el <h1> con el nombre (slot "title"); el resto lo trae el componente.
+// navbar y footer no son parte de este componente: van en la página.
+import { ChintElement } from '../../base/chint-element.js';
+import { getProductPage } from '../../data/productos.js';
+import '../breadcrumbs/breadcrumbs.js';
+import '../product-summary/product-summary.js';
+import '../variant-selector/variant-selector.js';
+import '../variant-option/variant-option.js';
+import '../field-dropdown/field-dropdown.js';
+import '../dropdown-option/dropdown-option.js';
+import '../button/button.js';
+import '../tab-list/tab-list.js';
+import '../tab/tab.js';
+import '../product-spec-group/product-spec-group.js';
+import '../product-spec-row/product-spec-row.js';
+import '../section-heading/section-heading.js';
+import '../product-related-group/product-related-group.js';
+import '../product-related-row/product-related-row.js';
+import '../document-row/document-row.js';
+import '../section-related-products/section-related-products.js';
+import '../card-product/card-product.js';
+import css from './product-page.css?inline';
+
+// Textos de interfaz: los de Figma (ficha 06).
+const T = {
+  tabs: 'Ficha del producto',
+  specs: 'Especificaciones',
+  accessories: 'Accesorios',
+  compatibility: 'Compatibilidad',
+  documents: 'Documentos',
+  related: 'Productos relacionados',
+  datasheet: 'Ficha técnica',
+  count: (n) => `${n} ${n === 1 ? 'dato' : 'datos'}`,
+  seeMore: (n) => `Ver los ${n} productos de este grupo ↓`,
+  loading: 'Cargando producto…',
+  error: 'No se pudo cargar el producto.',
+  notFound: 'No encontramos este producto.',
+};
+
+/** Hasta 6 opciones cortas: variant/option; más: field/dropdown (descripción de variant/selector en Figma). */
+const MAX_OPTIONS = 6;
+
+// Imagen de la base que no carga (URL rota): se quita y el componente muestra placeholder/image.
+const img = (attrs) => {
+  const i = el('img', attrs);
+  i.addEventListener('error', () => i.remove(), { once: true });
+  return i;
+};
+
+const el = (tag, attrs = {}, ...children) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === true) n.setAttribute(k, '');
+    else if (v != null && v !== false) n.setAttribute(k, v);
+  }
+  n.append(...children.filter((c) => c != null));
+  return n;
+};
+
+export class ChintProductPage extends ChintElement {
+  static styles = css;
+  static observedAttributes = ['data-product', 'href-template'];
+
+  render() {
+    this._status = el('p', { class: 'status role-body', role: 'status' });
+    this._root = el('div', { class: 'page' });
+    this.shadowRoot.append(this._status, this._root);
+    this._mobile = matchMedia('(max-width: 767px)');
+    this._mobile.addEventListener('change', () => this._sizeTabs());
+  }
+
+  update(name) {
+    if (name && name !== 'data-product' && name !== 'href-template') return;
+    this._load();
+  }
+
+  /** URL de la ficha de otro producto. TODO (equipo): estructura de URL de la ficha (docs/urls.md). */
+  _href(slug) {
+    return (this.getAttribute('href-template') || '/productos/{slug}').replace('{slug}', encodeURIComponent(slug));
+  }
+
+  async _load() {
+    const slug = this.dataset.product;
+    const ticket = (this._ticket = Symbol());
+    this.setAttribute('aria-busy', 'true');
+    this._status.textContent = T.loading;
+    this._status.hidden = false;
+    this._root.replaceChildren();
+    let page;
+    try {
+      page = slug ? await getProductPage(slug) : null;
+    } catch (e) {
+      if (ticket !== this._ticket) return;
+      console.error(e);
+      this._status.textContent = T.error;
+      this.removeAttribute('aria-busy');
+      return;
+    }
+    if (ticket !== this._ticket) return;
+    this.removeAttribute('aria-busy');
+    if (!page) {
+      this._status.textContent = T.notFound;
+      return;
+    }
+    this._status.textContent = '';
+    this._status.hidden = true;
+    this._build(page);
+  }
+
+  _build(page) {
+    const { product: p } = page;
+    this._root.append(this._summary(page));
+
+    // Pestañas: Especificaciones siempre; Accesorios (producto principal) y Compatibilidad (accesorio) según los datos;
+    // Documentos si hay archivos. En un accesorio, Compatibilidad es la pestaña por defecto (Figma).
+    const tabs = [{ id: 'specs', label: T.specs, panel: this._specsPanel(page) }];
+    if (page.accessoriesCount) tabs.push({ id: 'accessories', label: T.accessories, count: page.accessoriesCount, panel: this._groupsPanel(T.accessories, page.accessories) });
+    if (page.compatibleCount) tabs.push({ id: 'compatibility', label: T.compatibility, count: page.compatibleCount, panel: this._groupsPanel(T.compatibility, page.compatible) });
+    if (page.documents.length) tabs.push({ id: 'documents', label: T.documents, count: page.documents.length, panel: this._documentsPanel(page.documents) });
+    const initial = page.compatibleCount && !page.accessoriesCount ? 'compatibility' : 'specs';
+
+    const list = el('chint-tab-list', { 'aria-label': T.tabs });
+    const panels = el('div', { class: 'panels' });
+    this._tabs = tabs.map((t) => {
+      const tab = el('chint-tab', { slot: 'tabs', active: t.id === initial, 'show-count': t.count != null }, t.label, t.count != null ? el('span', { slot: 'count' }, `(${t.count})`) : null);
+      const panel = el('div', { class: 'panel', role: 'tabpanel', tabindex: '0', hidden: t.id !== initial }, t.panel);
+      tab.ariaControlsElements = [panel];
+      panel.ariaLabelledByElements = [tab];
+      list.append(tab);
+      panels.append(panel);
+      return { tab, panel };
+    });
+    list.addEventListener('change', () => {
+      for (const { tab, panel } of this._tabs) panel.hidden = tab !== list.selected;
+    });
+    this._sizeTabs();
+    this._root.append(el('div', { class: 'tabs' }, list), panels);
+
+    if (page.related.length) {
+      const section = el('chint-section-related-products', { href: page.familyHref, 'show-link': Boolean(page.familyHref) }, el('h2', { slot: 'title' }, T.related));
+      for (const r of page.related) section.append(this._card(r));
+      this._root.append(section);
+    }
+  }
+
+  _sizeTabs() {
+    // tab Size: md en la ficha, sm en mobile (descripción de tab en Figma).
+    for (const { tab } of this._tabs ?? []) tab.setAttribute('size', this._mobile.matches ? 'sm' : 'md');
+  }
+
+  _summary(page) {
+    const { product: p } = page;
+    const crumbs = el('chint-breadcrumbs', { slot: 'breadcrumbs' }, ...page.breadcrumbs.map((c) => (c.href ? el('a', { href: c.href }, c.label) : el('span', {}, c.label))));
+    const summary = el('chint-product-summary', {},
+      crumbs,
+      p.image ? img({ slot: 'image', src: p.image, alt: p.sku, decoding: 'async' }) : null,
+      p.category ? el('span', { slot: 'category' }, p.category) : null,
+      // El <h1> del CMS pasa al resumen; sin él (demo), se muestra el SKU.
+      el('slot', { name: 'title', slot: 'title' }, el('span', {}, p.sku)),
+      p.description ? el('span', { slot: 'summary' }, p.description) : null,
+      ...page.variants.map((axis, i) => this._variantSelector(axis, i)),
+      p.datasheet ? el('chint-button', { slot: 'actions', type: 'primary', size: 'lg', href: p.datasheet, target: '_blank', 'show-right-icon': true, 'right-icon': 'download' }, T.datasheet) : null,
+    );
+    return summary;
+  }
+
+  _variantSelector(axis, i) {
+    const name = `chint-variant-${i}`;
+    const go = (slug) => { if (slug) location.assign(this._href(slug)); };
+    let control;
+    if (axis.options.length <= MAX_OPTIONS) {
+      control = axis.options.map((o) => {
+        const opt = el('chint-variant-option', { slot: 'control', name, value: o.slug, selected: o.selected, unavailable: o.unavailable }, o.label);
+        opt.addEventListener('change', () => { if (!o.selected) go(o.slug); });
+        return opt;
+      });
+    } else {
+      const dd = el('chint-field-dropdown', { slot: 'control', name, 'aria-label': axis.label },
+        ...axis.options.map((o) => el('chint-dropdown-option', { slot: 'options', value: o.slug, selected: o.selected, unavailable: o.unavailable }, o.label)));
+      dd.addEventListener('change', () => go(dd.value));
+      control = [dd];
+    }
+    return el('chint-variant-selector', { slot: 'variants', 'show-value': Boolean(axis.value), 'show-control': true },
+      el('span', { slot: 'attribute' }, `${axis.label}:`),
+      ...control);
+  }
+
+  _specsPanel(page) {
+    const wrap = el('div', { class: 'groups' });
+    for (const g of page.specGroups) {
+      wrap.append(el('chint-product-spec-group', {},
+        el('h2', { slot: 'title' }, g.title),
+        el('span', { slot: 'count' }, T.count(g.rows.length)),
+        ...g.rows.map((r) => el('chint-product-spec-row', { slot: 'rows' }, el('span', { slot: 'label' }, r.label), el('span', { slot: 'value' }, r.value)))));
+    }
+    return wrap;
+  }
+
+  _groupsPanel(title, groups) {
+    const wrap = el('div', { class: 'groups' }, el('chint-section-heading', {}, el('h2', { slot: 'title' }, title)));
+    for (const g of groups) {
+      const group = el('chint-product-related-group', { open: true },
+        el('span', { slot: 'title' }, g.title),
+        g.items.length > 3 ? el('span', { slot: 'see-more' }, T.seeMore(g.items.length)) : null,
+        ...g.items.map((r) => el('chint-product-related-row', { href: this._href(r.slug), 'show-button': true },
+          r.image ? img({ slot: 'image', src: r.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
+          r.description ?? r.sku,
+          el('span', { slot: 'detail' }, r.sku))));
+      wrap.append(group);
+    }
+    return wrap;
+  }
+
+  _documentsPanel(docs) {
+    return el('div', { class: 'groups' },
+      el('chint-section-heading', {}, el('h2', { slot: 'title' }, T.documents)),
+      el('div', { class: 'documents' }, ...docs.map((d) => el('chint-document-row', { href: d.href, target: '_blank', format: d.format }, d.title, el('span', { slot: 'meta' }, d.format.toUpperCase())))));
+  }
+
+  _card(r) {
+    return el('chint-card-product', { href: this._href(r.slug), 'show-copy-code': true },
+      r.image ? img({ slot: 'image', src: r.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
+      r.sku,
+      r.description ? el('span', { slot: 'description' }, r.description) : null);
+  }
+}
+
+ChintProductPage.define('chint-product-page');
