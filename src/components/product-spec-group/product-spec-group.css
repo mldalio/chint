@@ -21,7 +21,7 @@
   border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
 }
 .title { color: var(--chint-color-text-primary); }
-/* Encabezado de la página (h2–h4) por slot: toma role/body-lg sin márgenes. */
+/* Encabezado de la página (h2–h4) por slot: toma role/body-lg-strong sin márgenes. */
 ::slotted(:is(h2, h3, h4)) { margin: 0; font: inherit; color: inherit; }
 
 .rows { display: flex; flex-direction: column; }

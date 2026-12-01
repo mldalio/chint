@@ -36,7 +36,7 @@ export class ChintProductSpecRow extends ChintElement {
     feature.append(label, info);
 
     const value = document.createElement('div');
-    value.className = 'value role-body';
+    value.className = 'value role-body-strong';
     value.setAttribute('role', 'cell');
     value.setAttribute('part', 'value');
     const valueSlot = document.createElement('slot');

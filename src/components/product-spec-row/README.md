@@ -30,7 +30,7 @@ Va en el slot `rows` de `<chint-product-spec-group>`.
 
 ## Tokens
 
-- Desktop: dos columnas iguales, gap `space/gap/lg`, padding `space/padding/lg`; característica `role/body` en `color/text/tertiary` con gap `space/gap/sm` al ícono; valor `role/body` en `color/text/primary`. Línea inferior `border/default` en `color/border/subtle`.
+- Desktop: dos columnas iguales, gap `space/gap/lg`, padding `space/padding/lg`; característica `role/body` en `color/text/tertiary` con gap `space/gap/sm` al ícono; valor `role/body-strong` en `color/text/primary` (bold desde 2026-12-01). Línea inferior `border/default` en `color/border/subtle`.
 - Mobile: padding `space/padding/sm-md` y `space/padding/md`, gap `space/gap/xs`, característica en `role/body-sm`.
 
 ## Pendientes (TODO)
