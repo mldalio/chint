@@ -32,7 +32,7 @@ Figma: [product/spec-group · 1211:11521](https://www.figma.com/design/nXF3np2al
 ## Tokens
 
 - `color/bg/page`, borde `border/default` en `color/border/default`, radio `radius/sm`.
-- Encabezado: `color/bg/table-header` (desde 2026-12-01), padding `space/padding/lg`, línea inferior `color/border/default`; título `role/body-lg-strong` en `color/text/primary` (bold desde 2026-12-01), chevron `chevron-up` / `chevron-down` en `icon/md` y `color/icon/brand` (como product/group-header), con área táctil de 24 (`space/padding/2xs`).
+- Encabezado: `color/bg/container` (desde 2026-12-01, mismo tono que product/related-group), padding `space/padding/lg`, línea inferior `color/border/default`; título `role/body-lg-strong` en `color/text/primary` (bold desde 2026-12-01), chevron `chevron-up` / `chevron-down` en `icon/md` y `color/icon/brand` (como product/group-header), con área táctil de 24 (`space/padding/2xs`).
 
 ## Pendientes (TODO)
 

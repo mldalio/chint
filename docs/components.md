@@ -199,6 +199,7 @@
 ## product/spec-group
 
 > Grupo de especificaciones de la ficha: encabezado (Title) con chevron y slot «Rows» con instancias de product/spec-row. Acordeón: el encabezado abre y cierra el grupo (chevron-up abierto, chevron-down cerrado; sin filas y sin línea inferior al cerrar); abierto por defecto. Usar Layout=Mobile en las filas en mobile. Sin cantidad de datos en el encabezado.
+> Encabezado en color/bg/container, el mismo tono que product/related-group (desde 2026-12-01).
 
 - Props: Title, slot Rows (Count se quitó el 2026-12-01). En código: slots `title` y `rows`, `open` (acordeón, desde 2026-12-01; evento `toggle`). Las filas van en un contenedor `role="table"` nombrado con el título.
 
@@ -262,6 +263,7 @@
 > Fila de la lista de documentos de un producto (ficha técnica, manual, certificado).
 > Title = nombre del documento; Meta = formato, peso e idioma (ej. "PDF · 1,2 MB · Español").
 > Format=Pdf: ícono de archivo PDF. Format=Other: icon/document para cualquier otro formato.
+> Misma card que product/related-row: color/bg/page, borde color/border/subtle, radius/sm, elevation/card, padding space/padding/sm-md (desde 2026-12-01).
 > Una sola acción: Descargar, con el ícono download. Layout=Inline para desktop y tablet; Layout=Stacked para mobile (botón Descargar a todo el ancho).
 
 - Props: Title, Meta, Format (Pdf · Other), Layout (Inline · Stacked). En código: contenido, slots `meta` y `action-label` (por defecto «Descargar»), `format` (`pdf` · `other`), `href` y `target`. Layout es media query.
