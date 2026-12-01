@@ -443,7 +443,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 
 | Componente | Variantes / propiedades | Tokens y notas |
 | --- | --- | --- |
-| `<chint-button>` | Type (primary · secondary · tertiary), Tone (default · on-dark), Size (sm · md · lg), íconos izquierdo y derecho, `href`, `disabled` | `bg/brand` (primary), borde `gradient/brand-vertical` (secondary), `text/link` (tertiary). Alto 40 · 48 · 56; tertiary 24. Ver su README |
+| `<chint-button>` | Type (primary · secondary · tertiary), Tone (default · on-dark), Size (sm · md · lg), íconos izquierdo y derecho, `show-counter` + slot `counter` (sm), `href`, `disabled` | `bg/brand` (primary), borde `gradient/brand-vertical` (secondary), `text/link` (tertiary). Alto 40 · 48 · 56; tertiary 24. Ver su README |
 | `<chint-button-icon>` | Type (primary · secondary · tertiary), Size (sm · md · lg), `icon`, `open`, `aria-controls`, `href`, `disabled` | `bg/brand-subtle` (primary), `bg/subtle` (secondary), sin fondo (tertiary). 32 · 48 · 56. `aria-label` obligatorio. Ver su README |
 | `<chint-tag-feature>` | Label (contenido) | `bg/subtle`, `role/label`, `radius/full`. Alto 24. No interactiva |
 | `<chint-text-eyebrow>` | Label (contenido, en caja normal) | `role/label-strong` en `text/brand`, mayúsculas por estilo y tracking de 6 %. Rol paragraph |
@@ -502,6 +502,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-section-related-products>` | slots `title` y `link`, `href`, `show-link`, cards hijas | Banda `bg/subtle` a sangre; section/heading; track con scroll-snap de 5 · 3 · 1 cards por página (media queries), carousel/arrow y carousel/dot |
 | `<chint-product-summary>` | slots `breadcrumbs`, `image`, `category`, `title` (h1), `summary`, `variants`, `actions` | Dos columnas (`space/gap/3xl`) desde 1024; foto arriba por debajo. Foto: `<chint-product-media>` en el slot `image`, independiente del alto de los datos y sticky debajo del navbar en Desktop. Nombre `role/heading-1`, categoría `role/body` en `text/brand`, resumen `role/body-lg` en `text/secondary`; divisores `border/default` |
 | `<chint-product-media>` | `<img>` hijo (Photo), `share-title`; `openViewer()` | Panel 1:1 `bg/subtle` (`radius/xl`, padding `space/padding/2xl`) a todo el ancho de la columna, con tope de alto por pantalla; foto entera (`contain`, nunca recortada) en `multiply`; zoom 250 % al costado con `elevation/overlay` (Desktop, hover); Ampliar (button/icon Primary sm, icon/zoom-in) abre product/media-viewer (`<dialog>` a pantalla completa en `bg/page`); Compartir (button Secondary sm, icon/share) copia el enlace o abre la hoja nativa |
+| `<chint-products-page>` | `data-category`, `data-family` (slugs), slot `title` (h1), slots `articles-title` y `articles`, `href-template` | Listado (04 Productos, `8:2`): breadcrumbs, columna de navegación o filtros (filter/group Box), chips y «Borrar filtros», control/view-switcher, grilla de card/product (3 · 2 · 2 a sangre), paginación híbrida de 24 y banda de videos `bg/subtle`. Mobile y Tablet: bottom sheets de navegación y de filtros. Datos de `src/data/listado.js` |
 | `<chint-product-page>` | `data-product` (slug), slot `title` (h1 del CMS), `href-template` | Ficha completa (06 Ficha, `513:2429`): product/summary, tab/list con paneles Especificaciones · Accesorios · Compatibilidad · Documentos, section/related-products. Datos de `src/data/productos.js` |
 
 ### Accesorios
@@ -601,6 +602,8 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Estructura de URL de la ficha (`docs/urls.md`).
 - Configurar el webhook de n8n del formulario de contacto.
 - Contenido y agrupación del modal de descargas.
+- 04 Productos: vista Lista sin diseño (en código, filas de product/related-row provisorias); «Ver más (n)» para filtros con más de 8 opciones sin componente; nombres visibles de filtros y valores (hoy los de la base); columna lateral de 250 sin token (se usa `size/menu-column`); «Mostrando N de T» en #5b6472 sin variable; «Ordenar por» sin pantalla final; fuente de datos de la banda de videos y notas.
+- button: contador (Show counter) con padding de 5 y mínimo de 18 sin token.
 
 ---
 
@@ -620,7 +623,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | tab · tab/list | `520:124` · `1178:15242` | 2 · Navegación | tab: Size (md · sm · lg), State (Default · Active), Label, Count, Show count · tab/list: slot Tabs · **construidos** (`<chint-tab>`, `<chint-tab-list>`) |
 | breadcrumbs | `859:756` | 2 · Navegación | Levels (2 · 3 · 4 · 5), Level 1–4, Current · **construido** (`<chint-breadcrumbs>`) |
 | pagination/item · pagination | `1119:3502` · `1119:3503` | 2 · Navegación | Type (Prev · Next · Page · Ellipsis), State (Default · Hover · Focus · Disabled · Current), Number, Show label · **construidos** (`<chint-pagination-item>`, `<chint-pagination>`) |
-| button | `414:908` | 3 · Acciones | Type (Primary · Secondary · Tertiary), Tone (Default · On dark), Size (sm · md · lg), State (Default · Hover · Pressed · Focus · Disabled), Label, Show text, Show left icon, Left icon, Show right icon, Right icon · **construido** (`<chint-button>`) |
+| button | `414:908` | 3 · Acciones | Type (Primary · Secondary · Tertiary), Tone (Default · On dark), Size (sm · md · lg), State (Default · Hover · Pressed · Focus · Disabled), Label, Show text, Show left icon, Left icon, Show right icon, Right icon, Show counter, Counter · **construido** (`<chint-button>`) |
 | button/icon | `841:333` | 3 · Acciones | Size (sm · md · lg), Type (Primary · Secondary · Tertiary), State (Default · Hover · Focus · Pressed · Disabled), Icon (swap) · **construido** (`<chint-button-icon>`) |
 | search/bar · search/suggestion · search · search/results · search/results-heading | `812:3133` · `885:479` · `904:26954` · `1108:3345` · `1178:15256` | 3 · Acciones | search/bar: Layout (Horizontal · Compact), State (Empty · Focus · Filled · Typing), Placeholder, Value, Show scope, Scope · search/suggestion: Name, Meta, Show thumbnail, Size (md · sm), State (Default · Hover · Focus · Loading) · search: Label, State (Default · Hover) · search/results: showFooter · search/bar, search/suggestion, search y search/results **construidos** (`<chint-search-bar>`, `<chint-search-suggestion>`, `<chint-search>`, `<chint-search-results>`; el panel del navbar arma el flujo Buscador general `406:1261`) · search/results-heading sin construir |
 | field/dropdown · dropdown/option · dropdown/menu | `1154:3601` · `1083:3365` · `1083:3366` | 4 · Controles y formularios | field/dropdown: Label, Show Label, Label inside, State (Closed · Open) · dropdown/option: Label, State (Default · Hover · Pressed · Focus · Selected · Disabled · Unavailable) · dropdown/menu: slot Options · **construidos** (`<chint-field-dropdown>`, `<chint-dropdown-option>`, `<chint-dropdown-menu>`) |

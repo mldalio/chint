@@ -1,0 +1,70 @@
+# chint-products-page
+
+Figma: [04 Productos · 8:2](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=8-2) — secciones [Desktop · 1440](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1321-44155), [Desktop · 1920](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1360-7784), [Wide · 2560](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1360-10328), [Tablet · 768](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1420-12659) y [Mobile · 390](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1362-11743). Regla de filtros: [1220:5001](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1220-5001).
+
+Listado de productos de un nivel: Productos (todas las categorías) → categoría (`Macro_Familia`, p. ej. Riel DIN) → familia (`Familia`, p. ej. Disyuntor). Se pega en la página de Webflow de cada nivel; los datos salen de `src/data/listado.js`.
+
+```html
+<!-- /productos/riel-din/riel-din-disyuntor. navbar y footer van aparte, en la página. -->
+<chint-products-page data-category="riel-din" data-family="riel-din-disyuntor">
+  <h1 slot="title">Disyuntor</h1>
+
+  <!-- Banda «Videos y notas»: la imprime el CMS del blog. Sin artículos, no se muestra. -->
+  <chint-section-heading slot="articles-title" show-link href="/blog">
+    <h2 slot="title">Videos sobre Disyuntores</h2>
+  </chint-section-heading>
+  <chint-card-blog-article slot="articles" type="video" href="/blog/…">…</chint-card-blog-article>
+</chint-products-page>
+```
+
+## Atributos y slots
+
+| En código | Valores | Notas |
+| --- | --- | --- |
+| `data-category` | slug | Slug de `Macro_Familia` (regla de `skuToSlug`). Sin él, el nivel es Productos (todas). |
+| `data-family` | slug | Slug de `Familia`, dentro de la categoría. |
+| slot `title` | `<h1>` | Nombre del nivel (lo imprime la página). Sin `<h1>`, se muestra el nombre de los datos. |
+| slot `articles-title` | `<chint-section-heading>` | Encabezado de la banda de videos y notas (con su `<h2>`). |
+| slot `articles` | `<chint-card-blog-article>` | Una card por artículo. Sin artículos, la banda no se muestra. |
+| `href-template` | texto con `{slug}` | URL de la ficha. Por defecto `/productos/{slug}`. `TODO` (equipo): estructura de URL de la ficha (`docs/urls.md`). |
+
+## Qué arma
+
+| Parte (Figma) | Componente | Notas |
+| --- | --- | --- |
+| Migas de pan | `<chint-breadcrumbs>` | Inicio · Productos · categoría · familia. |
+| Encabezado | slot `title` (`role/heading-2`) | Mobile y Tablet: «Ver familias» / «Ver subfamilias» (button Tertiary con `chevron-down`) abre el bottom sheet de navegación (`<chint-filter-drawer>` sin pie). En una familia no hay botón: se vuelve por las migas. |
+| Columna lateral (≥ 1024) | `<chint-filter-group>` + `<chint-filter-option control="none" href>` | Productos y categoría: navegación al nivel siguiente, con cantidad, sin opción marcada. |
+| Filtros (familia) | `<chint-filter-group type="box">` + `<chint-filter-option>` | «Tipo de producto» (si las subfamilias son tipos, p. ej. Accesorios Riel DIN) y los filtros técnicos de la familia. Abiertos los 3 primeros. Siempre con conteo; sin resultados, deshabilitada (no oculta). |
+| Barra de resultados | `<chint-chip-filter selected show-close>` · button Tertiary «Borrar filtros» · `<chint-control-view-switcher>` | Chips de lo aplicado (quitan con un clic). «N productos» o «24 de N productos». |
+| Botón Filtros (< 1024) | `<chint-button type="secondary" size="sm" show-left-icon show-counter>` | Abre `<chint-filter-drawer show-footer>` con los mismos grupos; pie «Borrar filtros» · «Ver N resultados». Con filtros aplicados, solo ícono y contador (`aria-label` «Filtros (n)»). |
+| Grilla | `<chint-card-product>` | Desktop: columnas por `layout/card-min` (3 en 1440); Tablet: 2; Mobile: 2 columnas a sangre (Layout Mobile · 2 columns). «Descargas» abre `<chint-modal-product-downloads>`. |
+| Vista lista | `<chint-product-related-row show-button>` | **Provisoria** (decisión 2026-12-01): Figma no tiene la vista Lista. En Mobile no hay selector (oculto en Figma): siempre grilla. |
+| Paginación híbrida | texto «Mostrando N de T» · button Secondary «Cargar más productos» · `<chint-pagination>` | 24 por página. «Cargar más» suma la página siguiente; los números van a una página y suben al inicio de la grilla. En Mobile, solo «Cargar más». |
+| Videos y notas | slots `articles-title` y `articles` | Banda `color/bg/subtle` a sangre; 3 · 2 · 1 cards (`layout/card-min-wide`). |
+
+## Estado en la URL
+
+Filtros y página quedan en la URL (`history.replaceState`), así al volver de una ficha el listado reaparece igual: `?polos=2P&polos=4P&pagina=2`. Clave = columna sin `U_` en minúsculas; «Tipo de producto» = `tipo`. La vista elegida (lista · grilla) se recuerda en `localStorage` (`chint:vista-productos`).
+
+## Estados
+
+- Cargando: `aria-busy="true"` y «Cargando productos…» (`role="status"`).
+- Error de datos: «No se pudieron cargar los productos.» · Slug inexistente: «No encontramos esta categoría.»
+- Sin resultados con los filtros: «No hay productos con estos filtros.» (las opciones en 0 quedan deshabilitadas, así que solo pasa con una URL armada a mano).
+- Imagen de la base que no carga: se quita y se ve placeholder/image.
+
+## Accesibilidad
+
+- Columna lateral como `<aside>` con nombre (Familia · Subfamilia · Filtros). Grilla como región «Productos»; al cambiar de página recibe el foco.
+- La cantidad de productos se anuncia (`aria-live="polite"`) al filtrar.
+- Chips con nombre «Quitar filtro: <valor>».
+
+## Pendientes (TODO)
+
+- Vista Lista sin diseño en Figma: hoy filas de product/related-row (provisorio).
+- Filtros con más de 8 opciones: Figma pide 8 visibles + «Ver más (n)»; no hay componente. Hoy se muestran todas.
+- Nombres visibles de los filtros y sus valores salen de la base tal cual («Tipo de protección», «CLASE A - CORRIENTE ALTERNA…»); Figma muestra «Tipo (clase)» y «A».
+- Columna lateral de 250 sin token (se usa `size/menu-column`, 280); «Mostrando N de T» en #5b6472 sin variable (se usa `color/text/secondary`).
+- La banda de videos depende del CMS del blog (sin fuente de datos todavía).
+- Ordenar por: la regla de Figma lo menciona (dropdown) pero no está en las pantallas finales: no se construyó.

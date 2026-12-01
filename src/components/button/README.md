@@ -27,6 +27,8 @@ Figma: [button · 414:908](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/W
 | Left icon | `left-icon` | nombre de Lucide | `funnel` | En Figma, `icon/filters`. Solo en botones que abren filtros. |
 | Show right icon | `show-right-icon` | booleano | **apagado** | En Figma viene activado; en código los booleanos son atributos de presencia y arrancan apagados (AGENTS.md). |
 | Right icon | `right-icon` | `arrow-right` · `download` | `arrow-right` | |
+| Show counter | `show-counter` | booleano | apagado | Solo Size=sm (Figma). Pastilla `radius/full` con `role/label-strong`: en Secondary `bg/brand` + `text/on-brand`, en Primary `bg/page` + `text/brand`. Botón Filtros de 04 Productos. |
+| Counter | slot `counter` | texto | — | Cantidad, por ejemplo de filtros aplicados. Si el botón queda sin texto, poner `aria-label`. |
 | — | `href` | URL | — | Si está, el botón es un `<a>` (navega); si no, un `<button>` (acción). |
 | — | `target` | `_blank` … | — | Solo con `href`. Con `_blank` agrega `rel="noopener"`. |
 | — | `disabled` | booleano | apagado | En un link, quita el `href` y pone `aria-disabled="true"`. |

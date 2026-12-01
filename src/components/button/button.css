@@ -56,7 +56,27 @@
   white-space: nowrap;
 }
 .label[hidden],
-.icon-wrap[hidden] { display: none; }
+.icon-wrap[hidden],
+.counter[hidden] { display: none; }
+
+/* Counter (Figma «Show counter», Size=sm): pastilla radius/full con role/label-strong.
+   Secondary: bg/brand + text/on-brand; Primary: bg/page + text/brand.
+   TODO (token): Figma usa padding horizontal de 5 y alto/ancho mínimo de 18 sin variable;
+   se usa space/padding/xs (4) y el interlineado de role/label (16) + border/strong (2). */
+.counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: calc(var(--chint-type-label-leading) + var(--chint-border-strong));
+  min-block-size: calc(var(--chint-type-label-leading) + var(--chint-border-strong));
+  padding-inline: var(--chint-space-padding-xs);
+  border-radius: var(--chint-radius-full);
+  background: var(--_counter-bg, var(--chint-color-bg-brand));
+  color: var(--_counter-fg, var(--chint-color-text-on-brand));
+  white-space: nowrap;
+}
+.button[data-type="primary"] { --_counter-bg: var(--chint-color-bg-page); --_counter-fg: var(--chint-color-text-brand); }
 .icon-wrap { display: contents; }
 .icon { color: var(--_icon); }
 

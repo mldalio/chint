@@ -13,7 +13,7 @@ const LABEL_ROLE = { sm: 'role-label-lg-strong', md: 'role-body-sm-strong', lg: 
 export class ChintButton extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
   static delegatesFocus = true;
-  static observedAttributes = ['type', 'tone', 'size', 'show-left-icon', 'left-icon', 'show-right-icon', 'right-icon', ...actionAttributes];
+  static observedAttributes = ['type', 'tone', 'size', 'show-left-icon', 'left-icon', 'show-right-icon', 'right-icon', 'show-counter', ...actionAttributes];
 
   render() {
     this._label = document.createElement('span');
@@ -24,6 +24,10 @@ export class ChintButton extends ChintElement {
     this._left.className = 'icon-wrap';
     this._right = document.createElement('span');
     this._right.className = 'icon-wrap';
+    // Counter (Figma «Show counter» + «Counter», solo en Size=sm): cantidad junto al ícono, p. ej. filtros aplicados.
+    this._counter = document.createElement('span');
+    this._counter.className = 'counter role-label-strong';
+    this._counter.append(Object.assign(document.createElement('slot'), { name: 'counter' }));
   }
 
   update() {
@@ -33,7 +37,7 @@ export class ChintButton extends ChintElement {
     if (type === 'tertiary' && size === 'sm') size = 'md';
 
     // <a> si navega, <button> si ejecuta una acción (src/base/action-element.js).
-    const el = (this._el = actionElement(this, this._el, [this._left, this._label, this._right]));
+    const el = (this._el = actionElement(this, this._el, [this._left, this._counter, this._label, this._right]));
     syncActionAttributes(this, el);
     el.dataset.type = type;
     el.dataset.size = size;
@@ -44,6 +48,8 @@ export class ChintButton extends ChintElement {
     const iconSize = size === 'lg' && type !== 'tertiary' ? 'icon-md' : 'icon-sm';
     this._setIcon(this._left, this.hasAttribute('show-left-icon'), this.getAttribute('left-icon') || 'funnel', iconSize);
     this._setIcon(this._right, this.hasAttribute('show-right-icon'), this.getAttribute('right-icon') || 'arrow-right', iconSize);
+    // El contador existe solo en Size=sm (Figma); en md y lg no se muestra.
+    this._counter.hidden = !(this.hasAttribute('show-counter') && size === 'sm');
     this._syncText();
   }
 
