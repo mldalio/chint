@@ -2,7 +2,7 @@
 
 Figma: [results/toolbar · 1558:9689](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1558-9689) (00 Componentes · 4 · Controles y formularios)
 
-> Barra superior de un listado de resultados (03 Resultados y 04 Productos), justo arriba de la grilla. Breakpoint=Desktop: fila principal con el buscador del nivel (Search: search/bar Size=sm, Show search; ocupa el espacio libre), la cantidad (Count, role/body en color/text/secondary), «Ordenar por» (field/dropdown Size=sm con Label inside: Recomendados · Código A–Z · Código Z–A; con texto buscado se suma «Más relevantes») y la vista (Show view, control/view-switcher). Los cuatro controles miden 48. Debajo, solo con filtros aplicados (Show applied): slot Applied con los chips (chip/filter Selected con ×) y «Borrar filtros». Breakpoint=Mobile (Tablet y Mobile): buscador; Filtros (Show filters, abre el panel de filtros) + chips; cantidad + orden (solo con el valor). En código, Breakpoint es media query.
+> Barra superior de un listado de resultados (03 Resultados y 04 Productos), justo arriba de la grilla. Arriba de todo, en una fila propia, la cantidad (Count, role/body en color/text/secondary). Breakpoint=Desktop: fila principal con el buscador del nivel (Search: search/bar Size=sm, Show search; ocupa todo el ancho que queda), «Ordenar por» (field/dropdown Size=sm con Label inside: Recomendados · Código A–Z · Código Z–A; con texto buscado se suma «Más relevantes») y la vista (Show view, control/view-switcher). Los tres controles miden 48. Debajo, solo con filtros aplicados (Show applied): slot Applied con los chips (chip/filter Selected con ×) y «Borrar filtros». Breakpoint=Mobile (Tablet y Mobile): cantidad; buscador; Filtros (Show filters, abre el panel de filtros) + chips; orden a todo el ancho (solo con el valor) + vista en Tablet. En código, Breakpoint es media query.
 > — descripción del componente en Figma
 
 ```html
@@ -23,12 +23,12 @@ Figma: [results/toolbar · 1558:9689](https://www.figma.com/design/nXF3np2alZS19
 
 | Figma | En código | Valores | Por defecto | Notas |
 | --- | --- | --- | --- | --- |
-| Breakpoint | — | Desktop · Mobile | — | Media query: una fila desde 1024; por debajo, dos filas (Tablet usa la variante Mobile, con vista). |
+| Breakpoint | — | Desktop · Mobile | — | Media query. La cantidad siempre va en su fila arriba. Desde 1024, buscador · orden · vista en una fila; por debajo, una fila por control (Tablet usa la variante Mobile, con vista). |
 | Show filters | `show-filters` | booleano | apagado | Botón Filtros (button Secondary sm con `funnel`). Solo se ve por debajo de 1024. Emite `chint:filters`. |
 | Filters · Counter | `filters-count` | número | — | Con filtros aplicados: ícono + contador, sin texto, `aria-label` «Filtros (n)». Texto del botón: slot `filters-label` (por defecto «Filtros»). |
 | Show search · Search | `show-search` · slot `search` | booleano · `<chint-search-bar size="sm">` | apagado | En Figma viene activado. Buscador del nivel: ocupa el espacio libre de la fila (Desktop) o una fila propia (Mobile). |
 | Show applied · Applied (slot) | `show-applied` · slot `applied` | booleano · `<chint-chip-filter>` | apagado | Chips de lo aplicado. «Borrar filtros» (button Tertiary, slot `clear-label`) emite `chint:clear`; por debajo de 1024 no se muestra (va en el pie del panel de filtros). |
-| Show count · Count | `show-count` · slot `count` | booleano · texto | apagado | En Figma viene activado. Se anuncia al cambiar (`aria-live`). |
+| Show count · Count | `show-count` · slot `count` | booleano · texto | apagado | En Figma viene activado. Fila propia arriba de la barra. Se anuncia al cambiar (`aria-live`). |
 | Show sort | `show-sort` · slot `sort` | booleano · `<chint-field-dropdown label-inside>` | apagado | En Figma viene activado. Las opciones las pone la página. |
 | Show view | `show-view` · `active-view` | booleano · `list` · `grid` | apagado · `grid` | control/view-switcher. Emite `chint:view` (`detail.view`). No se muestra en Mobile (≤ 767). |
 
@@ -48,4 +48,4 @@ El orden lo maneja el `<chint-field-dropdown>` del slot (`change`, `.value`).
 
 - Grilla: entre controles de una fila `space/gap/sm`, entre filas `space/gap/md`. Buscador, orden y vista miden 48 (Size=sm). La barra pone `size="sm"` al dropdown del slot `sort`.
 - Cantidad `role/body` en `color/text/secondary`.
-- `TODO` (token): ancho de «Ordenar por» (Figma 300 Desktop y Tablet, 216 Mobile) sin variable; se usa `layout/card-min` (280) y, en Mobile, `layout/card-min` + `space/padding/2xl`.
+- `TODO` (token): ancho de «Ordenar por» en Desktop (Figma 300) sin variable; se usa `layout/card-min` (280). En la variante Mobile ocupa su fila.

@@ -1,8 +1,9 @@
 // <chint-results-toolbar> · Figma: results/toolbar (1558:9689). Ver README.md.
 // Barra de un listado de resultados (03 Resultados y 04 Productos), justo arriba de la grilla.
-// Desktop (≥ 1024): buscador (slot search) · cantidad (slot count) · «Ordenar por» (slot sort) · vista; debajo, solo
+// Arriba de todo, en su propia fila, la cantidad (slot count).
+// Desktop (≥ 1024): buscador (slot search, todo el ancho que queda) · «Ordenar por» (slot sort) · vista; debajo, solo
 // con filtros aplicados, los chips (slot applied) y «Borrar filtros».
-// Mobile (< 1024, variante Mobile también en Tablet): buscador; Filtros + chips; cantidad + orden (+ vista en Tablet).
+// Mobile (< 1024, variante Mobile también en Tablet): buscador; Filtros + chips; orden a todo el ancho (+ vista en Tablet).
 // Breakpoint de Figma = media query. Las áreas de la grilla se arman según lo visible, así no quedan filas vacías.
 import { ChintElement } from '../../base/chint-element.js';
 import '../button/button.js';
@@ -102,18 +103,28 @@ export class ChintResultsToolbar extends ChintElement {
     const first = !this._applied.hidden || (compact && !this._filters.hidden);
     this._first.hidden = !first;
     this._toolbar.toggleAttribute('data-compact', compact);
-    const cols = view ? 4 : 3;
+    const count = !this._count.hidden;
+    const sort = !this._sort.hidden;
     const row = (...areas) => `"${areas.join(' ')}"`;
+    // La cantidad va siempre en una fila propia, arriba de todo (Figma, results/toolbar).
     let rows;
+    let cols;
     if (compact) {
-      const bottom = view ? row('count', 'count', 'sort', 'view') : row('count', 'count', 'sort');
-      rows = [search && row(...Array(cols).fill('search')), first && row(...Array(cols).fill('first')), bottom];
+      // Cantidad; buscador; Filtros + chips; orden a todo el ancho (+ vista en Tablet).
+      cols = view ? 2 : 1;
+      const full = (a) => row(...Array(cols).fill(a));
+      const bottom = sort || view ? row(...(sort ? ['sort'] : ['.']), ...(view ? ['view'] : [])) : null;
+      rows = [count && full('count'), search && full('search'), first && full('first'), bottom];
+      this._toolbar.style.gridTemplateColumns = view ? 'minmax(0, 1fr) auto' : 'minmax(0, 1fr)';
     } else {
-      const main = view ? row(search ? 'search' : 'count', 'count', 'sort', 'view') : row(search ? 'search' : 'count', 'count', 'sort');
-      rows = [main, first && row(...Array(cols).fill('first'))];
+      // Cantidad; buscador (todo el ancho que queda) · orden · vista; chips.
+      const main = [search ? 'search' : '.', sort && 'sort', view && 'view'].filter(Boolean);
+      cols = main.length;
+      const full = (a) => row(...Array(cols).fill(a));
+      rows = [count && full('count'), row(...main), first && full('first')];
+      this._toolbar.style.gridTemplateColumns = ['minmax(0, 1fr)', ...Array(cols - 1).fill('auto')].join(' ');
     }
     this._toolbar.style.gridTemplateAreas = rows.filter(Boolean).join(' ');
-    this._toolbar.style.gridTemplateColumns = `minmax(0, 1fr) auto auto${view ? ' auto' : ''}`;
   }
 }
 

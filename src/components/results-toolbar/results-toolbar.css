@@ -1,5 +1,5 @@
 /* <chint-results-toolbar> · Figma: results/toolbar (1558:9689). Solo tokens semánticos.
-   Grilla: las áreas (search · count · sort · view · first) las arma el JS según el ancho y lo visible.
+   Grilla: las áreas (count · search · sort · view · first) las arma el JS según el ancho y lo visible.
    Entre controles de la fila, space/gap/sm; entre filas, space/gap/md. Buscador, orden y vista miden 48. */
 :host { display: block; min-inline-size: 0; }
 
@@ -17,11 +17,11 @@
 .applied { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm) var(--chint-space-gap-md); min-inline-size: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-sm); }
 
-/* Cantidad: role/body en color/text/secondary, con aire a los lados (Figma: space/padding/sm). */
-.count { margin: 0; padding-inline: var(--chint-space-padding-sm); color: var(--chint-color-text-secondary); }
+/* Cantidad: role/body en color/text/secondary, en su propia fila arriba, alineada con el borde. */
+.count { margin: 0; color: var(--chint-color-text-secondary); }
 
-/* «Ordenar por»: Figma 300 (Desktop y Tablet) y 216 (Mobile), sin variable.
-   TODO (token): se usa layout/card-min (280) y, en Mobile, layout/card-min (160) + space/padding/2xl. */
+/* «Ordenar por»: Figma 300 en Desktop, sin variable.
+   En la variante Mobile ocupa su fila. TODO (token): se usa layout/card-min (280). */
 .sort { inline-size: var(--chint-layout-card-min); }
 ::slotted([slot="search"]),
 ::slotted([slot="sort"]) { display: block; inline-size: 100%; }
@@ -32,10 +32,9 @@
 .toolbar:not([data-compact]) .filters { display: none; }
 /* «Borrar filtros» va en el pie del panel de filtros en Tablet y Mobile. */
 .toolbar[data-compact] .clear { display: none; }
-/* En la fila de abajo la cantidad arranca alineada con el borde, como en Figma. */
-.toolbar[data-compact] .count { padding-inline-start: var(--chint-space-padding-none); }
+/* Variante Mobile (Tablet y Mobile): el orden ocupa su fila (Figma: Sort FILL). */
+.toolbar[data-compact] .sort { inline-size: auto; }
 
 @media (max-width: 767px) {
   .view { display: none !important; }
-  .sort { inline-size: calc(var(--chint-layout-card-min) + var(--chint-space-padding-2xl)); }
 }

@@ -178,7 +178,7 @@
 
 ## results/toolbar
 
-> Barra superior de un listado de resultados (03 Resultados y 04 Productos), justo arriba de la grilla. Desktop: buscador (search/bar sm) · cantidad · «Ordenar por» (field/dropdown sm) · vista, todos de 48; chips debajo solo con filtros aplicados. Mobile (Tablet y Mobile): buscador; Filtros + chips; cantidad + orden.
+> Barra superior de un listado de resultados (03 Resultados y 04 Productos), justo arriba de la grilla. Arriba de todo, en una fila propia, la cantidad. Desktop: buscador (search/bar sm, todo el ancho que queda) · «Ordenar por» (field/dropdown sm) · vista, todos de 48; chips debajo solo con filtros aplicados. Mobile (Tablet y Mobile): cantidad; buscador; Filtros + chips; orden a todo el ancho (+ vista en Tablet).
 
 - Props: Breakpoint (Desktop · Mobile), Count, Show count, Show sort, Show filters, Applied (slot), Show applied, Show view. En código: `show-filters`, `filters-count`, `show-applied` + slot `applied`, `show-count` + slot `count`, `show-sort` + slot `sort`, `show-view` + `active-view`; eventos `chint:filters`, `chint:clear`, `chint:view`.
 - 2026-12-01 (segunda versión): suma Show search y el buscador en la fila; search/bar y field/dropdown suman Size=sm (48, radius/md, border/default sin sombra) y control/view-switcher pasa a 48 con border/default.
