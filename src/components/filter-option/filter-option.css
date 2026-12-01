@@ -15,6 +15,19 @@
   outline-offset: 2px;
 }
 
+/* Link (None con href): el <a> envuelve la fila y lleva el foco. */
+.link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.link:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
 .row {
   display: flex;
   align-items: center;

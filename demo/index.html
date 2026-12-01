@@ -186,6 +186,12 @@
       </div>
       <div class="demo-filter-col">
         <chint-filter-group type="box" open>
+          <span slot="title">Subfamilia (links, None con href)</span>
+          <chint-filter-option slot="options" control="none" show-count href="#sub-disyuntor" selected>Disyuntor <span slot="count">12</span></chint-filter-option>
+          <chint-filter-option slot="options" control="none" show-count href="#sub-termicas">Térmicas <span slot="count">19</span></chint-filter-option>
+          <chint-filter-option slot="options" control="none" show-count href="#sub-afdd">AFDD <span slot="count">5</span></chint-filter-option>
+        </chint-filter-group>
+        <chint-filter-group type="box" open>
           <span slot="title">Polos (type=box)</span>
           <chint-filter-option slot="options" name="b-polos" value="2" show-count selected>Bipolar <span slot="count">10</span></chint-filter-option>
           <chint-filter-option slot="options" name="b-polos" value="4" show-count>Tetrapolar <span slot="count">25</span></chint-filter-option>
@@ -244,7 +250,7 @@
       </div>
     </div>
     <form id="demo-drawer-form">
-      <chint-filter-drawer id="demo-drawer">
+      <chint-filter-drawer id="demo-drawer" show-footer>
         <span slot="title">Filtros</span>
           <chint-filter-group slot="groups" type="box" open>
             <span slot="title">Tipo de documento</span>
@@ -266,6 +272,22 @@
           </chint-filter-group>
         <span slot="clear-label">Borrar filtros</span>
         <span slot="apply-label">Ver 36 resultados</span>
+      </chint-filter-drawer>
+      <chint-button type="tertiary" size="md" id="demo-subs-open">Ver subfamilias (bottom sheet de navegación, sin pie)</chint-button>
+      <chint-filter-drawer id="demo-subs">
+        <span slot="title">Subfamilias</span>
+        <div slot="groups" role="list" class="demo-nav-list">
+          <chint-filter-option role="listitem" control="none" show-count href="#sub-disyuntor">Disyuntor <span slot="count">12</span></chint-filter-option>
+          <chint-filter-option role="listitem" control="none" show-count href="#sub-t-rmicas">Térmicas <span slot="count">19</span></chint-filter-option>
+          <chint-filter-option role="listitem" control="none" show-count href="#sub-afdd">AFDD <span slot="count">5</span></chint-filter-option>
+          <chint-filter-option role="listitem" control="none" show-count href="#sub-descargador">Descargador <span slot="count">8</span></chint-filter-option>
+          <chint-filter-option role="listitem" control="none" show-count href="#sub-contactor">Contactor <span slot="count">10</span></chint-filter-option>
+          <chint-filter-option role="listitem" control="none" show-count href="#sub-telerruptor">Telerruptor <span slot="count">10</span></chint-filter-option>
+          <chint-filter-option role="listitem" control="none" show-count href="#sub-protector">Protector <span slot="count">7</span></chint-filter-option>
+          <chint-filter-option role="listitem" control="none" show-count href="#sub-seccionador">Seccionador <span slot="count">2</span></chint-filter-option>
+          <chint-filter-option role="listitem" control="none" show-count href="#sub-conmutadora">Conmutadora <span slot="count">2</span></chint-filter-option>
+          <chint-filter-option role="listitem" control="none" show-count href="#sub-accesorios-riel-din">Accesorios Riel DIN <span slot="count">35</span></chint-filter-option>
+        </div>
       </chint-filter-drawer>
     </form>
   </section>

@@ -14,12 +14,14 @@ export class ChintFormControl extends ChintElement {
     super();
     this.internals = this.attachInternals();
     this.internals.role = this.constructor.role;
+    // passive: la fila funciona como link (filter/option None con href) y no como control.
     this.addEventListener('click', (e) => {
-      if (this.disabled) return;
+      if (this.disabled || this.passive) return;
       e.preventDefault();
       this.activate();
     });
     this.addEventListener('keydown', (e) => {
+      if (this.passive) return;
       if (e.key === ' ' && !this.disabled) {
         e.preventDefault();
         this.activate();

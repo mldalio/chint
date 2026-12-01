@@ -25,7 +25,7 @@ const slot = (name, assignTo) => {
 
 export class ChintFilterDrawer extends ChintElement {
   static styles = css;
-  static observedAttributes = ['open'];
+  static observedAttributes = ['open', 'show-footer'];
 
   render() {
     const dialog = (this._dialog = el('dialog', 'drawer', 'dialog'));
@@ -51,7 +51,7 @@ export class ChintFilterDrawer extends ChintElement {
     panel.append(slot('groups', 'groups'));
     body.append(panel);
 
-    const footer = el('div', 'footer', 'footer');
+    const footer = (this._footer = el('div', 'footer', 'footer'));
     const clear = el('chint-button', 'clear', 'clear');
     clear.setAttribute('type', 'tertiary');
     clear.setAttribute('size', 'md');
@@ -88,6 +88,8 @@ export class ChintFilterDrawer extends ChintElement {
   close() { this.open = false; }
 
   update() {
+    // Show footer (Figma, activado por defecto): sin pie, el drawer es de navegación (bottom sheet de subfamilias).
+    this._footer.hidden = !this.hasAttribute('show-footer');
     const d = this._dialog;
     if (this.open && !d.open && this.isConnected) {
       d.showModal();

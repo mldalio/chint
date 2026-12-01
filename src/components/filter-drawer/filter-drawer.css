@@ -74,6 +74,7 @@
   border-block-start: var(--chint-border-default) solid var(--chint-color-border-default);
   background: var(--chint-color-bg-page);
 }
+.footer[hidden] { display: none; }
 .clear { flex: none; }
 .apply { flex: 1 1 0; min-inline-size: 0; }
 

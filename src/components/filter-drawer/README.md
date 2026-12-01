@@ -8,7 +8,7 @@ Figma: [filter/drawer · 1295:4108](https://www.figma.com/design/nXF3np2alZS19qd
 ```html
 <chint-button type="secondary" show-left-icon id="abrir-filtros">Filtros</chint-button>
 
-<chint-filter-drawer id="filtros">
+<chint-filter-drawer id="filtros" show-footer>
   <span slot="title">Filtros</span>
   <chint-filter-group slot="groups" type="box" open>…</chint-filter-group>
   <chint-filter-group slot="groups" type="box">…</chint-filter-group>
@@ -29,6 +29,7 @@ Figma: [filter/drawer · 1295:4108](https://www.figma.com/design/nXF3np2alZS19qd
 | Body · Panel · Groups | slot `groups` | `<chint-filter-group>` | — | Se pasan al `<chint-filter-panel>` interno (sin encabezado). |
 | Footer · Clear · Label | slot `clear-label` | texto | — | button Tertiary md («Borrar filtros»). |
 | Footer · Apply · Label | slot `apply-label` | texto | — | button Primary md. «Ver N resultados»: la cantidad la calcula la página con los datos y actualiza este texto. |
+| Show footer | `show-footer` | booleano | **apagado** | En Figma viene activado. Sin pie, el drawer es de navegación: bottom sheet de subfamilias con `<chint-filter-option control="none" href>` en el slot `groups`. |
 | — | `open` | booleano | cerrado | Abierto = `<dialog>` con `showModal()`. También `show()` y `close()`. |
 
 ## Comportamiento
