@@ -1,0 +1,87 @@
+/* <chint-search-suggestion> · Figma: search/suggestion (885:479). Solo tokens semánticos.
+   md: padding space/padding/md, gap space/gap/sm-md · sm: padding space/padding/sm-md, gap space/gap/sm. */
+:host { display: block; }
+
+.item,
+.skeleton {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm-md);
+  padding: var(--chint-space-padding-md);
+  /* TODO (diseño): radio enlazado al primitivo radius/8; se usa radius/sm (8). */
+  border-radius: var(--chint-radius-sm);
+  inline-size: 100%;
+}
+.item[data-size="sm"],
+.skeleton[data-size="sm"] {
+  gap: var(--chint-space-gap-sm);
+  padding: var(--chint-space-padding-sm-md);
+}
+.item[hidden], .skeleton[hidden], .thumb[hidden] { display: none; }
+
+.item {
+  color: var(--chint-color-text-primary);
+  text-decoration: none;
+  background: var(--_bg, transparent);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Miniatura sobre color/bg/brand-subtle con placeholder/image a opacity/placeholder.
+   TODO (diseño): 40 (md) y 32 (sm) sin token de medida; se arman con icon/* + padding. */
+.thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  inline-size: var(--_thumb);
+  block-size: var(--_thumb);
+  border-radius: var(--chint-radius-xs);
+  background: var(--chint-color-bg-brand-subtle);
+  --_thumb: calc(var(--chint-icon-md) * 2);            /* 40 */
+}
+[data-size="sm"] .thumb { --_thumb: calc(var(--chint-icon-sm) * 2); } /* 32 */
+::slotted([slot="image"]) { inline-size: 100%; block-size: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.placeholder {
+  color: var(--chint-color-icon-brand);
+  opacity: var(--chint-opacity-placeholder);
+  /* 28 (md) · 22 (sm) en Figma: se usa icon/lg y icon/md. */
+  inline-size: var(--chint-icon-lg);
+  block-size: var(--chint-icon-lg);
+}
+[data-size="sm"] .placeholder { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
+
+.texts {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xs);
+}
+.name { color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+.meta { color: var(--chint-color-text-secondary); }
+
+.arrow { color: var(--_arrow, var(--chint-color-icon-default)); }
+
+/* Focus (teclado): el anillo estándar; Figma dibuja un borde de 2 px color/border/focus pegado. */
+.item:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+  --_arrow: var(--chint-color-icon-brand);
+}
+@media (hover: hover) and (pointer: fine) {
+  .item:hover { --_bg: var(--chint-color-bg-subtle); --_arrow: var(--chint-color-icon-brand); }
+}
+.item:active { --_bg: var(--chint-color-bg-subtle); }
+
+/* Loading: esqueleto en color/bg/muted. */
+.skeleton .thumb { background: var(--chint-color-bg-muted); }
+.bars { flex: 1 1 0; display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); }
+.bar { display: block; border-radius: var(--chint-radius-xs); background: var(--chint-color-bg-muted); }
+/* TODO (diseño): barras sin token. md: 16 y 12 de alto (space/padding/md y sm-md), 324 y 216 de ancho (≈ 50 % y 33 %).
+   sm: 14 y 10 de alto (se usan sm-md y sm), 150 y 100 de ancho (≈ 60 % y 40 %). Sin animación: no hay tokens de movimiento. */
+.bar-name { block-size: var(--chint-space-padding-md); inline-size: 50%; }
+.bar-meta { block-size: var(--chint-space-padding-sm-md); inline-size: 33%; }
+[data-size="sm"] .bar-name { block-size: var(--chint-space-padding-sm-md); inline-size: 60%; }
+[data-size="sm"] .bar-meta { block-size: var(--chint-space-padding-sm); inline-size: 40%; }

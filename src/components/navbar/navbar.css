@@ -120,6 +120,42 @@ p { margin: 0; }
 .cards > li,
 .level-list > li { display: grid; }
 
+/* ── Panel de búsqueda (flujo Buscador general, 406:1261) ──
+   Debajo de la barra, en color/bg/page, con el ancho de contenido de la página (layout/max-width y layout/gutter).
+   TODO (diseño): en Figma los paddings (24 · 40 · 40, y 16 de lateral en Mobile) y los gaps (12 · 16 · 4) no están
+   enlazados a variables: se usan space/padding/xl, space/padding/xl-2xl, layout/gutter, space/gap/sm-md, md y xs.
+   TODO (diseño): sin token de scrim ni sombra: el panel no separa visualmente el contenido de abajo. */
+.search-panel {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  max-block-size: calc(100dvh - var(--chint-layout-navbar-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--chint-color-bg-page);
+}
+.search-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-sm-md);
+  max-inline-size: var(--chint-layout-max-width);
+  margin-inline: auto;
+  padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-xl-2xl);
+  padding-inline: var(--chint-layout-gutter);
+}
+.search-results {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-md);
+}
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xs);
+  align-self: stretch;
+}
+
 /* ── Mobile y Tablet (< 1024): logo md, buscar y hamburguesa; sin mega menú. ── */
 @media (max-width: 1023px) {
   .logo-lg { display: none; }

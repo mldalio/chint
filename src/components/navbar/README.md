@@ -1,6 +1,6 @@
 # chint-navbar
 
-Figma: [navbar · 395:147](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=395-147) · Mega menú y drawer: [02 Mega menu · 648:374](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=648-374) · Ficha: [doc/navbar](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1476-6274) (página 00 Documentación)
+Figma: [navbar · 395:147](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=395-147) · Mega menú y drawer: [02 Mega menu · 648:374](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=648-374) · Buscador: [Buscador general · 406:1261](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=406-1261) · Ficha: [doc/navbar](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1476-6274) (página 00 Documentación)
 
 > Barra de navegación principal del sitio. Size define el breakpoint: Desktop 1440, Desktop XL 1920, Wide 2560, Tablet 768 y Mobile 390 (en tablet/mobile, button/icon para buscar y menú hamburguesa). En código: <header> con <nav aria-label="Principal">.
 > — descripción del componente en Figma
@@ -27,6 +27,7 @@ Figma: [navbar · 395:147](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/W
 | Botón del drawer | `<a slot="cta">` | button Primary md a todo el ancho. Sin él, no se muestra. |
 | Texto del pie del drawer | `slot="legal"` | `role/body-sm` en `color/text/secondary`. |
 | Familias y subfamilias | `src/data/familias.js` (`getMenuFamilies`) | Nivel 1 = Macro_Familia, Nivel 2 = Familia, con cantidad de productos e imagen. |
+| Sugerencias del buscador | `src/data/buscar.js` (`searchProducts`) | Hasta 4 productos por búsqueda, con la meta «familia · subfamilia · datos». |
 
 ## Props y API
 
@@ -35,7 +36,10 @@ Figma: [navbar · 395:147](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/W
 | `home-href` | URL | Destino del logo. Por defecto `/`. |
 | `openMega()` · `closeMega()` | | Mega menú (Desktop). |
 | `openDrawer()` · `closeDrawer()` | | Drawer (Mobile y Tablet). |
-| evento `chint:search` | | Al tocar Buscar. Lo escucha el buscador (`TODO`: componente search sin construir). |
+| `results-href` | URL con `{query}` | Página de resultados («Ver todos» y Enter en la barra). Por defecto `/buscar?q={query}` (`TODO`, docs/urls.md). |
+| `product-href` | URL con `{slug}` | Ficha de cada sugerencia. Por defecto `/productos/{slug}` (`TODO`, docs/urls.md). |
+| `openSearch()` · `closeSearch()` | | Panel de búsqueda (todas las medidas). |
+| evento `chint:search` | | Al tocar Buscar, antes de abrir el panel. Cancelable: con `preventDefault()` el panel no se abre (la página puede usar su propio buscador). |
 
 Size de Figma no es una prop: Desktop ≥ 1024 px (media query); por debajo, la variante Tablet/Mobile.
 
@@ -44,6 +48,7 @@ Size de Figma no es una prop: Desktop ≥ 1024 px (media query); por debajo, la 
 - **Fijo arriba:** la barra es `position: fixed` y el host reserva `layout/navbar-height` en la página, así funciona aunque Webflow lo envuelva en un Code Embed (un `sticky` quedaría atrapado en ese contenedor). Ningún contenedor del navbar en Webflow puede tener `transform`, `filter` ni `contain` (cambian la referencia de `fixed`). Los anclas de la página quedan debajo de la barra: en Webflow conviene `scroll-padding-top` en el `html` del proyecto (no lo pone el componente).
 - **Mega menú:** clic o Enter en Productos lo abre y lo cierra (`aria-expanded`). Esc, clic afuera o salir con Tab lo cierran. Pasar el puntero o el foco por una familia la selecciona (menu/family Selected) y muestra sus subfamilias (card/family sm, Layout Leading) en el área `color/bg/subtle`, que sigue a sangre hasta el borde derecho.
 - **Drawer:** `<dialog>` con `showModal()` a pantalla completa, con su propia barra (logo, buscar y cerrar). Nivel 0: ítems (menu/primary Mobile) y pie. Nivel 1: familias (menu/family Mobile). Nivel 2: subfamilias (card/family sm, Layout Trailing; dos columnas en Tablet). Volver (button/icon Secondary sm) y «Ver todo» (button Tertiary md) en cada nivel. El foco va al botón Volver al cambiar de nivel. Esc lo cierra.
+- **Buscar** (flujo Buscador general, 406:1261): la lupa (button/icon Primary md con `aria-controls` y `open`) abre y cierra un panel debajo de la barra, en todas las medidas; en el drawer, la lupa lo cierra y abre el panel. El panel tiene [search/bar](../search-bar/README.md) (Horizontal desde 768, Compact con «Código o modelo» en Mobile) con el foco, y al escribir muestra hasta 4 [search/suggestion](../search-suggestion/README.md) (md en Desktop, sm por debajo) y el enlace [search](../search/README.md) «Ver todos los resultados para “…”». Si la respuesta tarda más de 300 ms, 3 sugerencias Loading. ↑↓ pasan el foco de la barra a las sugerencias y entre ellas (↑ en la primera vuelve a la barra); Enter abre la ficha. Enter en la barra va a la página de resultados (`chint:search-submit`, cancelable). Esc, clic afuera, la lupa o abrir el mega menú lo cierran.
 - Imagen de una subfamilia que no carga: se quita y la card queda sin recuadro.
 
 ## Tokens
@@ -51,11 +56,12 @@ Size de Figma no es una prop: Desktop ≥ 1024 px (media query); por debajo, la 
 - Barra: `color/bg/page`, borde inferior `border/default` en `color/border/subtle`. Alto 80: padding `space/padding/md` arriba y `md − border/default` abajo + button/icon md. Padding lateral `layout/gutter` (Mobile `space/padding/md`), ancho máximo `layout/max-width`. Menú con gap `space/gap/lg`; menú → Buscar `space/gap/xl-2xl`. Alto total = `layout/navbar-height` (80).
 - Mega menú: columna de familias `size/menu-column`, padding `space/padding/xl-2xl`, gap `space/gap/sm`; área `color/bg/subtle` con padding `space/padding/xl-2xl`, gap `space/gap/lg`; título `role/body-xl-strong`; grilla `repeat(auto-fill, minmax(layout/card-min-wide, 1fr))` con gap `space/gap/sm-md` (3 columnas en 1440, 4 desde 1920).
 - Drawer: cuerpo `color/bg/subtle` con padding `space/padding/md` (Tablet `space/padding/xl`), lista con gap `space/gap/sm`; barra de nivel `color/bg/page`; pie `color/bg/page` con gap `space/gap/lg`.
-- Capa 4 (barra y mega menú); el drawer va en el top layer.
+- Panel de búsqueda: `color/bg/page`, ancho `layout/max-width` con `layout/gutter`, padding `space/padding/xl` arriba y `space/padding/xl-2xl` abajo, gap `space/gap/sm-md` (barra → sugerencias), `space/gap/md` (sugerencias → enlace) y `space/gap/xs` entre sugerencias. Alto máximo: la pantalla menos `layout/navbar-height`, con scroll propio.
+- Capa 4 (barra, mega menú y panel de búsqueda); el drawer va en el top layer.
 
 ## Pendientes (TODO)
 
 - Diseño: el padding lateral de 24 del drawer en Tablet se aproxima con `space/padding/xl` (fluido, unos 27 a 768).
 - Redes del pie del drawer: faltan las URL (y los SVG en `src/base/icons.js`). No se muestran.
-- Buscador: Buscar emite `chint:search`; falta el componente search.
+- Buscador: paddings y gaps del panel sin variables en Figma (24 · 40 · 40; 16 de lateral en Mobile; gaps 12 · 16 · 4); sin scrim ni sombra que separe el panel del contenido; «búsquedas frecuentes» del estado 1 (Abierto, sin texto) sin diseño; sin estado «sin resultados» (hoy queda solo el enlace «Ver todos»). URL de la página de resultados.
 - Datos: nombres visibles y orden de familias en `src/data/nombres-familias.json` (provisorio); AUTOMATISMO, CARGADOR DE AUTO ELECTRICO y las familias sin nombre en Figma se ven con el código de la base. Imagen de familia = foto del primer producto (provisorio).
