@@ -1,6 +1,6 @@
 # chint-search
 
-Figma: [search · 904:26954](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=904-26954) · Flujo: [Buscador general · 406:1261](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=406-1261)
+Figma: [search · 904:26954](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=904-26954) · Ficha: [doc/search](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1531-6718) (página 00 Documentación) · Flujo: [Buscador general · 406:1261](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=406-1261)
 
 > Enlace al pie de las sugerencias que lleva a la página de resultados con el término buscado. También se activa con Enter cuando no hay ninguna sugerencia resaltada.
 > — descripción de las variantes en Figma (el set no tiene descripción)

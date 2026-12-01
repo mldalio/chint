@@ -1,6 +1,6 @@
 # chint-search-results
 
-Figma: [search/results · 1108:3345](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1108-3345)
+Figma: [search/results · 1108:3345](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1108-3345) · Ficha: [doc/search-results](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1531-6826) (página 00 Documentación)
 
 > Panel de resultados del buscador. Usa la misma carcasa que dropdown/menu (fondo color/bg/page, borde color/border/subtle, radio 16, padding 8, gap 4, sombra) para que ambos paneles flotantes se vean de la misma familia. Contiene instancias de search/suggestion; showFooter muestra u oculta el link “Ver todos los resultados”.
 > — descripción del componente en Figma
