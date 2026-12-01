@@ -24,7 +24,7 @@ Ficha de producto completa. Es el componente que se pega en el template del CMS 
 | Parte (Figma) | Componente | Datos |
 | --- | --- | --- |
 | product/summary | `<chint-product-summary>` | Migas (Inicio · Productos · Macro_Familia · Familia · SKU), imagen, categoría (`Familia`), resumen (`Descripcion`), variantes, «Ficha técnica» (`URL_Datasheet`). |
-| Variantes | `<chint-variant-selector>` + `<chint-variant-option>` (hasta 6) o `<chint-field-dropdown>` (más de 6) | Provisorio: grupos inferidos (decisión 2026-12-01). Elegir una opción lleva a la ficha de ese SKU. Combinación inexistente: Unavailable (lleva al primer SKU con ese valor). |
+| Variantes | `<chint-variant-selector>` + `<chint-variant-option>` (hasta 6) o `<chint-field-dropdown>` (más de 6) | Provisorio: grupos inferidos (decisión 2026-12-01). Elegir una opción lleva a la ficha de ese SKU. Combinación inexistente: en las opciones, Unavailable (lleva al primer SKU con ese valor); en el dropdown no se lista. Si el dropdown no tiene alternativa válida, no hay control: queda «Atributo: Valor». |
 | tab/list + paneles | `<chint-tab-list>` · `<chint-tab>` | Especificaciones (siempre) · Accesorios (n) · Compatibilidad (n) · Documentos (n). En un accesorio, Compatibilidad es la activa. |
 | Especificaciones | `<chint-product-spec-group>` · `<chint-product-spec-row>` | 4 grupos de Figma con asignación provisoria de columnas (`src/data/grupos-especificaciones.js`). Sin valor, la fila no se muestra; grupo vacío, tampoco. |
 | Accesorios · Compatibilidad | `<chint-section-heading>` · `<chint-product-related-group>` · `<chint-product-related-row>` | Accesorios inferidos (provisorio), agrupados por `Sub_Familia`. Fila: `Descripcion` + SKU. |
