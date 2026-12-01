@@ -330,3 +330,10 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - El área de clic deja de ser toda la fila: el link es el botón «Ver» (`<chint-button href>`, con el Hover, Pressed y foco de button Secondary) o, con `show-arrow` y en Mobile, la flecha (`<a>` con área táctil de 24 y hover en `color/text/link-hover`). El nombre es texto.
 - Nombre accesible de la acción: «Ver: <nombre>», porque «Ver» se repite en cada fila.
 - Cambiado en Figma (descripción del set, ficha `doc/product-related-row`, copia de DESIGN.md) y en código.
+
+## 2026-12-01 · Foto de la ficha: cuadrada, fija y sticky (pedido del equipo)
+
+- Antes, en Desktop la foto de product/summary tomaba el alto de la columna de datos (Media en `self-stretch` en Figma). En productos con pocos datos (por ejemplo AX-3C/11, sin variantes) la foto quedaba chica.
+- Ahora la foto es un cuadro **1:1** en todos los tamaños, como las fotos de la base (750 × 750), con `object-fit: contain`. No depende del alto de los datos.
+- En Desktop la foto queda fija arriba (`position: sticky`) mientras se desplazan datos largos, como en la ficha de Macroled.
+- Figma: Media pasó a 1:1 y alineada arriba en las cuatro variantes de product/summary (`1315:4993`).
