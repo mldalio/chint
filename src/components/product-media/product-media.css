@@ -1,0 +1,142 @@
+/* <chint-product-media> · Figma: product/media. Solo tokens semánticos.
+   Foto sobre un panel color/bg/subtle (radius/xl) que ocupa toda la columna; la foto entra entera (contain, sin
+   recorte) dentro del padding. multiply funde el fondo blanco de las fotos opacas con el panel, así las fotos
+   transparentes y las de fondo blanco se ven iguales. Zoom al costado (Desktop), Ampliar y Compartir. */
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-sm-md);
+  min-inline-size: 0;
+}
+[hidden] { display: none !important; }
+
+/* ── Foto ────────────────────────────────────────── */
+.stage-wrap { position: relative; }
+.stage {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  /* Panel 1:1 a todo el ancho de la columna. Tope de alto: que la foto, las migas y «Compartir» entren en la
+     pantalla debajo del navbar fijo (alto de la ventana − navbar − 2 × space/section/lg); el tope achica el alto,
+     no el ancho. */
+  inline-size: 100%;
+  aspect-ratio: 1;
+  max-block-size: calc(100dvh - var(--chint-layout-navbar-height) - 2 * var(--chint-space-section-lg));
+  padding: var(--chint-space-padding-2xl);
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-subtle);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+/* La foto entra entera en el área del panel menos el padding: contain, nunca recortada. */
+.stage-img {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  user-select: none;
+}
+.stage-img:not([src]) { display: none; }
+.placeholder {
+  inline-size: var(--chint-icon-2xl);
+  block-size: var(--chint-icon-2xl);
+  color: var(--chint-color-icon-brand);
+  opacity: var(--chint-opacity-placeholder);
+}
+.expand {
+  position: absolute;
+  inset-block-start: var(--chint-space-padding-md);
+  inset-inline-end: var(--chint-space-padding-md);
+}
+
+/* Zoom: panel del mismo tamaño que la foto, al costado (sobre la columna de datos), capa 2. */
+.zoom {
+  position: absolute;
+  z-index: 2;
+  /* Mismo alto que el panel de la foto (también cuando el tope de pantalla lo achica). */
+  inset-block: 0;
+  inset-inline-start: calc(100% + var(--chint-space-gap-3xl));
+  inline-size: 100%;
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-xl);
+  background-color: var(--chint-color-bg-subtle);
+  background-blend-mode: multiply;
+  background-repeat: no-repeat;
+  background-size: 250%;
+  box-shadow: var(--chint-elevation-overlay);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  /* TODO (diseño): sin tokens de movimiento (DESIGN.md §6); fundido corto fijo. */
+  transition: opacity 120ms ease, visibility 120ms;
+}
+.zoom.on { opacity: 1; visibility: visible; }
+@media (max-width: 1023px) {
+  .zoom { display: none; }
+  .stage { cursor: pointer; }
+}
+
+/* ── Compartir ───────────────────────────────────── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm-md);
+}
+.copied {
+  color: var(--chint-color-text-success);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.copied.on { opacity: 1; }
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Visor (Ampliar) ─────────────────────────────── */
+.viewer {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+}
+.viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.viewer-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: var(--chint-space-padding-md);
+  padding-inline: var(--chint-layout-gutter);
+}
+.viewer-body {
+  display: grid;
+  min-block-size: 0;
+  padding-block-end: var(--chint-space-padding-xl);
+  padding-inline: var(--chint-layout-gutter);
+}
+.viewer-img {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom, .copied { transition: none; }
+}
+

@@ -74,3 +74,12 @@
   align-items: start;
 }
 .demo-cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-inline-size: var(--chint-layout-measure); }
+
+/* El navbar es position: fixed. En la demo de componentes queda dentro de su sección: un transform en el host
+   lo vuelve el bloque contenedor de la barra fija (en la ficha y en Webflow no se pone). */
+#demo-navbar-el { transform: translateZ(0); }
+.demo-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
+  gap: var(--chint-space-gap-3xl);
+}

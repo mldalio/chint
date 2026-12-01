@@ -294,7 +294,7 @@
 
 ## navbar
 
-> Barra de navegación principal del sitio. Size define el breakpoint: Desktop 1440, Desktop XL 1920, Wide 2560, Tablet 768 y Mobile 390 (en tablet/mobile, button/icon para buscar y menú hamburguesa). En código: <header> con <nav aria-label="Principal">.
+> Barra de navegación principal del sitio. Size define el breakpoint: Desktop 1440, Desktop XL 1920, Wide 2560, Tablet 768 y Mobile 390 (en tablet/mobile, button/icon para buscar y menú hamburguesa). En código: <header> con <nav aria-label="Principal">. Fijo arriba: queda visible al desplazar la página (en código, position: fixed; el componente reserva layout/navbar-height en la página).
 
 - Incluye el mega menú (Desktop) y el drawer de tres niveles (Mobile y Tablet) de la página 02 Mega menu (`648:374`). Links por `<a slot="links">`; familias desde `src/data/familias.js`.
 
@@ -328,9 +328,21 @@
 
 - Size es media query (5 · 3 · 1 cards por página). En código: slots `title` y `link`, `href`, `show-link`, cards hijas.
 
+## product/media
+
+> Foto del producto en la ficha (siempre una): panel color/bg/subtle (radius/xl, padding space/padding/2xl) a todo el ancho de la columna, con la foto entera adentro (contain, nunca recortada; en código, multiply funde el fondo blanco de las fotos opacas con el panel). Ampliar: button/icon Primary sm con icon/zoom-in, abre product/media-viewer. Compartir: button Secondary sm con icon/share; con mouse copia el enlace y avisa «Enlace copiado», en pantallas táctiles abre la hoja nativa. State=Zoom: al pasar el mouse (Desktop), panel del mismo alto al costado con la foto agrandada (250 %) siguiendo el cursor. Breakpoint=Mobile: tocar la foto abre el visor. La foto no supera el alto de la pantalla menos el navbar.
+
+- Breakpoint y State son media query y hover. En código: `<img>` hijo, `share-title`, `openViewer()`. Construido primero en código a pedido del equipo (decisiones 2026-12-01).
+
+## product/media-viewer
+
+> Visor de la foto de product/media (botón Ampliar o tocar la foto). <dialog> modal a pantalla completa sobre color/bg/page (sin scrim: no hay token), con cerrar (button/icon Tertiary md, icon/close) y la foto entera (contain). Esc cierra.
+
+- Lo arma `<chint-product-media>` (`openViewer()`).
+
 ## product/summary
 
-> Encabezado de la ficha de producto: migas de pan, foto y datos principales. Category, Name y Summary son editables desde las propiedades. La foto se cambia reemplazando el relleno de Photo. Media es cuadrada (1:1, proporción bloqueada) en todos los tamaños y no se estira con los datos; en Desktop queda alineada arriba y en código es sticky mientras se desplazan datos largos. Variants: slot para variant/selector (uno por atributo). Actions: slot para los botones (máximo 2). Size=Desktop 1440, Desktop XL 1920/2560 (ancho máximo 1792), Tablet 768 y Mobile 390 (foto arriba, datos abajo). breadcrumbs está expuesta para editar la ruta.
+> Encabezado de la ficha de producto: migas de pan, foto y datos principales. Category, Name y Summary son editables desde las propiedades. La foto se cambia reemplazando el relleno de Photo. Media lleva una instancia de product/media (foto en panel color/bg/subtle, Ampliar y Compartir): no se estira con los datos; en Desktop queda alineada arriba y en código es sticky debajo del navbar fijo mientras se desplazan datos largos. Variants: slot para variant/selector (uno por atributo). Actions: slot para los botones (máximo 2). Size=Desktop 1440, Desktop XL 1920/2560 (ancho máximo 1792), Tablet 768 y Mobile 390 (foto arriba, datos abajo). breadcrumbs está expuesta para editar la ruta.
 
 - Size es media query. En código: slots `breadcrumbs`, `image`, `category`, `title` (h1), `summary`, `variants`, `actions`.
 

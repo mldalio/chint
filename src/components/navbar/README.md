@@ -41,6 +41,7 @@ Size de Figma no es una prop: Desktop ≥ 1024 px (media query); por debajo, la 
 
 ## Comportamiento
 
+- **Fijo arriba:** la barra es `position: fixed` y el host reserva `layout/navbar-height` en la página, así funciona aunque Webflow lo envuelva en un Code Embed (un `sticky` quedaría atrapado en ese contenedor). Ningún contenedor del navbar en Webflow puede tener `transform`, `filter` ni `contain` (cambian la referencia de `fixed`). Los anclas de la página quedan debajo de la barra: en Webflow conviene `scroll-padding-top` en el `html` del proyecto (no lo pone el componente).
 - **Mega menú:** clic o Enter en Productos lo abre y lo cierra (`aria-expanded`). Esc, clic afuera o salir con Tab lo cierran. Pasar el puntero o el foco por una familia la selecciona (menu/family Selected) y muestra sus subfamilias (card/family sm, Layout Leading) en el área `color/bg/subtle`, que sigue a sangre hasta el borde derecho.
 - **Drawer:** `<dialog>` con `showModal()` a pantalla completa, con su propia barra (logo, buscar y cerrar). Nivel 0: ítems (menu/primary Mobile) y pie. Nivel 1: familias (menu/family Mobile). Nivel 2: subfamilias (card/family sm, Layout Trailing; dos columnas en Tablet). Volver (button/icon Secondary sm) y «Ver todo» (button Tertiary md) en cada nivel. El foco va al botón Volver al cambiar de nivel. Esc lo cierra.
 - Imagen de una subfamilia que no carga: se quita y la card queda sin recuadro.

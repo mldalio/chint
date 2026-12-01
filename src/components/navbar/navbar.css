@@ -1,9 +1,12 @@
 /* <chint-navbar> · Figma: navbar (395:147) y 02 Mega menu (648:374). Solo tokens semánticos.
-   Capa 4 (DESIGN.md §2 · Capas): la barra y el mega menú quedan sobre el contenido. El drawer es un <dialog> (top layer). */
+   Capa 4 (DESIGN.md §2 · Capas): la barra y el mega menú quedan sobre el contenido. El drawer es un <dialog> (top layer).
+   Fijo arriba: la barra es position: fixed y el host reserva su alto (layout/navbar-height) en la página, así funciona
+   aunque Webflow lo envuelva en un Code Embed (un sticky quedaría atrapado en ese contenedor). */
 :host {
   position: relative;
   z-index: 4;
   display: block;
+  block-size: var(--chint-layout-navbar-height);
 }
 [hidden] { display: none !important; }
 ul { margin: 0; padding: 0; list-style: none; }
@@ -12,6 +15,11 @@ p { margin: 0; }
 /* ── Barra ─────────────────────────────────────────
    Alto 80: padding superior space/padding/md + botón de 48 + padding inferior (md − borde) + borde. */
 .bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  box-sizing: border-box;
+  block-size: var(--chint-layout-navbar-height);
   background: var(--chint-color-bg-page);
   border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
 }
