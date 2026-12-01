@@ -328,3 +328,9 @@
 > Encabezado de la ficha de producto: migas de pan, foto y datos principales. Category, Name y Summary son editables desde las propiedades. La foto se cambia reemplazando el relleno de Photo. Variants: slot para variant/selector (uno por atributo). Actions: slot para los botones (máximo 2). Size=Desktop 1440, Desktop XL 1920/2560 (ancho máximo 1792), Tablet 768 y Mobile 390 (foto arriba, datos abajo). breadcrumbs está expuesta para editar la ruta.
 
 - Size es media query. En código: slots `breadcrumbs`, `image`, `category`, `title` (h1), `summary`, `variants`, `actions`.
+
+## Ficha de producto (página)
+
+> Página 06 Ficha, sección «Ficha principal - Breakpoints» (`513:2429`). No es un componente de la página 00 Componentes: es la composición de la ficha.
+
+- `<chint-product-page data-product="<slug>">` con el `<h1 slot="title">` del CMS. Usa product/summary, tab/list, product/spec-group, product/related-group, document/row y section/related-products. Datos: `src/data/productos.js`.

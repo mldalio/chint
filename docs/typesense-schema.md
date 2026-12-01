@@ -51,6 +51,11 @@ Columnas vacías en todas las filas (se ignoran): `Material`, `Color`, `Soporte`
 
 ## Lo que falta en la base
 
+- `TODO` **Grupo de cada característica** (Generales, Eléctricas, Mecánicas e instalación, Normas y certificaciones, de Figma): no hay campo. Provisorio en `src/data/grupos-especificaciones.js` (decisión 2026-12-01).
+- `TODO` **Variantes:** no hay campo que agrupe los SKU de un mismo producto ni que diga qué atributos los distinguen. Provisorio: se infiere de `chint-filtros.csv` (decisión 2026-12-01).
+- `TODO` **Productos relacionados**, **nombre comercial** corto (Figma: «Bobina 220 VCA»), **resumen** de la ficha y **clasificación de accesorios** (Repuestos · Accesorios · Complementos): no hay campos.
+- `TODO` **Explicación de cada característica** (tooltip de la fila de especificaciones): no hay campo.
+
 - **Slug:** no hay columna. Se genera desde el SKU con `src/data/slug.js` (ver `docs/decisiones.md`).
 - `TODO` **Accesorios:** no hay campo que vincule un producto con sus accesorios. Mientras tanto, para pruebas, se infieren de la descripción con `scripts/accesorios-inferidos.mjs` (provisorio, ver `docs/decisiones.md`). El equipo revisa `docs/accesorios-revision.csv` para cargar el campo real.
 - `TODO` **Descargas:** solo hay un archivo por producto (`URL_Datasheet`). Faltan los demás tipos (catálogo, manual, certificados, CAD…) si el diseño los pide.
