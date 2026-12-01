@@ -31,8 +31,7 @@
 }
 .tabs chint-tab-list { margin-block-end: calc(var(--chint-border-default) * -1); }
 
-/* Panel de la pestaña: mismo ritmo vertical que las demás secciones (space/section/padding-*).
-   TODO (diseño): la pantalla 06 Ficha todavía dibuja 60 (Especificaciones) y 48/72 (Accesorios, Compatibilidad, Documentos). */
+/* Panel de la pestaña: mismo ritmo vertical que las demás secciones (space/section/padding-*; Figma 06 Ficha: 24 · 32 · 48). */
 .panel {
   padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom);
   padding-inline: var(--chint-layout-gutter);

@@ -576,7 +576,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - card/product: gap entre pills en el primitivo `space/4`; alto de imagen de 160 (1 column) y 140 (2 columns) sin token; la descripción dice que Mobile va sin borde ni radio pero la variante 1 column los tiene.
 - product/related-group: padding y gap de las filas en el primitivo `space/8`.
 - section/related-products y product/summary: paddings verticales sin variable enlazada en Figma (las variantes no tienen modo propio; valores fijos 48 · 32 · 24 que coinciden con `space/section/padding-*`) y gap de 32 fijo sin variable.
-- Ficha: la pantalla 06 Ficha todavía dibuja los paneles de pestañas con 60 · 48/72 (el código usa `space/section/padding-*`: 48); padding de la barra de pestañas (24) sin variable; accesorios divididos en Repuestos · Accesorios · Complementos sin dato en la base; textos de tooltip de especificaciones (hoy un borrador provisorio en `src/data/ayudas-especificaciones.js`, a revisar por el equipo).
+- Ficha: paneles de pestañas en 48 · 32 · 24 sin variable enlazada en Figma (coinciden con `space/section/padding-*`); padding de la barra de pestañas (24) sin variable; accesorios divididos en Repuestos · Accesorios · Complementos sin dato en la base; textos de tooltip de especificaciones (hoy un borrador provisorio en `src/data/ayudas-especificaciones.js`, a revisar por el equipo).
 - breadcrumbs: sin Hover.
 - navbar: padding lateral de 24 del drawer en Tablet (en código `space/padding/xl`, fluido).
 - product/media: tokens de movimiento del zoom; factor de zoom (250 %) y tope de alto de la foto a confirmar; scrim del visor.

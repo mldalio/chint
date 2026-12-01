@@ -364,3 +364,4 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **Figma:** las variantes de product/summary y section/related-products quedan en 48 · 32 · 24 (Desktop y Desktop XL · Tablet · Mobile). No se enlazó la variable porque las variantes no tienen modo propio y Mobile mostraría el valor de Desktop.
 - **`space/gap/2xl` Mobile 40 → 32**, igual que `space/padding/2xl`: con el mismo nombre, gap y padding valen lo mismo en todos los modos.
 - **Sin cambios:** el footer (padding `4xl` 80, columnas `gap/5xl` 96) mantiene el espaciado de su componente en Figma.
+- **06 Ficha (Figma):** el panel de cada pestaña de las 20 pantallas finales (sección `513:2429`) pasó de 60/60, 48/72 o 40/64 a 48 (1440, 1920 y 2560), 32 (Tablet) y 24 (Mobile). Los cuatro frames sueltos fuera de la sección son una versión anterior sin componentes y no se tocaron.
