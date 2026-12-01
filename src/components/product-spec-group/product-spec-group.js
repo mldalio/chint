@@ -14,7 +14,7 @@ export class ChintProductSpecGroup extends ChintElement {
     header.className = 'header';
     header.setAttribute('part', 'header');
     const title = document.createElement('span');
-    title.className = 'title role-body-lg';
+    title.className = 'title role-body-lg-strong';
     const titleSlot = (this._titleSlot = document.createElement('slot'));
     titleSlot.name = 'title';
     titleSlot.addEventListener('slotchange', () => this.update());

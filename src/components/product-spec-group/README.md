@@ -30,7 +30,7 @@ Figma: [product/spec-group · 1211:11521](https://www.figma.com/design/nXF3np2al
 ## Tokens
 
 - `color/bg/page`, borde `border/default` en `color/border/default`, radio `radius/sm`.
-- Encabezado: `color/bg/subtle`, padding `space/padding/lg`, línea inferior `color/border/default`; título `role/body-lg` en `color/text/primary`, cantidad `role/label` en `color/text/tertiary`.
+- Encabezado: `color/bg/subtle`, padding `space/padding/lg`, línea inferior `color/border/default`; título `role/body-lg-strong` en `color/text/primary` (bold desde 2026-12-01), cantidad `role/label` en `color/text/tertiary`.
 
 ## Pendientes (TODO)
 
