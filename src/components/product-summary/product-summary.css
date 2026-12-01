@@ -72,6 +72,7 @@
   font-family: var(--chint-font-family-sans);
   font-size: var(--chint-type-heading-1-size);
   line-height: var(--chint-type-heading-1-leading);
+  letter-spacing: var(--chint-type-heading-1-tracking);
   font-weight: var(--chint-font-weight-bold);
 }
 .summary { color: var(--chint-color-text-secondary); }

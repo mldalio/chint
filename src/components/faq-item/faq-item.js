@@ -20,7 +20,7 @@ export class ChintFaqItem extends ChintElement {
     b.setAttribute('part', 'question');
     // El estilo de texto va en un span: el reset del botón pisaría la clase role-*.
     const text = document.createElement('span');
-    text.className = 'text role-body-strong';
+    text.className = 'text role-body-lg-strong';
     text.append(document.createElement('slot'));
     this._plus = icon('plus');
     this._minus = icon('minus');

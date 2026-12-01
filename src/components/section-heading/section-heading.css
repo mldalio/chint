@@ -31,6 +31,7 @@
   font-weight: var(--chint-font-weight-bold);
   font-size: var(--chint-type-heading-2-size);
   line-height: var(--chint-type-heading-2-leading);
+  letter-spacing: var(--chint-type-heading-2-tracking);
   color: var(--chint-color-text-primary);
   overflow-wrap: anywhere;
 }
@@ -60,5 +61,6 @@
   ::slotted([slot="title"]) {
     font-size: var(--chint-type-heading-3-size);
     line-height: var(--chint-type-heading-3-leading);
+    letter-spacing: var(--chint-type-heading-3-tracking);
   }
 }

@@ -345,3 +345,13 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - Zoom al pasar el mouse (Desktop), Ampliar (visor a pantalla completa) y Compartir (copia el enlace; en pantallas táctiles, hoja nativa), como en la ficha de Macroled. Se construyó primero en código y después se pasó a Figma, con los íconos que Figma ya tenía sugeridos (icon/zoom-in e icon/share).
 - Tamaño: el panel no supera el alto de la pantalla menos el navbar y 2 × `space/section/lg`, para que foto, migas y Compartir entren en pantalla. Para achicarla o agrandarla se cambia ese descuento.
 - El navbar queda fijo arriba (`position: fixed`; el host reserva `layout/navbar-height`). La foto del resumen es sticky debajo del navbar.
+
+## 2026-12-01 · Escala tipográfica: sin crecimiento en Wide, tracking y roles alineados (pedido del equipo)
+
+- **Problema:** en Wide (≥ 2560 px) los textos chicos pasaban a 18 px (`body`, `body-sm`, `label-lg`, `label` y `label-sm` iguales) y los títulos no crecían: un tag de 12 px subía un 50 % y la jerarquía se aplanaba. Entre 1440 y 2559 todo quedaba fijo y en 2560 saltaba.
+- **Wide = Desktop** en `2 · Semantic · Type` (Figma). El texto crece de 390 a 1440 px (`clamp()`) y después queda fijo; en pantallas grandes crece el aire (`layout/gutter`, `layout/max-width`), no la letra. El modo Wide se mantiene en Figma por si hace falta un ajuste puntual.
+- **`role/body-xl` Mobile 16/24 → 18/28**, para que no sea igual a `body` y `body-lg` en Mobile (cifras de stat/item, tab lg, menú mobile, títulos de panel).
+- **`role/label-sm` borrado** (era idéntico a `role/label`; ningún componente lo usaba). Sus 733 usos en Figma (páginas de tokens y wireframes) pasaron a `role/label`; se borraron `type/label-sm/*`.
+- **Tracking** en el `letterSpacing` de los estilos: −2 % en display, display-sm y heading-1; −1 % en heading-2 y heading-3. Figma no permite enlazar el tracking a una variable en %, así que vive en el estilo y el export lo lleva a `--chint-type-<rol>-tracking` (em) y a las clases `.role-*`. text/eyebrow: +6 % en su capa Label.
+- **Roles alineados:** faq/item (pregunta) y product/compatibility-link (título) pasan a `role/body-lg-strong`, como los demás encabezados de acordeón y títulos de fila; el título «Filtros» de filter/drawer pasa a `role/body-xl-strong`, como filter/panel-header. Cambiado en Figma y en código.
+- **Descartado por ahora:** `role/body-sm` 14/20. Se probó en Figma y achicaba 4 px los controles que lo usan y ajustan al contenido (button md 48 → 44, sm 40 → 36, tab sm), así que se volvió a 14/24. Queda pendiente en DESIGN.md §12.

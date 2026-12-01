@@ -28,7 +28,7 @@ Figma: [product/compatibility-link · 761:118](https://www.figma.com/design/nXF3
 
 - Fondo `color/bg/brand-subtle`, borde `border/default` en `color/border/brand`, radio `radius/sm`, padding `space/padding/md`, gap `space/gap/md`.
 - Miniatura `size/thumbnail` en `color/bg/subtle`, radio `radius/xs`, padding `space/padding/2xs` (la imagen la llena).
-- Title `role/body-strong` en `color/text/primary`; Detail `role/body-sm` en `color/text/secondary`; Action `role/body-sm` en `color/text/link` (hover `color/text/link-hover`, Figma no lo dibuja).
+- Title `role/body-lg-strong` en `color/text/primary`; Detail `role/body-sm` en `color/text/secondary`; Action `role/body-sm` en `color/text/link` (hover `color/text/link-hover`, Figma no lo dibuja).
 
 ## Pendientes (TODO)
 

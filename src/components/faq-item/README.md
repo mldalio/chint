@@ -27,7 +27,7 @@ Figma: [faq/item · 1454:10229](https://www.figma.com/design/nXF3np2alZS19qd64wv
 
 ## Tokens
 
-- Pregunta `role/body-strong` en `color/text/primary` (hover `color/text/link-hover`), ícono `icon/md` en `color/icon/default`, padding `space/padding/md-lg`, gap `space/gap/md`. Divisor `border/default` en `color/border/default`.
+- Pregunta `role/body-lg-strong` en `color/text/primary` (hover `color/text/link-hover`), ícono `icon/md` en `color/icon/default`, padding `space/padding/md-lg`, gap `space/gap/md`. Divisor `border/default` en `color/border/default`.
 - Respuesta `role/body` en `color/text/secondary`, a `space/gap/sm` de la pregunta.
 
 ## Pendientes (TODO)

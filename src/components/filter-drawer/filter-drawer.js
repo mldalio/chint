@@ -31,7 +31,7 @@ export class ChintFilterDrawer extends ChintElement {
     dialog.setAttribute('aria-labelledby', 'title');
 
     const top = el('div', 'top-bar', 'top-bar');
-    const title = el('span', 'title role-heading-3', 'title');
+    const title = el('span', 'title role-body-xl-strong', 'title');
     title.id = 'title';
     title.append(slot('title'));
     const close = el('chint-button-icon', 'close', 'close');

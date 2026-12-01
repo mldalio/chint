@@ -45,7 +45,7 @@ Figma: [filter/drawer · 1295:4108](https://www.figma.com/design/nXF3np2alZS19qd
 ## Tokens
 
 - Fondo `color/bg/page`. Bordes de 1 px (`border/default`) en `color/border/default` debajo del encabezado y arriba del footer.
-- Encabezado: padding `space/padding/sm-md` (vertical), `md` (izquierda) y `sm` (derecha); título `role/heading-3`.
+- Encabezado: padding `space/padding/sm-md` (vertical), `md` (izquierda) y `sm` (derecha); título `role/body-xl-strong` (el mismo que filter/panel-header).
 - Body: padding `space/padding/md`.
 - Footer: padding `sm-md` arriba y `md` en el resto; gap `space/gap/sm-md`. Limpiar ajusta a su texto; Ver resultados ocupa el resto.
 

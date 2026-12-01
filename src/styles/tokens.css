@@ -272,8 +272,8 @@
   --chint-type-heading-2-leading: clamp(var(--chint-font-leading-32), 1.8143rem + 0.7619vw, var(--chint-font-leading-40)); /** Interlineado del estilo role/heading-2. */
   --chint-type-heading-3-size: clamp(var(--chint-font-size-20), 1.1571rem + 0.381vw, var(--chint-font-size-24)); /** Tamaño del estilo role/heading-3. */
   --chint-type-heading-3-leading: clamp(var(--chint-font-leading-28), 1.6571rem + 0.381vw, var(--chint-font-leading-32)); /** Interlineado del estilo role/heading-3. */
-  --chint-type-body-xl-size: clamp(var(--chint-font-size-16), 0.9071rem + 0.381vw, var(--chint-font-size-20)); /** Tamaño del estilo role/body-xl. */
-  --chint-type-body-xl-leading: clamp(var(--chint-font-leading-24), 1.4071rem + 0.381vw, var(--chint-font-leading-28)); /** Interlineado del estilo role/body-xl. */
+  --chint-type-body-xl-size: clamp(var(--chint-font-size-18), 1.0786rem + 0.1905vw, var(--chint-font-size-20)); /** Tamaño del estilo role/body-xl. */
+  --chint-type-body-xl-leading: var(--chint-font-leading-28); /** Interlineado del estilo role/body-xl. */
   --chint-type-body-xl-weight-strong: var(--chint-font-weight-bold);
   --chint-type-body-size: var(--chint-font-size-16); /** Tamaño del estilo role/body. */
   --chint-type-body-leading: var(--chint-font-leading-24); /** Interlineado del estilo role/body. */
@@ -287,9 +287,6 @@
   --chint-type-label-size: var(--chint-font-size-12); /** Tamaño del estilo role/label. */
   --chint-type-label-leading: var(--chint-font-leading-16); /** Interlineado del estilo role/label. */
   --chint-type-label-weight-strong: var(--chint-font-weight-bold);
-  --chint-type-label-sm-size: var(--chint-font-size-12); /** Mínimo 12 px en Desktop y Mobile (antes 10 px). En Wide sube a 18 como el resto de los tamaños chicos. */
-  --chint-type-label-sm-leading: var(--chint-font-leading-16); /** Interlineado del estilo role/label-sm. */
-  --chint-type-label-sm-weight-strong: var(--chint-font-weight-bold);
   --chint-type-body-lg-size: clamp(var(--chint-font-size-16), 0.9536rem + 0.1905vw, var(--chint-font-size-18)); /** Tamaño del estilo role/body-lg. */
   --chint-type-body-lg-leading: clamp(var(--chint-font-leading-24), 1.4071rem + 0.381vw, var(--chint-font-leading-28)); /** Interlineado del estilo role/body-lg. */
   --chint-type-body-lg-weight-strong: var(--chint-font-weight-bold);
@@ -305,6 +302,11 @@
   --chint-size-thumbnail-lg: var(--chint-space-80); /** Lado de la imagen de card/family Size sm (mega menú). */
   --chint-size-accent-sm-width: var(--chint-space-6); /** Ancho del acento de menú (accent Menu=Default, en menu/family Selected). */
   --chint-size-accent-sm-height: var(--chint-space-24); /** Alto del acento de menú (accent Menu=Default, en menu/family Selected). */
+  --chint-type-display-tracking: -0.02em; /** Tracking del estilo role/display (-2 % en Figma). */
+  --chint-type-display-sm-tracking: -0.02em; /** Tracking del estilo role/display-sm (-2 % en Figma). */
+  --chint-type-heading-1-tracking: -0.02em; /** Tracking del estilo role/heading-1 (-2 % en Figma). */
+  --chint-type-heading-2-tracking: -0.01em; /** Tracking del estilo role/heading-2 (-1 % en Figma). */
+  --chint-type-heading-3-tracking: -0.01em; /** Tracking del estilo role/heading-3 (-1 % en Figma). */
 }
 
 /* Tablet */
@@ -336,17 +338,6 @@
   :root {
     --chint-space-section-padding-top: var(--chint-space-128);
     --chint-space-section-padding-bottom: var(--chint-space-128);
-    --chint-type-body-size: var(--chint-font-size-18);
-    --chint-type-body-leading: var(--chint-font-leading-28);
-    --chint-type-body-sm-size: var(--chint-font-size-18);
-    --chint-type-body-sm-leading: var(--chint-font-leading-28);
-    --chint-type-label-lg-size: var(--chint-font-size-18);
-    --chint-type-label-lg-leading: var(--chint-font-leading-24);
-    --chint-type-label-size: var(--chint-font-size-18);
-    --chint-type-label-leading: var(--chint-font-leading-24);
-    --chint-type-label-sm-size: var(--chint-font-size-18);
-    --chint-type-label-sm-leading: var(--chint-font-leading-24);
-    --chint-type-body-lg-size: var(--chint-font-size-20);
     --chint-layout-gutter: var(--chint-space-64);
     --chint-layout-viewport: var(--chint-breakpoint-3xl);
   }

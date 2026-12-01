@@ -133,6 +133,9 @@ const roles = readJSON(join(FIGMA, 'text-styles.json')).styles.map((s) => ({
   fontWeight: s.bound.fontStyle,
   fontSize: s.bound.fontSize,
   lineHeight: s.bound.lineHeight,
+  // Tracking: Figma lo guarda en % del tamaño en el estilo (no se puede enlazar a una variable en %).
+  // -2 % = -0.02em. 0 = sin letter-spacing.
+  letterSpacing: s.letterSpacing ?? 0,
 }));
 
 const out = {
