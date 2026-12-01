@@ -24,14 +24,15 @@
 /* Migas: Figma 32 arriba en Desktop, 24 en Mobile (space/padding/xl). */
 .crumbs { padding-block-start: var(--chint-space-padding-xl); }
 
-/* Encabezado: section/xs arriba, section/2xs abajo (Figma: 48 · 32 Desktop, 32 · 24 Mobile). */
+/* Encabezado: section/xs arriba, section/2xs abajo (Figma: 48 · 32 Desktop, 32 · 24 Mobile).
+   Título (y «Ver subfamilias» en Mobile y Tablet) y debajo el buscador del nivel, gap space/gap/md. */
 .header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  flex-direction: column;
   gap: var(--chint-space-gap-md);
   padding-block: var(--chint-space-section-xs) var(--chint-space-section-2xs);
 }
+.title-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--chint-space-gap-md); }
 .title { min-inline-size: 0; }
 
 /* Título del nivel (h1 del CMS por slot): role/heading-2. */
@@ -68,28 +69,13 @@
 
 .main { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); min-inline-size: 0; }
 
-/* Barra: chips + «Borrar filtros» a la izquierda; cantidad + vista a la derecha. */
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--chint-space-gap-sm) var(--chint-space-gap-md);
-}
-.applied { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm) var(--chint-space-gap-md); min-inline-size: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-sm); }
-.applied[hidden],
-.chips[hidden],
-.clear[hidden],
-.filters-button[hidden],
+/* La barra de resultados es <chint-results-toolbar> (chips, cantidad, Ordenar por, vista, Filtros). */
 .more[hidden],
 .pagination[hidden] { display: none; }
-.meta { display: flex; align-items: center; gap: var(--chint-space-gap-sm); margin-inline-start: auto; }
-.count, .showing { margin: 0; color: var(--chint-color-text-secondary); }
+.showing { margin: 0; color: var(--chint-color-text-secondary); }
 
-/* Botones solo de Mobile y Tablet. */
-.nav-button,
-.filters-button { display: none; }
+/* «Ver familias / Ver subfamilias»: solo Mobile y Tablet. */
+.nav-button { display: none; }
 
 /* Grilla: columnas por ancho mínimo de card (layout/card-min), gap 16 (space/gap/md). */
 .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--chint-layout-card-min), 1fr)); gap: var(--chint-space-gap-md); }
@@ -129,11 +115,6 @@
   .body { grid-template-columns: minmax(0, 1fr); }
   .aside { display: none; }
   .nav-button { display: inline-flex; }
-  .filters-button { display: inline-flex; }
-  /* Botón Filtros a la izquierda de los chips; la cantidad pasa a su propia fila (Figma Mobile y Tablet). */
-  .toolbar { flex-direction: column; align-items: stretch; }
-  .meta { margin-inline-start: 0; justify-content: space-between; }
-  .clear { display: none; }
   .main { gap: var(--chint-space-gap-md); }
 }
 
@@ -147,7 +128,6 @@
 @media (max-width: 767px) {
   .body { padding-inline: 0; }
   .toolbar, .paging { padding-inline: var(--chint-layout-gutter); }
-  .meta chint-control-view-switcher { display: none; }
   /* card/product Layout=Mobile · 2 columns: sin gap, cada card con borde derecho e inferior. */
   .results[data-view="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
   .results[data-view="list"] { padding-inline: var(--chint-layout-gutter); }

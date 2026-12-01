@@ -410,6 +410,42 @@
     </div>
   </section>
 
+  <section class="demo-section" aria-labelledby="demo-results-toolbar">
+    <h2 id="demo-results-toolbar" class="role-heading-3">results/toolbar</h2>
+    <p class="role-body-sm demo-muted">Figma 1558:9689. Breakpoint por media query: una fila desde 1024; por debajo, dos filas (Filtros + chips · cantidad + orden). Debajo: con filtros aplicados, solo cantidad y orden (03 Resultados), y cantidad larga.</p>
+    <div class="demo-stack">
+      <chint-results-toolbar show-filters filters-count="2" show-applied show-count show-sort show-view active-view="grid">
+        <chint-chip-filter slot="applied" selected show-close aria-label="Quitar filtro: 2P">2P</chint-chip-filter>
+        <chint-chip-filter slot="applied" selected show-close aria-label="Quitar filtro: 30 mA">30 mA</chint-chip-filter>
+        <span slot="count">10 productos</span>
+        <chint-field-dropdown slot="sort" label-inside name="orden-1">
+          <span slot="label">Ordenar por</span>
+          <chint-dropdown-option slot="options" value="recomendados" selected>Recomendados</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="codigo-asc">Código A–Z</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="codigo-desc">Código Z–A</chint-dropdown-option>
+        </chint-field-dropdown>
+      </chint-results-toolbar>
+      <chint-results-toolbar show-count show-sort>
+        <span slot="count">Mostrando 8 de 53 resultados</span>
+        <chint-field-dropdown slot="sort" label-inside name="orden-2">
+          <span slot="label">Ordenar por</span>
+          <chint-dropdown-option slot="options" value="relevancia" selected>Más relevantes</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="recomendados">Recomendados</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="codigo-asc">Código A–Z</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="codigo-desc">Código Z–A</chint-dropdown-option>
+        </chint-field-dropdown>
+      </chint-results-toolbar>
+      <chint-results-toolbar show-filters show-count show-sort show-view>
+        <span slot="count">1.227 productos en todas las categorías del catálogo, un texto bastante más largo de lo habitual</span>
+        <chint-field-dropdown slot="sort" label-inside name="orden-3">
+          <span slot="label">Ordenar por</span>
+          <chint-dropdown-option slot="options" value="recomendados" selected>Recomendados</chint-dropdown-option>
+          <chint-dropdown-option slot="options" value="codigo-asc">Código A–Z</chint-dropdown-option>
+        </chint-field-dropdown>
+      </chint-results-toolbar>
+    </div>
+  </section>
+
   <section class="demo-section" aria-labelledby="demo-spec">
     <h2 id="demo-spec" class="role-heading-3">product/spec-row · product/table-header · product/spec-group</h2>
     <p class="role-body-sm demo-muted">Figma 520:139 · 757:149 · 1211:11521. La fila es de dos columnas en Desktop y apilada en Mobile. El ícono info es un chint-tooltip en el slot "info" (solo si hay explicación).</p>
