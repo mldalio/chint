@@ -631,6 +631,24 @@
       }
     },
     {
+      "name": "size/thumbnail-sm",
+      "type": "FLOAT",
+      "alias": "space/40",
+      "description": "Lado de la miniatura de search/suggestion Size md (40).",
+      "codeSyntax": {
+        "WEB": "var(--chint-size-thumbnail-sm)"
+      }
+    },
+    {
+      "name": "size/thumbnail-xs",
+      "type": "FLOAT",
+      "alias": "space/32",
+      "description": "Lado de la miniatura de search/suggestion Size sm (32).",
+      "codeSyntax": {
+        "WEB": "var(--chint-size-thumbnail-xs)"
+      }
+    },
+    {
       "name": "size/accent-sm-width",
       "type": "FLOAT",
       "alias": "space/6",

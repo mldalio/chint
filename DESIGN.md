@@ -276,6 +276,7 @@ Desde 2026-11-30. Medidas fijas que comparten varios componentes y no son espaci
 | `size/thumbnail` | 52 | Lado de la miniatura de producto o archivo en filas de lista (product/related-row, product/compatibility-link, document/row). |
 | `size/accent-width` · `size/accent-height` | 8 · 32 (alias `space/8` · `space/32`) | Acento de títulos de sección (accent Menu=Menu2, en section/heading). |
 | `size/thumbnail-lg` | 80 (alias `space/80`) | Imagen de card/family Size sm (mega menú). |
+| `size/thumbnail-sm` · `size/thumbnail-xs` | 40 · 32 (alias `space/40` · `space/32`) | Miniatura de search/suggestion Size md · sm. Desde 2026-12-01. |
 | `size/accent-sm-width` · `size/accent-sm-height` | 6 · 24 (alias `space/6` · `space/24`) | Acento de menú (accent Menu=Default, en menu/family Selected). |
 | `size/menu-column` | 280 | Columna de familias del mega menú (menu/family Desktop). |
 
