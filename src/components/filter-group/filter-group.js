@@ -55,7 +55,10 @@ export class ChintFilterGroup extends ChintElement {
     const title = this._titleSlot.assignedNodes({ flatten: true }).map((n) => n.textContent).join('').trim();
     const opts = this._optionsSlot.assignedElements({ flatten: true });
     const single = opts.length > 0 && opts.every((o) => o.single);
-    this._options.setAttribute('role', single ? 'radiogroup' : 'group');
+    // Opciones que son links (None con href): lista de navegación.
+    const links = opts.length > 0 && opts.every((o) => o.passive);
+    if (links) for (const o of opts) if (!o.hasAttribute('role')) o.setAttribute('role', 'listitem');
+    this._options.setAttribute('role', links ? 'list' : single ? 'radiogroup' : 'group');
     if (title) this._options.setAttribute('aria-label', title);
     else this._options.removeAttribute('aria-label');
   }

@@ -3,6 +3,8 @@
 // Control=Checkbox → rol checkbox (selección múltiple); Radio y None → rol radio (selección única
 // dentro del grupo con el mismo name). El checkbox o radio que se ve es <chint-control-*> inerte:
 // solo dibuja; el foco, el teclado y el valor son de la fila.
+// Control=None con href: la fila es un link de navegación (columna de subfamilias de 04 Productos y bottom sheet
+// de subfamilias en Mobile). No es control de formulario: sin rol radio ni valor; selected = página actual.
 import { ChintFormControl } from '../../base/form-control.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import '../control-checkbox/control-checkbox.js';
@@ -15,7 +17,7 @@ const TAG = 'chint-filter-option';
 export class ChintFilterOption extends ChintFormControl {
   static styles = `${iconStyles}\n${css}`;
   // State=Selected de Figma → atributo selected (en JS también .checked, como un control nativo).
-  static observedAttributes = ['selected', 'disabled', 'name', 'value', 'control', 'show-count', 'show-icon', 'icon'];
+  static observedAttributes = ['selected', 'disabled', 'name', 'value', 'control', 'show-count', 'show-icon', 'icon', 'href'];
 
   get checked() { return this.hasAttribute('selected'); }
   set checked(v) { this.toggleAttribute('selected', Boolean(v)); }
@@ -59,7 +61,10 @@ export class ChintFilterOption extends ChintFormControl {
 
   update(name) {
     const control = this.control;
-    this.internals.role = this.single ? 'radio' : 'checkbox';
+    const href = control === 'none' ? this.getAttribute('href') : null;
+    this.passive = Boolean(href);
+    this.internals.role = href ? null : this.single ? 'radio' : 'checkbox';
+    this._syncLink(href);
     this.dataset.chintControl = control;
 
     // Control visible (inerte). Se rearma solo si cambia el tipo.
@@ -94,17 +99,43 @@ export class ChintFilterOption extends ChintFormControl {
     this._count.hidden = !(this.hasAttribute('show-count') && hasCount);
 
     super.update(name);
+    if (href) {
+      // Link: sin estado de control ni valor de formulario.
+      this.internals.ariaChecked = null;
+      this.internals.setFormValue(null);
+    }
+  }
+
+  /** Con href, la fila va dentro de un <a> (selected = aria-current="page"); sin href, vuelve a ser la fila sola. */
+  _syncLink(href) {
+    const row = this.shadowRoot.querySelector('.row');
+    if (href) {
+      if (!this._link) {
+        this._link = document.createElement('a');
+        this._link.className = 'link';
+        this._link.setAttribute('part', 'link');
+      }
+      if (row.parentNode !== this._link) { this._link.append(row); this.shadowRoot.append(this._link); }
+      this._link.href = href;
+      if (this.checked) this._link.setAttribute('aria-current', 'page');
+      else this._link.removeAttribute('aria-current');
+      if (this.disabled) this._link.setAttribute('aria-disabled', 'true');
+      else this._link.removeAttribute('aria-disabled');
+    } else if (this._link && row.parentNode === this._link) {
+      this.shadowRoot.append(row);
+      this._link.remove();
+    }
   }
 
   syncState() {
-    if (!this.single) return;
+    if (!this.single || this.passive) return;
     const group = this.group();
     if (this.checked) for (const o of group) if (o !== this && o.checked) o.checked = false;
     for (const o of group) o.updateTabIndex();
   }
 
   updateTabIndex() {
-    if (this.disabled) { this.removeAttribute('tabindex'); return; }
+    if (this.disabled || this.passive) { this.removeAttribute('tabindex'); return; }
     if (!this.single) { this.setAttribute('tabindex', '0'); return; }
     const enabled = this.group().filter((o) => !o.disabled);
     const tabbable = enabled.find((o) => o.checked) ?? enabled[0];

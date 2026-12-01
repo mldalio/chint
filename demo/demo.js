@@ -193,3 +193,6 @@ document.querySelector('#demo-modal-data').addEventListener('click', async () =>
 
 // Paginación armada: muestra el evento chint:page
 document.querySelector('#demo-pagination-built').addEventListener('chint:page', (e) => { document.querySelector('#demo-pagination-log').textContent = 'chint:page → página ' + e.detail.page; });
+
+// Bottom sheet de subfamilias (navegación)
+document.querySelector('#demo-subs-open').addEventListener('click', () => document.querySelector('#demo-subs').show());
