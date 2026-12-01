@@ -3,7 +3,7 @@
 :host {
   display: block;
   min-inline-size: 0;
-  /* TODO: Figma usa 60 (Desktop) y 24 (Tablet y Mobile) sin variable; se usa space/section/padding-top y -bottom. */
+  /* Mismo ritmo vertical que las demás secciones de la ficha (Figma: 24 Mobile → 48 Desktop, sin variable enlazada). */
   padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom);
   padding-inline: var(--chint-layout-gutter);
   background: var(--chint-color-bg-subtle);

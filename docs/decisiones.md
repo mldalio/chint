@@ -355,3 +355,12 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **Tracking** en el `letterSpacing` de los estilos: −2 % en display, display-sm y heading-1; −1 % en heading-2 y heading-3. Figma no permite enlazar el tracking a una variable en %, así que vive en el estilo y el export lo lleva a `--chint-type-<rol>-tracking` (em) y a las clases `.role-*`. text/eyebrow: +6 % en su capa Label.
 - **Roles alineados:** faq/item (pregunta) y product/compatibility-link (título) pasan a `role/body-lg-strong`, como los demás encabezados de acordeón y títulos de fila; el título «Filtros» de filter/drawer pasa a `role/body-xl-strong`, como filter/panel-header. Cambiado en Figma y en código.
 - **Descartado por ahora:** `role/body-sm` 14/20. Se probó en Figma y achicaba 4 px los controles que lo usan y ajustan al contenido (button md 48 → 44, sm 40 → 36, tab sm), así que se volvió a 14/24. Queda pendiente en DESIGN.md §12.
+
+## 2026-12-01 · Ritmo vertical de las secciones: un solo token y sin crecer después de Desktop (pedido del equipo)
+
+- **Problema:** el espacio entre bloques de la ficha no seguía una regla. El resumen usaba `space/padding/2xl` (32 → 48) y el panel de pestaña y la banda de relacionados `space/section/padding-*` (24 → 64), que además subía a 80 desde 1920 y a 128 desde 2560. En 2560 quedaban 128 px arriba y abajo de cada bloque contra 48 del resumen.
+- **`space/section/padding-top` y `-bottom`:** Mobile 24 · Tablet 32 · Desktop 48 · Large 48 · Wide 48. Desde 1440 no crece, igual que el texto (decisión anterior del mismo día). Desktop baja de 64 a 48, cerca del 48 y el 60 que dibujaban las pantallas.
+- **product/summary usa el mismo token** en lugar de `space/padding/2xl`: resumen, panel y relacionados tienen el mismo aire arriba y abajo en cada ancho (24 · 48 · 48).
+- **Figma:** las variantes de product/summary y section/related-products quedan en 48 · 32 · 24 (Desktop y Desktop XL · Tablet · Mobile). No se enlazó la variable porque las variantes no tienen modo propio y Mobile mostraría el valor de Desktop.
+- **`space/gap/2xl` Mobile 40 → 32**, igual que `space/padding/2xl`: con el mismo nombre, gap y padding valen lo mismo en todos los modos.
+- **Sin cambios:** el footer (padding `4xl` 80, columnas `gap/5xl` 96) mantiene el espaciado de su componente en Figma.

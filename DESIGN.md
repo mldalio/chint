@@ -245,14 +245,15 @@ Valores en px por modo (Mobile · Tablet · Desktop · Large · Wide). Cuando el
 | Token | Mobile | Tablet | Desktop | Large | Wide | Uso |
 | --- | --- | --- | --- | --- | --- | --- |
 | `space/section/2xs` · `xs` · `sm` · `md` · `lg` · `xl` | 24 · 32 · 40 · 56 · 96 · 128 | = Desktop | 32 · 48 · 64 · 96 · 128 · 160 | = Desktop | = Desktop | Separación vertical entre secciones de página |
-| `space/section/padding-top` y `-bottom` | 24 | 48 | 64 | 80 | 128 | Padding vertical de la sección |
+| `space/section/padding-top` y `-bottom` | 24 | 32 | 48 | 48 | 48 | Padding vertical de cada sección de página: resumen de la ficha, panel de pestaña, banda de relacionados. Un solo ritmo para todas |
 | `space/gap/none` · `xs` · `sm` · `sm-md` · `md` · `md-lg` | 0 · 4 · 8 · 12 · 16 · 20 | igual | igual | igual | igual | Distancia entre elementos |
-| `space/gap/lg` · `xl` · `xl-2xl` · `2xl` · `3xl` · `4xl` · `5xl` · `6xl` | 20 · 24 · 32 · 40 · 48 · 56 · 64 · 96 | = Desktop | 24 · 32 · 40 · 48 · 64 · 80 · 96 · 128 | = Desktop | = Desktop | Distancia entre elementos |
+| `space/gap/lg` · `xl` · `xl-2xl` · `2xl` · `3xl` · `4xl` · `5xl` · `6xl` | 20 · 24 · 32 · 32 · 48 · 56 · 64 · 96 | = Desktop | 24 · 32 · 40 · 48 · 64 · 80 · 96 · 128 | = Desktop | = Desktop | Distancia entre elementos |
 | `space/padding/none` · `2xs` · `xs` · `sm` · `sm-md` · `md` · `md-lg` | 0 · 3 · 4 · 8 · 12 · 16 · 20 | igual | igual | igual | igual | Relleno interno |
 | `space/padding/lg` · `xl` · `xl-2xl` · `2xl` · `3xl` · `4xl` · `5xl` · `6xl` | 20 · 24 · 32 · 32 · 48 · 56 · 64 · 96 | = Desktop | 24 · 32 · 40 · 48 · 64 · 80 · 96 · 128 | = Desktop | = Desktop | Relleno interno |
 
 - **gap** es la distancia *entre* elementos; **padding**, el aire *dentro* de un bloque; **section**, la distancia *entre* bloques de página.
-- `space/section/padding-top` y `-bottom`: en código se usa el `clamp()` calculado desde los valores por modo de Figma (la descripción de Figma se corrigió el 2026-11-30 para que diga eso).
+- `space/section/padding-top` y `-bottom`: en código se usa el `clamp()` calculado desde los valores por modo de Figma. **Desde 1440 px el espaciado no crece** (Large y Wide = Desktop, decisiones 2026-12-01), igual que el texto: en pantallas grandes solo crecen `layout/gutter` y el margen que deja `layout/max-width`.
+- Mismo nombre, mismo valor: `space/gap/*` y `space/padding/*` valen lo mismo en cada modo (salvo `padding/2xs` 3, que no tiene par en gap).
 
 ### Layout
 
@@ -574,8 +575,8 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - carousel/arrow: sin Hover, Pressed ni Disabled.
 - card/product: gap entre pills en el primitivo `space/4`; alto de imagen de 160 (1 column) y 140 (2 columns) sin token; la descripción dice que Mobile va sin borde ni radio pero la variante 1 column los tiene.
 - product/related-group: padding y gap de las filas en el primitivo `space/8`.
-- section/related-products y product/summary: paddings verticales (60, 48, 24) y gap de 32 fijo sin variable.
-- Ficha: paddings de los paneles de pestañas (60 · 48/72) y de la barra de pestañas (24) sin variable; accesorios divididos en Repuestos · Accesorios · Complementos sin dato en la base; textos de tooltip de especificaciones (hoy un borrador provisorio en `src/data/ayudas-especificaciones.js`, a revisar por el equipo).
+- section/related-products y product/summary: paddings verticales sin variable enlazada en Figma (las variantes no tienen modo propio; valores fijos 48 · 32 · 24 que coinciden con `space/section/padding-*`) y gap de 32 fijo sin variable.
+- Ficha: la pantalla 06 Ficha todavía dibuja los paneles de pestañas con 60 · 48/72 (el código usa `space/section/padding-*`: 48); padding de la barra de pestañas (24) sin variable; accesorios divididos en Repuestos · Accesorios · Complementos sin dato en la base; textos de tooltip de especificaciones (hoy un borrador provisorio en `src/data/ayudas-especificaciones.js`, a revisar por el equipo).
 - breadcrumbs: sin Hover.
 - navbar: padding lateral de 24 del drawer en Tablet (en código `space/padding/xl`, fluido).
 - product/media: tokens de movimiento del zoom; factor de zoom (250 %) y tope de alto de la foto a confirmar; scrim del visor.

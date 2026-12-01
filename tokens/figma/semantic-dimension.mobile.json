@@ -1,7 +1,7 @@
 {
   "collection": "2 · Semantic · Dimension",
   "mode": "Mobile",
-  "source": "Figma nXF3np2alZS19qd64wv1LX · MCP use_figma · 2026-11-30",
+  "source": "Figma nXF3np2alZS19qd64wv1LX · MCP use_figma · 2026-12-01",
   "variables": [
     {
       "name": "space/section/2xs",
@@ -123,7 +123,7 @@
     {
       "name": "space/gap/2xl",
       "type": "FLOAT",
-      "alias": "space/40",
+      "alias": "space/32",
       "description": "Distancia entre elementos.",
       "codeSyntax": {
         "WEB": "var(--chint-space-gap-2xl)"
@@ -448,7 +448,7 @@
       "name": "space/section/padding-top",
       "type": "FLOAT",
       "alias": "space/24",
-      "description": "Padding superior de una sección. Valor por modo: Mobile 24 · Tablet 48 · Desktop 64 · Large 80 · Wide 128. En código, entre Mobile y Desktop es fluido con clamp() (390 → 1440 px) y Large y Wide son escalones por media query.",
+      "description": "Padding superior de una sección de página (resumen de la ficha, panel de pestaña, banda de relacionados). Mobile 24 · Tablet 32 · Desktop 48 · Large 48 · Wide 48: desde 1440 no crece, como el texto. En código es fluido entre Mobile y Desktop con clamp() (390 → 1440 px).",
       "codeSyntax": {
         "WEB": "var(--chint-space-section-padding-top)"
       }
@@ -457,7 +457,7 @@
       "name": "space/section/padding-bottom",
       "type": "FLOAT",
       "alias": "space/24",
-      "description": "Padding inferior de una sección. Valor por modo: Mobile 24 · Tablet 48 · Desktop 64 · Large 80 · Wide 128. En código, entre Mobile y Desktop es fluido con clamp() (390 → 1440 px) y Large y Wide son escalones por media query.",
+      "description": "Padding inferior de una sección de página (resumen de la ficha, panel de pestaña, banda de relacionados). Mobile 24 · Tablet 32 · Desktop 48 · Large 48 · Wide 48: desde 1440 no crece, como el texto. En código es fluido entre Mobile y Desktop con clamp() (390 → 1440 px).",
       "codeSyntax": {
         "WEB": "var(--chint-space-section-padding-bottom)"
       }
