@@ -67,3 +67,10 @@
 }
 .demo-card-grid--plain { padding: 0; background: none; }
 .demo-bleed { margin-inline: calc(-1 * var(--chint-layout-gutter)); }
+.demo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--chint-layout-card-min), 1fr));
+  gap: var(--chint-space-gap-md);
+  align-items: start;
+}
+.demo-cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-inline-size: var(--chint-layout-measure); }

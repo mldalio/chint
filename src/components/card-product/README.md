@@ -1,0 +1,52 @@
+# chint-card-product
+
+Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1291-14651)
+
+> Card de producto. Layout=Desktop: card con borde para grillas. Layout=Mobile: sin borde ni radio, ocupa todo el ancho de la pantalla, botones apilados y una línea divisoria inferior. Pill 1–4: activá las pills que necesitás (máx. 4). Ancho: Fill.
+> — descripción del componente en Figma
+
+```html
+<chint-card-product href="/productos/nxc-25-220v-50-60hz" show-copy-code show-downloads>
+  <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+  <chint-tag-feature slot="pills">3P</chint-tag-feature>
+  <chint-tag-feature slot="pills">25 A</chint-tag-feature>
+  NXC-25 220V 50/60Hz
+  <span slot="description">CONTACTOR CHINT NXC-25 - In:25A - 3-POLOS + Aux: 1NA+1NC - Bob: 220VCA</span>
+</chint-card-product>
+```
+
+## Props
+
+| Figma | En código | Valores | Por defecto | Notas |
+| --- | --- | --- | --- | --- |
+| Layout | `layout` | `desktop` · `mobile-1-column` · `mobile-2-columns` | `desktop` | Lo elige el listado (no es un breakpoint). En los carruseles se usa Desktop en todos los anchos. |
+| Name | contenido (slot por defecto) | texto | — | Código del producto (`role/body-lg-strong`; `role/body-strong` en 2 columns). |
+| Description · Show description | slot `description` | texto | — | Sin contenido, no se muestra. |
+| Pill 1–4 · Show pills | slot `pills` | `<chint-tag-feature>` | — | Máximo 4 (Figma). Sin pills, no se muestra la fila. |
+| Show copy code | `show-copy-code` | booleano | **apagado** | En Figma viene activado. Botón «Copiar código» (`aria-label`), copia el nombre y avisa «Copiado» por `role="status"`. |
+| Show downloads button | `show-downloads` | booleano | **apagado** | En Figma viene activado. button Secondary «Descargas» (slot `downloads-label`). Emite `chint:downloads`. |
+| — | `href` | URL | — | Ficha del producto. «Ver producto» (button Primary, slot `action-label`) es el link. |
+| Image | slot `image` | `<img alt="">` | — | Sin imagen se dibuja placeholder/image. |
+
+## Comportamiento
+
+- Botones: `sm` (40) en Desktop y 2 columns; `md` (48) en 1 column, como en Figma.
+- «Descargas» todavía no abre nada: el modal `modal/product-downloads` no está construido. La página escucha `chint:downloads`.
+- Los textos vienen de los datos: si falta la descripción o las pills, esa parte no se muestra.
+
+## Tokens
+
+- Card: `color/bg/page`, borde `border/default` `color/border/subtle`, `radius/xl`, padding `space/padding/xl` · `md`, gap `space/gap/xl-2xl`.
+- Imagen cuadrada con `space/padding/xl-2xl` a los lados, `radius/xs`. Pills con `space/gap/xs`. Descripción `role/label-lg` (2 columns `role/label`) en `color/text/secondary`.
+- Copiar: `icon/sm` en `color/icon/default`, área de `icon/lg`; hecho: `check` en `color/text/success`.
+- 2 columns: sin radio, bordes derecho e inferior, padding `space/padding/xl` · `sm-md`, botones apilados con `space/gap/sm`.
+
+## Pendientes (TODO)
+
+- Gap entre pills: en Figma usa el primitivo `space/4` (en código `space/gap/xs`).
+- 1 column: alto de imagen de 160 sin token (se usa 2 × `size/thumbnail-lg`).
+- 2 columns: imagen de 140 sin token, que en Figma desborda el padding de la card; en código toma el ancho disponible.
+- La descripción de Figma dice que Layout=Mobile va sin borde ni radio, pero la variante Mobile · 1 column tiene borde y radio. Se siguió la variante.
+- Borde del button Secondary en Figma: hex #50C8FF (es el inicio de `gradient/brand-vertical`); se usa el button Secondary tal cual.
+- Hover de la card: no está en Figma.
+- Destino de «Descargas»: modal/product-downloads sin construir.
