@@ -330,7 +330,7 @@
 
 ## product/summary
 
-> Encabezado de la ficha de producto: migas de pan, foto y datos principales. Category, Name y Summary son editables desde las propiedades. La foto se cambia reemplazando el relleno de Photo. Variants: slot para variant/selector (uno por atributo). Actions: slot para los botones (máximo 2). Size=Desktop 1440, Desktop XL 1920/2560 (ancho máximo 1792), Tablet 768 y Mobile 390 (foto arriba, datos abajo). breadcrumbs está expuesta para editar la ruta.
+> Encabezado de la ficha de producto: migas de pan, foto y datos principales. Category, Name y Summary son editables desde las propiedades. La foto se cambia reemplazando el relleno de Photo. Media es cuadrada (1:1, proporción bloqueada) en todos los tamaños y no se estira con los datos; en Desktop queda alineada arriba y en código es sticky mientras se desplazan datos largos. Variants: slot para variant/selector (uno por atributo). Actions: slot para los botones (máximo 2). Size=Desktop 1440, Desktop XL 1920/2560 (ancho máximo 1792), Tablet 768 y Mobile 390 (foto arriba, datos abajo). breadcrumbs está expuesta para editar la ruta.
 
 - Size es media query. En código: slots `breadcrumbs`, `image`, `category`, `title` (h1), `summary`, `variants`, `actions`.
 

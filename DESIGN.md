@@ -343,7 +343,7 @@ Desde 2026-11-30. Primitivos en la colección `1 · Primitive · Opacity` (`opac
 
 ### Proporciones de imagen
 
-Los ratios no son variables: en código se aplican con `aspect-ratio`. `TODO` (diseño): ratios de card de producto, card de accesorio y galería de la ficha.
+Los ratios no son variables: en código se aplican con `aspect-ratio`. Foto de la ficha (product/summary): **1:1** en todos los tamaños (decisiones 2026-12-01). `TODO` (diseño): ratios de card de producto y card de accesorio.
 
 ---
 
@@ -485,7 +485,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-card-product>` | `layout` (desktop · mobile-1-column · mobile-2-columns), Name (contenido), slots `pills` (`<chint-tag-feature>`), `description`, `image`; `show-copy-code`, `show-downloads`, `href` | `bg/page`, borde `border/subtle`, `radius/xl`; nombre `role/body-lg-strong`; «Copiar código» con aviso «Copiado»; Descargas (button Secondary) emite `chint:downloads`; Ver producto (button Primary) es el link. 2 columns sin radio, bordes derecho e inferior |
 | `<chint-product-related-group>` | slots `title` y `see-more`, filas hijas, `open`, `expanded` | Caja `bg/container`, borde `border/default`, `radius/lg`. Acordeón con product/group-header; hasta 3 filas y pie product/see-more que expande en el lugar. Cantidad = filas |
 | `<chint-section-related-products>` | slots `title` y `link`, `href`, `show-link`, cards hijas | Banda `bg/subtle` a sangre; section/heading; track con scroll-snap de 5 · 3 · 1 cards por página (media queries), carousel/arrow y carousel/dot |
-| `<chint-product-summary>` | slots `breadcrumbs`, `image`, `category`, `title` (h1), `summary`, `variants`, `actions` | Dos columnas (`space/gap/3xl`) desde 1024; foto arriba por debajo. Nombre `role/heading-1`, categoría `role/body` en `text/brand`, resumen `role/body-lg` en `text/secondary`; divisores `border/default` |
+| `<chint-product-summary>` | slots `breadcrumbs`, `image`, `category`, `title` (h1), `summary`, `variants`, `actions` | Dos columnas (`space/gap/3xl`) desde 1024; foto arriba por debajo. Foto 1:1 con `object-fit: contain`, independiente del alto de los datos y sticky en Desktop. Nombre `role/heading-1`, categoría `role/body` en `text/brand`, resumen `role/body-lg` en `text/secondary`; divisores `border/default` |
 | `<chint-product-page>` | `data-product` (slug), slot `title` (h1 del CMS), `href-template` | Ficha completa (06 Ficha, `513:2429`): product/summary, tab/list con paneles Especificaciones · Accesorios · Compatibilidad · Documentos, section/related-products. Datos de `src/data/productos.js` |
 
 ### Accesorios
@@ -571,7 +571,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - carousel/arrow: sin Hover, Pressed ni Disabled.
 - card/product: gap entre pills en el primitivo `space/4`; alto de imagen de 160 (1 column) y 140 (2 columns) sin token; la descripción dice que Mobile va sin borde ni radio pero la variante 1 column los tiene.
 - product/related-group: padding y gap de las filas en el primitivo `space/8`.
-- section/related-products y product/summary: paddings verticales (60, 48, 24) y gap de 32 fijo sin variable; ratio de la foto de la ficha en Tablet y Mobile.
+- section/related-products y product/summary: paddings verticales (60, 48, 24) y gap de 32 fijo sin variable.
 - Ficha: paddings de los paneles de pestañas (60 · 48/72) y de la barra de pestañas (24) sin variable; accesorios divididos en Repuestos · Accesorios · Complementos sin dato en la base; textos de tooltip de especificaciones (hoy un borrador provisorio en `src/data/ayudas-especificaciones.js`, a revisar por el equipo).
 - breadcrumbs: sin Hover.
 - navbar: padding lateral de 24 del drawer en Tablet (en código `space/padding/xl`, fluido).

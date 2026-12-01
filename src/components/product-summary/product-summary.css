@@ -1,5 +1,6 @@
 /* <chint-product-summary> · Figma: product/summary (1315:4993). Solo tokens semánticos.
-   Desktop: dos columnas iguales con space/gap/3xl (64); la foto acompaña el alto de los datos.
+   Desktop: dos columnas iguales con space/gap/3xl (64); la foto es un cuadrado (1:1) que no depende
+   del alto de los datos y queda fija (sticky) mientras se leen.
    Desktop XL: el contenido se centra con layout/max-width. Tablet y Mobile: foto arriba, datos abajo. */
 :host {
   display: block;
@@ -23,14 +24,18 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--chint-space-gap-3xl);
+  align-items: start;
 }
 
-/* Foto: object-contain dentro de un cuadro con radius/sm. */
+/* Foto: cuadro 1:1 (como las fotos de la base) con radius/sm y la imagen en object-contain. No se estira con
+   los datos: un producto con pocos datos no achica la foto. Con datos largos queda fija arriba (sticky)
+   mientras la columna de datos se desplaza (decisiones 2026-12-01). */
 .media {
-  position: relative;
+  position: sticky;
+  inset-block-start: var(--chint-space-gap-xl);
   display: grid;
   place-items: center;
-  min-block-size: 0;
+  aspect-ratio: 1;
   border-radius: var(--chint-radius-sm);
   overflow: hidden;
 }
@@ -71,10 +76,10 @@
 /* Acciones: hasta 2 botones (button lg), separados por space/gap/sm-md. */
 .actions { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-sm-md); }
 
-/* Tablet y Mobile: foto arriba. TODO (diseño): ratio de la foto (Tablet 720 × 656, Mobile 358 × 382); se usa 1:1. */
+/* Tablet y Mobile: foto arriba, sin sticky. TODO (diseño): Figma dibuja la foto en 720 × 656 (Tablet) y 358 × 382 (Mobile); se usa 1:1. */
 @media (max-width: 1023px) {
   .content { grid-template-columns: minmax(0, 1fr); }
-  .media { aspect-ratio: 1; }
+  .media { position: relative; inset-block-start: auto; }
 }
 /* Mobile: el botón ocupa todo el ancho. */
 @media (max-width: 767px) {
