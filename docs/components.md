@@ -451,3 +451,9 @@
 > Página 07 Nosotros (`145:2`), rediseño «About»: Desktop · 1440 (`855:88`), Desktop · 1920 (`932:27147`), Wide · 2560 (`932:27520`), Tablet (`932:28674`) y Mobile (`932:29036`). No es un componente de la página 00 Componentes: es la composición de la página. El frame «Nosotros — Desktop 1440» (`145:3`) es el wireframe viejo y no se construye.
 
 - `<chint-about-page>` con todo el texto por slots (h1 oculto a la vista, hero, Sobre CHINT, Coresa Group, blog y Accesos rápidos). Usa breadcrumbs, button, section/heading, card/family (grilla de categorías desde `src/data/familias.js`, sin detalle ni imagen), stat/item, card/blog-article y card/download. Demo: `demo/nosotros.html`.
+
+## Descargas (página)
+
+> Página 05 Descargas (`78:673`), «Descargas — Propuesta unificada con el buscador (03)» (`493:348`): Estado inicial · Desktop 1440 (`494:495`), Con resultados · Desktop 1920 (`500:1111`), Sin resultados · Desktop 1920 (`500:1481`), Tablet y Mobile. No es un componente de la página 00 Componentes: es la composición de la página. «Explorá por familia»: propuesta A (card/family Leading). Los frames de «Group 1» son la versión anterior y no se construyen.
+
+- `<chint-downloads-page>` con el texto por slots (encabezado de búsqueda, migas, encabezados de familias, preguntas frecuentes y CTA). Tres estados por URL: inicial, con resultados (como 04 Productos: filtro Familia, results/toolbar, card/product y modal/product-downloads) y sin resultados (aviso con búsqueda sugerida). Usa search/bar, breadcrumbs, section/heading, card/family, faq/item, button, results/toolbar, filter/group, filter/option, filter/drawer, chip/filter, card/product, product/related-row (vista lista provisoria), pagination y modal/product-downloads. Datos: `src/data/descargas.js`. Demo: `demo/descargas.html`.

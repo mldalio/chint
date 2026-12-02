@@ -444,3 +444,13 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **Blog:** la sección «Videos y artículos técnicos» va entre Coresa Group y Accesos rápidos, como en 1920, 2560, Tablet y Mobile (en Desktop · 1440 quedó suelta al costado del frame). Usa card/blog-article en vez de las cards dibujadas a mano. Sin publicaciones, la sección no se muestra.
 - **Sobre CHINT:** las card/family no llevan detalle (el «N publicaciones» de Figma no se muestra) ni imagen (la categoría no tiene imagen en la base). Las categorías salen de `src/data/familias.js`, igual que el mega menú.
 - El hero no tiene título visible: el `<h1>` de la página va oculto a la vista hasta que diseño lo defina.
+
+## 2026-12-02 · 05 Descargas
+
+- Se construye desde «Descargas — Propuesta unificada con el buscador (03)» (`493:348`). Los frames de «Group 1» (Descargas y Accesorios por separado) son la versión anterior y no se usan (pedido del equipo).
+- **Explorá por familia:** propuesta A (card/family Size=md, Layout=Leading), la que ya estaba en las pantallas; B y C de «Propuestas — Explorá por familia» (`1067:28119`) quedan descartadas. Sin imagen (la familia no tiene imagen en la base) y con «N productos» con descargas como detalle (la base tiene un archivo por producto, no se pueden contar documentos).
+- **Con resultados:** como 04 Productos (pedido del equipo): filtro Familia (radios) en la columna o en filter/drawer, results/toolbar con cantidad, Ordenar por y vista, grilla de card/product cuyo botón Descargas abre modal/product-downloads. Los frames de Figma dibujan a mano los filtros y la «Fila de producto — descargas» (no son componentes y cambian entre frames) y filtran por tipo de documento, formato e idioma, datos que la base no tiene.
+- **Sin resultados:** aviso de Figma con «¿Quisiste decir …?» (el código recortado desde el final hasta que hay resultados) y «O explorá por familia». «Buscar «…» en todo el sitio» solo si la página indica la URL de resultados (`results-href`).
+- «Cruce — Accesorios» no se construye: no hay página de accesorios.
+- Las preguntas frecuentes usan faq/item (en Figma están dibujadas a mano) y van solo en el estado inicial; el CTA de contacto, en los tres estados.
+- Estado en la URL: `q`, `familia`, `ver=todos`, `orden`, `pagina` (`docs/urls.md`).

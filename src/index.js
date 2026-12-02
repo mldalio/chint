@@ -69,3 +69,4 @@ import './components/product-summary/product-summary.js';
 import './components/product-page/product-page.js';
 import './components/products-page/products-page.js';
 import './components/about-page/about-page.js';
+import './components/downloads-page/downloads-page.js';

@@ -508,6 +508,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-product-page>` | `data-product` (slug), slot `title` (h1 del CMS), `href-template` | Ficha completa (06 Ficha, `513:2429`): product/summary, tab/list con paneles Especificaciones · Accesorios · Compatibilidad · Documentos, section/related-products. Datos de `src/data/productos.js` |
 | `<chint-card-download>` | `media` (image · icon), `icon`, slots `image`, `title` (h3), `description`, `action` (`<chint-button>`) | Card `bg/page`, borde `border/subtle`, `radius/lg`, `elevation/card`. Image: imagen arriba; Icon: ícono `icon/brand` sobre `bg/brand-subtle`. Datos con padding `space/padding/lg` y gap `space/gap/xl`; título `role/body-xl-strong`, descripción `role/body` en `text/secondary`; botón al pie (Primary md, flecha o descarga) |
 | `<chint-about-page>` | slots `breadcrumbs`, `title` (h1), `hero-image`, `lead`, `actions`, `about-heading`, `about-body`, `company-image`, `company-heading`, `company-body`, `company-action`, `milestones`, `articles-heading`, `articles`, `quick-heading`, `quick` | Nosotros (07 Nosotros, rediseño «About» `855:88`): hero (imagen, bajada `role/body-xl` y button lg), Sobre CHINT (card/family md por categoría, desde `src/data/familias.js`, sin detalle ni imagen) sobre `bg/subtle`, Coresa Group (imagen + intro + stat/item), blog (card/blog-article) sobre `bg/subtle` y Accesos rápidos (card/download). 3 · 2 · 1 columnas |
+| `<chint-downloads-page>` | slots `hero-image`, `title` (h1), `lead`, `breadcrumbs`, `families-heading`, `families-empty-heading`, `faq-heading`, `faq-body`, `faq-link`, `faq`, `cta-title`, `cta-body`, `cta-action`; `href-template`, `contact-href`, `results-href` | Descargas (05 Descargas, propuesta Unificada `493:348`): encabezado con foto, velo `bg/brand` y onda de marca, título `role/heading-2` en `text/inverse` y search/bar md. Estado por URL: inicial (card/family md Leading por familia + faq/item), con resultados (como 04 Productos: filtro Familia, results/toolbar, card/product → modal/product-downloads) y sin resultados (aviso con «¿Quisiste decir …?»). CTA `bg/subtle` en los tres. Datos de `src/data/descargas.js` |
 
 ### Accesorios
 
@@ -520,7 +521,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 
 ### Descargas
 
-- La página Descargas muestra **solo cards de producto** (con buscador y filtros si el diseño los define, `TODO`). Al elegir una, se abre un **modal con todas las descargas** de ese producto. Así se evita una lista infinita de documentos.
+- La página Descargas muestra **solo cards de producto**: buscador en el encabezado, «Explorá por familia» y, con búsqueda o familia, el listado como 04 Productos (filtro Familia, card/product). Al elegir una, se abre un **modal con todas las descargas** de ese producto. Así se evita una lista infinita de documentos (decisiones 2026-12-02).
 - No hay página de despieces: quedó unificada con Descargas.
 - El modal es un `<dialog>` con `showModal()`, con scrim, cierre con Esc y foco atrapado; la página de atrás no se desplaza.
 - `TODO` (diseño/datos): tipos de archivo (catálogo, ficha técnica, manual, certificados…), cómo se agrupan en el modal y si incluye los archivos de los accesorios.
@@ -610,6 +611,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - button: contador (Show counter) con padding de 5 y mínimo de 18 sin token.
 - card/download: el set sigue en Inter y sus textos sin estilo `role/*` (en código `role/body-xl-strong` y `role/body`); descripción en `text/primary` al 80 % (en código `text/secondary`); gap de 8 escrito a mano; alto de la media (260 · 200) e ícono de 48 sin token (en código proporción con `aspect-ratio` e `icon/2xl`).
 - 07 Nosotros: el hero no tiene título visible (el h1 va oculto a la vista); «Desde el blog» falta en el frame Desktop · 1440 y sus cards están dibujadas a mano (en código card/blog-article); fuente de datos del blog; imagen de cada categoría en la base; alto de las imágenes sin token (proporciones por frame); gap de 24 de los hitos escrito a mano; URL de Coresa Group; «N publicaciones» de las card/family no se muestra (decisión del equipo, 2026-12-02).
+- 05 Descargas: el estado con resultados está dibujado a mano (filtros y «Fila de producto — descargas» sin componentes; en código, el patrón de 04 Productos); filtros por tipo de documento, formato e idioma sin datos; preguntas frecuentes dibujadas a mano y sin respuestas; «Cruce — Accesorios» sin página de destino; imagen de cada familia; velo del encabezado al 55 % sin semántico propio (se usa `opacity/scrim`), ancho de 960 del buscador, radio de 6 del aviso y del CTA, gap de 6 de las ideas y paddings del encabezado sin token; URL de resultados del buscador general.
 
 ---
 

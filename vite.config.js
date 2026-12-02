@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
 
 // dev: sirve la demo (demo/index.html). build: genera solo dist/chint.js y dist/chint.css.
-// Solo en dev: las URLs reales del listado (/productos, /productos/<categoría>/<familia>) sirven la demo de 04 Productos,
+// Solo en dev: las URLs reales del listado (/productos, /productos/<categoría>/<familia>) sirven la demo de 04 Productos
+// y /descargas la de 05 Descargas,
 // así los links de navegación y las migas funcionan como en Webflow (docs/urls.md).
 const demoRoutes = {
   name: 'chint-demo-routes',
@@ -9,6 +10,7 @@ const demoRoutes = {
     server.middlewares.use((req, _res, next) => {
       const [path, query] = req.url.split('?');
       if (/^\/productos(\/[a-z0-9-]+){0,2}\/?$/.test(path)) req.url = `/demo/productos.html${query ? `?${query}` : ''}`;
+      else if (/^\/descargas\/?$/.test(path)) req.url = `/demo/descargas.html${query ? `?${query}` : ''}`;
       next();
     });
   },

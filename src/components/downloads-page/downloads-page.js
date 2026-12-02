@@ -1,0 +1,469 @@
+// <chint-downloads-page> · Figma: página 05 Descargas (78:673), «Descargas — Propuesta unificada con el buscador (03)»
+// (493:348): Estado inicial (Desktop 1440 494:495), Con resultados (1920 500:1111), Sin resultados (1920 500:1481),
+// Tablet y Mobile. «Explorá por familia»: propuesta A (card/family Leading), elegida por el equipo el 2026-12-02.
+// Ver README.md.
+// Tres estados, según la URL (?q, ?familia, ?ver=todos):
+//   inicial (sin búsqueda): «Explorá por familia» + preguntas frecuentes
+//   con resultados: filtro de familia + results/toolbar + grilla de card/product (como 04 Productos, decisión
+//                   2026-12-02); «Descargas» de cada card abre modal/product-downloads
+//   sin resultados: aviso con búsqueda sugerida + «O explorá por familia»
+// El CTA de contacto va en los tres. navbar y footer no son parte de este componente: van en la página.
+import { ChintElement } from '../../base/chint-element.js';
+import { getDownloadFamilies, searchDownloads, DOWNLOAD_SORTS } from '../../data/descargas.js';
+import { getProductDownloads } from '../../data/productos.js';
+import '../button/button.js';
+import '../search-bar/search-bar.js';
+import '../card-family/card-family.js';
+import '../results-toolbar/results-toolbar.js';
+import '../field-dropdown/field-dropdown.js';
+import '../dropdown-option/dropdown-option.js';
+import '../chip-filter/chip-filter.js';
+import '../filter-group/filter-group.js';
+import '../filter-option/filter-option.js';
+import '../filter-drawer/filter-drawer.js';
+import '../card-product/card-product.js';
+import '../product-related-row/product-related-row.js';
+import '../tag-feature/tag-feature.js';
+import '../pagination/pagination.js';
+import '../modal-product-downloads/modal-product-downloads.js';
+import '../download-row/download-row.js';
+import wave from './wave.svg?raw';
+import css from './downloads-page.css?inline';
+
+/** Productos por página: los de 04 Productos. */
+const PAGE_SIZE = 24;
+/** Vista elegida (lista · grilla), la misma que 04 Productos. */
+const VIEW_KEY = 'chint:vista-productos';
+
+const fmt = new Intl.NumberFormat('es-AR');
+
+// Textos de interfaz: los de Figma (05 Descargas, propuesta Unificada).
+const T = {
+  searchPlaceholder: 'Buscá por código, modelo o familia',
+  searchPlaceholderShort: 'Código o modelo',
+  searchLabel: 'Buscar documentos',
+  families: 'Familia',
+  filters: 'Filtros',
+  clear: 'Borrar filtros',
+  apply: (n) => `Ver ${fmt.format(n)} resultados`,
+  removeChip: (v) => `Quitar filtro: ${v}`,
+  count: (n, q) => `${fmt.format(n)} ${n === 1 ? 'producto' : 'productos'} con documentos${q ? ` para «${q}»` : ''}`,
+  familyDetail: (n) => `${fmt.format(n)} ${n === 1 ? 'producto' : 'productos'}`,
+  sort: 'Ordenar por',
+  results: 'Productos con documentos',
+  loadMore: 'Cargar más productos',
+  empty: 'No hay productos con documentos en esta familia.',
+  emptyTitle: (q) => `No encontramos documentos para «${q}»`,
+  didYouMean: '¿Quisiste decir ',
+  ideasTitle: 'Algunas ideas:',
+  ideas: [
+    'Revisá que el código esté bien escrito.',
+    'Probá solo con el modelo, sin tensión ni variante (ej.: NXC-25).',
+    'Usá menos palabras o elegí una familia más abajo.',
+  ],
+  searchSuggestion: (s) => `Buscar «${s}»`,
+  advisor: 'Consultar a un asesor',
+  siteSearch: (q) => `¿Buscabas un producto? Buscar «${q}» en todo el sitio`,
+  loading: 'Cargando…',
+  error: 'No se pudieron cargar los documentos.',
+};
+
+const el = (tag, attrs = {}, ...children) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === true) n.setAttribute(k, '');
+    else if (v != null && v !== false) n.setAttribute(k, v);
+  }
+  n.append(...children.flat().filter((c) => c != null));
+  return n;
+};
+
+const slot = (name) => el('slot', { name });
+
+// Imagen de la base que no carga (URL rota): se quita y la card muestra placeholder/image.
+const img = (attrs) => {
+  const i = el('img', attrs);
+  i.addEventListener('error', () => i.remove(), { once: true });
+  return i;
+};
+
+export class ChintDownloadsPage extends ChintElement {
+  static styles = css;
+  static observedAttributes = ['href-template', 'contact-href', 'results-href'];
+
+  render() {
+    this._mobile = matchMedia('(max-width: 767px)');
+    this._mobile.addEventListener('change', () => { this._layoutSearch(); this._renderResults(); });
+    const inner = (cls, ...children) => el('div', { class: `inner ${cls ?? ''}`.trim() }, ...children);
+
+    // ── Encabezado de búsqueda: foto + velo de marca + onda decorativa, título, bajada y search/bar md.
+    this._search = el('chint-search-bar', { name: 'q', 'aria-label': T.searchLabel });
+    const waveEl = el('div', { class: 'wave', 'aria-hidden': 'true' });
+    waveEl.innerHTML = wave;
+    const hero = el('section', { class: 'hero' },
+      el('div', { class: 'hero-bg' }, slot('hero-image')),
+      waveEl,
+      el('div', { class: 'hero-content' },
+        el('div', { class: 'hero-text' }, slot('title'), slot('lead')),
+        el('div', { class: 'hero-search' }, this._search)));
+    let timer;
+    const search = () => {
+      clearTimeout(timer);
+      if (this._search.value === this._query) return;
+      this._query = this._search.value;
+      this._page = 1;
+      this._writeState();
+      this._refresh();
+    };
+    this._search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 250); });
+    this._search.addEventListener('chint:search-submit', search);
+
+    const crumbs = inner('crumbs', slot('breadcrumbs'));
+    this._status = el('p', { class: 'status role-body', role: 'status' });
+
+    // ── Sin resultados: aviso con la búsqueda sugerida y acciones.
+    this._emptyTitle = el('p', { class: 'empty-title' });
+    this._suggestBtn = el('button', { type: 'button', class: 'suggest-term' });
+    this._suggestBtn.addEventListener('click', () => this._setQuery(this._suggestion));
+    this._suggestLine = el('p', { class: 'suggest role-body-lg' }, T.didYouMean, this._suggestBtn, '?');
+    this._suggestAction = el('chint-button', { 'show-right-icon': true });
+    this._suggestAction.addEventListener('click', () => this._setQuery(this._suggestion));
+    this._advisor = el('chint-button', { type: 'secondary', 'show-right-icon': true }, T.advisor);
+    this._siteSearch = el('a', { class: 'site-search role-body-strong' });
+    this._empty = el('section', { class: 'empty', hidden: true }, inner('',
+      el('div', { class: 'empty-card', role: 'status' },
+        this._emptyTitle,
+        this._suggestLine,
+        el('div', { class: 'ideas' },
+          el('p', { class: 'role-body-strong' }, T.ideasTitle),
+          el('ul', { class: 'role-body', role: 'list' }, T.ideas.map((t) => el('li', {}, t)))),
+        el('div', { class: 'empty-actions' }, this._suggestAction, this._advisor),
+        this._siteSearch)));
+
+    // ── Explorá por familia (estado inicial) / O explorá por familia (sin resultados).
+    this._familyGrid = el('div', { class: 'family-grid' });
+    this._families = el('section', { class: 'families', hidden: true }, inner('',
+      el('div', { class: 'heading heading-default' }, slot('families-heading')),
+      el('div', { class: 'heading heading-empty' }, slot('families-empty-heading')),
+      this._familyGrid));
+
+    // ── Con resultados: columna con el filtro de familia (≥ 1024) + barra, grilla y paginación.
+    this._asideGroup = el('div', { class: 'aside-groups' });
+    this._countText = el('span', { slot: 'count' });
+    this._sortField = el('chint-field-dropdown', { slot: 'sort', name: 'orden', 'label-inside': true }, el('span', { slot: 'label' }, T.sort));
+    this._sortField.addEventListener('change', () => {
+      this._sort = this._sortField.value;
+      this._page = 1;
+      this._writeState();
+      this._renderResults();
+    });
+    this._toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-count': true, 'show-sort': true, 'show-view': true, 'show-filters': true },
+      this._countText, this._sortField);
+    this._toolbar.addEventListener('chint:filters', () => this._drawer.show());
+    this._toolbar.addEventListener('chint:clear', () => this._setFamily(null));
+    this._toolbar.addEventListener('chint:view', (e) => {
+      this._view = e.detail.view;
+      try { localStorage.setItem(VIEW_KEY, this._view); } catch { /* sin almacenamiento */ }
+      this._renderResults();
+    });
+    this._drawerGroups = el('div', { slot: 'groups', class: 'aside-groups' });
+    this._drawerApply = el('span', { slot: 'apply-label' });
+    this._drawer = el('chint-filter-drawer', { 'show-footer': true },
+      el('span', { slot: 'title' }, T.filters), this._drawerGroups, el('span', { slot: 'clear-label' }, T.clear), this._drawerApply);
+    this._drawer.addEventListener('chint:clear', () => this._setFamily(null));
+
+    this._list = el('div', { class: 'list', role: 'region', 'aria-label': T.results, tabindex: '-1' });
+    this._more = el('chint-button', { type: 'secondary', 'show-right-icon': true }, T.loadMore);
+    this._more.addEventListener('click', () => { this._page += 1; this._writeState(); this._renderResults(true); });
+    this._pagination = el('chint-pagination');
+    this._pagination.addEventListener('chint:page', (e) => {
+      this._page = e.detail.page;
+      this._writeState();
+      this._renderResults();
+      this._list.scrollIntoView({ block: 'start' });
+      this._list.focus({ preventScroll: true });
+    });
+    this._paging = el('div', { class: 'paging' }, this._more, this._pagination);
+    this._results = el('section', { class: 'results', hidden: true }, inner('results-body',
+      el('aside', { class: 'aside', 'aria-label': T.filters }, this._asideGroup),
+      el('div', { class: 'main' }, this._toolbar, this._list, this._paging)),
+    this._drawer);
+
+    // ── Preguntas frecuentes (estado inicial): intro + faq/item.
+    this._faq = el('section', { class: 'faq', hidden: true }, inner('faq-grid',
+      el('div', { class: 'faq-intro' }, slot('faq-heading'), slot('faq-body'), slot('faq-link')),
+      el('div', { class: 'faq-list' }, slot('faq'))));
+
+    // ── CTA de contacto (los tres estados).
+    const cta = el('section', { class: 'cta' }, inner('',
+      el('div', { class: 'cta-card' },
+        el('div', { class: 'cta-text' }, slot('cta-title'), slot('cta-body')),
+        el('div', { class: 'cta-action' }, slot('cta-action')))));
+
+    // Modal de descargas: lo abre «Descargas» de cada card (chint:downloads).
+    this._modal = el('chint-modal-product-downloads', { 'show-image': true });
+    this._list.addEventListener('chint:downloads', (e) => this._openDownloads(e.target.closest('[data-slug]')?.dataset.slug));
+
+    this.shadowRoot.append(hero, crumbs, this._status, this._empty, this._results, this._families, this._faq, cta, this._modal);
+    this._readState();
+    this._search.value = this._query;
+    this._layoutSearch();
+    window.addEventListener('popstate', () => { this._readState(); this._search.value = this._query; this._refresh(); });
+    this._loadFamilies();
+    this._refresh();
+  }
+
+  update(name) {
+    if (!name) return;
+    if (name === 'contact-href' || name === 'results-href') this._syncEmpty();
+    else if (this._data) this._renderResults();
+  }
+
+  /** URL de la ficha. TODO (equipo): estructura de URL de la ficha (docs/urls.md). */
+  _href(slug) {
+    return (this.getAttribute('href-template') || '/productos/{slug}').replace('{slug}', encodeURIComponent(slug));
+  }
+
+  // ---------- Estado (URL: q, familia, ver, orden, pagina; localStorage: vista) ----------
+
+  _readState() {
+    const q = new URLSearchParams(location.search);
+    this._query = q.get('q') ?? '';
+    this._family = q.get('familia') || null;
+    this._all = q.get('ver') === 'todos';
+    this._sort = DOWNLOAD_SORTS.some((s) => s.value === q.get('orden')) ? q.get('orden') : null;
+    this._page = Math.max(1, parseInt(q.get('pagina'), 10) || 1);
+    let view = 'grid';
+    try { view = localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'grid'; } catch { /* sin almacenamiento */ }
+    this._view = view;
+  }
+
+  _writeState() {
+    const q = new URLSearchParams(location.search);
+    const set = (k, v) => (v ? q.set(k, v) : q.delete(k));
+    set('q', this._query.trim());
+    set('familia', this._family);
+    set('ver', this._all && !this._query.trim() && !this._family ? 'todos' : null);
+    set('orden', this._sort && this._sort !== this._defaultSort() ? this._sort : null);
+    set('pagina', this._page > 1 ? this._page : null);
+    const s = q.toString();
+    history.replaceState(history.state, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
+  }
+
+  _searching() { return Boolean(this._query.trim() || this._family || this._all); }
+
+  _defaultSort() { return this._query.trim() ? 'relevancia' : 'codigo-asc'; }
+
+  _currentSort() {
+    const s = DOWNLOAD_SORTS.find((o) => o.value === this._sort);
+    return s && (!s.needsQuery || this._query.trim()) ? s.value : this._defaultSort();
+  }
+
+  _setQuery(q) {
+    if (!q) return;
+    this._query = q;
+    this._search.value = q;
+    this._page = 1;
+    this._writeState();
+    this._refresh();
+  }
+
+  _setFamily(slug) {
+    this._family = slug;
+    this._page = 1;
+    this._writeState();
+    this._refresh();
+  }
+
+  /** search/bar: Layout=Compact y placeholder corto en Mobile (descripción de search/bar en Figma). */
+  _layoutSearch() {
+    const compact = this._mobile.matches;
+    this._search.setAttribute('layout', compact ? 'compact' : 'horizontal');
+    this._search.setAttribute('placeholder', compact ? T.searchPlaceholderShort : T.searchPlaceholder);
+  }
+
+  // ---------- Datos ----------
+
+  async _loadFamilies() {
+    try {
+      const families = await getDownloadFamilies();
+      // card/family Size=md, Layout=Leading (propuesta A). Sin imagen: la categoría no tiene imagen en la base (TODO).
+      this._familyGrid.replaceChildren(...families.map((f) => el('chint-card-family', { size: 'md', layout: 'leading', 'show-arrow': true, href: f.href },
+        f.name, el('span', { slot: 'detail' }, T.familyDetail(f.count)))));
+    } catch (err) {
+      console.error('[chint] downloads-page:', err);
+    }
+  }
+
+  async _refresh() {
+    const ticket = (this._ticket = Symbol());
+    if (!this._searching()) {
+      this._data = null;
+      this._show('initial');
+      return;
+    }
+    this.setAttribute('aria-busy', 'true');
+    let data;
+    try {
+      data = await searchDownloads({ query: this._query, family: this._family, sort: this._currentSort() });
+    } catch (err) {
+      if (ticket !== this._ticket) return;
+      console.error('[chint] downloads-page:', err);
+      this.removeAttribute('aria-busy');
+      this._status.textContent = T.error;
+      this._show('error');
+      return;
+    }
+    if (ticket !== this._ticket) return;
+    this.removeAttribute('aria-busy');
+    this._data = data;
+    // Sin resultados con texto buscado: aviso. Con una familia sin productos (sin texto), la grilla dice que está vacía.
+    if (!data.products.length && this._query.trim()) {
+      this._suggestion = data.suggestion;
+      this._syncEmpty();
+      this._show('empty');
+      return;
+    }
+    this._renderFilters();
+    this._renderResults();
+    this._show('results');
+  }
+
+  /** Muestra las secciones de cada estado. */
+  _show(state) {
+    this._status.hidden = state !== 'error';
+    this._results.hidden = state !== 'results';
+    this._empty.hidden = state !== 'empty';
+    this._families.hidden = !(state === 'initial' || state === 'empty');
+    this._families.toggleAttribute('data-empty', state === 'empty');
+    this._faq.hidden = state !== 'initial';
+  }
+
+  _syncEmpty() {
+    if (!this._emptyTitle) return;
+    const q = this._query.trim();
+    this._emptyTitle.textContent = T.emptyTitle(q);
+    const s = this._suggestion;
+    this._suggestLine.hidden = !s;
+    this._suggestAction.hidden = !s;
+    this._suggestBtn.textContent = s ?? '';
+    this._suggestAction.textContent = s ? T.searchSuggestion(s) : '';
+    this._advisor.setAttribute('href', this.getAttribute('contact-href') || '/contacto');
+    // Buscar en todo el sitio: solo si la página indica la URL de resultados (TODO equipo, docs/urls.md).
+    const results = this.getAttribute('results-href');
+    this._siteSearch.hidden = !results;
+    if (results) {
+      this._siteSearch.href = `${results}${results.includes('?') ? '&' : '?'}q=${encodeURIComponent(q)}`;
+      this._siteSearch.textContent = `${T.siteSearch(q)} →`;
+    }
+  }
+
+  // ---------- Filtro de familia (radio: una sola) ----------
+
+  _renderFilters() {
+    const { families } = this._data;
+    const group = (name) => el('chint-filter-group', { type: 'box', open: true },
+      el('span', { slot: 'title' }, T.families),
+      families.map((f) => {
+        const opt = el('chint-filter-option', { slot: 'options', control: 'radio', name, value: f.value, selected: f.selected || null, 'show-count': true, disabled: f.count === 0 && !f.selected ? true : null },
+          f.label, el('span', { slot: 'count' }, fmt.format(f.count)));
+        opt.addEventListener('change', () => { if (opt.checked) this._setFamily(f.value); });
+        return opt;
+      }));
+    this._asideGroup.replaceChildren(group('aside-familia'));
+    this._drawerGroups.replaceChildren(group('drawer-familia'));
+
+    // Chip de lo aplicado (con ×) y contador del botón Filtros.
+    for (const c of this._toolbar.querySelectorAll('[slot="applied"]')) c.remove();
+    const chosen = this._data.family;
+    if (chosen) {
+      const chip = el('chint-chip-filter', { slot: 'applied', selected: true, 'show-close': true, 'aria-label': T.removeChip(chosen.label) }, chosen.label);
+      chip.addEventListener('change', () => this._setFamily(null));
+      this._toolbar.append(chip);
+      this._toolbar.setAttribute('filters-count', 1);
+    } else {
+      this._toolbar.removeAttribute('filters-count');
+    }
+    this._toolbar.toggleAttribute('show-applied', Boolean(chosen));
+    this._drawerApply.textContent = T.apply(this._data.products.length);
+    this._syncSort();
+  }
+
+  /** Opciones de «Ordenar por»: «Más relevantes» solo con texto buscado. */
+  _syncSort() {
+    const current = this._currentSort();
+    const options = DOWNLOAD_SORTS.filter((s) => !s.needsQuery || this._query.trim());
+    const key = options.map((o) => o.value).join('|');
+    if (this._sortKey !== key) {
+      this._sortKey = key;
+      for (const o of this._sortField.querySelectorAll('[slot="options"]')) o.remove();
+      this._sortField.append(...options.map((o) => el('chint-dropdown-option', { slot: 'options', value: o.value }, o.label)));
+    }
+    for (const o of this._sortField.querySelectorAll('[slot="options"]')) o.toggleAttribute('selected', o.getAttribute('value') === current);
+  }
+
+  // ---------- Resultados (como 04 Productos) ----------
+
+  /** @param {boolean} [append] «Cargar más»: suma la página siguiente debajo de las que ya se ven. */
+  _renderResults(append = false) {
+    if (!this._data) return;
+    const { products } = this._data;
+    const total = products.length;
+    const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    this._page = Math.min(this._page, pages);
+    if (!append) this._from = this._page;
+    this._from = Math.min(this._from ?? this._page, this._page);
+    const shown = products.slice((this._from - 1) * PAGE_SIZE, this._page * PAGE_SIZE);
+
+    this._countText.textContent = T.count(total, this._query.trim());
+    this._more.hidden = this._page >= pages;
+    // En celular, solo «Cargar más» (como 04 Productos).
+    this._pagination.hidden = pages <= 1 || this._mobile.matches;
+    this._paging.hidden = this._more.hidden && this._pagination.hidden;
+    this._pagination.setAttribute('total', pages);
+    this._pagination.setAttribute('current', this._page);
+    this._toolbar.setAttribute('active-view', this._view);
+
+    // En Mobile no hay selector de vista: siempre grilla de 2 columnas.
+    const list = this._view === 'list' && !this._mobile.matches;
+    this._list.dataset.view = list ? 'list' : 'grid';
+    if (!shown.length) {
+      this._list.replaceChildren(el('p', { class: 'list-empty role-body' }, T.empty));
+      return;
+    }
+    this._list.replaceChildren(...shown.map((p) => (list ? this._row(p) : this._card(p))));
+  }
+
+  _card(p) {
+    return el('chint-card-product', { href: this._href(p.slug), 'data-slug': p.slug, layout: this._mobile.matches ? 'mobile-2-columns' : 'desktop', 'show-copy-code': true, 'show-downloads': true },
+      p.image ? img({ slot: 'image', src: p.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
+      p.pills.slice(0, 4).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
+      p.sku,
+      p.description ? el('span', { slot: 'description' }, p.description) : null);
+  }
+
+  // Vista lista PROVISORIA, como 04 Productos: product/related-row (el set no tiene la vista Lista).
+  _row(p) {
+    return el('chint-product-related-row', { href: this._href(p.slug), 'show-button': true },
+      p.image ? img({ slot: 'image', src: p.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
+      p.sku,
+      p.description ? el('span', { slot: 'detail' }, p.description) : null,
+      p.pills.slice(0, 2).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)));
+  }
+
+  async _openDownloads(slug) {
+    if (!slug) return;
+    const data = await getProductDownloads(slug);
+    if (!data) return;
+    const { product: p, files } = data;
+    this._modal.replaceChildren(
+      p.image ? img({ slot: 'image', src: p.image, alt: '' }) : null,
+      el('span', { slot: 'name' }, p.sku),
+      p.description ? el('span', { slot: 'description' }, p.description) : null,
+      ...files.map((f) => el('chint-download-row', { icon: f.icon, href: f.href, target: '_blank' }, f.title, el('span', { slot: 'format' }, f.format))),
+    );
+    this._modal.show();
+  }
+}
+
+ChintDownloadsPage.define('chint-downloads-page');
