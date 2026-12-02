@@ -70,3 +70,6 @@ import './components/product-page/product-page.js';
 import './components/products-page/products-page.js';
 import './components/about-page/about-page.js';
 import './components/downloads-page/downloads-page.js';
+import './components/search-results-heading/search-results-heading.js';
+import './components/cta-contact/cta-contact.js';
+import './components/search-page/search-page.js';

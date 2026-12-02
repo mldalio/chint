@@ -1,0 +1,143 @@
+/* <chint-search-page> · Figma: 03 Buscador y resultados (154:258). Solo tokens semánticos.
+   Orden: encabezado (migas, search/results-heading, search/bar, sugerencia) → (pestañas + Productos | Relacionados)
+   o «Buscá por familia» → banda de videos y notas → cta/contact. */
+:host { display: block; min-inline-size: 0; background: var(--chint-color-bg-page); }
+[hidden] { display: none !important; }
+
+/* Contenido alineado: gutter a los lados y ancho máximo layout/max-width. */
+.inner {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--chint-layout-max-width) + 2 * var(--chint-layout-gutter));
+  margin-inline: auto;
+  padding-inline: var(--chint-layout-gutter);
+}
+
+/* ── Encabezado ─────────────────────────────────── */
+/* Figma 1440: migas 24 arriba; migas → título 40; título → buscador 24; buscador → sugerencia 24; 24 hasta las pestañas o el listado
+   (space/padding/lg, space/gap/xl-2xl, space/gap/lg). */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-lg);
+  padding-block: var(--chint-space-padding-lg);
+}
+.header ::slotted([slot="breadcrumbs"]) { margin-block-end: var(--chint-space-gap-sm); }
+.header chint-search-bar { inline-size: 100%; }
+
+/* «¿Quisiste decir X o Y?»: role/body-lg en text/primary; los términos son links subrayados en text/link. */
+.suggest { margin: 0; color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+.suggest a {
+  color: var(--chint-color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .suggest a:hover { color: var(--chint-color-text-link-hover); }
+}
+.suggest a:focus-visible {
+  outline: var(--chint-border-focus) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--chint-radius-2xs);
+}
+
+.status {
+  margin: 0;
+  padding: var(--chint-space-section-padding-top) var(--chint-layout-gutter);
+  color: var(--chint-color-text-tertiary);
+}
+
+/* ── Pestañas ───────────────────────────────────── */
+/* tab/list a sangre con su línea inferior (Figma 184:321), como la ficha. */
+.tabs { border-block-end: var(--chint-border-default) solid var(--chint-color-border-default); }
+.tabs chint-tab-list { margin-block-end: calc(var(--chint-border-default) * -1); }
+
+/* ── Productos (como 04 Productos y Descargas) ──── */
+/* Columna de filtros size/menu-column + listado, gap space/gap/2xl. */
+.results-body {
+  display: grid;
+  grid-template-columns: var(--chint-size-menu-column) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--chint-space-gap-2xl);
+  padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom);
+}
+.aside,
+.aside-groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); min-inline-size: 0; }
+.main { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); min-inline-size: 0; }
+
+.list {
+  --max-cols: 4;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--chint-layout-card-min), (100% - (var(--max-cols) - 1) * var(--chint-space-gap-md)) / var(--max-cols)), 1fr));
+  gap: var(--chint-space-gap-md);
+}
+.list:focus { outline: none; }
+.list[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-sm); }
+.list-empty { grid-column: 1 / -1; margin: 0; color: var(--chint-color-text-tertiary); }
+.paging {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--chint-space-gap-xl);
+  padding-block-start: var(--chint-space-padding-xl);
+}
+
+/* ── Relacionados ───────────────────────────────── */
+/* Cantidad role/body en text/secondary (como results/toolbar); grupos con gap space/gap/lg (como la ficha). */
+.related-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xl);
+  padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom);
+}
+.related-count { margin: 0; color: var(--chint-color-text-secondary); }
+.groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); }
+
+/* ── Banda de videos y notas (como 04 Productos: bg/subtle a sangre) ── */
+.articles { background: var(--chint-color-bg-subtle); }
+.articles-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xl);
+  padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom);
+}
+.articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--chint-layout-card-min-wide)), 1fr)); gap: var(--chint-space-gap-md); }
+
+/* ── Buscá por familia ──────────────────────────── */
+/* section/heading + card/family md en 3 columnas, gap space/gap/md; 24 entre encabezado y grilla (space/gap/lg). */
+.families .inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-lg);
+  padding-block: var(--chint-space-padding-xl-2xl) var(--chint-space-section-padding-bottom);
+}
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--chint-space-gap-md);
+}
+.family-grid:empty { display: none; }
+
+/* ── cta/contact ────────────────────────────────── */
+/* Figma: 24 sobre la banda/grilla y 64 hasta el footer (space/padding/lg, space/padding/5xl). */
+.cta .inner { padding-block: var(--chint-space-padding-lg) var(--chint-space-padding-5xl); }
+
+/* ---------- Tablet y Mobile (< 1024): sin columna de filtros (van en el drawer), familias en 2 columnas ---------- */
+@media (max-width: 1023px) {
+  .results-body { grid-template-columns: minmax(0, 1fr); }
+  .aside { display: none; }
+  .main { gap: var(--chint-space-gap-md); }
+  .family-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .list[data-view="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Mobile (≤ 767): una columna; grilla de card/product de 2 a sangre ---------- */
+@media (max-width: 767px) {
+  .family-grid { grid-template-columns: minmax(0, 1fr); }
+  .results-body { padding-inline: 0; }
+  .toolbar, .paging, .list-empty { padding-inline: var(--chint-layout-gutter); }
+  .list[data-view="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .list[data-view="list"] { padding-inline: var(--chint-layout-gutter); }
+}

@@ -7,7 +7,7 @@
 //   con resultados: filtro de familia + results/toolbar + grilla de card/product (como 04 Productos, decisión
 //                   2026-12-02); «Descargas» de cada card abre modal/product-downloads
 //   sin resultados: aviso con búsqueda sugerida + «O explorá por familia»
-// El CTA de contacto va en los tres. navbar y footer no son parte de este componente: van en la página.
+// cta/contact (slot cta) va en los tres. navbar y footer no son parte de este componente: van en la página.
 import { ChintElement } from '../../base/chint-element.js';
 import { getDownloadFamilies, searchDownloads, DOWNLOAD_SORTS } from '../../data/descargas.js';
 import { getProductDownloads } from '../../data/productos.js';
@@ -194,11 +194,8 @@ export class ChintDownloadsPage extends ChintElement {
       el('div', { class: 'faq-intro' }, slot('faq-heading'), slot('faq-body'), slot('faq-link')),
       el('div', { class: 'faq-list' }, slot('faq'))));
 
-    // ── CTA de contacto (los tres estados).
-    const cta = el('section', { class: 'cta' }, inner('',
-      el('div', { class: 'cta-card' },
-        el('div', { class: 'cta-text' }, slot('cta-title'), slot('cta-body')),
-        el('div', { class: 'cta-action' }, slot('cta-action')))));
+    // ── cta/contact (los tres estados): llega de la página (slot cta).
+    const cta = el('section', { class: 'cta' }, inner('', slot('cta')));
 
     // Modal de descargas: lo abre «Descargas» de cada card (chint:downloads).
     this._modal = el('chint-modal-product-downloads', { 'show-image': true });

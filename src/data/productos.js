@@ -190,4 +190,4 @@ export async function getProductDownloads(slug) {
 }
 
 // Para otros accesos de src/data/ (buscador): la misma carga y los mismos nombres visibles de familia.
-export { load as loadCatalog, familyName, macroName };
+export { load as loadCatalog, familyName, macroName, groupRows, card as productCard };

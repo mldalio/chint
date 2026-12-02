@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Búsqueda · Chint · Demo</title>
+  <link rel="icon" href="data:,">
+  <style>
+    /* Solo para la demo local: en Webflow la fuente se carga en Project settings → Fonts. */
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Book.TTF") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Bold.TTF") format("truetype"); font-weight: 700; font-display: swap; }
+    body { margin: 0; }
+  </style>
+  <script type="module" src="/src/index.js"></script>
+</head>
+<body>
+  <!-- Demo de 03 Buscador y resultados (Figma 154:258). Con npm run dev, /buscar sirve esta página
+       (la URL de resultados del navbar, provisoria: docs/urls.md).
+       Con resultados: /buscar?q=contactor · Con relacionados: /buscar?q=NXC-25 · Familia: /buscar?q=nxc&familia=comando-motor
+       Sin resultados (con sugerencia): /buscar?q=NXC-25-220X · Sin resultados: /buscar?q=NXZ-999 · Sin búsqueda: /buscar -->
+    <chint-navbar>
+      <a slot="links" href="/productos" data-chint-menu="products">Productos</a>
+      <a slot="links" href="/descargas">Descargas</a>
+      <a slot="links" href="#blog">Blog</a>
+      <a slot="links" href="/demo/nosotros.html">Nosotros</a>
+      <a slot="links" href="#contacto">Contacto</a>
+      <a slot="cta" href="#contacto">Consultar con un asesor</a>
+      <span slot="legal">Representante exclusivo: Coresa Group</span>
+    </chint-navbar>
+  <main>
+    <!-- Webflow: este bloque va completo en un Code Embed de la página de resultados. Textos de Figma.
+         El h1 lo completa el componente con la búsqueda («Resultados para “…”»).
+         La banda de videos y notas llega del CMS del blog (slots articles-title y articles).
+         TODO (equipo): fuente de los videos según lo buscado y URL de Contacto. -->
+    <chint-search-page href-template="/demo/ficha.html?producto={slug}">
+      <h1 slot="title">Búsqueda</h1>
+      <chint-breadcrumbs slot="breadcrumbs">
+        <a href="/">Inicio</a>
+        <span>Búsqueda</span>
+      </chint-breadcrumbs>
+
+      <chint-section-heading slot="families-heading" show-link href="/productos">
+        <h2 slot="title">Buscá por familia</h2>
+      </chint-section-heading>
+
+      <chint-section-heading slot="articles-title" show-link href="#blog">
+        <h2 slot="title">Videos y notas</h2>
+      </chint-section-heading>
+      <chint-card-blog-article slot="articles" type="video" href="#post-1">
+        <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+        <span slot="category">Contactor</span>
+        <span slot="type-label">Video</span>
+        <h3 slot="title">Cómo montar un relé térmico NXR-25 debajo del contactor NXC-25</h3>
+        <span slot="meta">Mayo 13, 2026 · 6:12 min</span>
+      </chint-card-blog-article>
+      <chint-card-blog-article slot="articles" type="article" href="#post-2">
+        <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+        <span slot="category">Contactor</span>
+        <span slot="type-label">Artículo</span>
+        <h3 slot="title">Térmicas 6 kA vs 10 kA: cuál elegir para tu tablero</h3>
+        <span slot="meta">Mayo 9, 2026 · 5 min de lectura</span>
+      </chint-card-blog-article>
+      <chint-card-blog-article slot="articles" type="video" href="#post-3">
+        <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+        <span slot="category">Contactor</span>
+        <span slot="type-label">Video</span>
+        <h3 slot="title">Reemplazo del módulo LED en pulsadores luminosos NP8 — un título largo para ver cómo se acomoda en varias líneas</h3>
+        <span slot="meta">Mayo 6, 2026 · 3:40 min</span>
+      </chint-card-blog-article>
+
+      <chint-cta-contact slot="cta">
+        <h2 slot="title">¿No encontraste lo que buscabas?</h2>
+        <p slot="text">Probá con el código del producto o consultá con un asesor técnico.</p>
+        <chint-button slot="action" href="#contacto" show-right-icon>Contactar a un asesor</chint-button>
+      </chint-cta-contact>
+    </chint-search-page>
+  </main>
+    <chint-footer>
+      <p slot="description">Representante oficial de CHINT en Argentina. Soluciones de protección y control eléctrico para la industria y la construcción.</p>
+      <a slot="phone" href="tel:08102222882">0810-222-2882</a>
+      <div slot="column">
+        <p>Productos</p>
+        <a href="/productos/riel-din">Riel DIN</a>
+        <a href="/productos/interruptor-caja-moldeada">Interruptor caja moldeada</a>
+        <a href="/productos/comando-motor">Comando motor</a>
+        <a href="/productos/medicion">Medición</a>
+        <a href="/productos">Ver todas las categorías</a>
+      </div>
+      <div slot="column">
+        <p>Información</p>
+        <a href="/descargas">Descargas</a>
+        <a href="/accesorios">Accesorios</a>
+        <a href="/blog">Blog</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+      <div slot="column">
+        <p>Redes</p>
+        <a href="#instagram" data-chint-icon="social-instagram">Instagram</a>
+        <a href="#youtube" data-chint-icon="social-youtube">YouTube</a>
+        <a href="#linkedin" data-chint-icon="social-linkedin">LinkedIn</a>
+        <a href="#facebook" data-chint-icon="social-facebook">Facebook</a>
+      </div>
+      <p slot="bottom">© 2026 CHINT Argentina. Todos los derechos reservados.</p>
+      <p slot="bottom">Representante exclusivo: Coresa Group</p>
+    </chint-footer>
+</body>
+</html>

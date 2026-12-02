@@ -21,6 +21,8 @@
 | search/results | [`1108:3345`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1108-3345) | [`doc/search-results · 1531:6826`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1531-6826) | [`<chint-search-results>`](../src/components/search-results/README.md) | Construido · 2026-12-01 |
 | card/blog-article | [`1246:3622`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1246-3622) | [`doc/card-blog-article · 1548:6714`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6714) | [`<chint-card-blog-article>`](../src/components/card-blog-article/README.md) | Construido · 2026-12-01 |
 | card/download | [`951:736`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=951-736) | [`doc/card-download · 1594:7145`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1594-7145) | [`<chint-card-download>`](../src/components/card-download/README.md) | Construido · 2026-12-02 |
+| search/results-heading | [`1178:15256`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1178-15256) | [`doc/search-results-heading · 1602:7195`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1602-7195) | [`<chint-search-results-heading>`](../src/components/search-results-heading/README.md) | Construido · 2026-12-02 |
+| cta/contact | [`1243:8919`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1243-8919) (propuesta, página 03) | [`doc/cta-contact · 1602:7289`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1602-7289) | [`<chint-cta-contact>`](../src/components/cta-contact/README.md) | Construido · 2026-12-02 |
 | download/row | [`1543:16297`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1543-16297) | [`doc/download-row · 1548:6862`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6862) | [`<chint-download-row>`](../src/components/download-row/README.md) | Construido · 2026-12-01 |
 | modal/product-downloads | [`1279:5586`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1279-5586) | [`doc/modal-product-downloads · 1548:6983`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6983) | [`<chint-modal-product-downloads>`](../src/components/modal-product-downloads/README.md) | Construido · 2026-12-01 |
 | pagination/item | [`1119:3502`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3502) | [`doc/pagination-item · 1369:3864`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3864) | [`<chint-pagination-item>`](../src/components/pagination-item/README.md) | Construido · 2026-11-30 |
@@ -456,4 +458,22 @@
 
 > Página 05 Descargas (`78:673`), «Descargas — Propuesta unificada con el buscador (03)» (`493:348`): Estado inicial · Desktop 1440 (`494:495`), Con resultados · Desktop 1920 (`500:1111`), Sin resultados · Desktop 1920 (`500:1481`), Tablet y Mobile. No es un componente de la página 00 Componentes: es la composición de la página. «Explorá por familia»: propuesta A (card/family Leading). Los frames de «Group 1» son la versión anterior y no se construyen.
 
-- `<chint-downloads-page>` con el texto por slots (encabezado de búsqueda, migas, encabezados de familias, preguntas frecuentes y CTA). Tres estados por URL: inicial, con resultados (como 04 Productos: filtro Familia, results/toolbar, card/product y modal/product-downloads) y sin resultados (aviso con búsqueda sugerida). Usa search/bar, breadcrumbs, section/heading, card/family, faq/item, button, results/toolbar, filter/group, filter/option, filter/drawer, chip/filter, card/product, product/related-row (vista lista provisoria), pagination y modal/product-downloads. Datos: `src/data/descargas.js`. Demo: `demo/descargas.html`.
+- `<chint-downloads-page>` con el texto por slots (encabezado de búsqueda, migas, encabezados de familias, preguntas frecuentes y cta/contact). Tres estados por URL: inicial, con resultados (como 04 Productos: filtro Familia, results/toolbar, card/product y modal/product-downloads) y sin resultados (aviso con búsqueda sugerida). Usa search/bar, breadcrumbs, section/heading, card/family, faq/item, button, results/toolbar, filter/group, filter/option, filter/drawer, chip/filter, card/product, product/related-row (vista lista provisoria), pagination y modal/product-downloads. Datos: `src/data/descargas.js`. Demo: `demo/descargas.html`.
+
+## search/results-heading
+
+> Título de la página de resultados del buscador con el total de resultados (o un mensaje cuando no hay resultados). El tamaño del título se adapta con el modo de tipografía (Desktop/Mobile).
+
+- Lo usa `<chint-search-page>`: el `<h1>` llega de la página por el slot `title` y la página le pone el texto del estado.
+
+## cta/contact
+
+> Bloque de cierre para derivar al usuario a un asesor cuando no encuentra lo que busca. Layout=Horizontal en desktop y tablet; Layout=Vertical en mobile. El botón es una instancia expuesta.
+
+- El set está en la página 03 Buscador y resultados (sección «Componentes — propuesta (Lau)»), todavía no en 00 Componentes. Se usa en 03 Buscador y resultados y en 05 Descargas (reemplaza al CTA que la página dibujaba adentro).
+
+## Resultados de búsqueda (página)
+
+> Página 03 Buscador y resultados (`154:258`): Resultados productos (Desktop 1440 `156:286`, Tablet `1226:35934`, Mobile `1226:36573`), Resultados relacionados (`184:321`) y Sin resultados (Desktop 1440 `898:3639`, Mobile `898:4066`). No es un componente de la página 00 Componentes: es la composición de la página. El flujo «Buscador general» (`406:1261`) es el panel del navbar.
+
+- `<chint-search-page>` con search/results-heading (el h1 de la página), search/bar y «¿Quisiste decir …?»; con resultados, tab/list Productos · Relacionados (como 04 Productos: filtro Familia con checkbox, results/toolbar, card/product, pagination, modal/product-downloads; Relacionados con product/related-group, provisorio), banda de videos y notas (card/blog-article); sin resultados, «Buscá por familia» (card/family md Trailing). Cierra con cta/contact. Datos: `searchResults` de `src/data/buscar.js`. Demo: `demo/buscar.html` (`/buscar?q=…`).

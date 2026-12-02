@@ -236,38 +236,9 @@
   text-decoration: none;
 }
 
-/* ── CTA de contacto ────────────────────────────── */
-/* Card color/bg/subtle, padding 40 · 32 (space/padding/xl-2xl · xl), gap 24 (space/gap/lg); texto con gap 16
-   (space/gap/md). 80 abajo (space/padding/4xl). TODO (token): radio de 6 escrito a mano; se usa radius/sm. */
+/* ── cta/contact ────────────────────────────────── */
+/* Card de cta/contact (slot cta); 80 abajo (space/padding/4xl). */
 .cta .inner { padding-block-end: var(--chint-space-padding-4xl); }
-.cta-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--chint-space-gap-lg);
-  padding: var(--chint-space-padding-xl-2xl) var(--chint-space-padding-xl);
-  border-radius: var(--chint-radius-sm);
-  background: var(--chint-color-bg-subtle);
-}
-.cta-text { display: flex; flex-direction: column; gap: var(--chint-space-gap-md); min-inline-size: 0; }
-.cta-action { display: flex; flex-shrink: 0; }
-::slotted([slot="cta-title"]) {
-  margin: 0;
-  color: var(--chint-color-text-primary);
-  font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-heading-3-size);
-  line-height: var(--chint-type-heading-3-leading);
-  letter-spacing: var(--chint-type-heading-3-tracking);
-  font-weight: var(--chint-font-weight-bold);
-}
-::slotted([slot="cta-body"]) {
-  margin: 0;
-  color: var(--chint-color-text-secondary);
-  font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-body-xl-size);
-  line-height: var(--chint-type-body-xl-leading);
-  font-weight: var(--chint-font-weight-regular);
-}
 
 /* ---------- Tablet y Mobile (< 1024): sin columna de filtros (van en el drawer), familias en 2 columnas ---------- */
 @media (max-width: 1023px) {
@@ -288,7 +259,6 @@
   .toolbar, .paging, .list-empty { padding-inline: var(--chint-layout-gutter); }
   .list[data-view="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
   .list[data-view="list"] { padding-inline: var(--chint-layout-gutter); }
-  .cta-card { flex-direction: column; align-items: flex-start; }
   .empty-actions { flex-direction: column; align-self: stretch; }
   .empty-actions chint-button { inline-size: 100%; }
 }

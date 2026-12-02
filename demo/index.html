@@ -21,7 +21,7 @@
     <p class="role-label-strong demo-muted">Chint Argentina · Design system</p>
     <h1 class="role-heading-1">Demo</h1>
     <p class="role-body demo-muted">Modo activo: <strong data-demo-mode></strong> · gutter <span data-demo-gutter></span></p>
-    <p class="role-body">Páginas: <a href="/productos">Productos (04)</a> · <a href="/productos/riel-din">Riel DIN</a> · <a href="/productos/riel-din/riel-din-disyuntor?polos=2P">Disyuntor filtrado</a> · <a href="./ficha.html">Ficha (06)</a> · <a href="./nosotros.html">Nosotros (07)</a> · <a href="/descargas">Descargas (05)</a></p>
+    <p class="role-body">Páginas: <a href="/productos">Productos (04)</a> · <a href="/productos/riel-din">Riel DIN</a> · <a href="/productos/riel-din/riel-din-disyuntor?polos=2P">Disyuntor filtrado</a> · <a href="./ficha.html">Ficha (06)</a> · <a href="./nosotros.html">Nosotros (07)</a> · <a href="/descargas">Descargas (05)</a> · <a href="/buscar?q=contactor">Resultados (03)</a> · <a href="/buscar?q=NXZ-999">Sin resultados (03)</a></p>
   </header>
 
   <section class="demo-section" aria-labelledby="demo-button">
@@ -1032,6 +1032,39 @@
         <h3 slot="title">Sin botón</h3>
         <span slot="description">Te ayudamos a elegir el producto correcto para tu tablero o aplicación.</span>
       </chint-card-download>
+    </div>
+  </section>
+
+  <section class="demo-section" aria-labelledby="demo-results-heading">
+    <h2 id="demo-results-heading" class="role-heading-3">search/results-heading · cta/contact</h2>
+    <p class="role-body-sm demo-muted">Figma 1178:15256 · 1243:8919 (propuesta, página 03). Título de resultados (en la página es el h1) con el total o el mensaje sin resultados; sin descripción y texto largo. cta/contact: Horizontal (Vertical en Mobile), forzado Vertical y texto largo.</p>
+    <div class="demo-stack">
+      <chint-search-results-heading show-description>
+        <h3 slot="title">Resultados para “Contactor”</h3>
+        <span slot="description">87 resultados en total</span>
+      </chint-search-results-heading>
+      <chint-search-results-heading show-description>
+        <h3 slot="title">No encontramos resultados para “NXZ-999”</h3>
+        <span slot="description">Revisá que el código esté completo o probá con un modelo o una familia.</span>
+      </chint-search-results-heading>
+      <chint-search-results-heading>
+        <h3 slot="title">Resultados para “Interruptor termomagnético de caja moldeada NXM-125S/3300 125A con regulación”</h3>
+      </chint-search-results-heading>
+      <chint-cta-contact>
+        <h3 slot="title">¿No encontraste lo que buscabas?</h3>
+        <p slot="text">Probá con el código del producto o consultá con un asesor técnico.</p>
+        <chint-button slot="action" href="#contacto" show-right-icon>Contactar a un asesor</chint-button>
+      </chint-cta-contact>
+      <chint-cta-contact layout="vertical">
+        <h3 slot="title">¿No encontraste lo que buscabas?</h3>
+        <p slot="text">Probá con el código del producto o consultá con un asesor técnico.</p>
+        <chint-button slot="action" href="#contacto" show-right-icon>Contactar a un asesor</chint-button>
+      </chint-cta-contact>
+      <chint-cta-contact>
+        <h3 slot="title">Un título de cierre bastante más largo para ver cómo se acomoda al lado del botón en varias líneas</h3>
+        <p slot="text">Y un texto de apoyo también largo: escribinos con el código o modelo del producto, la tensión y la cantidad, y un asesor técnico te responde.</p>
+        <chint-button slot="action" href="#contacto" show-right-icon>Contactar a un asesor</chint-button>
+      </chint-cta-contact>
     </div>
   </section>
 

@@ -29,8 +29,8 @@
     </chint-navbar>
   <main>
     <!-- Webflow: este bloque va completo en un Code Embed de la página Descargas. Textos de Figma.
-         TODO (equipo): URL de la página de resultados del buscador (results-href) y de Contacto (contact-href). -->
-    <chint-downloads-page href-template="/demo/ficha.html?producto={slug}" contact-href="#contacto">
+         TODO (equipo): URL de Contacto (contact-href). results-href: la de 03 Buscador y resultados (provisoria, docs/urls.md). -->
+    <chint-downloads-page href-template="/demo/ficha.html?producto={slug}" contact-href="#contacto" results-href="/buscar">
       <img slot="hero-image" src="/demo/assets/descargas/hero.jpg" alt="">
       <h1 slot="title">Fichas técnicas, manuales y catálogos</h1>
       <p slot="lead">Buscá por código, modelo o familia y descargá la documentación de cada producto CHINT.</p>
@@ -57,9 +57,11 @@
       <chint-faq-item slot="faq">¿Puedo descargar varios documentos a la vez?<p slot="answer">Respuesta pendiente (TODO equipo).</p></chint-faq-item>
       <chint-faq-item slot="faq">¿Cada cuánto se actualiza la documentación?<p slot="answer">Respuesta pendiente (TODO equipo).</p></chint-faq-item>
 
-      <h2 slot="cta-title">¿No encontrás el documento que buscás?</h2>
-      <p slot="cta-body">Escribinos con el código o modelo del producto y te ayudamos a encontrarlo.</p>
-      <chint-button slot="cta-action" href="#contacto" show-right-icon>Contactar a un asesor</chint-button>
+      <chint-cta-contact slot="cta">
+        <h2 slot="title">¿No encontrás el documento que buscás?</h2>
+        <p slot="text">Escribinos con el código o modelo del producto y te ayudamos a encontrarlo.</p>
+        <chint-button slot="action" href="#contacto" show-right-icon>Contactar a un asesor</chint-button>
+      </chint-cta-contact>
     </chint-downloads-page>
   </main>
     <chint-footer>

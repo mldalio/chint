@@ -452,5 +452,16 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **Con resultados:** como 04 Productos (pedido del equipo): filtro Familia (radios) en la columna o en filter/drawer, results/toolbar con cantidad, Ordenar por y vista, grilla de card/product cuyo botón Descargas abre modal/product-downloads. Los frames de Figma dibujan a mano los filtros y la «Fila de producto — descargas» (no son componentes y cambian entre frames) y filtran por tipo de documento, formato e idioma, datos que la base no tiene.
 - **Sin resultados:** aviso de Figma con «¿Quisiste decir …?» (el código recortado desde el final hasta que hay resultados) y «O explorá por familia». «Buscar «…» en todo el sitio» solo si la página indica la URL de resultados (`results-href`).
 - «Cruce — Accesorios» no se construye: no hay página de accesorios.
-- Las preguntas frecuentes usan faq/item (en Figma están dibujadas a mano) y van solo en el estado inicial; el CTA de contacto, en los tres estados.
+- Las preguntas frecuentes usan faq/item (en Figma están dibujadas a mano) y van solo en el estado inicial; el CTA de contacto (cta/contact, ver 03 Buscador y resultados), en los tres estados.
 - Estado en la URL: `q`, `familia`, `ver=todos`, `orden`, `pagina` (`docs/urls.md`).
+
+## 2026-12-02 · 03 Buscador y resultados
+
+- Se construye la página de resultados del buscador (`<chint-search-page>`, `/buscar?q=…`) desde «Resultados productos», «Resultados relacionados» y «Sin resultados». Resuelve el destino de Enter y «Ver todos los resultados» del navbar y de «Buscar en todo el sitio» de Descargas.
+- **cta/contact:** se construye desde la sección «Componentes — propuesta (Lau)» de la página 03, aunque todavía no está en 00 Componentes (pedido del equipo). Reemplaza al CTA que 05 Descargas dibujaba dentro de la página (slot `cta`).
+- **Pestañas Productos · Relacionados:** las dos (pedido del equipo). Relacionados son los accesorios de los productos encontrados que no están entre ellos, agrupados por tipo como en la ficha (hasta 3 filas y «Ver los N…»). PROVISORIO: salen de `accesorios-inferidos.json` hasta que la base tenga el campo de accesorios. Sin relacionados, no hay pestañas.
+- **Productos:** como 04 Productos y Descargas. El filtro se llama «Familia» (Figma: «Macrofamilia») con checkbox, sin la opción «Todos»; solo las familias con resultados. El dropdown «Todos los contenidos» (placeholder Opción 1 · 2 · 3) se reemplaza por «Ordenar por»; el buscador de results/toolbar no se muestra (repite la barra de arriba).
+- **Total de «N resultados en total»:** productos + relacionados.
+- **Videos:** la banda de 04 Productos («Videos y notas», `bg/subtle` a sangre, card/blog-article en vez de card/blog-post).
+- **Sin resultados:** «¿Quisiste decir …?» con el código recortado desde el final (como Descargas) y «Buscá por familia» (card/family md Trailing, sin imagen, con la cantidad de productos).
+- Estado en la URL: `q`, `familia` (una vez por familia), `orden`, `pagina`, `pestana=relacionados` (`docs/urls.md`).

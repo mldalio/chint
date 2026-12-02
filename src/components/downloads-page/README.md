@@ -32,9 +32,11 @@ El estado sale de la URL (`docs/urls.md`):
   <a slot="faq-link" href="/contacto">Ir a Contacto →</a>
   <chint-faq-item slot="faq">¿Cómo encuentro la ficha técnica de un producto?<p slot="answer">…</p></chint-faq-item>
 
-  <h2 slot="cta-title">¿No encontrás el documento que buscás?</h2>
-  <p slot="cta-body">Escribinos con el código o modelo del producto y te ayudamos a encontrarlo.</p>
-  <chint-button slot="cta-action" href="/contacto" show-right-icon>Contactar a un asesor</chint-button>
+  <chint-cta-contact slot="cta">
+    <h2 slot="title">¿No encontrás el documento que buscás?</h2>
+    <p slot="text">Escribinos con el código o modelo del producto y te ayudamos a encontrarlo.</p>
+    <chint-button slot="action" href="/contacto" show-right-icon>Contactar a un asesor</chint-button>
+  </chint-cta-contact>
 </chint-downloads-page>
 ```
 
@@ -55,7 +57,7 @@ El estado sale de la URL (`docs/urls.md`):
 | `breadcrumbs` | `<chint-breadcrumbs>` | Debajo del encabezado. |
 | `families-heading` · `families-empty-heading` | section/heading | El primero en el estado inicial; el segundo («O explorá por familia») en el sin resultados. |
 | `faq-heading` · `faq-body` · `faq-link` · `faq` | `<h2>` · `<p>` · `<a>` · `<chint-faq-item>` | Solo en el estado inicial. Intro (1 parte) + lista (2 partes); apilado por debajo de 1024. |
-| `cta-title` · `cta-body` · `cta-action` | `<h2>` · `<p>` · `<chint-button>` | Card `color/bg/subtle`; apilada en Mobile. En los tres estados. |
+| `cta` | `<chint-cta-contact>` | En los tres estados. Desde 2026-12-02, el mismo cta/contact de 03 Buscador y resultados. |
 
 ## Datos
 
@@ -78,5 +80,5 @@ El estado sale de la URL (`docs/urls.md`):
 - Figma: las preguntas frecuentes están dibujadas a mano (en código, faq/item) y sin respuestas.
 - «Cruce — Accesorios» («¿Buscás un repuesto o accesorio…?», Ver accesorios) no se construye: no hay página de accesorios (los accesorios se ven en la ficha).
 - Imagen de cada familia en la base (card/family Leading muestra una miniatura).
-- Tokens: velo del encabezado al 55 % (se usa `opacity/scrim`, mismo valor); ancho de 960 del buscador (se usa 2 × `layout/measure-wide`); radio de 6 del aviso y del CTA (`radius/sm`); gap de 6 de las ideas; paddings y gaps del encabezado escritos a mano.
-- URL de la página de resultados del buscador general (`results-href`).
+- Tokens: velo del encabezado al 55 % (se usa `opacity/scrim`, mismo valor); ancho de 960 del buscador (se usa 2 × `layout/measure-wide`); radio de 6 del aviso (`radius/sm`); gap de 6 de las ideas; paddings y gaps del encabezado escritos a mano.
+- URL de la página de resultados del buscador general (`results-href`; provisoria `/buscar`, 03 Buscador y resultados).

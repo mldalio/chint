@@ -1,0 +1,24 @@
+/* <chint-search-results-heading> · Figma: search/results-heading (1178:15256). Solo tokens semánticos.
+   Fondo color/bg/page (el de la página: no se pinta). TODO (token): gap enlazado al primitivo space/12; se usa
+   space/gap/sm-md, que vale lo mismo. */
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-sm-md);
+  min-inline-size: 0;
+}
+[hidden] { display: none !important; }
+
+/* Title: role/heading-2 en color/text/primary (h1 de la página). */
+::slotted([slot="title"]) {
+  margin: 0;
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-heading-2-size);
+  line-height: var(--chint-type-heading-2-leading);
+  letter-spacing: var(--chint-type-heading-2-tracking);
+  font-weight: var(--chint-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+/* Description: role/body en color/text/secondary. */
+.description { margin: 0; color: var(--chint-color-text-secondary); overflow-wrap: anywhere; }
