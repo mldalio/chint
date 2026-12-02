@@ -21,7 +21,7 @@
     <p class="role-label-strong demo-muted">Chint Argentina · Design system</p>
     <h1 class="role-heading-1">Demo</h1>
     <p class="role-body demo-muted">Modo activo: <strong data-demo-mode></strong> · gutter <span data-demo-gutter></span></p>
-    <p class="role-body">Páginas: <a href="/productos">Productos (04)</a> · <a href="/productos/riel-din">Riel DIN</a> · <a href="/productos/riel-din/riel-din-disyuntor?polos=2P">Disyuntor filtrado</a> · <a href="./ficha.html">Ficha (06)</a></p>
+    <p class="role-body">Páginas: <a href="/productos">Productos (04)</a> · <a href="/productos/riel-din">Riel DIN</a> · <a href="/productos/riel-din/riel-din-disyuntor?polos=2P">Disyuntor filtrado</a> · <a href="./ficha.html">Ficha (06)</a> · <a href="./nosotros.html">Nosotros (07)</a></p>
   </header>
 
   <section class="demo-section" aria-labelledby="demo-button">
@@ -683,7 +683,7 @@
       <a slot="links" href="#productos" data-chint-menu="products">Productos</a>
       <a slot="links" href="#descargas" aria-current="page">Descargas</a>
       <a slot="links" href="#blog">Blog</a>
-      <a slot="links" href="#nosotros">Nosotros</a>
+      <a slot="links" href="/demo/nosotros.html">Nosotros</a>
       <a slot="links" href="#contacto">Contacto</a>
       <a slot="cta" href="#contacto">Consultar con un asesor</a>
       <span slot="legal">Representante exclusivo: Coresa Group</span>
@@ -1006,6 +1006,32 @@
           <a slot="products" href="#erh-m1">Manija rotativa ERH-M1</a>
           <a slot="products" href="#ax">Contactos auxiliares AX</a>
         </chint-card-blog-article>
+    </div>
+  </section>
+
+  <section class="demo-section" aria-labelledby="demo-card-download">
+    <h2 id="demo-card-download" class="role-heading-3">card/download</h2>
+    <p class="role-body-sm demo-muted">Figma 951:736. Media Icon · Image; el botón llega por el slot action (flecha o descarga). Debajo: Image sin imagen, sin descripción y con texto largo, y sin botón.</p>
+    <div class="demo-card-grid">
+      <chint-card-download media="icon" icon="file-text">
+        <h3 slot="title">Documentación técnica</h3>
+        <span slot="description">Fichas técnicas, manuales, catálogos y certificados listos para descargar.</span>
+        <chint-button slot="action" href="#descargas" show-right-icon>Ir a Descargas</chint-button>
+      </chint-card-download>
+      <chint-card-download>
+        <img slot="image" src="/demo/assets/nosotros/coresa-deposito.jpg" alt="">
+        <h3 slot="title">Catálogo general CHINT 2026</h3>
+        <span slot="description">PDF · 12 MB</span>
+        <chint-button slot="action" href="#catalogo" show-right-icon right-icon="download">Descargar</chint-button>
+      </chint-card-download>
+      <chint-card-download>
+        <h3 slot="title">Título de la descarga muy largo para ver cómo se acomoda cuando ocupa varias líneas dentro de la card</h3>
+        <chint-button slot="action" href="#descarga" show-right-icon right-icon="download">Descargar</chint-button>
+      </chint-card-download>
+      <chint-card-download media="icon" icon="mail">
+        <h3 slot="title">Sin botón</h3>
+        <span slot="description">Te ayudamos a elegir el producto correcto para tu tablero o aplicación.</span>
+      </chint-card-download>
     </div>
   </section>
 

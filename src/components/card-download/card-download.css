@@ -1,0 +1,78 @@
+/* <chint-card-download> · Figma: card/download (951:736). Solo tokens semánticos.
+   Card color/bg/page con borde border/default en color/border/subtle, radius/lg y elevation/card.
+   Toma el ancho de su columna (FILL) y el alto de la fila: el botón queda al pie. */
+:host { display: block; min-inline-size: 0; }
+[hidden] { display: none !important; }
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  background: var(--chint-color-bg-page);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-lg);
+  box-shadow: var(--chint-elevation-card);
+  overflow: hidden;
+}
+
+/* ── Media ──────────────────────────────────────── */
+/* TODO: alto de la media sin token (Figma: Image 260, Icon 200 de alto). Se usa la proporción de Figma:
+   Image 664:260 (set), Icon 437:200 (instancia de 07 Nosotros, Desktop · 1440). */
+.media { display: grid; place-items: center; }
+.media > *, ::slotted([slot="image"]) { grid-area: 1 / 1; }
+
+/* Media=Image: sin imagen, el recuadro queda en color/border/default (relleno de Figma). */
+.card[data-media="image"] .media {
+  aspect-ratio: 664 / 260;
+  background: var(--chint-color-border-default);
+}
+::slotted([slot="image"]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Media=Icon: ícono en color/icon/brand sobre color/bg/brand-subtle.
+   TODO: el ícono mide 48 en Figma (instancia Size=xl agrandada) sin token: se usa icon/2xl (32).
+   TODO (diseño): trazo de icon/2xl; se usa el de icon/lg (2 en la grilla de 24 → 1.5). */
+.card[data-media="icon"] .media {
+  aspect-ratio: 437 / 200;
+  background: var(--chint-color-bg-brand-subtle);
+  color: var(--chint-color-icon-brand);
+}
+.icon-box .icon { --icon-size: var(--chint-icon-2xl); --icon-stroke: 1.5; }
+
+/* ── Datos ──────────────────────────────────────── */
+.data {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xl);
+  padding: var(--chint-space-padding-lg);
+}
+/* TODO: gap de 8 entre título y descripción escrito en Figma (sin variable): se usa space/gap/sm. */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-sm);
+  overflow-wrap: anywhere;
+}
+
+/* Título: el encabezado (h3) lo escribe la página. Figma: Inter Bold 20/28 sin estilo → role/body-xl-strong. */
+::slotted([slot="title"]) {
+  margin: 0;
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-xl-size);
+  line-height: var(--chint-type-body-xl-leading);
+  font-weight: var(--chint-font-weight-bold);
+}
+
+/* Descripción: Figma Inter Regular 16/24 en color/text/primary al 80 % sin estilo → role/body en
+   color/text/secondary (TODO: confirmar en Figma). */
+.description { color: var(--chint-color-text-secondary); }
+
+/* Botón al pie de la card (las cards de una fila quedan alineadas). */
+.action { display: flex; margin-block-start: auto; }

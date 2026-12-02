@@ -20,6 +20,7 @@
 | search | [`904:26954`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=904-26954) | [`doc/search · 1531:6718`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1531-6718) | [`<chint-search>`](../src/components/search/README.md) | Construido · 2026-12-01 |
 | search/results | [`1108:3345`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1108-3345) | [`doc/search-results · 1531:6826`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1531-6826) | [`<chint-search-results>`](../src/components/search-results/README.md) | Construido · 2026-12-01 |
 | card/blog-article | [`1246:3622`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1246-3622) | [`doc/card-blog-article · 1548:6714`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6714) | [`<chint-card-blog-article>`](../src/components/card-blog-article/README.md) | Construido · 2026-12-01 |
+| card/download | [`951:736`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=951-736) | [`doc/card-download · 1594:7145`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1594-7145) | [`<chint-card-download>`](../src/components/card-download/README.md) | Construido · 2026-12-02 |
 | download/row | [`1543:16297`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1543-16297) | [`doc/download-row · 1548:6862`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6862) | [`<chint-download-row>`](../src/components/download-row/README.md) | Construido · 2026-12-01 |
 | modal/product-downloads | [`1279:5586`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1279-5586) | [`doc/modal-product-downloads · 1548:6983`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6983) | [`<chint-modal-product-downloads>`](../src/components/modal-product-downloads/README.md) | Construido · 2026-12-01 |
 | pagination/item | [`1119:3502`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3502) | [`doc/pagination-item · 1369:3864`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3864) | [`<chint-pagination-item>`](../src/components/pagination-item/README.md) | Construido · 2026-11-30 |
@@ -147,6 +148,13 @@
 
 - Props: Type (Video · Article), Size (Default · Featured), Category, Type label, Title, Meta, Products label, Product 1–3, Show products, Show product 2–3.
 - 2026-12-01: el set se enlazó a variables y estilos (antes tenía hex y tamaños sueltos); token nuevo `size/play`.
+
+## card/download
+
+> Card destacada con título, descripción y botón. Variante Media: Image muestra una imagen arriba; Icon muestra un ícono sobre fondo de color (el ícono se cambia desde la propiedad Icon). El botón es una instancia expuesta: su texto e ícono se editan desde la instancia.
+
+- Props: Media (Image · Icon), Icon (swap), Title, Description; button como instancia expuesta (slot `action` en código).
+- Se usa en Accesos rápidos de 07 Nosotros (Media=Icon con `file-text`, `layout-grid` y `mail`).
 
 ## download/row
 
@@ -437,3 +445,9 @@
 > Página 04 Productos (`8:2`): secciones Desktop · 1440 (`1321:44155`), Desktop · 1920 (`1360:7784`), Wide · 2560 (`1360:10328`), Tablet · 768 (`1420:12659`) y Mobile · 390 (`1362:11743`). No es un componente de la página 00 Componentes: es la composición del listado.
 
 - `<chint-products-page data-category="<slug>" data-family="<slug>">` con el `<h1 slot="title">` de la página y la banda de videos por los slots `articles-title` y `articles`. Usa breadcrumbs, search/bar (buscador del nivel), results/toolbar (chips, cantidad, Ordenar por, vista), filter/group, filter/option, filter/drawer, chip/filter, card/product, product/related-row (vista lista provisoria), pagination, button y modal/product-downloads. Datos: `src/data/listado.js`.
+
+## Nosotros (página)
+
+> Página 07 Nosotros (`145:2`), rediseño «About»: Desktop · 1440 (`855:88`), Desktop · 1920 (`932:27147`), Wide · 2560 (`932:27520`), Tablet (`932:28674`) y Mobile (`932:29036`). No es un componente de la página 00 Componentes: es la composición de la página. El frame «Nosotros — Desktop 1440» (`145:3`) es el wireframe viejo y no se construye.
+
+- `<chint-about-page>` con todo el texto por slots (h1 oculto a la vista, hero, Sobre CHINT, Coresa Group, blog y Accesos rápidos). Usa breadcrumbs, button, section/heading, card/family (grilla de categorías desde `src/data/familias.js`, sin detalle ni imagen), stat/item, card/blog-article y card/download. Demo: `demo/nosotros.html`.

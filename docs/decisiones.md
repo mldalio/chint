@@ -436,3 +436,11 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **Tamaños:** la fila Filtros · Ordenar por · vista mide 48 en todos sus controles: button suma Show counter en Size=md (Figma y código) y Filtros pasa a md.
 - Desktop no cambia: la columna lateral sigue con la navegación y los filtros.
 - Figma: 04 Productos · Mobile, «2 · Riel DIN — Mobile · Filtros (lista)» y «… (detalle Subfamilia)»; descripción de filter/drawer.
+
+## 2026-12-02 · 07 Nosotros
+
+- Se construye desde el rediseño «About» (Desktop · 1440 `855:88`, 1920, 2560, Tablet y Mobile); el frame «Nosotros — Desktop 1440» (`145:3`) es el wireframe viejo.
+- **Accesos rápidos:** se construye card/download (`951:736`), que el rediseño usa y no estaba hecha.
+- **Blog:** la sección «Videos y artículos técnicos» va entre Coresa Group y Accesos rápidos, como en 1920, 2560, Tablet y Mobile (en Desktop · 1440 quedó suelta al costado del frame). Usa card/blog-article en vez de las cards dibujadas a mano. Sin publicaciones, la sección no se muestra.
+- **Sobre CHINT:** las card/family no llevan detalle (el «N publicaciones» de Figma no se muestra) ni imagen (la categoría no tiene imagen en la base). Las categorías salen de `src/data/familias.js`, igual que el mega menú.
+- El hero no tiene título visible: el `<h1>` de la página va oculto a la vista hasta que diseño lo defina.

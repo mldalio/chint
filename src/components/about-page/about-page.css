@@ -1,0 +1,185 @@
+/* <chint-about-page> · Figma: 07 Nosotros (145:2), rediseño «About». Solo tokens semánticos.
+   Bandas a sangre (color/bg/page y color/bg/subtle alternados); contenido con layout/gutter y layout/max-width. */
+:host { display: block; min-inline-size: 0; background: var(--chint-color-bg-page); }
+[hidden] { display: none !important; }
+
+/* Contenido alineado: gutter a los lados y ancho máximo layout/max-width (Figma 2560: 1792 centrado). */
+.crumbs,
+.inner {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--chint-layout-max-width) + 2 * var(--chint-layout-gutter));
+  margin-inline: auto;
+  padding-inline: var(--chint-layout-gutter);
+}
+
+/* Migas: Figma 16 arriba y abajo (frame de 56 con la miga de 24). */
+.crumbs { padding-block: var(--chint-space-padding-md); }
+
+/* Secciones: space/section/padding-* (48 · 32 · 24) y gap space/gap/2xl entre encabezado y contenido. */
+.about .inner,
+.company .inner,
+.articles .inner,
+.quick .inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-2xl);
+  padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom);
+}
+.band { background: var(--chint-color-bg-subtle); }
+
+/* Textos de sección (slots about-body y company-body): role/body-lg en color/text/secondary. */
+::slotted([slot="about-body"]),
+::slotted([slot="company-body"]) {
+  margin: 0;
+  color: var(--chint-color-text-secondary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
+  font-weight: var(--chint-font-weight-regular);
+  overflow-wrap: anywhere;
+}
+
+/* ── Hero ───────────────────────────────────────── */
+/* Figma: section/2xs arriba y section/sm abajo; imagen y texto pegados (la imagen trae su aire abajo). */
+.hero .inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: var(--chint-space-section-2xs) var(--chint-space-section-sm);
+}
+
+/* El h1 de la página: el diseño no lo muestra (el nombre está en la imagen). Oculto a la vista, no al lector de
+   pantalla. TODO (diseño): decidir si el hero muestra un título visible (text/eyebrow está oculto en Figma). */
+.title {
+  position: absolute;
+  inline-size: var(--chint-border-default);
+  block-size: var(--chint-border-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+::slotted([slot="title"]) { margin: 0; }
+
+/* Imagen: radius/lg, recortada. TODO: alto sin token (Figma 440 en Desktop y Tablet, 246 en Mobile): se usa la
+   proporción de cada frame (1360:440 · 720:440 · 358:246). */
+.hero-image {
+  inline-size: 100%;
+  aspect-ratio: 1360 / 440;
+  border-radius: var(--chint-radius-lg);
+  overflow: hidden;
+  background: var(--chint-color-bg-subtle);
+}
+::slotted([slot="hero-image"]),
+::slotted([slot="company-image"]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--chint-space-gap-lg);
+  inline-size: 100%;
+}
+/* Bajada: role/body-xl en color/text/secondary, centrada. */
+::slotted([slot="lead"]) {
+  margin: 0;
+  color: var(--chint-color-text-secondary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-xl-size);
+  line-height: var(--chint-type-body-xl-leading);
+  font-weight: var(--chint-font-weight-regular);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+/* Acciones: button lg (Primary + Secondary), gap space/gap/md. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--chint-space-gap-md);
+}
+
+/* ── Sobre CHINT ────────────────────────────────── */
+/* card/family md: 3 por fila en Desktop, 2 en Tablet, 1 en Mobile (gap space/gap/md). */
+.families {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--chint-space-gap-md);
+}
+.families:empty { display: none; }
+.status { margin: 0; color: var(--chint-color-text-tertiary); }
+
+/* ── Coresa Group ───────────────────────────────── */
+/* Imagen 560 × 480 y contenido 736 con gap space/gap/3xl. TODO: medidas de la imagen sin token: se usan como
+   proporción de columnas (560:736) y de imagen (560:480). */
+.company-row {
+  display: grid;
+  grid-template-columns: minmax(0, 560fr) minmax(0, 736fr);
+  align-items: center;
+  gap: var(--chint-space-gap-3xl);
+}
+.company-image {
+  aspect-ratio: 560 / 480;
+  border-radius: var(--chint-radius-lg);
+  overflow: hidden;
+  background: var(--chint-color-bg-brand-subtle);
+}
+.company-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-2xl);
+  min-inline-size: 0;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-lg);
+}
+.intro ::slotted([slot="company-heading"]) { align-self: stretch; }
+.company-action { display: flex; }
+/* Hitos: stat/item Card en 3 columnas del mismo alto. TODO: gap de 24 escrito en Figma (sin variable): space/gap/lg. */
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--chint-space-gap-lg);
+}
+.milestones ::slotted(*) { min-inline-size: 0; }
+
+/* ── Blog y Accesos rápidos ─────────────────────── */
+/* 3 cards por fila en Desktop (también en 1920 y 2560), 2 en Tablet, 1 en Mobile.
+   Blog: gap space/gap/md (escrito como 16 en Figma); Accesos rápidos: space/gap/lg. */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.articles-grid { gap: var(--chint-space-gap-md); }
+.quick-grid { gap: var(--chint-space-gap-lg); }
+
+/* ---------- Tablet y Mobile (< 1024): Coresa apilado (imagen arriba), familias y cards en 2 columnas ---------- */
+@media (max-width: 1023px) {
+  .families,
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .company-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--chint-space-gap-3xl);
+  }
+  /* Proporciones del frame Tablet: hero 720:440, Coresa 720:496. */
+  .hero-image { aspect-ratio: 720 / 440; }
+  .company-image { aspect-ratio: 720 / 496; }
+}
+
+/* ---------- Mobile (≤ 767): todo en una columna; botones del hero a todo el ancho ---------- */
+@media (max-width: 767px) {
+  /* Proporciones del frame Mobile: hero 358:246, Coresa 350:228. */
+  .hero-image { aspect-ratio: 358 / 246; }
+  .company-image { aspect-ratio: 350 / 228; }
+  .actions { flex-direction: column; align-self: stretch; }
+  .actions ::slotted(*) { inline-size: 100%; }
+  .families,
+  .grid,
+  .milestones { grid-template-columns: minmax(0, 1fr); }
+}
