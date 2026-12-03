@@ -1,7 +1,8 @@
-// Árbol de familias del catálogo para el mega menú y el drawer.
-// Hoy lee demo/fixtures/familias.json (generado por scripts/familias.mjs desde el CSV); con Typesense
-// será una consulta facetada por Macro_Familia y Familia. La interfaz (getMenuFamilies) no cambia.
-import data from '../../demo/fixtures/familias.json';
+// Árbol de familias del catálogo para el mega menú, el drawer, 01 Home y 07 Nosotros.
+// Sale del catálogo (catalogo.js: Typesense o fixture): Nivel 1 = macro_familia · Nivel 2 = familia, con la
+// cantidad de productos. La interfaz (getMenuFamilies) no cambia.
+import { loadCatalog } from './catalogo.js';
+import { skuToSlug } from './slug.js';
 import names from './nombres-familias.json';
 // PROVISORIO: imagen de cada categoría (01 Home) exportada de Figma. TODO (datos): imagen de cada categoría en la base.
 import categoryImages from '../../demo/fixtures/imagenes-categorias.json';
@@ -15,24 +16,51 @@ const ordered = (items, table) => {
   return [...items].sort((a, b) => rank(a.code) - rank(b.code) || b.count - a.count);
 };
 
+/** Agrupa por `keyOf` y cuenta; `image` = la del primer producto que tiene una (la base no tiene imagen de familia). */
+const tally = (list, keyOf) => {
+  const map = new Map();
+  for (const p of list) {
+    const code = keyOf(p);
+    if (!code) continue;
+    if (!map.has(code)) map.set(code, { code, count: 0, image: null, products: [] });
+    const e = map.get(code);
+    e.count += 1;
+    e.image ??= p.image;
+    e.products.push(p);
+  }
+  return [...map.values()];
+};
+
 /**
+ * Nunca falla (como cuando el árbol venía importado en el bundle): sin datos, devuelve una lista vacía y el menú
+ * queda sin familias.
  * @returns {Promise<Array<{ code, name, slug, href, count, image, families: Array<{ code, name, slug, href, count, image }> }>>}
  */
 export async function getMenuFamilies() {
-  return ordered(data, names.macro).map((m) => ({
-    code: m.code,
-    name: names.macro[m.code] ?? m.code,
-    slug: m.slug,
-    href: familyHref(m.slug),
-    image: categoryImages[m.slug] ?? null,
-    count: m.count,
-    families: ordered(m.families, names.familia).map((f) => ({
-      code: f.code,
-      name: names.familia[f.code] ?? f.code,
-      slug: f.slug,
-      href: familyHref(m.slug, f.slug),
-      count: f.count,
-      image: f.image,
-    })),
-  }));
+  let products;
+  try {
+    ({ products } = await loadCatalog());
+  } catch (e) {
+    console.warn('[chint] Menú sin familias: no se pudieron leer los productos.', e);
+    return [];
+  }
+  return ordered(tally(products, (p) => p.macro), names.macro).map((m) => {
+    const slug = skuToSlug(m.code);
+    return {
+      code: m.code,
+      name: names.macro[m.code] ?? m.code,
+      slug,
+      href: familyHref(slug),
+      image: categoryImages[slug] ?? null,
+      count: m.count,
+      families: ordered(tally(m.products, (p) => p.family), names.familia).map((f) => ({
+        code: f.code,
+        name: names.familia[f.code] ?? f.code,
+        slug: skuToSlug(f.code),
+        href: familyHref(slug, skuToSlug(f.code)),
+        count: f.count,
+        image: f.image,
+      })),
+    };
+  });
 }

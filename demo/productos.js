@@ -1,7 +1,7 @@
 // Demo de 04 Productos: toma el nivel de la URL (/productos/<categoría>/<familia>). En Webflow, data-category,
 // data-family y el h1 los imprime la página (o el template del CMS).
 import { getListing } from '../src/data/listado.js';
-import { config } from '../src/config.js';
+import { typesense, fixture } from '../src/data/typesense.config.js';
 
 // Dos formas de abrir la demo:
 //   /productos/<categoría>/<familia>                       (npm run dev reescribe estas URLs, vite.config.js)
@@ -15,8 +15,11 @@ const family = fromPath[1] ?? q.get('familia') ?? '';
 const page = document.querySelector('chint-products-page');
 const h1 = page.querySelector('h1');
 
-// Estado de error de la demo: ?error simula que los datos no cargan.
-if (new URLSearchParams(location.search).has('error')) config.productsUrl = '/demo/fixtures/no-existe.json';
+// Estado de error de la demo: ?error simula que los datos no cargan (colección o fixture que no existen).
+if (new URLSearchParams(location.search).has('error')) {
+  typesense.collection = 'no-existe';
+  fixture.productsUrl = '/demo/fixtures/no-existe.json';
+}
 
 // El h1 lo arma este script con el nombre del nivel (en Webflow es texto de la página).
 getListing({ category, family }).then((l) => {

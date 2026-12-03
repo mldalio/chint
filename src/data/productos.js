@@ -1,38 +1,28 @@
 // Datos de la ficha de producto. Único acceso a los productos (AGENTS.md · Datos).
-// Hoy lee el JSON de la demo (config.productsUrl, generado por scripts/productos.mjs desde el CSV); con Typesense será
-// una consulta por slug más las de accesorios, compatibles y relacionados. La interfaz (getProductPage) no cambia.
+// El catálogo y el documento completo salen de catalogo.js (Typesense o fixture, typesense.config.js · source).
+// La interfaz (getProductPage, getProductDownloads, getProductCards) no cambia.
 // Lo provisorio (decisiones 2026-11-30 y 2026-12-01): accesorios inferidos, grupos de especificaciones, variantes y
 // productos relacionados.
-import { config } from '../config.js';
+import { loadCatalog, getDocument, getLabels } from './catalogo.js';
 import { skuToSlug } from './slug.js';
 import { familyHref } from './familias.js';
 import names from './nombres-familias.json';
 import { SPEC_GROUPS, SPEC_LABELS } from './grupos-especificaciones.js';
 import { SPEC_HELP } from './ayudas-especificaciones.js';
 
-let cache;
-async function load() {
-  cache ??= Promise.all([
-    fetch(config.productsUrl).then((r) => {
-      if (!r.ok) throw new Error(`[chint] No se pudieron leer los productos (${r.status})`);
-      return r.json();
-    }),
-    // PROVISORIO: accesorios inferidos de las descripciones (scripts/accesorios-inferidos.mjs). Nunca en producción.
-    fetch(config.productsUrl.replace('productos.json', 'accesorios-inferidos.json')).then((r) => (r.ok ? r.json() : null)),
-  ]).then(([data, acc]) => {
-    const bySku = new Map(data.products.map((p) => [p.sku, p]));
-    const bySlug = new Map(data.products.map((p) => [p.slug, p]));
-    const groups = new Map(data.variantGroups.map((g) => [g.id, g]));
-    return { data, acc, bySku, bySlug, groups };
-  });
-  return cache;
-}
-
 const familyName = (code) => names.familia?.[code] ?? code;
 const macroName = (code) => names.macro?.[code] ?? code;
 
-/** Filas de especificaciones agrupadas con los títulos de Figma. Las vacías no se muestran (sin dato, no se muestra). */
-function specGroups(p, labels) {
+/** Medidas: se muestran juntas en «Dimensiones» y «Peso» (filas de Figma), no una por campo. */
+const MEASURE_FIELDS = ['alto_cm', 'ancho_cm', 'largo_cm', 'peso_kg'];
+
+/**
+ * Filas de especificaciones agrupadas con los títulos de Figma, desde especificaciones ({ campo, nombre, valor }).
+ * Las vacías no se muestran (sin dato, no se muestra). Un campo que no está en SPEC_GROUPS va al final de
+ * «Generales», así no se pierde ninguno que agregue la base.
+ */
+function specGroups(p, doc) {
+  const specs = new Map((doc?.especificaciones ?? []).filter((e) => e.valor !== null && String(e.valor).trim() !== '').map((e) => [e.campo, e]));
   const value = (key) => {
     if (key === 'SKU') return p.sku;
     if (key === 'DIMENSIONS') {
@@ -40,12 +30,15 @@ function specGroups(p, labels) {
       return width && height && depth ? `${width} × ${height} × ${depth} cm` : null;
     }
     if (key === 'WEIGHT') return p.size.weight ? `${p.size.weight} kg` : null;
-    return p.specs[key] ?? null;
+    return specs.get(key)?.valor ?? null;
   };
-  return SPEC_GROUPS.map((g) => ({
+  const row = (key) => ({ label: SPEC_LABELS[key] ?? specs.get(key)?.nombre ?? key, value: value(key), help: SPEC_HELP[key] ?? null });
+  const known = new Set([...SPEC_GROUPS.flatMap((g) => g.keys), ...MEASURE_FIELDS]);
+  const extra = [...specs.keys()].filter((k) => !known.has(k));
+  return SPEC_GROUPS.map((g, i) => ({
     title: g.title,
     // help: texto del tooltip (BORRADOR PROVISORIO, ayudas-especificaciones.js).
-    rows: g.keys.map((key) => ({ label: SPEC_LABELS[key] ?? labels[key] ?? key, value: value(key), help: SPEC_HELP[key] ?? null })).filter((r) => r.value),
+    rows: [...g.keys, ...(i === 0 ? extra : [])].map(row).filter((r) => r.value),
   })).filter((g) => g.rows.length);
 }
 
@@ -56,19 +49,19 @@ function specGroups(p, labels) {
  */
 const collator = new Intl.Collator('es', { numeric: true });
 
-function variantAxes(p, group, bySku) {
+function variantAxes(p, group, bySku, labels) {
   if (!group) return [];
   const members = group.skus.map((s) => bySku.get(s)).filter(Boolean);
-  return group.axes.map(({ key, label }) => {
-    const values = [...new Set(members.map((m) => m.specs[key]).filter(Boolean))].sort(collator.compare);
-    const others = group.axes.filter((a) => a.key !== key);
+  return group.axes.map((key) => {
+    const values = [...new Set(members.map((m) => m.attrs[key]).filter(Boolean))].sort(collator.compare);
+    const others = group.axes.filter((a) => a !== key);
     const options = values.map((v) => {
-      const withValue = members.filter((m) => m.specs[key] === v);
-      const exact = withValue.find((m) => others.every((a) => m.specs[a.key] === p.specs[a.key]));
+      const withValue = members.filter((m) => m.attrs[key] === v);
+      const exact = withValue.find((m) => others.every((a) => m.attrs[a] === p.attrs[a]));
       const target = exact ?? withValue[0];
-      return { label: v, slug: target.slug, selected: p.specs[key] === v, unavailable: !exact };
+      return { label: v, slug: target.slug, selected: p.attrs[key] === v, unavailable: !exact };
     });
-    return { label, value: p.specs[key] ?? null, options };
+    return { label: labels[key] ?? key, value: p.attrs[key] ?? null, options };
   });
 }
 
@@ -116,7 +109,7 @@ function toSeries(list) {
     : r));
 }
 
-// pills: chips de la card (PROVISORIO, decisión 2026-12-01): valores de los filtros de la subfamilia, hasta 4.
+// pills: chips de la card (decisión 2026-12-01): valores de los filtros de su familia, hasta 4 (catalogo.js).
 const card = (p) => ({ sku: p.sku, slug: p.slug, description: p.description, image: p.image, subfamily: p.subfamily, pills: p.pills ?? [] });
 
 /**
@@ -125,12 +118,15 @@ const card = (p) => ({ sku: p.sku, slug: p.slug, description: p.description, ima
  * @returns {Promise<null | { product, breadcrumbs, specGroups, variants, accessories, compatible, documents, related, familyHref }>}
  */
 export async function getProductPage(slug) {
-  const { data, acc, bySku, bySlug, groups } = await load();
+  const { products, acc, bySku, bySlug, groups } = await loadCatalog();
   const p = bySlug.get(slug);
   if (!p) return null;
+  const [doc, labels] = await Promise.all([getDocument(p.sku), getLabels()]);
   const group = p.variantGroup ? groups.get(p.variantGroup) : null;
   const siblings = new Set(group?.skus ?? [p.sku]);
 
+  // PROVISORIO (accesorios-inferidos.json). REEMPLAZO: compatible_con y grupo_accesorio de Typesense (catalogo.js ·
+  // loadAccessories).
   const accessories = (acc?.accesoriosPorProducto?.[p.sku] ?? []).map((s) => bySku.get(s)).filter(Boolean);
   const compatible = (acc?.productosPorAccesorio?.[p.sku] ?? []).map((s) => bySku.get(s)).filter(Boolean);
 
@@ -142,7 +138,7 @@ export async function getProductPage(slug) {
 
   // PROVISORIO: la base no tiene «productos relacionados». Se muestran otros productos de la misma Familia
   // (sin las variantes del mismo producto), hasta 10.
-  const related = data.products.filter((o) => o.family === p.family && !siblings.has(o.sku)).slice(0, 10);
+  const related = products.filter((o) => o.family === p.family && !siblings.has(o.sku)).slice(0, 10);
 
   const macroSlug = p.macro ? skuToSlug(p.macro) : null;
   const famSlug = p.family ? skuToSlug(p.family) : null;
@@ -156,8 +152,8 @@ export async function getProductPage(slug) {
       { label: p.sku },
     ],
     familyHref: p.family ? familyHref(macroSlug, famSlug) : null,
-    specGroups: specGroups(p, data.labels),
-    variants: variantAxes(p, group, bySku),
+    specGroups: specGroups(p, doc),
+    variants: variantAxes(p, group, bySku, labels),
     // PROVISORIO (decisión 2026-12-01): accesorios por «Grupo_accesorio» con sus «Etiquetas_accesorio»
     // (acc.grupos, scripts/accesorios-grupos.mjs); compatibles por Familia, con la subfamilia como etiqueta.
     accessories: groupRows(
@@ -166,7 +162,7 @@ export async function getProductPage(slug) {
     accessoriesCount: accessories.length,
     compatible: compatibleGroups,
     compatibleCount: compatibleSeries.length,
-    // TODO (datos): la base solo tiene un archivo por producto (URL_Datasheet); faltan tipos, peso e idioma.
+    // TODO (datos): la base solo tiene un archivo por producto (url_datasheet); faltan tipos, peso e idioma.
     documents: p.datasheet ? [{ title: 'Ficha técnica', format: 'pdf', href: p.datasheet }] : [],
     related: related.map(card),
   };
@@ -174,13 +170,13 @@ export async function getProductPage(slug) {
 
 /**
  * Descargas de un producto para modal/product-downloads.
- * TODO (datos): la base solo tiene un archivo por producto (URL_Datasheet); faltan los demás tipos (catálogo, manual,
+ * TODO (datos): la base solo tiene un archivo por producto (url_datasheet); faltan los demás tipos (catálogo, manual,
  * certificados, CAD) y su formato. El ícono sale del tipo: file-text · book-open · book · badge-check · drafting-compass.
  * @param {string} slug slug del SKU (skuToSlug)
  * @returns {Promise<null | { product: { sku, description, image }, files: Array<{ title, format, icon, href }> }>}
  */
 export async function getProductDownloads(slug) {
-  const { bySlug } = await load();
+  const { bySlug } = await loadCatalog();
   const p = bySlug.get(slug);
   if (!p) return null;
   return {
@@ -189,16 +185,15 @@ export async function getProductDownloads(slug) {
   };
 }
 
-
 /**
  * Cards de una lista de productos elegidos (Destacados de 01 Home), en el orden pedido. Los slugs que no existen se
  * omiten. TODO (equipo): de dónde sale la lista de destacados (hoy la escribe la página en un atributo).
  * @param {string[]} slugs
  */
 export async function getProductCards(slugs) {
-  const { bySlug } = await load();
+  const { bySlug } = await loadCatalog();
   return slugs.map((s) => bySlug.get(s)).filter(Boolean).map(card);
 }
 
-// Para otros accesos de src/data/ (buscador): la misma carga y los mismos nombres visibles de familia.
-export { load as loadCatalog, familyName, macroName, groupRows, card as productCard };
+// Para otros accesos de src/data/ (buscador, listado, descargas): los mismos nombres visibles y la misma card.
+export { familyName, macroName, groupRows, card as productCard };
