@@ -474,3 +474,14 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **Destacados:** section/related-products sobre fondo blanco con card/product; las cards dibujadas a mano de Figma tienen «Descargas» y «Producto», pero a 5 por página no entran dos botones: solo «Ver producto», como en la ficha. La lista de productos la escribe la página (atributo `featured`) hasta definir la fuente.
 - **Descargas:** card/download Media=Icon (Figma muestra imágenes placeholder); «Ir a accesorios» lleva a Descargas (no hay página de accesorios).
 - **Newsletter:** se construye con destino `TODO` (pedido del equipo): email, validación y honeypot; envía a `config.newsletterEndpoint` (`src/config.js`, vacío) y, sin destino, muestra el aviso de error.
+
+## 2026-12-03 · Conexión a Typesense
+
+- `src/data/` lee la colección `chint_productos` de Typesense (1227 SKU, un documento por SKU, `id` = SKU) con la search key de solo búsqueda, escrita en `src/data/typesense.config.js` a propósito (pública por diseño, limitada a la colección). Ese archivo es el único con la conexión y permite volver al JSON de la demo (`source: 'fixture'`). Los componentes no cambian.
+- El catálogo liviano (sin `especificaciones`) se baja una vez por página; la ficha pide su documento completo. La búsqueda de texto va a Typesense con `query_by=descripcion,sku,sub_familia,familia,serie`; la búsqueda dentro de un nivel de 04 Productos sigue siendo local (`applyFilters` es sincrónica).
+- **Filtros:** los facets de la configuración. Un filtro de atributos se muestra si tiene ≥ 2 valores distintos y está cargado en ≥ 50 % de los productos del nivel, sin aplicar lo elegido. Reemplaza la lista fija `filtros-categorias.json` (borrada) y el análisis de `chint-filtros.csv`. `tipo_subfamilia` decide la navegación de cada familia: «Categoría» → «Tipo de producto» (`agrupar_como` o `sub_familia`) y filtros; «Filtros» o vacío → solo filtros.
+- **Ficha:** `especificaciones` (`{ campo, nombre, valor }`), con su nombre como etiqueta; `certificado` se suma a «Normas y certificaciones» y un campo sin grupo va al final de «Generales». Imagen `url_imagen`, descarga `url_datasheet`; `url_web` queda reservado para la URL del CMS; `sincronizado` se ignora.
+- **Variantes (provisorio):** misma familia y mismo tipo de producto; ejes = filtros de la familia que cambian dentro del grupo. Cuando `serie` tenga datos, el grupo es la serie.
+- **Accesorios (provisorio):** `grupo_accesorio` y `compatible_con` siguen vacíos: se mantiene `accesorios-inferidos.json`; los puntos de reemplazo están marcados `REEMPLAZO` en `src/data/`.
+- `scripts/familias.mjs` y `demo/fixtures/familias.json` ya no se usan (el menú sale del catálogo); `scripts/productos.mjs` solo regenera el fixture.
+

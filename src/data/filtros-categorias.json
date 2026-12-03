@@ -1,8 +1,0 @@
-{
-  "_aviso": "PROVISORIO (decisión 2026-12-01). Filtros técnicos del nivel categoría (Macro_Familia): solo características con pocos valores y bien cargados en la base. Lista a confirmar por el equipo. Clave = Macro_Familia; valor = columnas U_ en orden.",
-  "RIEL DIN": ["U_Polos"],
-  "INTERRUPTOR CAJA MOLDEADA": ["U_Polos"],
-  "SECCIONADOR Y CONMUTADOR": ["U_Polos"],
-  "FACTOR DE POTENCIA": ["U_Tension"],
-  "MEDICION": ["U_Tipo_Montaje"]
-}

@@ -1,6 +1,6 @@
-# Esquema de datos (provisorio)
+# Esquema de datos
 
-> **Estado:** Typesense todavía no está configurado. Este esquema sale del CSV exportado de la base maestra (`demo/fixtures/source/chint-productos.csv`, 30/11/2026). Cuando se arme la colección de Typesense, los nombres de campo de acá son la propuesta de partida. **No inventar campos que no estén en esta lista.**
+> **Estado (2026-12-03):** Typesense está conectado (colección `chint_productos`, 1227 SKU). Los campos reales de Typesense, la tabla de equivalencias con este CSV y lo que falta están en [`src/data/README.md`](../src/data/README.md). Este archivo describe el CSV exportado de la base maestra (`demo/fixtures/source/chint-productos.csv`, 30/11/2026), que sigue siendo la fuente del fixture de la demo, y sus problemas de calidad. **No inventar campos que no estén en Typesense.**
 
 Archivos fuente:
 

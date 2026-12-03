@@ -1,18 +1,21 @@
 // Datos del listado de productos (04 Productos). Único acceso a los productos (AGENTS.md · Datos).
-// Hoy lee el mismo JSON que la ficha (loadCatalog, generado por scripts/productos.mjs); con Typesense será una
-// búsqueda facetada por Macro_Familia / Familia con los mismos filtros. La interfaz no cambia:
+// Los productos salen del catálogo (catalogo.js: Typesense o fixture). La interfaz no cambia:
 //   getListing({ category, family }) → la página (título, migas, navegación, filtros y productos)
 //   applyFilters(listing, selection, { query, sort }) → productos que cumplen la búsqueda y la selección, ordenados,
 //                                                       y conteo de cada opción
 // Niveles (decisión 2026-12-01, nota de Figma «Datos Macroled → CHINT»):
-//   Productos (todas) → Categoría (Macro_Familia, p. ej. Riel DIN) → Familia (Familia, p. ej. Disyuntor).
-//   En Productos y en una categoría, la columna muestra el nivel siguiente (navegación). Los filtros técnicos son
-//   los de la familia; en una categoría, solo los de la lista fija y PROVISORIA filtros-categorias.json (2026-12-01).
-import { loadCatalog, familyName, macroName } from './productos.js';
+//   Productos (todas) → Categoría (macro_familia, p. ej. Riel DIN) → Familia (familia, p. ej. Disyuntor).
+//   En Productos y en una categoría, la columna muestra el nivel siguiente (navegación).
+// Filtros (typesense.config.js · facets): en cada nivel, los de atributos que tienen al menos 2 valores distintos y
+// están cargados en al menos la mitad de los productos del nivel, sin aplicar lo elegido (catalogo.js ·
+// visibleFilters). En una familia, tipo_subfamilia decide la navegación:
+//   «Categoría»        → «Tipo de producto» (agrupar_como o sub_familia) y los filtros de sus tipos.
+//   «Filtros» o vacío  → solo filtros de atributos; las subfamilias no se muestran.
+import { loadCatalog, getLabels, visibleFilters } from './catalogo.js';
+import { familyName, macroName } from './productos.js';
 import { familyHref } from './familias.js';
 import { skuToSlug } from './slug.js';
 import names from './nombres-familias.json';
-import categoryFilters from './filtros-categorias.json';
 
 /** Clave del filtro «Tipo de producto» (subfamilias «Categoría» de una familia). */
 export const TYPE_FILTER = 'subfamily';
@@ -41,7 +44,10 @@ const item = (p) => ({
   image: p.image,
   pills: p.pills ?? [],
   subfamily: p.subfamily,
-  specs: p.specs,
+  family: p.family,
+  series: p.series,
+  type: p.type,
+  attrs: p.attrs,
 });
 
 /**
@@ -59,8 +65,8 @@ const item = (p) => ({
  * }>} null si el slug no existe.
  */
 export async function getListing({ category = null, family = null } = {}) {
-  const { data } = await loadCatalog();
-  const all = data.products;
+  const [{ products: all, families }, labels] = await Promise.all([loadCatalog(), getLabels()]);
+  const attributeFilters = (list) => visibleFilters(list).map((key) => ({ key, label: labels[key] ?? key }));
   const crumbs = [{ label: 'Inicio', href: '/' }];
   const macros = ordered(countBy(all, 'macro'), names.macro);
   // Jerarquía para el panel de filtros de Tablet y Mobile (filter/menu-row, como Macroled): Familia (Macro_Familia)
@@ -86,7 +92,7 @@ export async function getListing({ category = null, family = null } = {}) {
       title: 'Productos',
       breadcrumbs: [...crumbs, { label: 'Productos' }],
       nav: { title: 'Familia', options: macros.map((m) => ({ label: macroName(m.code), count: m.count, href: familyHref(skuToSlug(m.code)) })) },
-      filters: [],
+      filters: attributeFilters(all),
       hierarchy: [categoryLevel(null)],
       products: all.map(item),
     };
@@ -104,10 +110,7 @@ export async function getListing({ category = null, family = null } = {}) {
       title: macroName(macroCode),
       breadcrumbs: [...crumbs, { label: macroName(macroCode) }],
       nav: { title: 'Subfamilia', options: fams.map((f) => ({ label: familyName(f.code), count: f.count, href: familyHref(category, skuToSlug(f.code)) })) },
-      // Filtros de la categoría: lista fija y PROVISORIA (filtros-categorias.json), solo los que tienen más de un valor.
-      filters: (categoryFilters[macroCode] ?? [])
-        .filter((key) => new Set(inMacro.map((p) => p.specs?.[key]).filter(Boolean)).size > 1)
-        .map((key) => ({ key, label: data.labels[key] ?? key })),
+      filters: attributeFilters(inMacro),
       hierarchy: [categoryLevel(macroCode), familyLevel(macroCode, inMacro, null)],
       products: inMacro.map(item),
     };
@@ -116,23 +119,26 @@ export async function getListing({ category = null, family = null } = {}) {
   const famCode = inMacro.find((p) => p.family && skuToSlug(p.family) === family)?.family;
   if (!famCode) return null;
   const inFamily = inMacro.filter((p) => p.family === famCode);
-  const info = data.families?.[famCode] ?? { filters: [], types: false };
+  const info = families.get(famCode) ?? { filters: [], types: false };
   return {
     level: 'family',
     title: familyName(famCode),
     breadcrumbs: [...crumbs, { label: macroName(macroCode), href: familyHref(category) }, { label: familyName(famCode) }],
     nav: null,
-    // «Tipo de producto» primero (Figma, Accesorios Riel DIN); después los técnicos de chint-filtros.csv.
+    // «Tipo de producto» primero (Figma, Accesorios Riel DIN), solo en familias «Categoría»; después los de atributos.
+    // TODO (componente): la regla pide que en «Categoría» los filtros aparezcan después de elegir el tipo. La lista
+    // de filtros es fija por listado (products-page arma los grupos una vez), así que se muestran desde el principio
+    // los que aparecen en alguno de los tipos; las opciones sin productos para el tipo elegido quedan deshabilitadas.
     filters: [
       ...(info.types ? [{ key: TYPE_FILTER, label: 'Tipo de producto' }] : []),
-      ...info.filters.map((key) => ({ key, label: data.labels[key] ?? key })),
+      ...info.filters.map((key) => ({ key, label: labels[key] ?? key })),
     ],
     hierarchy: [categoryLevel(macroCode), familyLevel(macroCode, inMacro, famCode)],
     products: inFamily.map(item),
   };
 }
 
-const valueOf = (p, key) => (key === TYPE_FILTER ? p.subfamily : p.specs?.[key]) ?? null;
+const valueOf = (p, key) => (key === TYPE_FILTER ? p.type : p.attrs?.[key]) ?? null;
 
 /** Opciones de «Ordenar por» (Figma, results/toolbar). «Más relevantes» solo con texto buscado. */
 export const SORTS = [
@@ -142,13 +148,14 @@ export const SORTS = [
   { value: 'codigo-desc', label: 'Código Z–A' },
 ];
 
-// Búsqueda dentro del nivel (PROVISORIO hasta Typesense): sin mayúsculas ni tildes; todas las palabras tienen que
-// aparecer en el código o en la descripción.
+// Búsqueda dentro del nivel: sin mayúsculas ni tildes; todas las palabras tienen que aparecer en alguno de los campos
+// de query_by (descripción, código, subfamilia, familia, serie). Es local y no consulta Typesense porque
+// applyFilters es sincrónica (la página la llama en cada tecla) y el nivel ya está cargado entero.
 const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const words = (q) => norm(q).split(/\s+/).filter(Boolean);
 const matchesQuery = (p, terms) => {
   if (!terms.length) return true;
-  const hay = `${norm(p.sku)} ${norm(p.description)}`;
+  const hay = norm([p.description, p.sku, p.subfamily, p.family, p.series].join(' '));
   return terms.every((t) => hay.includes(t));
 };
 // Relevancia: código que empieza igual, código que lo contiene, descripción (como src/data/buscar.js).
