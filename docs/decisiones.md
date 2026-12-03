@@ -465,3 +465,12 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **Videos:** la banda de 04 Productos («Videos y notas», `bg/subtle` a sangre, card/blog-article en vez de card/blog-post).
 - **Sin resultados:** «¿Quisiste decir …?» con el código recortado desde el final (como Descargas) y «Buscá por familia» (card/family md Trailing, sin imagen, con la cantidad de productos).
 - Estado en la URL: `q`, `familia` (una vez por familia), `orden`, `pagina`, `pestana=relacionados` (`docs/urls.md`).
+
+## 2026-12-02 · 01 Home
+
+- Se construye desde «Home — Desktop 2561» (`577:1679`), el frame más completo de la página (pedido del equipo). No hay frames Mobile ni Tablet.
+- **card/category:** se actualiza el set de Figma (`573:1124`) como las cards de Categorías de la Home (antes era un placeholder) y se construye `<chint-card-category>`. Las fotos de cada categoría salen de Figma y quedan PROVISORIAS en `demo/fixtures/imagenes-categorias.json` (las lee `src/data/familias.js`) hasta que la base las tenga; Automatismo y Señalización no tienen foto (placeholder).
+- **Hero:** se compone dentro de la página como carrusel de imágenes (slot `slides`) con carousel/arrow y carousel/dot. hero/slide, hero/flecha y hero/punto de la página Home no están en 00 Componentes: quedan como pendiente de diseño.
+- **Destacados:** section/related-products sobre fondo blanco con card/product; las cards dibujadas a mano de Figma tienen «Descargas» y «Producto», pero a 5 por página no entran dos botones: solo «Ver producto», como en la ficha. La lista de productos la escribe la página (atributo `featured`) hasta definir la fuente.
+- **Descargas:** card/download Media=Icon (Figma muestra imágenes placeholder); «Ir a accesorios» lleva a Descargas (no hay página de accesorios).
+- **Newsletter:** se construye con destino `TODO` (pedido del equipo): email, validación y honeypot; envía a `config.newsletterEndpoint` (`src/config.js`, vacío) y, sin destino, muestra el aviso de error.

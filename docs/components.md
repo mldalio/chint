@@ -23,6 +23,7 @@
 | card/download | [`951:736`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=951-736) | [`doc/card-download · 1594:7145`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1594-7145) | [`<chint-card-download>`](../src/components/card-download/README.md) | Construido · 2026-12-02 |
 | search/results-heading | [`1178:15256`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1178-15256) | [`doc/search-results-heading · 1602:7195`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1602-7195) | [`<chint-search-results-heading>`](../src/components/search-results-heading/README.md) | Construido · 2026-12-02 |
 | cta/contact | [`1243:8919`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1243-8919) (propuesta, página 03) | [`doc/cta-contact · 1602:7289`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1602-7289) | [`<chint-cta-contact>`](../src/components/cta-contact/README.md) | Construido · 2026-12-02 |
+| card/category | [`573:1124`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=573-1124) | [`doc/card-category · 1609:7250`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1609-7250) | [`<chint-card-category>`](../src/components/card-category/README.md) | Construido · 2026-12-02 |
 | download/row | [`1543:16297`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1543-16297) | [`doc/download-row · 1548:6862`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6862) | [`<chint-download-row>`](../src/components/download-row/README.md) | Construido · 2026-12-01 |
 | modal/product-downloads | [`1279:5586`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1279-5586) | [`doc/modal-product-downloads · 1548:6983`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6983) | [`<chint-modal-product-downloads>`](../src/components/modal-product-downloads/README.md) | Construido · 2026-12-01 |
 | pagination/item | [`1119:3502`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1119-3502) | [`doc/pagination-item · 1369:3864`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1369-3864) | [`<chint-pagination-item>`](../src/components/pagination-item/README.md) | Construido · 2026-11-30 |
@@ -477,3 +478,15 @@
 > Página 03 Buscador y resultados (`154:258`): Resultados productos (Desktop 1440 `156:286`, Tablet `1226:35934`, Mobile `1226:36573`), Resultados relacionados (`184:321`) y Sin resultados (Desktop 1440 `898:3639`, Mobile `898:4066`). No es un componente de la página 00 Componentes: es la composición de la página. El flujo «Buscador general» (`406:1261`) es el panel del navbar.
 
 - `<chint-search-page>` con search/results-heading (el h1 de la página), search/bar y «¿Quisiste decir …?»; con resultados, tab/list Productos · Relacionados (como 04 Productos: filtro Familia con checkbox, results/toolbar, card/product, pagination, modal/product-downloads; Relacionados con product/related-group, provisorio), banda de videos y notas (card/blog-article); sin resultados, «Buscá por familia» (card/family md Trailing). Cierra con cta/contact. Datos: `searchResults` de `src/data/buscar.js`. Demo: `demo/buscar.html` (`/buscar?q=…`).
+
+## card/category
+
+> Card de categoría de producto: imagen, nombre y «Ver productos ›». Toda la card es el link a la categoría. Se usa en Categorías de 01 Home (4 columnas en Desktop).
+
+- Props: Title; capas `image` (con placeholder/image) y `link`. 2026-12-02: el set se rehízo como las cards de Categorías de 01 Home (antes era un placeholder sin variables).
+
+## Home (página)
+
+> Página 01 Home (`20:2`), frame «Home — Desktop 2561» (`577:1679`). No es un componente de la página 00 Componentes: es la composición de la página.
+
+- `<chint-home-page>`: hero (carrusel de imágenes con carousel/arrow y carousel/dot), Destacados (section/related-products sobre blanco con card/product), Categorías (card/category), Sobre CHINT (banner), Blog (card/blog-article), Descargas (card/download), Preguntas frecuentes (faq/item) y Newsletter (formulario con destino `TODO`). Datos: `getProductCards` de `src/data/productos.js` y `getMenuFamilies` de `src/data/familias.js`. Demo: `demo/home.html` (`/`).

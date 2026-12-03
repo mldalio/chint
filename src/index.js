@@ -73,3 +73,5 @@ import './components/downloads-page/downloads-page.js';
 import './components/search-results-heading/search-results-heading.js';
 import './components/cta-contact/cta-contact.js';
 import './components/search-page/search-page.js';
+import './components/card-category/card-category.js';
+import './components/home-page/home-page.js';

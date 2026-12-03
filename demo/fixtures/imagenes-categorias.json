@@ -1,0 +1,12 @@
+{
+  "_comment": "PROVISORIO (demo): imagen de cada categoría (Macro_Familia) de 01 Home, exportada de Figma. TODO (datos): imagen de cada categoría en la base. Sin imagen, card/category muestra placeholder/image.",
+  "cargador-de-auto-electrico": "/demo/assets/home/categorias/cargador-de-auto-electrico.png",
+  "comando-motor": "/demo/assets/home/categorias/comando-motor.png",
+  "factor-de-potencia": "/demo/assets/home/categorias/factor-de-potencia.png",
+  "fusible-y-base": "/demo/assets/home/categorias/fusible-y-base.png",
+  "interruptor-abierto-en-aire": "/demo/assets/home/categorias/interruptor-abierto-en-aire.png",
+  "interruptor-caja-moldeada": "/demo/assets/home/categorias/interruptor-caja-moldeada.png",
+  "medicion": "/demo/assets/home/categorias/medicion.png",
+  "riel-din": "/demo/assets/home/categorias/riel-din.png",
+  "seccionador-y-conmutador": "/demo/assets/home/categorias/seccionador-y-conmutador.png"
+}

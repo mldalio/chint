@@ -189,5 +189,16 @@ export async function getProductDownloads(slug) {
   };
 }
 
+
+/**
+ * Cards de una lista de productos elegidos (Destacados de 01 Home), en el orden pedido. Los slugs que no existen se
+ * omiten. TODO (equipo): de dónde sale la lista de destacados (hoy la escribe la página en un atributo).
+ * @param {string[]} slugs
+ */
+export async function getProductCards(slugs) {
+  const { bySlug } = await load();
+  return slugs.map((s) => bySlug.get(s)).filter(Boolean).map(card);
+}
+
 // Para otros accesos de src/data/ (buscador): la misma carga y los mismos nombres visibles de familia.
 export { load as loadCatalog, familyName, macroName, groupRows, card as productCard };

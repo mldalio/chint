@@ -1,0 +1,61 @@
+/* <chint-card-category> · Figma: card/category (573:1124, actualizado 2026-12-02 como las cards de 01 Home).
+   Solo tokens semánticos. */
+:host { display: block; min-inline-size: 0; }
+
+/* Card color/bg/page, borde border/default en color/border/subtle, radius/xl, elevation/card; padding space/padding/lg
+   y gap space/gap/md. Toma el ancho de su columna. */
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--chint-space-gap-md);
+  block-size: 100%;
+  padding: var(--chint-space-padding-lg);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-page);
+  box-shadow: var(--chint-elevation-card);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:focus-visible {
+  outline: var(--chint-border-focus) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Imagen: alto de 200, radius/sm. La foto entera (contain): son fotos de producto, no se recortan.
+   TODO (token): alto de 200 sin variable; se usa 2,5 × size/thumbnail-lg. */
+.media {
+  display: grid;
+  place-items: center;
+  block-size: calc(var(--chint-size-thumbnail-lg) * 2.5);
+  border-radius: var(--chint-radius-sm);
+  overflow: hidden;
+}
+.media > * { grid-area: 1 / 1; }
+::slotted([slot="image"]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+/* Sin imagen: placeholder/image (44) centrado sobre color/bg/brand-subtle, a opacity/placeholder. */
+.placeholder { display: none; }
+.media[data-empty] { background: var(--chint-color-bg-brand-subtle); }
+.media[data-empty] .placeholder {
+  display: block;
+  inline-size: var(--chint-icon-2xl);
+  block-size: var(--chint-icon-2xl);
+  color: var(--chint-color-icon-brand);
+  opacity: var(--chint-opacity-placeholder);
+}
+
+/* Título role/body-xl-strong en color/text/primary; link role/body-strong en color/text/link. Centrados, gap space/gap/sm. */
+.data { display: flex; flex-direction: column; align-items: center; gap: var(--chint-space-gap-sm); text-align: center; }
+.title { color: var(--chint-color-text-primary); overflow-wrap: break-word; hyphens: auto; }
+.link { color: var(--chint-color-text-link); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .link { color: var(--chint-color-text-link-hover); text-decoration: underline; }
+}

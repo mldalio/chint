@@ -3,6 +3,8 @@
 // será una consulta facetada por Macro_Familia y Familia. La interfaz (getMenuFamilies) no cambia.
 import data from '../../demo/fixtures/familias.json';
 import names from './nombres-familias.json';
+// PROVISORIO: imagen de cada categoría (01 Home) exportada de Figma. TODO (datos): imagen de cada categoría en la base.
+import categoryImages from '../../demo/fixtures/imagenes-categorias.json';
 
 /** URL de la página de una familia o subfamilia: /productos/<familia>/<subfamilia> (docs/urls.md). */
 export const familyHref = (...slugs) => ['/productos', ...slugs].join('/');
@@ -14,7 +16,7 @@ const ordered = (items, table) => {
 };
 
 /**
- * @returns {Promise<Array<{ code, name, slug, href, count, families: Array<{ code, name, slug, href, count, image }> }>>}
+ * @returns {Promise<Array<{ code, name, slug, href, count, image, families: Array<{ code, name, slug, href, count, image }> }>>}
  */
 export async function getMenuFamilies() {
   return ordered(data, names.macro).map((m) => ({
@@ -22,6 +24,7 @@ export async function getMenuFamilies() {
     name: names.macro[m.code] ?? m.code,
     slug: m.slug,
     href: familyHref(m.slug),
+    image: categoryImages[m.slug] ?? null,
     count: m.count,
     families: ordered(m.families, names.familia).map((f) => ({
       code: f.code,

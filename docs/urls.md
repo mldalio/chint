@@ -4,7 +4,7 @@ Estructura de URLs del sitio. **Provisoria** (decisión 2026-11-30): la confirma
 
 | Página | URL | De dónde sale |
 | --- | --- | --- |
-| Home | `/` | |
+| Home | `/` | `<chint-home-page>` (demo: `demo/home.html`, que `npm run dev` sirve en `/`) |
 | Productos (todas las familias) | `/productos` | Link «Productos» del navbar; «Ver todo» del Nivel 1 del drawer |
 | Familia (Macro_Familia) | `/productos/<familia>` | `src/data/familias.js` · «Ver todo» del mega menú y del Nivel 2 |
 | Subfamilia (Familia) | `/productos/<familia>/<subfamilia>` | `src/data/familias.js` · card/family del mega menú y del drawer |

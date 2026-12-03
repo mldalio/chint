@@ -1,0 +1,258 @@
+/* <chint-home-page> · Figma: 01 Home (20:2), «Home — Desktop 2561» (577:1679). Solo tokens semánticos.
+   Bandas a sangre (color/bg/page y color/bg/subtle); contenido con layout/gutter y layout/max-width. */
+:host { display: block; min-inline-size: 0; background: var(--chint-color-bg-page); }
+[hidden] { display: none !important; }
+
+.inner {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--chint-layout-max-width) + 2 * var(--chint-layout-gutter));
+  margin-inline: auto;
+  padding-inline: var(--chint-layout-gutter);
+  padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom);
+}
+/* Encabezado (section/heading) y contenido: gap space/gap/xl (Figma 32). */
+.stack { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); }
+.band { background: var(--chint-color-bg-subtle); }
+.status { margin: 0; color: var(--chint-color-text-tertiary); }
+
+/* Columnas: 4 · 2 · 1 (categorías) y 3 · 2 · 1 (blog y descargas). Figma: gap 24 (space/gap/lg). */
+.grid { display: grid; gap: var(--chint-space-gap-lg); }
+.categories { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.articles,
+.downloads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid:empty { display: none; }
+
+/* ── Hero ───────────────────────────────────────── */
+/* Imagen a sangre de 471 de alto en 1440 (TODO: alto sin token; se usa la proporción del frame, 1440:471), sobre
+   color/bg/subtle. Flechas (carousel/arrow) a los lados con layout/gutter y puntos (carousel/dot) abajo, encima. */
+.hero { position: relative; isolation: isolate; background: var(--chint-color-bg-subtle); }
+.title {
+  position: absolute;
+  inline-size: var(--chint-border-default);
+  block-size: var(--chint-border-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+::slotted([slot="title"]) { margin: 0; }
+.hero-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  aspect-ratio: 1440 / 471;
+}
+.hero-track::-webkit-scrollbar { display: none; }
+.hero-track:focus-visible { outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(-2 * var(--chint-border-strong)); }
+::slotted([slot="slides"]) {
+  flex: 0 0 100%;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.hero-arrow { position: absolute; z-index: 1; inset-block-start: 50%; translate: 0 -50%; }
+.hero-arrow.prev { inset-inline-start: var(--chint-layout-gutter); }
+.hero-arrow.next { inset-inline-end: var(--chint-layout-gutter); }
+.hero-dots {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  inset-block-end: var(--chint-space-padding-lg);
+  display: flex;
+  justify-content: center;
+  gap: var(--chint-space-gap-sm);
+}
+
+/* ── Destacados ─────────────────────────────────── */
+/* Figma: banda blanca (section/related-products va sobre color/bg/subtle en la ficha). */
+.featured { background: var(--chint-color-bg-page); }
+
+/* ── Sobre CHINT ────────────────────────────────── */
+/* Banner de 400 (TODO: alto sin token, se usa como mínimo), radius/md, imagen con velo y bloque de texto de 560
+   (TODO: sin token, se usa layout/measure-wide + space/padding/xl) a 64 del borde (space/padding/3xl). */
+.about .inner { padding-block: var(--chint-space-padding-3xl); }
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-block-size: calc(5 * var(--chint-size-thumbnail-lg));
+  border-radius: var(--chint-radius-md);
+  overflow: hidden;
+  background: var(--chint-color-bg-inverse);
+}
+.banner-image { position: absolute; inset: 0; z-index: -1; }
+::slotted([slot="about-image"]),
+::slotted([slot="newsletter-image"]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+/* Velo de legibilidad: Figma negro 72 % → 35 % → 0 de izquierda a derecha. TODO (token): sin variable; se usa
+   color/bg/inverse a opacity/pressed → opacity/scrim·½ → transparente. */
+.banner-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right,
+    color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-pressed) * 100%), transparent),
+    color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 50%), transparent) 55%,
+    transparent);
+}
+.banner-text {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-md);
+  max-inline-size: calc(var(--chint-layout-measure-wide) + var(--chint-space-padding-xl) + 2 * var(--chint-space-padding-3xl));
+  padding: var(--chint-space-padding-xl) var(--chint-space-padding-3xl);
+  color: var(--chint-color-text-inverse);
+}
+/* Eyebrow «SOBRE CHINT»: role/label-lg-strong en mayúsculas (el dato va en caja normal). */
+::slotted([slot="about-eyebrow"]) {
+  margin: 0;
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-label-lg-size);
+  line-height: var(--chint-type-label-lg-leading);
+  font-weight: var(--chint-font-weight-bold);
+  text-transform: uppercase;
+}
+/* Título 40/48 Bold: role/heading-1. */
+::slotted([slot="about-title"]) {
+  margin: 0;
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-heading-1-size);
+  line-height: var(--chint-type-heading-1-leading);
+  letter-spacing: var(--chint-type-heading-1-tracking);
+  font-weight: var(--chint-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+/* Bajada 18/28: role/body-lg. */
+::slotted([slot="about-body"]) {
+  margin: 0;
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
+  font-weight: var(--chint-font-weight-regular);
+  overflow-wrap: anywhere;
+}
+.banner-action { display: flex; }
+
+/* ── Preguntas frecuentes (como 05 Descargas) ───── */
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--chint-space-gap-3xl);
+}
+.faq-intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-sm-md); }
+.faq-list { display: flex; flex-direction: column; min-inline-size: 0; }
+::slotted([slot="faq-heading"]) {
+  margin: 0;
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-heading-2-size);
+  line-height: var(--chint-type-heading-2-leading);
+  letter-spacing: var(--chint-type-heading-2-tracking);
+  font-weight: var(--chint-font-weight-bold);
+}
+::slotted([slot="faq-body"]) {
+  margin: 0;
+  color: var(--chint-color-text-secondary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-font-weight-regular);
+}
+::slotted([slot="faq-link"]) {
+  color: var(--chint-color-text-link);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-label-lg-size);
+  line-height: var(--chint-type-label-lg-leading);
+  font-weight: var(--chint-font-weight-bold);
+  text-decoration: none;
+}
+
+/* ── Newsletter ─────────────────────────────────── */
+/* Imagen con velo de marca (Figma rgba(24,64,192,.88), TODO: sin token; se usa color/bg/brand a opacity/pressed) y
+   filete superior de 7 en #50c8ff (TODO: sin token; se usa color/bg/accent de size/accent-width). */
+.newsletter {
+  position: relative;
+  isolation: isolate;
+  border-block-start: var(--chint-size-accent-width) solid var(--chint-color-bg-accent);
+  background: var(--chint-color-bg-brand);
+  color: var(--chint-color-text-inverse);
+}
+.newsletter-image { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.newsletter-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-pressed) * 100%), transparent);
+}
+.newsletter-row { display: flex; align-items: center; gap: var(--chint-space-gap-lg); }
+.newsletter-text { display: flex; flex: 1; flex-direction: column; gap: var(--chint-space-gap-xs); min-inline-size: 0; }
+::slotted([slot="newsletter-title"]) {
+  margin: 0;
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-heading-3-size);
+  line-height: var(--chint-type-heading-3-leading);
+  letter-spacing: var(--chint-type-heading-3-tracking);
+  font-weight: var(--chint-font-weight-bold);
+}
+::slotted([slot="newsletter-text"]) {
+  margin: 0;
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-font-weight-regular);
+}
+.newsletter-control { display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); }
+.newsletter-form { display: flex; align-items: center; gap: var(--chint-space-gap-lg); }
+/* Campo email dibujado a mano en Figma (380 × 46, radio 6, padding 14 · 12): TODO (diseño) componente de campo de
+   texto. En código: ancho layout/measure, alto del button md (padding space/padding/md), radius/sm. */
+.field {
+  box-sizing: border-box;
+  inline-size: var(--chint-layout-measure);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: var(--chint-space-padding-md) var(--chint-space-padding-sm-md);
+  border: var(--chint-border-default) solid var(--chint-color-border-default);
+  border-radius: var(--chint-radius-sm);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+}
+.field::placeholder { color: var(--chint-color-text-secondary); opacity: 1; }
+.field:focus-visible { outline: var(--chint-border-focus) solid var(--chint-color-text-inverse); outline-offset: 2px; }
+.field[aria-invalid="true"] { border-color: var(--chint-color-border-error); }
+.honeypot { position: absolute; inline-size: var(--chint-border-default); block-size: var(--chint-border-default); opacity: 0; pointer-events: none; overflow: hidden; clip-path: inset(50%); }
+.message { margin: 0; color: var(--chint-color-text-inverse); }
+.message:empty { display: none; }
+chint-button { flex: none; }
+
+/* ---------- Tablet (< 1024) ---------- */
+@media (max-width: 1023px) {
+  .categories,
+  .articles,
+  .downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-xl); }
+  .newsletter-row { flex-direction: column; align-items: stretch; }
+}
+
+/* ---------- Mobile (≤ 767) ---------- */
+@media (max-width: 767px) {
+  .articles,
+  .downloads { grid-template-columns: minmax(0, 1fr); }
+  /* TODO (diseño): sin frame Mobile de la Home. El hero conserva la proporción de la imagen (sin flechas: se desliza). */
+  .hero-arrow { display: none; }
+  .about .inner { padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom); }
+  .banner-text { padding: var(--chint-space-padding-xl) var(--chint-space-padding-lg); }
+  .newsletter-form { flex-direction: column; align-items: stretch; }
+  .field { inline-size: 100%; }
+}

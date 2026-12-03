@@ -4,3 +4,9 @@ node_modules/
 
 # Fuentes con licencia: el repo es público, no se suben
 fonts/
+
+# Build: dist/ se commitea solo en un release (git add -f dist)
+dist/
+
+# Configuración local del editor
+.vscode/

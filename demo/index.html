@@ -21,7 +21,7 @@
     <p class="role-label-strong demo-muted">Chint Argentina · Design system</p>
     <h1 class="role-heading-1">Demo</h1>
     <p class="role-body demo-muted">Modo activo: <strong data-demo-mode></strong> · gutter <span data-demo-gutter></span></p>
-    <p class="role-body">Páginas: <a href="/productos">Productos (04)</a> · <a href="/productos/riel-din">Riel DIN</a> · <a href="/productos/riel-din/riel-din-disyuntor?polos=2P">Disyuntor filtrado</a> · <a href="./ficha.html">Ficha (06)</a> · <a href="./nosotros.html">Nosotros (07)</a> · <a href="/descargas">Descargas (05)</a> · <a href="/buscar?q=contactor">Resultados (03)</a> · <a href="/buscar?q=NXZ-999">Sin resultados (03)</a></p>
+    <p class="role-body">Páginas: <a href="/productos">Productos (04)</a> · <a href="/productos/riel-din">Riel DIN</a> · <a href="/productos/riel-din/riel-din-disyuntor?polos=2P">Disyuntor filtrado</a> · <a href="./ficha.html">Ficha (06)</a> · <a href="/">Home (01)</a> · <a href="./nosotros.html">Nosotros (07)</a> · <a href="/descargas">Descargas (05)</a> · <a href="/buscar?q=contactor">Resultados (03)</a> · <a href="/buscar?q=NXZ-999">Sin resultados (03)</a></p>
   </header>
 
   <section class="demo-section" aria-labelledby="demo-button">
@@ -1032,6 +1032,15 @@
         <h3 slot="title">Sin botón</h3>
         <span slot="description">Te ayudamos a elegir el producto correcto para tu tablero o aplicación.</span>
       </chint-card-download>
+    </div>
+  </section>
+  <section class="demo-section" aria-labelledby="demo-card-category">
+    <h2 id="demo-card-category" class="role-heading-3">card/category</h2>
+    <p class="role-body-sm demo-muted">Figma 573:1124. Con imagen, sin imagen (placeholder/image) y con texto largo.</p>
+    <div class="demo-card-grid">
+      <chint-card-category href="/productos/riel-din"><img slot="image" src="/demo/assets/home/categorias/riel-din.png" alt="">Riel DIN</chint-card-category>
+      <chint-card-category href="/productos/senalizacion">Señalización</chint-card-category>
+      <chint-card-category href="/productos/interruptor-caja-moldeada"><img slot="image" src="/demo/assets/home/categorias/interruptor-caja-moldeada.png" alt="">Interruptores de caja moldeada y accesorios de maniobra para tableros</chint-card-category>
     </div>
   </section>
 
