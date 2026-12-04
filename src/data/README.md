@@ -4,6 +4,8 @@
 
 ## Fuente
 
+De dónde salen los datos y cómo llegan a Typesense (SAP → planillas → n8n): [`docs/sincronizacion.md`](../../docs/sincronizacion.md).
+
 Todo se configura en [`typesense.config.js`](./typesense.config.js), y ningún otro archivo repite esos valores:
 
 | Clave | Valor |
