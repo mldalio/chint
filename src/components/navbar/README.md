@@ -53,7 +53,7 @@ Size de Figma no es una prop: Desktop ≥ 1024 px (media query); por debajo, la 
 
 ## Tokens
 
-- Barra: `color/bg/page`, borde inferior `border/default` en `color/border/subtle`. Alto 80: padding `space/padding/md` arriba y `md − border/default` abajo + button/icon md. Padding lateral `layout/gutter` (Mobile `space/padding/md`), ancho máximo `layout/max-width`. Menú con gap `space/gap/lg`; menú → Buscar `space/gap/xl-2xl`. Alto total = `layout/navbar-height` (80).
+- Barra: `color/bg/page`, borde inferior `border/default` en `color/border/subtle` y sombra `elevation/card`. Alto 80: padding `space/padding/md` arriba y `md − border/default` abajo + button/icon md. Padding lateral `layout/gutter` (Mobile `space/padding/md`), ancho máximo `layout/max-width`. Menú con gap `space/gap/lg`; menú → Buscar `space/gap/xl-2xl`. Alto total = `layout/navbar-height` (80).
 - Mega menú: columna de familias `size/menu-column`, padding `space/padding/xl-2xl`, gap `space/gap/sm`; área `color/bg/subtle` con padding `space/padding/xl-2xl`, gap `space/gap/lg`; título `role/body-xl-strong`; grilla `repeat(auto-fill, minmax(layout/card-min-wide, 1fr))` con gap `space/gap/sm-md` (3 columnas en 1440, 4 desde 1920).
 - Drawer: cuerpo `color/bg/subtle` con padding `space/padding/md` (Tablet `space/padding/xl`), lista con gap `space/gap/sm`; barra de nivel `color/bg/page`; pie `color/bg/page` con gap `space/gap/lg`.
 - Panel de búsqueda: `color/bg/page` con `elevation/overlay`, ancho `layout/max-width` con `layout/gutter`, padding `space/padding/xl` arriba y `space/padding/xl-2xl` abajo, gap `space/gap/sm-md` (barra → sugerencias), `space/gap/md` (sugerencias → enlace) y `space/gap/xs` entre sugerencias. Alto máximo: la pantalla menos `layout/navbar-height`, con scroll propio.

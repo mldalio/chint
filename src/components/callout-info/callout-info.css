@@ -1,0 +1,17 @@
+/* <chint-callout-info> · Figma: callout/info (1246:3638). Solo tokens semánticos.
+   Caja color/bg/subtle, padding space/padding/lg (24), gap space/gap/md, ícono icon/lg en color/icon/default.
+   TODO (diseño): el set está en hex sin variables (fondo #f3f3f3, radio 16, textos #212121 · #333): se usan
+   color/bg/subtle, radius/lg y color/text/primary. */
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-md);
+  min-inline-size: 0;
+  padding: var(--chint-space-padding-lg);
+  border-radius: var(--chint-radius-lg);
+  background: var(--chint-color-bg-subtle);
+}
+.icon { color: var(--chint-color-icon-default); }
+.texts { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--chint-space-gap-xs); min-inline-size: 0; overflow-wrap: anywhere; }
+.title,
+.text { color: var(--chint-color-text-primary); }

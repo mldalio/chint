@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog · Chint · Demo</title>
+  <link rel="icon" href="data:,">
+  <style>
+    /* Solo para la demo local: en Webflow la fuente se carga en Project settings → Fonts. */
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Book.TTF") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Bold.TTF") format("truetype"); font-weight: 700; font-display: swap; }
+    body { margin: 0; }
+  </style>
+  <script type="module" src="/src/index.js"></script>
+</head>
+<body>
+  <!-- Demo de 08 Blog · listado (Figma 1234:32179, «Blog — 1440» 1067:28520). Estados por URL: /blog?tipo=video,
+       /blog?familia=comando-motor, /blog?q=NXR (búsqueda), /blog?q=zzz (vacío). Con 12 publicaciones en la grilla se ve «Ver más». -->
+    <chint-navbar>
+      <a slot="links" href="/productos" data-chint-menu="products">Productos</a>
+      <a slot="links" href="/descargas">Descargas</a>
+      <a slot="links" href="/blog" aria-current="page">Blog</a>
+      <a slot="links" href="/demo/nosotros.html">Nosotros</a>
+      <a slot="links" href="/contacto">Contacto</a>
+      <a slot="cta" href="/contacto">Consultar con un asesor</a>
+      <span slot="legal">Representante exclusivo: Coresa Group</span>
+    </chint-navbar>
+  <main>
+    <!-- Webflow: este bloque va completo en un Code Embed de la página Blog. Textos de Figma.
+         TODO (equipo): fuente de datos del blog (cada card lleva data-chint-type, data-chint-family y, los destacados, data-chint-featured). -->
+    <chint-blog-page>
+      <chint-breadcrumbs slot="breadcrumbs">
+        <a href="/">Inicio</a>
+        <span>Blog</span>
+      </chint-breadcrumbs>
+      <h1 slot="title">Blog</h1>
+      <p slot="lead">Videos, guías y artículos sobre información e instalación de los productos CHINT.</p>
+
+      <chint-card-blog-article slot="posts" type="video" href="/blog/arranque-estrella-triangulo-nxc" show-products data-chint-type="video" data-chint-family="comando-motor" data-chint-featured>
+        <img slot="image" src="/demo/assets/blog/tablero-nxm.png" alt="">
+        <span slot="category">Comando motor</span>
+        <span slot="type-label">Video</span>
+        <h2 slot="title">Arranque estrella-triángulo con contactores NXC: armado completo del tablero</h2>
+        <span slot="meta">Mayo 13, 2026</span>
+        <span slot="products-label">Productos relacionados (3)</span>
+        <a slot="products" href="/productos/nxc-25-220v-50-60hz">Contactor CHINT NXC-25</a>
+        <a slot="products" href="/productos/nxr-25-1-1-6a">Relé térmico NXR-25</a>
+        <a slot="products" href="/productos/f5-t2">Temporizador F5-T2</a>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="article" href="/blog/banco-capacitores-inteligente" show-products data-chint-type="article" data-chint-family="factor-de-potencia" data-chint-featured>
+        <img slot="image" src="/demo/assets/blog/banco-capacitores.png" alt="">
+        <span slot="category">Factor de potencia</span>
+        <span slot="type-label">Artículo</span>
+        <h2 slot="title">Banco de capacitores inteligente: cómo corregir el factor de potencia con armónicos</h2>
+        <span slot="meta">Mayo 11, 2026</span>
+        <span slot="products-label">Productos relacionados (3)</span>
+        <a slot="products" href="/productos/nxc-25-220v-50-60hz">Contactor CHINT NXC-25</a>
+        <a slot="products" href="/productos/nxr-25-1-1-6a">Relé térmico NXR-25</a>
+        <a slot="products" href="/productos/f5-t2">Temporizador F5-T2</a>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="video" href="/blog/montar-rele-termico-nxr-25" show-products data-chint-type="video" data-chint-family="comando-motor">
+        <img slot="image" src="/demo/assets/blog/riel-din.png" alt="">
+        <span slot="category">Comando motor</span>
+        <span slot="type-label">Video</span>
+        <h2 slot="title">Cómo montar un relé térmico NXR-25 debajo del contactor NXC-25</h2>
+        <span slot="meta">Mayo 13, 2026 · 6:12 min</span>
+        <span slot="products-label">Producto relacionado</span>
+        <a slot="products" href="/productos/nxr-25-1-1-6a">Relé térmico NXR-25</a>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="article" href="/blog/termicas-6-ka-vs-10-ka" data-chint-type="article" data-chint-family="riel-din">
+        <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+        <span slot="category">Riel DIN</span>
+        <span slot="type-label">Artículo</span>
+        <h2 slot="title">Térmicas 6 kA vs 10 kA: cuál elegir para tu tablero</h2>
+        <span slot="meta">Mayo 9, 2026 · 5 min de lectura</span>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="video" href="/blog/reemplazo-modulo-led-np8" data-chint-type="video" data-chint-family="senalizacion">
+        <img slot="image" src="https://imagescoresabucket.s3.amazonaws.com/CHINT/NP8%20CONTACT%20UNITS%20NC.png" alt="">
+        <span slot="category">Señalización</span>
+        <span slot="type-label">Video</span>
+        <h2 slot="title">Reemplazo del módulo LED en pulsadores luminosos NP8</h2>
+        <span slot="meta">Mayo 6, 2026 · 3:40 min</span>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="article" href="/blog/manija-rotativa-erh-m1" show-products data-chint-type="guide" data-chint-family="interruptor-caja-moldeada">
+        <img slot="image" src="/demo/assets/blog/pulsadores-hongo.jpg" alt="">
+        <span slot="category">Interruptor caja moldeada</span>
+        <span slot="type-label">Guía</span>
+        <h2 slot="title">Instalación de la manija rotativa ERH-M1 en el NXM-125S</h2>
+        <span slot="meta">Mayo 2, 2026 · 8 min de lectura</span>
+        <span slot="products-label">Productos relacionados (3)</span>
+        <a slot="products" href="/productos/nxm-125s">Interruptor NXM-125S</a>
+        <a slot="products" href="/productos/erh-m1">Manija rotativa ERH-M1</a>
+        <a slot="products" href="/productos/ax-m1-r">Contactos auxiliares AX</a>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="video" href="/blog/cambio-bobina-nxc" data-chint-type="video" data-chint-family="comando-motor">
+        <img slot="image" src="/demo/assets/blog/tablero-cableado.jpg" alt="">
+        <span slot="category">Comando motor</span>
+        <span slot="type-label">Video</span>
+        <h2 slot="title">Cambio de bobina en contactores NXC: elegí la tensión correcta</h2>
+        <span slot="meta">Abril 28, 2026 · 4:05 min</span>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="article" href="/blog/rele-disparo-remoto" show-products data-chint-type="article" data-chint-family="riel-din">
+        <img slot="image" src="/demo/assets/blog/tablero-cableado.jpg" alt="">
+        <span slot="category">Riel DIN</span>
+        <span slot="type-label">Artículo</span>
+        <h2 slot="title">Qué es un relé de disparo remoto y cuándo usarlo</h2>
+        <span slot="meta">Abril 24, 2026 · 5 min de lectura</span>
+        <span slot="products-label">Producto relacionado</span>
+        <a slot="products" href="/productos/sht-x1">Disparo remoto SHT-X1</a>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="article" href="/blog/conexion-medidor-multifuncion" data-chint-type="guide" data-chint-family="medicion">
+        <span slot="category">Medición</span>
+        <span slot="type-label">Guía</span>
+        <h2 slot="title">Guía de conexión de un medidor multifunción en un tablero trifásico con transformadores de corriente y protección de las entradas de tensión (sin imagen y con título largo)</h2>
+        <span slot="meta">Abril 20, 2026 · 12 min de lectura</span>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="video" href="/blog/fusibles-nh-calibre-base" data-chint-type="video" data-chint-family="fusible-y-base">
+        <img slot="image" src="https://imagescoresabucket.s3.amazonaws.com/CHINT/F5-T2.png" alt="">
+        <span slot="category">Fusible y base</span>
+        <span slot="type-label">Video</span>
+        <h2 slot="title">Fusibles NH: cómo elegir el calibre y la base</h2>
+        <span slot="meta">Abril 15, 2026 · 7:30 min</span>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="article" href="/blog/temporizador-f5-t2-ajuste" show-products data-chint-type="article" data-chint-family="comando-motor">
+        <img slot="image" src="https://imagescoresabucket.s3.amazonaws.com/CHINT/F5-T2.png" alt="">
+        <span slot="category">Comando motor</span>
+        <span slot="type-label">Artículo</span>
+        <h2 slot="title">Temporizadores F5-T2: ajuste del tiempo de conmutación</h2>
+        <span slot="meta">Abril 10, 2026 · 4 min de lectura</span>
+        <span slot="products-label">Producto relacionado</span>
+        <a slot="products" href="/productos/f5-t2">Temporizador F5-T2</a>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="video" href="/blog/accesorios-nxm" data-chint-type="video" data-chint-family="interruptor-caja-moldeada">
+        <img slot="image" src="https://imagescoresabucket.s3.amazonaws.com/CHINT/ERH-M1.png" alt="">
+        <span slot="category">Interruptor caja moldeada</span>
+        <span slot="type-label">Video</span>
+        <h2 slot="title">Accesorios del NXM: contactos auxiliares y bobinas de disparo</h2>
+        <span slot="meta">Abril 3, 2026 · 5:15 min</span>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="article" href="/blog/pulsadores-emergencia-hongo" data-chint-type="guide" data-chint-family="senalizacion">
+        <img slot="image" src="/demo/assets/blog/pulsadores-hongo.jpg" alt="">
+        <span slot="category">Señalización</span>
+        <span slot="type-label">Guía</span>
+        <h2 slot="title">Pulsadores de emergencia tipo hongo: instalación y prueba</h2>
+        <span slot="meta">Marzo 27, 2026 · 6 min de lectura</span>
+      </chint-card-blog-article>
+
+      <chint-card-blog-article slot="posts" type="article" href="/blog/selectividad-termicas" data-chint-type="article" data-chint-family="riel-din">
+        <img slot="image" src="/demo/assets/blog/riel-din.png" alt="">
+        <span slot="category">Riel DIN</span>
+        <span slot="type-label">Artículo</span>
+        <h2 slot="title">Selectividad entre térmicas en riel DIN: reglas prácticas</h2>
+        <span slot="meta">Marzo 20, 2026 · 9 min de lectura</span>
+      </chint-card-blog-article>
+
+      <h2 slot="families-heading">Explorar por familia</h2>
+      <p slot="families-lead">Encontrá videos y artículos según el tipo de producto.</p>
+    </chint-blog-page>
+  </main>
+    <chint-footer>
+      <p slot="description">Representante oficial de CHINT en Argentina. Soluciones de protección y control eléctrico para la industria y la construcción.</p>
+      <a slot="phone" href="tel:08102222882">0810-222-2882</a>
+      <div slot="column">
+        <p>Productos</p>
+        <a href="/productos/riel-din">Riel DIN</a>
+        <a href="/productos/interruptor-caja-moldeada">Interruptor caja moldeada</a>
+        <a href="/productos/comando-motor">Comando motor</a>
+        <a href="/productos/medicion">Medición</a>
+        <a href="/productos">Ver todas las categorías</a>
+      </div>
+      <div slot="column">
+        <p>Información</p>
+        <a href="/descargas">Descargas</a>
+        <a href="/accesorios">Accesorios</a>
+        <a href="/blog">Blog</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+      <div slot="column">
+        <p>Redes</p>
+        <a href="#instagram" data-chint-icon="social-instagram">Instagram</a>
+        <a href="#youtube" data-chint-icon="social-youtube">YouTube</a>
+        <a href="#linkedin" data-chint-icon="social-linkedin">LinkedIn</a>
+        <a href="#facebook" data-chint-icon="social-facebook">Facebook</a>
+      </div>
+      <p slot="bottom">© 2026 CHINT Argentina. Todos los derechos reservados.</p>
+      <p slot="bottom">Representante exclusivo: Coresa Group</p>
+    </chint-footer>
+</body>
+</html>

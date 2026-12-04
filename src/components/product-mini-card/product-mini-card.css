@@ -1,0 +1,39 @@
+/* <chint-product-mini-card> · Figma: product/mini-card (1246:3645). Solo tokens semánticos.
+   Fila con gap space/gap/md: foto de 72 sobre color/bg/subtle y textos (nombre role/body-sm-strong, «Ver producto»
+   role/label-lg) en color/text/primary con gap space/gap/xs.
+   TODO (diseño): el set está en hex sin variables y la foto mide 72 sin token (se usa size/thumbnail-lg, 80, el más
+   cercano); radio 12 de la foto = radius/md. Sin Hover en Figma. */
+:host { display: block; min-inline-size: 0; }
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-md);
+  color: var(--chint-color-text-primary);
+  text-decoration: none;
+  border-radius: var(--chint-radius-md);
+}
+.card:focus-visible {
+  outline: var(--chint-border-focus) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+.image {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--chint-size-thumbnail-lg);
+  block-size: var(--chint-size-thumbnail-lg);
+  border-radius: var(--chint-radius-md);
+  overflow: hidden;
+  background: var(--chint-color-bg-subtle);
+}
+::slotted([slot="image"]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.texts { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--chint-space-gap-xs); min-inline-size: 0; overflow-wrap: anywhere; }

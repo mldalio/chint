@@ -1,0 +1,32 @@
+/* <chint-article-toc-item> · Figma: article/toc-item (1246:3663). Solo tokens semánticos.
+   Fila con padding vertical 6 y gap space/gap/sm-md: indicador de 2 × 24 y etiqueta role/body-sm.
+   Default: indicador color/border/strong, etiqueta color/text/secondary. Active: indicador gradient/brand-vertical
+   (la barra de ítem activo del sistema) y etiqueta role/body-sm-strong en color/text/primary.
+   TODO (diseño): el set está en hex sin variables (#dbdbdb · #212121 · #4d4d4d) y el padding vertical de 6 no tiene
+   token (se usa space/padding/xs, 4). El indicador activo en Figma es gris oscuro, no el gradiente. Sin Hover. */
+:host { display: block; min-inline-size: 0; }
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm-md);
+  padding-block: var(--chint-space-padding-xs);
+  color: var(--chint-color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--chint-radius-xs);
+}
+.item:focus-visible {
+  outline: var(--chint-border-focus) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+.indicator {
+  flex: none;
+  inline-size: var(--chint-border-strong);
+  block-size: var(--chint-size-accent-sm-height);
+  border-radius: var(--chint-radius-2xs);
+  background: var(--chint-color-border-strong);
+}
+.label { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
+
+:host([active]) .item { color: var(--chint-color-text-primary); }
+:host([active]) .indicator { background: var(--chint-gradient-brand-vertical); }

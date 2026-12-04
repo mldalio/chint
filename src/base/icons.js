@@ -11,7 +11,7 @@ import {
   ArrowLeft, ArrowRight, ArrowUp, ArrowDown, ArrowUpRight,
   Download, Upload, Funnel, FunnelX, Plus, Minus, Copy, Check, Share2, ZoomIn, TriangleAlert, FileText, LayoutGrid, List,
   BookOpen, Book, BadgeCheck, DraftingCompass,
-  Phone, Mail, MapPin, Info,
+  Phone, Mail, MapPin, Info, Eye, MessageCircle,
   Wrench, Briefcase, ShieldCheck, Users,
 } from 'lucide';
 
@@ -49,6 +49,8 @@ const ICONS = {
   'drafting-compass': DraftingCompass, // icon/cad
   'layout-grid': LayoutGrid, // icon/view-grid
   list: List, // icon/view-list
+  eye: Eye, // icon/preview: tipo «Videos» del filtro del blog
+  'message-circle': MessageCircle, // icon/chat: compartir por WhatsApp (artículo del blog)
   // Contact
   phone: Phone,
   mail: Mail,

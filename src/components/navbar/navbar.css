@@ -22,6 +22,8 @@ p { margin: 0; }
   block-size: var(--chint-layout-navbar-height);
   background: var(--chint-color-bg-page);
   border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  /* Sombra leve elevation/card, combinada con el borde border/subtle como pide el token (set navbar, 2026-12-04). */
+  box-shadow: var(--chint-elevation-card);
 }
 .container {
   display: flex;
@@ -128,6 +130,7 @@ p { margin: 0; }
   /* Padding vertical space/padding/2xl (48), un escalón más que Figma (40): pedido del equipo, 2026-12-04. */
   padding-block: var(--chint-space-padding-2xl);
   padding-inline-end: var(--chint-space-padding-md);
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -145,6 +148,9 @@ p { margin: 0; }
   block-size: 100%;
   padding-block: var(--chint-space-padding-2xl);
   padding-inline-start: var(--chint-space-padding-xl-2xl);
+  /* Solo scroll vertical: con overflow-y: auto el navegador pasa overflow-x a auto, y un redondeo de
+     subpíxeles (zoom o escala fraccional) mostraba una barra horizontal. */
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
