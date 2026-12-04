@@ -72,7 +72,7 @@ flowchart LR
 
 - **Columnas grises:** copia exacta de Base API (mismas columnas, mismo orden). Las escribe el script en cada sincronización; si SAP agrega o saca una, aparece o desaparece. **No se editan a mano** (tienen protección con aviso).
 - **Columna `Imagen`:** vista previa de `URL_Imagen`, para reconocer el producto. Es una fórmula; no viene de SAP ni se sube.
-- **Columnas amarillas (`MANUALES`):** las completa el equipo. Hoy: `Agrupar_Como`, `Tipo_Subfamilia`, `Grupo_accesorio`, `Serie`, `Compatible_con` (van después de `Sub_Familia`). Cada encabezado tiene una nota que explica cómo completarla.
+- **Columnas amarillas (`MANUALES`):** las completa el equipo. Hoy: `Agrupar_Como`, `Tipo_Subfamilia`, `Grupo_accesorio`, `Serie`, `Compatible_con` (van después de `Sub_Familia`). **`Grupo_accesorio` y `Compatible_con` se eliminan** (sección 7). Cada encabezado tiene una nota que explica cómo completarla.
 - **Pestañas ocultas:** `Bajas` (productos que SAP dio de baja, con sus valores amarillos) y `Registro` (una fila por corrida: fecha, usuario, cantidades y resultado).
 
 ### 3.2 Qué hace *Sincronizar*
@@ -200,30 +200,67 @@ Hoy un filtro nuevo hay que sumarlo en los cuatro. Es el punto más frágil del 
 
 ---
 
-## 7. Cambios previstos (decisión del 2026-12-04)
+## 7. Cambios previstos (decisiones del 2026-12-04)
 
-> **Previsto, todavía sin hacer.** Esta sección es el plan; las secciones 2 a 6 describen cómo funciona hoy.
+> **Previsto, todavía sin hacer.** Esta sección es el plan; las secciones 2 a 6 describen cómo funciona hoy. Cuando se haga cada paso se tacha acá y se actualiza el resto del documento.
 
-SAP va a enviar, por producto, **3 atributos** que distinguen las versiones de un mismo producto, y **pares de columnas de accesorios** (`Nombre_Acc_N` con el nombre del grupo y `Acc_N` con los SKU compatibles, como en la planilla de compatibilidad). Con eso:
+### 7.1 Qué cambia
 
-| Hoy | Previsto |
-| --- | --- |
-| `Agrupar_Como` (amarilla, por subfamilia) | **Se elimina.** La distinción que hoy se hace en la subfamilia pasa a ser un atributo que manda SAP |
-| `Grupo_accesorio` (amarilla) | **Se elimina.** El grupo sale de `Nombre_Acc_N` |
-| `Compatible_con` (amarilla, series) | **Se elimina.** La compatibilidad sale de `Acc_N` y es **por SKU**, no por serie |
-| `Serie` (amarilla) | **A definir.** Ya no hace falta para accesorios. Solo sirve para decidir qué productos son variantes entre sí en la ficha (los atributos dicen *qué cambia*, no *quién va con quién*): se conserva si SAP no manda un dato que lo resuelva |
-| `Tipo_Subfamilia` (amarilla, por familia) | **Se conserva** por ahora: decide si las subfamilias son «productos distintos» (Categoría) o «versiones» (Filtros). Es la única decisión manual que queda; si los 3 atributos de SAP alcanzan para distinguir siempre, se podrá eliminar |
+| Dato | Hoy | Decisión |
+| --- | --- | --- |
+| `Grupo_accesorio` (amarilla) | Título bajo el que sale cada accesorio en la ficha | **Se elimina** |
+| `Compatible_con` (amarilla, por serie) | Qué series acepta cada accesorio | **Se elimina** |
+| `Acc_1`, `Acc_2`, `Acc_3`… (de SAP) | No existen | **Nuevas, vienen de SAP.** Una columna por accesorio vinculado, con su SKU. Reemplazan a las dos de arriba: el vínculo pasa a ser **por SKU y no por serie**. No traen el nombre del tipo de accesorio |
+| Nombre del tipo de accesorio («Bobinas», «Contactos auxiliares»…) | Lista cerrada en `GRUPOS_ACCESORIO` (`Typesense.gs`) | **Se define aparte, a mano, más adelante.** `TODO` (equipo): dónde vive (en el código de la web, en una planilla o en n8n) |
+| `Agrupar_Como` (amarilla, por subfamilia) | Nombre del tipo de producto en el nivel 3 | **Se conserva mientras SAP no lo mande.** Cuando SAP envíe la distinción como atributo, se elimina |
+| `Tipo_Subfamilia` (amarilla, por familia) | «Categoría» o «Filtros» | **Se conserva** |
+| `Serie` (amarilla) | Hoy sin datos | **Se conserva.** Ya no se usa para accesorios; sirve para decidir qué productos son variantes entre sí en la ficha (los atributos dicen *qué cambia*; la serie, *quién va con quién*). A cargar cuando haya datos |
+| 3 atributos por producto (de SAP) | No existen | **Nuevos, vienen de SAP.** Distinguen las versiones de un mismo producto. Entran solos como atributos y son los selectores de la ficha. Si deben ser filtros, hay que sumarlos (sección 6) |
 
-### Qué se toca en cada pieza
+`MANUALES` pasa de `['Agrupar_Como', 'Tipo_Subfamilia', 'Grupo_accesorio', 'Serie', 'Compatible_con']` a `['Agrupar_Como', 'Tipo_Subfamilia', 'Serie']`.
 
-1. **`Typesense.gs`:** sacar las columnas eliminadas de `MANUALES`, `TS_NOTAS`, `GRUPOS_ACCESORIO`, de la herencia (`ts_heredar_`) y de los avisos de accesorios; agregar los 3 atributos a `COLUMNAS_FILTRO` si deben ser filtros.
-2. **n8n:**
-   - Sacar `Agrupar_Como`, `Grupo_accesorio`, `Serie` y `Compatible_con` de `FIJAS` y `LISTAS`. Si se dejan, no rompen: sin columna, el campo no se envía.
-   - ⚠️ **`Nombre_Acc_N` y `Acc_N` van a entrar como atributos automáticos** (`nombre_acc_1`, `acc_1`…) y aparecerían como filas de la ficha técnica. Hay que decidir su destino (`SKIP`, o un campo propio de accesorios) **antes** de que SAP las mande. `TODO`: forma del campo en Typesense (por ejemplo, una lista `{ nombre, skus }` por producto) y cuántos pares `Acc_N` habrá como máximo.
-   - Revisar que los 3 atributos nuevos tengan su función en `FILTROS` si vienen con valores sucios.
-3. **Typesense:** agregar al esquema los campos nuevos que deban ser filtro (`facet: true`) y, si llega un campo de accesorios, uno nuevo (por ejemplo `object[]` sin indexar, como `especificaciones`; el esquema ya tiene `enable_nested_fields`). Los campos eliminados pueden quedar vacíos o borrarse, **pero antes hay que sacarlos de `typesense.queryBy` (`serie`) y `typesense.facets` (`agrupar_como`, `grupo_accesorio`) en el repo**.
-4. **Web (`src/data/`, `typesense.config.js`):** `agrupar_como` y `serie` tienen respaldo (el tipo cae a la subfamilia, la variante a familia + tipo), pero los accesorios hoy salen de `accesorios-inferidos.json` (provisorio) y hay que pasarlos a leer los pares de accesorios. El filtro «Subfamilia» (decisiones 2026-12-04) queda como respaldo: se oculta solo cuando un atributo ya distingue lo mismo.
-5. **Este documento** y `docs/typesense-schema.md`.
+### 7.2 Qué borrar de `Grupo_accesorio` y `Compatible_con`, y dónde
 
-### Orden sugerido
-Primero `Typesense.gs` y n8n (para que el dato nuevo no ensucie la ficha), después el esquema de Typesense, y al final la web. Mientras los campos viejos sigan llegando, la web funciona igual.
+**Orden importante:** primero el código que las usa, después las columnas y por último los campos. Si se borran las columnas de la hoja antes de editar `Typesense.gs`, el script falla (usa esas columnas sin comprobar que existan).
+
+**1 · Este repo** (`src/data/typesense.config.js`)
+- [ ] Sacar `'grupo_accesorio'` de `typesense.facets`. Si no, después de borrar el campo de Typesense, la web pide un facet que no existe. `compatible_con` no está en la configuración.
+- [ ] Más adelante, al leer `Acc_N`: reemplazar los puntos marcados `REEMPLAZO` (`catalogo.js · loadAccessories`, `productos.js · getProductPage`, `buscar.js · searchResults`) y borrar `accesorios-inferidos.json` y su script.
+
+**2 · `Typesense.gs`** (Apps Script de la planilla). Sacar de:
+- [ ] `TS_CFG.MANUALES`: `'Grupo_accesorio'` y `'Compatible_con'`.
+- [ ] `TS_NOTAS`: las dos notas.
+- [ ] `TS_CFG.GRUPOS_ACCESORIO` (la lista completa) y `PREFIJO_ACCESORIO`.
+- [ ] `ts_calcular_`: la herencia de `Grupo_accesorio` (`ts_heredar_(… 'Grupo_accesorio' …)`), `accesoriosSinGrupo`, `accesoriosSinCompat`, `altasSinGrupo` y sus campos en `resumen` y en el objeto que devuelve.
+- [ ] `ts_formato_`: el desplegable de `Grupo_accesorio` y la regla naranja de `Grupo_accesorio` y `Compatible_con` (el bloque de `reglas`).
+- [ ] `ts_textoResumen_`, `ts_enviarAviso_` (secciones «Accesorios nuevos sin Grupo_accesorio» y la mención de `Grupo_accesorio` en «Subfamilias nuevas») y `ts_anotarRegistro_` (columnas «Accesorios sin grupo» y «Accesorios sin compatibilidad»).
+- [ ] `COLUMNAS_FILTRO` no cambia.
+- [ ] Después, sincronizar: las dos columnas desaparecen de Base Typesense (el encabezado sale de Base API + `MANUALES`). En la pestaña oculta `Bajas` pueden quedar sus columnas viejas; no molestan y se pueden borrar a mano.
+- [ ] Las columnas `Acc_N` aparecen solas, en gris, como cualquier columna de SAP.
+
+**3 · n8n** (nodo «Transformar a Typesense»)
+- [ ] `FIJAS`: sacar `Grupo_accesorio: 'grupo_accesorio'` y `Compatible_con: 'compatible_con'`.
+- [ ] `LISTAS`: sacar `'compatible_con'`, y en el armado de listas la línea especial de `compatible_con` (`const sep = nombre === 'compatible_con' ? … `).
+- [ ] Si se deja sin hacer no rompe: sin columna, el campo no se envía. Pero conviene limpiarlo.
+- [ ] ⚠️ **`Acc_N` entra como atributo automático** (`acc_1`, `acc_2`…) y aparecería como filas de la ficha técnica y como campos fuera del esquema. Antes de que SAP las mande hay que decidir: excluirlas (`SKIP` solo acepta nombres exactos: hay que agregar una regla para `/^Acc_\d+$/`) o enviarlas como un campo propio de accesorios (por ejemplo `accesorios: ['SKU', …]`). `TODO`: forma del campo y máximo de columnas `Acc_N`.
+
+**4 · Typesense** (esquema de `chint_productos`; se hace con la admin key, fuera del repo)
+- [ ] Quitar los dos campos, **después** de los pasos 1 a 3:
+
+```json
+PATCH /collections/chint_productos
+{ "fields": [ { "name": "grupo_accesorio", "drop": true }, { "name": "compatible_con", "drop": true } ] }
+```
+
+- [ ] Si se manda un campo de accesorios nuevo, agregarlo al esquema (por ejemplo `string[]` sin indexar; el esquema ya tiene `enable_nested_fields`).
+- [ ] Los documentos ya cargados se reemplazan en la próxima corrida de n8n (el *upsert* pisa el documento completo).
+
+**5 · Documentación** (cuando se haga): este documento (secciones 3, 4, 5 y 6), `src/data/README.md` y `docs/typesense-schema.md`.
+
+### 7.3 Lo que sigue abierto
+
+- Dónde se define el nombre del tipo de accesorio.
+- Forma del campo de accesorios en Typesense y cuántos `Acc_N` habrá.
+- Dirección del vínculo: si `Acc_N` está en el producto principal (lista sus accesorios) o en el accesorio (lista los productos a los que va). `TODO`: confirmar con SAP.
+- Qué atributos son los 3 de SAP y si alguno es filtro.
+- Cuándo se elimina `Agrupar_Como` (cuando SAP mande la distinción) y si `Tipo_Subfamilia` se puede derivar.
