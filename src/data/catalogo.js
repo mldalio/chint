@@ -190,6 +190,34 @@ export function visibleFilters(products) {
   });
 }
 
+/**
+ * ¿La subfamilia es un filtro útil para estos productos? Sí si distingue al menos 2 grupos y esa distinción no la dan
+ * ya los filtros de atributos. Ejemplos de lo que la base trae solo en la subfamilia: el tamaño de un fusible
+ * («Tamaño NH 1», «Tamaño NH 2») o el calibre de un accesorio de termomagnéticas («63A», «125A»), que no son columna
+ * de SAP. En cambio «Tripolar» y «Tetrapolar» ya los da el filtro de polos: mostrarlos dos veces es ruido.
+ * Es redundante cuando uno o dos filtros de atributos la determinan (todo producto con la misma combinación de
+ * valores tiene la misma subfamilia: «2P» + «Curva C» = «Bipolar Curva C») y no tienen muchas más combinaciones que
+ * subfamilias (si no, «potencia» la determinaría solo por ser única por SKU).
+ * @param {object[]} products productos en pantalla (sin aplicar lo que eligió el usuario)
+ * @param {string[]} attrKeys filtros de atributos visibles para esos productos
+ */
+export function subfamilyIsFilter(products, attrKeys) {
+  const subs = new Set(products.map((p) => p.subfamily ?? ''));
+  if (subs.size < MIN_VALUES) return false;
+  const determines = (keys) => {
+    const bySub = new Map();
+    for (const p of products) {
+      const combo = keys.map((k) => p.attrs[k] ?? '').join('|');
+      const sub = p.subfamily ?? '';
+      if (bySub.has(combo) && bySub.get(combo) !== sub) return false;
+      bySub.set(combo, sub);
+    }
+    return bySub.size <= subs.size * 2;
+  };
+  const pairs = attrKeys.flatMap((k, i) => attrKeys.slice(i + 1).map((o) => [k, o]));
+  return !(attrKeys.some((k) => determines([k])) || pairs.some((keys) => determines(keys)));
+}
+
 const groupBy = (list, keyOf) => {
   const map = new Map();
   for (const p of list) {
