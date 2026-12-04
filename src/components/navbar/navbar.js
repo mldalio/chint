@@ -92,7 +92,8 @@ export class ChintNavbar extends ChintElement {
     this._areaTitle = el('p', { class: 'area-title role-body-xl-strong' });
     this._areaSeeAll = el('chint-button', { type: 'tertiary', size: 'md' }, T.seeAll);
     this._cards = el('ul', { class: 'cards', role: 'list' });
-    const area = el('div', { class: 'area' }, el('div', { class: 'area-head' }, this._areaTitle, this._areaSeeAll), this._cards);
+    const area = el('div', { class: 'area' },
+      el('div', { class: 'area-body' }, el('div', { class: 'area-head' }, this._areaTitle, this._areaSeeAll), this._cards));
     this._mega = el('div', { class: 'mega', id: this._ids.mega, part: 'mega', hidden: true },
       el('div', { class: 'mega-inner' }, this._families, area));
 
@@ -113,7 +114,13 @@ export class ChintNavbar extends ChintElement {
     });
     this._searchPanel.addEventListener('keydown', (e) => this._onSearchKey(e));
 
-    const header = el('header', { class: 'bar', part: 'bar' }, container, this._mega, this._searchPanel);
+    // Velo sobre la página mientras el mega menú o el buscador están abiertos (DESIGN.md §8 · Overlays).
+    this._scrim = el('div', { class: 'scrim', part: 'scrim', hidden: true, 'aria-hidden': 'true' });
+    this._scrim.addEventListener('pointerdown', () => {
+      this.closeMega();
+      this.closeSearch();
+    });
+    const header = el('header', { class: 'bar', part: 'bar' }, this._scrim, container, this._mega, this._searchPanel);
 
     // ── Drawer (Mobile y Tablet) ──
     this._drawer = el('dialog', { class: 'drawer', id: this._ids.drawer, 'aria-label': T.nav, part: 'drawer' });
@@ -204,12 +211,14 @@ export class ChintNavbar extends ChintElement {
     this.closeMega();
     this._searchPanel.hidden = false;
     this._searchButton.setAttribute('open', '');
+    this._syncScrim();
     requestAnimationFrame(() => this._searchBar.focus());
   }
   closeSearch() {
     if (this._searchPanel.hidden) return;
     this._searchPanel.hidden = true;
     this._searchButton.removeAttribute('open');
+    this._syncScrim();
     clearTimeout(this._inputTimer);
     clearTimeout(this._loadingTimer);
   }
@@ -218,10 +227,15 @@ export class ChintNavbar extends ChintElement {
     this.closeSearch();
     this._mega.hidden = false;
     this._productsItem.setAttribute('open', '');
+    this._syncScrim();
   }
   closeMega() {
     this._mega.hidden = true;
     this._productsItem?.removeAttribute('open');
+    this._syncScrim();
+  }
+  _syncScrim() {
+    this._scrim.hidden = this._mega.hidden && this._searchPanel.hidden;
   }
   openDrawer() {
     if (this._drawer.open) return;
@@ -414,6 +428,7 @@ export class ChintNavbar extends ChintElement {
     this._areaSeeAll.setAttribute('href', fam.href);
     // Mega menú: Layout Leading (Figma 02 Mega menu · Desktop).
     this._cards.replaceChildren(...fam.families.map((f) => el('li', {}, this._card(f, 'leading'))));
+    this._cards.parentElement.scrollTop = 0;
   }
 
   _fillLevel2(i) {

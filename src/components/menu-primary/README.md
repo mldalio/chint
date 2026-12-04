@@ -22,17 +22,21 @@ Figma: [menu/primary · 804:1284](https://www.figma.com/design/nXF3np2alZS19qd64
 | Label | contenido (slot por defecto) | texto | — | |
 | Device | `device` | `desktop` · `mobile` | `desktop` | Lo pone el navbar según dónde va el ítem (barra o drawer). No es una media query: el drawer también se usa en Tablet. |
 | Submenu | `submenu` | booleano | apagado | En Figma viene encendido. Muestra el chevron (abajo en Desktop, a la derecha en Mobile) y, si no hay `href`, expone `aria-expanded`. |
-| State=Open | `open` | booleano | — | Submenú desplegado: `aria-expanded="true"`, texto `role/body-strong` en `color/text/brand`. |
+| State=Open | `open` | booleano | — | Submenú desplegado: `aria-expanded="true"`, fondo `color/bg/brand-subtle`, texto en `color/text/brand` (mismo peso) y chevron hacia arriba. |
 | State=Current page | `current` | booleano | — | `aria-current="page"`. |
 | State=Hover · Pressed · Focus | — | — | — | `:hover`, `:active` y `:focus-visible`. |
 | — | `href`, `target`, `aria-controls`, `aria-label` | | | Con `href` es un `<a>`; sin `href`, un `<button>`. `aria-controls` apunta al panel que abre. |
 
 ## Tokens
 
-- Desktop: padding `space/padding/xs` · `space/padding/sm`, gap `space/gap/xs`, `radius/sm`, texto `role/body` en `color/text/primary`, chevron `icon/sm` en `color/icon/default`. Hover: `color/text/brand` subrayado. Pressed: `color/bg/brand-subtle`. Current page: línea inferior `border/strong` en `color/border/brand`, padding vertical `space/padding/sm-md` y sin padding lateral.
-- Mobile: padding `space/padding/md`, gap `space/gap/sm-md`, `radius/lg`, fondo `color/bg/page`, texto `role/body-xl-strong`. Hover `color/bg/subtle`, Pressed `color/bg/brand-subtle`. Current page: barra izquierda `border/strong` en `color/border/brand`, `radius/none`.
+Revisión del 2026-12-04 (`docs/decisiones.md`), en código y en el set de Figma: ningún estado cambia el tamaño, el padding ni el peso; un solo trazo por ítem (sin doble subrayado).
+
+- Desktop: pastilla de 40, padding `space/padding/sm` · `space/padding/sm-md`, gap `space/gap/xs`, `radius/md`, texto `role/body` en `color/text/primary` en todos los estados, chevron `icon/sm` en `color/icon/default`. Hover: `color/bg/subtle`. Pressed: `color/bg/brand-subtle` + `color/text/brand`. Open: como Pressed y chevron girado 180°. Current page: `color/text/brand` e indicador de `border/strong` en `gradient/brand` al pie de la pastilla (del ancho del contenido, `radius/2xs`).
+- Mobile: padding `space/padding/md`, gap `space/gap/sm-md`, `radius/lg`, fondo `color/bg/page`, texto `role/body-xl-strong`. Hover `color/bg/subtle`, Pressed `color/bg/brand-subtle` y escala 0,98. Current page: acento `size/accent-sm-*` en `gradient/brand-vertical` (como menu/family Selected) y `color/text/brand`; conserva `radius/lg`.
 - Focus: anillo global separado (`:focus-visible`), no el borde de 2 px pegado de la variante Focus.
+- Movimiento: colores en 120 ms; el chevron gira en 200 ms. Con `prefers-reduced-motion`, sin transiciones. En `forced-colors`, los indicadores pasan a `CanvasText`.
 
 ## Pendientes (TODO)
 
-- Figma: el Hover de Desktop tiene las variables de `role/body` enlazadas pero no el estilo (aplicar el estilo propaga el subrayado a todas las variantes del set).
+- Tokens de movimiento (duración y curva).
+- Figma: Focus sigue dibujando el borde de 2 px pegado (en código, anillo separado).

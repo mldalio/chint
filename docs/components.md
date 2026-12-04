@@ -175,6 +175,18 @@
 
 > Pestaña para cambiar de vista sin salir de la página (ficha de producto, segmentos del buscador). Size: sm = mobile, md = ficha, lg = segmentos de resultados. State=Active marca la pestaña visible. "Show count" muestra la cantidad entre paréntesis. En código: role="tab" dentro de role="tablist", navegación con flechas y aria-selected.
 
+## tab/choice
+
+> Pestaña con aspecto de botón: ícono de Lucide (icon/md en icon/brand) y nombre en role/body-strong. Para elegir entre pocas opciones que cambian el contenido de abajo, por ejemplo el tipo de consulta en 09 Contacto. En código es rol tab dentro de un tablist (flechas, Inicio y Fin), como tab. Default: bg/page, borde border/default, elevation/card. Hover: borde border/control. Selected: bg/brand-subtle, borde border/strong en border/brand, texto text/brand. Radio radius/md. Layout Vertical (ícono arriba, nombre centrado en hasta dos líneas): para la grilla de 2 × 2 en Mobile. Sin descripción ni radio (para eso, card/choice).
+
+- Figma `1639:5132` (sección 6). Props: Label, Icon (swap), State (Default · Hover · Selected), Layout (Horizontal · Vertical). Código: `<chint-tab-choice>` dentro de `<chint-tab-list>`. Íconos nuevos: icon/wrench, icon/briefcase, icon/shield-check e icon/users (`1632:5120` · `1632:5133` · `1632:5146` · `1632:5165`). Lo usa 09 Contacto (dirección D) para el tipo de consulta. En Layout Horizontal el nombre baja a dos líneas si la pestaña es angosta.
+
+## card/choice
+
+> Card seleccionable para elegir una opción entre pocas (2 a 6), por ejemplo el tipo de consulta en 09 Contacto. Funciona como un radio: todo el bloque es la opción (rol radio dentro de un radiogroup, flechas para moverse). Ícono de Lucide (icon/lg) en un círculo bg/brand-subtle, título role/body-lg-strong y descripción role/body-sm en text/secondary. Selected: fondo bg/brand-subtle, borde border/strong en border/brand y título en text/brand. Hover: borde border/control. No es un link ni una card de producto.
+
+- Figma `1634:5138` (sección 6). Lo usa la dirección B de 09 Contacto, que no se eligió: **no construido**.
+
 ## tab/list
 
 > Barra de pestañas: línea inferior y un slot "Tabs" donde van instancias de tab. Corta lo que no entra (en mobile se desplaza en horizontal).
@@ -370,6 +382,7 @@
 > Ítem del menú principal de la navbar. Device: Desktop o Mobile. State: Default, Hover (puntero encima), Focus (teclado, anillo color/border/focus), Pressed (clic o tap), Open (submenú desplegado) y Current page (sección en la que está el usuario).
 
 - Props: Label, Submenu, Device (Desktop · Mobile), State. En código: contenido, `submenu`, `device` (`desktop` · `mobile`), `open`, `current`, `href`, `aria-controls`.
+- 2026-12-04: estados revisados en código (sin doble subrayado ni saltos de layout; Hover con fondo, Open sin negrita, acento en Current page Mobile). Ver `docs/decisiones.md`. Aplicado también en el set de Figma.
 
 ## menu/family
 
@@ -490,3 +503,17 @@
 > Página 01 Home (`20:2`), frame «Home — Desktop 2561» (`577:1679`). No es un componente de la página 00 Componentes: es la composición de la página.
 
 - `<chint-home-page>`: hero (carrusel de imágenes con carousel/arrow y carousel/dot), Destacados (section/related-products sobre blanco con card/product), Categorías (card/category), Sobre CHINT (banner), Blog (card/blog-article), Descargas (card/download), Preguntas frecuentes (faq/item) y Newsletter (formulario con destino `TODO`). Datos: `getProductCards` de `src/data/productos.js` y `getMenuFamilies` de `src/data/familias.js`. Demo: `demo/home.html` (`/`).
+
+## Contacto (página)
+
+> Página 09 Contacto (`331:7150`). Diseño: dirección D de «09 Contacto — Direcciones de diseño» (`1635:4074`): Desktop 1440 (`1639:5903`) y Mobile 390 (`1640:4621`). Sin título ni bajada visibles (el h1 queda oculto). Campos por tipo y formulario enviado: propuesta anterior (`1628:6050`). No es un componente de la página 00 Componentes: es la composición de la página.
+
+- `<chint-contact-page>`: migas; foto con velo `bg/brand` en todo el fondo de la sección y, encima, la tarjeta del formulario con `space/padding/4xl` arriba y abajo. h1 oculto a la vista. En la tarjeta, tab/list con una tab/choice por h2 (ícono de `data-chint-icon`; el elegido va en `?tipo=`; Layout Vertical por debajo de 1200 y 2 × 2 en Mobile), y el h2 (`role/heading-2`) y la descripción del tipo elegido. Formulario de cada tipo con los campos del sitio actual: field/text, field/dropdown (Provincia, Área) y field/file (ticket o factura en Garantía, CV en Trabajá con nosotros). Honeypot, button Primary lg («Enviar consulta» · «Enviar CV») y aviso de envío. Sin archivo envía JSON; con archivo, multipart. Destino `config.contactEndpoint` (`TODO`). Demo: `demo/contacto.html` (`/contacto`).
+
+## field/text · field/file
+
+> Sets de 00 Componentes · 4 · Controles y formularios · Campos de texto: field/text [`1624:5192`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1624-5192) y field/file [`1625:5143`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1625-5143). Ícono nuevo: icon/upload (`1624:5103`, Lucide `upload`).
+
+- **field/text** — Campo de texto con etiqueta visible, para formularios (09 Contacto). Mismo control que field/dropdown Size=md: alto 58, borde color/border/control (≥3:1, WCAG 1.4.11), radius/lg, elevation/card; etiqueta role/body en color/text/secondary arriba (gap space/gap/sm). Type=Input: una línea (`<input>`; type text, email o tel según el dato). Type=Textarea: varias líneas (`<textarea>`), alto mínimo de 128 y crece con el texto. State: Empty (placeholder en color/text/tertiary), Filled (valor en color/text/primary), Focus (borde color/border/focus de 2 px, por dentro: no cambia el tamaño; en código, además, el anillo de foco global), Error (borde color/border/error + mensaje role/body-sm en color/text/error con icon/alert; en código aria-invalid y aria-describedby), Disabled (fondo color/bg/muted, texto color/text/disabled, sin sombra). En código: `<label>` asociada al control. No reemplaza a search/bar (buscador). Size=sm (desde 2026-12-03): control de 48 como field/dropdown Size=sm (padding `space/padding/sm-md`, `radius/md`), etiqueta `role/body-sm` con gap `space/gap/xs` y área de texto de 3 líneas; es el que usa 09 Contacto.
+- **field/file** — Campo para adjuntar un archivo (09 Contacto: ticket o factura en Proceso de Garantía, CV en Trabajá con nosotros). State=Empty: zona punteada (borde color/border/control, fondo color/bg/subtle, radius/lg, padding space/padding/lg) con icon/upload md en color/icon/brand, acción role/body-strong en color/text/link y ayuda role/body-sm en color/text/tertiary; toda la zona es el disparador (`<label>` de un `<input type="file">` visualmente oculto; también acepta arrastrar y soltar). State=Filled: fila del archivo (miniatura size/thumbnail en color/bg/brand-subtle con icon/document, nombre role/body-strong, peso role/body-sm en color/text/tertiary) y button/icon Tertiary sm con «close» para quitarlo. State=Error: borde color/border/error y mensaje con icon/alert.
+- En código viven dentro de `<chint-contact-page>` (único uso). `TODO`: pasarlos a `<chint-field-text>` y `<chint-field-file>` cuando otro componente los use.

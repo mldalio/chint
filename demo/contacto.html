@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto · Chint · Demo</title>
+  <link rel="icon" href="data:,">
+  <style>
+    /* Solo para la demo local: en Webflow la fuente se carga en Project settings → Fonts. */
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Book.TTF") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Bold.TTF") format("truetype"); font-weight: 700; font-display: swap; }
+    body { margin: 0; }
+  </style>
+  <script type="module" src="/src/index.js"></script>
+</head>
+<body>
+  <!-- Demo de 09 Contacto (Figma 331:7150, captura del sitio actual 984:16605). Con npm run dev, /contacto sirve esta página.
+       Estados del envío (solo demo): sin parámetro falla porque src/config.js no tiene destino (TODO equipo);
+       ?envio=ok simula un envío correcto y ?envio=error, un error del servidor. ?tipo=<data-chint-type> abre esa pestaña. -->
+    <chint-navbar>
+      <a slot="links" href="/productos" data-chint-menu="products">Productos</a>
+      <a slot="links" href="/descargas">Descargas</a>
+      <a slot="links" href="#blog">Blog</a>
+      <a slot="links" href="/demo/nosotros.html">Nosotros</a>
+      <a slot="links" href="/contacto" aria-current="page">Contacto</a>
+      <a slot="cta" href="/contacto">Consultar con un asesor</a>
+      <span slot="legal">Representante exclusivo: Coresa Group</span>
+    </chint-navbar>
+  <main>
+    <!-- Webflow: este bloque va completo en un Code Embed de Contacto. Textos de Figma (propuesta 1628:6050; diseño: dirección D, 1639:5903).
+         Un <h2 slot="types"> por tipo de consulta y su <p slot="descriptions"> con el mismo data-chint-type, que es el
+         valor de ?tipo= en la URL, y data-chint-icon el ícono de su pestaña (nombre de Lucide). garantia y trabajo tienen sus propios campos (ticket o factura, CV).
+         El h1 queda oculto a la vista (sin título ni bajada visibles). TODO (equipo): foto propia del encabezado (hoy el skyline de 05 Descargas, extendido). -->
+    <chint-contact-page>
+      <img slot="hero-image" src="/demo/assets/contacto/hero.jpg" alt="" width="1920" height="1600">
+      <h1 slot="title">¿Dudas, consultas, sugerencias? ¡Escribinos!</h1>
+      <chint-breadcrumbs slot="breadcrumbs">
+        <a href="/">Inicio</a>
+        <span>Contacto</span>
+      </chint-breadcrumbs>
+      <h2 slot="types" data-chint-type="tecnicas" data-chint-icon="wrench">Consultas Técnicas</h2>
+      <p slot="descriptions" data-chint-type="tecnicas">Consultas sobre productos, instalación, compatibilidad o documentación técnica.</p>
+      <h2 slot="types" data-chint-type="comerciales" data-chint-icon="briefcase">Consultas Comerciales</h2>
+      <p slot="descriptions" data-chint-type="comerciales">Precios, disponibilidad, distribuidores y pedidos.</p>
+      <h2 slot="types" data-chint-type="garantia" data-chint-icon="shield-check">Proceso de Garantía</h2>
+      <p slot="descriptions" data-chint-type="garantia">Completá los datos de la compra y adjuntá el ticket o la factura del producto.</p>
+      <h2 slot="types" data-chint-type="trabajo" data-chint-icon="users">¡Trabajá con nosotros!</h2>
+      <p slot="descriptions" data-chint-type="trabajo">Completá tus datos, elegí el área que te interesa y adjuntá tu CV.</p>
+    </chint-contact-page>
+  </main>
+    <chint-footer>
+      <p slot="description">Representante oficial de CHINT en Argentina. Soluciones de protección y control eléctrico para la industria y la construcción.</p>
+      <a slot="phone" href="tel:08102222882">0810-222-2882</a>
+      <div slot="column">
+        <p>Productos</p>
+        <a href="/productos/riel-din">Riel DIN</a>
+        <a href="/productos/interruptor-caja-moldeada">Interruptor caja moldeada</a>
+        <a href="/productos/comando-motor">Comando motor</a>
+        <a href="/productos/medicion">Medición</a>
+        <a href="/productos">Ver todas las categorías</a>
+      </div>
+      <div slot="column">
+        <p>Información</p>
+        <a href="/descargas">Descargas</a>
+        <a href="/accesorios">Accesorios</a>
+        <a href="/blog">Blog</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+      <div slot="column">
+        <p>Redes</p>
+        <a href="#instagram" data-chint-icon="social-instagram">Instagram</a>
+        <a href="#youtube" data-chint-icon="social-youtube">YouTube</a>
+        <a href="#linkedin" data-chint-icon="social-linkedin">LinkedIn</a>
+        <a href="#facebook" data-chint-icon="social-facebook">Facebook</a>
+      </div>
+      <p slot="bottom">© 2026 CHINT Argentina. Todos los derechos reservados.</p>
+      <p slot="bottom">Representante exclusivo: Coresa Group</p>
+    </chint-footer>
+  <script type="module">
+    // Solo demo: destino simulado del formulario.
+    const envio = new URLSearchParams(location.search).get('envio');
+    const page = document.querySelector('chint-contact-page');
+    if (envio === 'ok') page.setAttribute('endpoint', 'data:application/json,{}');
+    if (envio === 'error') page.setAttribute('endpoint', '/demo/fixtures/contacto-no-existe');
+  </script>
+</body>
+</html>

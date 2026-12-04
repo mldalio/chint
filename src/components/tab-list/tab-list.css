@@ -26,3 +26,11 @@
   background: var(--chint-color-bg-page);
   box-shadow: inset 0 calc(var(--chint-border-default) * -1) 0 var(--chint-color-border-default);
 }
+
+/* Con <chint-tab-choice> (09 Contacto): sin línea inferior ni fondo; las pestañas se separan con space/gap/sm-md.
+   Cómo se reparten el ancho lo decide la página (::part(track)). */
+:host([data-chint-choice]) .track {
+  gap: var(--chint-space-gap-sm-md);
+  background: none;
+  box-shadow: none;
+}
