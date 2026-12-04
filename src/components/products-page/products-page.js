@@ -6,7 +6,7 @@
 // src/data/filtros-categorias.json) y en una familia, también los filtros técnicos.
 // navbar y footer no son parte de este componente: van en la página. La banda de videos y notas llega por slot.
 import { ChintElement } from '../../base/chint-element.js';
-import { getListing, applyFilters, SORTS } from '../../data/listado.js';
+import { getListing, applyFilters, cleanSelection, SORTS } from '../../data/listado.js';
 import { getProductDownloads } from '../../data/productos.js';
 import '../breadcrumbs/breadcrumbs.js';
 import '../button/button.js';
@@ -154,6 +154,7 @@ export class ChintProductsPage extends ChintElement {
       const values = q.getAll(paramOf(f.key)).filter(Boolean);
       if (values.length) this._selection[f.key] = values;
     }
+    this._selection = cleanSelection(this._listing, this._selection);
     const page = Math.max(1, parseInt(q.get('pagina'), 10) || 1);
     this._from = page;
     this._to = page;
@@ -261,8 +262,10 @@ export class ChintProductsPage extends ChintElement {
     this._sheetDetail = el('div', { class: 'sheet-detail', hidden: true });
     this._sheetRows = new Map();
     this._sheetPanes = new Map();
+    this._hierarchyRows = [];
     for (const h of L.hierarchy) {
       this._addSheetRow(h.key, h.title, h.value);
+      this._hierarchyRows.push(this._sheetRows.get(h.key).row);
       this._sheetPanes.set(h.key, el('div', { class: 'sheet-pane', role: 'list', 'aria-label': h.title },
         h.options.map((o) => el('chint-filter-option', { control: 'radio', role: 'listitem', href: o.href, selected: o.selected || null, 'show-count': true }, o.label, el('span', { slot: 'count' }, fmt.format(o.count))))));
     }
@@ -302,7 +305,6 @@ export class ChintProductsPage extends ChintElement {
     const valueEl = el('span', { slot: 'value' }, value ?? '');
     const row = el('chint-filter-menu-row', { 'show-value': value ? true : null, 'data-key': key }, label, valueEl);
     row.addEventListener('click', () => this._showSheetDetail(key, label));
-    this._sheetList.append(row);
     this._sheetRows.set(key, { row, valueEl });
   }
 
@@ -336,35 +338,53 @@ export class ChintProductsPage extends ChintElement {
 
   // ---------- Filtros ----------
 
-  /** Arma los grupos de filtros una vez por listado, en la columna y en el drawer; después solo se actualizan. */
+  /**
+   * Arma los grupos de filtros que corresponden a la selección: en una familia «Categoría», recién después de elegir el
+   * tipo y solo los que aplican a ese tipo. Un grupo que no cambia conserva su elemento (y el foco, y si está abierto);
+   * solo se agregan, se quitan o se reordenan los que cambian.
+   */
   _renderFilters() {
     const { groups } = applyFilters(this._listing, this._selection);
-    this._options = [];
-    const build = (target, inDrawer) => {
-      target.replaceChildren(...groups.map((g, i) => {
-        // TODO (diseño): con más de 8 opciones, Figma pide 8 visibles + «Ver más (n)»; no hay componente para «Ver más».
-        // Hoy se muestran todas.
-        const group = el('chint-filter-group', { type: 'box', open: i < OPEN_FILTERS },
-          el('span', { slot: 'title' }, g.label),
-          g.options.map((o) => {
-            const opt = el('chint-filter-option', { slot: 'options', name: `${inDrawer ? 'drawer' : 'aside'}-${g.key}`, value: o.value, 'show-count': true }, o.value, el('span', { slot: 'count' }, ''));
-            opt.addEventListener('change', () => this._toggle(g.key, o.value, opt.checked));
-            this._options.push({ key: g.key, value: o.value, el: opt });
-            return opt;
-          }));
-        return group;
-      }));
+    this._signature = groups.map((g) => `${g.key}:${g.options.map((o) => o.value).join('|')}`).join('||');
+    this._groupCache ??= new Map();
+    const shown = groups.map((g, i) => {
+      const id = `${g.key}:${g.options.map((o) => o.value).join('|')}`;
+      let entry = this._groupCache.get(id);
+      if (!entry) {
+        const options = [];
+        const make = (prefix, slot) => g.options.map((o) => {
+          // TODO (diseño): con más de 8 opciones, Figma pide 8 visibles + «Ver más (n)»; no hay componente para «Ver más».
+          // Hoy se muestran todas.
+          const opt = el('chint-filter-option', { slot, name: `${prefix}-${g.key}`, value: o.value, 'show-count': true }, o.value, el('span', { slot: 'count' }, ''));
+          opt.addEventListener('change', () => this._toggle(g.key, o.value, opt.checked));
+          options.push({ key: g.key, value: o.value, el: opt });
+          return opt;
+        });
+        const aside = el('chint-filter-group', { type: 'box', open: i < OPEN_FILTERS }, el('span', { slot: 'title' }, g.label), make('aside', 'options'));
+        // Panel de Tablet y Mobile: una fila por filtro en la Lista y sus opciones (checkbox) en el Detalle.
+        const pane = el('div', { class: 'sheet-pane', role: 'group', 'aria-label': g.label }, make('drawer', null));
+        const valueEl = el('span', { slot: 'value' }, '');
+        const row = el('chint-filter-menu-row', { 'data-key': g.key }, g.label, valueEl);
+        row.addEventListener('click', () => this._showSheetDetail(g.key, g.label));
+        entry = { aside, pane, row, valueEl, options };
+        this._groupCache.set(id, entry);
+      }
+      return { g, entry };
+    });
+    // Solo se tocan los nodos que cambian de lugar, para no sacarle el foco al filtro que se acaba de usar.
+    const place = (parent, nodes) => {
+      nodes.forEach((n, i) => { if (parent.children[i] !== n) parent.insertBefore(n, parent.children[i] ?? null); });
+      while (parent.children.length > nodes.length) parent.lastElementChild.remove();
     };
-    build(this._asideFilters, false);
-    // Panel de Tablet y Mobile: una fila por filtro en la Lista y sus opciones (checkbox) en el Detalle.
-    for (const g of groups) {
-      if (!this._sheetRows.has(g.key)) this._addSheetRow(g.key, g.label, null);
-      this._sheetPanes.set(g.key, el('div', { class: 'sheet-pane', role: 'group', 'aria-label': g.label }, g.options.map((o) => {
-        const opt = el('chint-filter-option', { name: `drawer-${g.key}`, value: o.value, 'show-count': true }, o.value, el('span', { slot: 'count' }, ''));
-        opt.addEventListener('change', () => this._toggle(g.key, o.value, opt.checked));
-        this._options.push({ key: g.key, value: o.value, el: opt });
-        return opt;
-      })));
+    place(this._asideFilters, shown.map(({ entry }) => entry.aside));
+    place(this._sheetList, [...this._hierarchyRows, ...shown.map(({ entry }) => entry.row)]);
+    this._options = shown.flatMap(({ entry }) => entry.options);
+    // Lo que ya no se muestra sale de los mapas del panel; lo mostrado entra (la fila y el detalle por clave).
+    for (const key of [...this._sheetRows.keys()]) if (!this._hierarchyRows.some((r) => r.dataset.key === key)) this._sheetRows.delete(key);
+    for (const key of [...this._sheetPanes.keys()]) if (!this._hierarchyRows.some((r) => r.dataset.key === key)) this._sheetPanes.delete(key);
+    for (const { g, entry } of shown) {
+      this._sheetRows.set(g.key, { row: entry.row, valueEl: entry.valueEl });
+      this._sheetPanes.set(g.key, entry.pane);
     }
     this._syncFilters();
   }
@@ -380,7 +400,7 @@ export class ChintProductsPage extends ChintElement {
   }
 
   _setSelection(selection) {
-    this._selection = selection;
+    this._selection = cleanSelection(this._listing, selection);
     this._from = this._to = 1;
     this._writeState();
     this._syncFilters();
@@ -390,6 +410,11 @@ export class ChintProductsPage extends ChintElement {
   /** Conteos, deshabilitadas (sin resultados), tildadas, chips y opciones de orden. */
   _syncFilters() {
     const { groups, applied, products } = applyFilters(this._listing, this._selection, this._opts());
+    // Cambió el tipo (o la subfamilia que se ofrece): otros grupos de filtros.
+    if (groups.map((g) => `${g.key}:${g.options.map((o) => o.value).join('|')}`).join('||') !== this._signature) {
+      this._renderFilters();
+      return;
+    }
     const byKey = new Map(groups.map((g) => [g.key, new Map(g.options.map((o) => [o.value, o]))]));
     for (const { key, value, el: opt } of this._options ?? []) {
       const o = byKey.get(key)?.get(value);

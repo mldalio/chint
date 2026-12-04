@@ -48,7 +48,8 @@ La search key está escrita en el código a propósito. Solo permite `documents:
 - **`tipo_subfamilia`** (igual en todos los SKU de una familia):
   - `Categoría`: primero el filtro «Tipo de producto» (`agrupar_como` si existe, si no `sub_familia`) y después los filtros de atributos que aparecen en alguno de los tipos.
   - `Filtros` o vacío: solo filtros de atributos; las subfamilias no se muestran.
-  - `TODO` (componente): la regla pide que en `Categoría` los filtros aparezcan recién después de elegir el tipo. `products-page` arma los grupos de filtros una vez por listado, así que hoy se muestran desde el principio. Hace falta que el componente rearme los grupos cuando cambia el tipo.
+  - Los filtros aparecen recién después de elegir el tipo y son los de ese tipo (la regla de ≥ 2 valores y ≥ 50 % se calcula sobre los productos del tipo). `products-page` rearma los grupos cuando cambia el tipo (`filterKeys`, `cleanSelection` en `listado.js`).
+  - **Subfamilia como filtro** (`sub_familia`, «Subfamilia»): en `Categoría` (dentro del tipo) y en `Filtros`, cuando distingue productos que ningún atributo distingue (`subfamilyIsFilter`). Es el caso del tamaño de los fusibles o el calibre de las termomagnéticas, que no son columna de SAP.
 - **Chips de las cards:** valores de los filtros de su familia, hasta 4.
 - **Variantes** (PROVISORIO): SKU de la misma familia y el mismo tipo de producto. Los ejes son los filtros de la familia que cambian dentro del grupo. `TODO`: cuando `serie` esté cargado, el grupo es la serie (el código ya lo usa si viene).
 - **Ficha técnica:** `especificaciones` (`{ campo, nombre, valor }`). La etiqueta es `nombre`. El grupo sale de `grupos-especificaciones.js`, y un campo que no está ahí va al final de «Generales». Alto, ancho, largo y peso se muestran juntos en «Dimensiones» y «Peso».

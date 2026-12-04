@@ -475,6 +475,13 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **Descargas:** card/download Media=Icon (Figma muestra imágenes placeholder); «Ir a accesorios» lleva a Descargas (no hay página de accesorios).
 - **Newsletter:** se construye con destino `TODO` (pedido del equipo): email, validación y honeypot; envía a `config.newsletterEndpoint` (`src/config.js`, vacío) y, sin destino, muestra el aviso de error.
 
+## 2026-12-04 · Filtros por tipo y subfamilia (04 Productos, familia)
+
+- **Problema:** con `agrupar_como` cargado (13 familias), el tipo de producto agrupa subfamilias y se pierde lo que la base trae solo en la subfamilia y que no es columna de SAP: el tamaño del fusible (Tamaño NH 00 · 1 · 2 · 3 · 4, 10 x 38, 14 x 51) o el calibre de los accesorios de termomagnéticas (63A · 63A VCC · 125A). Además, los filtros de atributos se calculaban para toda la familia: en «Relé de disparo remoto» aparecía «Polos» con 3P y 4P en 0.
+- **Filtro «Subfamilia»** (`sub_familia`): se muestra cuando distingue al menos 2 grupos y **ningún atributo (ni dos juntos) lo explica** (`subfamilyIsFilter`, `src/data/catalogo.js`). «Tripolar» y «Tetrapolar» no se muestran porque ya los da «Polos»; «2P» + «Curva C» ya dan «Bipolar Curva C». Vale en familias «Categoría» (dentro del tipo elegido) y «Filtros». Nombre visible provisorio: «Subfamilia». `TODO` (equipo): «Subfamilia» u otro (por ejemplo «Tamaño» o «Calibre», que cambian según el tipo y no están en la base).
+- **Filtros según el tipo elegido** (pendiente de la lista de Typesense, 2026-12-03): en una familia «Categoría» con varios tipos, al principio solo se muestra «Tipo de producto»; al elegirlo aparecen los filtros de ese tipo (≥ 2 valores y cargados en ≥ 50 % **de los productos del tipo**) y sus opciones son las del tipo. Al cambiar o quitar el tipo, lo elegido que ya no aplica se descarta (`cleanSelection`). `<chint-products-page>` rearma los grupos al cambiar sin sacar el foco a los que no cambian.
+- Sin cambios: Productos y categoría siguen con la regla de siempre (decisión del equipo pendiente: filtros en esos niveles).
+
 ## 2026-12-03 · Conexión a Typesense
 
 - `src/data/` lee la colección `chint_productos` de Typesense (1227 SKU, un documento por SKU, `id` = SKU) con la search key de solo búsqueda, escrita en `src/data/typesense.config.js` a propósito (pública por diseño, limitada a la colección). Ese archivo es el único con la conexión y permite volver al JSON de la demo (`source: 'fixture'`). Los componentes no cambian.

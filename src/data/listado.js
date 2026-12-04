@@ -11,7 +11,7 @@
 // visibleFilters). En una familia, tipo_subfamilia decide la navegación:
 //   «Categoría»        → «Tipo de producto» (agrupar_como o sub_familia) y los filtros de sus tipos.
 //   «Filtros» o vacío  → solo filtros de atributos; las subfamilias no se muestran.
-import { loadCatalog, getLabels, visibleFilters } from './catalogo.js';
+import { loadCatalog, getLabels, visibleFilters, subfamilyIsFilter, ATTRIBUTE_FILTERS } from './catalogo.js';
 import { familyName, macroName } from './productos.js';
 import { familyHref } from './familias.js';
 import { skuToSlug } from './slug.js';
@@ -19,6 +19,12 @@ import names from './nombres-familias.json';
 
 /** Clave del filtro «Tipo de producto» (subfamilias «Categoría» de una familia). */
 export const TYPE_FILTER = 'subfamily';
+/**
+ * Clave del filtro «Subfamilia»: la subfamilia de la base cuando distingue productos que ningún atributo distingue
+ * (el tamaño de un fusible, el calibre de un accesorio). TODO (equipo): nombre visible; hoy «Subfamilia».
+ */
+export const SUBFAMILY_FILTER = 'sub_familia';
+const SUBFAMILY_LABEL = 'Subfamilia';
 
 const collator = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
 
@@ -129,16 +135,70 @@ export async function getListing({ category = null, family = null } = {}) {
     // TODO (componente): la regla pide que en «Categoría» los filtros aparezcan después de elegir el tipo. La lista
     // de filtros es fija por listado (products-page arma los grupos una vez), así que se muestran desde el principio
     // los que aparecen en alguno de los tipos; las opciones sin productos para el tipo elegido quedan deshabilitadas.
+    // Son los filtros posibles de la familia; cuáles se muestran depende de lo elegido (filterKeys).
     filters: [
       ...(info.types ? [{ key: TYPE_FILTER, label: 'Tipo de producto' }] : []),
-      ...info.filters.map((key) => ({ key, label: labels[key] ?? key })),
+      { key: SUBFAMILY_FILTER, label: SUBFAMILY_LABEL },
+      ...ATTRIBUTE_FILTERS.map((key) => ({ key, label: labels[key] ?? key })),
     ],
+    scope: { navigation: info.navigation, types: info.types },
     hierarchy: [categoryLevel(macroCode), familyLevel(macroCode, inMacro, famCode)],
     products: inFamily.map(item),
   };
 }
 
-const valueOf = (p, key) => (key === TYPE_FILTER ? p.type : p.attrs?.[key]) ?? null;
+const valueOf = (p, key) => (key === TYPE_FILTER ? p.type : key === SUBFAMILY_FILTER ? p.subfamily : p.attrs?.[key]) ?? null;
+
+/**
+ * Productos a los que se aplican los filtros de atributos y de subfamilia. En una familia «Categoría» con varios
+ * tipos son los del tipo elegido (con uno, los de esos tipos); en el resto, todos los del listado.
+ * @returns {null | object[]} null si todavía no hay tipo elegido (solo se muestra «Tipo de producto»)
+ */
+function scopeProducts(listing, selection) {
+  if (!listing.scope?.types || listing.scope.navigation !== 'category') return listing.products;
+  const types = selection[TYPE_FILTER] ?? [];
+  return types.length ? listing.products.filter((p) => types.includes(p.type)) : null;
+}
+
+/**
+ * Claves de los filtros que se muestran con la selección actual.
+ *   Productos y categoría: los de listing.filters, fijos.
+ *   Familia «Filtros»: los de atributos de la familia (≥ 2 valores, cargados en ≥ 50 %) y, si la subfamilia distingue
+ *     algo que ningún atributo distingue, «Subfamilia».
+ *   Familia «Categoría»: primero solo «Tipo de producto»; al elegirlo, lo mismo que arriba pero para los productos de
+ *     ese tipo (así «Polos» no aparece en un relé que no se distingue por polos).
+ * @returns {string[]}
+ */
+export function filterKeys(listing, selection = {}) {
+  if (!listing.scope) return listing.filters.map((f) => f.key);
+  const pool = scopeProducts(listing, selection);
+  const typeKey = listing.scope.types ? [TYPE_FILTER] : [];
+  if (!pool) return typeKey;
+  const attrs = visibleFilters(pool);
+  return [...typeKey, ...(subfamilyIsFilter(pool, attrs) ? [SUBFAMILY_FILTER] : []), ...attrs];
+}
+
+/** Valores de un filtro que se ofrecen con la selección actual: los de su alcance (el tipo, para los demás filtros). */
+function optionValues(listing, selection, key) {
+  const pool = key === TYPE_FILTER ? listing.products : (scopeProducts(listing, selection) ?? []);
+  return new Set(pool.map((p) => valueOf(p, key)).filter(Boolean));
+}
+
+/**
+ * Quita de la selección lo que ya no se muestra: filtros que desaparecieron (se cambió el tipo) y valores que el
+ * alcance actual no tiene. Devuelve la misma selección si no hay nada que quitar.
+ */
+export function cleanSelection(listing, selection = {}) {
+  const visible = new Set(filterKeys(listing, selection));
+  let changed = false;
+  const next = {};
+  for (const [key, values] of Object.entries(selection)) {
+    const valid = visible.has(key) ? values.filter((v) => optionValues(listing, selection, key).has(v)) : [];
+    if (valid.length !== values.length) changed = true;
+    if (valid.length) next[key] = valid;
+  }
+  return changed ? next : selection;
+}
 
 /** Opciones de «Ordenar por» (Figma, results/toolbar). «Más relevantes» solo con texto buscado. */
 export const SORTS = [
@@ -175,12 +235,15 @@ const relevance = (p, q) => {
  * @param {{ filters: Array<{ key, label }>, products: Array<object> }} listing
  * @param {Record<string, string[]>} selection valores elegidos por clave de filtro
  * @param {{ query?: string, sort?: string }} [options] texto buscado dentro del nivel y orden (SORTS)
- * @returns {{ products: Array<object>, groups: Array<{ key, label, options: Array<{ value, count, selected }> }>, applied: Array<{ key, value }> }}
+ * @returns {{ products: Array<object>, groups: Array<{ key, label, options: Array<{ value, count, selected }> }>, applied: Array<{ key, value }>, selection: object }}
+ *   groups son solo los filtros que se muestran con esa selección (filterKeys); selection es la selección sin lo que ya no aplica.
  */
 export function applyFilters(listing, selection = {}, { query = '', sort = 'recomendados' } = {}) {
+  selection = cleanSelection(listing, selection);
   const terms = words(query);
   const base = terms.length ? listing.products.filter((p) => matchesQuery(p, terms)) : listing.products;
-  const active = listing.filters.filter((f) => selection[f.key]?.length);
+  const shown = filterKeys(listing, selection).map((key) => listing.filters.find((f) => f.key === key)).filter(Boolean);
+  const active = shown.filter((f) => selection[f.key]?.length);
   const match = (p, except) => active.every((f) => f.key === except || selection[f.key].includes(valueOf(p, f.key)));
   let products = base.filter((p) => match(p));
   if (sort === 'codigo-asc' || sort === 'codigo-desc') {
@@ -189,9 +252,9 @@ export function applyFilters(listing, selection = {}, { query = '', sort = 'reco
     products = products.map((p, i) => [p, relevance(p, query), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([p]) => p);
   }
 
-  const groups = listing.filters.map((f) => {
-    // Las opciones son las del nivel (no desaparecen al buscar); los conteos, los de lo buscado.
-    const values = new Set(listing.products.map((p) => valueOf(p, f.key)).filter(Boolean));
+  const groups = shown.map((f) => {
+    // Las opciones son las del alcance (no desaparecen al buscar); los conteos, los de lo buscado.
+    const values = optionValues(listing, selection, f.key);
     const pool = base.filter((p) => match(p, f.key));
     const options = [...values].sort(collator.compare).map((value) => ({
       value,
@@ -201,6 +264,6 @@ export function applyFilters(listing, selection = {}, { query = '', sort = 'reco
     return { key: f.key, label: f.label, options };
   });
 
-  const applied = listing.filters.flatMap((f) => (selection[f.key] ?? []).map((value) => ({ key: f.key, value })));
-  return { products, groups, applied };
+  const applied = shown.flatMap((f) => (selection[f.key] ?? []).map((value) => ({ key: f.key, value })));
+  return { products, groups, applied, selection };
 }
