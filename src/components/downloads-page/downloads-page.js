@@ -9,6 +9,7 @@
 //   sin resultados: aviso con búsqueda sugerida + «O explorá por familia»
 // cta/contact (slot cta) va en los tres. navbar y footer no son parte de este componente: van en la página.
 import { ChintElement } from '../../base/chint-element.js';
+import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
 import { getDownloadFamilies, searchDownloads, DOWNLOAD_SORTS } from '../../data/descargas.js';
 import { getProductDownloads } from '../../data/productos.js';
 import '../button/button.js';
@@ -88,7 +89,7 @@ const img = (attrs) => {
 };
 
 export class ChintDownloadsPage extends ChintElement {
-  static styles = css;
+  static styles = `${pageCss}\n${css}`;
   static observedAttributes = ['href-template', 'contact-href', 'results-href'];
 
   render() {
@@ -201,7 +202,11 @@ export class ChintDownloadsPage extends ChintElement {
     this._modal = el('chint-modal-product-downloads', { 'show-image': true });
     this._list.addEventListener('chint:downloads', (e) => this._openDownloads(e.target.closest('[data-slug]')?.dataset.slug));
 
-    this.shadowRoot.append(hero, crumbs, this._status, this._empty, this._results, this._families, this._faq, cta, this._modal);
+    // Esqueleto con el layout de los resultados: filtro Familia, barra de resultados y grilla.
+    this._skeleton = skeleton('section', 'results', inner('results-body',
+      el('div', { class: 'aside' }, sk.filters(1, { nav: false })),
+      el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar({ search: false })), sk.cards(6))));
+        this.shadowRoot.append(hero, crumbs, this._status, this._skeleton, this._empty, this._results, this._families, this._faq, cta, this._modal);
     this._readState();
     this._search.value = this._query;
     this._layoutSearch();
@@ -300,6 +305,13 @@ export class ChintDownloadsPage extends ChintElement {
       return;
     }
     this.setAttribute('aria-busy', 'true');
+    if (this._results.hidden) {
+      this._families.hidden = true;
+      this._empty.hidden = true;
+      this._status.textContent = T.loading;
+      this._status.hidden = false;
+      setLoading(this._skeleton, this._status, true);
+    }
     let data;
     try {
       data = await searchDownloads({ query: this._query, family: this._family, sort: this._currentSort() });
@@ -307,12 +319,14 @@ export class ChintDownloadsPage extends ChintElement {
       if (ticket !== this._ticket) return;
       console.error('[chint] downloads-page:', err);
       this.removeAttribute('aria-busy');
+    setLoading(this._skeleton, this._status, false);
       this._status.textContent = T.error;
       this._show('error');
       return;
     }
     if (ticket !== this._ticket) return;
     this.removeAttribute('aria-busy');
+    setLoading(this._skeleton, this._status, false);
     this._data = data;
     // Sin resultados con texto buscado: aviso. Con una familia sin productos (sin texto), la grilla dice que está vacía.
     if (!data.products.length && this._query.trim()) {

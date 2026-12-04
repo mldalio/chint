@@ -5,6 +5,7 @@
 // (card/product, desde los slugs de `featured`), las categorías (card/category, desde src/data/familias.js) y el
 // formulario del newsletter.
 import { ChintElement } from '../../base/chint-element.js';
+import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
 import { getMenuFamilies } from '../../data/familias.js';
 import { getProductCards } from '../../data/productos.js';
 import { config } from '../../config.js';
@@ -47,7 +48,7 @@ const slot = (name) => el('slot', { name });
 const img = (attrs) => el('img', attrs);
 
 export class ChintHomePage extends ChintElement {
-  static styles = css;
+  static styles = `${pageCss}\n${css}`;
   static observedAttributes = ['featured', 'featured-href', 'href-template'];
 
   render() {
@@ -87,7 +88,8 @@ export class ChintHomePage extends ChintElement {
     // ── Categorías: section/heading + card/category por categoría (datos).
     this._status = el('p', { class: 'status role-body', role: 'status' });
     this._categories = el('div', { class: 'grid categories' });
-    const categories = el('section', { class: 'band' }, inner('stack', slot('categories-heading'), this._status, this._categories));
+    this._skeleton = skeleton('div', '', sk.cards(4, { actions: false }));
+    const categories = el('section', { class: 'band' }, inner('stack', slot('categories-heading'), this._status, this._skeleton, this._categories));
 
     // ── Sobre CHINT: banner con imagen, velo y texto (eyebrow, h2, bajada, botón).
     const about = optional(el('section', { class: 'about' }, inner('',
@@ -206,6 +208,7 @@ export class ChintHomePage extends ChintElement {
     this._status.hidden = false;
     this._status.textContent = T.loading;
     this._categories.replaceChildren();
+    setLoading(this._skeleton, this._status, true);
     try {
       const macros = await getMenuFamilies();
       this._categories.replaceChildren(...macros.map((m) => el('chint-card-category', { href: m.href },
@@ -213,8 +216,10 @@ export class ChintHomePage extends ChintElement {
         m.name)));
       this._status.hidden = true;
       this._status.textContent = '';
+      setLoading(this._skeleton, this._status, false);
     } catch (err) {
       console.error('[chint] home-page:', err);
+      setLoading(this._skeleton, this._status, false);
       this._status.textContent = T.error;
     }
   }

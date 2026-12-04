@@ -1,8 +1,11 @@
 // <chint-tab-list> · Figma: tab/list (1178:15242). Ver README.md.
-// Barra de pestañas (rol tablist). Slot «tabs» con <chint-tab>. Maneja la selección (clic, Enter, Espacio),
+// Barra de pestañas (rol tablist). Slot «tabs» con <chint-tab> o <chint-tab-choice>. Maneja la selección (clic, Enter, Espacio),
 // el foco itinerante y las flechas, Inicio y Fin (activación automática). Emite change.
 import { ChintElement } from '../../base/chint-element.js';
 import css from './tab-list.css?inline';
+
+// Pestañas que maneja: tab (texto con línea inferior) y tab/choice (botón con ícono).
+const TAB = 'chint-tab, chint-tab-choice';
 
 export class ChintTabList extends ChintElement {
   static styles = css;
@@ -11,7 +14,7 @@ export class ChintTabList extends ChintElement {
     super();
     this.attachInternals().role = 'tablist';
     this.addEventListener('click', (e) => {
-      const tab = e.target.closest?.('chint-tab');
+      const tab = e.target.closest?.(TAB);
       if (tab && this.tabs.includes(tab)) this.select(tab);
     });
     this.addEventListener('keydown', (e) => this._onKeydown(e));
@@ -25,13 +28,17 @@ export class ChintTabList extends ChintElement {
     track.setAttribute('part', 'track');
     const slot = document.createElement('slot');
     slot.name = 'tabs';
-    slot.addEventListener('slotchange', () => this.syncTabIndex());
+    slot.addEventListener('slotchange', () => {
+      // Con tab/choice no hay línea inferior y las pestañas se separan como botones.
+      this.toggleAttribute('data-chint-choice', this.tabs.some((t) => t.localName === 'chint-tab-choice'));
+      this.syncTabIndex();
+    });
     track.append(slot);
     scroller.append(track);
     this.shadowRoot.append(scroller);
   }
 
-  get tabs() { return [...this.querySelectorAll(':scope > chint-tab')]; }
+  get tabs() { return [...this.querySelectorAll(':scope > :is(chint-tab, chint-tab-choice)')]; }
   get selected() { return this.tabs.find((t) => t.active) ?? null; }
   get selectedIndex() { return this.tabs.indexOf(this.selected); }
 
@@ -52,7 +59,7 @@ export class ChintTabList extends ChintElement {
   }
 
   _onKeydown(e) {
-    const tab = e.target.closest?.('chint-tab');
+    const tab = e.target.closest?.(TAB);
     if (!tab) return;
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.select(tab); return; }
     const enabled = this.tabs.filter((t) => !t.hasAttribute('disabled'));

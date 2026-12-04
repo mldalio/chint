@@ -9,9 +9,10 @@
 import {
   Search, Menu, X, ChevronLeft, ChevronRight, ChevronUp, ChevronDown,
   ArrowLeft, ArrowRight, ArrowUp, ArrowDown, ArrowUpRight,
-  Download, Funnel, FunnelX, Plus, Minus, Copy, Check, Share2, ZoomIn, TriangleAlert, FileText, LayoutGrid, List,
+  Download, Upload, Funnel, FunnelX, Plus, Minus, Copy, Check, Share2, ZoomIn, TriangleAlert, FileText, LayoutGrid, List,
   BookOpen, Book, BadgeCheck, DraftingCompass,
-  Phone, Mail, MapPin, Info,
+  Phone, Mail, MapPin, Info, Eye, MessageCircle,
+  Wrench, Briefcase, ShieldCheck, Users,
 } from 'lucide';
 
 const ICONS = {
@@ -30,6 +31,7 @@ const ICONS = {
   'arrow-up-right': ArrowUpRight, // icon/external-link
   // Actions
   download: Download,
+  upload: Upload, // icon/upload (field/file)
   funnel: Funnel, // icon/filters
   'funnel-x': FunnelX, // icon/clear-filters
   plus: Plus,
@@ -47,12 +49,19 @@ const ICONS = {
   'drafting-compass': DraftingCompass, // icon/cad
   'layout-grid': LayoutGrid, // icon/view-grid
   list: List, // icon/view-list
+  eye: Eye, // icon/preview: tipo «Videos» del filtro del blog
+  'message-circle': MessageCircle, // icon/chat: compartir por WhatsApp (artículo del blog)
   // Contact
   phone: Phone,
   mail: Mail,
   'map-pin': MapPin, // icon/location
   // Other
   info: Info, // icon/info (State=Default)
+  // Tipos de consulta de 09 Contacto (tab/choice)
+  wrench: Wrench, // icon/wrench: Consultas técnicas
+  briefcase: Briefcase, // icon/briefcase: Consultas comerciales
+  'shield-check': ShieldCheck, // icon/shield-check: Proceso de garantía
+  users: Users, // icon/users: Trabajá con nosotros
 };
 
 // Íconos propios (no existen en Lucide): se dibujan con relleno en currentColor, exportados de Figma.

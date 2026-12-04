@@ -1,0 +1,127 @@
+/* <chint-blog-page> · Figma: 08 Blog, «Blog - Viewports» (1234:32179). Solo tokens semánticos.
+   Contenido con layout/gutter y layout/max-width (como 07 Nosotros); «Explorar por familia» a sangre en color/bg/subtle. */
+:host { display: block; min-inline-size: 0; background: var(--chint-color-bg-page); }
+[hidden] { display: none !important; }
+
+.inner {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--chint-layout-max-width) + 2 * var(--chint-layout-gutter));
+  margin-inline: auto;
+  padding-inline: var(--chint-layout-gutter);
+}
+
+/* Migas: frame de 56 con la miga de 24 (16 arriba y abajo). */
+.crumbs { padding-block: var(--chint-space-padding-md); }
+
+/* ── Cuerpo: columna de filtros + columna principal ──
+   Figma: columna de 272 y gap 48. TODO (token): ancho de 272 sin token; se usa size/menu-column (280), como 04 Productos. */
+.body {
+  display: grid;
+  grid-template-columns: var(--chint-size-menu-column) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--chint-space-gap-2xl);
+  padding-block: var(--chint-space-padding-lg) var(--chint-space-section-padding-bottom);
+}
+
+.aside { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); min-inline-size: 0; }
+.toolbar { display: flex; align-items: center; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
+.toolbar chint-search-bar { flex: 1 1 0; min-inline-size: 0; }
+.filters-button { display: none; flex: none; }
+/* Grupos Type=Divider: Tipo de contenido (con divisor) y Familia de producto, gap space/gap/lg. */
+.groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); }
+
+/* Columna principal. Figma: títulos → destacados 40, destacados → grilla 56, grilla → «Ver más» 64.
+   TODO (token): 56 sin semántico; se usa space/gap/3xl (64 en Desktop, 48 en Mobile). */
+.main { display: flex; flex-direction: column; min-inline-size: 0; }
+
+/* Títulos: h1 role/heading-2 (como los demás listados) y bajada role/body en color/text/secondary, gap space/gap/md.
+   TODO (token): ancho de la bajada 560 sin token; se usa layout/measure-wide (520). */
+.titles { display: flex; flex-direction: column; gap: var(--chint-space-gap-md); }
+::slotted([slot="title"]) {
+  margin: 0;
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-heading-2-size);
+  line-height: var(--chint-type-heading-2-leading);
+  letter-spacing: var(--chint-type-heading-2-tracking);
+  font-weight: var(--chint-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+::slotted([slot="lead"]) {
+  margin: 0;
+  max-inline-size: var(--chint-layout-measure-wide);
+  color: var(--chint-color-text-secondary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-font-weight-regular);
+  overflow-wrap: anywhere;
+}
+
+/* Destacados (Size=Featured, 2 por fila) y grilla (3 por fila), gap space/gap/xl. Cards del mismo alto por fila. */
+.featured,
+.grid {
+  display: grid;
+  gap: var(--chint-space-gap-xl);
+  align-items: stretch;
+}
+.featured { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-start: var(--chint-space-gap-xl-2xl); }
+.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block-start: var(--chint-space-gap-3xl); }
+.grid:focus { outline: none; }
+.featured ::slotted(*),
+.grid ::slotted(*) { min-inline-size: 0; }
+/* Sin destacados (con filtros), la grilla va pegada a los títulos con el mismo aire. */
+.featured[hidden] + .grid { margin-block-start: var(--chint-space-gap-xl-2xl); }
+
+.status { margin: var(--chint-space-gap-xl-2xl) 0 0; color: var(--chint-color-text-tertiary); }
+
+/* «Ver más»: button Secondary md, centrado debajo de la grilla. */
+.paging { display: flex; justify-content: center; margin-block-start: var(--chint-space-gap-3xl); }
+.paging:has(> .more[hidden]) { display: none; }
+
+/* ── Explorar por familia ──
+   Banda color/bg/subtle. Figma: padding 120 arriba y abajo, encabezado → cards 48, cards 3 por fila con gap 16.
+   TODO (token): 120 sin token (se usa space/section/lg, 128) y gap 6 del encabezado (se usa space/gap/sm). */
+.families { background: var(--chint-color-bg-subtle); }
+.families-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-2xl);
+  padding-block: var(--chint-space-section-lg);
+}
+.families-heading { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); }
+/* Título: <chint-section-heading> (acento y role/heading-2, como Home y Nosotros); bajada role/label-lg en color/text/tertiary. */
+::slotted([slot="families-lead"]) {
+  margin: 0;
+  color: var(--chint-color-text-tertiary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-label-lg-size);
+  line-height: var(--chint-type-label-lg-leading);
+  font-weight: var(--chint-font-weight-regular);
+  overflow-wrap: anywhere;
+}
+.families-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--chint-space-gap-md);
+}
+
+/* ---------- Tablet y Mobile (< 1024): buscador + Filtros arriba (filter/drawer), cards en 2 columnas ---------- */
+@media (max-width: 1023px) {
+  .body { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-xl-2xl); }
+  .groups { display: none; }
+  .filters-button { display: block; }
+  .grid,
+  .families-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Mobile (≤ 767): una columna ---------- */
+@media (max-width: 767px) {
+  .featured,
+  .grid,
+  .families-grid { grid-template-columns: minmax(0, 1fr); }
+  .featured,
+  .grid { gap: var(--chint-space-gap-lg); }
+  .families-inner { padding-block: var(--chint-space-section-sm); }
+}

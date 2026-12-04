@@ -11,6 +11,7 @@
 // El <h1> llega de la página (slot title) y el componente le pone el texto del estado (nunca crea su encabezado).
 // navbar y footer no son parte de este componente: van en la página.
 import { ChintElement } from '../../base/chint-element.js';
+import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
 import { searchResults, RESULT_SORTS } from '../../data/buscar.js';
 import { getMenuFamilies } from '../../data/familias.js';
 import { getProductDownloads } from '../../data/productos.js';
@@ -96,7 +97,7 @@ const img = (attrs) => {
 };
 
 export class ChintSearchPage extends ChintElement {
-  static styles = css;
+  static styles = `${pageCss}\n${css}`;
   static observedAttributes = ['href-template'];
 
   render() {
@@ -208,7 +209,13 @@ export class ChintSearchPage extends ChintElement {
     this._modal = el('chint-modal-product-downloads', { 'show-image': true });
     this._list.addEventListener('chint:downloads', (e) => this._openDownloads(e.target.closest('[data-slug]')?.dataset.slug));
 
-    this.shadowRoot.append(header, this._status, this._results, this._articles, this._familiesSection, cta, this._modal);
+    // Esqueleto con el layout de los resultados: pestañas, filtro Familia, barra de resultados y grilla.
+    this._skeleton = skeleton('section', 'results',
+      el('div', { class: 'tabs' }, inner('', sk.tabs(2))),
+      el('div', { class: 'panel' }, inner('results-body',
+        el('div', { class: 'aside' }, sk.filters(1, { nav: false })),
+        el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar({ search: false })), sk.cards(6)))));
+        this.shadowRoot.append(header, this._status, this._skeleton, this._results, this._articles, this._familiesSection, cta, this._modal);
     this._readState();
     this._search.value = this._query;
     this._layoutSearch();
@@ -311,6 +318,12 @@ export class ChintSearchPage extends ChintElement {
       return;
     }
     this.setAttribute('aria-busy', 'true');
+    if (this._results.hidden) {
+      this._familiesSection.hidden = true;
+      this._status.textContent = T.loading;
+      this._status.hidden = false;
+      setLoading(this._skeleton, this._status, true);
+    }
     let data;
     try {
       data = await searchResults({ query: q, families: this._families, sort: this._sort });
@@ -318,12 +331,14 @@ export class ChintSearchPage extends ChintElement {
       if (ticket !== this._ticket) return;
       console.error('[chint] search-page:', err);
       this.removeAttribute('aria-busy');
+    setLoading(this._skeleton, this._status, false);
       this._status.textContent = T.error;
       this._show('error');
       return;
     }
     if (ticket !== this._ticket) return;
     this.removeAttribute('aria-busy');
+    setLoading(this._skeleton, this._status, false);
     this._data = data;
     this._heading.setAttribute('show-description', '');
 

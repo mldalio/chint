@@ -1,4 +1,6 @@
-/* <chint-menu-primary> · Figma: menu/primary (804:1284). Solo tokens semánticos. */
+/* <chint-menu-primary> · Figma: menu/primary (804:1284). Solo tokens semánticos.
+   Revisión 2026-12-04 (docs/decisiones.md): los estados se marcan con fondo, color y un indicador fijo;
+   ningún estado cambia el tamaño, el padding ni el peso del texto (sin saltos de layout ni doble subrayado). */
 :host {
   display: inline-flex;
   vertical-align: middle;
@@ -20,9 +22,12 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-inline-size: 0;
+  /* TODO (diseño): tokens de movimiento. 120 ms como el resto de los controles del repo. */
+  transition: background-color 120ms ease, color 120ms ease, transform 120ms ease-out;
 }
 .button:focus-visible {
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
@@ -37,32 +42,45 @@
 }
 .chevron { display: contents; }
 .chevron[hidden] { display: none; }
+.icon { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
 
-/* ── Device=Desktop ─────────────────────────────── */
+/* ── Device=Desktop ───────────────────────────────
+   Pastilla de 40 (role/body 24 + space/padding/sm × 2), radius/md como los controles de 40–50. */
 .button[data-device="desktop"] {
   gap: var(--chint-space-gap-xs);
-  padding-block: var(--chint-space-padding-xs);
-  padding-inline: var(--chint-space-padding-sm);
-  border-radius: var(--chint-radius-sm);
+  padding-block: var(--chint-space-padding-sm);
+  padding-inline: var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-md);
   color: var(--chint-color-text-primary);
 }
 .button[data-device="desktop"] .icon { color: var(--chint-color-icon-default); }
 
-/* Open: role/body-strong en color/text/brand. */
-.button[data-device="desktop"][data-open] { color: var(--chint-color-text-brand); }
-.button[data-device="desktop"][data-open] .icon { color: var(--chint-color-icon-brand); }
+/* Current page: texto en color/text/brand y un indicador de border/strong en gradient/brand al pie de la
+   pastilla, del ancho del contenido. Es el único trazo del ítem: Hover y Open no suman otra línea. */
+.button[data-device="desktop"][aria-current="page"] { color: var(--chint-color-text-brand); }
+.button[data-device="desktop"][aria-current="page"] .icon { color: var(--chint-color-icon-brand); }
+.button[data-device="desktop"][aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--chint-space-padding-sm-md);
+  inset-block-end: 0;
+  block-size: var(--chint-border-strong);
+  border-radius: var(--chint-radius-2xs);
+  background: var(--chint-gradient-brand);
+}
 
-/* Current page: línea inferior border/strong en color/border/brand; padding vertical sm-md, sin padding lateral. */
-.button[data-device="desktop"][aria-current="page"] {
-  padding-block: var(--chint-space-padding-sm-md);
-  padding-inline: 0;
-  border-radius: var(--chint-radius-sm) var(--chint-radius-sm) 0 0;
-  box-shadow: inset 0 calc(-1 * var(--chint-border-strong)) 0 var(--chint-color-border-brand);
+/* Open: el panel que controla está abierto. color/bg/brand-subtle + color/text/brand (mismo peso) y el
+   chevron gira hacia arriba. */
+.button[data-device="desktop"][data-open] {
+  background: var(--chint-color-bg-brand-subtle);
   color: var(--chint-color-text-brand);
 }
-.button[data-device="desktop"][aria-current="page"] .icon { color: var(--chint-color-icon-brand); }
+.button[data-device="desktop"][data-open] .icon {
+  color: var(--chint-color-icon-brand);
+  transform: rotate(180deg);
+}
 
-/* Pressed: fondo color/bg/brand-subtle, texto en color/text/brand. */
+/* Pressed: color/bg/brand-subtle, texto en color/text/brand. */
 .button[data-device="desktop"]:active {
   background: var(--chint-color-bg-brand-subtle);
   color: var(--chint-color-text-brand);
@@ -70,10 +88,8 @@
 .button[data-device="desktop"]:active .icon { color: var(--chint-color-icon-brand); }
 
 @media (hover: hover) and (pointer: fine) {
-  /* Hover: texto en color/text/brand subrayado. */
-  .button[data-device="desktop"]:hover { color: var(--chint-color-text-brand); }
-  .button[data-device="desktop"]:hover .label { text-decoration: underline; }
-  .button[data-device="desktop"]:hover .icon { color: var(--chint-color-icon-brand); }
+  /* Hover: color/bg/subtle, sin subrayado. */
+  .button[data-device="desktop"]:not([data-open]):not(:active):hover { background: var(--chint-color-bg-subtle); }
 }
 
 /* ── Device=Mobile ──────────────────────────────── */
@@ -88,22 +104,38 @@
 .button[data-device="mobile"] .label { flex: 1 1 0; }
 .button[data-device="mobile"] .icon { color: var(--chint-color-icon-default); }
 
-/* Current page: barra izquierda border/strong en color/border/brand, sin radio; texto en color/text/brand. */
-.button[data-device="mobile"][aria-current="page"] {
-  border-radius: var(--chint-radius-none);
-  box-shadow: inset var(--chint-border-strong) 0 0 var(--chint-color-border-brand);
-  color: var(--chint-color-text-brand);
+/* Current page: acento de menú (size/accent-sm-*, gradient/brand-vertical) como menu/family Selected;
+   la fila conserva su radio. Texto en color/text/brand. */
+.button[data-device="mobile"][aria-current="page"] { color: var(--chint-color-text-brand); }
+.button[data-device="mobile"][aria-current="page"]::before {
+  content: "";
+  flex: none;
+  inline-size: var(--chint-size-accent-sm-width);
+  block-size: var(--chint-size-accent-sm-height);
+  border-radius: var(--chint-radius-2xs);
+  background: var(--chint-gradient-brand-vertical);
 }
 .button[data-device="mobile"][aria-current="page"] .icon { color: var(--chint-color-icon-brand); }
 
-/* Pressed: color/bg/brand-subtle, texto en color/text/brand. */
+/* Pressed: color/bg/brand-subtle, texto en color/text/brand y una leve compresión al tocar. */
 .button[data-device="mobile"]:active {
   background: var(--chint-color-bg-brand-subtle);
   color: var(--chint-color-text-brand);
+  transform: scale(0.98);
 }
 .button[data-device="mobile"]:active .icon { color: var(--chint-color-icon-brand); }
 
 @media (hover: hover) and (pointer: fine) {
   /* Hover: color/bg/subtle. */
   .button[data-device="mobile"]:not(:active):hover { background: var(--chint-color-bg-subtle); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .icon { transition: none; }
+  .button[data-device="mobile"]:active { transform: none; }
+}
+/* Alto contraste: los indicadores son fondos y desaparecerían. */
+@media (forced-colors: active) {
+  .button[aria-current="page"]::after,
+  .button[aria-current="page"]::before { background: CanvasText; }
 }

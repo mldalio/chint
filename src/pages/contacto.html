@@ -1,0 +1,29 @@
+<!--
+  09 Contacto
+  Dónde: Code Embed de la página Contacto (/contacto).
+  Se edita acá (src/pages/) y se pega en Webflow. Primera versión armada desde la demo (demo/).
+  - Imágenes: subirlas a Webflow (Assets) y reemplazar cada src="TODO-asset/…" por su URL. Los archivos están en demo/assets/.
+  - TODO (equipo): destino del formulario (webhook de n8n, src/config.js).
+-->
+<main>
+  <!-- Webflow: este bloque va completo en un Code Embed de Contacto. Textos de Figma (propuesta 1628:6050; diseño: dirección D, 1639:5903).
+       Un <h2 slot="types"> por tipo de consulta y su <p slot="descriptions"> con el mismo data-chint-type, que es el
+       valor de ?tipo= en la URL, y data-chint-icon el ícono de su pestaña (nombre de Lucide). garantia y trabajo tienen sus propios campos (ticket o factura, CV).
+       El h1 queda oculto a la vista (sin título ni bajada visibles). TODO (equipo): foto propia del encabezado (hoy el skyline de 05 Descargas, extendido). -->
+  <chint-contact-page>
+    <img slot="hero-image" src="TODO-asset/contacto/hero.jpg" alt="" width="1920" height="1600">
+    <h1 slot="title">¿Dudas, consultas, sugerencias? ¡Escribinos!</h1>
+    <chint-breadcrumbs slot="breadcrumbs">
+      <a href="/">Inicio</a>
+      <span>Contacto</span>
+    </chint-breadcrumbs>
+    <h2 slot="types" data-chint-type="tecnicas" data-chint-icon="wrench">Consultas Técnicas</h2>
+    <p slot="descriptions" data-chint-type="tecnicas">Consultas sobre productos, instalación, compatibilidad o documentación técnica.</p>
+    <h2 slot="types" data-chint-type="comerciales" data-chint-icon="briefcase">Consultas Comerciales</h2>
+    <p slot="descriptions" data-chint-type="comerciales">Precios, disponibilidad, distribuidores y pedidos.</p>
+    <h2 slot="types" data-chint-type="garantia" data-chint-icon="shield-check">Proceso de Garantía</h2>
+    <p slot="descriptions" data-chint-type="garantia">Completá los datos de la compra y adjuntá el ticket o la factura del producto.</p>
+    <h2 slot="types" data-chint-type="trabajo" data-chint-icon="users">¡Trabajá con nosotros!</h2>
+    <p slot="descriptions" data-chint-type="trabajo">Completá tus datos, elegí el área que te interesa y adjuntá tu CV.</p>
+  </chint-contact-page>
+</main>

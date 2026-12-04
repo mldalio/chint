@@ -1,0 +1,95 @@
+<!--
+  07 Nosotros
+  Dónde: Code Embed de la página Nosotros (/nosotros).
+  Se edita acá (src/pages/) y se pega en Webflow. Primera versión armada desde la demo (demo/).
+  - Imágenes: subirlas a Webflow (Assets) y reemplazar cada src="TODO-asset/…" por su URL. Los archivos están en demo/assets/.
+  - Las cards de notas (card/blog-article) son de ejemplo: TODO (equipo) fuente de datos del blog. Un Collection List de Webflow no puede llenar los slots de un componente desde afuera.
+-->
+<main>
+  <!-- Webflow: este bloque va completo en un Code Embed de la página Nosotros. Textos de Figma. -->
+  <chint-about-page>
+    <chint-breadcrumbs slot="breadcrumbs">
+      <a href="/">Inicio</a>
+      <span>Nosotros</span>
+    </chint-breadcrumbs>
+    <h1 slot="title">Nosotros</h1>
+
+    <img slot="hero-image" src="TODO-asset/nosotros/hero.jpg" alt="Línea de productos CHINT">
+    <p slot="lead">Desde 2010 acercamos la línea completa de material eléctrico CHINT a instaladores, tableristas, industrias y distribuidores, con stock, accesorios y soporte técnico local.</p>
+    <chint-button slot="actions" size="lg" href="/productos" show-right-icon>Ver productos</chint-button>
+    <chint-button slot="actions" size="lg" type="secondary" href="/contacto">Contactanos</chint-button>
+
+    <chint-section-heading slot="about-heading">
+      <h2 slot="title">Sobre CHINT</h2>
+    </chint-section-heading>
+    <p slot="about-body">Fundada en 1984, CHINT es líder mundial en soluciones eléctricas, desde la generación hasta el consumo. Tiene presencia en más de 140 países y certificaciones de IRAM, UL, TÜV y DEKRA, entre otros organismos.</p>
+
+    <img slot="company-image" src="TODO-asset/nosotros/coresa-deposito.jpg" alt="Depósito de Coresa Group">
+    <chint-section-heading slot="company-heading">
+      <h2 slot="title">Coresa Group, representante exclusivo</h2>
+    </chint-section-heading>
+    <p slot="company-body">Importamos y distribuimos materiales eléctricos, iluminación, videovigilancia y herramientas, con respaldo técnico y comercial en todo el país.</p>
+    <!-- TODO (equipo): URL de Coresa Group. -->
+    <chint-button slot="company-action" type="secondary" href="#coresa" show-right-icon right-icon="arrow-up-right">Conocer Coresa Group</chint-button>
+    <chint-stat-item slot="milestones" show-description>
+      <span slot="value">+10</span>
+      <span slot="label">Marcas representadas</span>
+      <span slot="description">Más de 5.000 productos con disponibilidad constante y previsibilidad en el stock.</span>
+    </chint-stat-item>
+    <chint-stat-item slot="milestones" show-description>
+      <span slot="value">20.000 m²</span>
+      <span slot="label">Almacenamiento propio</span>
+      <span slot="description">Tecnología SAP y WMS para despachos precisos y con trazabilidad en tiempo real.</span>
+    </chint-stat-item>
+    <chint-stat-item slot="milestones" show-description>
+      <span slot="value">7 países</span>
+      <span slot="label">Presencia regional</span>
+      <span slot="description">Distribución en Argentina, Chile, Paraguay, Uruguay, Bolivia, Guatemala y Honduras.</span>
+    </chint-stat-item>
+
+    <!-- Blog: en Webflow, las últimas 3 publicaciones (TODO: fuente de datos del blog). -->
+    <chint-section-heading slot="articles-heading" show-link href="/blog">
+      <h2 slot="title">Videos y artículos técnicos</h2>
+      <span slot="link">Ver todo el blog</span>
+    </chint-section-heading>
+    <chint-card-blog-article slot="articles" type="video" href="#post-1">
+      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+      <span slot="category">Contactor</span>
+      <span slot="type-label">Video</span>
+      <h3 slot="title">Cómo montar un relé térmico NXR-25 debajo del contactor NXC-25</h3>
+      <span slot="meta">Mayo 13, 2026 · 6:12 min</span>
+    </chint-card-blog-article>
+    <chint-card-blog-article slot="articles" type="article" href="#post-2">
+      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+      <span slot="category">Contactor</span>
+      <span slot="type-label">Artículo</span>
+      <h3 slot="title">Térmicas 6 kA vs 10 kA: cuál elegir para tu tablero</h3>
+      <span slot="meta">Mayo 9, 2026 · 5 min de lectura</span>
+    </chint-card-blog-article>
+    <chint-card-blog-article slot="articles" type="video" href="#post-3">
+      <span slot="category">Contactor</span>
+      <span slot="type-label">Video</span>
+      <h3 slot="title">Reemplazo del módulo LED en pulsadores luminosos NP8 (sin imagen y con un título largo para ver cómo se acomoda)</h3>
+      <span slot="meta">Mayo 6, 2026 · 3:40 min</span>
+    </chint-card-blog-article>
+
+    <chint-section-heading slot="quick-heading">
+      <h2 slot="title">Accesos rápidos</h2>
+    </chint-section-heading>
+    <chint-card-download slot="quick" media="icon" icon="file-text">
+      <h3 slot="title">Documentación técnica</h3>
+      <span slot="description">Fichas técnicas, manuales, catálogos y certificados listos para descargar.</span>
+      <chint-button slot="action" href="/descargas" show-right-icon>Ir a Descargas</chint-button>
+    </chint-card-download>
+    <chint-card-download slot="quick" media="icon" icon="layout-grid">
+      <h3 slot="title">Accesorios y repuestos</h3>
+      <span slot="description">Bobinas y accesorios compatibles con cada producto.</span>
+      <chint-button slot="action" href="#accesorios" show-right-icon>Ir a Accesorios</chint-button>
+    </chint-card-download>
+    <chint-card-download slot="quick" media="icon" icon="mail">
+      <h3 slot="title">Contactanos</h3>
+      <span slot="description">Te ayudamos a elegir el producto correcto para tu tablero o aplicación.</span>
+      <chint-button slot="action" href="/contacto" show-right-icon>Hablar con un asesor</chint-button>
+    </chint-card-download>
+  </chint-about-page>
+</main>

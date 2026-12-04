@@ -24,9 +24,9 @@
     <chint-navbar>
       <a slot="links" href="/productos" data-chint-menu="products" aria-current="page">Productos</a>
       <a slot="links" href="/descargas">Descargas</a>
-      <a slot="links" href="#blog">Blog</a>
+      <a slot="links" href="/blog">Blog</a>
       <a slot="links" href="/demo/nosotros.html">Nosotros</a>
-      <a slot="links" href="#contacto">Contacto</a>
+      <a slot="links" href="/contacto">Contacto</a>
       <a slot="cta" href="#contacto">Consultar con un asesor</a>
       <span slot="legal">Representante exclusivo: Coresa Group</span>
     </chint-navbar>
@@ -35,7 +35,7 @@
          La banda de videos y notas llega del CMS del blog (slots articles-title y articles). -->
     <chint-products-page href-template="/demo/ficha.html?producto={slug}">
       <h1 slot="title"></h1>
-      <chint-section-heading slot="articles-title" show-link href="#blog">
+      <chint-section-heading slot="articles-title" show-link href="/blog">
         <h2 slot="title">Videos y notas</h2>
       </chint-section-heading>
       <chint-card-blog-article slot="articles" type="video" href="#post-1">

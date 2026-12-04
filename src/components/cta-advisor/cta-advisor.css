@@ -1,0 +1,35 @@
+/* <chint-cta-advisor> · Figma: cta/advisor (1246:3654). Solo tokens semánticos.
+   Caja color/bg/brand-pressed, gap space/gap/md, padding space/padding/xl-2xl · space/padding/lg, radius/xl y textos
+   color/text/inverse (variables enlazadas en Figma desde 2026-12-04). */
+:host { display: block; min-inline-size: 0; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-md);
+  padding: var(--chint-space-padding-xl-2xl) var(--chint-space-padding-lg);
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-brand-pressed);
+  color: var(--chint-color-text-inverse);
+}
+
+/* Title: role/body-xl-strong. Text: role/body-sm. Ambos en color/text/inverse. */
+::slotted([slot="title"]) {
+  margin: 0;
+  color: var(--chint-color-text-inverse);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-xl-size);
+  line-height: var(--chint-type-body-xl-leading);
+  font-weight: var(--chint-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+::slotted([slot="text"]) {
+  margin: 0;
+  color: var(--chint-color-text-inverse);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-sm-size);
+  line-height: var(--chint-type-body-sm-leading);
+  font-weight: var(--chint-font-weight-regular);
+  overflow-wrap: anywhere;
+}

@@ -21,16 +21,16 @@
     <chint-navbar>
       <a slot="links" href="/productos" data-chint-menu="products">Productos</a>
       <a slot="links" href="/descargas" aria-current="page">Descargas</a>
-      <a slot="links" href="#blog">Blog</a>
+      <a slot="links" href="/blog">Blog</a>
       <a slot="links" href="/demo/nosotros.html">Nosotros</a>
-      <a slot="links" href="#contacto">Contacto</a>
-      <a slot="cta" href="#contacto">Consultar con un asesor</a>
+      <a slot="links" href="/contacto">Contacto</a>
+      <a slot="cta" href="/contacto">Consultar con un asesor</a>
       <span slot="legal">Representante exclusivo: Coresa Group</span>
     </chint-navbar>
   <main>
     <!-- Webflow: este bloque va completo en un Code Embed de la página Descargas. Textos de Figma.
          TODO (equipo): URL de Contacto (contact-href). results-href: la de 03 Buscador y resultados (provisoria, docs/urls.md). -->
-    <chint-downloads-page href-template="/demo/ficha.html?producto={slug}" contact-href="#contacto" results-href="/buscar">
+    <chint-downloads-page href-template="/demo/ficha.html?producto={slug}" contact-href="/contacto" results-href="/buscar">
       <img slot="hero-image" src="/demo/assets/descargas/hero.jpg" alt="">
       <h1 slot="title">Fichas técnicas, manuales y catálogos</h1>
       <p slot="lead">Buscá por código, modelo o familia y descargá la documentación de cada producto CHINT.</p>
@@ -49,7 +49,7 @@
 
       <h2 slot="faq-heading">Preguntas frecuentes</h2>
       <p slot="faq-body">¿No encontrás lo que buscás? Escribinos y te ayudamos.</p>
-      <a slot="faq-link" href="#contacto">Ir a Contacto →</a>
+      <a slot="faq-link" href="/contacto">Ir a Contacto →</a>
       <!-- TODO (equipo): las respuestas no están en Figma; estas son de ejemplo para la demo. -->
       <chint-faq-item slot="faq">¿Cómo encuentro la ficha técnica de un producto?<p slot="answer">Buscá el código o el modelo arriba, o elegí su familia. En la card del producto, «Descargas» muestra todos sus archivos.</p></chint-faq-item>
       <chint-faq-item slot="faq">¿Dónde busco repuestos y accesorios?<p slot="answer">En la ficha de cada producto, en la pestaña Accesorios.</p></chint-faq-item>
@@ -60,7 +60,7 @@
       <chint-cta-contact slot="cta">
         <h2 slot="title">¿No encontrás el documento que buscás?</h2>
         <p slot="text">Escribinos con el código o modelo del producto y te ayudamos a encontrarlo.</p>
-        <chint-button slot="action" href="#contacto" show-right-icon>Contactar a un asesor</chint-button>
+        <chint-button slot="action" href="/contacto" show-right-icon>Contactar a un asesor</chint-button>
       </chint-cta-contact>
     </chint-downloads-page>
   </main>

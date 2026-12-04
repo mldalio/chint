@@ -22,6 +22,8 @@ p { margin: 0; }
   block-size: var(--chint-layout-navbar-height);
   background: var(--chint-color-bg-page);
   border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  /* Sombra leve elevation/card, combinada con el borde border/subtle como pide el token (set navbar, 2026-12-04). */
+  box-shadow: var(--chint-elevation-card);
 }
 .container {
   display: flex;
@@ -52,10 +54,12 @@ p { margin: 0; }
   align-items: center;
   gap: var(--chint-space-gap-xl-2xl);
 }
+/* Entre ítems: space/gap/md + el padding lateral de cada menu/primary (sm-md × 2) = 40 entre textos, el
+   mismo ritmo que en Figma (gap/lg + padding/sm × 2). */
 .menu {
   display: flex;
   align-items: center;
-  gap: var(--chint-space-gap-lg);
+  gap: var(--chint-space-gap-md);
 }
 .actions {
   display: flex;
@@ -66,17 +70,55 @@ p { margin: 0; }
 
 /* ── Mega menú (Desktop) ───────────────────────────
    Columna de familias de size/menu-column (280) y área de subfamilias en color/bg/subtle que sigue a sangre
-   hasta el borde derecho de la pantalla. */
+   hasta el borde derecho de la pantalla.
+   Alto fijo (decisiones 2026-12-04): no cambia con la cantidad de familias o subfamilias. Ocupa la pantalla
+   menos la barra y una franja de space/section/lg donde se ve el velo; cada columna scrollea por su cuenta. */
 .mega {
   position: absolute;
   inset-inline: 0;
   inset-block-start: 100%;
+  block-size: calc(100dvh - var(--chint-layout-navbar-height) - var(--chint-space-section-lg));
   overflow: hidden;
   background: var(--chint-color-bg-page);
+  box-shadow: var(--chint-elevation-overlay);
+}
+
+/* ── Scrim (DESIGN.md §8 · Overlays) ─────────────────
+   Velo color/bg/inverse a opacity/scrim sobre la página, debajo de la barra, mientras el mega menú o el panel
+   de búsqueda están abiertos: separa el panel del contenido. Clic en el velo cierra el panel. */
+.scrim {
+  position: fixed;
+  inset: var(--chint-layout-navbar-height) 0 0;
+  background: color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent);
+}
+
+/* Entrada: el panel baja apenas y aparece; el velo, solo fundido. La salida es instantánea.
+   TODO (diseño): tokens de movimiento (duración y curva). */
+.mega:not([hidden]),
+.search-panel:not([hidden]) {
+  transition: opacity 180ms ease-out, transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--chint-space-gap-sm)));
+  }
+}
+.scrim:not([hidden]) {
+  transition: opacity 180ms ease-out;
+  @starting-style { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mega:not([hidden]),
+  .search-panel:not([hidden]) {
+    transition: opacity 120ms ease-out;
+    @starting-style { transform: none; }
+  }
 }
 .mega-inner {
   display: grid;
   grid-template-columns: var(--chint-size-menu-column) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  block-size: 100%;
+  box-sizing: border-box;
   max-inline-size: var(--chint-layout-max-width);
   margin-inline: auto;
   padding-inline: var(--chint-layout-gutter);
@@ -85,17 +127,32 @@ p { margin: 0; }
   display: grid;
   align-content: start;
   gap: var(--chint-space-gap-sm);
-  padding-block: var(--chint-space-padding-xl-2xl);
+  /* Padding vertical space/padding/2xl (48), un escalón más que Figma (40): pedido del equipo, 2026-12-04. */
+  padding-block: var(--chint-space-padding-2xl);
   padding-inline-end: var(--chint-space-padding-md);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .area {
   position: relative;
+  min-block-size: 0;
+  background: var(--chint-color-bg-subtle);
+}
+/* El scroll va adentro: en .area recortaría la franja a sangre (::after). */
+.area-body {
+  box-sizing: border-box;
   display: grid;
   align-content: start;
   gap: var(--chint-space-gap-lg);
-  padding-block: var(--chint-space-padding-xl-2xl);
+  block-size: 100%;
+  padding-block: var(--chint-space-padding-2xl);
   padding-inline-start: var(--chint-space-padding-xl-2xl);
-  background: var(--chint-color-bg-subtle);
+  /* Solo scroll vertical: con overflow-y: auto el navegador pasa overflow-x a auto, y un redondeo de
+     subpíxeles (zoom o escala fraccional) mostraba una barra horizontal. */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .area::after {
   content: "";

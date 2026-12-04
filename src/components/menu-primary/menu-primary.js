@@ -31,8 +31,8 @@ export class ChintMenuPrimary extends ChintElement {
     const open = this.hasAttribute('open');
     const current = this.hasAttribute('current');
     el.toggleAttribute('data-open', open);
-    // Texto: role/body en Desktop (role/body-strong en Open); role/body-xl-strong en Mobile.
-    this._label.className = `label ${device === 'mobile' ? 'role-body-xl-strong' : open ? 'role-body-strong' : 'role-body'}`;
+    // Texto: role/body en Desktop (también en Open: cambiar el peso hace saltar el layout); role/body-xl-strong en Mobile.
+    this._label.className = `label ${device === 'mobile' ? 'role-body-xl-strong' : 'role-body'}`;
 
     // Submenu: chevron abajo en Desktop, a la derecha en Mobile.
     const submenu = this.hasAttribute('submenu');

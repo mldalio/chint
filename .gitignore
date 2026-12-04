@@ -10,3 +10,4 @@ dist/
 
 # Configuración local del editor
 .vscode/
+.taste-skill/

@@ -21,7 +21,7 @@
     <p class="role-label-strong demo-muted">Chint Argentina · Design system</p>
     <h1 class="role-heading-1">Demo</h1>
     <p class="role-body demo-muted">Modo activo: <strong data-demo-mode></strong> · gutter <span data-demo-gutter></span></p>
-    <p class="role-body">Páginas: <a href="/productos">Productos (04)</a> · <a href="/productos/riel-din">Riel DIN</a> · <a href="/productos/riel-din/riel-din-disyuntor?polos=2P">Disyuntor filtrado</a> · <a href="./ficha.html">Ficha (06)</a> · <a href="/">Home (01)</a> · <a href="./nosotros.html">Nosotros (07)</a> · <a href="/descargas">Descargas (05)</a> · <a href="/buscar?q=contactor">Resultados (03)</a> · <a href="/buscar?q=NXZ-999">Sin resultados (03)</a></p>
+    <p class="role-body">Páginas: <a href="/productos">Productos (04)</a> · <a href="/productos/riel-din">Riel DIN</a> · <a href="/productos/riel-din/riel-din-disyuntor?polos=2P">Disyuntor filtrado</a> · <a href="./ficha.html">Ficha (06)</a> · <a href="/">Home (01)</a> · <a href="./nosotros.html">Nosotros (07)</a> · <a href="/descargas">Descargas (05)</a> · <a href="/buscar?q=contactor">Resultados (03)</a> · <a href="/buscar?q=NXZ-999">Sin resultados (03)</a> · <a href="/contacto">Contacto (09)</a></p>
   </header>
 
   <section class="demo-section" aria-labelledby="demo-button">
@@ -660,7 +660,7 @@
     <div class="demo-variant">
       <chint-faq-item>¿Hacen envíos a todo el país?<p slot="answer">Sí. Los productos se consiguen a través de la red de distribuidores oficiales de Coresa Group en todo el país.</p></chint-faq-item>
       <chint-faq-item open>¿Dónde descargo la ficha técnica de un producto? (abierto)<p slot="answer">En la ficha de cada producto, en la pestaña Descargas, o desde la página Descargas buscando el producto.</p></chint-faq-item>
-      <chint-faq-item>Una pregunta frecuente muy larga para ver cómo se acomoda el texto cuando ocupa más de una línea junto al ícono de abrir<p slot="answer">Una respuesta también larga, con varias oraciones, para revisar el ajuste de línea y la separación con el divisor del ítem siguiente. Puede tener <a href="#contacto">un enlace</a> dentro.</p></chint-faq-item>
+      <chint-faq-item>Una pregunta frecuente muy larga para ver cómo se acomoda el texto cuando ocupa más de una línea junto al ícono de abrir<p slot="answer">Una respuesta también larga, con varias oraciones, para revisar el ajuste de línea y la separación con el divisor del ítem siguiente. Puede tener <a href="/contacto">un enlace</a> dentro.</p></chint-faq-item>
     </div>
   </section>
 
@@ -680,12 +680,12 @@
     <p class="role-body-sm demo-muted">Figma 395:147 y 02 Mega menu (648:374). Desktop (≥ 1024): Productos abre el mega menú; pasar el puntero o el foco por una familia muestra sus subfamilias. Mobile y Tablet: la hamburguesa abre el drawer (Nivel 0 → Productos → familia). Familias desde los datos (Typesense o fixture, src/data/typesense.config.js).</p>
     <p class="role-body-sm demo-muted">Buscar (flujo 406:1261): la lupa abre el panel con search/bar, sugerencias en vivo desde Typesense (src/data/buscar.js) (↑↓ recorren, Enter abre), esqueleto si tarda más de 300 ms y «Ver todos los resultados». Enter en la barra va a la página de resultados. Esc o clic afuera cierran.</p>
     <chint-navbar id="demo-navbar-el" class="demo-bleed" results-href="#buscar-{query}" product-href="./ficha.html?producto={slug}">
-      <a slot="links" href="#productos" data-chint-menu="products">Productos</a>
-      <a slot="links" href="#descargas" aria-current="page">Descargas</a>
-      <a slot="links" href="#blog">Blog</a>
+      <a slot="links" href="/productos" data-chint-menu="products">Productos</a>
+      <a slot="links" href="/descargas" aria-current="page">Descargas</a>
+      <a slot="links" href="/blog">Blog</a>
       <a slot="links" href="/demo/nosotros.html">Nosotros</a>
-      <a slot="links" href="#contacto">Contacto</a>
-      <a slot="cta" href="#contacto">Consultar con un asesor</a>
+      <a slot="links" href="/contacto">Contacto</a>
+      <a slot="cta" href="/contacto">Consultar con un asesor</a>
       <span slot="legal">Representante exclusivo: Coresa Group</span>
     </chint-navbar>
   </section>
@@ -1062,17 +1062,17 @@
       <chint-cta-contact>
         <h3 slot="title">¿No encontraste lo que buscabas?</h3>
         <p slot="text">Probá con el código del producto o consultá con un asesor técnico.</p>
-        <chint-button slot="action" href="#contacto" show-right-icon>Contactar a un asesor</chint-button>
+        <chint-button slot="action" href="/contacto" show-right-icon>Contactar a un asesor</chint-button>
       </chint-cta-contact>
       <chint-cta-contact layout="vertical">
         <h3 slot="title">¿No encontraste lo que buscabas?</h3>
         <p slot="text">Probá con el código del producto o consultá con un asesor técnico.</p>
-        <chint-button slot="action" href="#contacto" show-right-icon>Contactar a un asesor</chint-button>
+        <chint-button slot="action" href="/contacto" show-right-icon>Contactar a un asesor</chint-button>
       </chint-cta-contact>
       <chint-cta-contact>
         <h3 slot="title">Un título de cierre bastante más largo para ver cómo se acomoda al lado del botón en varias líneas</h3>
         <p slot="text">Y un texto de apoyo también largo: escribinos con el código o modelo del producto, la tensión y la cantidad, y un asesor técnico te responde.</p>
-        <chint-button slot="action" href="#contacto" show-right-icon>Contactar a un asesor</chint-button>
+        <chint-button slot="action" href="/contacto" show-right-icon>Contactar a un asesor</chint-button>
       </chint-cta-contact>
     </div>
   </section>
@@ -1104,7 +1104,7 @@
   </section>
 
   <section class="demo-section" aria-labelledby="demo-tabs">
-    <h2 id="demo-tabs" class="role-heading-3">tab · tab/list · tooltip</h2>
+    <h2 id="demo-tabs" class="role-heading-3">tab · tab/choice · tab/list · tooltip</h2>
     <p class="role-body-sm demo-muted">Figma 520:124 · 1178:15242 · 520:119. Pestañas: clic, flechas, Inicio y Fin. Tooltip: hover o foco (mouse), toque (táctil), Esc.</p>
     <chint-tab-list id="demo-tablist" aria-label="Resultados">
       <chint-tab slot="tabs" size="lg" active show-count>Productos <span slot="count">(128)</span></chint-tab>
@@ -1123,6 +1123,18 @@
       <chint-tab slot="tabs">Descargas</chint-tab>
       <chint-tab slot="tabs">Certificaciones</chint-tab>
       <chint-tab slot="tabs">Preguntas frecuentes</chint-tab>
+    </chint-tab-list>
+    <p class="role-body-sm demo-muted">tab/choice (1639:5132): Layout Horizontal y Vertical; texto largo y sin ícono.</p>
+    <chint-tab-list aria-label="Tipo de consulta">
+      <chint-tab-choice slot="tabs" icon="wrench" active>Consultas Técnicas</chint-tab-choice>
+      <chint-tab-choice slot="tabs" icon="briefcase">Consultas Comerciales</chint-tab-choice>
+      <chint-tab-choice slot="tabs" icon="shield-check">Proceso de Garantía</chint-tab-choice>
+      <chint-tab-choice slot="tabs" icon="users" disabled>¡Trabajá con nosotros!</chint-tab-choice>
+    </chint-tab-list>
+    <chint-tab-list aria-label="Tipo de consulta (vertical)">
+      <chint-tab-choice slot="tabs" icon="wrench" layout="vertical">Consultas Técnicas</chint-tab-choice>
+      <chint-tab-choice slot="tabs" icon="briefcase" layout="vertical" active>Consultas Comerciales con un nombre bastante más largo</chint-tab-choice>
+      <chint-tab-choice slot="tabs" layout="vertical">Sin ícono</chint-tab-choice>
     </chint-tab-list>
     <p class="role-body-sm demo-muted">Pestaña activa: <span id="demo-tab-out"></span></p>
     <div class="demo-row">

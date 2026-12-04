@@ -1,0 +1,286 @@
+/* <chint-contact-page> · Figma: 09 Contacto, dirección D (Desktop 1639:5903, Mobile 1640:4621). Solo tokens semánticos.
+   Migas → encabezado con foto → tarjeta que flota sobre el encabezado con las pestañas tab/choice, h2 y descripción
+   del tipo, y su formulario. */
+:host {
+  display: block;
+  min-inline-size: 0;
+  background: var(--chint-color-bg-page);
+}
+[hidden] { display: none !important; }
+::slotted(*) { margin: 0; }
+
+/* ── Encabezado ─────────────────────────────────── */
+/* Figma dirección D (1639:5903 · 1640:4621): banda con foto a sangre y velo color/bg/brand a opacity/scrim; la tarjeta
+   del formulario va encima, con space/padding/4xl arriba y abajo. La foto ocupa todo el fondo de la sección (pedido del
+   equipo, 2026-12-04; en Figma es una banda y la tarjeta se monta 128 · 96). Sin título ni bajada visibles (pedido del equipo,
+   2026-12-04): el h1 queda en la página, oculto a la vista.
+   TODO (token): la opacidad del velo (55 %) no tiene semántico propio; se usa opacity/scrim, que vale lo mismo. */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--chint-color-bg-brand);
+}
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-scrim) * 100%), transparent);
+}
+::slotted([slot="hero-image"]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.visually-hidden {
+  position: absolute;
+  inline-size: var(--chint-border-default);
+  block-size: var(--chint-border-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Migas: arriba del encabezado (Figma dirección D), alineadas con el gutter, space/padding/sm-md arriba y abajo. */
+.crumbs {
+  box-sizing: border-box;
+  max-inline-size: calc(var(--chint-layout-max-width) + 2 * var(--chint-layout-gutter));
+  margin-inline: auto;
+  padding: var(--chint-space-padding-sm-md) var(--chint-layout-gutter);
+}
+
+/* ── Tarjeta del formulario ─────────────────────── */
+/* Sobre la banda del encabezado. Ancho de 2 × layout/measure-wide (1040): con Futura BT, las cuatro pestañas
+   con el nombre al lado del ícono no entran en menos. Arriba y abajo space/padding/4xl, sobre la foto. */
+.inner {
+  box-sizing: border-box;
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: calc(2 * var(--chint-layout-measure-wide) + 2 * var(--chint-layout-gutter));
+  margin: 0 auto;
+  padding: var(--chint-space-padding-4xl) var(--chint-layout-gutter);
+}
+/* bg/page, borde border/subtle, radius/xl, elevation/overlay, padding space/padding/xl-2xl, gap space/gap/xl. */
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xl);
+  padding: var(--chint-space-padding-xl-2xl);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-page);
+  box-shadow: var(--chint-elevation-overlay);
+}
+
+/* Pestañas tab/choice (gap space/gap/sm-md): en una fila; desde 1200, cada una toma el ancho de su nombre y reparten
+   el resto; por debajo (Layout Vertical), columnas iguales; en Mobile, dos por fila. */
+.tabs { min-inline-size: 0; }
+.tabs::part(track) { display: flex; inline-size: auto; }
+.tabs chint-tab-choice { flex: 1 1 auto; }
+@media (max-width: 1199px) {
+  .tabs::part(track) { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; }
+}
+
+.panel { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); }
+
+/* h2 del tipo (role/heading-2) y su descripción (role/body en color/text/secondary), gap space/gap/sm. */
+.heading { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); }
+.heading ::slotted(h2),
+.heading ::slotted(h3) {
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-heading-2-size);
+  line-height: var(--chint-type-heading-2-leading);
+  letter-spacing: var(--chint-type-heading-2-tracking);
+  font-weight: var(--chint-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+.heading ::slotted(p) {
+  color: var(--chint-color-text-secondary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-font-weight-regular);
+}
+
+/* ── Formulario ─────────────────────────────────── */
+.form { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); }
+/* Filas y campos separados por space/gap/lg; dos campos por fila desde 768 (Figma Desktop), uno en Mobile. */
+.fields { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-lg); }
+.row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Etiqueta, control y error: field/text (Figma 1624:5192), como field/dropdown (gap space/gap/sm, etiqueta role/body
+   en color/text/secondary). TODO: field/text y field/file viven dentro de este componente; pasarlos a
+   <chint-field-text> y <chint-field-file> cuando otro componente los use. */
+.field { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
+.label { color: var(--chint-color-text-secondary); }
+
+/* Control de 58: padding space/padding/md, borde color/border/control, radius/lg, elevation/card. */
+.control {
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--chint-space-padding-md);
+  border: var(--chint-border-default) solid var(--chint-color-border-control);
+  border-radius: var(--chint-radius-lg);
+  background: var(--chint-color-bg-page);
+  box-shadow: var(--chint-elevation-card);
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.control::placeholder { color: var(--chint-color-text-tertiary); opacity: 1; }
+/* Textarea: alto mínimo de 128 en Figma (sin token) = 4 líneas de role/body + padding; crece con el texto. */
+textarea.control {
+  resize: vertical;
+  min-block-size: calc(4 * var(--chint-type-body-leading) + 2 * var(--chint-space-padding-md));
+  field-sizing: content;
+}
+@media (hover: hover) and (pointer: fine) {
+  .control:hover:not(:focus) { border-color: var(--chint-color-border-strong); }
+}
+/* Focus (Figma): borde color/border/focus de 2 px por dentro, sin cambiar el tamaño; con teclado, además, el anillo. */
+.control:focus {
+  outline: none;
+  border-color: var(--chint-color-border-focus);
+  box-shadow: inset 0 0 0 calc(var(--chint-border-strong) - var(--chint-border-default)) var(--chint-color-border-focus), var(--chint-elevation-card);
+}
+.control:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+.control[aria-invalid="true"],
+.dropdown[aria-invalid="true"]::part(control) { border-color: var(--chint-color-border-error); }
+
+/* Error del campo: icon/alert sm + role/body-sm en color/text/error, gap space/gap/xs. */
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-xs);
+  margin: 0;
+  color: var(--chint-color-text-error);
+}
+.error .icon { margin-block-start: calc((var(--chint-type-body-sm-leading) - var(--chint-icon-sm)) / 2); }
+
+/* ── field/file (Figma 1625:5143) ───────────────── */
+.file-input {
+  position: absolute;
+  inline-size: var(--chint-border-default);
+  block-size: var(--chint-border-default);
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* Empty: zona punteada color/border/control sobre color/bg/subtle, radius/lg, padding space/padding/lg, gap
+   space/gap/sm; icon/upload md en color/icon/brand, acción role/body-strong en color/text/link y ayuda role/body-sm en
+   color/text/tertiary. */
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  padding: var(--chint-space-padding-lg);
+  border: var(--chint-border-default) dashed var(--chint-color-border-control);
+  border-radius: var(--chint-radius-lg);
+  background: var(--chint-color-bg-subtle);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.drop .icon { color: var(--chint-color-icon-brand); }
+.drop-action { color: var(--chint-color-text-link); }
+.drop-hint { color: var(--chint-color-text-tertiary); }
+@media (hover: hover) and (pointer: fine) {
+  .drop:hover { border-color: var(--chint-color-border-brand); }
+  .drop:hover .drop-action { color: var(--chint-color-text-link-hover); text-decoration: underline; }
+}
+.drop[data-drag] { border-color: var(--chint-color-border-brand); background: var(--chint-color-bg-brand-subtle); }
+.file-input:focus-visible + .drop {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+.file-input[aria-invalid="true"] + .drop { border-color: var(--chint-color-border-error); }
+
+/* Filled: fila del archivo (padding space/padding/sm-md, gap space/gap/sm-md, borde color/border/default, radius/lg);
+   miniatura size/thumbnail en color/bg/brand-subtle con icon/document; nombre role/body-strong, peso role/body-sm en
+   color/text/tertiary; Quitar: button/icon Tertiary sm. */
+.file {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm-md);
+  padding: var(--chint-space-padding-sm-md);
+  border: var(--chint-border-default) solid var(--chint-color-border-default);
+  border-radius: var(--chint-radius-lg);
+  background: var(--chint-color-bg-page);
+}
+.file-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--chint-size-thumbnail);
+  block-size: var(--chint-size-thumbnail);
+  border-radius: var(--chint-radius-md);
+  background: var(--chint-color-bg-brand-subtle);
+  color: var(--chint-color-icon-brand);
+}
+.file-data { display: flex; flex-direction: column; flex: 1 1 0; min-inline-size: 0; }
+.file-name { color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+.file-size { color: var(--chint-color-text-tertiary); }
+
+.honeypot {
+  position: absolute;
+  inline-size: var(--chint-border-default);
+  block-size: var(--chint-border-default);
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Enviar (button Primary lg) y nota role/body-sm en color/text/tertiary, gap space/gap/lg. */
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--chint-space-gap-lg); }
+.note { margin: 0; color: var(--chint-color-text-tertiary); }
+
+/* Aviso del envío (Figma 1628:4329): título role/body-lg-strong y texto role/body; padding space/padding/lg, radius/lg.
+   Vacío no se ve, pero la región sigue en la página. TODO (diseño): no hay componente de aviso en Figma. */
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-xs);
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--chint-space-padding-lg);
+  border-radius: var(--chint-radius-lg);
+  background: var(--chint-color-bg-subtle);
+  color: var(--chint-color-text-secondary);
+}
+.notice:not(:has(:not(:empty))) { display: none; }
+.notice-title { color: var(--chint-color-text-primary); }
+.notice-title:empty, .notice-text:empty { display: none; }
+.notice[data-state="sent"] { background: var(--chint-color-bg-success-subtle); }
+.notice[data-state="sent"] .notice-title { color: var(--chint-color-text-success); }
+.notice[data-state="error"] { background: var(--chint-color-bg-error-subtle); }
+.notice[data-state="error"] .notice-title { color: var(--chint-color-text-error); }
+
+@media (prefers-reduced-motion: reduce) {
+  .control, .drop { transition: none; }
+}
+
+/* ---------- Mobile (≤ 767) ---------- */
+@media (max-width: 767px) {
+  .card { padding: var(--chint-space-padding-lg); }
+  .tabs::part(track) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; }
+  .row.two { grid-template-columns: minmax(0, 1fr); }
+  .actions { flex-direction: column; align-items: stretch; text-align: center; }
+  .submit { display: flex; }
+}

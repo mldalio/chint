@@ -6,6 +6,7 @@
 // src/data/filtros-categorias.json) y en una familia, también los filtros técnicos.
 // navbar y footer no son parte de este componente: van en la página. La banda de videos y notas llega por slot.
 import { ChintElement } from '../../base/chint-element.js';
+import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
 import { getListing, applyFilters, cleanSelection, SORTS } from '../../data/listado.js';
 import { getProductDownloads } from '../../data/productos.js';
 import '../breadcrumbs/breadcrumbs.js';
@@ -82,7 +83,7 @@ const img = (attrs) => {
 const paramOf = (key) => (key === 'subfamily' ? 'tipo' : key.replace(/^U_/, '').toLowerCase());
 
 export class ChintProductsPage extends ChintElement {
-  static styles = css;
+  static styles = `${pageCss}\n${css}`;
   static observedAttributes = ['data-category', 'data-family', 'href-template'];
 
   render() {
@@ -102,7 +103,14 @@ export class ChintProductsPage extends ChintElement {
     });
     // Modal de descargas: lo abre «Descargas» de cada card (chint:downloads).
     this._modal = el('chint-modal-product-downloads', { 'show-image': true });
-    this.shadowRoot.append(this._status, this._root, this._articles, this._modal);
+    // Esqueleto con el layout del listado: migas, título, columna de filtros, barra de resultados y grilla.
+    this._skeleton = skeleton('div', 'page',
+      el('div', { class: 'crumbs' }, sk.crumbs(2)),
+      el('div', { class: 'header' }, el('div', { class: 'title-row' }, sk.title())),
+      el('div', { class: 'body' },
+        el('div', { class: 'aside' }, sk.filters(3)),
+        el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar()), sk.cards(6, { bleed: true }))));
+    this.shadowRoot.append(this._status, this._skeleton, this._root, this._articles, this._modal);
     this._root.addEventListener('chint:downloads', (e) => this._openDownloads(e.target.closest('[data-slug]')?.dataset.slug));
   }
 
@@ -122,6 +130,7 @@ export class ChintProductsPage extends ChintElement {
     this._status.textContent = T.loading;
     this._status.hidden = false;
     this._root.replaceChildren();
+    setLoading(this._skeleton, this._status, true);
     let listing;
     try {
       listing = await getListing({ category: this.dataset.category || null, family: this.dataset.family || null });
@@ -130,10 +139,12 @@ export class ChintProductsPage extends ChintElement {
       console.error(e);
       this._status.textContent = T.error;
       this.removeAttribute('aria-busy');
+    setLoading(this._skeleton, this._status, false);
       return;
     }
     if (ticket !== this._ticket) return;
     this.removeAttribute('aria-busy');
+    setLoading(this._skeleton, this._status, false);
     if (!listing) {
       this._status.textContent = T.notFound;
       return;

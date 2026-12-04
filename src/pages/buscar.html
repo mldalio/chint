@@ -1,0 +1,54 @@
+<!--
+  03 Buscador y resultados
+  Dónde: Code Embed de la página de resultados (provisoria /buscar, lee ?q=).
+  Se edita acá (src/pages/) y se pega en Webflow. Primera versión armada desde la demo (demo/).
+  - Las cards de notas (card/blog-article) son de ejemplo: TODO (equipo) fuente de datos del blog. Un Collection List de Webflow no puede llenar los slots de un componente desde afuera.
+-->
+<main>
+  <!-- Webflow: este bloque va completo en un Code Embed de la página de resultados. Textos de Figma.
+       El h1 lo completa el componente con la búsqueda («Resultados para “…”»).
+       La banda de videos y notas llega del CMS del blog (slots articles-title y articles).
+       TODO (equipo): fuente de los videos según lo buscado y URL de Contacto. -->
+  <chint-search-page href-template="/productos/{slug}">
+    <h1 slot="title">Búsqueda</h1>
+    <chint-breadcrumbs slot="breadcrumbs">
+      <a href="/">Inicio</a>
+      <span>Búsqueda</span>
+    </chint-breadcrumbs>
+
+    <chint-section-heading slot="families-heading" show-link href="/productos">
+      <h2 slot="title">Buscá por familia</h2>
+    </chint-section-heading>
+
+    <chint-section-heading slot="articles-title" show-link href="/blog">
+      <h2 slot="title">Videos y notas</h2>
+    </chint-section-heading>
+    <chint-card-blog-article slot="articles" type="video" href="#post-1">
+      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+      <span slot="category">Contactor</span>
+      <span slot="type-label">Video</span>
+      <h3 slot="title">Cómo montar un relé térmico NXR-25 debajo del contactor NXC-25</h3>
+      <span slot="meta">Mayo 13, 2026 · 6:12 min</span>
+    </chint-card-blog-article>
+    <chint-card-blog-article slot="articles" type="article" href="#post-2">
+      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+      <span slot="category">Contactor</span>
+      <span slot="type-label">Artículo</span>
+      <h3 slot="title">Térmicas 6 kA vs 10 kA: cuál elegir para tu tablero</h3>
+      <span slot="meta">Mayo 9, 2026 · 5 min de lectura</span>
+    </chint-card-blog-article>
+    <chint-card-blog-article slot="articles" type="video" href="#post-3">
+      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+      <span slot="category">Contactor</span>
+      <span slot="type-label">Video</span>
+      <h3 slot="title">Reemplazo del módulo LED en pulsadores luminosos NP8 — un título largo para ver cómo se acomoda en varias líneas</h3>
+      <span slot="meta">Mayo 6, 2026 · 3:40 min</span>
+    </chint-card-blog-article>
+
+    <chint-cta-contact slot="cta">
+      <h2 slot="title">¿No encontraste lo que buscabas?</h2>
+      <p slot="text">Probá con el código del producto o consultá con un asesor técnico.</p>
+      <chint-button slot="action" href="/contacto" show-right-icon>Contactar a un asesor</chint-button>
+    </chint-cta-contact>
+  </chint-search-page>
+</main>

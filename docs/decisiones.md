@@ -493,3 +493,63 @@ Registro con fecha. Si una decisión no está acá, en AGENTS.md o en DESIGN.md,
 - **Accesorios (provisorio):** `grupo_accesorio` y `compatible_con` siguen vacíos: se mantiene `accesorios-inferidos.json`; los puntos de reemplazo están marcados `REEMPLAZO` en `src/data/`.
 - `scripts/familias.mjs` y `demo/fixtures/familias.json` ya no se usan (el menú sale del catálogo); `scripts/productos.mjs` solo regenera el fixture.
 
+## 2026-12-03 · 09 Contacto
+
+- La página 09 Contacto (`331:7150`) solo tiene una captura del sitio actual (`984:16605`). Pedido del equipo: construirla con el design system sin modificar ningún campo. La captura define el contenido; el aspecto sale de tab/list + tab, field/dropdown y button.
+- **Componente:** `<chint-contact-page>` (título, pestañas y formulario). Cumple lo que AGENTS.md pide a `<chint-contact-form>` (fetch a `src/config.js`, validación, honeypot, estados enviando · enviado · error); el formulario queda dentro de la página porque Figma no lo tiene como componente aparte.
+- **Tipos de consulta:** pestañas (tab md), no la barra en pastilla del sitio actual. Cada tipo es un `<h2>` de la página (indexable) que también es el título del panel; el tipo elegido va en la URL (`?tipo=`) y en el envío (`tipo`). Los cuatro tipos usan los mismos campos.
+- **Campos:** los seis del sitio actual con sus textos, todos obligatorios (a confirmar). Campo de texto con el control de field/dropdown (no hay componente de campo de texto en Figma). Provincia con field/dropdown y las 24 jurisdicciones.
+- **Verificación:** honeypot en vez del reCAPTCHA de la captura (AGENTS.md · Formulario). Se quita el placeholder «Example Text» del comentario (es un texto de relleno de la plantilla).
+- **Textos:** se corrigen los signos de apertura (¿…? ¡…!); los demás textos quedan como en la captura. El acento azul de «Escribinos!» no se replica: el h1 va en un solo color.
+
+## 2026-12-03 · 09 Contacto: rediseño
+
+- Pedido del equipo: diseñar la página en Figma (sección «09 Contacto — Rediseño (propuesta)», `1628:6050`) con los campos del sitio actual por tipo de consulta. Se probaron «Búsquedas activas» y una columna «Otras formas de contacto»; el equipo las sacó. card/job se borró de 00 Componentes.
+- **Componentes nuevos en Figma:** field/text (`1624:5192`), field/file (`1625:5143`) e icon/upload (`1624:5103`). En código viven dentro de `<chint-contact-page>` hasta que otro componente los use.
+- **Campos por tipo** (los del sitio actual): Técnicas y Comerciales, los seis de siempre; Proceso de Garantía suma «Nombre del comercio donde adquiriste el producto» y el ticket o factura; ¡Trabajá con nosotros! usa Domicilio real, Localidad, Provincia, Área (11 áreas) y el CV, sin Comentario. Archivos de hasta 10 MB.
+- **Envío:** sin archivo, JSON con las mismas claves de antes; con archivo, multipart/form-data. El webhook de n8n tiene que aceptar ambos.
+- **Jerarquía:** el h1 del encabezado va en `role/heading-1` y el h2 de cada tipo en `role/heading-2` (antes los dos medían lo mismo). En Mobile el encabezado va alineado a la izquierda: un título de tres líneas centrado se lee peor.
+- **Encabezado:** foto, velo y onda de 05 Descargas, para que las páginas internas compartan el mismo arranque. Foto provisoria (la de Descargas).
+
+## 2026-12-03 · 09 Contacto: dirección D
+
+- El primer rediseño se veía igual que antes. Se probaron en Figma tres direcciones (sección `1635:4074`): A, formulario en una tarjeta sobre el encabezado; B, cards de motivo (card/choice) con un resumen al costado; C, formulario por pasos. El equipo eligió una mezcla de A y B: **dirección D** (Desktop `1639:5903`, Mobile `1640:4621`).
+- **D:** la tarjeta flota sobre el encabezado y los tipos de consulta son pestañas con aspecto de botón, con ícono y nombre, sin radio ni descripción: tab/choice (`1639:5132`), nuevo en 00 Componentes. En código es `<chint-tab-choice>` dentro de `<chint-tab-list>` (sigue siendo un tablist). El ícono de cada tipo va en `data-chint-icon` del h2.
+- **Ancho:** con Futura BT los cuatro nombres al lado del ícono no entran en 960; la tarjeta pasa a 2 × `layout/measure-wide` (1040) y por debajo de 1200 las pestañas usan Layout Vertical (ícono arriba); en Mobile, 2 × 2.
+- card/choice (`1634:5138`) queda en Figma sin construir.
+
+## 2026-12-03 · 09 Contacto: dirección E
+
+- La dirección D se veía enorme y desproporcionada. El equipo pidió las proporciones del contacto de Macroled (`macroled.com.ar/contacto`) y eligió, entre tres propuestas (menú lateral, desplegable, dos pasos), el **tipo de consulta como desplegable**: dirección E (Desktop `1652:4747`, Mobile `1653:4871`, en la sección `1635:4074`). D queda como referencia.
+- **E:** la foto con velo llena el alto de la pantalla (menos el navbar) y no queda blanco; desde 1200, título a la izquierda y tarjeta a la derecha, en dos columnas iguales. El primer campo es field/dropdown «Tipo de consulta» con una opción por h2; la descripción del tipo va debajo como ayuda (`role/body-sm`, `text/tertiary`). El h2 sigue en el HTML (indexable y encabezado del formulario) pero oculto a la vista. Sin pestañas: `<chint-tab-choice>` queda sin uso en páginas.
+- **Campos de 48:** field/text suma Size=sm (`1624:5192`), como field/dropdown Size=sm; etiquetas `role/body-sm`; área de texto de 3 líneas; button Primary md. En 1440 × 900, Consultas Técnicas entra en la pantalla.
+- **Foto:** sin la onda de marca. La demo usa el skyline sin la franja blanca, extendido hacia arriba con su color de cielo (`demo/assets/contacto/hero.jpg`, 1920 × 1600) para que no se pixele. `TODO` (equipo): foto propia.
+
+## 2026-12-04 · 09 Contacto: vuelta a la dirección D
+
+- La dirección E no convenció al equipo en pantallas grandes (título a mitad de pantalla, tarjeta al costado). Pedido del equipo: volver a la **dirección D** tal como está en Figma (Desktop `1639:5903`, Mobile `1640:4621`): tarjeta centrada sobre la foto con velo; tipos de consulta como tab/choice; campos de 58, button Primary lg. `<chint-tab-choice>` vuelve a usarse.
+- La foto con velo ocupa **todo el fondo** de la sección, con `space/padding/4xl` arriba y abajo de la tarjeta (pedido del equipo; en Figma es una banda y la tarjeta se monta 128 · 96). No llena la pantalla y no lleva onda (Figma no la tiene).
+- **Sin título ni bajada visibles** (pedido del equipo): el h1 queda en el HTML, oculto a la vista (como 07 Nosotros); la bajada se quita. `TODO` (diseño): Figma todavía los muestra.
+- Se mantienen los campos por tipo de la propuesta `1628:6050`. La demo usa el skyline (`demo/assets/contacto/hero.jpg`), como el frame. `TODO` (equipo): foto propia.
+
+## 2026-12-04 · menu/primary y mega menú: estados sin saltos, sombra y velo
+
+Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) y de 02 Mega menu (`648:374`). Aplicado en código y en Figma el mismo día: el set, el gap del menú en navbar (`395:147`) y los cuatro frames Desktop del mega menú (con su velo).
+
+- **Doble subrayado:** Current page dibujaba una línea inferior y Hover subrayaba el texto; en la página actual con el puntero encima se veían dos líneas. Ahora Hover es un fondo `color/bg/subtle` (como el resto de los menús y Mobile), sin subrayado.
+- **Sin saltos de layout:** Current page cambiaba el padding y Open pasaba el texto a negrita, y el menú se corría al cambiar de página o abrir Productos (DESIGN.md §6). Ahora todos los estados miden lo mismo y usan `role/body`.
+- **Desktop:** pastilla de 40 (`space/padding/sm` · `sm-md`, `radius/md`). Open: `color/bg/brand-subtle` + `color/text/brand` y el chevron gira hacia arriba. Current page: `color/text/brand` y un indicador de `border/strong` en `gradient/brand` al pie, del ancho del contenido. El navbar baja el gap del menú a `space/gap/md` para mantener 40 entre textos, como en Figma.
+- **Mobile:** Current page usa el acento de menú (`size/accent-sm-*` en `gradient/brand-vertical`), como menu/family Selected, y la fila conserva `radius/lg` (antes barra izquierda sin radio). Pressed comprime la fila al 98 %.
+- **Mega menú y panel de búsqueda:** sombra `elevation/overlay` y velo `color/bg/inverse` a `opacity/scrim` sobre la página, debajo de la barra (DESIGN.md §8 · Overlays); clic en el velo cierra. Entrada de 180 ms (fundido y 8 px hacia abajo; solo fundido con movimiento reducido). El mega menú tiene tope de alto (pantalla menos la barra) y scrollea adentro: antes quedaba cortado si había muchas subfamilias. `TODO` (diseño): tokens de movimiento.
+- **Mega menú de alto fijo** (pedido del equipo): no cambia con la cantidad de familias o subfamilias. Mide la pantalla menos `layout/navbar-height` y una franja de `space/section/lg` donde se ve el velo (692 en 1440 × 900); cada columna scrollea por su cuenta. Padding vertical de las columnas: `space/padding/2xl` (antes `xl-2xl`). En Figma, los frames de 02 Mega menu miden una pantalla de referencia (900, 1080 y 1440 de alto) con el velo al pie.
+
+## 2026-12-04 · Alto mínimo de página y esqueleto de carga
+
+- Cada `<chint-*-page>` ocupa al menos `100dvh` menos `layout/navbar-height`: el footer no sube mientras cargan los datos ni cuando hay poco contenido. Está en `pageCss` de `src/base/page.js`.
+- Mientras carga Typesense, las páginas muestran un esqueleto con la forma de lo que va a cargar (pedido del equipo): en Productos, migas, título, columna de filtros, barra de resultados (buscador, orden y vista) y grilla; en la Ficha, product/summary (migas, foto, nombre, variantes, acción), pestañas y un grupo de especificaciones; en Buscador y Descargas, pestañas (Buscador), filtro Familia, barra de resultados y grilla; en Home y Nosotros, las cards de la banda que carga. Cada página arma las piezas de `src/base/page.js` dentro de sus propias clases de layout. Bloques `color/bg/muted` sin animación, como el estado Loading de search/suggestion; los altos salen de los interlineados de los roles y de los controles de 48. El aviso «Cargando…» queda solo para lectores de pantalla.
+- En Buscador y Descargas el esqueleto aparece solo si no hay resultados a la vista: al cambiar filtros u orden quedan los anteriores hasta que llegan los nuevos.
+- **Provisorio:** Figma no tiene estado de carga de página. `TODO` (diseño): dibujarlo en 00 Componentes.
+
+## 2026-12-04 · 08 Blog alineado al sistema
+
+- Frames de 08 Blog y sets de «Componentes — Blog» pasados a variables semánticas y estilos `role/*` en Figma. h1 del listado en `role/heading-2` (como Productos, Descargas y Buscador); «Explorar por familia» y «Artículos relacionados» con section/heading («Ver todo el blog» es su link); «Ver más» con button Secondary md. El diagrama del artículo queda como ilustración de contenido, sin variables.
