@@ -1,0 +1,16 @@
+<!--
+  Navbar (todas las páginas)
+  Dónde: un Code Embed dentro de un componente (Symbol) de Webflow, arriba de todo en cada página.
+  Se edita acá (src/pages/) y se pega en Webflow. Primera versión armada desde la demo (demo/).
+  - La página actual se marca sola según la URL: no hace falta aria-current.
+  - Productos abre el mega menú (data-chint-menu="products"); las familias salen de los datos.
+-->
+<chint-navbar>
+  <a slot="links" href="/productos" data-chint-menu="products">Productos</a>
+  <a slot="links" href="/descargas">Descargas</a>
+  <a slot="links" href="/blog">Blog</a>
+  <a slot="links" href="/nosotros">Nosotros</a>
+  <a slot="links" href="/contacto">Contacto</a>
+  <a slot="cta" href="/contacto">Consultar con un asesor</a>
+  <span slot="legal">Representante exclusivo: Coresa Group</span>
+</chint-navbar>

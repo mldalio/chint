@@ -1,9 +1,8 @@
 /* <chint-article-toc-item> · Figma: article/toc-item (1246:3663). Solo tokens semánticos.
-   Fila con padding vertical 6 y gap space/gap/sm-md: indicador de 2 × 24 y etiqueta role/body-sm.
+   Fila con padding vertical space/padding/xs y gap space/gap/sm-md: indicador de 2 × 24 y etiqueta role/body-sm.
    Default: indicador color/border/strong, etiqueta color/text/secondary. Active: indicador gradient/brand-vertical
    (la barra de ítem activo del sistema) y etiqueta role/body-sm-strong en color/text/primary.
-   TODO (diseño): el set está en hex sin variables (#dbdbdb · #212121 · #4d4d4d) y el padding vertical de 6 no tiene
-   token (se usa space/padding/xs, 4). El indicador activo en Figma es gris oscuro, no el gradiente. Sin Hover. */
+   Variables y gradiente enlazados en Figma desde 2026-12-04. Sin Hover. */
 :host { display: block; min-inline-size: 0; }
 
 .item {

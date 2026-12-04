@@ -1,0 +1,35 @@
+<!--
+  Footer (todas las páginas)
+  Dónde: un Code Embed dentro de un componente (Symbol) de Webflow, al final de cada página.
+  Se edita acá (src/pages/) y se pega en Webflow. Primera versión armada desde la demo (demo/).
+  - TODO (equipo): URLs de las redes (hoy #instagram, #youtube, #linkedin, #facebook).
+  - TODO (equipo): «Accesorios» apunta a /accesorios, que no existe (los accesorios se ven en la ficha y en Descargas).
+-->
+<chint-footer>
+  <p slot="description">Representante oficial de CHINT en Argentina. Soluciones de protección y control eléctrico para la industria y la construcción.</p>
+  <a slot="phone" href="tel:08102222882">0810-222-2882</a>
+  <div slot="column">
+    <p>Productos</p>
+    <a href="/productos/riel-din">Riel DIN</a>
+    <a href="/productos/interruptor-caja-moldeada">Interruptor caja moldeada</a>
+    <a href="/productos/comando-motor">Comando motor</a>
+    <a href="/productos/medicion">Medición</a>
+    <a href="/productos">Ver todas las categorías</a>
+  </div>
+  <div slot="column">
+    <p>Información</p>
+    <a href="/descargas">Descargas</a>
+    <a href="/accesorios">Accesorios</a>
+    <a href="/blog">Blog</a>
+    <a href="/contacto">Contacto</a>
+  </div>
+  <div slot="column">
+    <p>Redes</p>
+    <a href="#instagram" data-chint-icon="social-instagram">Instagram</a>
+    <a href="#youtube" data-chint-icon="social-youtube">YouTube</a>
+    <a href="#linkedin" data-chint-icon="social-linkedin">LinkedIn</a>
+    <a href="#facebook" data-chint-icon="social-facebook">Facebook</a>
+  </div>
+  <p slot="bottom">© 2026 CHINT Argentina. Todos los derechos reservados.</p>
+  <p slot="bottom">Representante exclusivo: Coresa Group</p>
+</chint-footer>

@@ -1,0 +1,113 @@
+<!--
+  08 Blog (detalle de artículo)
+  Dónde: Code Embed del template de la publicación (provisoria /blog/<publicación>).
+  Se edita acá (src/pages/) y se pega en Webflow. Primera versión armada desde la demo (demo/).
+  - Imágenes: subirlas a Webflow (Assets) y reemplazar cada src="TODO-asset/…" por su URL. Los archivos están en demo/assets/.
+  - Título, cuerpo, autor y relacionados son de ejemplo. TODO (equipo): fuente de datos del blog y si el detalle es un template del CMS (entonces cada texto sale de sus campos).
+-->
+<main>
+  <!-- Webflow: este bloque va en un Code Embed del template de la publicación. TODO (equipo): fuente de datos del blog.
+       video-href: URL del video (TODO diseño: ¿reproductor embebido o link al video?). -->
+  <chint-article-page video-href="https://www.youtube.com/">
+    <chint-breadcrumbs slot="breadcrumbs">
+      <a href="/">Inicio</a>
+      <a href="/blog">Blog</a>
+      <a href="/blog?familia=comando-motor">Comando motor</a>
+      <span>Arranque estrella-triángulo con contactores NXC</span>
+    </chint-breadcrumbs>
+    <h1 slot="title">Arranque estrella-triángulo con contactores NXC: armado completo del tablero</h1>
+    <span slot="category">Comando motor</span>
+    <span slot="type-label">Video</span>
+    <span slot="meta">Mayo 13, 2026 · Video de 8 min</span>
+    <span slot="author-name">Equipo técnico CHINT</span>
+    <span slot="author-meta">Actualizado el Mayo 13, 2026</span>
+
+    <img slot="media" src="TODO-asset/blog/tablero-nxm.png" alt="Tablero con interruptor CHINT NXM">
+    <span slot="duration">08:12</span>
+    <p slot="caption">Video: armado completo de un arranque estrella-triángulo con contactores NXC, relé térmico NXR-25 y temporizador F5-T2.</p>
+
+    <p slot="body">El arranque estrella-triángulo es uno de los métodos más usados para poner en marcha motores trifásicos de mediana potencia. Al conectar primero el bobinado en estrella y luego en triángulo, la corriente de arranque se reduce a aproximadamente un tercio, protegiendo la red y el propio motor.</p>
+    <h2 slot="body">¿Por qué usar un arranque estrella-triángulo?</h2>
+    <p slot="body">Un arranque directo puede demandar entre 6 y 8 veces la corriente nominal del motor. Esto genera caídas de tensión, disparos de protecciones y esfuerzos mecánicos innecesarios en bombas, ventiladores y compresores.</p>
+    <p slot="body">Con contactores CHINT NXC y un temporizador dedicado, el cambio de estrella a triángulo se hace de forma automática y segura, con enclavamientos que impiden el cierre simultáneo de ambos contactores.</p>
+    <h2 slot="body">Materiales necesarios</h2>
+    <ul slot="body" role="list">
+      <chint-list-check-item>3 contactores CHINT NXC-25 (línea, estrella y triángulo)</chint-list-check-item>
+      <chint-list-check-item>1 relé térmico NXR-25 ajustado a la corriente de fase</chint-list-check-item>
+      <chint-list-check-item>1 temporizador estrella-triángulo F5-T2</chint-list-check-item>
+      <chint-list-check-item>Pulsadores de marcha y parada, y cable de control de 1,5 mm²</chint-list-check-item>
+    </ul>
+    <figure slot="body">
+      <img src="TODO-asset/blog/diagrama-estrella-triangulo.png" width="880" height="560" alt="Diagrama de potencia y de control del arranque estrella-triángulo: Q1 interruptor, KM1 contactor de línea, KM2 contactor triángulo, KM3 contactor estrella, F1 relé térmico NXR-25, KT temporizador F5-T2, S0 parada y S1 marcha.">
+      <figcaption>Figura 1. Diagrama de potencia y control del arranque estrella-triángulo.</figcaption>
+    </figure>
+    <h2 slot="body">Paso a paso del cableado</h2>
+    <ol slot="body" role="list">
+      <chint-article-step><span slot="number">1</span>Monta los componentes en riel DIN<span slot="description">Fija los tres contactores NXC, el relé térmico y el temporizador F5-T2 dejando espacio suficiente para el cableado y la ventilación.</span></chint-article-step>
+      <chint-article-step><span slot="number">2</span>Cablea el circuito de potencia<span slot="description">Conecta la línea al contactor principal (KM1) y lleva las salidas U1-V1-W1 y U2-V2-W2 hacia los contactores de triángulo (KM2) y estrella (KM3).</span></chint-article-step>
+      <chint-article-step><span slot="number">3</span>Instala el relé térmico<span slot="description">Colócalo aguas abajo del contactor principal y ajústalo a la corriente de fase: In / √3.</span></chint-article-step>
+      <chint-article-step><span slot="number">4</span>Cablea el circuito de control<span slot="description">Integra el temporizador F5-T2 y los enclavamientos eléctricos entre KM2 y KM3 para evitar que se energicen al mismo tiempo.</span></chint-article-step>
+      <chint-article-step><span slot="number">5</span>Prueba y ajusta el tiempo de conmutación<span slot="description">Arranca sin carga, verifica la secuencia y ajusta el temporizador entre 5 y 10 segundos según la inercia del motor.</span></chint-article-step>
+    </ol>
+    <chint-callout-info slot="body">Importante<span slot="text">Nunca omitas el enclavamiento entre los contactores de estrella y triángulo: su cierre simultáneo provoca un cortocircuito entre fases.</span></chint-callout-info>
+    <h2 slot="body">Errores comunes</h2>
+    <p slot="body">Los fallos más frecuentes son ajustar el relé térmico a la corriente de línea en lugar de la de fase, invertir el orden de las salidas U2-V2-W2 y configurar tiempos de conmutación demasiado cortos, lo que genera picos de corriente al pasar a triángulo.</p>
+
+    <h2 slot="products-label">Productos relacionados</h2>
+    <chint-product-mini-card slot="products" href="/productos/nxc-25-220v-50-60hz">
+      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+      Contactor CHINT NXC-25<span slot="link">Ver producto</span>
+    </chint-product-mini-card>
+    <chint-product-mini-card slot="products" href="/productos/nxr-25-1-1-6a">
+      <img slot="image" src="https://imagescoresabucket.s3.amazonaws.com/CHINT/NXR-25%201-1.6A.png" alt="">
+      Relé térmico NXR-25<span slot="link">Ver producto</span>
+    </chint-product-mini-card>
+    <chint-product-mini-card slot="products" href="/productos/f5-t2">
+      Temporizador F5-T2 (sin imagen)<span slot="link">Ver producto</span>
+    </chint-product-mini-card>
+
+    <chint-cta-advisor slot="cta">
+      <h2 slot="title">¿Necesitas asesoría técnica?</h2>
+      <p slot="text">Nuestro equipo te ayuda a seleccionar los componentes CHINT adecuados para tu tablero.</p>
+      <chint-button slot="action" tone="on-dark" href="/contacto" show-right-icon>Contactar a un asesor</chint-button>
+    </chint-cta-advisor>
+
+    <chint-section-heading slot="related-heading" show-link href="/blog">
+      <h2 slot="title">Artículos relacionados</h2>
+      <span slot="link">Ver todo el blog</span>
+    </chint-section-heading>
+    <p slot="related-lead">Más guías y videos sobre comando motor.</p>
+
+    <chint-card-blog-article slot="related" type="video" href="/blog/montar-rele-termico-nxr-25" show-products>
+      <img slot="image" src="TODO-asset/blog/riel-din.png" alt="">
+      <span slot="category">Comando motor</span>
+      <span slot="type-label">Video</span>
+      <h3 slot="title">Cómo montar un relé térmico NXR-25 debajo del contactor NXC-25</h3>
+      <span slot="meta">Mayo 13, 2026 · 6:12 min</span>
+      <span slot="products-label">Producto relacionado</span>
+      <a slot="products" href="/productos/nxr-25-1-1-6a">Relé térmico NXR-25</a>
+    </chint-card-blog-article>
+
+    <chint-card-blog-article slot="related" type="article" href="/blog/manija-rotativa-erh-m1" show-products>
+      <img slot="image" src="TODO-asset/blog/pulsadores-hongo.jpg" alt="">
+      <span slot="category">Interruptor caja moldeada</span>
+      <span slot="type-label">Guía</span>
+      <h3 slot="title">Instalación de la manija rotativa ERH-M1 en el NXM-125S</h3>
+      <span slot="meta">Mayo 2, 2026 · 8 min de lectura</span>
+      <span slot="products-label">Productos relacionados (3)</span>
+      <a slot="products" href="/productos/nxm-125s">Interruptor NXM-125S</a>
+      <a slot="products" href="/productos/erh-m1">Manija rotativa ERH-M1</a>
+      <a slot="products" href="/productos/ax-m1-r">Contactos auxiliares AX</a>
+    </chint-card-blog-article>
+
+    <chint-card-blog-article slot="related" type="article" href="/blog/rele-disparo-remoto" show-products>
+      <img slot="image" src="TODO-asset/blog/tablero-cableado.jpg" alt="">
+      <span slot="category">Riel DIN</span>
+      <span slot="type-label">Artículo</span>
+      <h3 slot="title">Qué es un relé de disparo remoto y cuándo usarlo</h3>
+      <span slot="meta">Abril 24, 2026 · 5 min de lectura</span>
+      <span slot="products-label">Producto relacionado</span>
+      <a slot="products" href="/productos/sht-x1">Disparo remoto SHT-X1</a>
+    </chint-card-blog-article>
+  </chint-article-page>
+</main>

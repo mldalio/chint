@@ -527,7 +527,7 @@
 
 ## Componentes — Blog
 
-> Sets de la sección «Componentes — Blog» de 00 Componentes, que usa el detalle de artículo de 08 Blog. Están en hex sin variables enlazadas (TODO diseño): en código se usan los semánticos más cercanos y cada README lista los valores.
+> Sets de la sección «Componentes — Blog» de 00 Componentes, que usa el detalle de artículo de 08 Blog. Desde 2026-12-04 usan variables semánticas enlazadas; las medidas sin token se listan en cada README.
 
 - **article/step** ([`1246:3629`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1246-3629)) — Paso numerado de una guía o instructivo: número, título y descripción.
 - **callout/info** ([`1246:3638`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1246-3638)) — Nota destacada dentro del contenido (advertencias o consejos importantes).
@@ -541,4 +541,4 @@
 
 - `<chint-blog-page>` (listado): migas; columna de filtros de selección única (search/bar, filter/group con filter/option Control=None: Tipo de contenido con íconos y Familia de producto, con cantidades); título y bajada; dos destacados (card/blog-article Size=Featured), grilla de card/blog-article de 3 · 2 · 1 columnas con «Ver más» (de a 9); «Explorar por familia» con card/family md Leading sobre `bg/subtle`. Por debajo de 1024, buscador + botón Filtros (filter/drawer). Las publicaciones llegan como cards en el HTML con `data-chint-type`, `data-chint-family` y `data-chint-featured`; estado en la URL (`?tipo=`, `?familia=`, `?q=`). Demo: `demo/blog.html` (`/blog`).
 - `<chint-article-page>` (detalle): encabezado (h1, categoría, tipo, meta, autor y Compartir: copiar enlace, correo y WhatsApp), media principal (miniatura con play y duración; `video-href`) y pie, cuerpo (`slot="body"`: p, h2, ul con list/check-item, ol con article/step, figure, callout/info) con sidebar (índice article/toc-item armado con los h2 y scroll spy, product/mini-card y cta/advisor), y «Artículos relacionados» (card/blog-article) sobre `bg/subtle`. Por debajo de 1024, la sidebar va debajo del contenido. Demo: `demo/articulo.html` (`/blog/<publicación>`).
-- `TODO` (equipo): fuente de datos del blog. `TODO` (diseño): frames en hex sin variables, botones dibujados a mano («Ver más», «Ver todo el blog»), reproductor del video y comportamiento de la sidebar al desplazar.
+- `TODO` (equipo): fuente de datos del blog. `TODO` (diseño): reproductor del video y comportamiento de la sidebar al desplazar. Frames alineados al sistema el 2026-12-04: h1 `role/heading-2`, section/heading en «Explorar por familia» y «Artículos relacionados», button Secondary en «Ver más».

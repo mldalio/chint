@@ -4,6 +4,7 @@
 // El template del CMS imprime el slug (data-product) y el <h1> con el nombre (slot "title"); el resto lo trae el componente.
 // navbar y footer no son parte de este componente: van en la página.
 import { ChintElement } from '../../base/chint-element.js';
+import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
 import { getProductPage } from '../../data/productos.js';
 import '../breadcrumbs/breadcrumbs.js';
 import '../product-media/product-media.js';
@@ -64,13 +65,17 @@ const el = (tag, attrs = {}, ...children) => {
 };
 
 export class ChintProductPage extends ChintElement {
-  static styles = css;
+  static styles = `${pageCss}\n${css}`;
   static observedAttributes = ['data-product', 'href-template'];
 
   render() {
     this._status = el('p', { class: 'status role-body', role: 'status' });
     this._root = el('div', { class: 'page' });
-    this.shadowRoot.append(this._status, this._root);
+    // Esqueleto con el layout de la ficha: product/summary, pestañas y un grupo de especificaciones.
+    this._skeleton = skeleton('div', 'page', sk.summary(),
+      el('div', { class: 'tabs' }, sk.tabs(3)),
+      el('div', { class: 'panel' }, el('div', { class: 'groups' }, sk.specGroup(6))));
+    this.shadowRoot.append(this._status, this._skeleton, this._root);
     this._mobile = matchMedia('(max-width: 767px)');
     this._mobile.addEventListener('change', () => this._sizeTabs());
   }
@@ -92,6 +97,7 @@ export class ChintProductPage extends ChintElement {
     this._status.textContent = T.loading;
     this._status.hidden = false;
     this._root.replaceChildren();
+    setLoading(this._skeleton, this._status, true);
     let page;
     try {
       page = slug ? await getProductPage(slug) : null;
@@ -100,10 +106,12 @@ export class ChintProductPage extends ChintElement {
       console.error(e);
       this._status.textContent = T.error;
       this.removeAttribute('aria-busy');
+    setLoading(this._skeleton, this._status, false);
       return;
     }
     if (ticket !== this._ticket) return;
     this.removeAttribute('aria-busy');
+    setLoading(this._skeleton, this._status, false);
     if (!page) {
       this._status.textContent = T.notFound;
       return;

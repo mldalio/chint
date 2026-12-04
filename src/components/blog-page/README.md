@@ -10,7 +10,7 @@ Listado del blog. Las publicaciones llegan como `<chint-card-blog-article>` en e
   <h1 slot="title">Blog</h1>
   <p slot="lead">Guías, videos y notas técnicas…</p>
   <chint-card-blog-article slot="posts" data-chint-type="video" data-chint-family="comando-motor" data-chint-featured href="/blog/…">…</chint-card-blog-article>
-  <h2 slot="families-heading">Explorar por familia</h2>
+  <chint-section-heading slot="families-heading"><h2 slot="title">Explorar por familia</h2></chint-section-heading>
   <p slot="families-lead">…</p>
 </chint-blog-page>
 ```

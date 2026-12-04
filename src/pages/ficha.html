@@ -1,0 +1,14 @@
+<!--
+  06 Ficha de producto
+  Dónde: Code Embed del template de la colección Productos del CMS.
+  Se edita acá (src/pages/) y se pega en Webflow. Primera versión armada desde la demo (demo/).
+  - Reemplazar TODO-CMS-Slug por el campo Slug del ítem y TODO-CMS-Name por el campo Name (en el editor del embed: «+ Add Field»).
+  - El resto de la ficha lo trae el componente desde Typesense.
+  - TODO (equipo): estructura de URL de la ficha (provisoria /productos/<slug>, docs/urls.md).
+-->
+<main>
+  <!-- Webflow (template del CMS): data-product = slug del ítem; el h1 = nombre del ítem. -->
+  <chint-product-page data-product="TODO-CMS-Slug" href-template="/productos/{slug}">
+    <h1 slot="title">TODO-CMS-Name</h1>
+  </chint-product-page>
+</main>

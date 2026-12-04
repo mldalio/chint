@@ -10,6 +10,7 @@
 // destacados. TODO (equipo): fuente de datos del blog. El componente filtra, cuenta y pagina en el navegador.
 // Estado en la URL: ?tipo=…&familia=…&q=…
 import { ChintElement } from '../../base/chint-element.js';
+import { pageCss } from '../../base/page.js';
 import { getMenuFamilies } from '../../data/familias.js';
 import '../search-bar/search-bar.js';
 import '../filter-group/filter-group.js';
@@ -59,7 +60,7 @@ const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().tri
 const fmt = new Intl.NumberFormat('es-AR');
 
 export class ChintBlogPage extends ChintElement {
-  static styles = css;
+  static styles = `${pageCss}\n${css}`;
 
   render() {
     const params = new URLSearchParams(location.search);

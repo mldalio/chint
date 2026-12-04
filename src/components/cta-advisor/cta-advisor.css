@@ -1,7 +1,6 @@
 /* <chint-cta-advisor> · Figma: cta/advisor (1246:3654). Solo tokens semánticos.
-   Caja color/bg/brand-pressed (variable enlazada en Figma), gap space/gap/md, padding 32 · 24.
-   TODO (diseño): padding 32 · 24 y radio 20 sin variables: se usan space/padding/xl-2xl · space/padding/lg y
-   radius/xl. El texto está en #dbdbdb (sin variable): se usa color/text/inverse. */
+   Caja color/bg/brand-pressed, gap space/gap/md, padding space/padding/xl-2xl · space/padding/lg, radius/xl y textos
+   color/text/inverse (variables enlazadas en Figma desde 2026-12-04). */
 :host { display: block; min-inline-size: 0; }
 
 .card {

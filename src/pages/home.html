@@ -1,0 +1,88 @@
+<!--
+  01 Home
+  Dónde: Code Embed de la página Home (/).
+  Se edita acá (src/pages/) y se pega en Webflow. Primera versión armada desde la demo (demo/).
+  - Imágenes: subirlas a Webflow (Assets) y reemplazar cada src="TODO-asset/…" por su URL. Los archivos están en demo/assets/.
+  - featured: slugs de los productos destacados. TODO (equipo): de dónde sale la lista.
+  - Las cards de notas (card/blog-article) son de ejemplo: TODO (equipo) fuente de datos del blog. Un Collection List de Webflow no puede llenar los slots de un componente desde afuera.
+-->
+<main>
+  <!-- Webflow: este bloque va completo en un Code Embed de la Home. Textos de Figma.
+       featured: slugs de los productos destacados (TODO equipo: de dónde sale la lista).
+       Imágenes de categoría: provisorias en src/data/familias.js (TODO datos: imagen de cada categoría en la base).
+       El blog llega del CMS del blog (slot articles). TODO (equipo): URL del catálogo general, de Contacto y del blog. -->
+  <chint-home-page
+    featured="nxc-09-24v-50hz nxc-09-220v-50hz nxb-63-1p-c1-6ka nxhb-125-4p-125a nm8n-250hvs-tm-250-3p nl1-100-4p-100a-100ma-a-s-10ka nxr-100-23-32a nxz-125-4b-125a"
+    featured-href="/productos"
+    href-template="/productos/{slug}">
+    <h1 slot="title">CHINT Argentina</h1>
+    <img slot="slides" src="TODO-asset/home/hero-nl210.jpg" alt="CHINT NL210 Tipo B: el diferencial que exige la norma para carga de vehículos eléctricos">
+    <img slot="slides" src="TODO-asset/home/hero-nl210.jpg" alt="CHINT NL210 Tipo B (segunda imagen de ejemplo)">
+    <img slot="slides" src="TODO-asset/home/hero-nl210.jpg" alt="CHINT NL210 Tipo B (tercera imagen de ejemplo)">
+
+    <h2 slot="featured-heading">Destacados</h2>
+
+    <chint-section-heading slot="categories-heading" show-link href="/productos">
+      <h2 slot="title">Categorías</h2>
+    </chint-section-heading>
+
+    <img slot="about-image" src="TODO-asset/home/sobre-chint.jpg" alt="">
+    <p slot="about-eyebrow">Sobre CHINT</p>
+    <h2 slot="about-title">CHINT en Argentina, de la mano de Coresa Group</h2>
+    <p slot="about-body">Representante exclusivo de la marca en el país. Conocé toda la línea de productos.</p>
+    <chint-button slot="about-action" size="lg" href="/nosotros">Conocé más</chint-button>
+
+    <chint-section-heading slot="articles-heading" show-link href="/blog">
+      <h2 slot="title">Blog</h2>
+    </chint-section-heading>
+    <chint-card-blog-article slot="articles" type="video" href="#post-1">
+      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+      <span slot="category">Comando motor</span>
+      <span slot="type-label">Video</span>
+      <h3 slot="title">Cómo montar un relé térmico NXR-25 debajo del contactor NXC-25</h3>
+      <span slot="meta">Mayo 13, 2026 · 6:12 min</span>
+    </chint-card-blog-article>
+    <chint-card-blog-article slot="articles" type="article" href="#post-2">
+      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+      <span slot="category">Riel DIN</span>
+      <span slot="type-label">Artículo</span>
+      <h3 slot="title">Térmicas 6 kA vs 10 kA: cuál elegir para tu tablero</h3>
+      <span slot="meta">Mayo 9, 2026 · 5 min de lectura</span>
+    </chint-card-blog-article>
+    <chint-card-blog-article slot="articles" type="video" href="#post-3">
+      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+      <span slot="category">Señalización</span>
+      <span slot="type-label">Video</span>
+      <h3 slot="title">Reemplazo del módulo LED en pulsadores luminosos NP8</h3>
+      <span slot="meta">Mayo 6, 2026 · 3:40 min</span>
+    </chint-card-blog-article>
+
+    <chint-section-heading slot="downloads-heading" show-link href="/descargas">
+      <h2 slot="title">Descargas</h2>
+      <span slot="link">Ver todas las descargas</span>
+    </chint-section-heading>
+    <chint-card-download slot="downloads" media="icon" icon="book-open">
+      <h3 slot="title">Catálogo general CHINT</h3>
+      <span slot="description">PDF · Todas las familias de producto</span>
+      <chint-button slot="action" type="secondary" href="#catalogo" show-right-icon right-icon="download">Descargar catálogo</chint-button>
+    </chint-card-download>
+    <chint-card-download slot="downloads" media="icon" icon="file-text">
+      <h3 slot="title">Accesorios y manuales</h3>
+      <span slot="description">Buscá por código o modelo de producto</span>
+      <chint-button slot="action" type="secondary" href="/descargas" show-right-icon>Ir a accesorios</chint-button>
+    </chint-card-download>
+
+    <h2 slot="faq-heading">Preguntas frecuentes</h2>
+    <p slot="faq-body">¿No encontrás lo que buscás? Escribinos y te ayudamos.</p>
+    <a slot="faq-link" href="/contacto">Ir a Contacto →</a>
+    <chint-faq-item slot="faq">¿Dónde puedo comprar productos CHINT en Argentina?<p slot="answer">Respuesta pendiente (TODO equipo).</p></chint-faq-item>
+    <chint-faq-item slot="faq">¿Quién es el representante oficial de CHINT en el país?<p slot="answer">Coresa Group es el representante exclusivo de CHINT en Argentina.</p></chint-faq-item>
+    <chint-faq-item slot="faq">¿Cómo descargo el catálogo general?<p slot="answer">Respuesta pendiente (TODO equipo).</p></chint-faq-item>
+    <chint-faq-item slot="faq">¿Dónde encuentro los accesorios y manuales de un producto?<p slot="answer">En la ficha de cada producto (pestañas Accesorios y Documentos) y en Descargas.</p></chint-faq-item>
+    <chint-faq-item slot="faq">¿Cómo busco un producto por código o modelo?<p slot="answer">Respuesta pendiente (TODO equipo).</p></chint-faq-item>
+
+    <img slot="newsletter-image" src="TODO-asset/home/newsletter.png" alt="">
+    <h2 slot="newsletter-title">Suscribite al newsletter</h2>
+    <p slot="newsletter-text">Recibí lanzamientos, novedades y fichas técnicas de CHINT.</p>
+  </chint-home-page>
+</main>

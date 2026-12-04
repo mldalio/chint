@@ -1,6 +1,5 @@
 /* <chint-article-page> · Figma: 08 Blog, Detalle de artículo (1067:28881 y sus anchos). Solo tokens semánticos.
-   TODO (diseño): el frame está mayormente en hex sin variables (#212121, #6b6b6b, #dbdbdb, radios 20 y 8): se usan
-   color/text/primary, color/text/tertiary, color/border/default, radius/xl y radius/sm. */
+   Colores, radios y estilos de texto enlazados a variables en Figma desde 2026-12-04. */
 :host { display: block; min-inline-size: 0; background: var(--chint-color-bg-page); }
 [hidden] { display: none !important; }
 .visually-hidden {
@@ -43,8 +42,7 @@
 }
 
 /* Etiquetas + meta: gap space/gap/md (entre chip y tipo, space/gap/sm). Como card/blog-article: chip color/bg/subtle,
-   radius/sm, padding space/padding/xs · sm, role/label en mayúsculas; tipo y meta en color/text/tertiary.
-   TODO (diseño): categoría y tipo en 11 px sin estilo role/* en Figma; se usa role/label (12). */
+   radius/sm, padding space/padding/xs · sm, role/label en mayúsculas; tipo y meta en color/text/tertiary. */
 .tags { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--chint-space-gap-md); row-gap: var(--chint-space-gap-sm); }
 .tag-group { display: flex; align-items: center; gap: var(--chint-space-gap-sm); }
 .category {
@@ -236,8 +234,8 @@
 
 /* ── Artículos relacionados ──
    Banda color/bg/subtle. Figma: padding ~96 (space/section/md), encabezado → cards 48 (space/gap/2xl), cards con gap 32.
-   Encabezado: h2 role/heading-2 y bajada role/body en color/text/tertiary (gap space/gap/sm), botón a la derecha.
-   TODO (diseño): el botón «Ver todo el blog» está dibujado a mano (borde #212121, radio 8); se usa button Secondary md. */
+   Encabezado: <chint-section-heading> (acento, h2 y link «Ver todo el blog», como Home) y bajada role/body en
+   color/text/tertiary, gap space/gap/sm. */
 .related { background: var(--chint-color-bg-subtle); }
 .related-inner {
   display: flex;
@@ -245,19 +243,7 @@
   gap: var(--chint-space-gap-2xl);
   padding-block: var(--chint-space-section-md);
 }
-.related-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--chint-space-gap-lg); }
 .related-titles { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
-.related-action { display: flex; flex: none; }
-::slotted([slot="related-heading"]) {
-  margin: 0;
-  color: var(--chint-color-text-primary);
-  font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-heading-2-size);
-  line-height: var(--chint-type-heading-2-leading);
-  letter-spacing: var(--chint-type-heading-2-tracking);
-  font-weight: var(--chint-font-weight-bold);
-  overflow-wrap: anywhere;
-}
 ::slotted([slot="related-lead"]) {
   margin: 0;
   color: var(--chint-color-text-tertiary);
@@ -281,9 +267,8 @@
   .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- Mobile (≤ 767): media 16:9, encabezado de relacionados apilado, cards en una columna ---------- */
+/* ---------- Mobile (≤ 767): media 16:9, cards en una columna ---------- */
 @media (max-width: 767px) {
   .media-box { aspect-ratio: 16 / 9; border-radius: var(--chint-radius-lg); }
-  .related-header { flex-direction: column; align-items: flex-start; }
   .related-grid { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-lg); }
 }

@@ -1,8 +1,8 @@
 /* <chint-product-mini-card> · Figma: product/mini-card (1246:3645). Solo tokens semánticos.
    Fila con gap space/gap/md: foto de 72 sobre color/bg/subtle y textos (nombre role/body-sm-strong, «Ver producto»
    role/label-lg) en color/text/primary con gap space/gap/xs.
-   TODO (diseño): el set está en hex sin variables y la foto mide 72 sin token (se usa size/thumbnail-lg, 80, el más
-   cercano); radio 12 de la foto = radius/md. Sin Hover en Figma. */
+   Foto con radius/md (variables enlazadas en Figma desde 2026-12-04). TODO (token): la foto mide 72 sin token (se usa
+   size/thumbnail-lg, 80, el más cercano). Sin Hover en Figma. */
 :host { display: block; min-inline-size: 0; }
 
 .card {

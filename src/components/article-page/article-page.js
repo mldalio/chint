@@ -8,6 +8,7 @@
 // slot="body" (p, h2, ul con list/check-item, ol con article/step, figure, callout/info): el índice se arma con los h2.
 // TODO (equipo): fuente de datos del blog.
 import { ChintElement } from '../../base/chint-element.js';
+import { pageCss } from '../../base/page.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import '../button-icon/button-icon.js';
 import '../article-toc-item/article-toc-item.js';
@@ -38,7 +39,7 @@ const slot = (name) => el('slot', { name });
 const slugify = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export class ChintArticlePage extends ChintElement {
-  static styles = `${iconStyles}\n${css}`;
+  static styles = `${pageCss}\n${iconStyles}\n${css}`;
   static observedAttributes = ['video-href'];
 
   render() {
@@ -82,12 +83,10 @@ export class ChintArticlePage extends ChintElement {
       el('div', { class: 'content' }, this._bodySlot, el('hr', { class: 'end' })),
       el('div', { class: 'sidebar' }, this._toc, this._products, slot('cta')));
 
-    // Artículos relacionados: encabezado (h2, bajada y botón) y una fila de card/blog-article.
+    // Artículos relacionados: encabezado (section/heading con el link y bajada) y una fila de card/blog-article.
     this._relatedSlot = slot('related');
     this._related = el('section', { class: 'related' }, inner('related-inner',
-      el('div', { class: 'related-header' },
-        el('div', { class: 'related-titles' }, slot('related-heading'), slot('related-lead')),
-        el('div', { class: 'related-action' }, slot('related-action'))),
+      el('div', { class: 'related-titles' }, slot('related-heading'), slot('related-lead')),
       el('div', { class: 'related-grid' }, this._relatedSlot)));
 
     this.shadowRoot.append(inner('crumbs', slot('breadcrumbs')), header, this._media, body, this._related);

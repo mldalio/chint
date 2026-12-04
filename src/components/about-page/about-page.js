@@ -5,6 +5,7 @@
 // familias, desde src/data/familias.js (las mismas categorías del mega menú).
 // navbar y footer no son parte de este componente: van en la página.
 import { ChintElement } from '../../base/chint-element.js';
+import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
 import { getMenuFamilies } from '../../data/familias.js';
 import '../card-family/card-family.js';
 import css from './about-page.css?inline';
@@ -28,7 +29,7 @@ const el = (tag, attrs = {}, ...children) => {
 const slot = (name) => el('slot', { name });
 
 export class ChintAboutPage extends ChintElement {
-  static styles = css;
+  static styles = `${pageCss}\n${css}`;
 
   render() {
     // Secciones que dependen de su contenido: si la página no manda nada por el slot, la sección no se muestra.
@@ -56,10 +57,12 @@ export class ChintAboutPage extends ChintElement {
     // Sobre CHINT: section/heading, texto y grilla de familias (datos).
     this._status = el('p', { class: 'status role-body', role: 'status' });
     this._families = el('div', { class: 'families' });
+    this._skeleton = skeleton('div', '', sk.familyCards(6));
     const about = el('section', { class: 'about band' }, inner(
       slot('about-heading'),
       el('div', { class: 'body' }, slot('about-body')),
       this._status,
+      this._skeleton,
       this._families,
     ));
 
@@ -95,6 +98,7 @@ export class ChintAboutPage extends ChintElement {
     this._status.hidden = false;
     this._status.textContent = T.loading;
     this._families.replaceChildren();
+    setLoading(this._skeleton, this._status, true);
     try {
       const families = await getMenuFamilies();
       // Sin detalle (pedido del equipo, 2026-12-02) ni imagen: la categoría no tiene imagen en la base (TODO).
@@ -102,8 +106,10 @@ export class ChintAboutPage extends ChintElement {
         el('chint-card-family', { size: 'md', layout: 'trailing', 'show-arrow': true, href: f.href }, f.name)));
       this._status.hidden = true;
       this._status.textContent = '';
+      setLoading(this._skeleton, this._status, false);
     } catch (err) {
       console.error('[chint] about-page:', err);
+      setLoading(this._skeleton, this._status, false);
       this._status.textContent = T.error;
     }
   }

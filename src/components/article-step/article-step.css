@@ -1,7 +1,7 @@
 /* <chint-article-step> · Figma: article/step (1246:3629). Solo tokens semánticos.
    Fila con gap space/gap/md-lg (Figma 20): número en círculo de 36 y textos con gap space/gap/xs.
-   TODO (diseño): el set está en hex sin variables (círculo #212121, descripción #4d4d4d) y el círculo mide 36 sin
-   token. Se usan color/bg/inverse + color/text/inverse, color/text/secondary y el alto de la etiqueta + padding. */
+   Círculo color/bg/inverse + color/text/inverse, descripción color/text/secondary (variables enlazadas en Figma desde
+   2026-12-04). TODO (token): el círculo mide 36 sin token; se usa el alto de la etiqueta + padding. */
 :host { display: flex; align-items: flex-start; gap: var(--chint-space-gap-md-lg); min-inline-size: 0; }
 
 /* Número: role/label-lg-strong en un círculo. TODO (token): Figma 36; se usa el alto de la etiqueta + 2 ×

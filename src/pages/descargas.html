@@ -1,0 +1,42 @@
+<!--
+  05 Descargas
+  Dónde: Code Embed de la página Descargas (/descargas).
+  Se edita acá (src/pages/) y se pega en Webflow. Primera versión armada desde la demo (demo/).
+  - Imágenes: subirlas a Webflow (Assets) y reemplazar cada src="TODO-asset/…" por su URL. Los archivos están en demo/assets/.
+-->
+<main>
+  <!-- Webflow: este bloque va completo en un Code Embed de la página Descargas. Textos de Figma.
+       TODO (equipo): URL de Contacto (contact-href). results-href: la de 03 Buscador y resultados (provisoria, docs/urls.md). -->
+  <chint-downloads-page href-template="/productos/{slug}" contact-href="/contacto" results-href="/buscar">
+    <img slot="hero-image" src="TODO-asset/descargas/hero.jpg" alt="">
+    <h1 slot="title">Fichas técnicas, manuales y catálogos</h1>
+    <p slot="lead">Buscá por código, modelo o familia y descargá la documentación de cada producto CHINT.</p>
+
+    <chint-breadcrumbs slot="breadcrumbs">
+      <a href="/">Inicio</a>
+      <span>Descargas</span>
+    </chint-breadcrumbs>
+
+    <chint-section-heading slot="families-heading" show-link href="/descargas?ver=todos">
+      <h2 slot="title">Explorá por familia</h2>
+    </chint-section-heading>
+    <chint-section-heading slot="families-empty-heading" show-link href="/descargas?ver=todos">
+      <h2 slot="title">O explorá por familia</h2>
+    </chint-section-heading>
+
+    <h2 slot="faq-heading">Preguntas frecuentes</h2>
+    <p slot="faq-body">¿No encontrás lo que buscás? Escribinos y te ayudamos.</p>
+    <a slot="faq-link" href="/contacto">Ir a Contacto →</a>
+    <chint-faq-item slot="faq">¿Cómo encuentro la ficha técnica de un producto?<p slot="answer">Buscá el código o el modelo arriba, o elegí su familia. En la card del producto, «Descargas» muestra todos sus archivos.</p></chint-faq-item>
+    <chint-faq-item slot="faq">¿Dónde busco repuestos y accesorios?<p slot="answer">En la ficha de cada producto, en la pestaña Accesorios.</p></chint-faq-item>
+    <chint-faq-item slot="faq">¿Los manuales están disponibles en español?<p slot="answer">Respuesta pendiente (TODO equipo).</p></chint-faq-item>
+    <chint-faq-item slot="faq">¿Puedo descargar varios documentos a la vez?<p slot="answer">Respuesta pendiente (TODO equipo).</p></chint-faq-item>
+    <chint-faq-item slot="faq">¿Cada cuánto se actualiza la documentación?<p slot="answer">Respuesta pendiente (TODO equipo).</p></chint-faq-item>
+
+    <chint-cta-contact slot="cta">
+      <h2 slot="title">¿No encontrás el documento que buscás?</h2>
+      <p slot="text">Escribinos con el código o modelo del producto y te ayudamos a encontrarlo.</p>
+      <chint-button slot="action" href="/contacto" show-right-icon>Contactar a un asesor</chint-button>
+    </chint-cta-contact>
+  </chint-downloads-page>
+</main>

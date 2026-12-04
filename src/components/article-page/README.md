@@ -13,8 +13,8 @@ Figma: [Blog - Viewports · 1234:32179](https://www.figma.com/design/nXF3np2alZS
   <h2 slot="products-label">Productos en este artículo</h2>
   <chint-product-mini-card slot="products" href="…">…</chint-product-mini-card>
   <chint-cta-advisor slot="cta">…</chint-cta-advisor>
-  <h2 slot="related-heading">Artículos relacionados</h2> <p slot="related-lead">…</p>
-  <chint-button slot="related-action" type="secondary" href="/blog">Ver todo el blog</chint-button>
+  <chint-section-heading slot="related-heading" show-link href="/blog"><h2 slot="title">Artículos relacionados</h2><span slot="link">Ver todo el blog</span></chint-section-heading>
+  <p slot="related-lead">…</p>
   <chint-card-blog-article slot="related">…</chint-card-blog-article>
 </chint-article-page>
 ```

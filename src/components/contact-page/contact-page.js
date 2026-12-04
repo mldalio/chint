@@ -16,6 +16,7 @@
 // JSON (como antes); con archivo (ticket o CV), multipart/form-data. Validación en el componente y honeypot
 // (AGENTS.md · Formulario). Estados: enviando, enviado y error.
 import { ChintElement } from '../../base/chint-element.js';
+import { pageCss } from '../../base/page.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import { config } from '../../config.js';
 import '../tab-choice/tab-choice.js';
@@ -111,7 +112,7 @@ const ico = (name, size) => { const s = icon(name); s?.classList.add(`icon-${siz
 const mb = (bytes) => `${(bytes / 1024 / 1024).toLocaleString('es-AR', { maximumFractionDigits: 1 })} MB`;
 
 export class ChintContactPage extends ChintElement {
-  static styles = `${iconStyles}\n${css}`;
+  static styles = `${pageCss}\n${iconStyles}\n${css}`;
   static slotAssignment = 'manual';
 
   render() {
