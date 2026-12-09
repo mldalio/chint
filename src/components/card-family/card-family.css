@@ -59,6 +59,15 @@
   overflow: hidden;
   border-radius: var(--chint-radius-sm);
 }
+/* placeholder/image (como en product/related-row): icon/lg en icon/brand a opacity/placeholder, centrado. */
+.media { display: flex; align-items: center; justify-content: center; }
+.placeholder {
+  inline-size: var(--chint-icon-lg);
+  block-size: var(--chint-icon-lg);
+  color: var(--chint-color-icon-brand);
+  opacity: var(--chint-opacity-placeholder);
+}
+.media[hidden], .placeholder[hidden] { display: none; }
 ::slotted([slot="image"]) {
   display: block;
   inline-size: 100%;

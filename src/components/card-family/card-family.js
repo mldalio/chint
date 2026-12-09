@@ -9,7 +9,7 @@ import css from './card-family.css?inline';
 export class ChintCardFamily extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
   static delegatesFocus = true;
-  static observedAttributes = ['size', 'layout', 'show-arrow', 'show-image', 'href', 'target'];
+  static observedAttributes = ['size', 'layout', 'show-arrow', 'show-image', 'placeholder', 'href', 'target'];
 
   render() {
     const card = (this._card = document.createElement('a'));
@@ -21,7 +21,9 @@ export class ChintCardFamily extends ChintElement {
     const imageSlot = (this._imageSlot = document.createElement('slot'));
     imageSlot.name = 'image';
     imageSlot.addEventListener('slotchange', () => this.update());
-    media.append(imageSlot);
+    const placeholder = (this._placeholder = icon('placeholder-image'));
+    placeholder.setAttribute('class', 'icon placeholder');
+    media.append(imageSlot, placeholder);
 
     const text = document.createElement('span');
     text.className = 'text';
@@ -65,8 +67,11 @@ export class ChintCardFamily extends ChintElement {
     // Sin dato de detalle, esa línea no se muestra.
     this._detail.hidden = this._detailSlot.assignedNodes({ flatten: true }).every((n) => !n.textContent.trim());
 
-    const hasImage =this._imageSlot.assignedElements({ flatten: true }).length > 0;
-    this._media.hidden = !(this.hasAttribute('show-image') && hasImage);
+    // Sin imagen: el recuadro se oculta, salvo con `placeholder` (dato faltante), que dibuja placeholder/image.
+    const hasImage = this._imageSlot.assignedElements({ flatten: true }).length > 0;
+    const showPlaceholder = this.hasAttribute('placeholder') && !hasImage;
+    this._placeholder.hidden = !showPlaceholder;
+    this._media.hidden = !(this.hasAttribute('show-image') && (hasImage || showPlaceholder));
 
     const showArrow = this.hasAttribute('show-arrow');
     this._arrow.hidden = !showArrow;

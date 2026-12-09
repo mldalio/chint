@@ -610,3 +610,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - La imagen de una familia (card/family del mega menú) era la del primer producto con `url_imagen`, pero muchas de esas URL no existen en el servidor de imágenes (403): 14 de 58 familias salían sin imagen aunque otros productos suyos sí tenían una que carga. Ahora se guardan hasta 24 candidatas por familia (`images`, en `src/data/familias.js`) y el navbar prueba la siguiente cuando una no carga; solo queda sin imagen si ninguna carga.
 - Medido contra el catálogo: quedan 4 familias sin imagen porque ninguna de sus URL carga o no tienen ninguna: Caja moldeada seccionador, Int. abierto en aire - 1150VCA, Conmutador NF2 y PLC. **Pendiente (datos):** cargar o corregir `url_imagen` de esos productos.
 - Las categorías (Home y mega menú) siguen con el JSON provisorio de Figma; Señalización y Automatismo no están.
+
+## 2026-12-09 · Imagen de familia: solo la primera, con placeholder si no carga
+
+- Se revierte la búsqueda de otras fotos (decisión anterior de este mismo día): probar varias URL con 403 hacía lenta la primera carga del mega menú. La imagen de una familia vuelve a ser la del **primer producto con `url_imagen`** (`image`, sin `images`).
+- Si esa URL no carga, o la familia no tiene ninguna, card/family dibuja **placeholder/image** (el mismo de product/related-row: `icon/lg` en `icon/brand` a `opacity/placeholder`, sin fondo gris). Se activa con el atributo `placeholder` de `<chint-card-family>`; el navbar lo usa. Las demás secciones que usan la card sin imagen siguen sin recuadro.
+- **Pendiente (datos):** cuando la base tenga `url_imagen` válidas, la primera siempre carga y el placeholder deja de verse.

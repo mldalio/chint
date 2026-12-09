@@ -22,6 +22,7 @@ Figma: [card/family · 625:3121](https://www.figma.com/design/nXF3np2alZS19qd64w
 | Size | `size` | `sm` · `md` | `sm` | sm en el mega menú; md en «Explorar por familia». |
 | Layout | `layout` | `trailing` · `leading` | `trailing` | Imagen al final o al principio. |
 | Show image | `show-image` + slot `image` | booleano | apagado | En Figma viene encendido. Si no llega imagen, no se dibuja el recuadro. |
+| Placeholder | `placeholder` | booleano | apagado | Dato faltante: sin imagen (o si no carga), dibuja placeholder/image en el recuadro en vez de ocultarlo. Lo usa el mega menú. |
 | Show arrow | `show-arrow` | booleano | apagado | En Figma viene encendido. |
 | State=Hover | — | — | — | `:hover`. |
 | — | `href`, `target` | | | Toda la card es un `<a>`. |
