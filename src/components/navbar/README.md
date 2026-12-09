@@ -36,7 +36,7 @@ Figma: [navbar · 395:147](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/W
 | `home-href` | URL | Destino del logo. Por defecto `/`. |
 | `openMega()` · `closeMega()` | | Mega menú (Desktop). |
 | `openDrawer()` · `closeDrawer()` | | Drawer (Mobile y Tablet). |
-| `results-href` | URL con `{query}` | Página de resultados («Ver todos» y Enter en la barra). Por defecto `/buscar?q={query}` (`TODO`, docs/urls.md). |
+| `results-href` | URL con `{query}` | Página de resultados («Ver todos» y Enter en la barra). Por defecto `/productos?q={query}` (`TODO`, docs/urls.md). |
 | `product-href` | URL con `{slug}` | Ficha de cada sugerencia. Por defecto `/productos/{slug}` (`TODO`, docs/urls.md). |
 | `openSearch()` · `closeSearch()` | | Panel de búsqueda (todas las medidas). |
 | evento `chint:search` | | Al tocar Buscar, antes de abrir el panel. Cancelable: con `preventDefault()` el panel no se abre (la página puede usar su propio buscador). |

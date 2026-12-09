@@ -18,7 +18,7 @@ El estado sale de la URL (`docs/urls.md`):
 - «¿Quisiste decir …?»: el código recortado desde el final hasta que hay resultados («NXC-25-220X» → «NXC-25»), como pide la idea «Probá solo con el modelo». Sin sugerencia, la línea y el botón no se muestran.
 
 ```html
-<chint-downloads-page href-template="/productos/{slug}" contact-href="/contacto" results-href="/buscar">
+<chint-downloads-page href-template="/productos/{slug}" contact-href="/contacto" results-href="/productos">
   <img slot="hero-image" src="…" alt="">
   <h1 slot="title">Fichas técnicas, manuales y catálogos</h1>
   <p slot="lead">Buscá por código, modelo o familia y descargá la documentación de cada producto CHINT.</p>
@@ -81,4 +81,4 @@ El estado sale de la URL (`docs/urls.md`):
 - «Cruce — Accesorios» («¿Buscás un repuesto o accesorio…?», Ver accesorios) no se construye: no hay página de accesorios (los accesorios se ven en la ficha).
 - Imagen de cada familia en la base (card/family Leading muestra una miniatura).
 - Tokens: velo del encabezado al 55 % (se usa `opacity/scrim`, mismo valor); ancho de 960 del buscador (se usa 2 × `layout/measure-wide`); radio de 6 del aviso (`radius/sm`); gap de 6 de las ideas; paddings y gaps del encabezado escritos a mano.
-- URL de la página de resultados del buscador general (`results-href`; provisoria `/buscar`, 03 Buscador y resultados).
+- URL de la página de resultados del buscador general (`results-href`; provisoria `/productos`, 03 Buscador y resultados).

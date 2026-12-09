@@ -54,7 +54,7 @@ const LOADING_DELAY = 300;
 const INPUT_DELAY = 120;
 const SKELETON_ROWS = 3;
 // TODO (equipo): URL de la página de resultados y de la ficha (docs/urls.md).
-const RESULTS_HREF = '/buscar?q={query}';
+const RESULTS_HREF = '/productos?q={query}';
 const PRODUCT_HREF = '/productos/{slug}';
 
 let uid = 0;

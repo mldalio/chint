@@ -497,7 +497,7 @@
 
 > Página 03 Buscador y resultados (`154:258`): Resultados productos (Desktop 1440 `156:286`, Tablet `1226:35934`, Mobile `1226:36573`), Resultados relacionados (`184:321`) y Sin resultados (Desktop 1440 `898:3639`, Mobile `898:4066`). No es un componente de la página 00 Componentes: es la composición de la página. El flujo «Buscador general» (`406:1261`) es el panel del navbar.
 
-- `<chint-search-page>` con search/results-heading (el h1 de la página), search/bar y «¿Quisiste decir …?»; con resultados, tab/list Productos · Relacionados (como 04 Productos: filtro Familia con checkbox, results/toolbar, card/product, pagination, modal/product-downloads; Relacionados con product/related-group, provisorio), banda de videos y notas (card/blog-article); sin resultados, «Buscá por familia» (card/family md Trailing). Cierra con cta/contact. Datos: `searchResults` de `src/data/buscar.js`. Demo: `demo/buscar.html` (`/buscar?q=…`).
+- (Retirado 2026-12-09) `<chint-search-page>`: los resultados son 04 Productos con `?q=` (decisiones 2026-12-09).
 
 ## card/category
 

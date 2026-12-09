@@ -53,6 +53,7 @@ const T = {
   loadMore: 'Cargar más productos',
   results: 'Productos',
   empty: 'No hay productos con estos filtros.',
+  didYouMean: '¿Quisiste decir',
   emptyQuery: (q) => `No encontramos productos para “${q}”. Probá con otro código o modelo.`,
   // Buscador del nivel (Figma 04 Productos): Desktop y Tablet con «por código o descripción»; Mobile, corto.
   // TODO (diseño): el buscador ahora busca en todo el sitio (lleva a los resultados), no en el nivel; Figma todavía dice «Buscar en …».
@@ -135,7 +136,10 @@ export class ChintProductsPage extends ChintElement {
     setLoading(this._skeleton, this._status, true);
     let listing;
     try {
-      listing = await getListing({ category: this.dataset.category || null, family: this.dataset.family || null });
+      // Sin categoría y con ?q=: resultados de la búsqueda del sitio (mismo listado, solo lo encontrado).
+      const category = this.dataset.category || null;
+      const query = category ? '' : (new URLSearchParams(location.search).get('q') ?? '');
+      listing = await getListing({ category, family: this.dataset.family || null, query });
     } catch (e) {
       if (ticket !== this._ticket) return;
       console.error(e);
@@ -154,6 +158,8 @@ export class ChintProductsPage extends ChintElement {
     this._status.textContent = '';
     this._status.hidden = true;
     this._listing = listing;
+    // En resultados, el h1 de la página dice «Resultados para “…”» (en el HTML va «Productos»).
+    if (listing.query) { const h1 = this.querySelector(':scope > [slot="title"]'); if (h1) h1.textContent = listing.title; }
     this._readState();
     this._build();
   }
@@ -202,7 +208,7 @@ export class ChintProductsPage extends ChintElement {
   }
 
   _resultsHref(query) {
-    return (this.getAttribute('results-href') || '/buscar?q={query}').replace('{query}', encodeURIComponent(query));
+    return (this.getAttribute('results-href') || '/productos?q={query}').replace('{query}', encodeURIComponent(query));
   }
 
   _defaultSort() { return this._query.trim() ? 'relevancia' : 'recomendados'; }
@@ -213,7 +219,8 @@ export class ChintProductsPage extends ChintElement {
     return s && (!s.needsQuery || this._query.trim()) ? s.value : this._defaultSort();
   }
 
-  _opts() { return { query: this._query, sort: this._currentSort() }; }
+  // En resultados el listado ya es lo encontrado (Typesense, con tolerancia a errores): no se vuelve a filtrar por texto.
+  _opts() { return { query: this._listing?.query ? '' : this._query, sort: this._currentSort() }; }
 
   // ---------- Estructura ----------
 
@@ -508,7 +515,9 @@ export class ChintProductsPage extends ChintElement {
     const list = this._view === 'list' && !this._mobile.matches;
     this._list.dataset.view = list ? 'list' : 'grid';
     if (!shown.length) {
-      this._list.replaceChildren(el('p', { class: 'empty role-body' }, this._query.trim() ? T.emptyQuery(this._query.trim()) : T.empty));
+      const suggestion = this._listing.suggestions?.[0];
+      this._list.replaceChildren(el('p', { class: 'empty role-body' }, this._query.trim() ? T.emptyQuery(this._query.trim()) : T.empty,
+        suggestion ? [' ', T.didYouMean, ' ', el('a', { href: this._resultsHref(suggestion) }, `${suggestion}`), '?'] : null));
       return;
     }
     this._list.replaceChildren(...shown.map((p) => (list ? this._row(p) : this._card(p))));

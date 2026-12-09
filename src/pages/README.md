@@ -10,7 +10,6 @@ Un archivo por pieza con el HTML exacto que va en Webflow. Se editan acá y se p
 | `home.html` | Página Home (`/`) |
 | `productos.html` | `/productos` y cada familia y subfamilia |
 | `ficha.html` | Template de la colección Productos del CMS |
-| `buscar.html` | Resultados del buscador (provisoria `/buscar`) |
 | `descargas.html` | `/descargas` |
 | `nosotros.html` | `/nosotros` |
 | `blog.html` | `/blog` |

@@ -12,7 +12,8 @@
 //   «Categoría»        → «Tipo de producto» (agrupar_como o sub_familia; se elige uno, entra con el primero) y los
 //                        filtros de ese tipo.
 //   «Filtros» o vacío  → solo filtros de atributos; las subfamilias no se muestran.
-import { loadCatalog, getLabels, visibleFilters, subfamilyIsFilter, ATTRIBUTE_FILTERS } from './catalogo.js';
+import { loadCatalog, getLabels, visibleFilters, subfamilyIsFilter, searchSkus, ATTRIBUTE_FILTERS } from './catalogo.js';
+import { suggest } from './buscar.js';
 import { familyName, macroName } from './nombres.js';
 import { familyHref } from './familias.js';
 import { skuToSlug } from './slug.js';
@@ -59,7 +60,9 @@ const item = (p) => ({
 
 /**
  * Página del listado para un nivel.
- * @param {{ category?: string, family?: string }} where slugs de Macro_Familia y Familia (docs/urls.md)
+ * @param {{ category?: string, family?: string, query?: string }} where slugs de Macro_Familia y Familia (docs/urls.md).
+ *   query (solo en Productos, sin categoría): resultados de la búsqueda del sitio (Typesense, con tolerancia a errores);
+ *   el listado es el mismo de Productos con solo lo encontrado, en orden de relevancia (decisión 2026-12-09).
  * @returns {Promise<null | {
  *   level: 'all' | 'category' | 'family',
  *   title: string,
@@ -71,8 +74,8 @@ const item = (p) => ({
  *   products: Array<object>,
  * }>} null si el slug no existe.
  */
-export async function getListing({ category = null, family = null } = {}) {
-  const [{ products: all, families }, labels] = await Promise.all([loadCatalog(), getLabels()]);
+export async function getListing({ category = null, family = null, query = '' } = {}) {
+  const [{ products: all, families, bySku }, labels] = await Promise.all([loadCatalog(), getLabels()]);
   const attributeFilters = (list) => visibleFilters(list).map((key) => ({ key, label: labels[key] ?? key }));
   const crumbs = [{ label: 'Inicio', href: '/' }];
   const macros = ordered(countBy(all, 'macro'), names.macro);
@@ -92,6 +95,24 @@ export async function getListing({ category = null, family = null } = {}) {
       label: familyName(f.code, macroCode), count: f.count, href: familyHref(skuToSlug(macroCode), skuToSlug(f.code)), selected: f.code === famCode,
     })),
   });
+
+  const q = String(query ?? '').trim();
+  if (!category && q) {
+    const found = (await searchSkus(q)).skus.map((s) => bySku.get(s)).filter(Boolean);
+    const inFound = ordered(countBy(found, 'macro'), names.macro);
+    const withQuery = (href) => `${href}?q=${encodeURIComponent(q)}`;
+    return {
+      level: 'all',
+      query: q,
+      title: `Resultados para “${q}”`,
+      breadcrumbs: [...crumbs, { label: 'Productos', href: '/productos' }, { label: 'Resultados' }],
+      nav: { title: 'Familia', options: inFound.map((m) => ({ label: macroName(m.code), count: m.count, href: withQuery(familyHref(skuToSlug(m.code))) })) },
+      filters: attributeFilters(found),
+      hierarchy: [{ ...categoryLevel(null), options: inFound.map((m) => ({ label: macroName(m.code), count: m.count, href: withQuery(familyHref(skuToSlug(m.code))), selected: false })) }],
+      products: found.map(item),
+      suggestions: found.length ? [] : await suggest(q),
+    };
+  }
 
   if (!category) {
     return {

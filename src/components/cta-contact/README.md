@@ -29,7 +29,7 @@ Figma: [cta/contact · 1243:8919](https://www.figma.com/design/nXF3np2alZS19qd64
 
 ## Dónde se usa
 
-- 03 Buscador y resultados (`<chint-search-page>`) y 05 Descargas (`<chint-downloads-page>`), slot `cta`.
+- 03 Buscador y resultados (resultados en 04 Productos) y 05 Descargas (`<chint-downloads-page>`), slot `cta`.
 
 ## Pendientes (TODO)
 

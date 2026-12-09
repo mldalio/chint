@@ -6,7 +6,7 @@ Figma: [search · 904:26954](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX
 > — descripción del componente en Figma
 
 ```html
-<chint-search href="/buscar?q=contactor">Ver todos los resultados para “contactor”</chint-search>
+<chint-search href="/productos?q=contactor">Ver todos los resultados para “contactor”</chint-search>
 ```
 
 ## Props
