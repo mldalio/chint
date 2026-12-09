@@ -410,10 +410,12 @@ export class ChintNavbar extends ChintElement {
   _card(f, layout) {
     const card = el('chint-card-family', { href: f.href, layout, 'show-image': true, 'show-arrow': true }, f.name,
       el('span', { slot: 'detail' }, T.products(f.count)));
-    if (f.image) {
-      // Si la imagen de la base no carga, se quita y la card queda sin recuadro (como sin dato).
-      const img = el('img', { slot: 'image', src: f.image, alt: '', loading: 'lazy', decoding: 'async' });
-      img.addEventListener('error', () => img.remove(), { once: true });
+    // La imagen de la familia es la de un producto suyo; si esa URL no carga se prueba la del siguiente, y si ninguna
+    // carga se quita y la card queda sin recuadro (como sin dato).
+    const urls = f.images?.length ? [...f.images] : f.image ? [f.image] : [];
+    if (urls.length) {
+      const img = el('img', { slot: 'image', src: urls.shift(), alt: '', loading: 'lazy', decoding: 'async' });
+      img.addEventListener('error', () => (urls.length ? img.setAttribute('src', urls.shift()) : img.remove()));
       card.append(img);
     }
     return card;

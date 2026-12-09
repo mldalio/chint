@@ -17,16 +17,22 @@ const ordered = (items, table) => {
   return [...items].sort((a, b) => rank(a.code) - rank(b.code) || b.count - a.count);
 };
 
-/** Agrupa por `keyOf` y cuenta; `image` = la del primer producto que tiene una (la base no tiene imagen de familia). */
+/**
+ * Agrupa por `keyOf` y cuenta. La base no tiene imagen de familia: `images` son las de los primeros productos que tienen
+ * una (hasta MAX_IMAGES, sin repetir) y `image` la primera. Se guardan varias porque la URL de un producto puede no
+ * existir (403/404): quien la muestra prueba la siguiente si una no carga.
+ */
+const MAX_IMAGES = 24;
 const tally = (list, keyOf) => {
   const map = new Map();
   for (const p of list) {
     const code = keyOf(p);
     if (!code) continue;
-    if (!map.has(code)) map.set(code, { code, count: 0, image: null, products: [] });
+    if (!map.has(code)) map.set(code, { code, count: 0, image: null, images: [], products: [] });
     const e = map.get(code);
     e.count += 1;
-    e.image ??= p.image;
+    if (p.image && e.images.length < MAX_IMAGES && !e.images.includes(p.image)) e.images.push(p.image);
+    e.image = e.images[0] ?? null;
     e.products.push(p);
   }
   return [...map.values()];
@@ -35,7 +41,7 @@ const tally = (list, keyOf) => {
 /**
  * Nunca falla (como cuando el árbol venía importado en el bundle): sin datos, devuelve una lista vacía y el menú
  * queda sin familias.
- * @returns {Promise<Array<{ code, name, slug, href, count, image, families: Array<{ code, name, slug, href, count, image }> }>>}
+ * @returns {Promise<Array<{ code, name, slug, href, count, image, families: Array<{ code, name, slug, href, count, image, images }> }>>}
  */
 export async function getMenuFamilies() {
   let products;
@@ -61,6 +67,7 @@ export async function getMenuFamilies() {
         href: familyHref(slug, skuToSlug(f.code)),
         count: f.count,
         image: f.image,
+        images: f.images,
       })),
     };
   });
