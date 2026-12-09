@@ -218,7 +218,7 @@
 
 ## filter/group
 
-> Grupo de filtros: encabezado (filter/group-header, con su estado expuesto) y un slot "Options" donde se agregan instancias de filter/option. Para cerrarlo, poner el encabezado en Collapsed y apagar "Show options". Show divider: línea debajo del grupo para separarlo del siguiente dentro de filter/panel (apagarla en el último grupo). Type=Divider: grupos separados por línea dentro de filter/panel. Type=Box: cada grupo en su caja (color/bg/container, radius/lg, padding space/padding/md), como la columna de filtros de 04 Productos y el panel de filtros en Mobile; sin divisor.
+> Grupo de filtros: encabezado (filter/group-header, con su estado expuesto) y un slot "Options" donde se agregan instancias de filter/option. Para cerrarlo, poner el encabezado en Collapsed y apagar "Show options". Show divider: línea debajo del grupo para separarlo del siguiente dentro de filter/panel (apagarla en el último grupo). Type=Divider: grupos separados por línea dentro de filter/panel. Type=Box: cada grupo en su caja (color/bg/soft, radius/lg, padding space/padding/md), como la columna de filtros de 04 Productos y el panel de filtros en Mobile; sin divisor.
 
 - 2026-12-01: el componente pasó a set (1541:16520) con Type=Divider (el de antes) y Type=Box.
 ## filter/panel-header
@@ -307,7 +307,7 @@
 ## product/spec-group
 
 > Grupo de especificaciones de la ficha: encabezado (Title) con chevron y slot «Rows» con instancias de product/spec-row. Acordeón: el encabezado abre y cierra el grupo (chevron-up abierto, chevron-down cerrado; sin filas y sin línea inferior al cerrar); abierto por defecto. Usar Layout=Mobile en las filas en mobile. Sin cantidad de datos en el encabezado.
-> Encabezado en color/bg/container, el mismo tono que product/related-group (desde 2026-12-01).
+> Encabezado en color/bg/soft, el mismo tono que product/related-group (desde 2026-12-01).
 
 - Props: Title, slot Rows (Count se quitó el 2026-12-01). En código: slots `title` y `rows`, `open` (acordeón, desde 2026-12-01; evento `toggle`). Las filas van en un contenedor `role="table"` nombrado con el título.
 

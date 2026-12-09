@@ -170,8 +170,7 @@
   --chint-color-bg-page: var(--chint-color-white); /** Fondo principal de página, tarjetas y paneles. */
   --chint-color-bg-subtle: var(--chint-color-neutral-50); /** Bandas de sección, bloques destacados y filas alternas. */
   --chint-color-bg-muted: var(--chint-color-neutral-100); /** Inputs, chips y bloques secundarios. */
-  --chint-color-bg-table-header: var(--chint-color-neutral-25); /** Encabezado de tablas y grupos de especificaciones (product/spec-group, product/table-header). Más claro que bg/subtle. */
-  --chint-color-bg-container: var(--chint-color-neutral-10); /** Fondo de contenedores con filas encima (product/related-group). Casi blanco: las filas se separan por borde y sombra. */
+  --chint-color-bg-soft: var(--chint-color-neutral-25); /** Un escalón más oscuro que bg/page y más claro que bg/subtle. Cajas de filtros, contenedores con filas encima (product/related-group, product/spec-group) y encabezados de tabla. */
   --chint-color-bg-inverse: var(--chint-color-brand-950); /** Footer y bandas oscuras. Siempre con text/inverse encima. */
   --chint-color-bg-brand: var(--chint-color-brand-600); /** CHINT Blue. Botón primario y bloques de marca. Con text/on-brand encima. */
   --chint-color-bg-brand-hover: var(--chint-color-brand-800); /** Hover de bg/brand (botón primario). */

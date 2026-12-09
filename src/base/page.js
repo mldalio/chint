@@ -48,8 +48,8 @@ export const pageCss = `
 .sk-crumbs { display: flex; gap: var(--chint-space-gap-sm); }
 .sk-crumbs .sk { inline-size: calc(4 * var(--chint-space-padding-md)); }
 
-/* Grupo de filtros: como filter/group Type=Box (bg/container, radius/lg, padding space/padding/md). */
-.sk-group { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); padding: var(--chint-space-padding-md); border-radius: var(--chint-radius-lg); background: var(--chint-color-bg-container); }
+/* Grupo de filtros: como filter/group Type=Box (bg/soft, radius/lg, padding space/padding/md). */
+.sk-group { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); padding: var(--chint-space-padding-md); border-radius: var(--chint-radius-lg); background: var(--chint-color-bg-soft); }
 .sk-group.plain { background: none; padding-inline: 0; }
 .sk-groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
 
@@ -82,9 +82,9 @@ export const pageCss = `
 .sk-info { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); }
 .sk-divider { border-block-start: var(--chint-border-default) solid var(--chint-color-border-default); }
 
-/* Grupo de especificaciones: como product/spec-group (borde border/default, radius/sm, encabezado bg/container). */
+/* Grupo de especificaciones: como product/spec-group (borde border/default, radius/sm, encabezado bg/soft). */
 .sk-spec { border: var(--chint-border-default) solid var(--chint-color-border-default); border-radius: var(--chint-radius-sm); overflow: hidden; }
-.sk-spec-head { padding: var(--chint-space-padding-md) var(--chint-space-padding-lg); background: var(--chint-color-bg-container); }
+.sk-spec-head { padding: var(--chint-space-padding-md) var(--chint-space-padding-lg); background: var(--chint-color-bg-soft); }
 .sk-spec-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--chint-space-gap-lg); padding: var(--chint-space-padding-md) var(--chint-space-padding-lg); border-block-start: var(--chint-border-default) solid var(--chint-color-border-default); }
 
 @media (max-width: 1023px) {
