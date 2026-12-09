@@ -144,7 +144,7 @@ export class ChintContactPage extends ChintElement {
     this._form.addEventListener('change', (e) => this._revalidate(e));
 
     this._panel = el('div', { class: 'panel', role: 'tabpanel' },
-      el('div', { class: 'heading' }, slot('types'), slot('descriptions')), this._form);
+      el('div', { class: 'heading' }, el('div', { class: 'accent-title' }, slot('types')), slot('descriptions')), this._form);
 
     // Tarjeta sobre la foto: la foto del encabezado ocupa toda la pantalla y queda detrás de la tarjeta.
     const main = el('div', { class: 'inner' }, el('div', { class: 'card' }, this._tabs, this._panel));

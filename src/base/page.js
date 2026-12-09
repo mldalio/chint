@@ -15,6 +15,18 @@
 export const pageCss = `
 :host { min-block-size: calc(100dvh - var(--chint-layout-navbar-height)); }
 
+/* Título de página con acento (como section/heading): barra accent (size/accent-width × size/accent-height) en
+   gradient/brand-vertical delante del título. Va en el contenedor del slot del título (decisiones 2026-12-09). */
+.accent-title { display: flex; align-items: center; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
+.accent-title::before {
+  content: '';
+  flex: none;
+  inline-size: var(--chint-size-accent-width);
+  block-size: var(--chint-size-accent-height);
+  background: var(--chint-gradient-brand-vertical);
+  border-radius: var(--chint-radius-xs);
+}
+
 /* Texto solo para lectores de pantalla (el aviso «Cargando…» mientras se ve el esqueleto). */
 .visually-hidden {
   position: absolute !important;

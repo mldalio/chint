@@ -93,7 +93,7 @@ export class ChintBlogPage extends ChintElement {
     this._more = el('chint-button', { type: 'secondary', class: 'more' }, T.more);
     this._more.addEventListener('click', () => { this._limit += PAGE; this._apply(); });
     const main = el('div', { class: 'main' },
-      el('div', { class: 'titles' }, slot('title'), slot('lead')),
+      el('div', { class: 'titles' }, el('div', { class: 'accent-title' }, slot('title')), slot('lead')),
       this._featured, this._grid, this._status, el('div', { class: 'paging' }, this._more));
 
     // Explorar por familia: encabezado de la página y card/family md Leading con la cantidad de publicaciones.
