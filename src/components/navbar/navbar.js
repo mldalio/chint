@@ -59,6 +59,48 @@ const PRODUCT_HREF = '/productos/{slug}';
 
 let uid = 0;
 
+// Imagen de familia: muchas URL de la base dan 403, así que se prueban en paralelo (por tandas) en vez de una tras otra,
+// y la que carga se recuerda para no repetir la búsqueda en cada apertura del menú ni en cada visita.
+const IMAGE_BATCH = 6;
+const IMAGE_CACHE_PREFIX = 'chint:family-image:';
+const imageCache = new Map();
+
+function probe(url) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(url);
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+}
+
+function workingImage(urls) {
+  const key = urls[0];
+  if (imageCache.has(key)) return imageCache.get(key);
+  const run = (async () => {
+    try {
+      const saved = localStorage.getItem(IMAGE_CACHE_PREFIX + key);
+      if (saved && urls.includes(saved) && (await probe(saved))) return saved;
+    } catch {
+      /* sin localStorage: se busca igual */
+    }
+    for (let i = 0; i < urls.length; i += IMAGE_BATCH) {
+      const found = (await Promise.all(urls.slice(i, i + IMAGE_BATCH).map(probe))).find(Boolean);
+      if (found) {
+        try {
+          localStorage.setItem(IMAGE_CACHE_PREFIX + key, found);
+        } catch {
+          /* ignorado */
+        }
+        return found;
+      }
+    }
+    return null;
+  })();
+  imageCache.set(key, run);
+  return run;
+}
+
 export class ChintNavbar extends ChintElement {
   static styles = css;
   static observedAttributes = ['home-href', 'results-href', 'product-href'];
@@ -414,9 +456,9 @@ export class ChintNavbar extends ChintElement {
     // carga se quita y la card queda sin recuadro (como sin dato).
     const urls = f.images?.length ? [...f.images] : f.image ? [f.image] : [];
     if (urls.length) {
-      const img = el('img', { slot: 'image', src: urls.shift(), alt: '', loading: 'lazy', decoding: 'async' });
-      img.addEventListener('error', () => (urls.length ? img.setAttribute('src', urls.shift()) : img.remove()));
+      const img = el('img', { slot: 'image', alt: '', decoding: 'async' });
       card.append(img);
+      workingImage(urls).then((src) => (src ? img.setAttribute('src', src) : img.remove()));
     }
     return card;
   }
