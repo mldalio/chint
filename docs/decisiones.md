@@ -598,3 +598,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - El navbar (Enter y «Ver todos»), el buscador del listado y Descargas apuntan a `/productos?q={query}` (`results-href`). Se quitan `src/pages/buscar.html` y `demo/buscar.html`. En Webflow, `/productos` es la misma página con o sin `q`.
 - **Pendiente (diseño):** Figma 03 Buscador y resultados queda como referencia del buscador; falta un frame de 04 Productos en modo resultados («Resultados para …»). Pendiente posible: bandas de Descargas y blog relacionados a la búsqueda.
 - **Imágenes sin fondo gris:** card/family (mega menú, `bg/muted`), product/mini-card y product/related-row (`bg/subtle`) pierden el fondo gris detrás de la imagen. `TODO` (diseño): igualar en Figma. Siguen con fondo: search/suggestion (`bg/brand-subtle`), card/blog-article (media) y product/media de la ficha (`bg/subtle`).
+
+## 2026-12-09 · Búsqueda en vivo en el listado
+
+- El buscador de 04 Productos busca **al escribir** (pausa de 300 ms) o con Enter, sin esperar Enter ni recargar la página. Pedido del equipo. Reemplaza el «salta con Enter» de la decisión anterior.
+- Al escribir, el listado pasa a «Resultados para “…”» de todo el sitio (aunque la página sea una categoría o una familia), la URL cambia a `/productos?q=…` y el cursor queda en el buscador. Con el texto vacío vuelve al nivel de la página y a su URL. Los resultados llegan sin esqueleto (la lista cambia cuando llega la respuesta; las respuestas viejas se descartan).
+- `<chint-products-page>`: `_liveSearch` y `_load({ live })`. `TODO`: probar con teclado y lector de pantalla (anuncio de la cantidad de resultados).

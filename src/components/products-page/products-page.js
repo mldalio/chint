@@ -127,19 +127,28 @@ export class ChintProductsPage extends ChintElement {
     return (this.getAttribute('href-template') || '/productos/{slug}').replace('{slug}', encodeURIComponent(slug));
   }
 
-  async _load() {
+  /**
+   * @param {{ live?: boolean }} [options] live: recarga por una búsqueda al escribir; no vacía la página ni muestra el
+   *   esqueleto (la lista cambia cuando llegan los resultados y el foco queda en el buscador).
+   */
+  async _load({ live = false } = {}) {
     const ticket = (this._ticket = Symbol());
-    this.setAttribute('aria-busy', 'true');
-    this._status.textContent = T.loading;
-    this._status.hidden = false;
-    this._root.replaceChildren();
-    setLoading(this._skeleton, this._status, true);
+    if (!live) {
+      this.setAttribute('aria-busy', 'true');
+      this._status.textContent = T.loading;
+      this._status.hidden = false;
+      this._root.replaceChildren();
+      setLoading(this._skeleton, this._status, true);
+    }
     let listing;
     try {
       // Sin categoría y con ?q=: resultados de la búsqueda del sitio (mismo listado, solo lo encontrado).
-      const category = this.dataset.category || null;
-      const query = category ? '' : (new URLSearchParams(location.search).get('q') ?? '');
-      listing = await getListing({ category, family: this.dataset.family || null, query });
+      // Escribiendo en el buscador (this._liveQuery) la búsqueda es de todo el sitio aunque la página sea una categoría.
+      const typed = this._liveQuery ?? null;
+      const category = typed ? null : this.dataset.category || null;
+      const family = typed ? null : this.dataset.family || null;
+      const query = typed ?? (category ? '' : (new URLSearchParams(location.search).get('q') ?? ''));
+      listing = await getListing({ category, family, query });
     } catch (e) {
       if (ticket !== this._ticket) return;
       console.error(e);
@@ -159,9 +168,11 @@ export class ChintProductsPage extends ChintElement {
     this._status.hidden = true;
     this._listing = listing;
     // En resultados, el h1 de la página dice «Resultados para “…”» (en el HTML va «Productos»).
-    if (listing.query) { const h1 = this.querySelector(':scope > [slot="title"]'); if (h1) h1.textContent = listing.title; }
+    const h1 = this.querySelector(':scope > [slot="title"]');
+    if (h1) { this._h1Text ??= h1.textContent; h1.textContent = listing.query ? listing.title : this._h1Text; }
     this._readState();
     this._build();
+    if (live) this._focusSearch();
   }
 
   // ---------- Estado (URL: filtros, página; localStorage: vista) ----------
@@ -207,6 +218,23 @@ export class ChintProductsPage extends ChintElement {
     this._search.setAttribute('placeholder', T.searchPlaceholder(this._listing, compact));
   }
 
+  /** Cambia la búsqueda en vivo: pone la URL de resultados (o la original al vaciar) y recarga el listado en el lugar. */
+  _liveSearch(q) {
+    this._origUrl ??= `${location.pathname}${this.dataset.category ? location.search : ''}${location.hash}`;
+    this._liveQuery = q;
+    const url = q ? this._resultsHref(q) : this._origUrl;
+    history.replaceState(history.state, '', url);
+    this._load({ live: true });
+  }
+
+  /** Después de recargar en vivo, el cursor sigue en el buscador, al final del texto. */
+  _focusSearch() {
+    const input = this._search?.input;
+    if (!input) return;
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }
+
   _resultsHref(query) {
     return (this.getAttribute('results-href') || '/productos?q={query}').replace('{query}', encodeURIComponent(query));
   }
@@ -226,19 +254,24 @@ export class ChintProductsPage extends ChintElement {
 
   _build() {
     const L = this._listing;
+    this._groupCache = null; // se vuelve a armar (recarga en vivo)
     const crumbs = el('chint-breadcrumbs', {}, L.breadcrumbs.map((c) => (c.href ? el('a', { href: c.href }, c.label) : el('span', {}, c.label))));
 
     // Encabezado: el <h1> del CMS (slot title); sin él (demo), el nombre del nivel.
     const titleRow = el('div', { class: 'title-row' }, el('div', { class: 'title' }, el('slot', { name: 'title' }, el('span', { class: 'fallback-title' }, L.title))));
     // Buscador del nivel: search/bar Size=sm dentro de results/toolbar (Compact en Mobile). Filtra la grilla en el lugar.
     this._search = el('chint-search-bar', { slot: 'search', size: 'sm', name: 'q', value: this._query || null, 'aria-label': T.searchLabel(L) });
-    // El buscador no filtra el nivel: con Enter lleva a la página de resultados con lo buscado (decisión 2026-12-09, como
-    // Macroled). Así una búsqueda nunca queda en 0 por el tipo o el filtro donde se estaba.
-    this._search.addEventListener('chint:search-submit', (e) => {
-      const query = (e.detail?.query ?? this._search.value ?? '').trim();
-      if (!query) return;
-      queueMicrotask(() => { if (!e.defaultPrevented) location.assign(this._resultsHref(query)); });
-    });
+    // Búsqueda en vivo (decisión 2026-12-09): al escribir (con una pausa corta) o con Enter, el listado pasa a ser
+    // «Resultados para …» de todo el sitio, sin recargar la página; con el texto vacío vuelve al nivel de la página.
+    let timer;
+    const run = () => {
+      clearTimeout(timer);
+      const q = this._search.value.trim();
+      if ((this._liveQuery ?? (this._listing.query || '')) === q) return;
+      this._liveSearch(q);
+    };
+    this._search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 300); });
+    this._search.addEventListener('chint:search-submit', (e) => { e.preventDefault(); run(); });
     const header = el('div', { class: 'header' }, titleRow);
     this._layoutSearch();
 
@@ -308,7 +341,7 @@ export class ChintProductsPage extends ChintElement {
     });
 
     const main = el('div', { class: 'main' }, toolbar, this._list, this._paging = el('div', { class: 'paging' }, this._more, this._pagination));
-    this._root.append(
+    this._root.replaceChildren(
       el('div', { class: 'crumbs' }, crumbs),
       header,
       el('div', { class: 'body', 'data-filters': L.filters.length ? '' : null }, aside, main),
