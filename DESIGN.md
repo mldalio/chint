@@ -618,6 +618,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Mega menú: nombres visibles de familias y su imagen no están en la base (provisorio en `src/data/`); URLs de redes del drawer.
 - Buscador (flujo 406:1261): URL de la página de resultados (provisoria `/buscar?q=…`); búsquedas frecuentes cuando haya datos.
 - Ratios de imagen.
+- Filtros según la búsqueda en todo el sitio (hoy solo cambian los conteos) y normalización de valores de filtros duplicados por formato (`/` vs `-`, VCA vs VC); ver decisiones 2026-12-09.
 - Typesense (conectado el 2026-12-03, colección `chint_productos`, `src/data/README.md`): cargar `agrupar_como`, `serie`, `grupo_accesorio` y `compatible_con` (están vacíos; los accesorios siguen saliendo de `accesorios-inferidos.json` y las variantes se infieren por familia y tipo); faltan campos para descargas además de la ficha técnica, grupo de cada característica, relacionados, nombre comercial, resumen, nombre visible e imagen de categorías y familias. Fuente maestra que alimenta Typesense. `url_web` reservado para la URL de la ficha del CMS.
 - 04 Productos con Typesense: en las familias `tipo_subfamilia` = «Categoría», los filtros de atributos tendrían que aparecer después de elegir el «Tipo de producto», pero `<chint-products-page>` arma los grupos de filtros una vez por listado. Hoy se muestran desde el principio (los de alguno de los tipos). Falta que el componente rearme los grupos al cambiar el tipo.
 - Estructura de URL de la ficha (`docs/urls.md`).
