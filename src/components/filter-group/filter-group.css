@@ -6,9 +6,9 @@
   background: var(--chint-color-bg-page);
 }
 
-/* Type=Box: color/bg/table-header (prueba 2026-12-09; en Figma es color/bg/container), radius/lg, padding space/padding/md. */
+/* Type=Box: color/bg/table-header (prueba 2026-12-09; en Figma es color/bg/container), radius/lg, padding space/padding/md vertical y space/padding/lg lateral (prueba: 24 en Desktop). */
 :host([type="box"]) {
-  padding: var(--chint-space-padding-md);
+  padding: var(--chint-space-padding-md) var(--chint-space-padding-lg);
   border-radius: var(--chint-radius-lg);
   background: var(--chint-color-bg-table-header);
 }
