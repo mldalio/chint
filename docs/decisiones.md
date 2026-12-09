@@ -580,3 +580,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - **Pendiente (todo el sitio):** los filtros tienen que **actualizarse según la búsqueda**: si se busca un producto que tiene filtros (por ejemplo un seccionador), esos filtros tienen que aparecer con los valores de lo encontrado. Hoy las opciones son las del nivel y solo cambian los conteos.
 - **Pendiente (datos):** muchos filtros de atributos llegan duplicados por formato: el mismo valor con `/` y con `-`, o «VCA» y «VC» (a chequear si son lo mismo). Normalizar en la fuente o en `src/data/`.
 - **Pendiente (nombres):** abreviaturas y tildes (ver decisión de textos).
+
+## 2026-12-09 · El buscador del listado lleva a la página de resultados
+
+- En 04 Productos (`<chint-products-page>`), el buscador de la barra de resultados ya no filtra el nivel en el lugar: con Enter navega a la página de resultados (`/buscar?q=…`, atributo `results-href`), como Macroled. Pedido del equipo.
+- **Por qué:** dentro de un tipo (por ejemplo Bornera repartidora) buscar «piloto» daba 0 resultados aunque el producto existe en otro tipo. Con la página de resultados la búsqueda no depende del tipo ni de los filtros de donde se estaba.
+- El placeholder y la etiqueta pasan a «Buscar productos…» (ya no «Buscar en <nivel>»). `TODO` (diseño): actualizar los textos en Figma 04 Productos. Pendiente posible: en resultados, un aviso con el nivel donde se buscó.
