@@ -56,8 +56,10 @@
   :host([data-chint-control="none"]:not([disabled]):not([selected]):hover) .row { --_bg: var(--chint-color-bg-subtle); }
 }
 
-/* Selected (None): fondo de marca suave; la etiqueta pasa a role/body-sm-strong (en el JS). */
+/* Selected (None): fondo de marca suave y etiqueta en color/text/brand para que llame la atención (2026-12-09); pasa a
+   role/body-sm-strong (en el JS). */
 :host([data-chint-control="none"][selected]) .row { --_bg: var(--chint-color-bg-brand-subtle); }
+:host([data-chint-control="none"][selected]:not([disabled])) .label { color: var(--chint-color-text-brand); }
 
 /* Disabled: opción sin resultados. */
 :host([disabled]) .label,

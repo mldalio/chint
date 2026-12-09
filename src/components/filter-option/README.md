@@ -2,7 +2,7 @@
 
 Figma: [filter/option · 1174:3436](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1174-3436) · Ficha: [doc/filter-option](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1376-3916) (página 00 Documentación)
 
-> Fila de opción de un filtro: control (checkbox, radio o ninguno), ícono opcional, etiqueta y cantidad de resultados. Checkbox = selección múltiple; Radio = selección única; None = lista de selección única resaltada (ej. sidebar del Blog). Selected tilda el control; Disabled = opción sin resultados.
+> Fila de opción de un filtro: control (checkbox, radio o ninguno), ícono opcional, etiqueta y cantidad de resultados. Checkbox = selección múltiple; Radio = selección única; None = lista de selección única resaltada (ej. sidebar del Blog). Selected tilda el control (None Selected: fondo bg/brand-subtle y etiqueta en color/text/brand, para que llame la atención); Disabled = opción sin resultados.
 > — descripción del componente en Figma
 
 ```html
@@ -43,7 +43,7 @@ Figma: [filter/option · 1174:3436](https://www.figma.com/design/nXF3np2alZS19qd
 - Alto 34 (5 + 24 + 5). Gap `space/gap/sm`. Checkbox y Radio sin padding lateral; None con `space/padding/sm-md` y radio `radius/sm`.
 - Etiqueta `role/body-sm` en `color/text/primary`; cantidad `role/label` en `color/text/secondary`.
 - Hover: Checkbox y Radio pasan la etiqueta a `color/text/link`; None pinta `color/bg/subtle`.
-- Selected: el control se tilda. None: `color/bg/brand-subtle` y etiqueta `role/body-sm-strong`.
+- Selected: el control se tilda. None: `color/bg/brand-subtle` y etiqueta `role/body-sm-strong` en `color/text/brand` (2026-12-09, para que llame la atención).
 - Disabled: etiqueta y cantidad en `color/text/disabled`; control deshabilitado.
 
 ## Pendientes (TODO)

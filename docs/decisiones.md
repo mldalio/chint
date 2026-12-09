@@ -629,3 +629,13 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - En Figma: `bg/table-header` se renombró a **`color/bg/soft`** (`neutral/25`, conserva los enlaces) y `color/bg/container` se eliminó, repuntando sus tres usos (filter/group Type=Box, encabezado de product/spec-group y product/related-group). Descripción: «Un escalón más oscuro que bg/page y más claro que bg/subtle. Cajas de filtros, contenedores con filas encima y encabezados de tabla». También se actualizaron las descripciones de filter/group y product/spec-group.
 - En código: `--chint-color-bg-soft` en filter-group, product-related-group, product-spec-group, product-table-header y el esqueleto de carga (`src/base/page.js`). Las cajas de la ficha quedan un poco más grises que antes (#f9f9f9 en vez de #fdfdfd).
 - filter/group Type=Box lleva además, en código, padding vertical `space/padding/md-lg` (20) y lateral `space/padding/lg` (24 en Desktop, 20 en Mobile); en Figma sigue `space/padding/md` (16) en los cuatro lados. **Pendiente (diseño):** reflejarlo en Figma.
+
+## 2026-12-09 · filter/option None Selected: etiqueta en `text/brand`
+
+- La opción seleccionada de Control=None (por ejemplo «Tipo de producto» en 04 Productos) pasa la etiqueta de `color/text/primary` a `color/text/brand`, además del fondo `bg/brand-subtle` y `role/body-sm-strong`, para que llame la atención. El contador sigue en `text/secondary`.
+- En Figma: variante Control=None, State=Selected del set filter/option, texto Label enlazado a `color/text/brand`; la descripción del set lo menciona.
+
+## 2026-12-09 · Acento delante del título en Productos, Blog y Contacto
+
+- Los títulos de 04 Productos (h1), 08 Blog (h1) y 09 Contacto (el h2 del tipo de consulta elegido) llevan delante el acento de section/heading: barra `size/accent-width` × `size/accent-height` en `gradient/brand-vertical` con `radius/xs`, gap `space/gap/sm`. Clase `.accent-title` en `pageCss` (`src/base/page.js`), con un pseudo-elemento: no suma nodos al DOM ni cambia el h1 que llega por slot.
+- **Pendiente (diseño):** en Figma esos títulos no tienen el acento dibujado (solo section/heading lo lleva).

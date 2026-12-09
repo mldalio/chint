@@ -202,7 +202,7 @@
 
 ## filter/option
 
-> Fila de opción de un filtro: control (checkbox, radio o ninguno), ícono opcional, etiqueta y cantidad de resultados. Checkbox = selección múltiple; Radio = selección única; None = lista de selección única resaltada (ej. sidebar del Blog). Selected tilda el control; Disabled = opción sin resultados.
+> Fila de opción de un filtro: control (checkbox, radio o ninguno), ícono opcional, etiqueta y cantidad de resultados. Checkbox = selección múltiple; Radio = selección única; None = lista de selección única resaltada (ej. sidebar del Blog). Selected tilda el control (None Selected: fondo bg/brand-subtle y etiqueta en color/text/brand, para que llame la atención); Disabled = opción sin resultados.
 
 ## results/toolbar
 
