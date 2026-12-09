@@ -55,10 +55,9 @@ const T = {
   empty: 'No hay productos con estos filtros.',
   emptyQuery: (q) => `No encontramos productos para “${q}”. Probá con otro código o modelo.`,
   // Buscador del nivel (Figma 04 Productos): Desktop y Tablet con «por código o descripción»; Mobile, corto.
-  searchPlaceholder: (L, compact) => (L.level === 'all'
-    ? (compact ? 'Buscar productos' : 'Buscar productos por código o descripción')
-    : (compact ? `Buscar en ${L.title}` : `Buscar en ${L.title} por código o descripción`)),
-  searchLabel: (L) => (L.level === 'all' ? 'Buscar productos' : `Buscar en ${L.title}`),
+  // TODO (diseño): el buscador ahora busca en todo el sitio (lleva a los resultados), no en el nivel; Figma todavía dice «Buscar en …».
+  searchPlaceholder: (L, compact) => (compact ? 'Buscar productos' : 'Buscar productos por código o descripción'),
+  searchLabel: () => 'Buscar productos',
   sort: 'Ordenar por',
   loading: 'Cargando productos…',
   error: 'No se pudieron cargar los productos.',
@@ -87,7 +86,7 @@ const paramOf = (key) => (key === 'subfamily' ? 'tipo' : key.replace(/^U_/, '').
 
 export class ChintProductsPage extends ChintElement {
   static styles = `${pageCss}\n${css}`;
-  static observedAttributes = ['data-category', 'data-family', 'href-template'];
+  static observedAttributes = ['data-category', 'data-family', 'href-template', 'results-href'];
 
   render() {
     this._mobile = matchMedia('(max-width: 767px)');
@@ -118,7 +117,7 @@ export class ChintProductsPage extends ChintElement {
   }
 
   update(name) {
-    if (name && !['data-category', 'data-family', 'href-template'].includes(name)) return;
+    if (name && !['data-category', 'data-family', 'href-template', 'results-href'].includes(name)) return;
     this._load();
   }
 
@@ -202,6 +201,10 @@ export class ChintProductsPage extends ChintElement {
     this._search.setAttribute('placeholder', T.searchPlaceholder(this._listing, compact));
   }
 
+  _resultsHref(query) {
+    return (this.getAttribute('results-href') || '/buscar?q={query}').replace('{query}', encodeURIComponent(query));
+  }
+
   _defaultSort() { return this._query.trim() ? 'relevancia' : 'recomendados'; }
 
   /** Orden vigente: el elegido si sigue disponible (Más relevantes solo con texto); si no, el de por defecto. */
@@ -222,18 +225,13 @@ export class ChintProductsPage extends ChintElement {
     const titleRow = el('div', { class: 'title-row' }, el('div', { class: 'title' }, el('slot', { name: 'title' }, el('span', { class: 'fallback-title' }, L.title))));
     // Buscador del nivel: search/bar Size=sm dentro de results/toolbar (Compact en Mobile). Filtra la grilla en el lugar.
     this._search = el('chint-search-bar', { slot: 'search', size: 'sm', name: 'q', value: this._query || null, 'aria-label': T.searchLabel(L) });
-    let timer;
-    const search = () => {
-      clearTimeout(timer);
-      if (this._search.value === this._query) return;
-      this._query = this._search.value;
-      this._from = this._to = 1;
-      this._writeState();
-      this._syncFilters();
-      this._renderResults();
-    };
-    this._search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 250); });
-    this._search.addEventListener('chint:search-submit', search);
+    // El buscador no filtra el nivel: con Enter lleva a la página de resultados con lo buscado (decisión 2026-12-09, como
+    // Macroled). Así una búsqueda nunca queda en 0 por el tipo o el filtro donde se estaba.
+    this._search.addEventListener('chint:search-submit', (e) => {
+      const query = (e.detail?.query ?? this._search.value ?? '').trim();
+      if (!query) return;
+      queueMicrotask(() => { if (!e.defaultPrevented) location.assign(this._resultsHref(query)); });
+    });
     const header = el('div', { class: 'header' }, titleRow);
     this._layoutSearch();
 
