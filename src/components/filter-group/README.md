@@ -40,5 +40,5 @@ Figma: [filter/group · 1541:16520](https://www.figma.com/design/nXF3np2alZS19qd
 
 ## Pendientes (TODO)
 
-- «Ver más (n)»: en Figma es un texto suelto en Inter Bold 14 con un azul a mano; en código `role/body-sm-strong` en `color/text/link` (hover `text/link-hover`). Falta pasarlo a componente.
+- «Ver más (n)»: en Figma es un texto suelto en Inter Bold 14 con un azul a mano; en código button Tertiary (`<chint-button type="tertiary">`). Falta cambiarlo en Figma por un button Tertiary.
 - El gap entre opciones está enlazado al primitivo `space/6`, sin semántico: se usa `space/gap/xs` (4).

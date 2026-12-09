@@ -7,12 +7,12 @@
 import { ChintElement } from '../../base/chint-element.js';
 import { disclosure } from '../../base/disclosure.js';
 import '../filter-group-header/filter-group-header.js';
+import '../button/button.js';
 import css from './filter-group.css?inline';
 
 export class ChintFilterGroup extends ChintElement {
   static styles = css;
   static observedAttributes = ['open', 'show-divider', 'type', 'max-options'];
-  static _uid = 0;
 
   render() {
     const header = (this._header = document.createElement('chint-filter-group-header'));
@@ -28,10 +28,10 @@ export class ChintFilterGroup extends ChintElement {
     optionsSlot.name = 'options';
     options.append(optionsSlot);
 
-    // «Ver más (n)» / «Ver menos»: solo cuando hay más opciones que `max-options` (Figma 1220:5111).
-    const more = (this._more = document.createElement('button'));
-    more.type = 'button';
-    more.className = 'more role-body-sm-strong';
+    // «Ver más (n)» / «Ver menos»: button Tertiary, solo cuando hay más opciones que `max-options` (Figma 1220:5111).
+    const more = (this._more = document.createElement('chint-button'));
+    more.setAttribute('type', 'tertiary');
+    more.className = 'more';
     more.hidden = true;
     const moreLabel = (this._moreLabel = document.createElement('slot'));
     moreLabel.name = 'more';
@@ -116,7 +116,6 @@ export class ChintFilterGroup extends ChintElement {
     const hidden = opts.length - visible;
     this._more.hidden = !this.open || hidden <= 0;
     this._more.setAttribute('aria-expanded', String(this._expanded));
-    this._more.setAttribute('aria-controls', (this._options.id ||= `chint-fg-options-${++ChintFilterGroup._uid}`));
     this._moreLabel.hidden = this._expanded;
     this._lessLabel.hidden = !this._expanded;
     this._moreCount.textContent = this._expanded ? '' : ` (${hidden})`;

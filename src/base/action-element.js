@@ -20,7 +20,7 @@ export function actionElement(host, current, children) {
   return el;
 }
 
-/** Copia href, target, disabled y aria-label del host al elemento interno. */
+/** Copia href, target, disabled, aria-label y aria-expanded del host al elemento interno. */
 export function syncActionAttributes(host, el) {
   const disabled = host.hasAttribute('disabled');
   if (el.localName === 'button') {
@@ -39,9 +39,12 @@ export function syncActionAttributes(host, el) {
     if (target === '_blank') el.setAttribute('rel', 'noopener');
     else el.removeAttribute('rel');
   }
+  // aria-expanded: solo se copia si el host lo trae (button/icon lo arma por su cuenta con `open`).
+  const expanded = host.getAttribute('aria-expanded');
+  if (expanded !== null) el.setAttribute('aria-expanded', expanded);
   const label = host.getAttribute('aria-label');
   if (label) el.setAttribute('aria-label', label);
   else el.removeAttribute('aria-label');
 }
 
-export const actionAttributes = ['href', 'target', 'disabled', 'aria-label'];
+export const actionAttributes = ['href', 'target', 'disabled', 'aria-label', 'aria-expanded'];
