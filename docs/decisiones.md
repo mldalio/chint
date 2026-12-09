@@ -604,3 +604,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - El buscador de 04 Productos busca **al escribir** (pausa de 300 ms) o con Enter, sin esperar Enter ni recargar la página. Pedido del equipo. Reemplaza el «salta con Enter» de la decisión anterior.
 - Al escribir, el listado pasa a «Resultados para “…”» de todo el sitio (aunque la página sea una categoría o una familia), la URL cambia a `/productos?q=…` y el cursor queda en el buscador. Con el texto vacío vuelve al nivel de la página y a su URL. Los resultados llegan sin esqueleto (la lista cambia cuando llega la respuesta; las respuestas viejas se descartan).
 - `<chint-products-page>`: `_liveSearch` y `_load({ live })`. `TODO`: probar con teclado y lector de pantalla (anuncio de la cantidad de resultados).
+
+## 2026-12-09 · Imagen de cada familia del mega menú: la primera que carga
+
+- La imagen de una familia (card/family del mega menú) era la del primer producto con `url_imagen`, pero muchas de esas URL no existen en el servidor de imágenes (403): 14 de 58 familias salían sin imagen aunque otros productos suyos sí tenían una que carga. Ahora se guardan hasta 24 candidatas por familia (`images`, en `src/data/familias.js`) y el navbar prueba la siguiente cuando una no carga; solo queda sin imagen si ninguna carga.
+- Medido contra el catálogo: quedan 4 familias sin imagen porque ninguna de sus URL carga o no tienen ninguna: Caja moldeada seccionador, Int. abierto en aire - 1150VCA, Conmutador NF2 y PLC. **Pendiente (datos):** cargar o corregir `url_imagen` de esos productos.
+- Las categorías (Home y mega menú) siguen con el JSON provisorio de Figma; Señalización y Automatismo no están.
