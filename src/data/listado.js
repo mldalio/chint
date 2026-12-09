@@ -20,6 +20,8 @@ import names from './nombres-familias.json';
 
 /** Clave del filtro «Tipo de producto» (subfamilias «Categoría» de una familia). */
 export const TYPE_FILTER = 'subfamily';
+/** Valor de la opción «Todos» de «Tipo de producto»: no filtra por tipo (la selección queda sin tipo). */
+export const ALL_TYPES = '__todos__';
 /**
  * Clave del filtro «Subfamilia»: la subfamilia de la base cuando distingue productos que ningún atributo distingue
  * (el tamaño de un fusible, el calibre de un accesorio). TODO (equipo): nombre visible; hoy «Subfamilia».
@@ -158,7 +160,7 @@ const valueOf = (p, key) => (key === TYPE_FILTER ? p.type : key === SUBFAMILY_FI
 function scopeProducts(listing, selection) {
   if (!listing.scope?.types || listing.scope.navigation !== 'category') return listing.products;
   const types = selection[TYPE_FILTER] ?? [];
-  return types.length ? listing.products.filter((p) => types.includes(p.type)) : null;
+  return types.length ? listing.products.filter((p) => types.includes(p.type)) : listing.products;
 }
 
 /**
@@ -175,14 +177,13 @@ export function filterKeys(listing, selection = {}) {
   if (!listing.scope) return listing.filters.map((f) => f.key);
   const pool = scopeProducts(listing, selection);
   const typeKey = listing.scope.types ? [TYPE_FILTER] : [];
-  if (!pool) return typeKey;
   const attrs = visibleFilters(pool);
   return [...typeKey, ...(subfamilyIsFilter(pool, attrs) ? [SUBFAMILY_FILTER] : []), ...attrs];
 }
 
 /** Valores de un filtro que se ofrecen con la selección actual: los de su alcance (el tipo, para los demás filtros). */
 function optionValues(listing, selection, key) {
-  const pool = key === TYPE_FILTER ? listing.products : (scopeProducts(listing, selection) ?? []);
+  const pool = key === TYPE_FILTER ? listing.products : scopeProducts(listing, selection);
   return new Set(pool.map((p) => valueOf(p, key)).filter(Boolean));
 }
 
@@ -204,17 +205,20 @@ export function cleanSelection(listing, selection = {}) {
 }
 
 /**
- * «Tipo de producto» (familia «Categoría» con varios tipos) es de elección única y siempre hay un tipo elegido: el
- * de la selección o, si no hay (o ya no existe), el primero de la lista (decisión 2026-12-09). Así los filtros de
- * atributos son siempre los de un solo tipo y no se mezclan.
+ * «Tipo de producto» (familia «Categoría» con varios tipos) es de elección única: uno solo o «Todos» (sin tipo en la
+ * selección, que es lo que entra por defecto). Con varios en la URL se queda el primero; uno que ya no existe se saca.
+ * Decisión 2026-12-09: con «Todos» la búsqueda siempre se puede hacer ahí.
  */
 function singleType(listing, selection) {
   if (!listing.scope?.types || listing.scope.navigation !== 'category') return selection;
-  const types = [...optionValues(listing, selection, TYPE_FILTER)].sort(collator.compare);
-  if (!types.length) return selection;
-  const current = selection[TYPE_FILTER] ?? [];
-  const chosen = current.find((v) => types.includes(v)) ?? types[0];
-  return current.length === 1 && current[0] === chosen ? selection : { ...selection, [TYPE_FILTER]: [chosen] };
+  const raw = selection[TYPE_FILTER] ?? [];
+  const types = optionValues(listing, selection, TYPE_FILTER);
+  const valid = raw.filter((v) => types.has(v));
+  if (valid.length === raw.length && valid.length <= 1) return selection;
+  const next = { ...selection };
+  if (valid.length) next[TYPE_FILTER] = [valid[0]];
+  else delete next[TYPE_FILTER];
+  return next;
 }
 
 /** Opciones de «Ordenar por» (Figma, results/toolbar). «Más relevantes» solo con texto buscado. */
@@ -279,6 +283,7 @@ export function applyFilters(listing, selection = {}, { query = '', sort = 'reco
       count: pool.filter((p) => valueOf(p, f.key) === value).length,
       selected: Boolean(selection[f.key]?.includes(value)),
     }));
+    if (f.key === TYPE_FILTER) options.unshift({ value: ALL_TYPES, label: 'Todos', count: base.length, selected: !selection[f.key]?.length });
     return { key: f.key, label: f.label, options };
   });
 

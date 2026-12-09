@@ -569,3 +569,14 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - **Sin repetir el padre:** de una subfamilia o un tipo se saca lo que repite su categoría y su familia. «Seccionador Riel DIN» dentro de Riel DIN pasa a «Seccionador»; «Riel DIN - CONMUTADORA» pasa a «Conmutadora». Se ignoran tildes, mayúsculas y guiones; si no queda ninguna palabra con sentido (p. ej. «Acc.») se deja el nombre entero. Lo hace `src/data/nombres.js` (`familyName`, `typeName`).
 - Los **códigos** (`macro_familia`, `familia`, SKU) no se tocan: de ahí salen slugs, claves y URLs. El valor de `?tipo=` en la URL pasa a ser el texto mostrado.
 - **Pendiente (datos):** tildes faltantes y abreviaturas sin curar en la base y en `nombres-familias.json` («Acc. int. caja mold.», «Caja moldeada electr», «Rele auxiliar»). Se corrigen en la fuente, no en el código.
+
+## 2026-12-09 · «Tipo de producto» con «Todos» por defecto (reemplaza «sin Todos»)
+
+- «Tipo de producto» sigue siendo de elección única, pero ahora la primera opción es **«Todos»** y es la que entra por defecto (sin tipo en la selección; en la URL no hay `?tipo=`). Elegir un tipo lo filtra; volver a «Todos» saca el tipo. Pedido del equipo. Reemplaza lo de «siempre hay un tipo elegido, sin Todos» de la decisión anterior.
+- **Por qué:** con «Todos» la búsqueda de texto siempre se puede hacer ahí (antes el tipo preelegido podía quedar sin resultados) y los conteos de cada tipo muestran dónde está lo buscado.
+- **Costo conocido:** con «Todos» los filtros de abajo (polos, corriente, tensión…) mezclan productos de distintos tipos. Se acepta: esa lógica se maneja desde la página principal de Productos (familias arriba, filtros de todos abajo).
+- «Todos» no es un filtro aplicado: sin chip ni cuenta en «Filtros». «Borrar filtros» vuelve a «Todos». En el panel de Tablet y Mobile la fila muestra «Todos» como valor.
+- Figma: «Todos» agregado como primera opción seleccionada en los tres frames de Desktop (1440 · 1920 · 2560) de Accesorios Riel DIN.
+- **Pendiente (todo el sitio):** los filtros tienen que **actualizarse según la búsqueda**: si se busca un producto que tiene filtros (por ejemplo un seccionador), esos filtros tienen que aparecer con los valores de lo encontrado. Hoy las opciones son las del nivel y solo cambian los conteos.
+- **Pendiente (datos):** muchos filtros de atributos llegan duplicados por formato: el mismo valor con `/` y con `-`, o «VCA» y «VC» (a chequear si son lo mismo). Normalizar en la fuente o en `src/data/`.
+- **Pendiente (nombres):** abreviaturas y tildes (ver decisión de textos).
