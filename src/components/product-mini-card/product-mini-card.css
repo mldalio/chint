@@ -26,7 +26,6 @@
   block-size: var(--chint-size-thumbnail-lg);
   border-radius: var(--chint-radius-md);
   overflow: hidden;
-  background: var(--chint-color-bg-subtle);
 }
 ::slotted([slot="image"]) {
   display: block;

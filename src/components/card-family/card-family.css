@@ -52,13 +52,11 @@
   overflow-wrap: anywhere;
 }
 .detail { color: var(--chint-color-text-secondary); }
-
-/* Imagen: color/bg/muted, radius/sm. */
+/* Imagen: sin fondo (decisión 2026-12-09), radius/sm. */
 .media {
   flex: none;
   display: block;
   overflow: hidden;
-  background: var(--chint-color-bg-muted);
   border-radius: var(--chint-radius-sm);
 }
 ::slotted([slot="image"]) {
