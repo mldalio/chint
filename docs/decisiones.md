@@ -616,3 +616,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Se revierte la búsqueda de otras fotos (decisión anterior de este mismo día): probar varias URL con 403 hacía lenta la primera carga del mega menú. La imagen de una familia vuelve a ser la del **primer producto con `url_imagen`** (`image`, sin `images`).
 - Si esa URL no carga, o la familia no tiene ninguna, card/family dibuja **placeholder/image** (el mismo de product/related-row: `icon/lg` en `icon/brand` a `opacity/placeholder`, sin fondo gris). Se activa con el atributo `placeholder` de `<chint-card-family>`; el navbar lo usa. Las demás secciones que usan la card sin imagen siguen sin recuadro.
 - **Pendiente (datos):** cuando la base tenga `url_imagen` válidas, la primera siempre carga y el placeholder deja de verse.
+
+## 2026-12-09 · Filtros: 8 opciones visibles y «Ver más (n)»
+
+- Figma (frame «Filtros técnicos · más de 8 opciones», `1220:5111`): un grupo muestra 8 opciones y, si hay más, un botón «Ver más (n)» (n = las que faltan) que despliega el resto en el mismo lugar, sin modal. Valores de menor a mayor; lo elegido sube arriba de la lista.
+- En código vive en `<chint-filter-group>` con `max-options` (04 Productos usa 8). Ya desplegado el botón dice «Ver menos». Lo elegido se reordena con `order` (sin mover nodos, para conservar el foco) y siempre queda visible.
+- En Figma «Ver más» es un texto suelto (Inter Bold, azul a mano), sin componente: en código usa `role/body-sm-strong` y `text/link`. **Pendiente (diseño):** pasarlo a componente. El detalle de filtro del panel de Tablet y Mobile sigue mostrando todas las opciones (es una pantalla propia por filtro).

@@ -36,6 +36,8 @@ const PAGE_SIZE = 24;
  * TODO (diseño): definir cómo se agrupan o se muestran cuando son muchos.
  */
 const OPEN_FILTERS = Infinity;
+// Filtros con más opciones: 8 visibles + «Ver más (n)» (Figma 1220:5111).
+const MAX_FILTER_OPTIONS = 8;
 /** Vista elegida (lista · grilla), recordada por visitante. */
 const VIEW_KEY = 'chint:vista-productos';
 
@@ -405,15 +407,13 @@ export class ChintProductsPage extends ChintElement {
       if (!entry) {
         const options = [];
         const make = (prefix, slot) => g.options.map((o) => {
-          // TODO (diseño): con más de 8 opciones, Figma pide 8 visibles + «Ver más (n)»; no hay componente para «Ver más».
-          // Hoy se muestran todas.
           // «Tipo de producto» es de elección única (como el filtro del blog): control none, sin checkbox.
           const opt = el('chint-filter-option', { slot, name: `${prefix}-${g.key}`, value: o.value, 'show-count': true, control: g.key === TYPE_FILTER ? 'none' : null }, o.label ?? o.value, el('span', { slot: 'count' }, ''));
           opt.addEventListener('change', () => this._toggle(g.key, o.value, opt.checked));
           options.push({ key: g.key, value: o.value, el: opt });
           return opt;
         });
-        const aside = el('chint-filter-group', { type: 'box', open: i < OPEN_FILTERS }, el('span', { slot: 'title' }, g.label), make('aside', 'options'));
+        const aside = el('chint-filter-group', { type: 'box', open: i < OPEN_FILTERS, 'max-options': MAX_FILTER_OPTIONS }, el('span', { slot: 'title' }, g.label), make('aside', 'options'));
         // Panel de Tablet y Mobile: una fila por filtro en la Lista y sus opciones (checkbox) en el Detalle.
         const pane = el('div', { class: 'sheet-pane', role: 'group', 'aria-label': g.label }, make('drawer', null));
         const valueEl = el('span', { slot: 'value' }, '');

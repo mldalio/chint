@@ -11,7 +11,8 @@ import css from './filter-group.css?inline';
 
 export class ChintFilterGroup extends ChintElement {
   static styles = css;
-  static observedAttributes = ['open', 'show-divider', 'type'];
+  static observedAttributes = ['open', 'show-divider', 'type', 'max-options'];
+  static _uid = 0;
 
   render() {
     const header = (this._header = document.createElement('chint-filter-group-header'));
@@ -27,9 +28,31 @@ export class ChintFilterGroup extends ChintElement {
     optionsSlot.name = 'options';
     options.append(optionsSlot);
 
+    // «Ver más (n)» / «Ver menos»: solo cuando hay más opciones que `max-options` (Figma 1220:5111).
+    const more = (this._more = document.createElement('button'));
+    more.type = 'button';
+    more.className = 'more role-body-sm-strong';
+    more.hidden = true;
+    const moreLabel = (this._moreLabel = document.createElement('slot'));
+    moreLabel.name = 'more';
+    moreLabel.textContent = 'Ver más';
+    const lessLabel = (this._lessLabel = document.createElement('slot'));
+    lessLabel.name = 'less';
+    lessLabel.textContent = 'Ver menos';
+    const moreCount = (this._moreCount = document.createElement('span'));
+    more.append(moreLabel, lessLabel, moreCount);
+    more.addEventListener('click', () => {
+      this._expanded = !this._expanded;
+      this.update();
+    });
+
     const divider = (this._divider = document.createElement('span'));
     divider.className = 'divider';
-    this.shadowRoot.append(header, options, divider);
+    this.shadowRoot.append(header, options, more, divider);
+    this._expanded = false;
+    // Lo elegido sube arriba de la lista: se vuelve a calcular cuando cambia `selected` de una opción.
+    this._observer = new MutationObserver(() => this._limit());
+    this._observer.observe(this, { attributes: true, attributeFilter: ['selected'], subtree: true });
 
     // El header arma su <button> al conectarse: se conecta acá mismo, al agregarlo al Shadow DOM.
     this._disclosure = disclosure(header.trigger, options, (open) => {
@@ -61,6 +84,42 @@ export class ChintFilterGroup extends ChintElement {
     this._options.setAttribute('role', links ? 'list' : single ? 'radiogroup' : 'group');
     if (title) this._options.setAttribute('aria-label', title);
     else this._options.removeAttribute('aria-label');
+    this._limit();
+  }
+
+  /**
+   * Máximo de opciones visibles (Figma 1220:5111: 8 + «Ver más (n)»). Sin `max-options`, o con menos opciones que el
+   * máximo, se ven todas y no se reordena nada. Con más: lo elegido sube arriba (con `order`, sin mover nodos, para no
+   * perder el foco), se ven las primeras `max-options` (o todas las elegidas, si son más) y el botón despliega el resto
+   * en el mismo lugar. Las opciones ya vienen ordenadas de menor a mayor desde `src/data/`.
+   */
+  _limit() {
+    const opts = this._optionsSlot.assignedElements({ flatten: true });
+    const max = Number.parseInt(this.getAttribute('max-options'), 10);
+    const limited = max > 0 && opts.length > max;
+    const hide = (o, on) => o.toggleAttribute('data-chint-more-hidden', on);
+    if (!limited) {
+      for (const o of opts) {
+        o.style.removeProperty('order');
+        hide(o, false);
+      }
+      this._more.hidden = true;
+      return;
+    }
+    const picked = opts.filter((o) => o.hasAttribute('selected'));
+    const rest = opts.filter((o) => !o.hasAttribute('selected'));
+    const visible = Math.max(max, picked.length);
+    [...picked, ...rest].forEach((o, i) => {
+      o.style.order = String(i);
+      hide(o, !this._expanded && i >= visible);
+    });
+    const hidden = opts.length - visible;
+    this._more.hidden = !this.open || hidden <= 0;
+    this._more.setAttribute('aria-expanded', String(this._expanded));
+    this._more.setAttribute('aria-controls', (this._options.id ||= `chint-fg-options-${++ChintFilterGroup._uid}`));
+    this._moreLabel.hidden = this._expanded;
+    this._lessLabel.hidden = !this._expanded;
+    this._moreCount.textContent = this._expanded ? '' : ` (${hidden})`;
   }
 }
 

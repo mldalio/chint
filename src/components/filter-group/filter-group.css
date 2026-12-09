@@ -21,6 +21,26 @@
 }
 .options[hidden], .divider[hidden] { display: none; }
 
+/* «Ver más (n)»: role/body-sm-strong en color/text/link (Figma 1220:5111 lo dibuja en Inter Bold 14 azul a mano). */
+.more {
+  all: unset;
+  box-sizing: border-box;
+  align-self: flex-start;
+  color: var(--chint-color-text-link);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.more[hidden], .more [hidden] { display: none !important; }
+.more:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .more:hover { color: var(--chint-color-text-link-hover); }
+}
+/* Opciones que quedan detrás de «Ver más». */
+::slotted([data-chint-more-hidden]) { display: none !important; }
+
 /* Show divider: línea de 1 px en color/border/default debajo del grupo. */
 .divider {
   display: block;

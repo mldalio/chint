@@ -22,12 +22,14 @@ Figma: [filter/group · 1541:16520](https://www.figma.com/design/nXF3np2alZS19qd
 | Show options + Header State | `open` | booleano | **cerrado** | En Figma son dos props (Collapsed y Show options apagado para cerrar); en código, un solo atributo. En Figma viene abierto. |
 | Type | `type` | `divider` · `box` | `divider` | Box: cada grupo en su caja; no lleva divisor. |
 | Show divider | `show-divider` | booleano | apagado | Solo Type=Divider. Apagarlo en el último grupo del panel. |
+| Ver más (n) (frame `1220:5111`) | `max-options` + slots `more` y `less` | número | sin tope | Con más opciones que el tope (8 en 04 Productos) se ven las primeras N y un botón «Ver más (n)» (n = las que faltan) despliega el resto en el mismo lugar; ya desplegado dice «Ver menos». Slots `more` y `less`: textos del botón (por defecto «Ver más» y «Ver menos»). No está en 00 Componentes: en Figma es un texto suelto. |
 
 ## Comportamiento
 
 - El encabezado es un `<chint-filter-group-header>` (botón con `aria-expanded`), conectado a las opciones con `src/base/disclosure.js`. Cerrado, las opciones quedan `hidden`.
 - Al abrir o cerrar con el encabezado emite `toggle` (`event.detail.open`). Cambiar `open` desde JS no emite el evento.
 - Las opciones van en un contenedor con `role="group"`, o `radiogroup` si todas son de selección única (Radio o None), con el título como nombre.
+- Con `max-options`, lo elegido sube arriba de la lista (con `order`, sin mover nodos, para no perder el foco) y se ve aunque haya más elegidas que el tope. Las opciones ya vienen de menor a mayor desde `src/data/`. Si hay menos opciones que el tope, no hay botón ni se reordena.
 - Sin animación de apertura: no hay tokens de movimiento (DESIGN.md §6).
 
 ## Tokens
@@ -38,4 +40,5 @@ Figma: [filter/group · 1541:16520](https://www.figma.com/design/nXF3np2alZS19qd
 
 ## Pendientes (TODO)
 
+- «Ver más (n)»: en Figma es un texto suelto en Inter Bold 14 con un azul a mano; en código `role/body-sm-strong` en `color/text/link` (hover `text/link-hover`). Falta pasarlo a componente.
 - El gap entre opciones está enlazado al primitivo `space/6`, sin semántico: se usa `space/gap/xs` (4).
