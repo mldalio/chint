@@ -3,12 +3,13 @@
 // tolerancia a errores de tipeo; fixture: coincidencia de palabras). La interfaz (searchProducts y searchResults) no
 // cambia.
 import { loadCatalog, searchSkus } from './catalogo.js';
-import { familyName, macroName, groupRows, productCard } from './productos.js';
+import { groupRows, productCard } from './productos.js';
+import { familyName, macroName } from './nombres.js';
 import { skuToSlug } from './slug.js';
 import names from './nombres-familias.json';
 
 /** Meta de search/suggestion: «Comando motor · Contactores · 25 A» (categoría · familia · datos que la distinguen). */
-const metaOf = (p) => [p.macro && macroName(p.macro), p.family && familyName(p.family), ...(p.pills ?? [])].filter(Boolean).join(' · ');
+const metaOf = (p) => [p.macro && macroName(p.macro), p.family && familyName(p.family, p.macro), ...(p.pills ?? [])].filter(Boolean).join(' · ');
 
 /** Productos del catálogo para una lista de SKU, en el mismo orden (los que no están se omiten). */
 const pick = (bySku, skus) => skus.map((s) => bySku.get(s)).filter(Boolean);

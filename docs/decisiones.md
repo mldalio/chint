@@ -553,3 +553,19 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-04 · 08 Blog alineado al sistema
 
 - Frames de 08 Blog y sets de «Componentes — Blog» pasados a variables semánticas y estilos `role/*` en Figma. h1 del listado en `role/heading-2` (como Productos, Descargas y Buscador); «Explorar por familia» y «Artículos relacionados» con section/heading («Ver todo el blog» es su link); «Ver más» con button Secondary md. El diagrama del artículo queda como ilustración de contenido, sin variables.
+
+## 2026-12-09 · «Tipo de producto» de elección única, con uno elegido
+
+- En las familias `tipo_subfamilia` = «Categoría» con varios tipos, «Tipo de producto» deja de ser un grupo de checkboxes: se elige **uno solo** (como el filtro del blog, `filter/option` con `control="none"`) y siempre hay uno elegido; sin «Todos». Entra con el primero de la lista (orden alfabético; hoy en Riel DIN - Accesorio, «Accesorios para termomagnéticas»). Pedido del equipo.
+- **Por qué:** con varios tipos tildados los filtros de abajo (polos, corriente…) se armaban con la mezcla de tipos distintos.
+- El tipo elegido va en la URL (`?tipo=`); sin `tipo` o con uno inválido se toma el primero; con varios se queda el primero. «Borrar filtros» vuelve al primer tipo. No es un filtro aplicado: sin chip ni cuenta en el botón «Filtros». Las opciones de tipo no se deshabilitan por lo elegido en otros filtros.
+- **Pendiente (diseño):** Figma 04 Productos todavía muestra el tipo como checkboxes; actualizar el frame. **A revisar:** con texto buscado dentro del nivel, el tipo preelegido puede no tener resultados aunque otro tipo sí.
+- **Filtros abiertos:** en 04 Productos todos los grupos de filtros cargan abiertos (antes, los 3 primeros, regla de Figma). `TODO` (diseño): definir cómo se agrupan o se muestran cuando son muchos.
+
+## 2026-12-09 · Textos de la base en minúsculas con mayúscula inicial, sin repetir la categoría
+
+- Las **descripciones** de producto y los nombres de **categoría, familia, subfamilia y tipo de producto** (filtros, menú, listados, migas, ficha) se muestran en minúsculas con la mayúscula inicial de la oración, aunque en la base vengan en MAYÚSCULAS. Pedido del equipo. Lo hace `src/data/texto.js` (`sentenceCase`) al leer la base; los componentes no cambian.
+- Se conservan en mayúsculas los códigos (tokens con dígitos, p. ej. `NXB-125`, `1NA+1NC`), el modelo después de CHINT, y una lista de siglas conocidas (DIN, LED, PLC, HMI, IP, AFDD, USB, UPS, AC, DC, VCA, VCC, NH, NF…; unidades como mm, kA, kW). Una sigla que no está en la lista se baja a minúscula: se suma a `KNOWN` en `texto.js`.
+- **Sin repetir el padre:** de una subfamilia o un tipo se saca lo que repite su categoría y su familia. «Seccionador Riel DIN» dentro de Riel DIN pasa a «Seccionador»; «Riel DIN - CONMUTADORA» pasa a «Conmutadora». Se ignoran tildes, mayúsculas y guiones; si no queda ninguna palabra con sentido (p. ej. «Acc.») se deja el nombre entero. Lo hace `src/data/nombres.js` (`familyName`, `typeName`).
+- Los **códigos** (`macro_familia`, `familia`, SKU) no se tocan: de ahí salen slugs, claves y URLs. El valor de `?tipo=` en la URL pasa a ser el texto mostrado.
+- **Pendiente (datos):** tildes faltantes y abreviaturas sin curar en la base y en `nombres-familias.json` («Acc. int. caja mold.», «Caja moldeada electr», «Rele auxiliar»). Se corrigen en la fuente, no en el código.

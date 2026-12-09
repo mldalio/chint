@@ -6,12 +6,10 @@
 import { loadCatalog, getDocument, getLabels } from './catalogo.js';
 import { skuToSlug } from './slug.js';
 import { familyHref } from './familias.js';
-import names from './nombres-familias.json';
+import { familyName, macroName } from './nombres.js';
 import { SPEC_GROUPS, SPEC_LABELS } from './grupos-especificaciones.js';
 import { SPEC_HELP } from './ayudas-especificaciones.js';
 
-const familyName = (code) => names.familia?.[code] ?? code;
-const macroName = (code) => names.macro?.[code] ?? code;
 
 /** Medidas: se muestran juntas en «Dimensiones» y «Peso» (filas de Figma), no una por campo. */
 const MEASURE_FIELDS = ['alto_cm', 'ancho_cm', 'largo_cm', 'peso_kg'];
@@ -101,7 +99,7 @@ function toSeries(list) {
   const rows = new Map();
   for (const p of list) {
     const k = p.variantGroup ?? `sku:${p.sku}`;
-    if (!rows.has(k)) rows.set(k, { ...card(p), family: p.family, tags: [], skus: [] });
+    if (!rows.has(k)) rows.set(k, { ...card(p), family: p.family, macro: p.macro, tags: [], skus: [] });
     rows.get(k).skus.push(p.sku);
   }
   return [...rows.values()].map((r) => (r.skus.length > 1
@@ -133,7 +131,7 @@ export async function getProductPage(slug) {
   // Compatibilidad por serie (decisión 2026-12-01): una fila por grupo de variantes (la serie), no una por SKU.
   // La fila lleva a la ficha de la primera variante compatible; ahí el selector de variantes elige el resto.
   const compatibleSeries = toSeries(compatible);
-  const compatibleGroups = groupRows(compatibleSeries, (r) => (r.family ? familyName(r.family) : r.subfamily))
+  const compatibleGroups = groupRows(compatibleSeries, (r) => (r.family ? familyName(r.family, r.macro) : r.subfamily))
     .map((g) => ({ ...g, items: g.items.sort((a, b) => (a.title ?? a.sku).localeCompare(b.title ?? b.sku, 'es', { numeric: true })) }));
 
   // PROVISORIO: la base no tiene «productos relacionados». Se muestran otros productos de la misma Familia
@@ -143,12 +141,12 @@ export async function getProductPage(slug) {
   const macroSlug = p.macro ? skuToSlug(p.macro) : null;
   const famSlug = p.family ? skuToSlug(p.family) : null;
   return {
-    product: { sku: p.sku, slug: p.slug, description: p.description, category: p.family, image: p.image, datasheet: p.datasheet },
+    product: { sku: p.sku, slug: p.slug, description: p.description, category: p.family ? familyName(p.family, p.macro) : null, image: p.image, datasheet: p.datasheet },
     breadcrumbs: [
       { label: 'Inicio', href: '/' },
       { label: 'Productos', href: '/productos' },
       ...(p.macro ? [{ label: macroName(p.macro), href: familyHref(macroSlug) }] : []),
-      ...(p.family ? [{ label: familyName(p.family), href: familyHref(macroSlug, famSlug) }] : []),
+      ...(p.family ? [{ label: familyName(p.family, p.macro), href: familyHref(macroSlug, famSlug) }] : []),
       { label: p.sku },
     ],
     familyHref: p.family ? familyHref(macroSlug, famSlug) : null,

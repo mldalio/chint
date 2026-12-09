@@ -50,7 +50,7 @@ La search key está escrita en el código a propósito. Solo permite `documents:
 - **`tipo_subfamilia`** (igual en todos los SKU de una familia):
   - `Categoría`: primero el filtro «Tipo de producto» (`agrupar_como` si existe, si no `sub_familia`) y después los filtros de atributos que aparecen en alguno de los tipos.
   - `Filtros` o vacío: solo filtros de atributos; las subfamilias no se muestran.
-  - Los filtros aparecen recién después de elegir el tipo y son los de ese tipo (la regla de ≥ 2 valores y ≥ 50 % se calcula sobre los productos del tipo). `products-page` rearma los grupos cuando cambia el tipo (`filterKeys`, `cleanSelection` en `listado.js`).
+  - «Tipo de producto» es de **elección única** y siempre hay uno elegido: `cleanSelection` pone el primero de la lista si no hay o ya no existe (decisión 2026-12-09), así los filtros nunca mezclan tipos. Los filtros de abajo son los de ese tipo (la regla de ≥ 2 valores y ≥ 50 % se calcula sobre los productos del tipo). `products-page` rearma los grupos cuando cambia el tipo (`filterKeys`, `cleanSelection` en `listado.js`).
   - **Subfamilia como filtro** (`sub_familia`, «Subfamilia»): en `Categoría` (dentro del tipo) y en `Filtros`, cuando distingue productos que ningún atributo distingue (`subfamilyIsFilter`). Es el caso del tamaño de los fusibles o el calibre de las termomagnéticas, que no son columna de SAP.
 - **Chips de las cards:** valores de los filtros de su familia, hasta 4.
 - **Variantes** (PROVISORIO): SKU de la misma familia y el mismo tipo de producto. Los ejes son los filtros de la familia que cambian dentro del grupo. `TODO`: cuando `serie` esté cargado, el grupo es la serie (el código ya lo usa si viene).
@@ -59,7 +59,7 @@ La search key está escrita en el código a propósito. Solo permite `documents:
 - **Descargas:** `url_datasheet` (Ficha técnica, PDF).
 - **`url_web`:** reservado para la URL de la ficha que vendrá del CMS de Webflow. No se usa para navegar.
 - **`sincronizado`:** interno, se ignora.
-- **Accesorios** (PROVISORIO): `grupo_accesorio` y `compatible_con` todavía no tienen datos en ninguno de los 1227 documentos. Mientras tanto se usa `accesorios-inferidos.json`. Los puntos de reemplazo están marcados con `REEMPLAZO` en `catalogo.js · loadAccessories`, `productos.js · getProductPage` y `buscar.js · searchResults`.
+- **Accesorios** (PROVISORIO): `grupo_accesorio` y `compatible_con` se eliminaron de la planilla y de n8n (2026-12-09): los accesorios vendrán de columnas `Acc_N` de SAP, vinculadas por SKU (`docs/sincronizacion.md` §7). Mientras tanto se usa `accesorios-inferidos.json`. Los puntos de reemplazo están marcados con `REEMPLAZO` en `catalogo.js · loadAccessories`, `productos.js · getProductPage` y `buscar.js · searchResults`.
 
 ## Equivalencias CSV → Typesense
 
@@ -79,7 +79,7 @@ Relevado el 2026-12-03, comparando los 1227 documentos (`q=*`) con `demo/fixture
 | — (`chint-filtros.csv`: Variante / Categoría) | `families[].types` | `tipo_subfamilia` | `Categoría` 623, `Filtros` 562, vacío 42. Los valores cambiaron respecto del análisis del CSV |
 | — | — | `agrupar_como` | En el schema, vacío en todos |
 | — | — | `serie` | En el schema (está en `query_by`), vacío en todos |
-| — | — | `grupo_accesorio` · `compatible_con` | `grupo_accesorio` está en el schema (facet) y vacío en todos; `compatible_con` no es facet y no aparece en ningún documento |
+| — | — | `grupo_accesorio` · `compatible_con` | Eliminados el 2026-12-09: ya no se envían (el esquema de Typesense puede conservarlos hasta quitarlos con el `PATCH` de `docs/sincronizacion.md` §7.2) |
 | `Alto_cm` · `Ancho_cm` · `Largo_cm` · `Peso_kg` | `size` | `alto_cm` · `ancho_cm` · `largo_cm` · `peso_kg` | Números |
 | `Dimensiones_Texto` | — | `dimensiones` | 1 producto |
 | `URL_Imagen` | `image` | `url_imagen` | 35 sin imagen; 84 con espacios |
@@ -109,5 +109,9 @@ Los campos de filtro de nivel superior (`polos`, `corriente`, `tension`, `potenc
 
 ### Lo que falta en Typesense
 
-- `agrupar_como`, `serie` y `grupo_accesorio` están en el schema pero vacíos en los 1227 documentos. `compatible_con` no aparece en ningún documento (con la search key no se puede confirmar si está en el schema).
+- `agrupar_como` y `serie` están en el schema; `serie` está vacía en los 1227 documentos. `grupo_accesorio` y `compatible_con` se eliminaron (2026-12-09).
 - Sin campo: grupo de cada característica, productos relacionados, nombre comercial, resumen, nombre visible de familias, imagen de categoría y familia, explicación de cada característica, y otros tipos de descarga además de la ficha técnica.
+
+## Formato de textos
+
+`texto.js` (`sentenceCase`, `stripParent`) y `nombres.js` (`macroName`, `familyName`, `typeName`) pasan las descripciones y los nombres de categoría, familia, subfamilia y tipo a minúsculas con mayúscula inicial y sacan lo que repite el padre (decisiones 2026-12-09). Los códigos (`macro`, `family`, `sku`) quedan como vienen. Siglas nuevas: sumarlas a `KNOWN` en `texto.js`.

@@ -4,6 +4,7 @@
 import { loadCatalog } from './catalogo.js';
 import { skuToSlug } from './slug.js';
 import names from './nombres-familias.json';
+import { macroName, familyName } from './nombres.js';
 // PROVISORIO: imagen de cada categoría (01 Home) exportada de Figma. TODO (datos): imagen de cada categoría en la base.
 import categoryImages from '../../demo/fixtures/imagenes-categorias.json';
 
@@ -48,14 +49,14 @@ export async function getMenuFamilies() {
     const slug = skuToSlug(m.code);
     return {
       code: m.code,
-      name: names.macro[m.code] ?? m.code,
+      name: macroName(m.code),
       slug,
       href: familyHref(slug),
       image: categoryImages[slug] ?? null,
       count: m.count,
       families: ordered(tally(m.products, (p) => p.family), names.familia).map((f) => ({
         code: f.code,
-        name: names.familia[f.code] ?? f.code,
+        name: familyName(f.code, m.code),
         slug: skuToSlug(f.code),
         href: familyHref(slug, skuToSlug(f.code)),
         count: f.count,

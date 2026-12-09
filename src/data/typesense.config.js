@@ -25,7 +25,7 @@ export const typesense = {
    */
   facets: [
     'macro_familia', 'familia', 'sub_familia', 'agrupar_como',
-    'grupo_accesorio', 'polos', 'corriente', 'tension', 'potencia', 'ip', 'contactos_auxiliares', 'tipo_proteccion',
+    'polos', 'corriente', 'tension', 'potencia', 'ip', 'contactos_auxiliares', 'tipo_proteccion',
     'cat_empleo', 'corr_cortocircuito', 'sensibilidad_fuga',
   ],
 };
