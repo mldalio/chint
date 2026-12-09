@@ -7,7 +7,7 @@
 // navbar y footer no son parte de este componente: van en la página. La banda de videos y notas llega por slot.
 import { ChintElement } from '../../base/chint-element.js';
 import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
-import { getListing, applyFilters, cleanSelection, SORTS, TYPE_FILTER, ALL_TYPES } from '../../data/listado.js';
+import { getListing, applyFilters, cleanSelection, SORTS, TYPE_FILTER } from '../../data/listado.js';
 import { getProductDownloads } from '../../data/productos.js';
 import '../breadcrumbs/breadcrumbs.js';
 import '../button/button.js';
@@ -407,8 +407,7 @@ export class ChintProductsPage extends ChintElement {
     if (key === TYPE_FILTER) {
       if (!on) return;
       const next = { ...this._selection };
-      if (value === ALL_TYPES) delete next[key];
-      else next[key] = [value];
+      next[key] = [value];
       this._setSelection(next);
       return;
     }
@@ -459,7 +458,7 @@ export class ChintProductsPage extends ChintElement {
     for (const f of this._listing.filters) {
       const r = this._sheetRows?.get(f.key);
       if (!r) continue;
-      const values = f.key === TYPE_FILTER && !this._selection[f.key]?.length ? ['Todos'] : (this._selection[f.key] ?? []);
+      const values = this._selection[f.key] ?? [];
       r.valueEl.textContent = values.join(', ');
       r.row.toggleAttribute('show-value', values.length > 0);
     }

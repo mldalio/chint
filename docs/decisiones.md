@@ -586,3 +586,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - En 04 Productos (`<chint-products-page>`), el buscador de la barra de resultados ya no filtra el nivel en el lugar: con Enter navega a la página de resultados (`/buscar?q=…`, atributo `results-href`), como Macroled. Pedido del equipo.
 - **Por qué:** dentro de un tipo (por ejemplo Bornera repartidora) buscar «piloto» daba 0 resultados aunque el producto existe en otro tipo. Con la página de resultados la búsqueda no depende del tipo ni de los filtros de donde se estaba.
 - El placeholder y la etiqueta pasan a «Buscar productos…» (ya no «Buscar en <nivel>»). `TODO` (diseño): actualizar los textos en Figma 04 Productos. Pendiente posible: en resultados, un aviso con el nivel donde se buscó.
+
+## 2026-12-09 · «Tipo de producto» vuelve al primero preseleccionado (sin «Todos»)
+
+- Con el buscador llevando a la página de resultados, «Todos» ya no hacía falta y mezclaba los filtros de distintos tipos. Se vuelve a lo de la primera decisión: elección única con el primer tipo elegido por defecto, sin «Todos». Pedido del equipo. Código y Figma (Desktop 1440 · 1920 · 2560) revertidos; la entrada «con Todos por defecto» de este mismo día queda sin efecto.
