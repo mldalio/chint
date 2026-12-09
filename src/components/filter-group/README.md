@@ -36,7 +36,7 @@ Figma: [filter/group · 1541:16520](https://www.figma.com/design/nXF3np2alZS19qd
 
 - Fondo `color/bg/page`. Gap `space/gap/sm-md` entre encabezado, opciones y divisor.
 - Divisor: 1 px (`border/default`) en `color/border/default`.
-- Type=Box: `color/bg/soft` (`#f9f9f9`), `radius/lg`, padding `space/padding/md` vertical y `space/padding/lg` lateral (prueba: 24 en Desktop, 20 en Mobile; en Figma es `md` en los cuatro lados).
+- Type=Box: `color/bg/soft` (`#f9f9f9`), `radius/lg`, padding `space/padding/md-lg` vertical (20) y `space/padding/lg` lateral (prueba: 24 en Desktop, 20 en Mobile; en Figma es `md` en los cuatro lados).
 
 ## Pendientes (TODO)
 

@@ -6,9 +6,9 @@
   background: var(--chint-color-bg-page);
 }
 
-/* Type=Box: color/bg/soft, radius/lg, padding space/padding/md vertical y space/padding/lg lateral (24 en Desktop; en Figma el padding es md en los cuatro lados). */
+/* Type=Box: color/bg/soft, radius/lg, padding space/padding/md-lg vertical (20) y space/padding/lg lateral (24 en Desktop; en Figma el padding es md en los cuatro lados). */
 :host([type="box"]) {
-  padding: var(--chint-space-padding-md) var(--chint-space-padding-lg);
+  padding: var(--chint-space-padding-md-lg) var(--chint-space-padding-lg);
   border-radius: var(--chint-radius-lg);
   background: var(--chint-color-bg-soft);
 }
