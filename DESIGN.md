@@ -384,7 +384,7 @@ Estilos de texto de Figma (tamaño/interlineado en px). En código son clases `.
 - `TODO` (diseño): `role/body-sm` sigue en 14/24 (interlineado de 1,71, suelto para metadatos de dos líneas). Pasarlo a 14/20 achica 4 px los controles que lo usan y ajustan al contenido (button md 48 → 44, sm 40 → 36, tab sm). Primero hay que darles a esos controles un rol propio de etiqueta o un alto fijo.
 - No crear estilos por estado. **No cambiar el peso en hover**: hace saltar el layout.
 - Si un diseño tiene un tamaño fuera de la escala, se normaliza al rol más cercano.
-- Mayúsculas de interfaz: el dato va en caja normal y la mayúscula la pone el estilo (`text-transform`). Los textos que vienen de la base se muestran como llegan.
+- Mayúsculas de interfaz: el dato va en caja normal y la mayúscula la pone el estilo (`text-transform`). Los textos que vienen de la base se muestran como llegan, salvo las descripciones de producto y los nombres de categoría, familia, subfamilia y tipo, que se pasan a minúsculas con mayúscula inicial y sin repetir su categoría (decisiones 2026-12-09).
 
 ### Movimiento
 

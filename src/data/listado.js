@@ -9,10 +9,11 @@
 // Filtros (typesense.config.js · facets): en cada nivel, los de atributos que tienen al menos 2 valores distintos y
 // están cargados en al menos la mitad de los productos del nivel, sin aplicar lo elegido (catalogo.js ·
 // visibleFilters). En una familia, tipo_subfamilia decide la navegación:
-//   «Categoría»        → «Tipo de producto» (agrupar_como o sub_familia) y los filtros de sus tipos.
+//   «Categoría»        → «Tipo de producto» (agrupar_como o sub_familia; se elige uno, entra con el primero) y los
+//                        filtros de ese tipo.
 //   «Filtros» o vacío  → solo filtros de atributos; las subfamilias no se muestran.
 import { loadCatalog, getLabels, visibleFilters, subfamilyIsFilter, ATTRIBUTE_FILTERS } from './catalogo.js';
-import { familyName, macroName } from './productos.js';
+import { familyName, macroName } from './nombres.js';
 import { familyHref } from './familias.js';
 import { skuToSlug } from './slug.js';
 import names from './nombres-familias.json';
@@ -86,9 +87,9 @@ export async function getListing({ category = null, family = null } = {}) {
   const familyLevel = (macroCode, inMacro, famCode) => ({
     key: 'family',
     title: 'Subfamilia',
-    value: famCode ? familyName(famCode) : null,
+    value: famCode ? familyName(famCode, macroCode) : null,
     options: ordered(countBy(inMacro, 'family'), names.familia).map((f) => ({
-      label: familyName(f.code), count: f.count, href: familyHref(skuToSlug(macroCode), skuToSlug(f.code)), selected: f.code === famCode,
+      label: familyName(f.code, macroCode), count: f.count, href: familyHref(skuToSlug(macroCode), skuToSlug(f.code)), selected: f.code === famCode,
     })),
   });
 
@@ -115,7 +116,7 @@ export async function getListing({ category = null, family = null } = {}) {
       level: 'category',
       title: macroName(macroCode),
       breadcrumbs: [...crumbs, { label: macroName(macroCode) }],
-      nav: { title: 'Subfamilia', options: fams.map((f) => ({ label: familyName(f.code), count: f.count, href: familyHref(category, skuToSlug(f.code)) })) },
+      nav: { title: 'Subfamilia', options: fams.map((f) => ({ label: familyName(f.code, macroCode), count: f.count, href: familyHref(category, skuToSlug(f.code)) })) },
       filters: attributeFilters(inMacro),
       hierarchy: [categoryLevel(macroCode), familyLevel(macroCode, inMacro, null)],
       products: inMacro.map(item),
@@ -128,8 +129,8 @@ export async function getListing({ category = null, family = null } = {}) {
   const info = families.get(famCode) ?? { filters: [], types: false };
   return {
     level: 'family',
-    title: familyName(famCode),
-    breadcrumbs: [...crumbs, { label: macroName(macroCode), href: familyHref(category) }, { label: familyName(famCode) }],
+    title: familyName(famCode, macroCode),
+    breadcrumbs: [...crumbs, { label: macroName(macroCode), href: familyHref(category) }, { label: familyName(famCode, macroCode) }],
     nav: null,
     // «Tipo de producto» primero (Figma, Accesorios Riel DIN), solo en familias «Categoría»; después los de atributos.
     // TODO (componente): la regla pide que en «Categoría» los filtros aparezcan después de elegir el tipo. La lista
@@ -165,8 +166,9 @@ function scopeProducts(listing, selection) {
  *   Productos y categoría: los de listing.filters, fijos.
  *   Familia «Filtros»: los de atributos de la familia (≥ 2 valores, cargados en ≥ 50 %) y, si la subfamilia distingue
  *     algo que ningún atributo distingue, «Subfamilia».
- *   Familia «Categoría»: primero solo «Tipo de producto»; al elegirlo, lo mismo que arriba pero para los productos de
- *     ese tipo (así «Polos» no aparece en un relé que no se distingue por polos).
+ *   Familia «Categoría»: «Tipo de producto» (de elección única, siempre uno elegido: cleanSelection pone el primero) y,
+ *     debajo, lo mismo que arriba pero para los productos de ese tipo (así «Polos» no aparece en un relé que no se
+ *     distingue por polos).
  * @returns {string[]}
  */
 export function filterKeys(listing, selection = {}) {
@@ -189,15 +191,30 @@ function optionValues(listing, selection, key) {
  * alcance actual no tiene. Devuelve la misma selección si no hay nada que quitar.
  */
 export function cleanSelection(listing, selection = {}) {
-  const visible = new Set(filterKeys(listing, selection));
-  let changed = false;
+  const single = singleType(listing, selection);
+  let changed = single !== selection;
+  const visible = new Set(filterKeys(listing, single));
   const next = {};
-  for (const [key, values] of Object.entries(selection)) {
-    const valid = visible.has(key) ? values.filter((v) => optionValues(listing, selection, key).has(v)) : [];
+  for (const [key, values] of Object.entries(single)) {
+    const valid = visible.has(key) ? values.filter((v) => optionValues(listing, single, key).has(v)) : [];
     if (valid.length !== values.length) changed = true;
     if (valid.length) next[key] = valid;
   }
   return changed ? next : selection;
+}
+
+/**
+ * «Tipo de producto» (familia «Categoría» con varios tipos) es de elección única y siempre hay un tipo elegido: el
+ * de la selección o, si no hay (o ya no existe), el primero de la lista (decisión 2026-12-09). Así los filtros de
+ * atributos son siempre los de un solo tipo y no se mezclan.
+ */
+function singleType(listing, selection) {
+  if (!listing.scope?.types || listing.scope.navigation !== 'category') return selection;
+  const types = [...optionValues(listing, selection, TYPE_FILTER)].sort(collator.compare);
+  if (!types.length) return selection;
+  const current = selection[TYPE_FILTER] ?? [];
+  const chosen = current.find((v) => types.includes(v)) ?? types[0];
+  return current.length === 1 && current[0] === chosen ? selection : { ...selection, [TYPE_FILTER]: [chosen] };
 }
 
 /** Opciones de «Ordenar por» (Figma, results/toolbar). «Más relevantes» solo con texto buscado. */
@@ -255,7 +272,8 @@ export function applyFilters(listing, selection = {}, { query = '', sort = 'reco
   const groups = shown.map((f) => {
     // Las opciones son las del alcance (no desaparecen al buscar); los conteos, los de lo buscado.
     const values = optionValues(listing, selection, f.key);
-    const pool = base.filter((p) => match(p, f.key));
+    // Los tipos se cuentan sin los otros filtros: cambiar de tipo no se bloquea por lo elegido en el tipo anterior.
+    const pool = f.key === TYPE_FILTER ? base : base.filter((p) => match(p, f.key));
     const options = [...values].sort(collator.compare).map((value) => ({
       value,
       count: pool.filter((p) => valueOf(p, f.key) === value).length,
@@ -264,6 +282,7 @@ export function applyFilters(listing, selection = {}, { query = '', sort = 'reco
     return { key: f.key, label: f.label, options };
   });
 
-  const applied = shown.flatMap((f) => (selection[f.key] ?? []).map((value) => ({ key: f.key, value })));
+  // El tipo de producto siempre está elegido: no es un filtro aplicado (sin chip ni cuenta en «Filtros»).
+  const applied = shown.filter((f) => f.key !== TYPE_FILTER).flatMap((f) => (selection[f.key] ?? []).map((value) => ({ key: f.key, value })));
   return { products, groups, applied, selection };
 }

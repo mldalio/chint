@@ -12,6 +12,8 @@
 import { source, typesense as TS, fixture as FX, accessoriesUrl } from './typesense.config.js';
 import { search, searchAll, quote, MAX_PER_PAGE } from './typesense.js';
 import { skuToSlug } from './slug.js';
+import { sentenceCase } from './texto.js';
+import { typeName } from './nombres.js';
 
 /** Campos de navegación: categoría (macro_familia), familia, subfamilia y tipo de producto (agrupar_como). */
 const NAVIGATION_FIELDS = ['macro_familia', 'familia', 'sub_familia', 'agrupar_como'];
@@ -55,16 +57,20 @@ function toProduct(d) {
     const v = text(d[key]);
     if (v) attrs[key] = v;
   }
-  const subfamily = text(d.sub_familia);
+  const macro = text(d.macro_familia);
+  const family = text(d.familia);
+  // Textos de la base en minúsculas con mayúscula inicial y sin lo que repiten de su categoría y su familia
+  // (decisión 2026-12-09, nombres.js). Los códigos (macro, family, sku) no se tocan: salen slugs y claves de ahí.
+  const subfamily = typeName(text(d.sub_familia), macro, family);
   return {
     sku: d.id,
     slug: skuToSlug(d.id),
-    description: text(d.descripcion),
-    macro: text(d.macro_familia),
-    family: text(d.familia),
+    description: sentenceCase(text(d.descripcion)),
+    macro,
+    family,
     subfamily,
     // «Tipo de producto»: agrupar_como si existe; si no, la subfamilia.
-    type: text(d.agrupar_como) ?? subfamily,
+    type: typeName(text(d.agrupar_como), macro, family) ?? subfamily,
     // tipo_subfamilia: «Categoría» → se elige el tipo de producto y después los filtros; «Filtros» o vacío → solo
     // filtros de atributos (las subfamilias no se muestran).
     navigation: text(d.tipo_subfamilia) === 'Categoría' ? 'category' : 'filters',

@@ -7,7 +7,7 @@
 // navbar y footer no son parte de este componente: van en la página. La banda de videos y notas llega por slot.
 import { ChintElement } from '../../base/chint-element.js';
 import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
-import { getListing, applyFilters, cleanSelection, SORTS } from '../../data/listado.js';
+import { getListing, applyFilters, cleanSelection, SORTS, TYPE_FILTER } from '../../data/listado.js';
 import { getProductDownloads } from '../../data/productos.js';
 import '../breadcrumbs/breadcrumbs.js';
 import '../button/button.js';
@@ -31,8 +31,11 @@ import css from './products-page.css?inline';
 
 /** Productos por página (nota de Figma: 24, cierra en grillas de 3 y 4). */
 const PAGE_SIZE = 24;
-/** Filtros técnicos abiertos al cargar (regla de filtros de Figma: los 3 primeros). */
-const OPEN_FILTERS = 3;
+/**
+ * Filtros abiertos al cargar: todos (pedido del equipo, 2026-12-09; Figma dice los 3 primeros).
+ * TODO (diseño): definir cómo se agrupan o se muestran cuando son muchos.
+ */
+const OPEN_FILTERS = Infinity;
 /** Vista elegida (lista · grilla), recordada por visitante. */
 const VIEW_KEY = 'chint:vista-productos';
 
@@ -366,7 +369,8 @@ export class ChintProductsPage extends ChintElement {
         const make = (prefix, slot) => g.options.map((o) => {
           // TODO (diseño): con más de 8 opciones, Figma pide 8 visibles + «Ver más (n)»; no hay componente para «Ver más».
           // Hoy se muestran todas.
-          const opt = el('chint-filter-option', { slot, name: `${prefix}-${g.key}`, value: o.value, 'show-count': true }, o.value, el('span', { slot: 'count' }, ''));
+          // «Tipo de producto» es de elección única (como el filtro del blog): control none, sin checkbox.
+          const opt = el('chint-filter-option', { slot, name: `${prefix}-${g.key}`, value: o.value, 'show-count': true, control: g.key === TYPE_FILTER ? 'none' : null }, o.value, el('span', { slot: 'count' }, ''));
           opt.addEventListener('change', () => this._toggle(g.key, o.value, opt.checked));
           options.push({ key: g.key, value: o.value, el: opt });
           return opt;
@@ -401,6 +405,11 @@ export class ChintProductsPage extends ChintElement {
   }
 
   _toggle(key, value, on) {
+    // Elección única: elegir un tipo reemplaza al anterior; el elegido no se puede destildar.
+    if (key === TYPE_FILTER) {
+      if (on) this._setSelection({ ...this._selection, [key]: [value] });
+      return;
+    }
     const current = new Set(this._selection[key] ?? []);
     if (on) current.add(value);
     else current.delete(value);

@@ -1,6 +1,6 @@
 # Sincronización de datos: de SAP a la web
 
-Cómo llega un producto desde SAP hasta el sitio, qué hace cada pieza y dónde se cambia cada cosa. Es un documento de lectura: se actualiza cada vez que cambia una pieza (la sección 7 dice cuáles cambian con lo previsto el 2026-12-04).
+Cómo llega un producto desde SAP hasta el sitio, qué hace cada pieza y dónde se cambia cada cosa. Es un documento de lectura: se actualiza cada vez que cambia una pieza (la sección 7 registra los cambios del 2026-12-04 y lo que falta).
 
 > **Repo público:** acá no van URLs de la API, IDs de planillas, webhooks ni claves. Cada pieza guarda los suyos (propiedades del script, credenciales de n8n). Si hace falta citar uno, se nombra («la planilla Base API»), no se pega.
 
@@ -17,7 +17,7 @@ flowchart LR
   SAP["SAP<br/>(API de ítems)"] -->|"menú API SKUs<br/>manual"| A["Planilla<br/>Base API"]
   A -->|"menú Typesense → Sincronizar<br/>manual"| B["Planilla<br/>Base Typesense"]
   M["Columnas amarillas<br/>(a mano)"] --> B
-  B -->|"n8n<br/>(webhook o manual)"| T["Typesense<br/>colección chint_productos"]
+  B -->|"n8n<br/>(manual)"| T["Typesense<br/>colección chint_productos"]
   T -->|"search key<br/>de solo lectura"| W["Sitio web<br/>(componentes chint-*)"]
 ```
 
@@ -25,11 +25,11 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | 1 | **Base API** | Copia la API de SAP a una hoja: un producto por fila, un atributo por columna | Una persona del equipo, a mano | Script «API SKUs» (Apps Script de la planilla) |
 | 2 | **Base Typesense** | Copia Base API, suma las columnas amarillas (completadas a mano), hereda valores, registra altas y bajas y avisa por email | Una persona del equipo, a mano | Archivo `Typesense.gs` (mismo proyecto de Apps Script) |
-| 3 | **n8n** | Lee Base Typesense, limpia los valores de los filtros y sube todo a Typesense; borra los productos que ya no están | Se ejecuta solo (webhook) o a mano en n8n | Flujo de n8n, nodo «Transformar a Typesense» |
+| 3 | **n8n** | Lee Base Typesense, limpia los valores de los filtros y sube todo a Typesense; borra los productos que ya no están | A mano en n8n, después de sincronizar | Flujo de n8n, nodo «Transformar a Typesense» |
 | 4 | **Typesense** | Guarda un documento por SKU y busca | — | Servidor de Typesense (esquema de la colección) |
 | 5 | **Web** | Lee Typesense en vivo y arma listados, filtros y fichas | — | Este repo, `src/data/` |
 
-**Nada se sincroniza solo de punta a punta.** Los pasos 1 y 2 son manuales; el paso 3 es automático solo si se cargó el webhook de n8n (sección 4).
+**Nada se sincroniza solo de punta a punta.** Los pasos 1, 2 y 3 son manuales: el script de la planilla no llama a n8n (se quitó el webhook el 2026-12-09, hasta que estén definidos los campos que recibe Typesense).
 
 ### Uso diario, en orden
 
@@ -37,7 +37,7 @@ flowchart LR
 2. Planilla → menú **Typesense → Revisar antes de sincronizar** (opcional: muestra altas, bajas y cambios sin tocar nada).
 3. Planilla → menú **Typesense → Sincronizar**.
 4. Si llegó el email con tareas, completar las columnas amarillas que pide (sección 3).
-5. Si el webhook no está cargado, correr el flujo en n8n **después** de sincronizar.
+5. Correr el flujo en n8n **después** de sincronizar.
 6. Recargar la web: los datos se ven sin compilar ni subir código.
 
 ---
@@ -72,7 +72,7 @@ flowchart LR
 
 - **Columnas grises:** copia exacta de Base API (mismas columnas, mismo orden). Las escribe el script en cada sincronización; si SAP agrega o saca una, aparece o desaparece. **No se editan a mano** (tienen protección con aviso).
 - **Columna `Imagen`:** vista previa de `URL_Imagen`, para reconocer el producto. Es una fórmula; no viene de SAP ni se sube.
-- **Columnas amarillas (`MANUALES`):** las completa el equipo. Hoy: `Agrupar_Como`, `Tipo_Subfamilia`, `Grupo_accesorio`, `Serie`, `Compatible_con` (van después de `Sub_Familia`). **`Grupo_accesorio` y `Compatible_con` se eliminan** (sección 7). Cada encabezado tiene una nota que explica cómo completarla.
+- **Columnas amarillas (`MANUALES`):** las completa el equipo. Hoy: `Agrupar_Como`, `Tipo_Subfamilia` y `Serie` (van después de `Sub_Familia`). `Grupo_accesorio` y `Compatible_con` se eliminaron el 2026-12-09 (sección 7). Cada encabezado tiene una nota que explica cómo completarla.
 - **Pestañas ocultas:** `Bajas` (productos que SAP dio de baja, con sus valores amarillos) y `Registro` (una fila por corrida: fecha, usuario, cantidades y resultado).
 
 ### 3.2 Qué hace *Sincronizar*
@@ -80,12 +80,12 @@ flowchart LR
 1. Lee Base API y valida que existan `SKU`, `Familia` y `Sub_Familia` y que haya productos. Si no, no cambia nada.
 2. Compara con la sincronización anterior: **altas** (SKU nuevos), **bajas** (SKU que ya no están), **columnas nuevas o quitadas** y **productos con datos cambiados**.
 3. Si las bajas superan el 20 % de los productos (`MAX_BAJAS`), pide confirmación: puede ser que Base API haya quedado incompleta.
-4. **Hereda valores** para no completar fila por fila: lo que se elige en una fila se copia a las vacías de su grupo. `Agrupar_Como` y `Grupo_accesorio` se copian por subfamilia; `Tipo_Subfamilia`, por familia. Si dentro de un grupo hay dos valores distintos, no copia nada y lo avisa como inconsistencia.
+4. **Hereda valores** para no completar fila por fila: lo que se elige en una fila se copia a las vacías de su grupo. `Agrupar_Como` se copia por subfamilia; `Tipo_Subfamilia`, por familia. `Serie` no se copia: va fila por fila. Si dentro de un grupo hay dos valores distintos, no copia nada y lo avisa como inconsistencia.
 5. Guarda las bajas en `Bajas` (si un SKU vuelve, recupera sus valores amarillos) y reescribe la hoja con colores, notas, desplegables y protecciones.
-6. Llama al webhook de n8n (si está cargado) y manda el email de aviso (si hay destinatarios).
+6. Manda el email de aviso (si hay destinatarios). No llama a n8n.
 7. Anota la corrida en `Registro`.
 
-Menú **Typesense**: *Sincronizar*, *Revisar antes de sincronizar*, *Configuración → Ayuda · Emails de aviso · Webhook de n8n*. Si el menú desaparece (se dio de baja la cuenta que lo instaló), se corre `ts_instalarMenu` una vez desde Extensiones → Apps Script.
+Menú **Typesense**: *Sincronizar*, *Revisar antes de sincronizar*, *Configuración → Ayuda · Emails de aviso*. Si el menú desaparece (se dio de baja la cuenta que lo instaló), se corre `ts_instalarMenu` una vez desde Extensiones → Apps Script.
 
 ### 3.3 El email de aviso
 
@@ -97,10 +97,8 @@ Cada sección dice qué pasó y **qué hacer** (o que no hace falta nada). Prime
 | SAP sacó otras columnas | No: ese dato deja de verse en la ficha |
 | SAP agregó columnas | No: aparecen solas en la ficha. Solo si deben ser **filtro**, hay que sumarlas (sección 6) |
 | Subfamilias nuevas | Sí: completar las columnas amarillas de una fila de cada una |
-| Accesorios nuevos sin `Grupo_accesorio` | Sí |
 | Valores distintos dentro de una misma subfamilia o familia | Sí: dejar un solo valor |
 | SKU repetidos en Base API | Sí: avisar a Sistemas |
-| n8n no respondió bien | Sí: correr el flujo a mano |
 | Productos nuevos, cambiados o dados de baja | No |
 
 ### 3.4 `COLUMNAS_FILTRO`
@@ -115,12 +113,12 @@ Lista de columnas de Base API que alimentan los filtros de la web. Sirve solo pa
 
 > Esta sección describe el nodo «Transformar a Typesense», que es el que tiene la lógica. Los nodos que leen la hoja, hacen el *Bulk Upsert* y «Verificar subida» solo se conocen por los comentarios del código; si cambian, se actualiza acá.
 
-**Disparo:** con el webhook cargado en el menú Typesense (*Configuración → Webhook de n8n*), el flujo corre al sincronizar. Sin webhook, se ejecuta a mano en n8n, siempre después de sincronizar.
+**Disparo:** a mano en n8n, siempre después de sincronizar. El script de la planilla no lo llama (se quitó el webhook el 2026-12-09).
 
 ### 4.1 Cómo se arma cada documento
 
 - **`id` = SKU**, y todos los documentos de una corrida llevan `sincronizado` (la hora de la corrida): así se detectan las bajas.
-- **Columnas fijas (`FIJAS`):** nombre en la hoja → campo de Typesense (`Descripcion` → `descripcion`, `Familia` → `familia`, `URL_Imagen` → `url_imagen`…). Los medidas (`alto_cm`, `ancho_cm`, `largo_cm`, `peso_kg`) van como número. `macro_familia`, `familia`, `sub_familia`, `agrupar_como` y `compatible_con` son listas (valores separados por `;`; `compatible_con` también acepta coma).
+- **Columnas fijas (`FIJAS`):** nombre en la hoja → campo de Typesense (`Descripcion` → `descripcion`, `Familia` → `familia`, `URL_Imagen` → `url_imagen`…). Los medidas (`alto_cm`, `ancho_cm`, `largo_cm`, `peso_kg`) van como número. `macro_familia`, `familia`, `sub_familia`, `agrupar_como` son listas (valores separados por `;`).
 - **Atributos automáticos:** **toda columna que no es fija ni está en `SKIP` pasa a ser un campo propio**, con nombre limpio (sin `U_`, sin tildes, en minúsculas): `U_Norma | Norma` → `norma`. Una columna nueva de SAP entra sola, sin tocar n8n.
 - **`especificaciones`:** además, todos los atributos van juntos en una lista `{ campo, nombre, valor }` con el texto tal cual SAP. Es lo que muestra la ficha técnica. No se indexa (no se busca ni se filtra por ahí).
 - **Valores vacíos o `-`:** el campo no se envía.
@@ -153,7 +151,7 @@ La colección `chint_productos` tiene un **esquema explícito** (no detecta camp
 | **Obligatorios** | `sku`, `descripcion`, `macro_familia`, `familia`, `sincronizado` | Un producto sin alguno de estos **es rechazado** por el *Bulk Upsert* y no llega a la web. Hay que vigilar que SAP no mande un producto sin familia |
 | **Navegación** (facet, listas `string[]`) | `macro_familia`, `familia`, `sub_familia`, `agrupar_como` | `sub_familia` y `agrupar_como` opcionales |
 | **Filtros de atributos** (facet, `string`) | `polos`, `corriente`, `tension`, `potencia`, `ip`, `contactos_auxiliares`, `tipo_proteccion`, `cat_empleo`, `corr_cortocircuito`, `sensibilidad_fuga` | Son los mismos de `FILTROS` en n8n y de `typesense.facets` en el repo |
-| **Accesorios** | `grupo_accesorio` (facet), `compatible_con` (`string[]`, no facet), `serie` (`string`, no facet) | Los tres hoy sin datos en la web (ver sección 7) |
+| **Serie** | `serie` (`string`, no facet) | Hoy sin datos. `grupo_accesorio` y `compatible_con` ya no se envían: si siguen en el esquema, quitarlos (sección 7.2) |
 | **Decisión de navegación** | `tipo_subfamilia` (`string`, no facet) | «Categoría» o «Filtros» |
 | **Atributos para buscar o mostrar** (`string`, sin facet) | `tipo_montaje`, `temperatura`, `norma`, `certificado`, `vida_mecanica`… (unos 35) | Se indexan para la búsqueda de texto |
 | **Medidas** (`float`, ordenables) | `alto_cm`, `ancho_cm`, `largo_cm`, `peso_kg` | |
@@ -196,13 +194,13 @@ Hoy un filtro nuevo hay que sumarlo en los cuatro. Es el punto más frágil del 
 | **Cambiar cómo se ve el nombre de un atributo en la ficha** | `ETIQUETAS` en n8n |
 | **Que un producto deje de verse** | Que SAP lo dé de baja: la sincronización lo saca de Base Typesense y n8n lo borra de Typesense |
 | **Recuperar un SKU dado de baja** | Si vuelve en Base API, recupera sus valores amarillos desde `Bajas` |
-| **Cambiar el tope de bajas, los destinatarios o el webhook** | `MAX_BAJAS` en `Typesense.gs`; menú *Typesense → Configuración* |
+| **Cambiar el tope de bajas o los destinatarios** | `MAX_BAJAS` en `Typesense.gs`; menú *Typesense → Configuración* |
 
 ---
 
 ## 7. Cambios previstos (decisiones del 2026-12-04)
 
-> **Previsto, todavía sin hacer.** Esta sección es el plan; las secciones 2 a 6 describen cómo funciona hoy. Cuando se haga cada paso se tacha acá y se actualiza el resto del documento.
+> **En curso.** Hecho el 2026-12-09: repo, `Typesense.gs` y n8n. Falta quitar los dos campos del esquema de Typesense y todo lo de `Acc_N` (cuando SAP las mande). Las secciones 2 a 6 describen cómo funciona hoy.
 
 ### 7.1 Qué cambia
 
@@ -224,24 +222,24 @@ Hoy un filtro nuevo hay que sumarlo en los cuatro. Es el punto más frágil del 
 **Orden importante:** primero el código que las usa, después las columnas y por último los campos. Si se borran las columnas de la hoja antes de editar `Typesense.gs`, el script falla (usa esas columnas sin comprobar que existan).
 
 **1 · Este repo** (`src/data/typesense.config.js`)
-- [ ] Sacar `'grupo_accesorio'` de `typesense.facets`. Si no, después de borrar el campo de Typesense, la web pide un facet que no existe. `compatible_con` no está en la configuración.
+- [x] (hecho 2026-12-09) Sacar `'grupo_accesorio'` de `typesense.facets`. Si no, después de borrar el campo de Typesense, la web pide un facet que no existe. `compatible_con` no está en la configuración.
 - [ ] Más adelante, al leer `Acc_N`: reemplazar los puntos marcados `REEMPLAZO` (`catalogo.js · loadAccessories`, `productos.js · getProductPage`, `buscar.js · searchResults`) y borrar `accesorios-inferidos.json` y su script.
 
 **2 · `Typesense.gs`** (Apps Script de la planilla). Sacar de:
-- [ ] `TS_CFG.MANUALES`: `'Grupo_accesorio'` y `'Compatible_con'`.
-- [ ] `TS_NOTAS`: las dos notas.
-- [ ] `TS_CFG.GRUPOS_ACCESORIO` (la lista completa) y `PREFIJO_ACCESORIO`.
-- [ ] `ts_calcular_`: la herencia de `Grupo_accesorio` (`ts_heredar_(… 'Grupo_accesorio' …)`), `accesoriosSinGrupo`, `accesoriosSinCompat`, `altasSinGrupo` y sus campos en `resumen` y en el objeto que devuelve.
-- [ ] `ts_formato_`: el desplegable de `Grupo_accesorio` y la regla naranja de `Grupo_accesorio` y `Compatible_con` (el bloque de `reglas`).
-- [ ] `ts_textoResumen_`, `ts_enviarAviso_` (secciones «Accesorios nuevos sin Grupo_accesorio» y la mención de `Grupo_accesorio` en «Subfamilias nuevas») y `ts_anotarRegistro_` (columnas «Accesorios sin grupo» y «Accesorios sin compatibilidad»).
-- [ ] `COLUMNAS_FILTRO` no cambia.
-- [ ] Después, sincronizar: las dos columnas desaparecen de Base Typesense (el encabezado sale de Base API + `MANUALES`). En la pestaña oculta `Bajas` pueden quedar sus columnas viejas; no molestan y se pueden borrar a mano.
+- [x] `TS_CFG.MANUALES`: `'Grupo_accesorio'` y `'Compatible_con'`.
+- [x] `TS_NOTAS`: las dos notas.
+- [x] `TS_CFG.GRUPOS_ACCESORIO` (la lista completa) y `PREFIJO_ACCESORIO`.
+- [x] `ts_calcular_`: la herencia de `Grupo_accesorio` (`ts_heredar_(… 'Grupo_accesorio' …)`), `accesoriosSinGrupo`, `accesoriosSinCompat`, `altasSinGrupo` y sus campos en `resumen` y en el objeto que devuelve.
+- [x] `ts_formato_`: el desplegable de `Grupo_accesorio` y la regla naranja de `Grupo_accesorio` y `Compatible_con` (el bloque de `reglas`).
+- [x] `ts_textoResumen_`, `ts_enviarAviso_` (secciones «Accesorios nuevos sin Grupo_accesorio» y la mención de `Grupo_accesorio` en «Subfamilias nuevas») y `ts_anotarRegistro_` (columnas «Accesorios sin grupo» y «Accesorios sin compatibilidad»).
+- [x] `COLUMNAS_FILTRO` no cambia.
+- [x] Después, sincronizar: las dos columnas desaparecen de Base Typesense (el encabezado sale de Base API + `MANUALES`). En la pestaña oculta `Bajas` pueden quedar sus columnas viejas; no molestan y se pueden borrar a mano.
 - [ ] Las columnas `Acc_N` aparecen solas, en gris, como cualquier columna de SAP.
 
 **3 · n8n** (nodo «Transformar a Typesense»)
-- [ ] `FIJAS`: sacar `Grupo_accesorio: 'grupo_accesorio'` y `Compatible_con: 'compatible_con'`.
-- [ ] `LISTAS`: sacar `'compatible_con'`, y en el armado de listas la línea especial de `compatible_con` (`const sep = nombre === 'compatible_con' ? … `).
-- [ ] Si se deja sin hacer no rompe: sin columna, el campo no se envía. Pero conviene limpiarlo.
+- [x] `FIJAS`: sacar `Grupo_accesorio: 'grupo_accesorio'` y `Compatible_con: 'compatible_con'`.
+- [x] `LISTAS`: sacar `'compatible_con'`, y en el armado de listas la línea especial de `compatible_con` (`const sep = nombre === 'compatible_con' ? … `).
+- [x] Si se deja sin hacer no rompe: sin columna, el campo no se envía. Pero conviene limpiarlo.
 - [ ] ⚠️ **`Acc_N` entra como atributo automático** (`acc_1`, `acc_2`…) y aparecería como filas de la ficha técnica y como campos fuera del esquema. Antes de que SAP las mande hay que decidir: excluirlas (`SKIP` solo acepta nombres exactos: hay que agregar una regla para `/^Acc_\d+$/`) o enviarlas como un campo propio de accesorios (por ejemplo `accesorios: ['SKU', …]`). `TODO`: forma del campo y máximo de columnas `Acc_N`.
 
 **4 · Typesense** (esquema de `chint_productos`; se hace con la admin key, fuera del repo)
