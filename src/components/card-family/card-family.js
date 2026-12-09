@@ -70,7 +70,7 @@ export class ChintCardFamily extends ChintElement {
     // Sin imagen: el recuadro se oculta, salvo con `placeholder` (dato faltante), que dibuja placeholder/image.
     const hasImage = this._imageSlot.assignedElements({ flatten: true }).length > 0;
     const showPlaceholder = this.hasAttribute('placeholder') && !hasImage;
-    this._placeholder.hidden = !showPlaceholder;
+    this._placeholder.toggleAttribute('hidden', !showPlaceholder); // SVG: no tiene la propiedad `hidden`
     this._media.hidden = !(this.hasAttribute('show-image') && (hasImage || showPlaceholder));
 
     const showArrow = this.hasAttribute('show-arrow');
