@@ -92,8 +92,12 @@ export class ChintNavbar extends ChintElement {
     this._areaTitle = el('p', { class: 'area-title role-body-xl-strong' });
     this._areaSeeAll = el('chint-button', { type: 'tertiary', size: 'md' }, T.seeAll);
     this._cards = el('ul', { class: 'cards', role: 'list' });
-    const area = el('div', { class: 'area' },
-      el('div', { class: 'area-body' }, el('div', { class: 'area-head' }, this._areaTitle, this._areaSeeAll), this._cards));
+    this._areaBody = el('div', { class: 'area-body' }, el('div', { class: 'area-head' }, this._areaTitle, this._areaSeeAll), this._cards);
+    this._areaBody.addEventListener('scroll', () => this._syncAreaScroll(), { passive: true });
+    this._areaObserver = new ResizeObserver(() => this._syncAreaScroll());
+    this._areaObserver.observe(this._areaBody);
+    this._areaObserver.observe(this._cards);
+    const area = el('div', { class: 'area' }, this._areaBody);
     this._mega = el('div', { class: 'mega', id: this._ids.mega, part: 'mega', hidden: true },
       el('div', { class: 'mega-inner' }, this._families, area));
 
@@ -195,6 +199,7 @@ export class ChintNavbar extends ChintElement {
   disconnectedCallback() {
     document.removeEventListener('pointerdown', this._onDocPointer);
     document.removeEventListener('keydown', this._onKey);
+    this._areaObserver?.disconnect();
   }
 
   update() {
@@ -228,6 +233,7 @@ export class ChintNavbar extends ChintElement {
     this._mega.hidden = false;
     this._productsItem.setAttribute('open', '');
     this._syncScrim();
+    requestAnimationFrame(() => this._syncAreaScroll());
   }
   closeMega() {
     this._mega.hidden = true;
@@ -236,6 +242,14 @@ export class ChintNavbar extends ChintElement {
   }
   _syncScrim() {
     this._scrim.hidden = this._mega.hidden && this._searchPanel.hidden;
+  }
+  /** Degradé en los bordes del área de cards cuando todavía hay contenido arriba o abajo. Sin barra. */
+  _syncAreaScroll() {
+    const el = this._areaBody;
+    if (!el) return;
+    const slack = 8;
+    el.toggleAttribute('data-more-below', el.scrollTop + el.clientHeight < el.scrollHeight - slack);
+    el.toggleAttribute('data-more-above', el.scrollTop > slack);
   }
   openDrawer() {
     if (this._drawer.open) return;
@@ -431,6 +445,7 @@ export class ChintNavbar extends ChintElement {
     // Mega menú: Layout Leading (Figma 02 Mega menu · Desktop).
     this._cards.replaceChildren(...fam.families.map((f) => el('li', {}, this._card(f, 'leading'))));
     this._cards.parentElement.scrollTop = 0;
+    this._syncAreaScroll();
   }
 
   _fillLevel2(i) {

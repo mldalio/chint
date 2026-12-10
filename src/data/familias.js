@@ -1,9 +1,14 @@
 // Árbol de familias del catálogo para el mega menú, el drawer, 01 Home y 07 Nosotros.
-// Sale del catálogo (catalogo.js: Typesense o fixture): Nivel 1 = macro_familia · Nivel 2 = familia, con la
-// cantidad de productos. La interfaz (getMenuFamilies) no cambia.
+// Nivel 1 = macro_familia · Nivel 2 = familia, con la cantidad de productos.
+//
+// Con Typesense el árbol viaja en el bundle (menu-familias.json, scripts/familias.mjs): el menú no espera
+// el catálogo. Nombres, orden y fotos de categoría se aplican acá, así un cambio de nombre no exige
+// regenerar el archivo. Modo fixture: se arma del catálogo local, que ya está en el disco.
+import { source } from './typesense.config.js';
 import { loadCatalog } from './catalogo.js';
 import { skuToSlug } from './slug.js';
 import names from './nombres-familias.json';
+import menu from './menu-familias.json';
 import { macroName, familyName } from './nombres.js';
 // PROVISORIO: imagen de cada categoría (01 Home) exportada de Figma. TODO (datos): imagen de cada categoría en la base.
 import categoryImages from '../../demo/fixtures/imagenes-categorias.json';
@@ -35,20 +40,18 @@ const tally = (list, keyOf) => {
   return [...map.values()];
 };
 
-/**
- * Nunca falla (como cuando el árbol venía importado en el bundle): sin datos, devuelve una lista vacía y el menú
- * queda sin familias.
- * @returns {Promise<Array<{ code, name, slug, href, count, image, families: Array<{ code, name, slug, href, count, image }> }>>}
- */
-export async function getMenuFamilies() {
-  let products;
-  try {
-    ({ products } = await loadCatalog());
-  } catch (e) {
-    console.warn('[chint] Menú sin familias: no se pudieron leer los productos.', e);
-    return [];
-  }
-  return ordered(tally(products, (p) => p.macro), names.macro).map((m) => {
+/** Productos del catálogo → filas { code, count, families: [{ code, count, image }] }, sin nombres ni orden. */
+function rowsFromProducts(products) {
+  return tally(products, (p) => p.macro).map((m) => ({
+    code: m.code,
+    count: m.count,
+    families: tally(m.products, (p) => p.family).map((f) => ({ code: f.code, count: f.count, image: f.image })),
+  }));
+}
+
+/** Filas del árbol → lo que consumen el navbar, la Home, Nosotros y el blog. */
+function present(rows) {
+  return ordered(rows, names.macro).map((m) => {
     const slug = skuToSlug(m.code);
     return {
       code: m.code,
@@ -57,14 +60,30 @@ export async function getMenuFamilies() {
       href: familyHref(slug),
       image: categoryImages[slug] ?? null,
       count: m.count,
-      families: ordered(tally(m.products, (p) => p.family), names.familia).map((f) => ({
+      families: ordered(m.families, names.familia).map((f) => ({
         code: f.code,
         name: familyName(f.code, m.code),
         slug: skuToSlug(f.code),
         href: familyHref(slug, skuToSlug(f.code)),
         count: f.count,
-        image: f.image,
+        image: f.image ?? null,
       })),
     };
   });
+}
+
+/**
+ * Nunca falla: sin datos, devuelve una lista vacía y el menú queda sin familias.
+ * Con Typesense resuelve en el acto (el árbol ya está en el bundle).
+ * @returns {Promise<Array<{ code, name, slug, href, count, image, families: Array<{ code, name, slug, href, count, image }> }>>}
+ */
+export async function getMenuFamilies() {
+  try {
+    if (source === 'typesense') return present(menu.macros ?? []);
+    const { products } = await loadCatalog();
+    return present(rowsFromProducts(products));
+  } catch (e) {
+    console.warn('[chint] Menú sin familias: no se pudieron leer los productos.', e);
+    return [];
+  }
 }

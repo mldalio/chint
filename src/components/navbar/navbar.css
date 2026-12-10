@@ -71,13 +71,13 @@ p { margin: 0; }
 /* ── Mega menú (Desktop) ───────────────────────────
    Columna de familias de size/menu-column (280) y área de subfamilias en color/bg/subtle que sigue a sangre
    hasta el borde derecho de la pantalla.
-   Alto fijo (decisiones 2026-12-04): no cambia con la cantidad de familias o subfamilias. Ocupa la pantalla
-   menos la barra y una franja de space/section/lg donde se ve el velo; cada columna scrollea por su cuenta. */
+   El alto lo marca la lista de categorías (Riel DIN, Interruptor…): esa columna no scrollea.
+   El tope es la pantalla menos la barra. Las cards de la derecha scrollean adentro de ese alto. */
 .mega {
   position: absolute;
   inset-inline: 0;
   inset-block-start: 100%;
-  block-size: calc(100dvh - var(--chint-layout-navbar-height) - var(--chint-space-section-lg));
+  max-block-size: calc(100dvh - var(--chint-layout-navbar-height));
   overflow: hidden;
   background: var(--chint-color-bg-page);
   box-shadow: var(--chint-elevation-overlay);
@@ -116,10 +116,9 @@ p { margin: 0; }
 .mega-inner {
   display: grid;
   grid-template-columns: var(--chint-size-menu-column) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  block-size: 100%;
   box-sizing: border-box;
   max-inline-size: var(--chint-layout-max-width);
+  max-block-size: inherit;
   margin-inline: auto;
   padding-inline: var(--chint-layout-gutter);
 }
@@ -130,29 +129,42 @@ p { margin: 0; }
   /* Padding vertical space/padding/2xl (48), un escalón más que Figma (40): pedido del equipo, 2026-12-04. */
   padding-block: var(--chint-space-padding-2xl);
   padding-inline-end: var(--chint-space-padding-md);
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
 }
 .area {
   position: relative;
   min-block-size: 0;
   background: var(--chint-color-bg-subtle);
 }
-/* El scroll va adentro: en .area recortaría la franja a sangre (::after). */
+/* Fuera de flujo: el alto del panel lo marca .families. El scroll de las cards no estira la columna izquierda. */
 .area-body {
+  position: absolute;
+  inset: 0;
   box-sizing: border-box;
   display: grid;
   align-content: start;
   gap: var(--chint-space-gap-lg);
-  block-size: 100%;
   padding-block: var(--chint-space-padding-2xl);
   padding-inline-start: var(--chint-space-padding-xl-2xl);
   /* Solo scroll vertical: con overflow-y: auto el navegador pasa overflow-x a auto, y un redondeo de
-     subpíxeles (zoom o escala fraccional) mostraba una barra horizontal. */
+     subpíxeles (zoom o escala fraccional) mostraba una barra horizontal. La barra no se dibuja:
+     si queda contenido, un degradé en el borde lo indica (data-more-above / data-more-below). */
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.area-body::-webkit-scrollbar { display: none; }
+.area-body[data-more-below] {
+  -webkit-mask-image: linear-gradient(to bottom, black 0, black calc(100% - var(--chint-space-padding-2xl) * 2), transparent);
+  mask-image: linear-gradient(to bottom, black 0, black calc(100% - var(--chint-space-padding-2xl) * 2), transparent);
+}
+.area-body[data-more-above] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black var(--chint-space-padding-xl), black 100%);
+  mask-image: linear-gradient(to bottom, transparent, black var(--chint-space-padding-xl), black 100%);
+}
+.area-body[data-more-above][data-more-below] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black var(--chint-space-padding-xl), black calc(100% - var(--chint-space-padding-2xl) * 2), transparent);
+  mask-image: linear-gradient(to bottom, transparent, black var(--chint-space-padding-xl), black calc(100% - var(--chint-space-padding-2xl) * 2), transparent);
 }
 .area::after {
   content: "";

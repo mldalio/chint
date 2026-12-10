@@ -639,3 +639,15 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - Los títulos de 04 Productos (h1), 08 Blog (h1) y 09 Contacto (el h2 del tipo de consulta elegido) llevan delante el acento de section/heading: barra `size/accent-width` × `size/accent-height` en `gradient/brand-vertical` con `radius/xs`, gap `space/gap/sm`. Clase `.accent-title` en `pageCss` (`src/base/page.js`), con un pseudo-elemento: no suma nodos al DOM ni cambia el h1 que llega por slot.
 - **Pendiente (diseño):** en Figma esos títulos no tienen el acento dibujado (solo section/heading lo lleva).
+
+## 2026-12-10 · Mega menú: la columna de categorías no scrollea
+
+- Pedido del equipo: la lista de la izquierda (Riel DIN, Interruptor…) no lleva barra de scroll. El alto del panel lo marca esa lista, con tope en la pantalla menos la barra. Las cards de la derecha siguen scrolleando adentro, también sin barra: un degradé en el borde superior o inferior aparece solo cuando queda contenido de ese lado.
+- Reemplaza, para esa columna, el «cada columna scrollea por su cuenta» de la decisión del 2026-12-04. En Figma el frame sigue siendo de alto fijo. **Pendiente (diseño):** reflejarlo.
+
+## 2026-12-10 · Mega menú sin esperar el catálogo
+
+- El mega menú, el drawer, la Home, Nosotros y el blog leían el árbol con `getMenuFamilies()` → `loadCatalog()`, que baja los 1227 productos de Typesense. La columna de familias quedaba vacía unos segundos.
+- El árbol (categoría, familia, cantidad y la foto del primer producto con `url_imagen`) se genera con `node scripts/familias.mjs` y queda en `src/data/menu-familias.json`, dentro de `chint.js`. `getMenuFamilies()` lo resuelve al instante. Nombres, orden y fotos de categoría siguen aplicándose al leer (`nombres-familias.json`, `imagenes-categorias.json`).
+- Hay que volver a correr el script después de sincronizar Typesense. Hasta entonces las cantidades y las fotos del menú pueden estar desactualizadas. El listado y la ficha siguen en vivo.
+- Modo `fixture`: el árbol se arma del catálogo local, sin ese JSON.

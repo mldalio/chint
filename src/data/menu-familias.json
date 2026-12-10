@@ -1,0 +1,361 @@
+{
+  "_nota": "Generado con scripts/familias.mjs desde Typesense. El mega menú, la Home, Nosotros y el blog lo importan: no consultan Typesense al abrir la página. Volver a correr el script después de sincronizar el catálogo. Nombres y orden: nombres-familias.json.",
+  "macros": [
+    {
+      "code": "CARGADOR DE AUTO ELECTRICO",
+      "count": 4,
+      "families": [
+        {
+          "code": "ACC. CARGADOR DE AUTO ELECTRICO",
+          "count": 1,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/NTW-EC2A-PILLAR.png"
+        },
+        {
+          "code": "CARGADOR DE CA FIJO",
+          "count": 3,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/NTW-EC2A7W-L.png"
+        }
+      ]
+    },
+    {
+      "code": "INTERRUPTOR CAJA MOLDEADA",
+      "count": 203,
+      "families": [
+        {
+          "code": "ACC. INT. CAJA MOLD.",
+          "count": 111,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/FCP-M1%204P.png"
+        },
+        {
+          "code": "CAJA MOLDEADA ELECTR",
+          "count": 24,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/NXMS-630H_4300C%20630A.png"
+        },
+        {
+          "code": "CAJA MOLDEADA DIFERENCIAL",
+          "count": 20,
+          "image": "https://s3.coresagroup.com/CHINT/NXMLE-630S4300BY%20630A%20C%200.3s.png"
+        },
+        {
+          "code": "CAJA MOLDEADA FIJA",
+          "count": 39,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NXM-800S_4300B%20800A.png"
+        },
+        {
+          "code": "CAJA MOLDEADA SECCIONADOR",
+          "count": 7,
+          "image": "https://s3.coresagroup.com/CHINT/NXHM-630"
+        },
+        {
+          "code": "CAJA MOLDEADA REG LI - 1150VCA",
+          "count": 2,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/NM8N-400HVC%20TM%20315%203P.png"
+        }
+      ]
+    },
+    {
+      "code": "INTERRUPTOR ABIERTO EN AIRE",
+      "count": 31,
+      "families": [
+        {
+          "code": "INT. ABIERTO EN AIRE - 1150VCA",
+          "count": 1,
+          "image": null
+        },
+        {
+          "code": "ACC. INT. ABIERTO EN AIRE",
+          "count": 17,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/VBP.png"
+        },
+        {
+          "code": "INT. ABIERTO EN AIRE",
+          "count": 13,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NXA32N32-PF4-AC230.png"
+        }
+      ]
+    },
+    {
+      "code": "COMANDO MOTOR",
+      "count": 258,
+      "families": [
+        {
+          "code": "RELE AUXILIAR",
+          "count": 13,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/RS-NXJ-4Z_C1.png"
+        },
+        {
+          "code": "R. TERMICO-CONTACTOR",
+          "count": 28,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/837134.png"
+        },
+        {
+          "code": "ACC. CONTACTORES",
+          "count": 52,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/NXQ-5,5P-7,5P.png"
+        },
+        {
+          "code": "CONTACTORES",
+          "count": 70,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/938169.png"
+        },
+        {
+          "code": "ACC. GUARDAMOTORES",
+          "count": 11,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/WPB-1%20water-p(RED-YEL).png"
+        },
+        {
+          "code": "GUARDAMOTORES",
+          "count": 16,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NS2-80%2063-80A.png"
+        },
+        {
+          "code": "ESTRELLA - TRIANGULO",
+          "count": 4,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/514316.png"
+        },
+        {
+          "code": "VARIADOR VELOCIDAD",
+          "count": 43,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NVF2G-S-55_TS4.png"
+        },
+        {
+          "code": "ARRANQUE SUAVE",
+          "count": 19,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NJR2-400D.png"
+        },
+        {
+          "code": "ACC. VARIADOR VELO.",
+          "count": 2,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/EXT.CAB%20NVF2G(2M).png"
+        }
+      ]
+    },
+    {
+      "code": "MEDICION",
+      "count": 67,
+      "families": [
+        {
+          "code": "MULTIMEDIDOR",
+          "count": 23,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/PD666-3S4%203%C3%97450V%205A.png"
+        },
+        {
+          "code": "SOLAR",
+          "count": 7,
+          "image": "https://s3.coresagroup.com/CHINT/500/222223.png"
+        },
+        {
+          "code": "RELE ELECTRONICO",
+          "count": 37,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NKG3-M%2016-ON%2016-OFF%20AC230V.png"
+        }
+      ]
+    },
+    {
+      "code": "RIEL DIN",
+      "count": 247,
+      "families": [
+        {
+          "code": "RIEL DIN - ACCESORIO",
+          "count": 34,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/816985.png"
+        },
+        {
+          "code": "RIEL DIN - PROTECTOR",
+          "count": 7,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/217460.png"
+        },
+        {
+          "code": "RIEL DIN - CONMUTADORA",
+          "count": 2,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/NZK1-32%202%202P.png"
+        },
+        {
+          "code": "RIEL DIN - DISYUNTOR",
+          "count": 38,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/280792.png"
+        },
+        {
+          "code": "RIEL DIN-SECCIONADOR",
+          "count": 2,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NXHB-125%204P%2080A.png"
+        },
+        {
+          "code": "RIEL DIN-TERMICAS 10",
+          "count": 71,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NXB-63H%202P%20D40%2010KA.png"
+        },
+        {
+          "code": "RIEL DIN-TERMICAS 6",
+          "count": 42,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NXB-63%204P%20C63%206kA.png"
+        },
+        {
+          "code": "RIEL DIN - TELERRUPTOR",
+          "count": 10,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/657074.png"
+        },
+        {
+          "code": "RIEL DIN - CONTACTOR",
+          "count": 10,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NCH8-63M/22%20AC220-240V%2050/60Hz.png"
+        },
+        {
+          "code": "RIEL DIN - AFDD",
+          "count": 5,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/335359.png"
+        },
+        {
+          "code": "RIEL DIN-TERMICAS DC",
+          "count": 18,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/NB1-63DC%204P%20C63A%20DC1000V%206KA.png"
+        },
+        {
+          "code": "RIEL DIN-DESCARGADOR",
+          "count": 8,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/213910.png"
+        }
+      ]
+    },
+    {
+      "code": "SECCIONADOR Y CONMUTADOR",
+      "count": 141,
+      "families": [
+        {
+          "code": "TRANSFERENCIA AUTO.",
+          "count": 3,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NXZ-630_4B%20630A.png"
+        },
+        {
+          "code": "ACC. SECCIONADORES NF2",
+          "count": 27,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NF2-80PDR.png"
+        },
+        {
+          "code": "CONMUTADOR NF2",
+          "count": 3,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NF2-80_HHRIM32.png"
+        },
+        {
+          "code": "SECCIONADOR NF2",
+          "count": 27,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/324135.png"
+        },
+        {
+          "code": "CONMUTADOR NH40",
+          "count": 18,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NH40-250_3CSW.png"
+        },
+        {
+          "code": "SECCIONADOR NH40",
+          "count": 21,
+          "image": "https://s3.coresagroup.com/CHINT/NH40-2000"
+        },
+        {
+          "code": "CONMUTADOR MOTORIZAD",
+          "count": 17,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NH40-1600_4SZ.png"
+        },
+        {
+          "code": "SECCIONADOR FUSIBLE",
+          "count": 25,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NHRT40-630_3L%20No%20fuse.png"
+        }
+      ]
+    },
+    {
+      "code": "FACTOR DE POTENCIA",
+      "count": 40,
+      "families": [
+        {
+          "code": "COMANDO DE CAPACITOR",
+          "count": 12,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/506939.png"
+        },
+        {
+          "code": "CONJUNTO ARMADO",
+          "count": 10,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/267237.png"
+        },
+        {
+          "code": "CAPACITOR",
+          "count": 18,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NWC6-0.45-7.5-3.png"
+        }
+      ]
+    },
+    {
+      "code": "AUTOMATISMO",
+      "count": 4,
+      "families": [
+        {
+          "code": "PLC",
+          "count": 4,
+          "image": null
+        }
+      ]
+    },
+    {
+      "code": "SEÑALIZACION",
+      "count": 159,
+      "families": [
+        {
+          "code": "FINAL DE CARRERA",
+          "count": 9,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/YBLX-ME-8169.png"
+        },
+        {
+          "code": "CAJA ESTANCA",
+          "count": 4,
+          "image": "https://s3.coresagroup.com/CHINT/NPH1-30.jpg"
+        },
+        {
+          "code": "INDICADOR LUMINOSO NP8",
+          "count": 10,
+          "image": "https://s3.coresagroup.com/CHINT/NP8-D%20YEL%20AC"
+        },
+        {
+          "code": "PULSADOR Y SELECTORA NP8",
+          "count": 73,
+          "image": "https://s3.coresagroup.com/CHINT/NP8-20XD"
+        },
+        {
+          "code": "BOTONERA COLGANTE",
+          "count": 2,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/NP3-3A.png"
+        },
+        {
+          "code": "PULSADOR Y SELECTORA",
+          "count": 36,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/NP2-BZ43-1.png"
+        },
+        {
+          "code": "MEDIDOR LUMINOSO",
+          "count": 10,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/508957.png"
+        },
+        {
+          "code": "INDICADOR LUMINOSO",
+          "count": 15,
+          "image": "https://s3.coresagroup.com/CHINT/ND16-22LC%20AC"
+        }
+      ]
+    },
+    {
+      "code": "FUSIBLE Y BASE",
+      "count": 62,
+      "families": [
+        {
+          "code": "FUSIBLE",
+          "count": 50,
+          "image": "https://imagescoresabucket.s3.amazonaws.com/CHINT/RT36-4%20800A%20gG.png"
+        },
+        {
+          "code": "BASE FUSIBLE",
+          "count": 12,
+          "image": "https://s3.coresagroup.com/CHINT/B2B/521370.png"
+        }
+      ]
+    }
+  ]
+}

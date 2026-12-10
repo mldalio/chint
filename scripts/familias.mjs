@@ -1,58 +1,82 @@
 /**
- * Arma el árbol de familias del catálogo (mega menú) desde el CSV de productos.
+ * Árbol del mega menú (categoría → familia, con cantidad y la foto del primer producto).
  *
- * PROVISORIO: mientras Typesense no esté configurado (AGENTS.md · Datos). Cuando exista, src/data/
- * hace esta misma agrupación con una consulta facetada y este script se borra.
- *
- * Nivel 1 = Macro_Familia · Nivel 2 = Familia. Por cada familia: cantidad de productos y la imagen del
- * primer producto que tiene URL_Imagen (la base no tiene imagen de familia, decisión 2026-11-30).
+ * Lo lee src/data/familias.js desde el bundle: el menú no consulta Typesense al abrir la página.
+ * Se vuelve a correr después de sincronizar el catálogo (n8n). Las cantidades y las fotos pueden
+ * quedar desactualizadas hasta entonces. Nombres y orden siguen en nombres-familias.json.
  *
  * Uso: node scripts/familias.mjs
- * Salida: demo/fixtures/familias.json
+ * Salida: src/data/menu-familias.json
+ *
+ * La imagen es la del primer producto con url_imagen, en el orden en que Typesense devuelve q=*
+ * (la misma regla que el catálogo en vivo, decisión 2026-12-09).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { skuToSlug } from '../src/data/slug.js';
+import { typesense as cfg } from '../src/data/typesense.config.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(root, 'demo/fixtures/source/chint-productos.csv');
-const OUT = path.join(root, 'demo/fixtures/familias.json');
+const OUT = path.join(root, 'src/data/menu-familias.json');
+const PER_PAGE = 250;
 
-function parseCsv(text) {
-  const rows = [];
-  let row = [], field = '', quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else quoted = false; }
-      else field += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ',') { row.push(field); field = ''; }
-    else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
-    else if (c !== '\r') field += c;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  return rows;
+const first = (v) => (Array.isArray(v) ? v[0] : v) ?? null;
+const text = (v) => {
+  const s = first(v);
+  return s === null || s === undefined || String(s).trim() === '' ? null : String(s).trim();
+};
+// Igual que catalogo.js: la base a veces trae espacios sin codificar.
+const url = (v) => {
+  const u = text(v);
+  if (!u) return null;
+  try { return encodeURI(decodeURI(u)); } catch { return encodeURI(u); }
+};
+
+async function search(page) {
+  const endpoint = new URL(`${cfg.protocol}://${cfg.host}:${cfg.port}/collections/${encodeURIComponent(cfg.collection)}/documents/search`);
+  endpoint.searchParams.set('q', '*');
+  endpoint.searchParams.set('include_fields', 'macro_familia,familia,url_imagen');
+  endpoint.searchParams.set('per_page', String(PER_PAGE));
+  endpoint.searchParams.set('page', String(page));
+  endpoint.searchParams.set('x-typesense-api-key', cfg.searchKey);
+  const r = await fetch(endpoint);
+  if (!r.ok) throw new Error(`Typesense respondió ${r.status}`);
+  return r.json();
 }
 
-const [header, ...rows] = parseCsv(fs.readFileSync(SRC, 'utf8'));
-const col = (name) => header.indexOf(name);
-const iMacro = col('Macro_Familia'), iFam = col('Familia'), iImg = col('URL_Imagen');
+async function documents() {
+  const firstPage = await search(1);
+  const pages = Math.ceil(firstPage.found / PER_PAGE);
+  const rest = await Promise.all(Array.from({ length: Math.max(0, pages - 1) }, (_, i) => search(i + 2)));
+  return [firstPage, ...rest].flatMap((p) => p.hits.map((h) => h.document));
+}
 
+const docs = await documents();
 const macros = new Map();
-for (const r of rows) {
-  const macro = r[iMacro]?.trim(), fam = r[iFam]?.trim();
-  if (!macro || !fam) continue;
-  if (!macros.has(macro)) macros.set(macro, { code: macro, slug: skuToSlug(macro), count: 0, families: new Map() });
+for (const d of docs) {
+  const macro = text(d.macro_familia);
+  const family = text(d.familia);
+  const image = url(d.url_imagen);
+  if (!macro) continue;
+  if (!macros.has(macro)) macros.set(macro, { code: macro, count: 0, families: new Map() });
   const m = macros.get(macro);
-  m.count++;
-  if (!m.families.has(fam)) m.families.set(fam, { code: fam, slug: skuToSlug(fam), count: 0, image: null });
-  const f = m.families.get(fam);
-  f.count++;
-  if (!f.image && r[iImg]?.trim()) f.image = r[iImg].trim();
+  m.count += 1;
+  if (!family) continue;
+  if (!m.families.has(family)) m.families.set(family, { code: family, count: 0, image: null });
+  const f = m.families.get(family);
+  f.count += 1;
+  if (!f.image && image) f.image = image;
 }
 
-const out = [...macros.values()].map((m) => ({ ...m, families: [...m.families.values()] }));
-fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
-console.log(`familias.json: ${out.length} macro familias · ${out.reduce((n, m) => n + m.families.length, 0)} familias`);
+const out = {
+  _nota: 'Generado con scripts/familias.mjs desde Typesense. El mega menú, la Home, Nosotros y el blog lo importan: no consultan Typesense al abrir la página. Volver a correr el script después de sincronizar el catálogo. Nombres y orden: nombres-familias.json.',
+  macros: [...macros.values()].map((m) => ({
+    code: m.code,
+    count: m.count,
+    families: [...m.families.values()],
+  })),
+};
+
+fs.writeFileSync(OUT, `${JSON.stringify(out, null, 2)}\n`);
+const families = out.macros.reduce((n, m) => n + m.families.length, 0);
+console.log(`menu-familias.json: ${out.macros.length} categorías · ${families} familias · ${docs.length} productos`);

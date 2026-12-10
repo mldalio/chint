@@ -28,15 +28,17 @@ La search key está escrita en el código a propósito. Solo permite `documents:
 | `listado.js` | 04 Productos: `getListing`, `applyFilters`, `SORTS`, `TYPE_FILTER` |
 | `buscar.js` | Autocompletado del navbar (`searchProducts`) y 03 Resultados (`searchResults`, `RESULT_SORTS`) |
 | `descargas.js` | 05 Descargas: `getDownloadFamilies`, `searchDownloads`, `DOWNLOAD_SORTS` |
-| `familias.js` | Árbol del mega menú (`getMenuFamilies`, nunca falla: sin datos devuelve `[]`) y `familyHref` |
+| `familias.js` | Árbol del mega menú (`getMenuFamilies`, nunca falla: sin datos devuelve `[]`) y `familyHref`. Con Typesense lee `menu-familias.json` (no espera el catálogo) |
 | `slug.js` | `skuToSlug`: única regla de slug del sitio |
 | `nombres-familias.json` | PROVISORIO: nombre visible y orden de categorías y familias |
+| `menu-familias.json` | Árbol del menú generado con `node scripts/familias.mjs` después de sincronizar Typesense. Cantidad y foto de cada familia; los nombres salen de `nombres-familias.json` |
 | `grupos-especificaciones.js` | PROVISORIO: grupo de cada campo de `especificaciones` (títulos de Figma) |
 | `ayudas-especificaciones.js` | BORRADOR PROVISORIO: textos de los tooltips de especificaciones |
 
 ## Cómo se consulta Typesense
 
-- **Catálogo:** `q=*` con `include_fields` livianos (sin `especificaciones`), 5 páginas de 250. Se baja una vez por carga de página, porque lo usan el menú, el listado, las cards, las variantes y los relacionados.
+- **Menú:** no se consulta al abrir la página. `menu-familias.json` (categoría, familia, cantidad y foto) va en el bundle. Se regenera con `node scripts/familias.mjs` después de sincronizar. En modo `fixture` el árbol se arma del JSON local.
+- **Catálogo:** `q=*` con `include_fields` livianos (sin `especificaciones`), 5 páginas de 250. Se baja una vez por carga de página en el listado, la ficha, las cards, las variantes y los relacionados.
 - **Ficha:** el documento completo con `filter_by=id:=`<code>\`SKU\`</code>, solo para `especificaciones`.
 - **Nombres de filtros:** un documento por filtro de atributos (el primero que tiene ese dato), para leer `especificaciones[].nombre`.
 - **Texto:** `q=<texto>` con `query_by=descripcion,sku,sub_familia,familia,serie`, con la tolerancia a errores de tipeo de Typesense. Lo usan el navbar, 03 Resultados y 05 Descargas.
