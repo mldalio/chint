@@ -425,6 +425,15 @@
       "codeSyntax": {
         "WEB": "var(--chint-color-border-control)"
       }
+    },
+    {
+      "name": "color/border/brand-soft",
+      "type": "COLOR",
+      "alias": "color/brand/100",
+      "description": "Anillo suave de marca: hover y foco con mouse de campos de búsqueda (search/bar). El foco de teclado sigue siendo color/border/focus.",
+      "codeSyntax": {
+        "WEB": "var(--chint-color-border-brand-soft)"
+      }
     }
   ]
 }
