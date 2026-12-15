@@ -1,0 +1,79 @@
+/* <chint-code-guide> · «Cómo leer el código» (SKU). Sin nodo en Figma: prototipo aprobado en la exploración del 2026-12-15.
+   Solo tokens semánticos. Popover al costado de la card (Desktop) u hoja inferior (Mobile). */
+:host { display: contents; }
+
+.panel {
+  box-sizing: border-box;
+  margin: 0;
+  inset: auto;
+  inline-size: min(calc(100vw - 2 * var(--chint-space-padding-md)), var(--chint-layout-measure-wide));
+  max-block-size: calc(100dvh - 2 * var(--chint-space-padding-md));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--chint-space-padding-md);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-xl);
+  box-shadow: var(--chint-elevation-overlay);
+}
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--chint-space-gap-md); margin-block-end: var(--chint-space-gap-xs); }
+.title { margin: 0; }
+.close {
+  all: unset;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--chint-space-32);
+  block-size: var(--chint-space-32);
+  border-radius: var(--chint-radius-sm);
+  color: var(--chint-color-icon-default);
+}
+.close:hover { background: var(--chint-color-bg-subtle); }
+.close:focus-visible { outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus); outline-offset: 2px; }
+
+/* El código partido: cada tramo con su separador; el activo se subraya. */
+.code { display: flex; flex-wrap: wrap; align-items: center; margin-block-end: var(--chint-space-gap-lg); color: var(--chint-color-text-brand); }
+.part { padding-inline: var(--chint-space-padding-sm); cursor: default; }
+.part:first-child { padding-inline-start: var(--chint-space-padding-none); }
+.part + .part { border-inline-start: var(--chint-border-default) solid var(--chint-color-border-default); }
+.part[data-on] { text-decoration: underline; text-decoration-thickness: var(--chint-border-default); text-underline-offset: var(--chint-space-4); }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--chint-space-gap-none); }
+.row { display: grid; grid-template-columns: auto 1fr; gap: var(--chint-space-gap-sm-md); align-items: baseline; padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm); border-radius: var(--chint-radius-sm); }
+.row[data-on] { background: var(--chint-color-bg-brand-subtle); }
+.seg {
+  min-inline-size: var(--chint-space-48);
+  padding: var(--chint-space-padding-2xs) var(--chint-space-padding-sm);
+  border: var(--chint-border-default) solid transparent;
+  border-radius: var(--chint-radius-xs);
+  background: var(--chint-color-bg-subtle);
+  color: var(--chint-color-text-secondary);
+  text-align: center;
+}
+.seg[data-on] { background: var(--chint-color-bg-brand-subtle); color: var(--chint-color-text-brand); border-color: var(--chint-color-border-brand); }
+.label { display: block; color: var(--chint-color-text-primary); }
+.meaning { color: var(--chint-color-text-secondary); }
+.note { margin: var(--chint-space-gap-md) 0 0; color: var(--chint-color-text-tertiary); }
+
+/* Mobile: hoja inferior con handle, como modal/product-downloads. */
+@media (max-width: 767px) {
+  .panel {
+    inset: auto 0 0 0;
+    inline-size: auto;
+    max-block-size: 55dvh;
+    border-radius: var(--chint-radius-xl) var(--chint-radius-xl) 0 0;
+    border-inline: 0;
+    border-block-end: 0;
+  }
+  .panel::before {
+    content: "";
+    display: block;
+    inline-size: var(--chint-size-handle-width);
+    block-size: var(--chint-size-handle-height);
+    margin: 0 auto var(--chint-space-gap-md);
+    border-radius: var(--chint-radius-full);
+    background: var(--chint-color-border-strong);
+  }
+}

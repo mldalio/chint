@@ -36,7 +36,7 @@ Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd
 
 ## Tokens
 
-- Card: `color/bg/page`, borde `border/default` `color/border/subtle`, `radius/xl`, sin sombra (estilo de línea, decisión 2026-12-15; **TODO** diseño: quitar `elevation/card` del set en Figma), padding `space/padding/xl` · `md`, gap `space/gap/xl-2xl`.
+- Card: `color/bg/page`, borde `border/default` `color/border/subtle`, `radius/xl`, botón opcional «Cómo leer el código» (`show-code-info`, ícono `info`, mismo tamaño que Copiar; abre `<chint-code-guide>`, sin nodo en Figma), sin sombra (estilo de línea, decisión 2026-12-15; **TODO** diseño: quitar `elevation/card` del set en Figma), padding `space/padding/xl` · `md`, gap `space/gap/xl-2xl`.
 - Imagen cuadrada con `space/padding/xl-2xl` a los lados, `radius/xs`. Pills con `space/gap/xs`. Descripción `role/label-lg` (2 columns `role/label`) en `color/text/secondary`.
 - Copiar: `icon/sm` en `color/icon/default`, área de `icon/lg`, pegado al nombre a `space/gap/sm` (en línea: sigue a la última palabra; Figma: Nombre HUG); hecho: `check` en `color/text/success`.
 - 2 columns: sin radio, bordes derecho e inferior, padding `space/padding/xl` · `sm-md`, botones apilados con `space/gap/sm`.

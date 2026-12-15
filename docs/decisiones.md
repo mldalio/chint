@@ -666,3 +666,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - **card/product:** estilo de línea, solo borde `border/subtle`, sin sombra.
 - Queda como exploración local (no en el sitio): la versión de 04 Productos con la barra elevada (`demo/exploracion-estilo.html`, rama `explore/`).
 - **Pendiente (diseño):** reflejar todo en Figma (search/bar con Size sm y propiedad `Style`, field/text, field/dropdown, card/product) y definir el semántico del gris.
+
+## 2026-12-15 · Barra de resultados de 56 y «Cómo leer el código» en las cards
+
+- **Barra de resultados desde 1024 px:** buscador (Size=sm), «Ordenar por» (field/dropdown Size=sm) y el selector de vista miden **56** de alto con `radius/lg`, alineados con los controles de 56 de la ficha. Por debajo de 1024 siguen en 48, a la altura del botón Filtros. **Pendiente (diseño):** reflejarlo en Figma (hoy 48 con `radius/md`).
+- **Cómo leer el código (SKU):** `<chint-card-product show-code-info>` muestra un botón «i» (mismo tamaño que Copiar código, para que no choquen) que abre `<chint-code-guide>`: popover en Desktop, hoja inferior en Mobile. Lo activa `<chint-products-page>` solo en los productos cuya línea tiene definición en `src/data/nomenclatura.js` (hoy NXB, NXL, NXC, NXM, RT y NXR: unos 320 de 1227 SKU).
+- Los textos son **provisorios** (PDF de la lista de precios, con errores conocidos). **Pendiente:** revisión del equipo, ubicación definitiva de las definiciones y diseño en Figma. Falta la franja «Cómo leer este código» en la ficha, que el prototipo sí tenía.

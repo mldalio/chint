@@ -1,0 +1,104 @@
+// <chint-code-guide> · «Cómo leer el código». Sin nodo en Figma (prototipo del 2026-12-15). Ver README.md.
+// Panel con el código de un producto partido en segmentos y el significado de cada uno (src/data/nomenclatura.js).
+// Desktop: popover a un costado de la card. Mobile: hoja inferior. API: show(sku, anchor, card) y close().
+import { ChintElement } from '../../base/chint-element.js';
+import { icon, iconStyles } from '../../base/icons.js';
+import { explainCode } from '../../data/nomenclatura.js';
+import css from './code-guide.css?inline';
+
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  n.append(...kids);
+  return n;
+};
+
+export class ChintCodeGuide extends ChintElement {
+  static styles = `${iconStyles}\n${css}`;
+
+  render() {
+    this._panel = el('div', { class: 'panel', popover: 'manual', role: 'dialog', 'aria-labelledby': 'title' });
+    this.shadowRoot.append(this._panel);
+    this._mobile = matchMedia('(max-width: 767px)');
+    this._onKey = (e) => { if (e.key === 'Escape' && this.isOpen) { const a = this._anchor; this.close(); a?.focus?.(); } };
+    this._onDown = (e) => {
+      if (!this.isOpen) return;
+      const path = e.composedPath();
+      if (!path.includes(this._panel) && !path.includes(this._anchor)) this.close();
+    };
+    this._onScroll = () => { if (this.isOpen && !this._mobile.matches) this.close(); };
+    this._onResize = () => this.close();
+  }
+
+  get isOpen() { return this._panel?.matches(':popover-open') ?? false; }
+
+  /** Abre el panel para `sku`. `anchor` es el botón que lo abre; `card` la card a la que se acomoda. */
+  show(sku, anchor, card = anchor) {
+    const info = explainCode(sku);
+    if (!info) return false;
+    this._anchor = anchor;
+    this._card = card;
+    card?.setAttribute('data-code-open', '');
+    const close = el('button', { class: 'close', type: 'button', 'aria-label': 'Cerrar' });
+    close.append(icon('x'));
+    close.addEventListener('click', () => this.close());
+    const code = el('div', { class: 'code role-body-lg-strong', 'aria-hidden': 'true' },
+      ...info.segs.map((s, i) => el('span', { class: 'part', 'data-i': i }, s[0])));
+    const list = el('ul', { class: 'list' },
+      ...info.segs.map((s, i) => el('li', { class: 'row', 'data-i': i },
+        el('span', { class: 'seg role-label', 'data-i': i }, s[0]),
+        el('div', {}, el('b', { class: 'label role-label-strong' }, s[1]), el('span', { class: 'meaning role-body-sm' }, s[2])))));
+    const body = el('div', {}, code, list);
+    const mark = (i, on) => body.querySelectorAll(`[data-i="${i}"]`).forEach((n) => n.toggleAttribute('data-on', on));
+    body.addEventListener('pointerover', (e) => { const n = e.target.closest('[data-i]'); if (n) mark(n.dataset.i, true); });
+    body.addEventListener('pointerout', (e) => { const n = e.target.closest('[data-i]'); if (n) mark(n.dataset.i, false); });
+    this._panel.replaceChildren(
+      el('div', { class: 'head' }, el('h3', { class: 'title role-body-sm-strong', id: 'title' }, 'Cómo leer este código'), close),
+      body,
+      el('p', { class: 'note role-label' }, info.sum));
+    if (!this.isOpen) this._panel.showPopover();
+    this._place();
+    document.addEventListener('pointerdown', this._onDown, true);
+    document.addEventListener('keydown', this._onKey);
+    addEventListener('scroll', this._onScroll, { passive: true, capture: true });
+    addEventListener('resize', this._onResize);
+    if (this._mobile.matches) close.focus();
+    return true;
+  }
+
+  close() {
+    if (this.isOpen) this._panel.hidePopover();
+    this._card?.removeAttribute('data-code-open');
+    document.removeEventListener('pointerdown', this._onDown, true);
+    document.removeEventListener('keydown', this._onKey);
+    removeEventListener('scroll', this._onScroll, { capture: true });
+    removeEventListener('resize', this._onResize);
+    this._anchor = this._card = null;
+  }
+
+  disconnectedCallback() { this.close(); }
+
+  _place() {
+    const c = this._card.getBoundingClientRect();
+    const p = this._panel;
+    if (this._mobile.matches) {
+      // Hoja inferior: se sube la página para que la card quede justo arriba, a la vista.
+      const delta = c.bottom - (innerHeight - p.offsetHeight - 12);
+      if (delta > 0) scrollBy(0, delta);
+      return;
+    }
+    // A un costado de la card (sin taparla): a la derecha si entra, si no a la izquierda; si no, debajo o arriba.
+    const w = p.offsetWidth, h = p.offsetHeight, gap = 16, m = 8;
+    let left, top = Math.min(Math.max(m, c.top), innerHeight - h - m);
+    if (c.right + gap + w <= innerWidth - m) left = c.right + gap;
+    else if (c.left - gap - w >= m) left = c.left - gap - w;
+    else {
+      left = Math.min(Math.max(m, c.left + c.width / 2 - w / 2), innerWidth - w - m);
+      top = c.bottom + gap + h <= innerHeight ? c.bottom + gap : Math.max(m, c.top - gap - h);
+    }
+    p.style.left = `${left}px`;
+    p.style.top = `${top}px`;
+  }
+}
+
+ChintCodeGuide.define('chint-code-guide');

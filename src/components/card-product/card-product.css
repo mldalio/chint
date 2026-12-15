@@ -78,6 +78,9 @@
   cursor: pointer;
 }
 .copy[hidden] { display: none; }
+/* «Cómo leer el código» junto a «Copiar código»: mismo ícono icon/sm y área de 24, más chico que un botón de ícono sm. */
+.code-info { margin-inline-start: calc(var(--chint-space-gap-xs) / 2); }
+:host([data-code-open]) { border-color: var(--chint-color-border-brand); }
 .copy > .icon { grid-area: 1 / 1; }
 .copy .done { visibility: hidden; color: var(--chint-color-text-success); }
 .copy.copied .done { visibility: visible; }
