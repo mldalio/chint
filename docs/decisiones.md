@@ -656,3 +656,13 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - En 04 Productos el desplegable «Ordenar por» muestra solo el valor elegido (Recomendados · Código A–Z · Código Z–A), sin repetir el rótulo adentro. «Ordenar por» queda como nombre accesible (`aria-label` «Ordenar por: Recomendados»).
 - Solo en `<chint-products-page>`: la barra de 03 Buscador y resultados y las demos de `results/toolbar` siguen con `label-inside`. **Pendiente (diseño):** reflejarlo en Figma.
+
+## 2026-12-15 · Barras secundarias y campos en gris, hover y foco suaves, card de producto de línea
+
+- **Barra de búsqueda principal** (navbar, encabezado de Descargas): blanca y elevada (`elevation/card`), sin cambios de forma. **Secundarias** (`size="sm"` en results/toolbar y `fill` en md, como la columna de filtros del Blog): gris plano sin borde ni sombra. El gris es la mezcla 50 % de `color/bg/soft` y `color/bg/subtle` (#f6f6f6). `bg/subtle` y `bg/muted` se probaron y resultaron intensos. Pendiente: semántico en Figma (no se creó token todavía).
+- **Hover:** fondo blanco y anillo interno de 2 px en `color/border/brand-soft` (brand/100, variable nueva, exportada en la rama `tokens/border-brand-soft`). **Foco con mouse:** línea de 1 px en `color/border/brand` por fuera + el mismo anillo por dentro (suaviza el salto hover → foco). El foco de teclado sigue con el anillo separado de `color/border/focus`.
+- **Lupa:** `icon/default` en reposo, `icon/brand` con hover o foco.
+- **Contacto:** `field/text` y `field/dropdown` del formulario en el mismo gris plano, con el mismo hover y foco. Alto de 58 sin cambios (pasar a 56 sigue abierto y requiere Figma).
+- **card/product:** estilo de línea, solo borde `border/subtle`, sin sombra.
+- Queda como exploración local (no en el sitio): la versión de 04 Productos con la barra elevada (`demo/exploracion-estilo.html`, rama `explore/`).
+- **Pendiente (diseño):** reflejar todo en Figma (search/bar con Size sm y propiedad `Style`, field/text, field/dropdown, card/product) y definir el semántico del gris.
