@@ -23,7 +23,7 @@ const slot = (name, fallback) => {
 
 export class ChintCardProduct extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['href', 'layout', 'show-downloads', 'show-copy-code'];
+  static observedAttributes = ['href', 'layout', 'show-downloads', 'show-copy-code', 'show-code-info'];
 
   render() {
     const media = el('div', { class: 'media', part: 'media' });
@@ -46,7 +46,15 @@ export class ChintCardProduct extends ChintElement {
     checkIcon.classList.add('icon-sm', 'done');
     this._copy.append(copyIcon, checkIcon);
     this._copy.addEventListener('click', () => this._copyCode());
-    name.append(this._copy);
+    // «Cómo leer el código» (opcional): la página lo muestra solo si el código tiene definición (src/data/nomenclatura.js).
+    this._codeInfo = el('button', { type: 'button', class: 'copy code-info', 'aria-label': 'Cómo leer el código', 'aria-haspopup': 'dialog' });
+    this._codeInfo.append(icon('info'));
+    this._codeInfo.firstChild.classList.add('icon-sm');
+    this._codeInfo.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.dispatchEvent(new CustomEvent('chint:code-info', { bubbles: true, composed: true, detail: { button: this._codeInfo } }));
+    });
+    name.append(this._copy, this._codeInfo);
     const code = el('div', { class: 'code' }, name);
 
     this._descSlot = slot('description');
@@ -85,6 +93,7 @@ export class ChintCardProduct extends ChintElement {
     else this._view.removeAttribute('href');
     this._downloads.hidden = !this.hasAttribute('show-downloads');
     this._copy.hidden = !this.hasAttribute('show-copy-code');
+    this._codeInfo.hidden = !this.hasAttribute('show-code-info');
 
     const has = (s) => s.assignedNodes({ flatten: true }).some((n) => n.nodeType === 1 || n.textContent.trim());
     this._placeholder.style.display = has(this._imageSlot) ? 'none' : '';

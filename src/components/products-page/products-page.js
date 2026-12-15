@@ -27,6 +27,8 @@ import '../tag-feature/tag-feature.js';
 import '../pagination/pagination.js';
 import '../modal-product-downloads/modal-product-downloads.js';
 import '../download-row/download-row.js';
+import '../code-guide/code-guide.js';
+import { explainCode } from '../../data/nomenclatura.js';
 import css from './products-page.css?inline';
 
 /** Productos por página (nota de Figma: 24, cierra en grillas de 3 y 4). */
@@ -117,6 +119,13 @@ export class ChintProductsPage extends ChintElement {
         el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar()), sk.cards(6, { bleed: true }))));
     this.shadowRoot.append(this._status, this._skeleton, this._root, this._articles, this._modal);
     this._root.addEventListener('chint:downloads', (e) => this._openDownloads(e.target.closest('[data-slug]')?.dataset.slug));
+    // «Cómo leer el código»: popover (Desktop) u hoja inferior (Mobile) con el código partido en segmentos.
+    this._guide = el('chint-code-guide');
+    this.shadowRoot.append(this._guide);
+    this._root.addEventListener('chint:code-info', (e) => {
+      const card = e.target.closest('[data-slug]');
+      if (card) this._guide.show(card.dataset.sku, e.detail.button, card);
+    });
   }
 
   update(name) {
@@ -557,7 +566,7 @@ export class ChintProductsPage extends ChintElement {
   }
 
   _card(p) {
-    return el('chint-card-product', { href: this._href(p.slug), 'data-slug': p.slug, layout: this._mobile.matches ? 'mobile-2-columns' : 'desktop', 'show-copy-code': true, 'show-downloads': true },
+    return el('chint-card-product', { href: this._href(p.slug), 'data-slug': p.slug, layout: this._mobile.matches ? 'mobile-2-columns' : 'desktop', 'show-copy-code': true, 'show-downloads': true, 'show-code-info': explainCode(p.sku) ? true : null, 'data-sku': p.sku },
       p.image ? img({ slot: 'image', src: p.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
       p.pills.slice(0, 4).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
       p.sku,

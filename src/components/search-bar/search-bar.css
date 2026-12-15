@@ -137,3 +137,10 @@
     box-shadow: inset 0 0 0 var(--chint-border-strong) var(--_ring);
   }
 }
+
+/* Desde 1024 (barra de resultados en una fila con Ordenar por y la vista): las tres piezas miden 56 y llevan radius/lg
+   (decisión 2026-12-15). Por debajo, 48, a la altura del botón Filtros. */
+@media (min-width: 1024px) {
+  .bar[data-size="sm"]:not([data-layout="compact"]) { border-radius: var(--chint-radius-lg); }
+  .bar[data-size="sm"]:not([data-layout="compact"]) .input { padding-block: var(--chint-space-padding-md); }
+}
