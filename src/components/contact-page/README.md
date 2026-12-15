@@ -70,8 +70,8 @@ Con archivo (Garantía y Trabajá con nosotros), `multipart/form-data` con `tipo
 
 - Título y bajada: gap `space/gap/sm-md`.
 - `space/gap/md` entre filas y campos.
-- field/text Size=sm: control de 48 (padding `space/padding/sm-md` sin contar el borde · `space/padding/md`, borde `color/border/control`, `radius/md`, `elevation/card`, `role/body`, placeholder `color/text/tertiary`), etiqueta `role/body-sm` en `color/text/secondary` con gap `space/gap/xs`; Hover `color/border/strong`; Focus borde `color/border/focus` de 2 px por dentro; Error `color/border/error`. Área de texto de 3 líneas como mínimo.
-- field/dropdown: con las mismas medidas, pisadas desde la página (`::part(control)` y `::part(label)`).
+- field/text Size=sm: control de 48 (padding `space/padding/sm-md` sin contar el borde · `space/padding/md`, relleno gris plano (mezcla 50 % de `color/bg/soft` y `color/bg/subtle`, sin token: **TODO** tokens), sin borde ni sombra, `radius/md`, `role/body`, placeholder `color/text/tertiary`), etiqueta `role/body-sm` en `color/text/secondary` con gap `space/gap/xs`; Hover: fondo `color/bg/page` y anillo `border/strong` en `color/border/brand-soft`; Focus: fondo blanco, línea `border/default` en `color/border/brand` por fuera y el anillo por dentro (decisión 2026-12-15; **TODO** diseño: reflejarlo en Figma, que dibuja `border/control` con sombra); Error `color/border/error`. Área de texto de 3 líneas como mínimo.
+- field/dropdown: con el mismo relleno gris y los mismos hover y foco que field/text, pisados desde la página (`::part(control)` y `::part(label)`).
 - field/file: `color/bg/subtle`, borde punteado `color/border/control`, `radius/md`, padding `space/padding/lg`; icon/upload en `color/icon/brand`; acción `role/body-strong` en `color/text/link`.
 - Enviar: button Primary md (a todo el ancho en Mobile) y nota `role/body-sm` en `color/text/tertiary`.
 
