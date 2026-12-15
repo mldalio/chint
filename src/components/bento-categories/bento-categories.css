@@ -23,18 +23,20 @@
   background: radial-gradient(ellipse 90% 55% at 15% 0%, var(--chint-color-bg-page), transparent 70%), linear-gradient(180deg, var(--chint-color-bg-soft), var(--chint-color-bg-muted)); }
 
 /* Patrón: muy sutil, detrás del producto; se desvanece hacia los bordes y se ilumina un poco con el cursor. */
-.pat { position: absolute; inset: 0; -webkit-mask-image: radial-gradient(ellipse 85% 90% at 78% 80%, #000, transparent 75%); mask-image: radial-gradient(ellipse 85% 90% at 78% 80%, #000, transparent 75%); }
+.pat { position: absolute; inset: calc(var(--chint-space-32) * -1); transform: translate(calc(var(--px, 0) * var(--chint-space-24) * -1), calc(var(--py, 0) * var(--chint-space-24) * -1)); transition: transform .5s ease-out; -webkit-mask-image: radial-gradient(ellipse 85% 90% at 78% 80%, #000, transparent 75%); mask-image: radial-gradient(ellipse 85% 90% at 78% 80%, #000, transparent 75%); }
 .card[data-treat="center"] .pat { -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 85%, #000, transparent 72%); mask-image: radial-gradient(ellipse 70% 65% at 50% 85%, #000, transparent 72%); }
+@media (prefers-reduced-motion: reduce) { .pat { transform: none; transition: none; } }
 .card[data-tex]:hover .tex.lit, .card[data-tex]:focus-within .tex.lit { opacity: .45; }
 
 /* Producto: entero dentro de la card (sin recortes). Quieto. */
 .stage { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
 .prod { position: absolute; aspect-ratio: 1; max-inline-size: none; object-fit: contain;
   filter: drop-shadow(0 var(--chint-space-gap-md) var(--chint-space-gap-lg) color-mix(in srgb, var(--chint-color-bg-inverse) 22%, transparent)); }
-.card[data-treat="crop"] .prod { block-size: 104%; inset-inline-end: 2%; inset-block-end: -2%; }
-.card[data-treat="crop"]:nth-child(n+3):nth-child(-n+4) .prod { block-size: 74%; inset-inline-end: 0; inset-block-end: 2%; }
+.card[data-treat="crop"] .prod { block-size: 122%; inset-inline-end: -1%; inset-block-end: -8%; }
+.card[data-treat="crop"]:nth-child(n+3):nth-child(-n+4) .prod { block-size: 80%; inset-inline-end: -2%; inset-block-end: -4%; }
 .card[data-treat="crop"]:nth-child(n+3):nth-child(-n+4) .body { padding-inline-end: 42%; }
-.card[data-treat="center"] .prod { inline-size: min(84%, calc(var(--h) * .74)); inset-inline: 0; margin-inline: auto; inset-block-end: 0; }
+.card[data-treat="crop"]:nth-child(n+5) .prod { block-size: 150%; inset-block-end: -22%; inset-inline-end: 0; }
+.card[data-treat="center"] .prod { inline-size: min(100%, calc(var(--h) * .9)); inset-inline: 0; margin-inline: auto; inset-block-end: 0; }
 .card[data-tex="hex"] { --tex-opacity: .07; }
 
 /* Texto: arriba a la izquierda, lo mínimo. */
