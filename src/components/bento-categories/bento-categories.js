@@ -4,7 +4,6 @@
 // Cada card lleva lo mínimo: ícono de vidrio, nombre, cantidad y producto recortado.
 // El producto no se mueve. Los datos vienen de src/data/familias.js.
 import { ChintElement } from '../../base/chint-element.js';
-import { trackPointer } from '../../base/texture-pointer.js';
 import { getMenuFamilies } from '../../data/familias.js';
 import '../icon-glass/icon-glass.js';
 import css from './bento-categories.css?inline';
@@ -39,7 +38,6 @@ export class ChintBentoCategories extends ChintElement {
     this.shadowRoot.append(this._grid, this._status);
     this._data = null;
     this._load();
-    trackPointer(this.shadowRoot, '.card');
     this._reduce = matchMedia('(prefers-reduced-motion: reduce)');
     this._io = new IntersectionObserver((entries) => {
       for (const en of entries) if (en.isIntersecting) { en.target.setAttribute('data-in', ''); this._io.unobserve(en.target); }
@@ -83,7 +81,7 @@ export class ChintBentoCategories extends ChintElement {
     card.style.setProperty('--i', i);
     const bg = el('div', 'bg');
     const pat = el('div', 'pat');
-    pat.append(el('div', 'tex'), el('div', 'tex lit'), el('div', 'spot'));
+    pat.append(el('div', 'tex flow'));
     bg.append(pat);
     const stage = el('div', 'stage', { 'aria-hidden': 'true' });
     if (m.image) stage.append(el('img', 'prod', { src: m.image, alt: '', loading: 'lazy', decoding: 'async' }));
