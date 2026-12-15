@@ -84,7 +84,7 @@ export class ChintHomePage extends ChintElement {
 
     // ── Categorías: section/heading + bento de categorías (datos propios, src/data/familias.js). Sobre blanco: las cards
     // son un degradé gris sin borde.
-    const categories = el('section', {}, inner('stack', slot('categories-heading'), el('chint-bento-categories')));
+    const categories = el('section', {}, inner('stack', el('chint-bento-categories')));
 
     // ── Sobre CHINT: banner con imagen, velo y texto (eyebrow, h2, bajada, botón).
     const about = optional(el('section', { class: 'about' }, inner('',
@@ -123,7 +123,7 @@ export class ChintHomePage extends ChintElement {
         el('div', { class: 'newsletter-text' }, slot('newsletter-title'), slot('newsletter-text')),
         el('div', { class: 'newsletter-control' }, this._form, this._message))), 'newsletter-title');
 
-    this.shadowRoot.append(hero, this._featured, categories, about, articles, downloads, faq, newsletter);
+    this.shadowRoot.append(hero, categories, this._featured, about, articles, downloads, faq, newsletter);
   }
 
   update(name) {

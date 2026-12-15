@@ -11,7 +11,6 @@ Orden: hero → Destacados → Categorías → Sobre CHINT → Blog → Descarga
   <h1 slot="title">CHINT Argentina</h1>
   <img slot="slides" src="…" alt="…">
   <h2 slot="featured-heading">Destacados</h2>
-  <chint-section-heading slot="categories-heading" show-link href="/productos"><h2 slot="title">Categorías</h2></chint-section-heading>
   <img slot="about-image" src="…" alt="">
   <p slot="about-eyebrow">Sobre CHINT</p>
   <h2 slot="about-title">CHINT en Argentina, de la mano de Coresa Group</h2>
@@ -46,7 +45,6 @@ Orden: hero → Destacados → Categorías → Sobre CHINT → Blog → Descarga
 | `title` | `<h1>` | El hero no muestra título: el h1 queda oculto a la vista (como 07 Nosotros). |
 | `slides` | `<img alt="…">` (una por diapositiva) | Carrusel a sangre con carousel/arrow (Desktop y Tablet) y carousel/dot encima. Se desliza con el dedo; las flechas dan la vuelta. |
 | `featured-heading` | `<h2>` | Título de section/related-products (banda blanca). |
-| `categories-heading` | section/heading | Las cards (card/category) las arma el componente con `getMenuFamilies`. |
 | `about-image` · `about-eyebrow` · `about-title` · `about-body` · `about-action` | `<img>` · `<p>` · `<h2>` · `<p>` · `<chint-button size="lg">` | Banner con velo oscuro y texto en `color/text/inverse`. |
 | `articles-heading` · `articles` | section/heading · card/blog-article | 3 · 2 · 1 columnas. |
 | `downloads-heading` · `downloads` | section/heading · card/download | Banda `color/bg/subtle`, 3 · 2 · 1 columnas. |
