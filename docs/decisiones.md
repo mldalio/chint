@@ -677,4 +677,5 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - **Nomenclatura (`src/data/nomenclatura.js`):** un diccionario de tipos de segmento compartidos (polos, curva, corriente, poder de corte, sensibilidad, tipo de fuga, bobina, frecuencia…) y un patrón por línea con el orden de sus segmentos. Pasa de 6 a 20 líneas definidas (más 6 a revisar) (unos 517 de 1227 SKU con botón). El archivo pesa unos pocos KB y se mantiene por línea, no por producto.
 - Las líneas con error o duda en el PDF (NL210, NXMS, NXZ, NS2, NP8, NXJ) están cargadas con `review: true` y no muestran el botón hasta que el equipo las confirme. El PDF de la lista de precios sigue fuera del repo (trae precios).
+- **Cómo leer el código:** el panel suma el velo de overlays (`bg/inverse` a `opacity/scrim`) detrás, en Desktop y Mobile; un clic en el velo lo cierra.
 - **tag/feature:** conserva el fondo `color/bg/soft` y suma un borde interno de 1 px en `color/border/subtle` (muy sutil; el gris solo se perdía sobre el blanco de la card). No cambia el alto (24). **Pendiente (diseño):** reflejarlo en Figma si no está.

@@ -24,7 +24,10 @@ export class ChintCodeGuide extends ChintElement {
     this._onDown = (e) => {
       if (!this.isOpen) return;
       const path = e.composedPath();
-      if (!path.includes(this._panel) && !path.includes(this._anchor)) this.close();
+      const r = this._panel.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      // El clic en el velo (::backdrop) llega con el panel en el path: se decide por las coordenadas.
+      if (!(path.includes(this._panel) && inside) && !path.includes(this._anchor)) this.close();
     };
     this._onScroll = () => { if (this.isOpen && !this._mobile.matches) this.close(); };
     this._onResize = () => this.close();

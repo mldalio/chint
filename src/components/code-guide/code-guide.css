@@ -77,3 +77,8 @@
     background: var(--chint-color-border-strong);
   }
 }
+
+/* Velo detrás del panel (DESIGN.md · Overlays): color/bg/inverse a opacity/scrim. Aísla el panel del resto de la página. */
+.panel::backdrop {
+  background: color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent);
+}

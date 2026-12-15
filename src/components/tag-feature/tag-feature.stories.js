@@ -31,3 +31,11 @@ export const Constraints = {
       <chint-tag-feature>Corriente nominal 63 A · curva C</chint-tag-feature>
     </div>`).join(''),
 };
+
+/** Fondo `bg/soft` con borde interno `border/subtle`: se distingue sobre el blanco de la card y sobre las bandas grises. */
+export const Backgrounds = {
+  render: () => ['--chint-color-bg-page', '--chint-color-bg-subtle', '--chint-color-bg-soft'].map((v) => `
+    <div style="background:var(${v});padding:16px;display:flex;gap:8px;margin-bottom:8px">
+      <chint-tag-feature>3P</chint-tag-feature><chint-tag-feature>25 A</chint-tag-feature><chint-tag-feature>220 VCA</chint-tag-feature>
+    </div>`).join(''),
+};
