@@ -47,6 +47,6 @@ Reglas del proyecto que siguen valiendo: solo tokens `--chint-*` (los `#hex` de 
 
 ## Pendientes
 
-- Stories de los demás componentes (hoy: button, field-dropdown, search-bar y tag-feature).
+- Stories de los demás componentes (hoy: button, field-dropdown, search-bar, tag-feature y card-product).
 - Dónde se publica para que el equipo lo vea sin instalarlo.
 - Opcional: `typescript@^6` como devDependency (Storybook lo avisa).

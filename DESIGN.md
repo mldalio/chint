@@ -445,7 +445,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | --- | --- | --- |
 | `<chint-button>` | Type (primary · secondary · tertiary), Tone (default · on-dark), Size (sm · md · lg), íconos izquierdo y derecho, `show-counter` + slot `counter` (sm · md), `href`, `disabled` | `bg/brand` (primary), borde `gradient/brand-vertical` (secondary), `text/link` (tertiary). Alto 40 · 48 · 56; tertiary 24. Ver su README |
 | `<chint-button-icon>` | Type (primary · secondary · tertiary), Size (sm · md · lg), `icon`, `open`, `aria-controls`, `href`, `disabled` | `bg/brand-subtle` (primary), `bg/subtle` (secondary), sin fondo (tertiary). 32 · 48 · 56. `aria-label` obligatorio. Ver su README |
-| `<chint-tag-feature>` | Label (contenido) | `bg/soft`, `role/label`, `radius/full`. Alto 24. No interactiva |
+| `<chint-tag-feature>` | Label (contenido) | `bg/soft` con borde interno `border/subtle` (2026-12-15), `role/label`, `radius/full`. Alto 24. No interactiva |
 | `<chint-text-eyebrow>` | Label (contenido, en caja normal) | `role/label-strong` en `text/brand`, mayúsculas por estilo y tracking de 6 %. Rol paragraph |
 | `<chint-badge-certification>` | Label (contenido), slot `logo` | `bg/page`, borde `border/subtle`, `radius/sm`, `role/label-lg-strong`. Alto 42 |
 | `<chint-control-checkbox>` | `checked`, `disabled`, `name`, `value` | 20 × 20; `bg/brand` tildado. Form-associated (`src/base/form-control.js`) |
