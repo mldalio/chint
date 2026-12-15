@@ -58,9 +58,9 @@ Qué leer por el MCP de Figma: la página de componentes y la de pantallas final
 
 ## Stack
 
-Web Components nativos, vanilla JS, sin framework · Vite (solo para desarrollar y generar `dist/`) · Style Dictionary · Typesense · Lucide (íconos) · jsDelivr
+Web Components nativos, vanilla JS, sin framework · Vite (solo para desarrollar y generar `dist/`) · Storybook (solo desarrollo) · Style Dictionary · Typesense · Lucide (íconos) · jsDelivr
 
-No se usa React, Storybook ni componentes nativos de Webflow. Los componentes se prueban en `demo/index.html`.
+No se usa React ni componentes nativos de Webflow. **Storybook** (`@storybook/web-components-vite`, `npm run storybook`) es solo herramienta de desarrollo: documenta y prueba cada componente real en aislamiento, con los mismos archivos de `src/components/`; no tiene copias ni entra en `dist/`. `demo/index.html` sigue siendo la página de integración con todos los componentes y sus estados.
 
 ## Estructura del repo
 
