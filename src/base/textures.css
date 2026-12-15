@@ -43,15 +43,17 @@
 
 /* Movimiento propio del patrón (sin cursor): cada patrón recorre su propia geometría. Las capas .flow son más grandes que
    la card en un período, así el desplazamiento de un período se repite sin saltos. */
-.flow { inset: calc(var(--dy, 0px) * -1) calc(var(--dx, 0px) * -1); animation: chint-flow var(--dur, 12s) linear infinite; will-change: transform; }
+.flow { inset: calc(var(--dy, 0px) * -1) calc(var(--dx, 0px) * -1); animation: chint-flow var(--dur, 12s) linear infinite paused; }
+[data-tex]:hover .flow, [data-tex]:focus-within .flow { animation-play-state: running; will-change: transform; }
 @keyframes chint-flow { to { transform: translate(var(--dx, 0px), var(--dy, 0px)); } }
-[data-tex="hex"] .flow { --dx: var(--chint-space-40); --dur: 16s; }
+[data-tex="hex"] .flow { --dx: var(--chint-space-40); --dur: 8s; }
 [data-tex="grid"] .flow { --dx: var(--chint-space-24); --dy: var(--chint-space-24); --dur: 8s; }
-[data-tex="circuit"] .flow { --dx: var(--chint-space-160); --dur: 30s; }
+[data-tex="circuit"] .flow { --dx: var(--chint-space-160); --dur: 14s; }
 [data-tex="rail"] .flow { --dx: var(--chint-space-64); --dur: 7s; }
 [data-tex="lines"] .flow { --dx: var(--chint-space-8); --dy: var(--chint-space-8); --dur: 1.6s; }
+/* Solo se mueve con hover o foco; al salir se detiene donde está. */
 /* Espiral: gira sobre su centro (78 % · 80 % de la card), como si las vueltas fluyeran hacia afuera. */
 [data-tex="rings"] .flow { inset: auto; inline-size: 220%; aspect-ratio: 1; inset-inline-start: 78%; inset-block-start: 80%; translate: -50% -50%;
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: chint-spin 40s linear infinite; }
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: chint-spin 16s linear infinite paused; }
 @keyframes chint-spin { to { rotate: -360deg; } }
 @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
