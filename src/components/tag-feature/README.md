@@ -18,7 +18,7 @@ Figma: [tag/feature · 414:913](https://www.figma.com/design/nXF3np2alZS19qd64wv
 
 ## Tokens
 
-- Fondo `color/bg/subtle`, texto `role/label` en `color/text/primary`.
+- Fondo `color/bg/soft`, texto `role/label` en `color/text/primary`.
 - Padding `space/padding/xs` + `space/padding/sm-md`, radio `radius/full`. Alto 24.
 - Texto que no entra: se corta con «…».
 
