@@ -124,20 +124,27 @@
 .field { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
 .label { color: var(--chint-color-text-secondary); }
 
-/* Control de 58: padding space/padding/md, borde color/border/control, radius/lg, elevation/card. */
+/* Control de 58: padding space/padding/md, radius/lg. Relleno gris plano, sin borde visible ni sombra (decisión 2026-12-15);
+   hover y foco con mouse pasan a blanco con el anillo suave de search/bar. TODO (tokens): el gris es la mezcla 50 % de
+   bg/soft y bg/subtle (#f6f6f6), sin token; igual que en search/bar. */
+:host {
+  --_fill: color-mix(in srgb, var(--chint-color-bg-soft) 50%, var(--chint-color-bg-subtle));
+  --_ring-hover: inset 0 0 0 var(--chint-border-strong) var(--chint-color-border-brand-soft);
+  --_ring-focus: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand), inset 0 0 0 var(--chint-border-strong) var(--chint-color-border-brand-soft);
+}
 .control {
   box-sizing: border-box;
   inline-size: 100%;
   margin: 0;
   padding: var(--chint-space-padding-md);
-  border: var(--chint-border-default) solid var(--chint-color-border-control);
+  border: var(--chint-border-default) solid transparent;
   border-radius: var(--chint-radius-lg);
-  background: var(--chint-color-bg-page);
-  box-shadow: var(--chint-elevation-card);
+  background: var(--_fill);
+  box-shadow: none;
   color: var(--chint-color-text-primary);
   font-family: var(--chint-font-family-sans);
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
 }
 .control::placeholder { color: var(--chint-color-text-tertiary); opacity: 1; }
 /* Textarea: alto mínimo de 128 en Figma (sin token) = 4 líneas de role/body + padding; crece con el texto. */
@@ -147,20 +154,37 @@ textarea.control {
   field-sizing: content;
 }
 @media (hover: hover) and (pointer: fine) {
-  .control:hover:not(:focus) { border-color: var(--chint-color-border-strong); }
+  .control:hover:not(:focus) { background: var(--chint-color-bg-page); box-shadow: var(--_ring-hover); }
+  .control[aria-invalid="true"]:hover:not(:focus) { box-shadow: none; }
 }
-/* Focus (Figma): borde color/border/focus de 2 px por dentro, sin cambiar el tamaño; con teclado, además, el anillo. */
+/* Focus: fondo blanco, línea de marca de 1 px por fuera y anillo suave por dentro, sin cambiar el tamaño; con teclado,
+   además, el anillo separado. */
 .control:focus {
   outline: none;
-  border-color: var(--chint-color-border-focus);
-  box-shadow: inset 0 0 0 calc(var(--chint-border-strong) - var(--chint-border-default)) var(--chint-color-border-focus), var(--chint-elevation-card);
+  background: var(--chint-color-bg-page);
+  box-shadow: var(--_ring-focus);
 }
+.control[aria-invalid="true"]:focus { box-shadow: none; }
 .control:focus-visible {
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
 }
 .control[aria-invalid="true"],
 .dropdown[aria-invalid="true"]::part(control) { border-color: var(--chint-color-border-error); }
+
+/* field/dropdown dentro del formulario: mismo relleno gris plano que los campos de texto (el set de Figma es de línea con
+   border/control y sombra; se pisa solo acá, por la part control). Abierto o con foco: blanco con el anillo de foco. */
+.dropdown::part(control) {
+  background: var(--_fill);
+  border-color: transparent;
+  box-shadow: none;
+  transition: background 120ms ease, box-shadow 120ms ease;
+}
+.dropdown[open]::part(control),
+.dropdown::part(control):focus { background: var(--chint-color-bg-page); box-shadow: var(--_ring-focus); }
+@media (hover: hover) and (pointer: fine) {
+  .dropdown:not([open])::part(control):hover:not(:focus) { background: var(--chint-color-bg-page); box-shadow: var(--_ring-hover); }
+}
 
 /* Error del campo: icon/alert sm + role/body-sm en color/text/error, gap space/gap/xs. */
 .error {

@@ -9,9 +9,7 @@
   background: var(--chint-color-bg-page);
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
   border-radius: var(--chint-radius-xl);
-  /* elevation/card: su descripción la pide en toda card con borde border/subtle.
-     TODO (diseño): el set card/product de Figma todavía no tiene el estilo de efecto aplicado. */
-  box-shadow: var(--chint-elevation-card);
+  /* Estilo de línea: solo borde border/subtle, sin sombra (decisión 2026-12-15). */
   overflow: hidden;
   min-inline-size: 0;
   box-sizing: border-box;
