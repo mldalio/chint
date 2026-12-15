@@ -8,6 +8,9 @@ fonts/
 # Build: dist/ se commitea solo en un release (git add -f dist)
 dist/
 
+# Storybook compilado (solo para revisar localmente)
+storybook-static/
+
 # Configuración local del editor
 .vscode/
 .taste-skill/

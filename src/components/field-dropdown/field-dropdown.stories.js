@@ -1,0 +1,99 @@
+// Stories de <chint-field-dropdown>. Plantilla: docs/storybook.md.
+import { expect, waitFor } from 'storybook/test';
+import { attrs, grid, box, focusInside, press } from '../../../.storybook/helpers.js';
+import './field-dropdown.js';
+import readme from './README.md?raw';
+
+const OPTIONS = [['todos', 'Todos los contenidos'], ['fichas', 'Fichas técnicas'], ['manuales', 'Manuales'], ['cad', 'CAD']];
+const option = ([value, text], extra = '') => `<chint-dropdown-option slot="options" value="${value}" ${extra}>${text}</chint-dropdown-option>`;
+
+const dropdown = ({ label, options = OPTIONS.map((o) => option(o)).join(''), ...props }) =>
+  `<chint-field-dropdown ${attrs(props)}><span slot="label">${label}</span>${options}</chint-field-dropdown>`;
+
+// El menú abierto flota debajo del control: se reserva el alto para que se vea completo.
+const room = (html, height = 300) => `<div style="min-height:${height}px;min-width:320px">${html}</div>`;
+
+export default {
+  title: '4 · Controles y formularios/field-dropdown',
+  tags: ['autodocs'],
+  parameters: { docs: { description: { component: readme } } },
+  args: { label: 'Tipo de contenido', 'show-label': true, 'label-inside': false, size: 'md', open: false, name: 'tipo' },
+  argTypes: {
+    label: { control: 'text', description: 'Slot label (siempre es el nombre accesible)' },
+    'show-label': { control: 'boolean', description: 'Etiqueta arriba. En Figma viene activado; en código arranca apagado' },
+    'label-inside': { control: 'boolean', description: '«Etiqueta: Valor» dentro del control. Usar uno u otro' },
+    size: { control: 'inline-radio', options: ['md', 'sm'], description: 'md 58 (formularios) · sm 48 (barra de resultados)' },
+    open: { control: 'boolean' },
+    name: { control: 'text', description: 'Nombre del campo en un <form>' },
+  },
+  render: (args) => room(dropdown(args)),
+};
+
+/** Una instancia con todos los controles: acá se explora sin dejar rastro. */
+export const Playground = {};
+
+/** Size × etiqueta arriba o dentro, como en el set de Figma. */
+export const Variants = {
+  render: () => room(grid([
+    ['md · etiqueta arriba', dropdown({ label: 'Tipo de contenido', 'show-label': true })],
+    ['md · etiqueta dentro', dropdown({ label: 'Ordenar', 'label-inside': true })],
+    ['sm · etiqueta dentro', dropdown({ label: 'Ordenar', 'label-inside': true, size: 'sm' })],
+    ['sm · etiqueta arriba', dropdown({ label: 'Tipo de contenido', 'show-label': true, size: 'sm' })],
+  ], { min: 300, cellHeight: 120 }), 0),
+};
+
+/** Cerrado, abierto, con opciones no disponibles y deshabilitadas. */
+export const States = {
+  render: () => room(grid([
+    ['cerrado', dropdown({ label: 'Tipo', 'show-label': true })],
+    ['abierto', dropdown({ label: 'Tipo', 'show-label': true, open: true })],
+    ['con valor elegido', dropdown({ label: 'Tipo', 'show-label': true, options: OPTIONS.map((o, i) => option(o, i === 1 ? 'selected' : '')).join('') })],
+    ['opción no disponible', dropdown({ label: 'Tipo', 'show-label': true, open: true, options: OPTIONS.map((o) => option(o, o[0] === 'cad' ? 'unavailable' : '')).join('') })],
+    ['opción deshabilitada', dropdown({ label: 'Tipo', 'show-label': true, open: true, options: OPTIONS.map((o) => option(o, o[0] === 'manuales' ? 'disabled' : '')).join('') })],
+  ], { min: 300, gap: 24, cellHeight: 340 }), 0),
+};
+
+/** Etiqueta y opciones largas, y listas muy cortas o muy largas (el menú muestra hasta 6 y scrollea). */
+export const Content = {
+  render: () => {
+    const many = Array.from({ length: 14 }, (_, i) => option([`op${i}`, `Opción número ${i + 1}`])).join('');
+    return room(grid([
+      ['etiqueta larga', dropdown({ label: 'Tipo de documento técnico que querés consultar', 'show-label': true })],
+      ['opción larga', dropdown({ label: 'Tipo', 'show-label': true, open: true, options: option(['a', 'Certificado de conformidad con la norma IEC 60947-2 para interruptores automáticos']) + option(['b', 'Corto']) })],
+      ['una sola opción', dropdown({ label: 'Tipo', 'show-label': true, options: option(['a', 'Única opción']) })],
+      ['14 opciones (scroll)', dropdown({ label: 'Tipo', 'show-label': true, open: true, options: many })],
+    ], { min: 300, gap: 24, cellHeight: 430 }), 0);
+  },
+};
+
+/** El ancho del contenedor no es el de la pantalla: el valor largo se corta con «…». */
+export const Constraints = {
+  render: () => room([160, 240, 360].map((w) => box(w, dropdown({ label: 'Tipo', 'show-label': true,
+    options: option(['a', 'Certificado de conformidad con la norma IEC 60947-2'], 'selected') + option(['b', 'Corto']) }))).join(''), 420),
+};
+
+/**
+ * Secuencia automática: flecha abajo abre el menú, flecha y Enter eligen, el valor llega al <form>; Esc cierra.
+ * (Enter sobre el botón del control abre por comportamiento nativo del navegador: no se simula acá.)
+ */
+export const Interaction = {
+  render: () => `<form style="min-height:300px;min-width:320px">${dropdown({ label: 'Tipo', 'show-label': true, name: 'tipo' })}</form>`,
+  play: async ({ canvasElement }) => {
+    const field = canvasElement.querySelector('chint-field-dropdown');
+    const control = field.shadowRoot.querySelector('button');
+    const expanded = (v) => waitFor(() => expect(control.getAttribute('aria-expanded')).toBe(v));
+    focusInside(field);
+    await expect(field.shadowRoot.activeElement).toBe(control);
+    press('ArrowDown');
+    await expanded('true');
+    press('ArrowDown');
+    press('Enter');
+    await expanded('false');
+    await expect(new FormData(canvasElement.querySelector('form')).get('tipo')).toBe('fichas');
+    press('ArrowDown');
+    await expanded('true');
+    press('Escape');
+    await expanded('false');
+    await expect(field.shadowRoot.activeElement).toBe(control);
+  },
+};
