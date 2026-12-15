@@ -1,0 +1,5 @@
+/* <chint-icon-glass> · exploración. El tamaño sale de size/thumbnail-*; el color, de los tokens dentro del SVG. */
+:host { display: inline-block; inline-size: var(--chint-size-thumbnail); block-size: var(--chint-size-thumbnail); flex: none; }
+:host([size="sm"]) { inline-size: var(--chint-size-thumbnail-sm); block-size: var(--chint-size-thumbnail-sm); }
+:host([size="lg"]) { inline-size: var(--chint-size-thumbnail-lg); block-size: var(--chint-size-thumbnail-lg); }
+svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }

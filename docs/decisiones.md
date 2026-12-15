@@ -679,3 +679,6 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Las líneas con error o duda en el PDF (NL210, NXMS, NXZ, NS2, NP8, NXJ) están cargadas con `review: true` y no muestran el botón hasta que el equipo las confirme. El PDF de la lista de precios sigue fuera del repo (trae precios).
 - **Cómo leer el código:** el panel suma el velo de overlays (`bg/inverse` a `opacity/scrim`) detrás, en Desktop y Mobile; un clic en el velo lo cierra.
 - **tag/feature:** conserva el fondo `color/bg/soft` y suma un borde interno de 1 px en `color/border/subtle` (muy sutil; el gris solo se perdía sobre el blanco de la card). No cambia el alto (24). **Pendiente (diseño):** reflejarlo en Figma si no está.
+
+## 2026-12-15 · Categorías de la home en bento
+- 01 Home reemplaza la grilla de card/category por `<chint-bento-categories>` (6 cards, degradé gris sin borde, patrón sutil por producto, imagen estática). Sin card «Todas las categorías». Sin nodo en Figma por ahora. `card-category` no se tocó.

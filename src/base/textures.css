@@ -1,0 +1,41 @@
+/* Texturas de la Home futurista (exploración). Compartidas por <chint-bento-categories> y <chint-texture-bg>.
+   Uso: un contenedor con data-tex="hex|grid|circuit|grain|lines" y dentro .tex (textura base, sutil), .tex.lit (misma
+   textura, más intensa, revelada solo alrededor del cursor: --mx / --my) y .spot (luz suave que sigue al cursor).
+   El color sale de --tex-color; la luz, de --glow. Solo tokens semánticos. */
+:host {
+  --m-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/svg%3E");
+  --m-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect width='2' height='2' fill='%23000'/%3E%3Crect x='12' y='12' width='1' height='1' fill='%23000'/%3E%3Cpath d='M0 .5H24M.5 0V24' stroke='%23000' stroke-opacity='.35'/%3E%3C/svg%3E");
+  --m-circuit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M0 30h40l14 14h50M160 80h-36l-14 14H50l-14 14v52M80 0v30l14 14M30 160v-40l14-14'/%3E%3Ccircle cx='40' cy='30' r='3' fill='%23000'/%3E%3Ccircle cx='104' cy='44' r='3'/%3E%3Ccircle cx='50' cy='94' r='3' fill='%23000'/%3E%3Ccircle cx='124' cy='80' r='3'/%3E%3C/svg%3E");
+  --m-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --m-rail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='36'%3E%3Cpath d='M0 3.5H64M0 32.5H64' stroke='%23000' stroke-width='1'/%3E%3Crect x='6' y='14' width='22' height='8' rx='4' fill='none' stroke='%23000' stroke-width='1'/%3E%3Crect x='38' y='14' width='22' height='8' rx='4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+  --m-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M0 8L8 0' stroke='%23000' stroke-width='.8'/%3E%3C/svg%3E");
+}
+[data-tex="hex"] { --tex-mask: var(--m-hex); --tex-size: var(--chint-space-40) auto; }
+[data-tex="grid"] { --tex-mask: var(--m-grid); --tex-size: var(--chint-space-24); }
+[data-tex="circuit"] { --tex-mask: var(--m-circuit); --tex-size: var(--chint-space-160); }
+[data-tex="grain"] { --tex-mask: var(--m-grain); --tex-size: var(--chint-space-128); --tex-opacity: .26; }
+[data-tex="rail"] { --tex-mask: var(--m-rail); --tex-size: var(--chint-space-64) auto; }
+[data-tex="rings"] { --tex-mask: repeating-radial-gradient(circle at 78% 80%, #000 0 1px, transparent 1px var(--chint-space-20)); --tex-size: auto; }
+[data-tex="lines"] { --tex-mask: var(--m-lines); --tex-size: var(--chint-space-8); }
+
+.tex, .spot { position: absolute; inset: 0; pointer-events: none; }
+.tex {
+  background: var(--tex-color, currentColor); opacity: var(--tex-opacity, .14);
+  -webkit-mask-image: var(--tex-mask); mask-image: var(--tex-mask);
+  -webkit-mask-size: var(--tex-size); mask-size: var(--tex-size);
+  -webkit-mask-repeat: repeat; mask-repeat: repeat;
+}
+.tex.lit {
+  opacity: 0; transition: opacity .35s ease;
+  -webkit-mask-image: radial-gradient(circle var(--chint-space-160) at var(--mx, 50%) var(--my, 50%), #000, transparent), var(--tex-mask);
+  mask-image: radial-gradient(circle var(--chint-space-160) at var(--mx, 50%) var(--my, 50%), #000, transparent), var(--tex-mask);
+  -webkit-mask-size: auto, var(--tex-size); mask-size: auto, var(--tex-size);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.spot {
+  opacity: 0; transition: opacity .4s ease;
+  background: radial-gradient(circle calc(var(--chint-space-160) * 1.6) at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glow, var(--chint-color-bg-accent)) 24%, transparent), transparent);
+}
+[data-tex]:hover .tex.lit, [data-tex]:focus-within .tex.lit { opacity: .95; }
+[data-tex]:hover .spot, [data-tex]:focus-within .spot { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .tex.lit, .spot { transition: none; } }

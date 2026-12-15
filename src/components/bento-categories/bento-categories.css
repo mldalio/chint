@@ -1,0 +1,62 @@
+/* <chint-bento-categories> · categorías de 01 Home en bento. Solo tokens semánticos. Responsive por container query.
+   Cards con degradé gris y sin borde; patrón apenas visible detrás del producto, que no se mueve. Sin rojo. */
+:host { display: block; container: bento / inline-size; min-inline-size: 0; }
+.status { margin: 0; color: var(--chint-color-text-tertiary); }
+.status:empty { display: none; }
+
+/* 4 columnas: card grande (2 × 2), una ancha, dos chicas y dos anchas abajo. */
+.bento { --row: calc(var(--chint-size-thumbnail-lg) * 3); display: grid; gap: var(--chint-space-gap-md-lg);
+  grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "a a b b" "a a c d" "e e f f";
+  grid-template-rows: var(--row) var(--row) calc(var(--chint-size-thumbnail-lg) * 2.5); }
+@container bento (max-width: 899px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "b c" "d e" "f f"; grid-template-rows: none; grid-auto-rows: auto; }
+  .bento > .card { min-block-size: calc(var(--chint-size-thumbnail-lg) * 3); --h: calc(var(--chint-size-thumbnail-lg) * 3); }
+  .bento > .card[data-big] { min-block-size: calc(var(--chint-size-thumbnail-lg) * 4.25); --h: calc(var(--chint-size-thumbnail-lg) * 4.25); }
+}
+@container bento (max-width: 559px) { .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "b" "c" "d" "e" "f"; } }
+
+.card { --tex-color: var(--chint-color-bg-brand); --tex-opacity: .17; --h: var(--row);
+  position: relative; isolation: isolate; container-type: inline-size; border-radius: var(--chint-radius-xl); min-inline-size: 0; color: var(--chint-color-text-primary); }
+.card[data-big] { --h: calc(var(--row) * 2 + var(--chint-space-gap-md-lg)); }
+/* Fondo: solo degradé gris con una luz suave arriba a la izquierda. Sin borde. */
+.bg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden;
+  background: radial-gradient(ellipse 90% 55% at 15% 0%, var(--chint-color-bg-page), transparent 70%), linear-gradient(180deg, var(--chint-color-bg-soft), var(--chint-color-bg-muted)); }
+
+/* Patrón: muy sutil, detrás del producto; se desvanece hacia los bordes y se ilumina un poco con el cursor. */
+.pat { position: absolute; inset: 0; -webkit-mask-image: radial-gradient(ellipse 85% 90% at 78% 80%, #000, transparent 75%); mask-image: radial-gradient(ellipse 85% 90% at 78% 80%, #000, transparent 75%); }
+.card[data-treat="center"] .pat { -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 85%, #000, transparent 72%); mask-image: radial-gradient(ellipse 70% 65% at 50% 85%, #000, transparent 72%); }
+.card[data-tex]:hover .tex.lit, .card[data-tex]:focus-within .tex.lit { opacity: .45; }
+
+/* Producto: grande, recortado contra el borde inferior. Quieto. */
+.stage { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.prod { position: absolute; aspect-ratio: 1; max-inline-size: none; object-fit: contain;
+  filter: drop-shadow(0 var(--chint-space-gap-md) var(--chint-space-gap-lg) color-mix(in srgb, var(--chint-color-bg-inverse) 22%, transparent)); }
+.card[data-treat="crop"] .prod { inline-size: 60%; inset-inline-end: -12%; inset-block-end: -20%; }
+.card[data-treat="center"] .prod { inline-size: min(78%, calc(var(--h) * .8)); inset-inline: 0; margin-inline: auto; inset-block-end: -14%; }
+
+/* Texto: arriba a la izquierda, lo mínimo. */
+.body { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-xs);
+  padding: var(--chint-space-padding-lg); pointer-events: none; }
+.glass { margin-block-end: var(--chint-space-gap-sm); }
+.title { margin: 0; }
+.meta { margin: 0; color: var(--chint-color-text-secondary); }
+.cover { color: inherit; text-decoration: none; pointer-events: auto; }
+.cover::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.cover:focus-visible { outline: none; }
+.cover:focus-visible::after { outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: 2px; }
+
+/* Subfamilias: solo con hover o foco. */
+.reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.reveal-inner { overflow: hidden; min-block-size: 0; }
+.card:hover .reveal, .card:focus-within .reveal { grid-template-rows: 1fr; }
+.chips { list-style: none; margin: 0; padding: var(--chint-space-gap-xs) 0 0; display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-xs); opacity: 0; transition: opacity .25s ease; }
+.card:hover .chips, .card:focus-within .chips { opacity: 1; }
+.chip { pointer-events: auto; display: inline-block; padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm); border-radius: var(--chint-radius-full);
+  color: var(--chint-color-text-primary); background: var(--chint-color-bg-page); text-decoration: none; }
+.chip:focus-visible { outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: 2px; }
+@media (hover: none) { .reveal { display: none; } }
+
+/* Entrada al hacer scroll: solo un fundido. */
+.bento[data-motion] .card { opacity: 0; transition: opacity .6s ease calc(var(--i, 0) * 70ms); }
+.bento[data-motion] .card[data-in] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .reveal, .chips { transition: none; } }

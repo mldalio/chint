@@ -18,7 +18,6 @@
 
 /* Columnas: 4 · 2 · 1 (categorías) y 3 · 2 · 1 (blog y descargas). Figma: gap 24 (space/gap/lg). */
 .grid { display: grid; gap: var(--chint-space-gap-lg); }
-.categories { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .articles,
 .downloads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid:empty { display: none; }
@@ -238,7 +237,6 @@ chint-button { flex: none; }
 
 /* ---------- Tablet (< 1024) ---------- */
 @media (max-width: 1023px) {
-  .categories,
   .articles,
   .downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-xl); }
