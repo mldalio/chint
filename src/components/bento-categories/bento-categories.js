@@ -1,7 +1,7 @@
 // <chint-bento-categories> · Categorías de 01 Home en formato bento (rama feat/chint-home-bento-categorias).
 // Sin nodo en Figma todavía: sale de la exploración de la Home futurista (decisiones 2026-12-15). Ver README.md.
 // Seis cards: 4 destacadas fijas y 2 más con las categorías de más productos, o las del atributo `featured`.
-// Cada card lleva lo mínimo: ícono de vidrio, nombre, cantidad y producto recortado; las subfamilias aparecen en el hover.
+// Cada card lleva lo mínimo: ícono de vidrio, nombre, cantidad y producto recortado.
 // El producto no se mueve. Los datos vienen de src/data/familias.js.
 import { ChintElement } from '../../base/chint-element.js';
 import { trackPointer } from '../../base/texture-pointer.js';
@@ -96,19 +96,7 @@ export class ChintBentoCategories extends ChintElement {
     title.append(a);
     const count = el('p', 'meta role-body-sm');
     count.textContent = T.products(m.count);
-    const inner = el('div', 'reveal-inner');
-    const chips = el('ul', 'chips', { 'aria-label': m.name });
-    for (const f of m.families.slice(0, 3)) {
-      const li = el('li');
-      const l = el('a', 'chip role-label', { href: f.href });
-      l.textContent = f.name;
-      li.append(l);
-      chips.append(li);
-    }
-    inner.append(chips);
-    const reveal = el('div', 'reveal');
-    reveal.append(inner);
-    body.append(el('chint-icon-glass', 'glass', { icon: ICON[m.slug] || 'grid', size: big ? 'md' : 'sm' }), title, count, reveal);
+    body.append(el('chint-icon-glass', 'glass', { icon: ICON[m.slug] || 'grid', size: big ? 'md' : 'sm' }), title, count);
     card.append(bg, stage, body);
     return card;
   }

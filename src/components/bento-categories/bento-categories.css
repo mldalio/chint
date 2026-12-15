@@ -48,18 +48,7 @@
 .cover:focus-visible { outline: none; }
 .cover:focus-visible::after { outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: 2px; }
 
-/* Subfamilias: solo con hover o foco. */
-.reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
-.reveal-inner { overflow: hidden; min-block-size: 0; }
-.card:hover .reveal, .card:focus-within .reveal { grid-template-rows: 1fr; }
-.chips { list-style: none; margin: 0; padding: var(--chint-space-gap-xs) 0 0; display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-xs); opacity: 0; transition: opacity .25s ease; }
-.card:hover .chips, .card:focus-within .chips { opacity: 1; }
-.chip { pointer-events: auto; display: inline-block; padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm); border-radius: var(--chint-radius-full);
-  color: var(--chint-color-text-primary); background: var(--chint-color-bg-page); text-decoration: none; }
-.chip:focus-visible { outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: 2px; }
-@media (hover: none) { .reveal { display: none; } }
-
 /* Entrada al hacer scroll: solo un fundido. */
 .bento[data-motion] .card { opacity: 0; transition: opacity .6s ease calc(var(--i, 0) * 70ms); }
 .bento[data-motion] .card[data-in] { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .reveal, .chips { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bento[data-motion] .card { transition: none; } }
