@@ -651,3 +651,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - El árbol (categoría, familia, cantidad y la foto del primer producto con `url_imagen`) se genera con `node scripts/familias.mjs` y queda en `src/data/menu-familias.json`, dentro de `chint.js`. `getMenuFamilies()` lo resuelve al instante. Nombres, orden y fotos de categoría siguen aplicándose al leer (`nombres-familias.json`, `imagenes-categorias.json`).
 - Hay que volver a correr el script después de sincronizar Typesense. Hasta entonces las cantidades y las fotos del menú pueden estar desactualizadas. El listado y la ficha siguen en vivo.
 - Modo `fixture`: el árbol se arma del catálogo local, sin ese JSON.
+
+## 2026-12-14 · Productos: «Ordenar por» muestra solo el valor
+
+- En 04 Productos el desplegable «Ordenar por» muestra solo el valor elegido (Recomendados · Código A–Z · Código Z–A), sin repetir el rótulo adentro. «Ordenar por» queda como nombre accesible (`aria-label` «Ordenar por: Recomendados»).
+- Solo en `<chint-products-page>`: la barra de 03 Buscador y resultados y las demos de `results/toolbar` siguen con `label-inside`. **Pendiente (diseño):** reflejarlo en Figma.

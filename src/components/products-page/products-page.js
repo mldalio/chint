@@ -286,7 +286,7 @@ export class ChintProductsPage extends ChintElement {
     // Barra de resultados: results/toolbar (cantidad; buscador, Ordenar por, vista; chips debajo). En Tablet y Mobile,
     // Filtros · Ordenar por · vista en una fila; Filtros abre el bottom sheet con la navegación y los filtros.
     this._countText = el('span', { slot: 'count' });
-    this._sortField = el('chint-field-dropdown', { slot: 'sort', name: 'orden', 'label-inside': true }, el('span', { slot: 'label' }, T.sort));
+    this._sortField = el('chint-field-dropdown', { slot: 'sort', name: 'orden' }, el('span', { slot: 'label' }, T.sort));
     this._sortField.addEventListener('change', () => {
       this._sort = this._sortField.value;
       this._from = this._to = 1;
