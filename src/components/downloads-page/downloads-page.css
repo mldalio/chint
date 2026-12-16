@@ -172,36 +172,74 @@
   gap: var(--chint-space-gap-md);
 }
 .family-grid:empty { display: none; }
-/* Foto del producto con dos formas planas, como los íconos glass: una azul de marca (bg/brand) atrás y un vidrio
-   esmerilado (bg/page translúcido con desenfoque) delante, que tapa una parte de la foto y de la forma azul.
-   PROVISORIO: sin nodo en Figma. TODO (diseño): formas, tamaños y desplazamiento. */
-.family-art { position: relative; display: block; isolation: isolate; }
-.family-art::before,
-.family-art::after {
-  content: "";
-  position: absolute;
-  border-radius: var(--chint-radius-md);
+/* Carrusel de familias: section/related-products sin su banda gris ni su encabezado (el título es el de la página). */
+.family-carousel { background: transparent; padding: 0; }
+.family-carousel::part(heading) { display: none; }
+.family-carousel:empty { display: none; }
+
+/* Card de familia: fondo gris, foto del producto y forma suave detrás. Toda la card es un link.
+   PROVISORIO: sin nodo en Figma. TODO (diseño): card, forma y tamaños. */
+.fam-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-md);
+  block-size: 100%;
+  padding: var(--chint-space-padding-md-lg);
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-subtle);
+  color: var(--chint-color-text-primary);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.family-art::before {
-  inset-inline-end: 0;
+.fam-card:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+.fam-media {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+}
+/* Forma suave (bg/page) detrás y un vidrio muy claro (bg/brand-subtle) que se solapa con ella. */
+.fam-media::before,
+.fam-media::after { content: ""; position: absolute; z-index: -1; }
+.fam-media::before {
+  inset-inline-end: 4%;
   inset-block-end: 0;
-  inline-size: 60%;
-  block-size: 60%;
-  background: var(--chint-color-bg-brand);
-  z-index: -1;
+  inline-size: 56%;
+  block-size: 80%;
+  border-radius: var(--chint-radius-lg);
+  background: var(--chint-color-bg-page);
 }
-.family-art::after {
-  inset-inline-end: 6%;
-  inset-block-end: 6%;
-  inline-size: 38%;
-  block-size: 38%;
-  background: color-mix(in srgb, var(--chint-color-bg-page) 42%, transparent);
-  border: var(--chint-border-default) solid color-mix(in srgb, var(--chint-color-bg-page) 70%, transparent);
+.fam-media::after {
+  inset-inline-end: 30%;
+  inset-block-end: 10%;
+  inline-size: 34%;
+  block-size: 44%;
+  border-radius: var(--chint-radius-md);
+  background: color-mix(in srgb, var(--chint-color-bg-brand-subtle) 80%, transparent);
+  border: var(--chint-border-default) solid color-mix(in srgb, var(--chint-color-bg-page) 80%, transparent);
   -webkit-backdrop-filter: blur(var(--chint-space-gap-xs));
   backdrop-filter: blur(var(--chint-space-gap-xs));
-  z-index: 1;
 }
-.family-art img { position: relative; display: block; inline-size: 100%; block-size: 100%; object-fit: contain; padding: 4% 22% 22% 4%; box-sizing: border-box; }
+.fam-media img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  object-position: left center;
+  padding-inline-end: 22%;
+  box-sizing: border-box;
+}
+.fam-placeholder { inline-size: var(--chint-icon-lg); block-size: var(--chint-icon-lg); color: var(--chint-color-icon-brand); opacity: var(--chint-opacity-placeholder); }
+.fam-text { display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); min-inline-size: 0; overflow-wrap: anywhere; }
+.fam-count { color: var(--chint-color-text-secondary); }
+@media (hover: hover) and (pointer: fine) {
+  .fam-card:hover .fam-name { color: var(--chint-color-text-brand); }
+}
 
 /* ── Resultados (como 04 Productos) ─────────────── */
 /* Columna de filtros size/menu-column (Figma 280) + listado, gap space/gap/2xl (Figma 48). */

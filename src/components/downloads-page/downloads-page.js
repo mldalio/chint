@@ -10,12 +10,14 @@
 // cta/contact (slot cta) va en los tres. navbar y footer no son parte de este componente: van en la página.
 import { ChintElement } from '../../base/chint-element.js';
 import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
+import { icon, iconStyles } from '../../base/icons.js';
 import { getDownloadFamilies, searchDownloads, DOWNLOAD_SORTS } from '../../data/descargas.js';
 import { getProductDownloads } from '../../data/productos.js';
 import '../button/button.js';
 import '../search-bar/search-bar.js';
 import '../card-family/card-family.js';
 import '../icon-glass/icon-glass.js';
+import '../section-related-products/section-related-products.js';
 import '../results-toolbar/results-toolbar.js';
 import '../field-dropdown/field-dropdown.js';
 import '../dropdown-option/dropdown-option.js';
@@ -106,7 +108,7 @@ const img = (attrs) => {
 };
 
 export class ChintDownloadsPage extends ChintElement {
-  static styles = `${pageCss}\n${css}`;
+  static styles = `${pageCss}\n${iconStyles}\n${css}`;
   static observedAttributes = ['href-template', 'contact-href', 'results-href'];
 
   render() {
@@ -169,7 +171,9 @@ export class ChintDownloadsPage extends ChintElement {
       }))));
 
     // ── Explorá por familia (estado inicial) / O explorá por familia (sin resultados).
-    this._familyGrid = el('div', { class: 'family-grid' });
+    // Carrusel de familias (section/related-products sin su encabezado, que es el de la página). PROVISORIO: cards
+    // propias sin nodo en Figma (fondo gris y forma suave detrás de la foto). TODO (diseño).
+    this._familyGrid = el('chint-section-related-products', { class: 'family-carousel' });
     this._families = el('section', { class: 'families', hidden: true }, inner('',
       el('div', { class: 'heading heading-default' }, slot('families-heading')),
       el('div', { class: 'heading heading-empty' }, slot('families-empty-heading')),
@@ -323,15 +327,16 @@ export class ChintDownloadsPage extends ChintElement {
       this._familyGrid.replaceChildren(...families.map((f) => {
         const img = el('img', { slot: 'image', src: `${FAMILY_IMAGE_BASE}/${f.slug}.webp`, alt: '', width: 288, height: 288, loading: 'lazy' });
         img.addEventListener('error', () => img.remove(), { once: true });
-        // Foto de un producto de la familia sobre dos formas planas (azul de marca y vidrio esmerilado), como los
-        // íconos glass de «tipo de documento». Imagen a size/thumbnail-lg (80). Sin foto, placeholder/image.
+        // Card vertical en fondo gris: foto de un producto de la familia sobre una forma suave. Sin foto, placeholder/image.
         img.removeAttribute('slot');
-        const art = el('span', { slot: 'image', class: 'family-art' }, img);
-        img.addEventListener('error', () => art.remove(), { once: true });
-        const card = el('chint-card-family', { size: 'md', layout: 'leading', 'show-arrow': true, 'show-image': true, placeholder: true, href: f.href },
-          art, f.name, el('span', { slot: 'detail' }, T.familyDetail(f.count)));
-        card.style.setProperty('--chint-size-thumbnail', 'var(--chint-size-thumbnail-lg)');
-        return card;
+        const media = el('span', { class: 'fam-media' }, img);
+        const placeholder = icon('placeholder-image');
+        placeholder.classList.add('fam-placeholder');
+        img.addEventListener('error', () => { img.remove(); media.append(placeholder); }, { once: true });
+        return el('a', { class: 'fam-card', href: f.href }, media,
+          el('span', { class: 'fam-text' },
+            el('span', { class: 'fam-name role-body-lg-strong' }, f.name),
+            el('span', { class: 'fam-count role-body-sm' }, T.familyDetail(f.count))));
       }));
     } catch (err) {
       console.error('[chint] downloads-page:', err);
