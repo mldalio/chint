@@ -158,12 +158,13 @@
   gap: var(--chint-space-gap-2xl);
   padding-block-end: var(--chint-space-padding-4xl);
 }
-.families .inner { padding-block-start: var(--chint-space-padding-xl-2xl); }
+/* Tipo de descarga va primero; sin resultados, familias va sola y lleva el aire de arriba. */
+.families[data-empty] { padding-block-start: var(--chint-space-padding-xl-2xl); }
 .types .inner {
   display: flex;
   flex-direction: column;
   gap: var(--chint-space-gap-2xl);
-  padding-block-end: var(--chint-space-padding-4xl);
+  padding-block: var(--chint-space-padding-xl-2xl) var(--chint-space-padding-4xl);
 }
 .families:not([data-empty]) .heading-empty,
 .families[data-empty] .heading-default { display: none; }
