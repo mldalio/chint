@@ -44,17 +44,17 @@
 .cover:focus-visible { outline: none; }
 .cover:focus-visible::after { border-radius: var(--chint-radius-xl); outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(var(--chint-border-focus) * -3); }
 
-/* Acción: cuadrada (radius/md, como button/icon), abajo a la izquierda, en bg/brand-subtle para que el azul también se vea en mobile. */
+/* Acción: cuadrada (radius/md, como button/icon), abajo a la izquierda. Prueba: bg/brand con flecha blanca (antes bg/brand-subtle); hover bg/brand-hover. */
 .go { position: absolute; z-index: 2; inset-inline-start: var(--pad); inset-block-end: var(--pad);
   display: grid; place-items: center; inline-size: var(--chint-size-thumbnail-sm); block-size: var(--chint-size-thumbnail-sm);
-  border-radius: var(--chint-radius-md); background: var(--chint-color-bg-brand-subtle); color: var(--chint-color-icon-brand);
+  border-radius: var(--chint-radius-md); background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse);
   transition: background-color .3s var(--ease), color .3s var(--ease); }
 .go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
 
 /* Cards altas: producto grande y levantado, por encima de la flecha. */
 .card[data-i="0"] { --s: min(84cqi, 62cqb); --b: 13cqb; --r: calc((100cqi - var(--s)) / 2); --pos: 50% 50%; --gx: 100%; --gy: 0%; }
 /* Card ancha: producto a la derecha a todo el alto, separado del borde (aire a la derecha, como la grande); el vacío queda abajo a la izquierda y ahí va el azul. */
-.card[data-i="1"] { --s: min(78cqb, 46cqi); --r: 9cqi; --b: calc((100cqb - var(--s)) / 2); --pos: 50% 50%; --gx: 0%; --gy: 100%; }
+.card[data-i="1"] { --s: min(calc(100cqb - var(--pad) * 1.5), 52cqi); --r: 7cqi; --b: var(--pad); --pos: 50% 100%; --gx: 0%; --gy: 100%; }
 
 /* ───────── Cantidad y layout por ancho ───────── */
 /* Celular: 4 apiladas. */
@@ -91,10 +91,10 @@
 @media (hover: hover) and (pointer: fine) {
   .card:hover .circuit { opacity: .9; }
   .card:hover .pulse { opacity: .6; animation-play-state: running; }
-  .card:hover .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
+  .card:hover .go { background: var(--chint-color-bg-brand-hover); }
 }
 .card:focus-within .pulse { opacity: .6; animation-play-state: running; }
-.card:focus-within .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
+.card:focus-within .go { background: var(--chint-color-bg-brand-hover); }
 
 @media (prefers-reduced-motion: reduce) {
   .pulse { animation: none !important; opacity: 0 !important; }
