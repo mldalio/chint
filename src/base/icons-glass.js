@@ -70,6 +70,8 @@ export const FAMILY_GLASS_ICON = {
   senalizacion: 'signal',
   'factor-de-potencia': 'capacitor',
   medicion: 'gauge',
+  'cargador-de-auto-electrico': 'ev',
+  automatismo: 'bolt',
 };
 
 export const glassIconNames = Object.keys(SHAPES);

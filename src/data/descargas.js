@@ -8,6 +8,7 @@
 // tipo de documento, formato ni idioma (los que muestra Figma).
 import { loadCatalog, searchSkus } from './catalogo.js';
 import { macroName } from './productos.js';
+import { getMenuFamilies } from './familias.js';
 import { skuToSlug } from './slug.js';
 import names from './nombres-familias.json';
 
@@ -54,15 +55,14 @@ const countByMacro = (entries) => {
 };
 
 /**
- * Familias (Macro_Familia) que tienen productos con descargas, para card/family md.
- * @returns {Promise<Array<{ name: string, slug: string, href: string, count: number }>>} count = productos con descargas
+ * Familias (Macro_Familia) para «Explorá por familia» (card/family md). Salen del árbol del menú, que ya viaja en el
+ * bundle: no se baja el catálogo para dibujar las cards (el estado inicial es solo nombre y cantidad).
+ * TODO (datos): `count` es la cantidad de productos de la familia, no solo los que tienen ficha técnica.
+ * @returns {Promise<Array<{ name: string, slug: string, href: string, count: number }>>}
  */
 export async function getDownloadFamilies() {
-  const { entries: all } = await getIndex();
-  return countByMacro(all).map(({ code, count }) => {
-    const slug = skuToSlug(code);
-    return { name: macroName(code), slug, href: downloadsFamilyHref(slug), count };
-  });
+  const macros = await getMenuFamilies();
+  return macros.map(({ name, slug, count }) => ({ name, slug, href: downloadsFamilyHref(slug), count }));
 }
 
 /** Productos con descargas que coinciden con el texto, en orden de relevancia; sin texto, todos. */
