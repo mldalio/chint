@@ -33,6 +33,43 @@ const SHAPES = {
     body: '<circle cx="32" cy="32" r="26"/>',
     mark: '<path d="M16 40a16 16 0 0 1 32 0" fill="none" stroke-width="3.5"/><path d="m32 40 9-12" fill="none" stroke-width="4"/><circle cx="32" cy="40" r="3.5" fill="#fff" stroke="none"/>',
   },
+  breaker: {
+    body: '<rect x="10" y="6" width="44" height="52" rx="9"/>',
+    mark: '<rect x="25" y="14" width="14" height="20" rx="4" fill="#fff" stroke="none" opacity=".9"/><rect x="28.5" y="16" width="7" height="9" rx="2.5" fill="#fff" stroke="none" opacity=".6"/><path d="M20 44h24M20 50h24" fill="none" stroke-width="3"/>',
+  },
+  'air-breaker': {
+    body: '<rect x="5" y="10" width="54" height="44" rx="9"/>',
+    mark: '<path d="M16 42V30a6 6 0 0 1 12 0v12M36 42V30a6 6 0 0 1 12 0v12" fill="none" stroke-width="3.6"/><path d="M14 47h36" fill="none" stroke-width="3"/>',
+  },
+  fuse: {
+    body: '<rect x="3" y="21" width="58" height="22" rx="11"/>',
+    mark: '<path d="M14 32h7l4-6 6 12 6-12 4 6h9" fill="none" stroke-width="3.2"/>',
+  },
+  switch: {
+    body: '<rect x="7" y="7" width="50" height="50" rx="14"/>',
+    mark: '<circle cx="32" cy="32" r="13" fill="none" stroke-width="3.2"/><path d="M32 32V19" fill="none" stroke-width="4.5"/>',
+  },
+  signal: {
+    body: '<path d="M13 40a19 19 0 0 1 38 0z"/><rect x="8" y="40" width="48" height="14" rx="5"/>',
+    mark: '<path d="M22 33a10 10 0 0 1 7-9" fill="none" stroke-width="3.2"/><path d="M18 47h28" fill="none" stroke-width="3" opacity=".7"/>',
+  },
+  capacitor: {
+    body: '<rect x="8" y="8" width="18" height="48" rx="6"/><rect x="38" y="8" width="18" height="48" rx="6"/>',
+    mark: '<path d="M17 20v10M12 25h10M43 25h10" fill="none" stroke-width="3.2"/>',
+  },
+};
+
+/** Ícono de vidrio de cada familia (slug de macrofamilia, como lo arma `skuToSlug`). */
+export const FAMILY_GLASS_ICON = {
+  'riel-din': 'din-rail',
+  'interruptor-caja-moldeada': 'breaker',
+  'interruptor-abierto-en-aire': 'air-breaker',
+  'fusible-y-base': 'fuse',
+  'seccionador-y-conmutador': 'switch',
+  'comando-motor': 'motor',
+  senalizacion: 'signal',
+  'factor-de-potencia': 'capacitor',
+  medicion: 'gauge',
 };
 
 export const glassIconNames = Object.keys(SHAPES);

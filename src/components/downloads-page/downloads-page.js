@@ -15,6 +15,8 @@ import { getProductDownloads } from '../../data/productos.js';
 import '../button/button.js';
 import '../search-bar/search-bar.js';
 import '../card-family/card-family.js';
+import '../icon-glass/icon-glass.js';
+import { FAMILY_GLASS_ICON } from '../../base/icons-glass.js';
 import '../results-toolbar/results-toolbar.js';
 import '../field-dropdown/field-dropdown.js';
 import '../dropdown-option/dropdown-option.js';
@@ -289,9 +291,14 @@ export class ChintDownloadsPage extends ChintElement {
   async _loadFamilies() {
     try {
       const families = await getDownloadFamilies();
-      // card/family Size=md, Layout=Leading (propuesta A). Sin imagen: la categoría no tiene imagen en la base (TODO).
-      this._familyGrid.replaceChildren(...families.map((f) => el('chint-card-family', { size: 'md', layout: 'leading', 'show-arrow': true, href: f.href },
-        f.name, el('span', { slot: 'detail' }, T.familyDetail(f.count)))));
+      // card/family Size=md, Layout=Leading (propuesta A). La familia no tiene imagen en la base (TODO): se dibuja un
+      // ícono de vidrio propio (src/base/icons-glass.js, exploración sin nodo en Figma).
+      this._familyGrid.replaceChildren(...families.map((f) => {
+        const glass = FAMILY_GLASS_ICON[f.slug];
+        return el('chint-card-family', { size: 'md', layout: 'leading', 'show-arrow': true, 'show-image': !!glass, href: f.href },
+          glass ? el('chint-icon-glass', { slot: 'image', icon: glass }) : null,
+          f.name, el('span', { slot: 'detail' }, T.familyDetail(f.count)));
+      }));
     } catch (err) {
       console.error('[chint] downloads-page:', err);
     }
