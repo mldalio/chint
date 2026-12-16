@@ -44,12 +44,11 @@
 .cover:focus-visible { outline: none; }
 .cover:focus-visible::after { border-radius: var(--chint-radius-xl); outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(var(--chint-border-focus) * -3); }
 
-/* Acción: cuadrada (radius/md, como button/icon), abajo a la izquierda. Bento gris: bg/brand-subtle; con toque azul: bg/page. Hover y foco: bg/brand con flecha blanca. */
+/* Acción: cuadrada (radius/md, como button/icon), abajo a la izquierda. En bg/page (blanco) en los dos tonos. Hover y foco: bg/brand con flecha blanca. */
 .go { position: absolute; z-index: 2; inset-inline-start: var(--pad); inset-block-end: var(--pad);
   display: grid; place-items: center; inline-size: var(--chint-size-thumbnail-sm); block-size: var(--chint-size-thumbnail-sm);
-  border-radius: var(--chint-radius-md); background: var(--chint-color-bg-brand-subtle); color: var(--chint-color-icon-brand);
+  border-radius: var(--chint-radius-md); background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand);
   transition: background-color .3s var(--ease), color .3s var(--ease); }
-[data-tone="azul"] .go { background: var(--chint-color-bg-page); }
 .go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
 
 /* Cards altas: producto grande y levantado, por encima de la flecha. */
