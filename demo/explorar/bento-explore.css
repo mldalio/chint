@@ -43,10 +43,10 @@
 .cover:focus-visible { outline: none; }
 .cover:focus-visible::after { border-radius: var(--chint-radius-xl); outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(var(--chint-border-focus) * -3); }
 
-/* Acción: cuadrada (radius/md, como button/icon), abajo a la izquierda. */
+/* Acción: cuadrada (radius/md, como button/icon), abajo a la izquierda, en bg/brand-subtle para que el azul también se vea en mobile. */
 .go { position: absolute; z-index: 2; inset-inline-start: var(--pad); inset-block-end: var(--pad);
   display: grid; place-items: center; inline-size: var(--chint-size-thumbnail-sm); block-size: var(--chint-size-thumbnail-sm);
-  border-radius: var(--chint-radius-md); background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand);
+  border-radius: var(--chint-radius-md); background: var(--chint-color-bg-brand-subtle); color: var(--chint-color-icon-brand);
   transition: background-color .3s var(--ease), color .3s var(--ease); }
 .go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
 
@@ -72,7 +72,7 @@
 @container cards (min-width: 1300px) {
   .grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; grid-template-areas: "a b b e" "a c d e"; grid-auto-rows: calc(var(--u) * 3.6); }
   .card:nth-child(5) { display: block; }
-  .card[data-i="4"] { --s: min(84cqi, 56cqb); --b: 13cqb; --r: calc((100cqi - var(--s)) / 2); }
+  .card[data-i="4"] { --s: min(80cqi, 56cqb); --b: 13cqb; --r: calc(var(--pad) * .75); }
 }
 /* Wide: 6. */
 @container cards (min-width: 1600px) {

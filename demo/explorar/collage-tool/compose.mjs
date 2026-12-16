@@ -7,8 +7,8 @@ const SETS = {
   'riel-din': { items: [47, 21, 13], h: [0.78, 1, 0.74] },
   'interruptor-caja-moldeada': { items: [81, 88, 83], h: [0.74, 1, 0.82] },
   'comando-motor': { items: [116, 137, 123], h: [0.72, 0.9, 1] },
-  // Seccionador: 2 productos (con 3 quedaba muy ancho y cargado). Adelante la manija rotativa negra (la amarilla no iba con la paleta), detrás el seccionador.
-  'seccionador-y-conmutador': { items: [176, 179], h: [0.62, 1], ov: 0.3, front: 0 },
+  // Seccionador: 2 productos sin manijas sueltas. Detrás el seccionador fusible NHR17 (alto), adelante el conmutador automático NH40 SZ.
+  'seccionador-y-conmutador': { items: [194, 183], h: [1, 0.72], ov: 0.22, front: 1 },
   // Factor de potencia: todos apoyados en la misma línea; el controlador (el más cercano a cámara) va adelante para que la base del capacitor del medio no lo pise.
   'factor-de-potencia': { items: [317, 300, 313], h: [0.86, 1, 0.6], ov: 0.06, front: 2, raise: 0 },
   'medicion': { items: [198, 204, 202], h: [0.85, 0.8, 0.85] },
