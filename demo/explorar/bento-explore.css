@@ -9,10 +9,9 @@
   --pad: var(--chint-space-padding-xl-2xl); --clear-x: 30%; --clear-y: calc(var(--pad) + var(--u) * .9);
   --s: min(62cqb, 64cqi); --r: var(--pad); --b: var(--pad); --pos: 100% 100%; --gx: 100%; --gy: 0%;
   background: var(--chint-color-bg-soft); }
-/* Tono azul: el degradé compensa el vacío. Sale de la zona sin texto ni producto (--gx, --gy por card): por defecto arriba a la derecha. */
+/* Tono azul: el degradé compensa el vacío. Sale de la zona sin texto ni producto (--gx, --gy por card): por defecto arriba a la derecha. Solo bg/brand-subtle al 70 %, más abierto y sin el centro en bg/highlight. */
 [data-tone="azul"] .card { background:
-  radial-gradient(95% 85% at var(--gx) var(--gy), var(--chint-color-bg-brand-subtle), transparent 75%),
-  radial-gradient(55% 50% at var(--gx) var(--gy), var(--chint-color-bg-highlight), transparent 75%),
+  radial-gradient(120% 110% at var(--gx) var(--gy), color-mix(in srgb, var(--chint-color-bg-brand-subtle) 70%, transparent), transparent 70%),
   var(--chint-color-bg-soft); }
 
 /* Patrón de circuito: fino, sin nodos, quieto. Con hover corren los pulsos. */
