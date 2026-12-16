@@ -1,115 +1,131 @@
-/* EXPLORACIÓN · tres direcciones para las cards de Categorías. Solo tokens semánticos. */
-:host { display: block; container: bento / inline-size; }
+/* EXPLORACIÓN · Patrón vivo, tres layouts. Solo tokens semánticos.
+   Anchos del contenedor (con layout/gutter): laptop 1024 → ~950, laptop 1280 → ~1200, desktop 1440 → 1360, wide 1920 → 1664. */
+:host { display: block; container: cards / inline-size; --ease: cubic-bezier(.2, .7, .2, 1); --u: var(--chint-size-thumbnail-lg); }
 
-.bento { --row: calc(var(--chint-size-thumbnail-lg) * 3); --ease: cubic-bezier(.2, .7, .2, 1);
-  display: grid; gap: var(--chint-space-gap-md-lg);
-  grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "a a b b" "a a c d" "e e f f";
-  grid-template-rows: var(--row) var(--row) calc(var(--chint-size-thumbnail-lg) * 2.5); }
-@container bento (max-width: 899px) {
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "b c" "d e" "f f"; grid-template-rows: none; }
-  .card { min-block-size: calc(var(--chint-size-thumbnail-lg) * 3); }
-  .card[data-big] { min-block-size: calc(var(--chint-size-thumbnail-lg) * 4.25); }
-}
-@container bento (max-width: 559px) { .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "b" "c" "d" "e" "f"; } }
+.grid { display: grid; gap: var(--chint-space-gap-md-lg); }
 
-/* Base común: card con relleno, sin borde; texto arriba a la izquierda; flecha abajo a la derecha. */
+/* ───────── Card base ───────── */
 .card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--chint-radius-xl);
-  background: var(--chint-color-bg-soft); color: var(--chint-color-text-primary); }
-.body { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-xs);
+  background: var(--chint-color-bg-soft); border: var(--chint-border-default) solid var(--chint-color-border-subtle); }
+
+/* Patrón: quieto. Con hover se aclara y corren los pulsos. */
+.circuit { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 0; opacity: .8; transition: opacity .5s var(--ease); }
+.circuit .trace { fill: none; stroke: var(--chint-color-border-brand-soft); stroke-width: 1.5; }
+.circuit .node { fill: var(--chint-color-bg-page); stroke: var(--chint-color-border-brand-soft); stroke-width: 1.5; }
+.circuit .pulse { fill: none; stroke: var(--chint-color-border-focus); stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 8 92; stroke-dashoffset: 100; opacity: 0; animation: chint-x-pulse linear infinite paused; transition: opacity .4s var(--ease); }
+@keyframes chint-x-pulse { to { stroke-dashoffset: 0; } }
+
+/* Producto: siempre por encima del patrón, con un halo claro detrás que lo despega del fondo. */
+.stage { position: absolute; z-index: 1; aspect-ratio: 1; }
+.stage::before { content: ''; position: absolute; inset: 8%; border-radius: var(--chint-radius-full); z-index: -1;
+  background: radial-gradient(closest-side, var(--chint-color-bg-page), transparent); }
+.prod { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; transition: transform .7s var(--ease); }
+
+.body { position: relative; z-index: 2; display: flex; flex-direction: column; gap: var(--chint-space-gap-xs);
   padding: var(--chint-space-padding-lg); max-inline-size: 60%; pointer-events: none; }
-.card[data-big] .body { max-inline-size: 70%; }
-.glass { margin-block-end: var(--chint-space-gap-sm); }
 .title, .meta { margin: 0; }
+.title { color: var(--chint-color-text-primary); }
 .meta { color: var(--chint-color-text-secondary); }
 .cover { color: inherit; text-decoration: none; pointer-events: auto; }
 .cover::after { content: ''; position: absolute; inset: 0; z-index: 3; }
 .cover:focus-visible { outline: none; }
 .cover:focus-visible::after { border-radius: var(--chint-radius-xl); outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(var(--chint-border-focus) * -3); }
 
-.prod { position: absolute; z-index: 1; block-size: 78%; aspect-ratio: 1; object-fit: contain;
-  inset-inline-end: 0; inset-block-end: 0; transform-origin: 60% 80%; mix-blend-mode: multiply; }
-/* Cards chicas (c, d): producto más chico abajo a la derecha y texto angosto, para que no se pisen. */
-.card:nth-child(3) .prod, .card:nth-child(4) .prod { block-size: 52%; }
-.card:nth-child(3) .body, .card:nth-child(4) .body { max-inline-size: 58%; }
-.card[data-big] .prod { block-size: 66%; inset-inline: 0; margin-inline: auto; inset-block-end: var(--chint-space-padding-lg); }
-
-.go { position: absolute; z-index: 2; inset-inline-end: var(--chint-space-padding-lg); inset-block-end: var(--chint-space-padding-lg);
+/* Acción: cuadrada (radius/md, como button/icon), abajo a la izquierda: nunca choca con el producto. */
+.go { position: absolute; z-index: 2; inset-inline-start: var(--chint-space-padding-lg); inset-block-end: var(--chint-space-padding-lg);
   display: grid; place-items: center; inline-size: var(--chint-size-thumbnail-sm); block-size: var(--chint-size-thumbnail-sm);
-  border-radius: var(--chint-radius-full); background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand);
-  transition: background-color .3s var(--ease), color .3s var(--ease), transform .4s var(--ease); }
+  border-radius: var(--chint-radius-md); background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
 .go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
 
-/* ============ A · fill: rellenos de color + el producto gira con hover ============ */
-[data-variant="fill"] .card[data-fill="brand"] { background: var(--chint-color-bg-brand); color: var(--chint-color-text-on-brand); }
-[data-variant="fill"] .card[data-fill="brand"] .meta { color: var(--chint-color-text-on-brand); opacity: var(--chint-opacity-pressed); }
-[data-variant="fill"] .card[data-fill="brand"] .prod { mix-blend-mode: normal; }
-/* Sobre el azul, el ícono de vidrio va sobre una pastilla blanca para no perderse. */
-[data-variant="fill"] .card[data-fill="brand"] .glass { padding: var(--chint-space-padding-xs); border-radius: var(--chint-radius-md); background: var(--chint-color-bg-page); }
-[data-variant="fill"] .card[data-fill="brand-subtle"] { background: var(--chint-color-bg-brand-subtle); }
-[data-variant="fill"] .card[data-fill="accent-subtle"] { background: var(--chint-color-bg-accent-subtle); }
-[data-variant="fill"] .card[data-fill="subtle"] { background: var(--chint-color-bg-subtle); }
-[data-variant="fill"] .prod { transition: transform .55s var(--ease); }
-
-/* ============ B · pattern: circuito vivo dentro de la card ============ */
-.circuit { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 0;
-  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 70% 60%, #000 25%, transparent 100%);
-  mask-image: radial-gradient(ellipse 75% 85% at 70% 60%, #000 25%, transparent 100%);
-  opacity: .55; transition: opacity .5s var(--ease); }
-.circuit .trace { fill: none; stroke: var(--chint-color-border-brand-soft); stroke-width: 1.5; }
-.circuit .node { fill: var(--chint-color-bg-page); stroke: var(--chint-color-border-brand-soft); stroke-width: 1.5; }
-.circuit .pulse { fill: none; stroke: var(--chint-color-border-focus); stroke-width: 2; stroke-linecap: round;
-  stroke-dasharray: 6 94; stroke-dashoffset: 100; animation: chint-x-pulse linear infinite; }
-@keyframes chint-x-pulse { to { stroke-dashoffset: 0; } }
-[data-variant="pattern"] .prod { transition: transform .5s var(--ease); }
-
-/* ============ B2 · pattern2: patrón quieto, se mueve solo con hover ============ */
-/* Quieto: solo las pistas, sin pulsos. Con hover o foco aparecen los pulsos y corren. */
-[data-variant="pattern2"] .circuit { opacity: .7; }
-[data-variant="pattern2"] .pulse { opacity: 0; animation-play-state: paused; transition: opacity .4s var(--ease); }
-/* Ícono: solo la pieza de vidrio. */
-.glass-only { display: block; inline-size: var(--chint-size-thumbnail); block-size: var(--chint-size-thumbnail); overflow: visible; margin-block-end: var(--chint-space-gap-sm); }
-/* Flecha: cuadrada con el radio de button/icon (radius/md), sin giro. */
-[data-variant="pattern2"] .go { border-radius: var(--chint-radius-md); background: var(--chint-color-bg-page); }
-/* Producto: más grande y cortado por el borde de la card; cada lugar del bento con su encuadre. */
-[data-variant="pattern2"] .body { max-inline-size: 52%; }
-[data-variant="pattern2"] .prod { block-size: auto; aspect-ratio: 1; transform-origin: 70% 70%; transition: transform .7s var(--ease); }
-[data-variant="pattern2"] .card[data-big] .prod { block-size: auto; inline-size: 78%; margin: 0; inset-inline: auto -16%; inset-block-end: -12%; }
-[data-variant="pattern2"] .card:nth-child(2) .prod { block-size: auto; inline-size: 40%; inset-inline-end: -4%; inset-block-end: -34%; }
-[data-variant="pattern2"] .card:nth-child(3) .prod,
-[data-variant="pattern2"] .card:nth-child(4) .prod { block-size: auto; inline-size: 66%; inset-inline-end: -26%; inset-block-end: -20%; }
-[data-variant="pattern2"] .card:nth-child(5) .prod,
-[data-variant="pattern2"] .card:nth-child(6) .prod { block-size: auto; inline-size: 38%; inset-inline-end: -2%; inset-block-end: -42%; }
-
-/* ============ C · glass: objeto de vidrio grande, cortado por el borde ============ */
-[data-variant="glass"] .card:not([data-big]) { background: var(--chint-color-bg-brand-subtle); }
-[data-variant="glass"] .card[data-big] { background: var(--chint-color-bg-soft); }
-.hero-glass { position: absolute; z-index: 0; inline-size: calc(var(--chint-size-thumbnail-lg) * 2.6); block-size: calc(var(--chint-size-thumbnail-lg) * 2.6);
-  inset-inline-end: calc(var(--chint-size-thumbnail-lg) * -0.5); inset-block-end: calc(var(--chint-size-thumbnail-lg) * -0.6);
-  transform: rotate(-12deg); transition: transform .7s var(--ease); }
-
-/* En C la flecha va abajo a la izquierda: el objeto de vidrio ocupa la esquina derecha. */
-[data-variant="glass"] .card:not([data-big]) .go { inset-inline-end: auto; inset-inline-start: var(--chint-space-padding-lg); }
-
-/* Hover: solo con mouse. La card no crece ni salta: se mueve lo de adentro. */
-@media (hover: hover) and (pointer: fine) {
-  .card:hover .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); transform: rotate(45deg); }
-  [data-variant="fill"] .card[data-fill="brand"]:hover .go { background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand); }
-  [data-variant="fill"] .card:hover .prod { transform: rotate(-7deg) translateY(-3%) scale(1.05); }
-  [data-variant="pattern"] .card:hover .circuit { opacity: 1; }
-  [data-variant="pattern"] .card:hover .pulse { animation-duration: 2.5s !important; }
-  [data-variant="pattern"] .card:hover .prod { transform: translateY(-3%); }
-  [data-variant="pattern2"] .card:hover .circuit { opacity: .9; }
-  [data-variant="pattern2"] .card:hover .pulse { opacity: 1; animation-play-state: running; }
-  [data-variant="pattern2"] .card:hover .go { transform: none; }
-  [data-variant="pattern2"] .card:hover .prod { transform: translate(-3%, -4%) scale(1.06); }
-  [data-variant="glass"] .card:hover .hero-glass { transform: rotate(4deg) translate(-8%, -10%) scale(1.06); }
-  [data-variant="glass"] .card[data-big]:hover .prod { transform: rotate(-5deg) scale(1.04); transition: transform .55s var(--ease); }
+/* ───────── 1 · bento ───────── */
+[data-layout="bento"] { grid-template-columns: minmax(0, 1fr); grid-auto-rows: calc(var(--u) * 3.4); }
+[data-layout="bento"] .card:nth-child(n+4) { display: none; }
+[data-layout="bento"] .stage { inline-size: 62%; inset-inline-end: -12%; inset-block-end: -14%; }
+[data-layout="bento"] .card[data-i="0"] .stage { inline-size: 70%; inset-inline-end: -8%; inset-block-end: -10%; }
+@container cards (min-width: 560px) {
+  [data-layout="bento"] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "b c"; }
+  [data-layout="bento"] .card[data-i="0"] .stage { inline-size: 46%; inset-inline-end: -2%; inset-block-end: -22%; }
 }
-[data-variant="pattern2"] .card:focus-within .pulse { opacity: 1; animation-play-state: running; }
+/* Laptop: 3 cards. */
+@container cards (min-width: 900px) {
+  [data-layout="bento"] { grid-template-columns: 1.5fr 1fr; grid-template-areas: "a b" "a c"; grid-auto-rows: calc(var(--u) * 3.2); }
+  [data-layout="bento"] .card[data-i="0"] .stage { inline-size: 72%; inset-inline-end: -10%; inset-block-end: -10%; }
+}
+/* Desktop: 4 cards. */
+@container cards (min-width: 1300px) {
+  [data-layout="bento"] { grid-template-columns: 1.6fr 1fr 1fr; grid-template-areas: "a b c" "a d d"; grid-auto-rows: calc(var(--u) * 3.5); }
+  [data-layout="bento"] .card:nth-child(4) { display: block; }
+  [data-layout="bento"] .card[data-i="3"] .stage { inline-size: 36%; inset-inline-end: 2%; inset-block-end: -26%; }
+}
+/* Wide: 5 cards. */
+@container cards (min-width: 1600px) {
+  [data-layout="bento"] { grid-template-areas: "a b c" "a d e"; grid-auto-rows: calc(var(--u) * 4); }
+  [data-layout="bento"] .card:nth-child(5) { display: block; }
+  [data-layout="bento"] .card[data-i="3"] .stage { inline-size: 62%; inset-inline-end: -12%; inset-block-end: -14%; }
+}
+[data-layout="bento"] .card[data-i="0"] { grid-area: a; }
+[data-layout="bento"] .card[data-i="1"] { grid-area: b; }
+[data-layout="bento"] .card[data-i="2"] { grid-area: c; }
+[data-layout="bento"] .card[data-i="3"] { grid-area: d; }
+[data-layout="bento"] .card[data-i="4"] { grid-area: e; }
+@container cards (max-width: 559px) { [data-layout="bento"] .card { grid-area: auto !important; } }
+
+/* ───────── 2 · centro (grilla pareja, objeto centrado con líneas de construcción) ───────── */
+[data-layout="centro"] { grid-template-columns: minmax(0, 1fr); }
+[data-layout="centro"] .card { aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end; }
+[data-layout="centro"] .card:nth-child(n+4) { display: none; }
+[data-layout="centro"] .circuit { -webkit-mask-image: radial-gradient(circle at 50% 42%, transparent 30%, #000 75%); mask-image: radial-gradient(circle at 50% 42%, transparent 30%, #000 75%); opacity: .6; }
+[data-layout="centro"] .guides { position: absolute; z-index: 0; inline-size: 100%; inset-inline: 0; inset-block-start: -8%; aspect-ratio: 1;
+  -webkit-mask-image: radial-gradient(circle, #000 45%, transparent 72%); mask-image: radial-gradient(circle, #000 45%, transparent 72%); }
+.guides .g-line { fill: none; stroke: var(--chint-color-border-default); stroke-width: 1; }
+.guides .g-ring { fill: none; stroke: var(--chint-color-border-strong); stroke-width: 1; }
+.guides .g-ring-2 { stroke: var(--chint-color-border-brand); stroke-opacity: .35; stroke-width: 1.5; stroke-dasharray: 2 6; transform-origin: 200px 200px; }
+.guides .g-ring-3 { stroke-dasharray: 1 5; transform-origin: 200px 200px; }
+.guides .g-dot { fill: var(--chint-color-bg-page); stroke: var(--chint-color-border-brand); stroke-width: 1.5; }
+.guides g, .guides circle { transition: transform .8s var(--ease); }
+[data-layout="centro"] .stage { inline-size: 72%; inset-inline: 0; margin-inline: auto; inset-block-start: 6%; }
+[data-layout="centro"] .body { max-inline-size: none; }
+[data-layout="centro"] .go { inset-block-end: auto; inset-block-start: var(--chint-space-padding-lg); }
+@container cards (min-width: 560px) { [data-layout="centro"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-layout="centro"] .card:nth-child(4) { display: flex; } }
+@container cards (min-width: 900px) { [data-layout="centro"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } [data-layout="centro"] .card:nth-child(4) { display: none; } }
+@container cards (min-width: 1300px) { [data-layout="centro"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } [data-layout="centro"] .card:nth-child(4) { display: flex; } }
+
+/* ───────── 3 · fila (scroll horizontal, cards altas) ───────── */
+[data-layout="fila"] { --n: 1.2; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--chint-space-gap-md-lg) * (var(--n) - 1)) / var(--n));
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-block-end: var(--chint-space-padding-xs);
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+[data-layout="fila"]::-webkit-scrollbar { display: none; }
+[data-layout="fila"] .card { aspect-ratio: 3 / 4; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; }
+[data-layout="fila"] .stage { block-size: 52%; inset-inline-end: -14%; inset-block-start: 12%; }
+[data-layout="fila"] .body { max-inline-size: 80%; }
+[data-layout="fila"] .go { inset-block-end: auto; inset-block-start: var(--chint-space-padding-lg); }
+@container cards (min-width: 560px) { [data-layout="fila"] { --n: 2.3; } }
+@container cards (min-width: 900px) { [data-layout="fila"] { --n: 3.3; } }
+@container cards (min-width: 1300px) { [data-layout="fila"] { --n: 4.3; } }
+@container cards (min-width: 1600px) { [data-layout="fila"] { --n: 5.3; } }
+
+/* ───────── Movimiento: solo con hover (mouse) o foco de teclado ───────── */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .circuit { opacity: 1; }
+  .card:hover .pulse { opacity: 1; animation-play-state: running; }
+  .card:hover .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); border-color: var(--chint-color-border-brand); }
+  [data-layout="bento"] .card:hover .prod, [data-layout="fila"] .card:hover .prod { transform: translate(-4%, -4%) scale(1.05); }
+  [data-layout="centro"] .card:hover .prod { transform: translateY(-5%) scale(1.06); }
+  [data-layout="centro"] .card:hover .g-ring-2 { transform: rotate(60deg) scale(1.04); }
+  [data-layout="centro"] .card:hover .g-ring-3 { transform: rotate(-40deg) scale(1.03); }
+}
+.card:focus-within .pulse { opacity: 1; animation-play-state: running; }
 .card:focus-within .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse { animation: none !important; }
-  .prod, .hero-glass, .go { transition: none; }
-  .card:hover .prod, .card:hover .hero-glass { transform: none !important; }
+  .pulse { animation: none !important; opacity: 0 !important; }
+  .prod, .guides circle { transition: none; transform: none !important; }
 }
+
+/* Centro: halo más chico para que se vean los anillos de construcción. */
+[data-layout="centro"] .stage::before { inset: 26%; }
+[data-layout="centro"] .guides { z-index: 1; }
+[data-layout="centro"] .stage { z-index: 2; }
