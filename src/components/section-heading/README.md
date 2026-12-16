@@ -32,3 +32,6 @@ Figma: [section/heading · 642:16384](https://www.figma.com/design/nXF3np2alZS19
 
 - El componente accent (`421:2476`) no está construido aparte: se dibuja dentro de este.
 - El texto del Link y el ícono «external-link» sugieren otra página; si abre en pestaña nueva, la página pone `target="_blank"`.
+
+- `size="lg"` (2026-12-16, `TODO` Figma): título en `role/heading-1` (Mobile `role/heading-2`). Lo usa «Nuestras líneas destacadas» en 01 Home.
+- Acento redibujado con la «i» del logo (2026-12-16, `TODO` Figma): punto cuadrado en `bg/attention` y barra en `gradient/brand-vertical`, radio `radius/2xs`.

@@ -14,13 +14,26 @@
   min-inline-size: 0;
 }
 
-/* accent · Menu=Menu2: barra size/accent-width × size/accent-height en gradient/brand-vertical. */
+/* accent · Menu=Menu2, redibujado con la «i» del logo (2026-12-16, TODO Figma): punto cuadrado en bg/attention (el rojo
+   del logo) y debajo la barra en gradient/brand-vertical, separados por space/gap/xs; radio radius/2xs, como las
+   esquinas del logo. Alto total: size/accent-height. */
 .accent {
   flex: none;
+  position: relative;
   inline-size: var(--chint-size-accent-width);
-  block-size: var(--chint-size-accent-height);
+  block-size: calc(var(--chint-size-accent-height) - var(--chint-size-accent-width) - var(--chint-space-gap-xs));
+  margin-block-start: calc(var(--chint-size-accent-width) + var(--chint-space-gap-xs));
   background: var(--chint-gradient-brand-vertical);
-  border-radius: var(--chint-radius-xs);
+  border-radius: var(--chint-radius-2xs);
+}
+.accent::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(100% + var(--chint-space-gap-xs));
+  block-size: var(--chint-size-accent-width);
+  background: var(--chint-color-bg-attention);
+  border-radius: var(--chint-radius-2xs);
 }
 
 /* Título: encabezado de la página por slot, en role/heading-2. */
@@ -34,6 +47,13 @@
   letter-spacing: var(--chint-type-heading-2-tracking);
   color: var(--chint-color-text-primary);
   overflow-wrap: anywhere;
+}
+
+/* size=lg (TODO Figma): título más grande para la sección principal, role/heading-1 (en Mobile, role/heading-2). */
+:host([size="lg"]) ::slotted([slot="title"]) {
+  font-size: var(--chint-type-heading-1-size);
+  line-height: var(--chint-type-heading-1-leading);
+  letter-spacing: var(--chint-type-heading-1-tracking);
 }
 
 .link {
@@ -62,5 +82,10 @@
     font-size: var(--chint-type-heading-3-size);
     line-height: var(--chint-type-heading-3-leading);
     letter-spacing: var(--chint-type-heading-3-tracking);
+  }
+  :host([size="lg"]) ::slotted([slot="title"]) {
+    font-size: var(--chint-type-heading-2-size);
+    line-height: var(--chint-type-heading-2-leading);
+    letter-spacing: var(--chint-type-heading-2-tracking);
   }
 }

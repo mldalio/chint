@@ -87,7 +87,7 @@ export class ChintHomePage extends ChintElement {
 
     // ── Categorías: bento de categorías (datos propios, src/data/familias.js). Sobre blanco: cards grises con toque azul
     // y collage de productos.
-    const categories = el('section', {}, inner('stack', el('chint-bento-categories')));
+    const categories = el('section', { class: 'categories' }, inner('stack', slot('categories-heading'), el('chint-bento-categories')));
 
     // ── Sobre CHINT: banner con imagen, velo y texto (eyebrow, h2, bajada, botón).
     const about = optional(el('section', { class: 'about' }, inner('',
