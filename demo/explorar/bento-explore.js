@@ -8,12 +8,14 @@ import { getMenuFamilies } from '../../src/data/familias.js';
 import { icon, iconStyles } from '../../src/base/icons.js';
 import css from './bento-explore.css?inline';
 
+// Orden de las familias (las primeras 4 se ven en celular, 5 en desktop, 6 en wide).
+const MAIN = ['riel-din', 'interruptor-caja-moldeada', 'comando-motor', 'medicion', 'seccionador-y-conmutador', 'factor-de-potencia'];
+
 /* Collage fijo de 3 productos por familia, armado con fotos de la base (scripts en el scratchpad de la exploración:
    se eligen 3 SKU por familia, se recortan y se componen en un PNG transparente). Reemplaza la imagen de categoría. */
-const COLLAGES = new Set(['riel-din', 'interruptor-caja-moldeada', 'cargador-de-auto-electrico', 'comando-motor', 'seccionador-y-conmutador', 'medicion']);
+const COLLAGES = new Set(MAIN);
 const collage = (m) => (COLLAGES.has(m.slug) ? `/demo/explorar/collages/${m.slug}.png` : m.image);
 
-const MAIN = ['riel-din', 'interruptor-caja-moldeada', 'cargador-de-auto-electrico', 'comando-motor'];
 
 const el = (tag, cls, attrs = {}) => {
   const n = document.createElement(tag);

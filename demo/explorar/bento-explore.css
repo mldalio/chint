@@ -55,9 +55,6 @@
 /* Card ancha: producto a la derecha a todo el alto; el vacío queda abajo a la izquierda y ahí va el azul. */
 .card[data-i="1"] { --s: min(78cqb, 48cqi); --r: var(--pad); --b: calc((100cqb - var(--s)) / 2); --gx: 0%; --gy: 100%; }
 
-/* Cargador: el collage es más alto que ancho; se limita el alto para que no suba hasta el título. */
-.card[data-i="2"] { --s: min(54cqb, 64cqi); }
-
 /* ───────── Cantidad y layout por ancho ───────── */
 /* Celular: 4 apiladas. */
 .card:nth-child(n+5) { display: none; }

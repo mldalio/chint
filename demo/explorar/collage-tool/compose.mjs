@@ -6,9 +6,9 @@ const OUT = process.argv[2], SIZE = 800, MARGIN = 0.04;
 const SETS = {
   'riel-din': { items: [47, 21, 13], h: [0.78, 1, 0.74] },
   'interruptor-caja-moldeada': { items: [81, 88, 83], h: [0.74, 1, 0.82] },
-  'cargador-de-auto-electrico': { items: [101, 99, 100], h: [0.82, 1, 0.82], ov: -0.04 },
   'comando-motor': { items: [116, 137, 123], h: [0.72, 0.9, 1] },
   'seccionador-y-conmutador': { items: [177, 179, 196], h: [0.62, 1, 0.78], ov: 0.3 },
+  'factor-de-potencia': { items: [317, 300, 313], h: [0.86, 1, 0.6] },
   'medicion': { items: [198, 204, 202], h: [0.85, 0.8, 0.85] },
 };
 const load = (n) => { const im = decode(fs.readFileSync(new URL(`./src/${n}.png`, import.meta.url))); const b = bbox(im); return { im, b }; };

@@ -8,5 +8,6 @@ Arma un PNG transparente por familia con 3 fotos de producto de la base, el del 
 4. `node compose.mjs ../collages` escribe los PNG recortados al contenido.
 
 Elegidos (SKU): Riel DIN NXB-63 4P · NL1-63 4P · NJMC1-16/1P. Caja moldeada NXM-125S/3300 · NXMS-1000H/4300C · NXM-125S/4300B.
-Cargador NTW-EC2A7W-L · NTW-EC2A11W-L · NTW-EC2A22W-L. Comando motor NS2-25X · NXC-160 · NVF2G-2.2/TD2.
+Comando motor NS2-25X · NXC-160 · NVF2G-2.2/TD2.
 Seccionador NF2 RY · NH40-100/3 · NXZ-125/4B. Medición DDSU666 · PD666-3S3 · NKG3.
+Factor de potencia NWC6-0.4-30-3 · BAGB 450-10(5+5) · JKF8-12.
