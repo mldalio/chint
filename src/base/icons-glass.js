@@ -99,6 +99,31 @@ const SHAPES = {
     front: '<path d="M10 20a8 8 0 0 1 8-8h12l12 12v28a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z"/>',
     mark: `<path d="M19 38h16M19 47h10" ${W}/>`,
   },
+  datasheet: {
+    back: '<rect x="28" y="4" width="30" height="40" rx="8"/>',
+    front: '<rect x="6" y="14" width="36" height="46" rx="9"/>',
+    mark: `<path d="M15 28h18M15 37h18" ${W}/><path d="M16 52v-5M24 52v-9M32 52v-7" ${W}/>`,
+  },
+  manual: {
+    back: '<circle cx="44" cy="20" r="16"/>',
+    front: '<rect x="6" y="14" width="38" height="46" rx="9"/>',
+    mark: `${dot(16, 27)}${dot(16, 37)}${dot(16, 47)}<path d="M24 27h12M24 37h12M24 47h8" ${W}/>`,
+  },
+  ce: {
+    back: '<circle cx="46" cy="20" r="16"/>',
+    front: '<rect x="4" y="16" width="48" height="42" rx="12"/>',
+    mark: `<path d="M26 30a8 8 0 1 0 0 14" ${W}/><path d="M43 30h-9v14h9M34 37h7" ${W}/>`,
+  },
+  iram: {
+    back: '<path d="M30 40 20 62l10-5 10 5-6-22z"/>',
+    front: '<circle cx="32" cy="26" r="22"/>',
+    mark: `<path d="m21 27 8 8 14-16" ${W}/>`,
+  },
+  cad: {
+    back: '<rect x="24" y="4" width="34" height="38" rx="8"/>',
+    front: '<rect x="4" y="16" width="44" height="44" rx="10"/>',
+    mark: `<path d="M14 50V28l22 22z" ${W} stroke-linejoin="round"/><path d="M14 28h7" ${W}/>`,
+  },
   location: {
     back: '<rect x="4" y="40" width="56" height="18" rx="7"/>',
     front: '<path d="M32 4a16 16 0 0 1 16 16c0 12-16 32-16 32S16 32 16 20A16 16 0 0 1 32 4z"/>',
