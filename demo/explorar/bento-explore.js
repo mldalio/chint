@@ -1,6 +1,6 @@
 // EXPLORACIÓN (rama explore/home-direccion). No es un componente del sitio: no entra en dist/ ni tiene nodo en Figma.
 // Cards de Categorías de 01 Home, dirección «Patrón vivo»: el patrón está quieto y solo se mueve con hover o foco.
-// Bento con líneas de construcción detrás del producto, en dos tonos (tone): gris · azul (gris con un degradé azul muy suave).
+// Bento sin líneas de construcción (solo el circuito, que esquiva el título), en dos tonos (tone): gris · azul (gris con un degradé azul muy suave).
 // Cantidad por ancho: 4 laptop · 5 desktop · 6 wide. El producto no se mueve; con hover solo corre el patrón.
 // Solo tokens semánticos, para pasar lo elegido a Figma y después a un componente real.
 import { ChintElement } from '../../src/base/chint-element.js';
@@ -45,21 +45,6 @@ function circuit(seed) {
   return svg;
 }
 
-/** Líneas de construcción alrededor del producto: anillos concéntricos y cruz (como las referencias de Figma). */
-function guides() {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 400 400');
-  svg.setAttribute('class', 'guides');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('overflow', 'visible');
-  svg.innerHTML = `
-    <path class="g-line" d="M-2000 200H2400M200 -2000V2400"/>
-    <circle class="g-ring" cx="200" cy="200" r="110"/>
-    <circle class="g-ring g-ring-2" cx="200" cy="200" r="190"/>
-    <circle class="g-ring g-ring-3" cx="200" cy="200" r="280"/>`;
-  return svg;
-}
-
 class ExploreBento extends ChintElement {
   static styles = iconStyles + css;
   static observedAttributes = ['layout', 'tone'];
@@ -88,7 +73,6 @@ class ExploreBento extends ChintElement {
     card.append(circuit(i + 3));
     if (m.image) {
       const stage = el('div', 'stage');
-      stage.append(guides());
       stage.append(el('img', 'prod', { src: m.image, alt: '', loading: 'lazy' }));
       card.append(stage);
     }

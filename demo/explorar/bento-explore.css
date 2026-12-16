@@ -6,6 +6,8 @@
 
 /* ───────── Card: sin borde, relleno plano ───────── */
 .card { position: relative; isolation: isolate; overflow: hidden; container-type: size; border-radius: var(--chint-radius-xl);
+  --pad: var(--chint-space-padding-xl-2xl); --clear-x: 46%; --clear-y: calc(var(--pad) + var(--u) * 1.3);
+  --s: min(100cqb, 90cqi); --r: calc(var(--s) * -.24); --b: calc(var(--s) * -.22);
   background: var(--chint-color-bg-soft); }
 /* Tono azul: el mismo gris con un degradé azul muy suave desde la esquina del producto. */
 [data-tone="azul"] .card { background:
@@ -14,28 +16,27 @@
   var(--chint-color-bg-soft); }
 
 /* Patrón de circuito: fino, sin nodos, quieto. Con hover corren los pulsos. */
-.circuit { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 0; opacity: .55; transition: opacity .5s var(--ease); }
+.circuit { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 0; opacity: .55; transition: opacity .5s var(--ease);
+  /* El circuito esquiva el bloque del título (arriba a la izquierda) y la flecha: se borra ahí con una máscara. */
+  -webkit-mask-image: linear-gradient(to right, transparent var(--clear-x), black calc(var(--clear-x) + 14%)), linear-gradient(to bottom, transparent var(--clear-y), black calc(var(--clear-y) + var(--u)));
+  -webkit-mask-composite: source-over;
+  mask-image: linear-gradient(to right, transparent var(--clear-x), black calc(var(--clear-x) + 14%)), linear-gradient(to bottom, transparent var(--clear-y), black calc(var(--clear-y) + var(--u)));
+  mask-composite: add; }
 .circuit path { vector-effect: non-scaling-stroke; }
 .circuit .trace { fill: none; stroke: var(--chint-color-border-brand-soft); stroke-width: var(--chint-border-default); }
 .circuit .pulse { fill: none; stroke: var(--chint-color-border-focus); stroke-width: var(--chint-border-strong); stroke-linecap: round;
   stroke-dasharray: 8 92; stroke-dashoffset: 100; opacity: 0; animation: chint-x-pulse linear infinite paused; transition: opacity .4s var(--ease); }
 @keyframes chint-x-pulse { to { stroke-dashoffset: 0; } }
 
-/* Producto con líneas de construcción detrás (cruz hasta los bordes y anillos) y un halo claro. */
-.stage { position: absolute; z-index: 1; aspect-ratio: 1; inline-size: 80cqmin; inset-inline-end: 0; inset-block-end: -8cqb; }
-.stage::before { content: ''; position: absolute; inset: 12%; border-radius: var(--chint-radius-full); z-index: -1;
+/* Producto grande, anclado abajo a la derecha: se puede cortar con el borde de la card. Halo claro detrás.
+   --s: lado del cuadro del producto · --r y --b: cuánto sale por la derecha y por abajo (negativo = se corta). */
+.stage { position: absolute; z-index: 1; aspect-ratio: 1; inline-size: var(--s); inset-inline-end: var(--r); inset-block-end: var(--b); }
+.stage::before { content: ''; position: absolute; inset: 14%; border-radius: var(--chint-radius-full); z-index: -1;
   background: radial-gradient(closest-side, var(--chint-color-bg-page), transparent); }
-.guides { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: -2; overflow: visible; }
-.guides * { fill: none; vector-effect: non-scaling-stroke; }
-.guides .g-line { stroke: var(--chint-color-border-default); stroke-width: var(--chint-border-default); }
-.guides .g-ring { stroke: var(--chint-color-border-default); stroke-width: var(--chint-border-default); transform-origin: 200px 200px; transition: transform 1.2s var(--ease); }
-.guides .g-ring-2 { stroke: var(--chint-color-border-brand-soft); stroke-dasharray: 3 7; }
-[data-tone="azul"] .guides .g-line, [data-tone="azul"] .guides .g-ring { stroke: var(--chint-color-border-brand-soft); }
-[data-tone="azul"] .guides .g-ring-2 { stroke: var(--chint-color-border-strong); }
 .prod { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
 
 .body { position: relative; z-index: 2; display: flex; flex-direction: column; gap: var(--chint-space-gap-xs);
-  padding: var(--chint-space-padding-lg); max-inline-size: max(52%, calc(var(--u) * 2.8)); pointer-events: none; }
+  padding: var(--pad); max-inline-size: max(52%, calc(var(--u) * 2.8)); pointer-events: none; }
 .title, .meta { margin: 0; }
 .title { color: var(--chint-color-text-primary); }
 .meta { color: var(--chint-color-text-secondary); }
@@ -45,14 +46,14 @@
 .cover:focus-visible::after { border-radius: var(--chint-radius-xl); outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(var(--chint-border-focus) * -3); }
 
 /* Acción: cuadrada (radius/md, como button/icon), abajo a la izquierda. */
-.go { position: absolute; z-index: 2; inset-inline-start: var(--chint-space-padding-lg); inset-block-end: var(--chint-space-padding-lg);
+.go { position: absolute; z-index: 2; inset-inline-start: var(--pad); inset-block-end: var(--pad);
   display: grid; place-items: center; inline-size: var(--chint-size-thumbnail-sm); block-size: var(--chint-size-thumbnail-sm);
   border-radius: var(--chint-radius-md); background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand);
   transition: background-color .3s var(--ease), color .3s var(--ease); }
 .go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
 
 /* Card grande: producto más grande. */
-.card[data-i="0"] .stage { inline-size: 84cqmin; inset-inline-end: 4cqi; inset-block-end: -4cqb; }
+.card[data-i="0"] { --s: min(112cqi, 80cqb); --r: calc(var(--s) * -.24); --b: 4cqb; }
 
 /* ───────── Cantidad y layout por ancho ───────── */
 /* Celular: 4 apiladas. */
@@ -71,25 +72,23 @@
 @container cards (min-width: 1300px) {
   .grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; grid-template-areas: "a b b e" "a c d e"; grid-auto-rows: calc(var(--u) * 3.6); }
   .card:nth-child(5) { display: block; }
-  .card[data-i="4"] .stage { inline-size: 92cqmin; inset-inline-end: -14cqi; inset-block-end: -6cqb; }
+  .card[data-i="4"] { --s: 130cqi; --r: -50cqi; --b: 8cqb; }
 }
 /* Wide: 6. */
 @container cards (min-width: 1600px) {
   .grid { grid-template-areas: "a b b e" "a c d f"; grid-auto-rows: calc(var(--u) * 4); }
   .card:nth-child(6) { display: block; }
-  .card[data-i="4"] .stage { inline-size: 80cqmin; inset-inline-end: 0; inset-block-end: -8cqb; }
+  .card[data-i="4"] { --s: min(100cqb, 90cqi); --r: calc(var(--s) * -.24); --b: calc(var(--s) * -.22); }
 }
 @container cards (min-width: 560px) {
   .card[data-i="0"] { grid-area: a; } .card[data-i="1"] { grid-area: b; } .card[data-i="2"] { grid-area: c; }
   .card[data-i="3"] { grid-area: d; } .card[data-i="4"] { grid-area: e; } .card[data-i="5"] { grid-area: f; }
 }
 
-/* ───────── Movimiento: el producto queda quieto; solo el patrón y los anillos, con hover o foco ───────── */
+/* ───────── Movimiento: el producto queda quieto; solo el patrón, con hover o foco ───────── */
 @media (hover: hover) and (pointer: fine) {
   .card:hover .circuit { opacity: .9; }
   .card:hover .pulse { opacity: 1; animation-play-state: running; }
-  .card:hover .g-ring-2 { transform: rotate(45deg); }
-  .card:hover .g-ring-3 { transform: rotate(-30deg); }
   .card:hover .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
 }
 .card:focus-within .pulse { opacity: 1; animation-play-state: running; }
@@ -97,5 +96,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pulse { animation: none !important; opacity: 0 !important; }
-  .g-ring { transition: none; transform: none !important; }
 }
