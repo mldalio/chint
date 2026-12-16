@@ -92,7 +92,9 @@ class ExploreBento extends ChintElement {
     meta.textContent = `${m.count} productos`;
     body.append(title, meta);
     const go = el('span', 'go', { 'aria-hidden': 'true' });
-    go.append(icon('arrow-up-right'));
+    const arrow = icon('arrow-up-right');
+    arrow.classList.add('icon-md'); // icon/md: 20 con trazo 1.75 (sin la clase de tamaño el trazo quedaba en 1)
+    go.append(arrow);
     card.append(body, go);
     return card;
   }
