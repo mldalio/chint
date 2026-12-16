@@ -7,12 +7,12 @@
 /* ───────── Card: sin borde, relleno plano ───────── */
 .card { position: relative; isolation: isolate; overflow: hidden; container-type: size; border-radius: var(--chint-radius-xl);
   --pad: var(--chint-space-padding-xl-2xl); --clear-x: 30%; --clear-y: calc(var(--pad) + var(--u) * .9);
-  --s: min(92cqb, 76cqi); --r: calc(var(--s) * -.06); --b: calc(var(--s) * -.22);
+  --s: min(72cqb, 70cqi); --r: 0px; --b: 0px; --gx: 100%; --gy: 0%;
   background: var(--chint-color-bg-soft); }
-/* Tono azul: el mismo gris con un degradé azul muy suave que sale de donde está el producto (--gx, --gy por card). */
+/* Tono azul: el degradé compensa el vacío. Sale de la zona sin texto ni producto (--gx, --gy por card): por defecto arriba a la derecha. */
 [data-tone="azul"] .card { background:
-  radial-gradient(120% 110% at var(--gx, 100%) var(--gy, 100%), var(--chint-color-bg-brand-subtle), transparent 75%),
-  radial-gradient(75% 70% at var(--gx, 95%) var(--gy, 95%), var(--chint-color-bg-highlight), transparent 75%),
+  radial-gradient(95% 85% at var(--gx) var(--gy), var(--chint-color-bg-brand-subtle), transparent 75%),
+  radial-gradient(55% 50% at var(--gx) var(--gy), var(--chint-color-bg-highlight), transparent 75%),
   var(--chint-color-bg-soft); }
 
 /* Patrón de circuito: fino, sin nodos, quieto. Con hover corren los pulsos. */
@@ -28,8 +28,8 @@
   stroke-dasharray: 8 92; stroke-dashoffset: 100; opacity: 0; animation: chint-x-pulse linear infinite paused; transition: opacity .4s var(--ease); }
 @keyframes chint-x-pulse { to { stroke-dashoffset: 0; } }
 
-/* Producto grande, anclado abajo a la derecha: se puede cortar con el borde de la card. Se corta solo abajo, como si apoyara en el borde; a la derecha apenas el margen transparente de la foto.
-   --s: lado del cuadro del producto · --r y --b: cuánto sale por la derecha y por abajo (negativo = se corta). */
+/* Producto entero dentro de la card, abajo a la derecha (nunca cortado: el aire lo da el margen transparente de la foto).
+   --s: lado del cuadro del producto · --r y --b: distancia al borde derecho y al de abajo. */
 .stage { position: absolute; z-index: 1; aspect-ratio: 1; inline-size: var(--s); inset-inline-end: var(--r); inset-block-end: var(--b); }
 .prod { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
 
@@ -51,9 +51,9 @@
 .go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
 
 /* Cards altas: producto grande y levantado, por encima de la flecha. */
-.card[data-i="0"] { --s: min(92cqi, 72cqb); --b: 11cqb; --r: calc((100cqi - var(--s)) / 2); --gx: 50%; --gy: 75%; }
-/* Card ancha: producto entero, sin cortar. */
-.card[data-i="1"] { --s: min(108cqb, 54cqi); --r: calc(var(--s) * -.04); --b: calc(var(--s) * -.08); --gx: 85%; --gy: 60%; }
+.card[data-i="0"] { --s: min(92cqi, 72cqb); --b: 11cqb; --r: calc((100cqi - var(--s)) / 2); --gx: 100%; --gy: 0%; }
+/* Card ancha: producto a la derecha a todo el alto; el vacío queda abajo a la izquierda y ahí va el azul. */
+.card[data-i="1"] { --s: min(96cqb, 50cqi); --gx: 0%; --gy: 100%; }
 
 /* ───────── Cantidad y layout por ancho ───────── */
 /* Celular: 4 apiladas. */
@@ -72,16 +72,12 @@
 @container cards (min-width: 1300px) {
   .grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; grid-template-areas: "a b b e" "a c d e"; grid-auto-rows: calc(var(--u) * 3.6); }
   .card:nth-child(5) { display: block; }
-  .card[data-i="4"] { --s: min(102cqi, 64cqb); --b: 11cqb; --gx: 70%; --gy: 70%; }
+  .card[data-i="4"] { --s: min(92cqi, 64cqb); --b: 11cqb; --r: calc((100cqi - var(--s)) / 2); }
 }
 /* Wide: 6. */
 @container cards (min-width: 1600px) {
   .grid { grid-template-areas: "a b b e" "a c d f"; grid-auto-rows: calc(var(--u) * 4); }
   .card:nth-child(6) { display: block; }
-  /* Las 4 cards chicas: producto más grande, cortado abajo y a la derecha. */
-  .card:is([data-i="2"], [data-i="3"], [data-i="4"], [data-i="5"]) { --s: min(110cqb, 88cqi); --r: calc(var(--s) * -.12); --b: calc(var(--s) * -.26); }
-  /* El cargador es alto: se corta más abajo para no subir hasta el título. */
-  .card[data-i="2"] { --r: calc(var(--s) * -.2); --b: calc(var(--s) * -.36); }
 }
 @container cards (min-width: 560px) {
   .card[data-i="0"] { grid-area: a; } .card[data-i="1"] { grid-area: b; } .card[data-i="2"] { grid-area: c; }
