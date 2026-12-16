@@ -8,15 +8,6 @@ import { getMenuFamilies } from '../../src/data/familias.js';
 import { icon, iconStyles } from '../../src/base/icons.js';
 import css from './bento-explore.css?inline';
 
-/* Layout «compensado»: dónde va el texto en cada card según el ancho (como las referencias: texto arriba en una,
-   abajo en la vecina, producto del otro lado). Índice = orden de la card. Debajo de 900 px, todas arriba a la izquierda. */
-const COMP = {
-  laptop: ['bottom-center', 'bottom-left', 'top-center', 'bottom-left'],
-  desktop: ['bottom-center', 'bottom-left', 'top-center', 'bottom-left', 'top-center'],
-  wide: ['bottom-center', 'bottom-left', 'top-center', 'bottom-left', 'top-center', 'bottom-left'],
-};
-const compFor = (w, i) => (w < 900 ? 'top-left' : (COMP[w < 1300 ? 'laptop' : w < 1600 ? 'desktop' : 'wide'][i] || 'top-left'));
-
 const MAIN = ['riel-din', 'interruptor-caja-moldeada', 'cargador-de-auto-electrico', 'comando-motor'];
 
 const el = (tag, cls, attrs = {}) => {
@@ -61,7 +52,6 @@ class ExploreBento extends ChintElement {
   render() {
     this._grid = el('div', 'grid');
     this.shadowRoot.append(this._grid);
-    new ResizeObserver(([e]) => { this._w = e.contentRect.width; this._comp(); }).observe(this);
     getMenuFamilies().then((data) => { this._data = data; this.update(); });
   }
 
@@ -76,12 +66,6 @@ class ExploreBento extends ChintElement {
     this._grid.dataset.layout = layout;
     this._grid.dataset.tone = this.getAttribute('tone') || 'gris';
     this._grid.replaceChildren(...list.map((m, i) => this._card(m, i, layout)));
-    this._comp();
-  }
-
-  _comp() {
-    if (this.getAttribute('layout') !== 'compensado' || !this._w) return;
-    this._grid.querySelectorAll('.card').forEach((c, i) => { c.dataset.comp = compFor(this._w, i); });
   }
 
   _card(m, i, layout) {
@@ -102,8 +86,7 @@ class ExploreBento extends ChintElement {
     body.append(title, meta);
     const go = el('span', 'go', { 'aria-hidden': 'true' });
     go.append(icon('arrow-up-right'));
-    // Compensado: la flecha va junto a la cantidad, dentro del bloque de texto, no fija en una esquina.
-    if (layout === 'compensado') { const foot = el('div', 'foot'); body.lastChild.remove(); foot.append(meta, go); body.append(foot); card.append(body); } else card.append(body, go);
+    card.append(body, go);
     return card;
   }
 }
