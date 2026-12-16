@@ -166,6 +166,21 @@
   gap: var(--chint-space-gap-md);
 }
 .family-grid:empty { display: none; }
+/* PROVISORIO (prueba 2026-12-16): cuadrado plano de acento detrás de la ilustración (?plano=brand|info). */
+.family-art { position: relative; display: block; }
+.family-art::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  inline-size: 60%;
+  block-size: 60%;
+  border-radius: var(--chint-radius-md);
+  background: var(--_accent);
+}
+.family-art--brand { --_accent: var(--chint-color-bg-brand-subtle); }
+.family-art--info { --_accent: var(--chint-color-bg-info-subtle); }
+.family-art img { position: relative; display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
 
 /* ── Resultados (como 04 Productos) ─────────────── */
 /* Columna de filtros size/menu-column (Figma 280) + listado, gap space/gap/2xl (Figma 48). */

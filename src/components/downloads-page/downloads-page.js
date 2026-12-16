@@ -298,8 +298,17 @@ export class ChintDownloadsPage extends ChintElement {
       this._familyGrid.replaceChildren(...families.map((f) => {
         const img = el('img', { slot: 'image', src: `${FAMILY_IMAGE_BASE}/${f.slug}.webp`, alt: '', width: 288, height: 288, loading: 'lazy' });
         img.addEventListener('error', () => img.remove(), { once: true });
-        return el('chint-card-family', { size: 'md', layout: 'leading', 'show-arrow': true, 'show-image': true, href: f.href },
-          img, f.name, el('span', { slot: 'detail' }, T.familyDetail(f.count)));
+        // PROVISORIO (prueba 2026-12-16): ?plano=brand|info dibuja un cuadrado plano de acento detrás de la ilustración y
+        // sube la imagen a size/thumbnail-lg (80). Sin el parámetro, la card queda como antes.
+        const accent = new URLSearchParams(location.search).get('plano');
+        const art = accent === 'brand' || accent === 'info'
+          ? el('span', { slot: 'image', class: `family-art family-art--${accent}` }, img)
+          : null;
+        if (art) img.removeAttribute('slot');
+        const card = el('chint-card-family', { size: 'md', layout: 'leading', 'show-arrow': true, 'show-image': true, href: f.href },
+          art || img, f.name, el('span', { slot: 'detail' }, T.familyDetail(f.count)));
+        if (art) card.style.setProperty('--chint-size-thumbnail', 'var(--chint-size-thumbnail-lg)');
+        return card;
       }));
     } catch (err) {
       console.error('[chint] downloads-page:', err);
