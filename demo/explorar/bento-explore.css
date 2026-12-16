@@ -7,7 +7,7 @@
 /* ───────── Card: sin borde, relleno plano ───────── */
 .card { position: relative; isolation: isolate; overflow: hidden; container-type: size; border-radius: var(--chint-radius-xl);
   --pad: var(--chint-space-padding-xl-2xl); --clear-x: 30%; --clear-y: calc(var(--pad) + var(--u) * .9);
-  --s: min(72cqb, 70cqi); --r: 0px; --b: 0px; --gx: 100%; --gy: 0%;
+  --s: min(62cqb, 64cqi); --r: calc(var(--pad) * .75); --b: calc(var(--pad) * .75); --gx: 100%; --gy: 0%;
   background: var(--chint-color-bg-soft); }
 /* Tono azul: el degradé compensa el vacío. Sale de la zona sin texto ni producto (--gx, --gy por card): por defecto arriba a la derecha. */
 [data-tone="azul"] .card { background:
@@ -28,7 +28,7 @@
   stroke-dasharray: 8 92; stroke-dashoffset: 100; opacity: 0; animation: chint-x-pulse linear infinite paused; transition: opacity .4s var(--ease); }
 @keyframes chint-x-pulse { to { stroke-dashoffset: 0; } }
 
-/* Producto entero dentro de la card, abajo a la derecha (nunca cortado: el aire lo da el margen transparente de la foto).
+/* Producto entero dentro de la card, abajo a la derecha (nunca cortado; los collages vienen recortados al contenido, así que el aire lo da --r y --b).
    --s: lado del cuadro del producto · --r y --b: distancia al borde derecho y al de abajo. */
 .stage { position: absolute; z-index: 1; aspect-ratio: 1; inline-size: var(--s); inset-inline-end: var(--r); inset-block-end: var(--b); }
 .prod { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
@@ -51,9 +51,12 @@
 .go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
 
 /* Cards altas: producto grande y levantado, por encima de la flecha. */
-.card[data-i="0"] { --s: min(92cqi, 72cqb); --b: 11cqb; --r: calc((100cqi - var(--s)) / 2); --gx: 100%; --gy: 0%; }
+.card[data-i="0"] { --s: min(84cqi, 62cqb); --b: 13cqb; --r: calc((100cqi - var(--s)) / 2); --gx: 100%; --gy: 0%; }
 /* Card ancha: producto a la derecha a todo el alto; el vacío queda abajo a la izquierda y ahí va el azul. */
-.card[data-i="1"] { --s: min(96cqb, 50cqi); --gx: 0%; --gy: 100%; }
+.card[data-i="1"] { --s: min(78cqb, 48cqi); --r: var(--pad); --b: calc((100cqb - var(--s)) / 2); --gx: 0%; --gy: 100%; }
+
+/* Cargador: el collage es más alto que ancho; se limita el alto para que no suba hasta el título. */
+.card[data-i="2"] { --s: min(54cqb, 64cqi); }
 
 /* ───────── Cantidad y layout por ancho ───────── */
 /* Celular: 4 apiladas. */
@@ -72,7 +75,7 @@
 @container cards (min-width: 1300px) {
   .grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; grid-template-areas: "a b b e" "a c d e"; grid-auto-rows: calc(var(--u) * 3.6); }
   .card:nth-child(5) { display: block; }
-  .card[data-i="4"] { --s: min(92cqi, 64cqb); --b: 11cqb; --r: calc((100cqi - var(--s)) / 2); }
+  .card[data-i="4"] { --s: min(84cqi, 56cqb); --b: 13cqb; --r: calc((100cqi - var(--s)) / 2); }
 }
 /* Wide: 6. */
 @container cards (min-width: 1600px) {
