@@ -152,17 +152,18 @@
 /* ── Explorá por familia ────────────────────────── */
 /* Figma: 40 arriba, 80 abajo (space/padding/xl-2xl, space/padding/4xl); encabezado y grilla con 48 (space/gap/2xl);
    card/family md en 3 columnas con gap space/gap/md. */
-.families .inner {
+.families {
   display: flex;
   flex-direction: column;
   gap: var(--chint-space-gap-2xl);
-  padding-block: var(--chint-space-padding-xl-2xl) var(--chint-space-padding-4xl);
+  padding-block-end: var(--chint-space-padding-4xl);
 }
+.families .inner { padding-block-start: var(--chint-space-padding-xl-2xl); }
 .types .inner {
   display: flex;
   flex-direction: column;
   gap: var(--chint-space-gap-2xl);
-  padding-block-start: var(--chint-space-padding-xl-2xl);
+  padding-block-end: var(--chint-space-padding-4xl);
 }
 .families:not([data-empty]) .heading-empty,
 .families[data-empty] .heading-default { display: none; }
@@ -172,20 +173,25 @@
   gap: var(--chint-space-gap-md);
 }
 .family-grid:empty { display: none; }
-/* Carrusel de familias: section/related-products sin su banda gris ni su encabezado (el título es el de la página). */
-.family-carousel { background: transparent; padding: 0; }
+/* Carrusel de familias: section/related-products en modo bleed (a todo el ancho; la siguiente card asoma), sin su banda
+   gris ni su encabezado (el título es el de la página). */
+.family-carousel { background: transparent; padding-block: 0; }
 .family-carousel::part(heading) { display: none; }
 .family-carousel:empty { display: none; }
 
-/* Card de familia: fondo gris, foto del producto y forma suave detrás. Toda la card es un link.
-   PROVISORIO: sin nodo en Figma. TODO (diseño): card, forma y tamaños. */
+/* Card de familia: cuadrada, fondo gris, botón redondo arriba a la izquierda, foto del producto sobre una forma suave y
+   el nombre abajo a la izquierda (referencia de diseño 1785:44). Toda la card es un link.
+   PROVISORIO: sin nodo de componente en Figma. TODO (diseño): card, forma, botón y tamaños. */
 .fam-card {
+  position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--chint-space-gap-md);
-  block-size: 100%;
-  padding: var(--chint-space-padding-md-lg);
+  justify-content: flex-end;
+  aspect-ratio: 1;
+  padding: var(--chint-space-padding-lg);
+  overflow: hidden;
   border-radius: var(--chint-radius-xl);
   background: var(--chint-color-bg-subtle);
   color: var(--chint-color-text-primary);
@@ -196,48 +202,62 @@
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
 }
-.fam-media {
-  position: relative;
-  isolation: isolate;
+/* Zona de la foto: toda la card menos la franja del nombre. Forma suave (bg/page) y un vidrio muy claro (bg/brand-subtle). */
+.fam-art {
+  position: absolute;
+  inset: 0 0 38% 0;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  aspect-ratio: 4 / 3;
+  z-index: -1;
 }
-/* Forma suave (bg/page) detrás y un vidrio muy claro (bg/brand-subtle) que se solapa con ella. */
-.fam-media::before,
-.fam-media::after { content: ""; position: absolute; z-index: -1; }
-.fam-media::before {
-  inset-inline-end: 4%;
-  inset-block-end: 0;
-  inline-size: 56%;
-  block-size: 80%;
-  border-radius: var(--chint-radius-lg);
+.fam-art::before,
+.fam-art::after { content: ""; position: absolute; z-index: -1; }
+.fam-art::before {
+  inset-inline-end: 8%;
+  inset-block: 14% 0;
+  inline-size: 62%;
+  border-radius: var(--chint-radius-xl);
   background: var(--chint-color-bg-page);
 }
-.fam-media::after {
-  inset-inline-end: 30%;
-  inset-block-end: 10%;
-  inline-size: 34%;
-  block-size: 44%;
-  border-radius: var(--chint-radius-md);
+.fam-art::after {
+  inset-inline-end: 44%;
+  inset-block-end: 6%;
+  inline-size: 28%;
+  block-size: 36%;
+  border-radius: var(--chint-radius-lg);
   background: color-mix(in srgb, var(--chint-color-bg-brand-subtle) 80%, transparent);
   border: var(--chint-border-default) solid color-mix(in srgb, var(--chint-color-bg-page) 80%, transparent);
   -webkit-backdrop-filter: blur(var(--chint-space-gap-xs));
   backdrop-filter: blur(var(--chint-space-gap-xs));
 }
-.fam-media img {
+.fam-art img {
+  position: relative;
   display: block;
   inline-size: 100%;
   block-size: 100%;
+  min-block-size: 0;
   object-fit: contain;
-  object-position: left center;
-  padding-inline-end: 22%;
+  padding: var(--chint-space-padding-xl) var(--chint-space-padding-lg) 0;
   box-sizing: border-box;
 }
-.fam-placeholder { inline-size: var(--chint-icon-lg); block-size: var(--chint-icon-lg); color: var(--chint-color-icon-brand); opacity: var(--chint-opacity-placeholder); }
+.fam-placeholder { inline-size: var(--chint-icon-2xl); block-size: var(--chint-icon-2xl); color: var(--chint-color-icon-brand); opacity: var(--chint-opacity-placeholder); }
+.fam-go {
+  position: absolute;
+  inset-block-start: var(--chint-space-padding-lg);
+  inset-inline-start: var(--chint-space-padding-lg);
+  display: grid;
+  place-items: center;
+  inline-size: var(--chint-size-thumbnail-sm);
+  block-size: var(--chint-size-thumbnail-sm);
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-bg-brand);
+  color: var(--chint-color-text-on-brand);
+}
 .fam-text { display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); min-inline-size: 0; overflow-wrap: anywhere; }
 .fam-count { color: var(--chint-color-text-secondary); }
 @media (hover: hover) and (pointer: fine) {
+  .fam-card:hover .fam-go { background: var(--chint-color-bg-brand-hover); }
   .fam-card:hover .fam-name { color: var(--chint-color-text-brand); }
 }
 

@@ -173,11 +173,13 @@ export class ChintDownloadsPage extends ChintElement {
     // ── Explorá por familia (estado inicial) / O explorá por familia (sin resultados).
     // Carrusel de familias (section/related-products sin su encabezado, que es el de la página). PROVISORIO: cards
     // propias sin nodo en Figma (fondo gris y forma suave detrás de la foto). TODO (diseño).
-    this._familyGrid = el('chint-section-related-products', { class: 'family-carousel' });
-    this._families = el('section', { class: 'families', hidden: true }, inner('',
-      el('div', { class: 'heading heading-default' }, slot('families-heading')),
-      el('div', { class: 'heading heading-empty' }, slot('families-empty-heading')),
-      this._familyGrid));
+    this._familyGrid = el('chint-section-related-products', { class: 'family-carousel', bleed: true });
+    // El carrusel va fuera de .inner para ocupar todo el ancho de la pantalla (bleed): la siguiente card asoma y se corta.
+    this._families = el('section', { class: 'families', hidden: true },
+      inner('',
+        el('div', { class: 'heading heading-default' }, slot('families-heading')),
+        el('div', { class: 'heading heading-empty' }, slot('families-empty-heading'))),
+      this._familyGrid);
 
     // ── Con resultados: columna con el filtro de familia (≥ 1024) + barra, grilla y paginación.
     this._asideGroup = el('div', { class: 'aside-groups' });
@@ -237,7 +239,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._skeleton = skeleton('section', 'results', inner('results-body',
       el('div', { class: 'aside' }, sk.filters(1, { nav: false })),
       el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar({ search: false })), sk.cards(6))));
-        this.shadowRoot.append(hero, crumbs, this._status, this._skeleton, this._empty, this._results, this._types, this._families, this._faq, cta, this._modal);
+        this.shadowRoot.append(hero, crumbs, this._status, this._skeleton, this._empty, this._results, this._families, this._types, this._faq, cta, this._modal);
     this._readState();
     this._search.value = this._query;
     this._layoutSearch();
@@ -327,15 +329,17 @@ export class ChintDownloadsPage extends ChintElement {
       this._familyGrid.replaceChildren(...families.map((f) => {
         const img = el('img', { slot: 'image', src: `${FAMILY_IMAGE_BASE}/${f.slug}.webp`, alt: '', width: 288, height: 288, loading: 'lazy' });
         img.addEventListener('error', () => img.remove(), { once: true });
-        // Card vertical en fondo gris: foto de un producto de la familia sobre una forma suave. Sin foto, placeholder/image.
+        // Card cuadrada en fondo gris (referencia 1785:44): botón redondo arriba a la izquierda, foto de un producto de la
+        // familia sobre una forma suave y el nombre abajo a la izquierda. Sin foto, placeholder/image.
         img.removeAttribute('slot');
-        const media = el('span', { class: 'fam-media' }, img);
+        const art = el('span', { class: 'fam-art' }, img);
         const placeholder = icon('placeholder-image');
         placeholder.classList.add('fam-placeholder');
-        img.addEventListener('error', () => { img.remove(); media.append(placeholder); }, { once: true });
-        return el('a', { class: 'fam-card', href: f.href }, media,
+        img.addEventListener('error', () => { img.remove(); art.append(placeholder); }, { once: true });
+        const go = el('span', { class: 'fam-go', 'aria-hidden': 'true' }, icon('arrow-up-right'));
+        return el('a', { class: 'fam-card', href: f.href }, art, go,
           el('span', { class: 'fam-text' },
-            el('span', { class: 'fam-name role-body-lg-strong' }, f.name),
+            el('span', { class: 'fam-name role-body-xl-strong' }, f.name),
             el('span', { class: 'fam-count role-body-sm' }, T.familyDetail(f.count))));
       }));
     } catch (err) {
