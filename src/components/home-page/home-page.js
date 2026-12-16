@@ -1,5 +1,5 @@
 // <chint-home-page> · Figma: página 01 Home (20:2), frame «Home — Desktop 2561» (577:1679). Ver README.md.
-// Orden: hero (carrusel de imágenes) → Destacados → Categorías → Sobre CHINT → Blog → Descargas → Preguntas frecuentes →
+// Orden: hero (carrusel de imágenes) → Categorías → Sobre CHINT → Destacados → Blog → Descargas → Preguntas frecuentes →
 // Newsletter. navbar y footer no son parte de este componente: van en la página.
 // Todo el texto llega por slot desde el HTML de la página (indexable). Lo que arma el componente: los destacados
 // (card/product, desde los slugs de `featured`), las categorías (card/category, desde src/data/familias.js) y el
@@ -127,7 +127,7 @@ export class ChintHomePage extends ChintElement {
         el('div', { class: 'newsletter-text' }, slot('newsletter-title'), slot('newsletter-text')),
         el('div', { class: 'newsletter-control' }, this._form, this._message))), 'newsletter-title');
 
-    this.shadowRoot.append(hero, categories, this._featuredBand, about, articles, downloads, faq, newsletter);
+    this.shadowRoot.append(hero, categories, about, this._featuredBand, articles, downloads, faq, newsletter);
   }
 
   update(name) {
