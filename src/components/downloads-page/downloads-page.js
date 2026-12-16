@@ -138,7 +138,6 @@ export class ChintDownloadsPage extends ChintElement {
     this._search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 250); });
     this._search.addEventListener('chint:search-submit', search);
 
-    const crumbs = inner('crumbs', slot('breadcrumbs'));
     this._status = el('p', { class: 'status role-body', role: 'status' });
 
     // ── Sin resultados: aviso con la búsqueda sugerida y acciones.
@@ -239,7 +238,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._skeleton = skeleton('section', 'results', inner('results-body',
       el('div', { class: 'aside' }, sk.filters(1, { nav: false })),
       el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar({ search: false })), sk.cards(6))));
-        this.shadowRoot.append(hero, crumbs, this._status, this._skeleton, this._empty, this._results, this._types, this._families, this._faq, cta, this._modal);
+        this.shadowRoot.append(hero, this._status, this._skeleton, this._empty, this._results, this._types, this._families, this._faq, cta, this._modal);
     this._readState();
     this._search.value = this._query;
     this._layoutSearch();

@@ -8,7 +8,6 @@ Orden: migas → hero → Sobre CHINT (familias) → Coresa Group → blog → A
 
 ```html
 <chint-about-page>
-  <chint-breadcrumbs slot="breadcrumbs"><a href="/">Inicio</a><span>Nosotros</span></chint-breadcrumbs>
   <h1 slot="title">Nosotros</h1>
   <img slot="hero-image" src="…" alt="Línea de productos CHINT">
   <p slot="lead">Desde 2010 acercamos la línea completa de material eléctrico CHINT…</p>
@@ -36,7 +35,6 @@ Orden: migas → hero → Sobre CHINT (familias) → Coresa Group → blog → A
 
 | Slot | Contenido | Notas |
 | --- | --- | --- |
-| `breadcrumbs` | `<chint-breadcrumbs>` | Inicio / Nosotros. |
 | `title` | `<h1>` | Oculto a la vista (el diseño no muestra título). Ver TODO. |
 | `hero-image` | `<img>` | Recortada (`object-fit: cover`), `radius/lg`. |
 | `lead` | `<p>` | `role/body-xl` en `color/text/secondary`, centrado. |

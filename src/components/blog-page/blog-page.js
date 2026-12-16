@@ -19,6 +19,7 @@ import '../filter-drawer/filter-drawer.js';
 import '../button/button.js';
 import '../card-family/card-family.js';
 import css from './blog-page.css?inline';
+import '../accent/accent.js';
 
 // Textos de interfaz (Figma) y de los estados de datos de la demo.
 const T = {
@@ -93,7 +94,7 @@ export class ChintBlogPage extends ChintElement {
     this._more = el('chint-button', { type: 'secondary', class: 'more' }, T.more);
     this._more.addEventListener('click', () => { this._limit += PAGE; this._apply(); });
     const main = el('div', { class: 'main' },
-      el('div', { class: 'titles' }, el('div', { class: 'accent-title' }, slot('title')), slot('lead')),
+      el('div', { class: 'titles' }, el('div', { class: 'accent-title' }, el('chint-accent', { menu: 'menu2' }), slot('title')), slot('lead')),
       this._featured, this._grid, this._status, el('div', { class: 'paging' }, this._more));
 
     // Explorar por familia: encabezado de la página y card/family md Leading con la cantidad de publicaciones.
@@ -102,7 +103,6 @@ export class ChintBlogPage extends ChintElement {
       inner('families-inner', el('div', { class: 'families-heading' }, slot('families-heading'), slot('families-lead')), this._familyGrid));
 
     this.shadowRoot.append(
-      inner('crumbs', slot('breadcrumbs')),
       inner('body', aside, main),
       this._familiesBand,
       this._drawer,

@@ -81,9 +81,6 @@
 .hero-search { inline-size: 100%; max-inline-size: calc(2 * var(--chint-layout-measure-wide)); }
 .hero-search chint-search-bar { inline-size: 100%; }
 
-/* Migas: Figma 24 arriba y abajo (frame de 48 con la miga de 24): space/padding/lg. */
-.crumbs { padding-block: var(--chint-space-padding-lg) 0; }
-
 .status {
   margin: 0;
   padding: var(--chint-space-section-padding-top) var(--chint-layout-gutter);
@@ -156,15 +153,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--chint-space-gap-2xl);
-  padding-block-end: var(--chint-space-padding-4xl);
+  padding-block-end: var(--chint-space-section-md);
 }
 /* Tipo de descarga va primero; sin resultados, familias va sola y lleva el aire de arriba. */
-.families[data-empty] { padding-block-start: var(--chint-space-padding-xl-2xl); }
+.families[data-empty] { padding-block-start: var(--chint-space-padding-3xl); }
 .types .inner {
   display: flex;
   flex-direction: column;
   gap: var(--chint-space-gap-2xl);
-  padding-block: var(--chint-space-padding-xl-2xl) var(--chint-space-padding-4xl);
+  padding-block: var(--chint-space-padding-3xl) var(--chint-space-section-md);
 }
 .families:not([data-empty]) .heading-empty,
 .families[data-empty] .heading-default { display: none; }

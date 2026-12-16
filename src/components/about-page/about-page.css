@@ -4,7 +4,6 @@
 [hidden] { display: none !important; }
 
 /* Contenido alineado: gutter a los lados y ancho máximo layout/max-width (Figma 2560: 1792 centrado). */
-.crumbs,
 .inner {
   box-sizing: border-box;
   inline-size: 100%;
@@ -12,9 +11,6 @@
   margin-inline: auto;
   padding-inline: var(--chint-layout-gutter);
 }
-
-/* Migas: Figma 16 arriba y abajo (frame de 56 con la miga de 24). */
-.crumbs { padding-block: var(--chint-space-padding-md); }
 
 /* Secciones: space/section/padding-* (48 · 32 · 24) y gap space/gap/2xl entre encabezado y contenido. */
 .about .inner,

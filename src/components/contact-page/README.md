@@ -2,13 +2,12 @@
 
 Figma: [09 Contacto — dirección D (elegida) · 1635:4074](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1635-4074): Desktop 1440 ([1639:5903](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1639-5903)) y Mobile 390 ([1640:4621](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1640-4621)). Sin título ni bajada visibles (pedido del equipo, 2026-12-04). Campos por tipo y formulario enviado: propuesta anterior [1628:6050](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1628-6050) (Garantía `1628:4031`, Trabajá con nosotros `1628:4229`, enviado `1628:4329`). Captura del sitio actual: [image 1 · 984:16605](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=984-16605).
 
-> Composición de la página 09 Contacto (no es un componente de 00 Componentes). Usa tab/list con tab/choice (tipo de consulta), field/dropdown (Provincia, Área), field/text (`1624:5192`), field/file (`1625:5143`), breadcrumbs y button.
+> Composición de la página 09 Contacto (no es un componente de 00 Componentes). Usa tab/list con tab/choice (tipo de consulta), field/dropdown (Provincia, Área), field/text (`1624:5192`), field/file (`1625:5143`), button.
 
 ```html
 <chint-contact-page>
   <img slot="hero-image" src="…" alt="">
   <h1 slot="title">¿Dudas, consultas, sugerencias? ¡Escribinos!</h1>
-  <chint-breadcrumbs slot="breadcrumbs"><a href="/">Inicio</a><span>Contacto</span></chint-breadcrumbs>
   <h2 slot="types" data-chint-type="tecnicas" data-chint-icon="wrench">Consultas Técnicas</h2>
   <p slot="descriptions" data-chint-type="tecnicas">Consultas sobre productos, instalación, compatibilidad o documentación técnica.</p>
   <h2 slot="types" data-chint-type="comerciales">Consultas Comerciales</h2>
@@ -28,7 +27,6 @@ navbar y footer no son parte del componente: van en la página (demo: `demo/cont
 | --- | --- | --- | --- | --- |
 | Foto del encabezado | slot `hero-image` | `<img>` | — | Detrás del título y la tarjeta, llena el alto de la pantalla (menos el navbar); `object-fit: cover` anclada abajo, con velo `color/bg/brand` a `opacity/scrim`, sin onda. Tiene que ser alta (la demo: 1920 × 1600) para no pixelarse. Con `width` y `height`. |
 | Título | slot `title` | `<h1>` | — | Oculto a la vista: queda en la página (indexable y para lectores de pantalla). |
-| Migas | slot `breadcrumbs` | `<chint-breadcrumbs>` | — | Arriba de la foto, en el gutter. |
 | Tipos de consulta | slot `types` | un `<h2>` por tipo, con `data-chint-type` | — | Una pestaña tab/choice por h2, con el ícono de Lucide de `data-chint-icon`. El h2 del tipo elegido se muestra arriba del formulario (`role/heading-2`). `data-chint-type` es el valor de `?tipo=`. |
 | Descripción de cada tipo | slot `descriptions` | un `<p>` por tipo, mismo `data-chint-type` | — | `role/body` en `color/text/secondary`, debajo del h2. Opcional. |
 | — | `endpoint` | URL | `config.contactEndpoint` | Destino del envío. Sin destino, el envío falla con aviso. |

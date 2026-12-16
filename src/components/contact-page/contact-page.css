@@ -48,14 +48,6 @@
   white-space: nowrap;
 }
 
-/* Migas: arriba del encabezado (Figma dirección D), alineadas con el gutter, space/padding/sm-md arriba y abajo. */
-.crumbs {
-  box-sizing: border-box;
-  max-inline-size: calc(var(--chint-layout-max-width) + 2 * var(--chint-layout-gutter));
-  margin-inline: auto;
-  padding: var(--chint-space-padding-sm-md) var(--chint-layout-gutter);
-}
-
 /* ── Tarjeta del formulario ─────────────────────── */
 /* Sobre la banda del encabezado. Ancho de 2 × layout/measure-wide (1040): con Futura BT, las cuatro pestañas
    con el nombre al lado del ícono no entran en menos. Arriba y abajo space/padding/4xl, sobre la foto. */

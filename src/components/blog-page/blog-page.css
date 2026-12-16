@@ -11,9 +11,6 @@
   padding-inline: var(--chint-layout-gutter);
 }
 
-/* Migas: frame de 56 con la miga de 24 (16 arriba y abajo). */
-.crumbs { padding-block: var(--chint-space-padding-md); }
-
 /* ── Cuerpo: columna de filtros + columna principal ──
    Figma: columna de 272 y gap 48. TODO (token): ancho de 272 sin token; se usa size/menu-column (280), como 04 Productos. */
 .body {
@@ -21,7 +18,7 @@
   grid-template-columns: var(--chint-size-menu-column) minmax(0, 1fr);
   align-items: start;
   gap: var(--chint-space-gap-2xl);
-  padding-block: var(--chint-space-padding-lg) var(--chint-space-section-padding-bottom);
+  padding-block: var(--chint-space-padding-3xl) var(--chint-space-section-padding-bottom);
 }
 
 .aside { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); min-inline-size: 0; }

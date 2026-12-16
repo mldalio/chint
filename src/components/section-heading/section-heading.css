@@ -14,16 +14,6 @@
   min-inline-size: 0;
 }
 
-/* accent · Menu=Menu2: barra size/accent-width × size/accent-height en gradient/brand-vertical. Radio radius/2xs
-   (2026-12-16, antes radius/xs): esquinas apenas redondeadas, como button/icon y el logo. TODO Figma. */
-.accent {
-  flex: none;
-  inline-size: var(--chint-size-accent-width);
-  block-size: var(--chint-size-accent-height);
-  background: var(--chint-gradient-brand-vertical);
-  border-radius: var(--chint-radius-2xs);
-}
-
 /* Título: encabezado de la página por slot, en role/heading-2. */
 ::slotted([slot="title"]) {
   margin: 0;

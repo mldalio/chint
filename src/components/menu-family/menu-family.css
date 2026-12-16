@@ -38,14 +38,7 @@
 }
 
 /* accent Menu=Default: barra en gradient/brand-vertical, solo en Selected. */
-.accent {
-  display: none;
-  flex: none;
-  inline-size: var(--chint-size-accent-sm-width);
-  block-size: var(--chint-size-accent-sm-height);
-  border-radius: var(--chint-radius-xs);
-  background: var(--chint-gradient-brand-vertical);
-}
+.accent { display: none; }
 .chevron { display: none; color: var(--chint-color-icon-default); }
 
 /* ── Device=Desktop ─────────────────────────────── */

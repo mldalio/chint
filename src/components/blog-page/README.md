@@ -6,7 +6,6 @@ Listado del blog. Las publicaciones llegan como `<chint-card-blog-article>` en e
 
 ```html
 <chint-blog-page>
-  <chint-breadcrumbs slot="breadcrumbs">…</chint-breadcrumbs>
   <h1 slot="title">Blog</h1>
   <p slot="lead">Guías, videos y notas técnicas…</p>
   <chint-card-blog-article slot="posts" data-chint-type="video" data-chint-family="comando-motor" data-chint-featured href="/blog/…">…</chint-card-blog-article>
@@ -19,7 +18,7 @@ Listado del blog. Las publicaciones llegan como `<chint-card-blog-article>` en e
 
 | Slot / atributo | Qué |
 | --- | --- |
-| `breadcrumbs`, `title` (h1), `lead` | Encabezado. |
+| `title` (h1), `lead` | Encabezado. Sin migas (2026-12-16). |
 | `posts` | Cards de publicación. `data-chint-type`: `article` · `video` · `guide`; `data-chint-family`: slug de Macro_Familia; `data-chint-featured`: destacada (Size=Featured arriba, solo sin filtros). |
 | `families-heading`, `families-lead` | Banda «Explorar por familia» (card/family md Leading con nombre e imagen de `src/data/familias.js`; solo familias con publicaciones). |
 

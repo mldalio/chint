@@ -26,6 +26,7 @@ import '../field-dropdown/field-dropdown.js';
 import '../button/button.js';
 import '../button-icon/button-icon.js';
 import css from './contact-page.css?inline';
+import '../accent/accent.js';
 
 // Textos de interfaz. Etiquetas y opciones: las del sitio actual (con los signos de apertura corregidos).
 // Placeholders, ayudas y mensajes: los de la propuesta de Figma (1628:6050). TODO (equipo): revisar los textos nuevos.
@@ -120,7 +121,6 @@ export class ChintContactPage extends ChintElement {
     const slot = (name) => (this._slots[name] = el('slot'));
 
     // ── Encabezado: banda con foto a sangre y velo color/bg/brand (Figma dirección D), sin título visible.
-    const crumbs = el('div', { class: 'crumbs' }, slot('breadcrumbs'));
 
     this._tabs = el('chint-tab-list', { class: 'tabs', 'aria-label': T.tabs });
     this._tabs.addEventListener('change', () => this._onTab());
@@ -144,7 +144,7 @@ export class ChintContactPage extends ChintElement {
     this._form.addEventListener('change', (e) => this._revalidate(e));
 
     this._panel = el('div', { class: 'panel', role: 'tabpanel' },
-      el('div', { class: 'heading' }, el('div', { class: 'accent-title' }, slot('types')), slot('descriptions')), this._form);
+      el('div', { class: 'heading' }, el('div', { class: 'accent-title' }, el('chint-accent', { menu: 'menu2' }), slot('types')), slot('descriptions')), this._form);
 
     // Tarjeta sobre la foto: la foto del encabezado ocupa toda la pantalla y queda detrás de la tarjeta.
     const main = el('div', { class: 'inner' }, el('div', { class: 'card' }, this._tabs, this._panel));
@@ -157,7 +157,7 @@ export class ChintContactPage extends ChintElement {
     // al lado del ícono (Figma muestra Desktop 1440 y Mobile 390). TODO (diseño): confirmar el corte.
     this._narrow = window.matchMedia('(max-width: 1199px)');
     this._narrow.addEventListener('change', () => this._setTabLayout());
-    this.shadowRoot.append(crumbs, hero);
+    this.shadowRoot.append(hero);
 
     // Los textos pueden llegar o cambiar después (Webflow o JS de la página).
     new MutationObserver(() => this._sync()).observe(this, { childList: true, subtree: true, characterData: true });
@@ -173,7 +173,7 @@ export class ChintContactPage extends ChintElement {
   _typeId(h, i) { return h.dataset.chintType || `tipo-${i + 1}`; }
 
   _sync() {
-    for (const name of ['hero-image', 'title', 'breadcrumbs']) this._slots[name].assign(...this._bySlot(name));
+    for (const name of ['hero-image', 'title']) this._slots[name].assign(...this._bySlot(name));
     const types = this.types;
     const key = types.map((h, i) => `${this._typeId(h, i)}|${h.dataset.chintIcon ?? ''}|${h.textContent.trim()}`).join('\n');
     if (key !== this._typesKey) {

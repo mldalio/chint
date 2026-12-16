@@ -22,7 +22,6 @@ El estado sale de la URL (`docs/urls.md`):
   <img slot="hero-image" src="…" alt="">
   <h1 slot="title">Fichas técnicas, manuales y catálogos</h1>
   <p slot="lead">Buscá por código, modelo o familia y descargá la documentación de cada producto CHINT.</p>
-  <chint-breadcrumbs slot="breadcrumbs"><a href="/">Inicio</a><span>Descargas</span></chint-breadcrumbs>
 
   <chint-section-heading slot="types-heading"><h2 slot="title">Explorá por tipo de documento</h2></chint-section-heading>
   <chint-section-heading slot="families-heading" show-link href="/descargas?ver=todos"><h2 slot="title">Explorá por familia</h2></chint-section-heading>
@@ -55,7 +54,6 @@ El estado sale de la URL (`docs/urls.md`):
 | --- | --- | --- |
 | `hero-image` | `<img alt="">` | Foto de fondo del encabezado (decorativa), con velo `color/bg/brand` y la onda de marca (SVG de Figma, dentro del componente). |
 | `title` · `lead` | `<h1>` · `<p>` | `role/heading-2` y `role/body` en `color/text/inverse`, centrados. |
-| `breadcrumbs` | `<chint-breadcrumbs>` | Debajo del encabezado. |
 | `types-heading` | section/heading | «Explorá por tipo de documento» (estado inicial, antes de las familias): card/family md con un ícono glass (`<chint-icon-glass>`) por tipo. **Provisorio, sin nodo en Figma**: solo Fichas técnicas lleva link (`?ver=todos`); el resto queda sin link hasta que la base tenga esos archivos. |
 | `families-heading` · `families-empty-heading` | section/heading | El primero en el estado inicial; el segundo («O explorá por familia») en el sin resultados. |
 | `faq-heading` · `faq-body` · `faq-link` · `faq` | `<h2>` · `<p>` · `<a>` · `<chint-faq-item>` | Solo en el estado inicial. Intro (1 parte) + lista (2 partes); apilado por debajo de 1024. |

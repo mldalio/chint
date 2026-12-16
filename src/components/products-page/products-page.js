@@ -30,6 +30,7 @@ import '../download-row/download-row.js';
 import '../code-guide/code-guide.js';
 import { explainCode } from '../../data/nomenclatura.js';
 import css from './products-page.css?inline';
+import '../accent/accent.js';
 
 /** Productos por página (nota de Figma: 24, cierra en grillas de 3 y 4). */
 const PAGE_SIZE = 24;
@@ -269,7 +270,7 @@ export class ChintProductsPage extends ChintElement {
     const crumbs = el('chint-breadcrumbs', {}, L.breadcrumbs.map((c) => (c.href ? el('a', { href: c.href }, c.label) : el('span', {}, c.label))));
 
     // Encabezado: el <h1> del CMS (slot title); sin él (demo), el nombre del nivel.
-    const titleRow = el('div', { class: 'title-row' }, el('div', { class: 'title accent-title' }, el('slot', { name: 'title' }, el('span', { class: 'fallback-title' }, L.title))));
+    const titleRow = el('div', { class: 'title-row' }, el('div', { class: 'title accent-title' }, el('chint-accent', { menu: 'menu2' }), el('slot', { name: 'title' }, el('span', { class: 'fallback-title' }, L.title))));
     // Buscador del nivel: search/bar Size=sm dentro de results/toolbar (Compact en Mobile). Filtra la grilla en el lugar.
     this._search = el('chint-search-bar', { slot: 'search', size: 'sm', name: 'q', value: this._query || null, 'aria-label': T.searchLabel(L) });
     // Búsqueda en vivo (decisión 2026-12-09): al escribir (con una pausa corta) o con Enter, el listado pasa a ser
