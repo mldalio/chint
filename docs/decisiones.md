@@ -682,3 +682,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 ## 2026-12-15 · Categorías de la home en bento
 - 01 Home reemplaza la grilla de card/category por `<chint-bento-categories>` (6 cards, degradé gris sin borde, patrón sutil por producto, imagen estática). Sin card «Todas las categorías». Sin nodo en Figma por ahora. `card-category` no se tocó.
+
+## 2026-12-16 · Bento de categorías «gris con toque azul»
+
+- `<chint-bento-categories>` pasa a la dirección elegida en `demo/explorar/home-cards.html`: card `bg/soft` con degradé `bg/brand-subtle` suave, circuito que esquiva el título y corre con hover, flecha blanca que pasa a `bg/brand`, cantidad de cards por ancho (4 · 5 · 4 · 5 · 6).
+- Sin Cargador de auto eléctrico. Orden: Riel DIN, Interruptor caja moldeada, Comando motor, Medición, Seccionador y conmutador, Factor de potencia.
+- Imagen: collage fijo de 3 productos de la base por categoría (provisorio, `demo/fixtures/collages-categorias.json`). Sin nodo en Figma (`TODO` diseño).

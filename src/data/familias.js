@@ -12,6 +12,8 @@ import menu from './menu-familias.json';
 import { macroName, familyName } from './nombres.js';
 // PROVISORIO: imagen de cada categoría (01 Home) exportada de Figma. TODO (datos): imagen de cada categoría en la base.
 import categoryImages from '../../demo/fixtures/imagenes-categorias.json';
+// PROVISORIO: collage de 3 productos por categoría (bento de 01 Home). TODO (datos): imagen de cada categoría en la base.
+import categoryCollages from '../../demo/fixtures/collages-categorias.json';
 
 /** URL de la página de una familia o subfamilia: /productos/<familia>/<subfamilia> (docs/urls.md). */
 export const familyHref = (...slugs) => ['/productos', ...slugs].join('/');
@@ -59,6 +61,7 @@ function present(rows) {
       slug,
       href: familyHref(slug),
       image: categoryImages[slug] ?? null,
+      collage: categoryCollages[slug] ?? null,
       count: m.count,
       families: ordered(m.families, names.familia).map((f) => ({
         code: f.code,
@@ -75,7 +78,7 @@ function present(rows) {
 /**
  * Nunca falla: sin datos, devuelve una lista vacía y el menú queda sin familias.
  * Con Typesense resuelve en el acto (el árbol ya está en el bundle).
- * @returns {Promise<Array<{ code, name, slug, href, count, image, families: Array<{ code, name, slug, href, count, image }> }>>}
+ * @returns {Promise<Array<{ code, name, slug, href, count, image, collage, families: Array<{ code, name, slug, href, count, image }> }>>}
  */
 export async function getMenuFamilies() {
   try {

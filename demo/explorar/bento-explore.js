@@ -13,8 +13,7 @@ const MAIN = ['riel-din', 'interruptor-caja-moldeada', 'comando-motor', 'medicio
 
 /* Collage fijo de 3 productos por familia, armado con fotos de la base (scripts en el scratchpad de la exploración:
    se eligen 3 SKU por familia, se recortan y se componen en un PNG transparente). Reemplaza la imagen de categoría. */
-const COLLAGES = new Set(MAIN);
-const collage = (m) => (COLLAGES.has(m.slug) ? `/demo/explorar/collages/${m.slug}.png` : m.image);
+const collage = (m) => m.collage || m.image;
 
 
 const el = (tag, cls, attrs = {}) => {

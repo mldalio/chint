@@ -82,8 +82,8 @@ export class ChintHomePage extends ChintElement {
     this._featured = el('chint-section-related-products', { class: 'featured', hidden: true },
       el('slot', { name: 'featured-heading', slot: 'title' }));
 
-    // ── Categorías: section/heading + bento de categorías (datos propios, src/data/familias.js). Sobre blanco: las cards
-    // son un degradé gris sin borde.
+    // ── Categorías: bento de categorías (datos propios, src/data/familias.js). Sobre blanco: cards grises con toque azul
+    // y collage de productos.
     const categories = el('section', {}, inner('stack', el('chint-bento-categories')));
 
     // ── Sobre CHINT: banner con imagen, velo y texto (eyebrow, h2, bajada, botón).
