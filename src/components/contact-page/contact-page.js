@@ -2,15 +2,15 @@
 // Desktop 1440 (1639:5903) y Mobile 390 (1640:4621). Campos por tipo y formulario enviado: propuesta anterior
 // (1628:6050: 1628:4031, 1628:4229 y 1628:4329). Ver README.md.
 //
-// Orden: migas → encabezado con foto (como 05 Descargas) → tarjeta que flota sobre el encabezado con las pestañas
-// tab/choice de los tipos de consulta → h2 y descripción del tipo elegido → formulario del tipo (field/text,
+// Orden: migas → banda con foto, h1 y bajada → tarjeta montada sobre la banda (space/section/lg) con las pestañas
+// tab/choice → descripción del tipo (en Mobile, también el h2) → formulario del tipo (field/text,
 // field/dropdown, field/file) → button Primary lg.
 // navbar y footer no son parte de este componente: van en la página.
 //
-// Texto desde el HTML de la página (indexable): h1 y bajada del encabezado, migas, un h2 por tipo de consulta (slot
-// types, con data-chint-type y el ícono de su pestaña en data-chint-icon) y su descripción (slot descriptions, mismo data-chint-type). Asignación manual de slots:
-// el componente muestra solo el h2 y la descripción del tipo elegido. Los campos son los del sitio actual por tipo
-// y sus textos están acá.
+// Texto desde el HTML de la página (indexable): h1 (slot title), bajada (slot lead), migas, un h2 por tipo de consulta
+// (slot types, con data-chint-type y el ícono de su pestaña en data-chint-icon) y su descripción (slot descriptions,
+// mismo data-chint-type). Asignación manual de slots: el componente muestra solo el h2 y la descripción del tipo
+// elegido. Los campos son los del sitio actual por tipo y sus textos están acá.
 //
 // Envío: fetch POST a `endpoint` o, sin atributo, a config.contactEndpoint (TODO equipo: webhook de n8n). Sin archivo,
 // JSON (como antes); con archivo (ticket o CV), multipart/form-data. Validación en el componente y honeypot
@@ -119,7 +119,7 @@ export class ChintContactPage extends ChintElement {
     this._slots = {};
     const slot = (name) => (this._slots[name] = el('slot'));
 
-    // ── Encabezado: banda con foto a sangre y velo color/bg/brand (Figma dirección D), sin título visible.
+    // ── Encabezado: banda con foto a sangre y velo color/bg/brand (Figma dirección D).
     const crumbs = el('div', { class: 'crumbs' }, slot('breadcrumbs'));
 
     this._tabs = el('chint-tab-list', { class: 'tabs', 'aria-label': T.tabs });
@@ -144,20 +144,17 @@ export class ChintContactPage extends ChintElement {
     this._form.addEventListener('change', (e) => this._revalidate(e));
 
     this._panel = el('div', { class: 'panel', role: 'tabpanel' },
-      el('div', { class: 'heading' }, el('div', { class: 'accent-title' }, slot('types')), slot('descriptions')), this._form);
+      el('div', { class: 'heading' }, slot('types'), slot('descriptions')), this._form);
 
-    // Tarjeta sobre la foto: la foto del encabezado ocupa toda la pantalla y queda detrás de la tarjeta.
-    const main = el('div', { class: 'inner' }, el('div', { class: 'card' }, this._tabs, this._panel));
+    const sheet = el('div', { class: 'sheet' }, el('div', { class: 'card' }, this._tabs, this._panel));
     const hero = el('section', { class: 'hero' },
       el('div', { class: 'hero-bg' }, slot('hero-image')),
-      // h1 de la página: indexable y para lectores de pantalla, oculto a la vista (pedido del equipo, 2026-12-04).
-      el('div', { class: 'visually-hidden' }, slot('title')),
-      main);
+      el('div', { class: 'hero-copy' }, slot('title'), slot('lead')));
     // tab/choice Layout: Horizontal desde 1200; Vertical (ícono arriba) por debajo, donde los cuatro nombres no entran
     // al lado del ícono (Figma muestra Desktop 1440 y Mobile 390). TODO (diseño): confirmar el corte.
     this._narrow = window.matchMedia('(max-width: 1199px)');
     this._narrow.addEventListener('change', () => this._setTabLayout());
-    this.shadowRoot.append(crumbs, hero);
+    this.shadowRoot.append(crumbs, hero, sheet);
 
     // Los textos pueden llegar o cambiar después (Webflow o JS de la página).
     new MutationObserver(() => this._sync()).observe(this, { childList: true, subtree: true, characterData: true });
@@ -173,7 +170,7 @@ export class ChintContactPage extends ChintElement {
   _typeId(h, i) { return h.dataset.chintType || `tipo-${i + 1}`; }
 
   _sync() {
-    for (const name of ['hero-image', 'title', 'breadcrumbs']) this._slots[name].assign(...this._bySlot(name));
+    for (const name of ['hero-image', 'title', 'lead', 'breadcrumbs']) this._slots[name].assign(...this._bySlot(name));
     const types = this.types;
     const key = types.map((h, i) => `${this._typeId(h, i)}|${h.dataset.chintIcon ?? ''}|${h.textContent.trim()}`).join('\n');
     if (key !== this._typesKey) {

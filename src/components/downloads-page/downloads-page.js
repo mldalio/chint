@@ -12,6 +12,7 @@ import { ChintElement } from '../../base/chint-element.js';
 import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
 import { getDownloadFamilies, searchDownloads, DOWNLOAD_SORTS } from '../../data/descargas.js';
 import { getProductDownloads } from '../../data/productos.js';
+import { bindFichaDownload } from '../../data/ficha-tecnica.js';
 import '../button/button.js';
 import '../search-bar/search-bar.js';
 import '../card-family/card-family.js';
@@ -206,7 +207,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._skeleton = skeleton('section', 'results', inner('results-body',
       el('div', { class: 'aside' }, sk.filters(1, { nav: false })),
       el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar({ search: false })), sk.cards(6))));
-        this.shadowRoot.append(hero, crumbs, this._status, this._skeleton, this._empty, this._results, this._families, this._faq, cta, this._modal);
+        this.shadowRoot.append(crumbs, hero, this._status, this._skeleton, this._empty, this._results, this._families, this._faq, cta, this._modal);
     this._readState();
     this._search.value = this._query;
     this._layoutSearch();
@@ -471,7 +472,11 @@ export class ChintDownloadsPage extends ChintElement {
       p.image ? img({ slot: 'image', src: p.image, alt: '' }) : null,
       el('span', { slot: 'name' }, p.sku),
       p.description ? el('span', { slot: 'description' }, p.description) : null,
-      ...files.map((f) => el('chint-download-row', { icon: f.icon, href: f.href, target: '_blank' }, f.title, el('span', { slot: 'format' }, f.format))),
+      ...files.map((f) => {
+        const row = el('chint-download-row', { icon: f.icon, ...(f.sheet ? { generate: '' } : { href: f.href, target: '_blank' }) }, f.title, el('span', { slot: 'format' }, f.format));
+        if (f.sheet) bindFichaDownload(row, f.sheet);
+        return row;
+      }),
     );
     this._modal.show();
   }

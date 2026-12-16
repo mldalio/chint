@@ -1,5 +1,5 @@
 /* <chint-downloads-page> · Figma: 05 Descargas (78:673), propuesta Unificada (493:348). Solo tokens semánticos.
-   Orden: encabezado de búsqueda → migas → (sin resultados | resultados | familias + preguntas frecuentes) → CTA. */
+   Orden: migas → encabezado de búsqueda → (sin resultados | resultados | familias + preguntas frecuentes) → CTA. */
 :host { display: block; min-inline-size: 0; background: var(--chint-color-bg-page); }
 [hidden] { display: none !important; }
 
@@ -81,8 +81,8 @@
 .hero-search { inline-size: 100%; max-inline-size: calc(2 * var(--chint-layout-measure-wide)); }
 .hero-search chint-search-bar { inline-size: 100%; }
 
-/* Migas: Figma 24 arriba y abajo (frame de 48 con la miga de 24): space/padding/lg. */
-.crumbs { padding-block: var(--chint-space-padding-lg) 0; }
+/* Migas: arriba del encabezado, como 09 Contacto. space/padding/sm-md arriba y abajo; el gutter lo da .inner. */
+.crumbs { padding-block: var(--chint-space-padding-sm-md); }
 
 .status {
   margin: 0;

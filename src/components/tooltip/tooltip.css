@@ -2,7 +2,7 @@
    Los valores sin token en Figma usan el token más cercano con TODO. */
 :host { display: inline-flex; vertical-align: middle; }
 
-/* Disparador: icon/info de 24 (icon/lg). Default en color/icon/default; Active (abierto) relleno en color/icon/brand. */
+/* Disparador de 16 (icon/sm). Cerrado: i de línea en color/icon/muted. Abierto: i rellena en color/icon/brand. */
 .trigger {
   appearance: none;
   margin: 0;
@@ -13,7 +13,7 @@
   -webkit-tap-highlight-color: transparent;
   display: inline-flex;
   border-radius: var(--chint-radius-full);
-  color: var(--chint-color-icon-default);
+  color: var(--chint-color-icon-muted);
 }
 .trigger .active { display: none; }
 .trigger[aria-expanded="true"] { color: var(--chint-color-icon-brand); }

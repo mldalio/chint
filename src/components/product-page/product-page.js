@@ -6,6 +6,7 @@
 import { ChintElement } from '../../base/chint-element.js';
 import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
 import { getProductPage } from '../../data/productos.js';
+import { bindFichaDownload, openFichaTecnica } from '../../data/ficha-tecnica.js';
 import '../breadcrumbs/breadcrumbs.js';
 import '../product-media/product-media.js';
 import '../product-summary/product-summary.js';
@@ -35,7 +36,7 @@ const T = {
   compatibility: 'Compatibilidad',
   documents: 'Documentos',
   related: 'Productos relacionados',
-  datasheet: 'Ficha técnica',
+  datasheet: 'Generar ficha técnica',
   seeMore: (n) => `Ver los ${n} productos de este grupo ↓`,
   // Fila de serie en Compatibilidad (descripción de product/related-row en Figma).
   variants: (n) => `${n} variantes`,
@@ -80,6 +81,19 @@ export class ChintProductPage extends ChintElement {
     this._mobile.addEventListener('change', () => this._sizeTabs());
   }
 
+  connectedCallback() {
+    super.connectedCallback();
+    this._onPopState = () => {
+      const slug = this._slugFromLocation();
+      if (slug && slug !== this.dataset.product) this.dataset.product = slug;
+    };
+    window.addEventListener('popstate', this._onPopState);
+  }
+
+  disconnectedCallback() {
+    window.removeEventListener('popstate', this._onPopState);
+  }
+
   update(name) {
     if (name && name !== 'data-product' && name !== 'href-template') return;
     this._load();
@@ -90,39 +104,70 @@ export class ChintProductPage extends ChintElement {
     return (this.getAttribute('href-template') || '/productos/{slug}').replace('{slug}', encodeURIComponent(slug));
   }
 
+  /** Slug que corresponde a la URL actual, según href-template (`?producto={slug}` o `/productos/{slug}`). */
+  _slugFromLocation() {
+    const template = this.getAttribute('href-template') || '/productos/{slug}';
+    if (!template.includes('{slug}')) return null;
+    const [before, after = ''] = template.split('{slug}');
+    if (before.includes('?')) {
+      const key = before.slice(before.indexOf('?') + 1).replace(/=$/, '');
+      return new URLSearchParams(location.search).get(key);
+    }
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = location.pathname.match(new RegExp(`^${esc(before)}([^/?#]+)${esc(after)}$`));
+    return match ? decodeURIComponent(match[1]) : null;
+  }
+
+  /** Cambia de variante en la misma página: actualiza la ficha y la URL, sin recargar. */
+  _go(slug) {
+    if (!slug || slug === this.dataset.product) return;
+    const url = this._href(slug);
+    if (new URL(url, location.href).href !== location.href) history.pushState({ chintProduct: slug }, '', url);
+    this.dataset.product = slug;
+  }
+
   async _load() {
     const slug = this.dataset.product;
     const ticket = (this._ticket = Symbol());
+    const first = this._root.childElementCount === 0;
     this.setAttribute('aria-busy', 'true');
-    this._status.textContent = T.loading;
-    this._status.hidden = false;
-    this._root.replaceChildren();
-    setLoading(this._skeleton, this._status, true);
+    if (first) {
+      this._status.textContent = T.loading;
+      this._status.hidden = false;
+      this._root.replaceChildren();
+      setLoading(this._skeleton, this._status, true);
+    }
     let page;
     try {
       page = slug ? await getProductPage(slug) : null;
     } catch (e) {
       if (ticket !== this._ticket) return;
       console.error(e);
+      this._status.hidden = false;
       this._status.textContent = T.error;
       this.removeAttribute('aria-busy');
-    setLoading(this._skeleton, this._status, false);
+      setLoading(this._skeleton, this._status, false);
       return;
     }
     if (ticket !== this._ticket) return;
     this.removeAttribute('aria-busy');
     setLoading(this._skeleton, this._status, false);
     if (!page) {
+      this._status.hidden = false;
       this._status.textContent = T.notFound;
       return;
     }
     this._status.textContent = '';
     this._status.hidden = true;
+    this._root.replaceChildren();
     this._build(page);
   }
 
   _build(page) {
     const { product: p } = page;
+    this._sheet = page.sheet;
+    const title = this.querySelector('[slot="title"]');
+    if (title) title.textContent = p.sku;
     this._root.append(this._summary(page));
 
     // Pestañas: Especificaciones siempre; Accesorios (producto principal) y Compatibilidad (accesorio) según los datos;
@@ -174,14 +219,14 @@ export class ChintProductPage extends ChintElement {
       el('slot', { name: 'title', slot: 'title' }, el('span', {}, p.sku)),
       p.description ? el('span', { slot: 'summary' }, p.description) : null,
       ...page.variants.map((axis, i) => this._variantSelector(axis, i)),
-      p.datasheet ? el('chint-button', { slot: 'actions', type: 'primary', size: 'lg', href: p.datasheet, target: '_blank', 'show-right-icon': true, 'right-icon': 'download' }, T.datasheet) : null,
+      this._datasheetButton(),
     );
     return summary;
   }
 
   _variantSelector(axis, i) {
     const name = `chint-variant-${i}`;
-    const go = (slug) => { if (slug) location.assign(this._href(slug)); };
+    const go = (slug) => this._go(slug);
     // Hasta 6 opciones: todas como variant/option, las combinaciones inexistentes en Unavailable (tachadas).
     // Con más de 6 se cuentan solo las válidas (decisión 2026-12-01): las no disponibles eran la mayoría y tapaban
     // las válidas. 6 válidas o menos: variant/option solo con las válidas; más: field/dropdown solo con las válidas.
@@ -235,10 +280,20 @@ export class ChintProductPage extends ChintElement {
     return wrap;
   }
 
+  _datasheetButton() {
+    const btn = el('chint-button', { slot: 'actions', type: 'primary', size: 'lg', 'show-right-icon': true, 'right-icon': 'download' }, T.datasheet);
+    btn.addEventListener('click', () => { if (this._sheet) openFichaTecnica(this._sheet); });
+    return btn;
+  }
+
   _documentsPanel(docs) {
     return el('div', { class: 'groups' },
       el('chint-section-heading', {}, el('h2', { slot: 'title' }, T.documents)),
-      el('div', { class: 'documents' }, ...docs.map((d) => el('chint-document-row', { href: d.href, target: '_blank', format: d.format }, d.title, el('span', { slot: 'meta' }, d.format.toUpperCase())))));
+      el('div', { class: 'documents' }, ...docs.map((d) => {
+        const row = el('chint-document-row', d.generated ? { format: d.format, generate: '' } : { href: d.href, target: '_blank', format: d.format }, d.title, el('span', { slot: 'meta' }, d.format.toUpperCase()));
+        if (d.generated) bindFichaDownload(row, this._sheet);
+        return row;
+      })));
   }
 
   _card(r) {

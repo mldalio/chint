@@ -645,12 +645,40 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Pedido del equipo: la lista de la izquierda (Riel DIN, Interruptor…) no lleva barra de scroll. El alto del panel lo marca esa lista, con tope en la pantalla menos la barra. Las cards de la derecha siguen scrolleando adentro, también sin barra: un degradé en el borde superior o inferior aparece solo cuando queda contenido de ese lado.
 - Reemplaza, para esa columna, el «cada columna scrollea por su cuenta» de la decisión del 2026-12-04. En Figma el frame sigue siendo de alto fijo. **Pendiente (diseño):** reflejarlo.
 
+## 2026-12-10 · Ficha: el selector de variantes no recarga la página
+
+- Elegir una opción (variant/option o field/dropdown) cambiaba la URL con `location.assign` y el navegador recargaba la ficha entera.
+- Ahora `<chint-product-page>` cambia el producto en la misma página (`data-product`) y actualiza la dirección con `history.pushState`. Atrás y adelante vuelven a la variante anterior. La primera carga sigue mostrando el esqueleto; un cambio de variante deja la ficha visible hasta que llega la nueva.
+
+## 2026-12-10 · Zoom de la ficha: lupa circular que sigue el cursor
+
+- El zoom al pasar el mouse era un panel del mismo tamaño que la foto, a la derecha, y tapaba las especificaciones. Un recuadro fijo dentro de la foto se veía raro.
+- Lo habitual en fichas (como Macroled) es un lente sobre la foto y un panel grande al costado. Acá el panel al costado no entra: tapa los datos. Queda una lupa circular que sigue el cursor, dentro del panel de la foto, al 250 %. Ampliar (pantalla completa) no cambia. **Pendiente (diseño):** reflejarlo en Figma (product/media).
+
+## 2026-12-10 · Tooltip de especificaciones: ícono más chico y hover en la palabra
+
+- El disparador pasa de 24 (`icon/lg`) a 16 (`icon/sm`): al lado del texto de la característica se veía grande. Cerrado es la **i** de línea en `color/icon/muted` (más claro que `icon/default`); abierto, la **i** rellena en `color/icon/brand`. **Pendiente (diseño):** en Figma sigue en 24 y `icon/default`.
+- Con mouse, el tooltip también se abre al pasar por la palabra de la fila (`product/spec-row`), no solo por el ícono. El toque en pantallas táctiles sigue siendo solo el ícono.
+- Con el tooltip abierto, esa palabra pasa de `color/text/tertiary` a `color/text/brand`, el mismo azul que la i. **Pendiente (diseño):** Figma no lo muestra.
+
+## 2026-12-10 · La ficha técnica se arma con los datos de la página
+
+- «Ficha técnica» (el botón de la ficha, la pestaña Documentos y Descargar del listado y de Descargas) genera un PDF y lo abre en otra pestaña. El diseño es el de la ficha que ya circula: encabezado con el logo, categoría, código, recuadro de Descripción, foto, «Información Física» y «Links Útiles». El código no se repite en un recuadro.
+- La foto es `url_imagen`. Esos servidores no envían CORS (`s3.coresagroup.com` e `imagescoresabucket.s3.amazonaws.com`), así que un `fetch` directo falla y el PDF salía sin imagen. Se pide igual que en Macroarq: el CloudFront `d1zltvqju4u8ql.cloudfront.net` (fit-in, WebP, con `Access-Control-Allow-Origin`), y el canvas apoya el fondo transparente en blanco. En la demo, si eso falla, Vite reenvía la URL por `/chint-img/<host>/…`.
+- Los links salen de lo que hay en la base: `url_datasheet` como Catálogo e `url_imagen` como Imagen. Manual, certificado y CAD no tienen URL. **Pendiente (diseño):** Figma no define esta hoja.
+
 ## 2026-12-10 · Mega menú sin esperar el catálogo
 
 - El mega menú, el drawer, la Home, Nosotros y el blog leían el árbol con `getMenuFamilies()` → `loadCatalog()`, que baja los 1227 productos de Typesense. La columna de familias quedaba vacía unos segundos.
 - El árbol (categoría, familia, cantidad y la foto del primer producto con `url_imagen`) se genera con `node scripts/familias.mjs` y queda en `src/data/menu-familias.json`, dentro de `chint.js`. `getMenuFamilies()` lo resuelve al instante. Nombres, orden y fotos de categoría siguen aplicándose al leer (`nombres-familias.json`, `imagenes-categorias.json`).
 - Hay que volver a correr el script después de sincronizar Typesense. Hasta entonces las cantidades y las fotos del menú pueden estar desactualizadas. El listado y la ficha siguen en vivo.
 - Modo `fixture`: el árbol se arma del catálogo local, sin ese JSON.
+
+## 2026-12-14 · 09 Contacto: la banda de la dirección D
+
+- Pedido: que Contacto se vea como la dirección D de Figma (Desktop `1639:5903`, Mobile `1640:4621`), con los componentes del UI kit (tab/choice, field/text, field/dropdown, field/file, button).
+- El 2026-12-04 el título y la bajada se habían ocultado y la foto cubría toda la sección. Vuelven a verse: banda con foto y velo, h1 `role/heading-1` y bajada `role/body-lg` en `text/inverse` (centrados; en Mobile, a la izquierda). La tarjeta se monta `space/section/lg` (128 · 96) y debajo el fondo es `bg/page`.
+- En Desktop el nombre del tipo queda solo en la pestaña; el h2 sigue en el HTML y se muestra en Mobile, como el frame. Los campos por tipo no cambian.
 
 ## 2026-12-14 · Productos: «Ordenar por» muestra solo el valor
 

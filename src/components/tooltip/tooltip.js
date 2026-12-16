@@ -20,11 +20,11 @@ export class ChintTooltip extends ChintElement {
     trigger.setAttribute('part', 'trigger');
     trigger.setAttribute('aria-describedby', 'bubble');
     trigger.setAttribute('aria-expanded', 'false');
-    this._iconDefault = icon('info');
-    this._iconDefault.setAttribute('class', 'icon icon-lg default');
-    this._iconActive = icon('info-filled');
-    this._iconActive.setAttribute('class', 'icon icon-lg active');
-    trigger.append(this._iconDefault, this._iconActive);
+    const mark = icon('info');
+    mark.setAttribute('class', 'icon icon-sm default');
+    const markOpen = icon('info-filled');
+    markOpen.setAttribute('class', 'icon icon-sm active');
+    trigger.append(mark, markOpen);
 
     const bubble = (this._bubble = document.createElement('div'));
     bubble.id = 'bubble';
@@ -48,7 +48,14 @@ export class ChintTooltip extends ChintElement {
 
     // Mouse: hover y foco. Táctil: toque.
     trigger.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') this.show(); });
-    this.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !this._pinned) this.hide(); });
+    this.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse' || this._pinned) return;
+      // La palabra de la fila (spec-row) también abre el tooltip: no cerrar al pasar del ícono al texto.
+      const row = this.closest('chint-product-spec-row');
+      const next = e.relatedTarget;
+      if (row && next instanceof Node && row.contains(next)) return;
+      this.hide();
+    });
     trigger.addEventListener('focus', () => { if (document.documentElement.style.getPropertyValue('--chint-focus-ring') !== '0') this.show(); });
     trigger.addEventListener('blur', () => { if (!this._pinned) this.hide(); });
     trigger.addEventListener('click', () => {
@@ -76,6 +83,8 @@ export class ChintTooltip extends ChintElement {
   show() {
     if (this._open) return;
     this._open = true;
+    this.toggleAttribute('open', true);
+    this.closest('chint-product-spec-row')?.toggleAttribute('tip-open', true);
     this._bubble.showPopover();
     this._trigger.setAttribute('aria-expanded', 'true');
     this._place();
@@ -89,6 +98,8 @@ export class ChintTooltip extends ChintElement {
     if (!this._open) return;
     this._open = false;
     this._pinned = false;
+    this.toggleAttribute('open', false);
+    this.closest('chint-product-spec-row')?.toggleAttribute('tip-open', false);
     this._bubble.hidePopover();
     this._trigger.setAttribute('aria-expanded', 'false');
     document.removeEventListener('pointerdown', this._onOutside, true);

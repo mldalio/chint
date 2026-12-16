@@ -20,6 +20,8 @@
   color: var(--chint-color-text-tertiary);
   overflow-wrap: anywhere;
 }
+:host(:has([slot="info"])) .label { cursor: pointer; }
+:host([tip-open]) .label { color: var(--chint-color-text-brand); }
 .value { align-self: start; min-inline-size: 0; color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
 
 /* Mobile: característica arriba (role/body-sm) y valor abajo. */

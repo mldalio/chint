@@ -20,7 +20,7 @@ Figma: [download/row · 1543:16297](https://www.figma.com/design/nXF3np2alZS19qd
 | Format | slot `format` | texto | — | PDF, DWG, ZIP… |
 | Icon (swap) | `icon` | `file-text` (icon/document) · `book-open` (icon/catalog) · `book` (icon/manual) · `badge-check` (icon/certificate) · `drafting-compass` (icon/cad) | `file-text` | Nombre de Lucide. |
 | Breakpoint | — | | | Media query: button con texto desde 768; button/icon en Mobile. |
-| — | `href` · `target` | URL | — | Archivo. Sin `href` no hay acción. |
+| — | `href` · `target` | URL | — | Archivo. Sin `href` no hay acción, salvo con `generate`: la página arma el archivo al hacer clic. |
 | — | slot `action-label` | texto | «Descargar» | Texto del botón. El nombre accesible suma el título: «Descargar: Ficha técnica». |
 
 ## Tokens

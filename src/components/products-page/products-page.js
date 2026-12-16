@@ -9,6 +9,7 @@ import { ChintElement } from '../../base/chint-element.js';
 import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
 import { getListing, applyFilters, cleanSelection, SORTS, TYPE_FILTER } from '../../data/listado.js';
 import { getProductDownloads } from '../../data/productos.js';
+import { bindFichaDownload } from '../../data/ficha-tecnica.js';
 import '../breadcrumbs/breadcrumbs.js';
 import '../button/button.js';
 import '../chip-filter/chip-filter.js';
@@ -591,7 +592,11 @@ export class ChintProductsPage extends ChintElement {
       p.image ? img({ slot: 'image', src: p.image, alt: '' }) : null,
       el('span', { slot: 'name' }, p.sku),
       p.description ? el('span', { slot: 'description' }, p.description) : null,
-      ...files.map((f) => el('chint-download-row', { icon: f.icon, href: f.href, target: '_blank' }, f.title, el('span', { slot: 'format' }, f.format))),
+      ...files.map((f) => {
+        const row = el('chint-download-row', { icon: f.icon, ...(f.sheet ? { generate: '' } : { href: f.href, target: '_blank' }) }, f.title, el('span', { slot: 'format' }, f.format));
+        if (f.sheet) bindFichaDownload(row, f.sheet);
+        return row;
+      }),
     );
     this._modal.show();
   }

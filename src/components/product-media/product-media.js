@@ -19,6 +19,7 @@ const el = (tag, attrs = {}, ...children) => {
 };
 
 const T = {
+  loading: 'Cargando foto',
   expand: 'Ampliar foto',
   share: 'Compartir',
   copied: 'Enlace copiado',
@@ -40,15 +41,16 @@ export class ChintProductMedia extends ChintElement {
     this._img.addEventListener('error', () => this._setPhoto(null));
     this._placeholder = icon('placeholder-image');
     this._placeholder.setAttribute('class', 'icon placeholder');
+    this._spinner = el('span', { class: 'spinner', part: 'spinner', hidden: true, 'aria-hidden': 'true' });
     this._expand = el('chint-button-icon', { class: 'expand', part: 'expand', type: 'primary', size: 'sm', icon: 'zoom-in', 'aria-label': T.expand });
     this._expand.addEventListener('click', () => this.openViewer());
-    this._stage = el('div', { class: 'stage', part: 'stage' }, this._img, this._placeholder, this._expand);
+    this._stage = el('div', { class: 'stage', part: 'stage' }, this._img, this._placeholder, this._spinner, this._expand);
     // Clic en la foto: abre el visor (en Mobile es la forma de ampliar).
     this._stage.addEventListener('click', (e) => {
       if (!e.composedPath().includes(this._expand) && this._src) this.openViewer();
     });
 
-    // Zoom: panel al costado con la foto agrandada siguiendo el cursor. Decorativo (aria-hidden).
+    // Zoom: lupa circular que sigue el cursor. Decorativo (aria-hidden).
     this._zoom = el('div', { class: 'zoom', part: 'zoom', 'aria-hidden': 'true' });
     this._stage.addEventListener('pointermove', (e) => this._moveZoom(e));
     this._stage.addEventListener('pointerleave', () => this._zoom.classList.remove('on'));
@@ -88,32 +90,100 @@ export class ChintProductMedia extends ChintElement {
   }
 
   _setPhoto(photo) {
-    this._src = photo?.src ?? null;
-    if (photo) {
-      this._img.src = this._viewerImg.src = photo.src;
-      this._img.alt = this._viewerImg.alt = photo.alt;
-      this._zoom.style.backgroundImage = `url("${photo.src.replace(/"/g, '%22')}")`;
-    } else {
+    const src = photo?.src ?? null;
+    if (!src) {
+      this._loadId = (this._loadId || 0) + 1;
+      this._src = null;
       this._img.removeAttribute('src');
+      this._viewerImg.removeAttribute('src');
       this._zoom.classList.remove('on');
+      this._spinner.hidden = true;
+      this._placeholder.style.display = '';
+      this._expand.hidden = true;
+      if (this._status.textContent === T.loading) this._status.textContent = '';
+      return;
     }
-    this._placeholder.style.display = photo ? 'none' : '';
-    this._expand.hidden = !photo;
+    if (src === this._src && this._img.complete && this._img.naturalWidth) {
+      this._img.alt = this._viewerImg.alt = photo.alt ?? '';
+      return;
+    }
+    this._src = src;
+    const id = (this._loadId = (this._loadId || 0) + 1);
+    this._spinner.hidden = false;
+    this._status.textContent = T.loading;
+    const pre = new Image();
+    const finish = () => {
+      if (id !== this._loadId) return;
+      this._spinner.hidden = true;
+      if (this._status.textContent === T.loading) this._status.textContent = '';
+    };
+    pre.onload = () => {
+      if (id !== this._loadId) return;
+      this._img.src = this._viewerImg.src = src;
+      this._img.alt = this._viewerImg.alt = photo.alt ?? '';
+      this._zoom.style.backgroundImage = `url("${src.replace(/"/g, '%22')}")`;
+      this._placeholder.style.display = 'none';
+      this._expand.hidden = false;
+      finish();
+    };
+    pre.onerror = () => {
+      if (id !== this._loadId) return;
+      this._setPhoto(null);
+    };
+    pre.src = src;
   }
 
   openViewer() {
     if (this._src && !this._viewer.open && this.isConnected) this._viewer.showModal();
   }
 
+  /** Rectángulo donde se pinta la foto (object-fit: contain), no la caja del <img>. */
+  _photoBox() {
+    const img = this._img;
+    const box = img.getBoundingClientRect();
+    const nw = img.naturalWidth;
+    const nh = img.naturalHeight;
+    if (!nw || !nh || !box.width || !box.height) return null;
+    const scale = Math.min(box.width / nw, box.height / nh);
+    const width = nw * scale;
+    const height = nh * scale;
+    return {
+      left: box.left + (box.width - width) / 2,
+      top: box.top + (box.height - height) / 2,
+      width,
+      height,
+    };
+  }
+
   _moveZoom(e) {
-    if (!canZoom.matches || !this._src || e.composedPath().includes(this._expand)) {
+    const photo = this._photoBox();
+    const overExpand = e.composedPath().includes(this._expand);
+    if (!canZoom.matches || !this._src || !photo || overExpand || !this._spinner.hidden) {
       this._zoom.classList.remove('on');
       return;
     }
-    const r = this._stage.getBoundingClientRect();
-    const x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) * 100;
-    const y = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1) * 100;
-    this._zoom.style.backgroundPosition = `${x}% ${y}%`;
+    const px = e.clientX - photo.left;
+    const py = e.clientY - photo.top;
+    if (px < 0 || py < 0 || px > photo.width || py > photo.height) {
+      this._zoom.classList.remove('on');
+      return;
+    }
+    const wrap = this._stage.parentElement.getBoundingClientRect();
+    const stage = this._stage.getBoundingClientRect();
+    const lens = this._zoom.offsetWidth;
+    const zoom = 2.5;
+    let left = e.clientX - wrap.left - lens / 2;
+    let top = e.clientY - wrap.top - lens / 2;
+    const minL = stage.left - wrap.left;
+    const minT = stage.top - wrap.top;
+    left = Math.min(Math.max(left, minL), minL + Math.max(stage.width - lens, 0));
+    top = Math.min(Math.max(top, minT), minT + Math.max(stage.height - lens, 0));
+    const cx = e.clientX - wrap.left - left;
+    const cy = e.clientY - wrap.top - top;
+    this._zoom.style.left = `${left}px`;
+    this._zoom.style.top = `${top}px`;
+    this._zoom.style.backgroundSize = `${photo.width * zoom}px ${photo.height * zoom}px`;
+    this._zoom.style.backgroundPosition = `${cx - px * zoom}px ${cy - py * zoom}px`;
     this._zoom.classList.add('on');
   }
 

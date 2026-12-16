@@ -23,12 +23,12 @@ Ficha de producto completa. Es el componente que se pega en el template del CMS 
 
 | Parte (Figma) | Componente | Datos |
 | --- | --- | --- |
-| product/summary | `<chint-product-summary>` | Migas (Inicio · Productos · Macro_Familia · Familia · SKU), imagen, categoría (`Familia`), resumen (`Descripcion`), variantes, «Ficha técnica» (`URL_Datasheet`). |
-| Variantes | `<chint-variant-selector>` + `<chint-variant-option>` o `<chint-field-dropdown>` | Provisorio: grupos inferidos (decisión 2026-12-01). Elegir una opción lleva a la ficha de ese SKU. Hasta 6 opciones: todas como variant/option, las combinaciones inexistentes en Unavailable (lleva al primer SKU con ese valor). Más de 6: se cuentan solo las válidas; 6 o menos, variant/option solo con las válidas; más, dropdown solo con las válidas. |
+| product/summary | `<chint-product-summary>` | Migas (Inicio · Productos · Macro_Familia · Familia · SKU), imagen, categoría (`Familia`), resumen (`Descripcion`), variantes, «Generar ficha técnica» (abre el PDF en otra pestaña). |
+| Variantes | `<chint-variant-selector>` + `<chint-variant-option>` o `<chint-field-dropdown>` | Provisorio: grupos inferidos (decisión 2026-12-01). Elegir una opción cambia la ficha de ese SKU sin recargar la página (la URL se actualiza con `history.pushState`). Hasta 6 opciones: todas como variant/option, las combinaciones inexistentes en Unavailable (lleva al primer SKU con ese valor). Más de 6: se cuentan solo las válidas; 6 o menos, variant/option solo con las válidas; más, dropdown solo con las válidas. |
 | tab/list + paneles | `<chint-tab-list>` · `<chint-tab>` | Especificaciones (siempre) · Accesorios (n) · Compatibilidad (n) · Documentos (n). En un accesorio, Compatibilidad es la activa. |
 | Especificaciones | `<chint-product-spec-group>` · `<chint-product-spec-row>` | 4 grupos de Figma con asignación provisoria de columnas (`src/data/grupos-especificaciones.js`). Sin valor, la fila no se muestra; grupo vacío, tampoco. |
 | Accesorios · Compatibilidad | `<chint-section-heading>` · `<chint-product-related-group>` · `<chint-product-related-row>` | Accesorios inferidos (provisorio), agrupados por `Sub_Familia`. Fila: `Descripcion` + SKU. |
-| Documentos | `<chint-document-row>` | Solo `URL_Datasheet` («Ficha técnica», PDF). |
+| Documentos | `<chint-document-row>` | «Ficha técnica»: abre el PDF en otra pestaña (código, descripción, foto, información física y links). |
 | section/related-products | `<chint-section-related-products>` · `<chint-card-product>` | Provisorio: otros productos de la misma `Familia` (hasta 10). «Ver todos» va a la página de la familia. |
 
 ## Estados
@@ -48,7 +48,7 @@ Ficha de producto completa. Es el componente que se pega en el template del CMS 
 - Accesorios: Figma los divide en Repuestos, Accesorios y Complementos; la base no tiene esa clasificación. Hoy hay un solo encabezado «Accesorios».
 - Nombre comercial del accesorio (Figma: «Bobina 220 VCA»): no está en la base; se muestra `Descripcion`.
 - Resumen de la ficha (Figma: «In: 25 A · 3 polos · Aux. incorporado: 1NA + 1NC»): no hay campo; se muestra `Descripcion`.
-- Documentos: un solo archivo (`URL_Datasheet`), sin peso ni idioma.
+- Documentos: la ficha técnica se genera al descargar. Faltan los demás tipos de archivo, el peso y el idioma.
 - Íconos de información (tooltip) de las especificaciones: no hay textos en la base.
 - Productos relacionados: no hay campo en la base.
 - Paddings verticales de los paneles (60 · 48/72) y de la barra de pestañas (24) sin variable.

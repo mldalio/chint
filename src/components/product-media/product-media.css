@@ -45,27 +45,42 @@
   color: var(--chint-color-icon-brand);
   opacity: var(--chint-opacity-placeholder);
 }
+/* Mientras la foto nueva no llegó (otra variante o la primera carga). No está en Figma. */
+.spinner {
+  position: absolute;
+  z-index: 1;
+  inline-size: var(--chint-icon-lg);
+  block-size: var(--chint-icon-lg);
+  box-sizing: border-box;
+  border: var(--chint-border-strong) solid var(--chint-color-border-subtle);
+  border-block-start-color: var(--chint-color-icon-brand);
+  border-radius: var(--chint-radius-full);
+  animation: chint-media-spin 0.7s linear infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+}
+@keyframes chint-media-spin { to { transform: rotate(1turn); } }
 .expand {
   position: absolute;
   inset-block-start: var(--chint-space-padding-md);
   inset-inline-end: var(--chint-space-padding-md);
 }
 
-/* Zoom: panel del mismo tamaño que la foto, al costado (sobre la columna de datos), capa 2. */
+/* Zoom: lupa circular que sigue el cursor, dentro del panel (no cruza a la columna de datos).
+   El tamaño y la posición los pone el JS; acá solo la forma. Aumento 250 % de la foto visible. */
 .zoom {
   position: absolute;
   z-index: 2;
-  /* Mismo alto que el panel de la foto (también cuando el tope de pantalla lo achica). */
-  inset-block: 0;
-  inset-inline-start: calc(100% + var(--chint-space-gap-3xl));
-  inline-size: 100%;
+  inline-size: calc(var(--chint-space-padding-2xl) * 4);
+  block-size: calc(var(--chint-space-padding-2xl) * 4);
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
-  border-radius: var(--chint-radius-xl);
-  background-color: var(--chint-color-bg-subtle);
-  background-blend-mode: multiply;
+  border-radius: var(--chint-radius-full);
+  background-color: var(--chint-color-bg-page);
   background-repeat: no-repeat;
-  background-size: 250%;
   box-shadow: var(--chint-elevation-overlay);
+  overflow: hidden;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;

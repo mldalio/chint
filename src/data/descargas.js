@@ -4,8 +4,8 @@
 //   getDownloadFamilies()            → «Explorá por familia»: categorías con productos que tienen descargas
 //   searchDownloads({ query, family, sort }) → productos con descargas que cumplen la búsqueda, conteos por familia
 //                                       y, si no hay ninguno, una búsqueda sugerida («¿Quisiste decir …?»)
-// TODO (datos): la base solo tiene la ficha técnica (url_datasheet). Sin los demás tipos de archivo no hay filtros por
-// tipo de documento, formato ni idioma (los que muestra Figma).
+// La ficha técnica se genera al descargar (ficha-tecnica.js), así que todos los productos tienen archivo.
+// Sin los demás tipos (catálogo, manual, certificados, CAD) no hay filtros por tipo, formato ni idioma (los de Figma).
 import { loadCatalog, searchSkus } from './catalogo.js';
 import { macroName } from './productos.js';
 import { skuToSlug } from './slug.js';
@@ -34,8 +34,6 @@ let index;
 async function getIndex() {
   index ??= loadCatalog().then(({ products }) => {
     const entries = products
-      // Solo los productos con algún archivo para descargar.
-      .filter((p) => p.datasheet)
       .map((p) => ({
         // Lo que usan card/product y la fila de la vista lista (como src/data/listado.js).
         item: { sku: p.sku, slug: p.slug, description: p.description, image: p.image, pills: p.pills ?? [] },

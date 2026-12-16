@@ -10,7 +10,7 @@ El estado sale de la URL (`docs/urls.md`):
 
 | Estado | URL | Qué se ve |
 | --- | --- | --- |
-| Inicial | `/descargas` | Encabezado de búsqueda → migas → «Explorá por familia» (card/family md Leading, propuesta A) → preguntas frecuentes → CTA. |
+| Inicial | `/descargas` | Migas → encabezado de búsqueda → «Explorá por familia» (card/family md Leading, propuesta A) → preguntas frecuentes → CTA. |
 | Con resultados | `?q=NXC-25` · `?familia=riel-din` · `?ver=todos` | Columna con el filtro Familia (filter/group Box, radios) + results/toolbar + grilla de card/product, como 04 Productos (decisión 2026-12-02). «Descargas» de cada card abre modal/product-downloads. Paginación híbrida de 24. → CTA. |
 | Sin resultados | `?q=NXC-25-220X` | Aviso «No encontramos documentos para «…»» con «¿Quisiste decir …?», ideas y acciones → «O explorá por familia» → CTA. |
 
@@ -54,7 +54,7 @@ El estado sale de la URL (`docs/urls.md`):
 | --- | --- | --- |
 | `hero-image` | `<img alt="">` | Foto de fondo del encabezado (decorativa), con velo `color/bg/brand` y la onda de marca (SVG de Figma, dentro del componente). |
 | `title` · `lead` | `<h1>` · `<p>` | `role/heading-2` y `role/body` en `color/text/inverse`, centrados. |
-| `breadcrumbs` | `<chint-breadcrumbs>` | Debajo del encabezado. |
+| `breadcrumbs` | `<chint-breadcrumbs>` | Arriba del encabezado, como en Contacto. |
 | `families-heading` · `families-empty-heading` | section/heading | El primero en el estado inicial; el segundo («O explorá por familia») en el sin resultados. |
 | `faq-heading` · `faq-body` · `faq-link` · `faq` | `<h2>` · `<p>` · `<a>` · `<chint-faq-item>` | Solo en el estado inicial. Intro (1 parte) + lista (2 partes); apilado por debajo de 1024. |
 | `cta` | `<chint-cta-contact>` | En los tres estados. Desde 2026-12-02, el mismo cta/contact de 03 Buscador y resultados. |
@@ -75,7 +75,7 @@ El estado sale de la URL (`docs/urls.md`):
 
 ## Pendientes (TODO)
 
-- Datos: la base solo tiene la ficha técnica. Sin los demás tipos no hay filtros por tipo de documento, formato ni idioma (Figma) ni «Ver las N descargas».
+- Datos: cada producto tiene ficha técnica, generada al descargar. Sin los demás tipos no hay filtros por tipo de documento, formato ni idioma (Figma) ni «Ver las N descargas».
 - Figma: el estado con resultados está dibujado a mano (filtros y «Fila de producto — descargas» no son componentes y cambian entre frames); en código se usa el patrón de 04 Productos. Pasar los frames a componentes.
 - Figma: las preguntas frecuentes están dibujadas a mano (en código, faq/item) y sin respuestas.
 - «Cruce — Accesorios» («¿Buscás un repuesto o accesorio…?», Ver accesorios) no se construye: no hay página de accesorios (los accesorios se ven en la ficha).

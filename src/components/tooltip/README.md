@@ -25,11 +25,11 @@ Figma: [tooltip · 520:119](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/
 
 - Burbuja `color/bg/inverse`, texto `color/text/inverse`, sombra `elevation/overlay`, radio `radius/sm`, gap `space/gap/xs`, padding `space/padding/sm-md`.
 - Título `role/label-strong`; texto `role/body-sm`.
-- Disparador `icon/info` de 24 (`icon/lg`) en `color/icon/default`; abierto, `info-filled` (versión rellena exportada de Figma) en `color/icon/brand`.
+- Disparador de 16 (`icon/sm`). Cerrado: `icon/info` (línea) en `color/icon/muted`. Abierto: `info-filled` en `color/icon/brand`. En Figma el ícono es de 24 y el cerrado es `color/icon/default`.
 
 ## Comportamiento
 
-- Con mouse: se abre con hover o con foco de teclado. Con táctil: se abre y cierra con un toque y se cierra al tocar afuera. Esc lo cierra.
+- Con mouse: se abre con hover o con foco de teclado sobre el ícono, y también al pasar el cursor por la palabra de la fila de especificaciones. Mientras está abierto, esa palabra pasa a `color/text/brand`. Con táctil: se abre y cierra con un toque y se cierra al tocar afuera. Esc lo cierra.
 - La burbuja va en el top layer (`popover`): ningún contenedor con `overflow` la recorta. Se ubica con la flecha apuntando al centro del ícono y no sale de la ventana.
 - El botón tiene `aria-expanded` y `aria-describedby` a la burbuja (`role="tooltip"`).
 

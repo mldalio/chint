@@ -49,5 +49,5 @@ Figma: [modal/product-downloads · 1279:5586](https://www.figma.com/design/nXF3n
 
 ## Pendientes (TODO)
 
-- Datos: la base solo tiene la ficha técnica (`URL_Datasheet`); faltan los demás tipos de archivo y su formato (`getProductDownloads` en `src/data/productos.js`).
+- Datos: la ficha técnica se genera al descargar, con los datos de la ficha. Faltan los demás tipos de archivo y su formato (`getProductDownloads` en `src/data/productos.js`).
 - Sin arrastre para cerrar el bottom sheet (el handle es decorativo).

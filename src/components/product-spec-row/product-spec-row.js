@@ -34,6 +34,16 @@ export class ChintProductSpecRow extends ChintElement {
     const info = document.createElement('slot');
     info.name = 'info';
     feature.append(label, info);
+    // La palabra y el ícono abren el mismo tooltip (solo con mouse).
+    const tip = () => this.querySelector('chint-tooltip');
+    feature.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') tip()?.show();
+    });
+    feature.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const t = tip();
+      if (t && !t._pinned) t.hide();
+    });
 
     const value = document.createElement('div');
     value.className = 'value role-body-strong';

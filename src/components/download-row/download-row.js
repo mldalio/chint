@@ -15,7 +15,7 @@ const T = { action: 'Descargar' };
 
 export class ChintDownloadRow extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['icon', 'href', 'target'];
+  static observedAttributes = ['icon', 'href', 'target', 'generate'];
 
   render() {
     this._box = document.createElement('span');
@@ -66,10 +66,11 @@ export class ChintDownloadRow extends ChintElement {
       this._box.dataset.icon = name;
     }
     const href = this.getAttribute('href');
+    const generate = this.hasAttribute('generate');
     const target = this.getAttribute('target');
     for (const b of [this._button, this._iconButton]) {
-      b.hidden = !href;
-      if (href) b.setAttribute('href', href);
+      b.hidden = !href && !generate;
+      if (href && !generate) b.setAttribute('href', href);
       else b.removeAttribute('href');
       if (target) b.setAttribute('target', target);
       else b.removeAttribute('target');

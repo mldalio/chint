@@ -40,6 +40,30 @@ function specGroups(p, doc) {
   })).filter((g) => g.rows.length);
 }
 
+/** Lo que se imprime en el PDF de la ficha técnica: los mismos textos que la página. */
+function productSheet(p, groups) {
+  const macro = p.macro ? macroName(p.macro) : null;
+  const family = p.family ? familyName(p.family, p.macro) : (p.category ?? null);
+  const eyebrow = [macro, family].filter((v, i, a) => v && a.indexOf(v) === i).join(' · ');
+  const links = [
+    p.datasheet ? { label: 'Catálogo', href: p.datasheet } : null,
+    p.image ? { label: 'Imagen', href: p.image } : null,
+  ].filter(Boolean);
+  return {
+    sku: p.sku,
+    // La línea de arriba del título, como en la ficha que ya circula: la categoría (Riel DIN), no «categoría · familia».
+    category: macro || family || null,
+    eyebrow: eyebrow || null,
+    description: p.description || null,
+    image: p.image || null,
+    links,
+    groups: groups.map((g) => ({
+      title: g.title,
+      rows: g.rows.map((r) => ({ label: r.label, value: String(r.value) })),
+    })),
+  };
+}
+
 /**
  * Selectores de variante: un eje por atributo que cambia dentro del grupo. Cada opción apunta al SKU que mejor
  * coincide con la variante actual; si esa combinación no existe, la opción queda «unavailable» (Figma variant/option)
@@ -137,6 +161,7 @@ export async function getProductPage(slug) {
   // PROVISORIO: la base no tiene «productos relacionados». Se muestran otros productos de la misma Familia
   // (sin las variantes del mismo producto), hasta 10.
   const related = products.filter((o) => o.family === p.family && !siblings.has(o.sku)).slice(0, 10);
+  const specs = specGroups(p, doc);
 
   const macroSlug = p.macro ? skuToSlug(p.macro) : null;
   const famSlug = p.family ? skuToSlug(p.family) : null;
@@ -150,7 +175,8 @@ export async function getProductPage(slug) {
       { label: p.sku },
     ],
     familyHref: p.family ? familyHref(macroSlug, famSlug) : null,
-    specGroups: specGroups(p, doc),
+    specGroups: specs,
+    sheet: productSheet(p, specs),
     variants: variantAxes(p, group, bySku, labels),
     // PROVISORIO (decisión 2026-12-01): accesorios por «Grupo_accesorio» con sus «Etiquetas_accesorio»
     // (acc.grupos, scripts/accesorios-grupos.mjs); compatibles por Familia, con la subfamilia como etiqueta.
@@ -160,16 +186,16 @@ export async function getProductPage(slug) {
     accessoriesCount: accessories.length,
     compatible: compatibleGroups,
     compatibleCount: compatibleSeries.length,
-    // TODO (datos): la base solo tiene un archivo por producto (url_datasheet); faltan tipos, peso e idioma.
-    documents: p.datasheet ? [{ title: 'Ficha técnica', format: 'pdf', href: p.datasheet }] : [],
+    // La ficha técnica se genera al descargar, con los datos de esta página. Faltan los demás tipos de archivo.
+    documents: [{ title: 'Ficha técnica', format: 'pdf', generated: true }],
     related: related.map(card),
   };
 }
 
 /**
  * Descargas de un producto para modal/product-downloads.
- * TODO (datos): la base solo tiene un archivo por producto (url_datasheet); faltan los demás tipos (catálogo, manual,
- * certificados, CAD) y su formato. El ícono sale del tipo: file-text · book-open · book · badge-check · drafting-compass.
+ * La ficha técnica no es un archivo de la base: se genera al descargar (`sheet`). Faltan los demás tipos
+ * (catálogo, manual, certificados, CAD). El ícono sale del tipo: file-text · book-open · book · badge-check · drafting-compass.
  * @param {string} slug slug del SKU (skuToSlug)
  * @returns {Promise<null | { product: { sku, description, image }, files: Array<{ title, format, icon, href }> }>}
  */
@@ -177,9 +203,11 @@ export async function getProductDownloads(slug) {
   const { bySlug } = await loadCatalog();
   const p = bySlug.get(slug);
   if (!p) return null;
+  let doc = null;
+  try { doc = await getDocument(p.sku); } catch { doc = null; }
   return {
     product: { sku: p.sku, description: p.description, image: p.image },
-    files: p.datasheet ? [{ title: 'Ficha técnica', format: 'PDF', icon: 'file-text', href: p.datasheet }] : [],
+    files: [{ title: 'Ficha técnica', format: 'PDF', icon: 'file-text', sheet: productSheet(p, specGroups(p, doc)) }],
   };
 }
 

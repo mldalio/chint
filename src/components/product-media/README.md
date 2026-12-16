@@ -27,10 +27,11 @@ Se construyó primero en código a pedido del equipo (2026-12-01, a partir de la
 
 - **Panel:** 1:1 a todo el ancho de la columna, `color/bg/subtle` con `radius/xl` y padding `space/padding/2xl`. Tope de alto: alto de la ventana − `layout/navbar-height` − 2 × `space/section/lg`, para que la foto, las migas y Compartir entren en pantalla debajo del navbar fijo (el tope achica el alto, no el ancho).
 - **Foto:** entra entera (`object-fit: contain`) en el área del panel menos el padding, sea vertical, apaisada o cuadrada; nunca se recorta. `mix-blend-mode: multiply` funde el fondo blanco de las fotos opacas con el panel: las transparentes y las de fondo blanco se ven iguales.
-- **Zoom:** panel del mismo alto que la foto al costado (sobre la columna de datos, capa 2), con la foto al 250 % siguiendo el cursor. Decorativo (`aria-hidden`). En Tablet y Mobile no hay zoom: tocar la foto abre el visor.
+- **Zoom:** lupa circular que sigue el cursor sobre la foto (queda dentro del panel, no tapa la columna de datos), con la foto al 250 %. Decorativo (`aria-hidden`). En Tablet y Mobile no hay zoom: tocar la foto abre el visor.
 - **Ampliar:** button/icon Primary sm con `zoom-in` (icon/zoom-in), arriba a la derecha del panel. Clic en la foto también abre el visor.
 - **Compartir:** button Secondary sm con `share-2` (icon/share). Con pantalla táctil usa la hoja nativa (`navigator.share`); con mouse copia el enlace y muestra «Enlace copiado» (`role="status"` para lectores de pantalla).
 - **Foto rota o sin foto:** placeholder/image, sin Ampliar ni zoom.
+- **Carga:** mientras la foto nueva no llegó (la primera o al cambiar de variante), un anillo azul gira en el centro del panel. La foto anterior se queda hasta que la nueva está lista.
 
 ## Tokens
 

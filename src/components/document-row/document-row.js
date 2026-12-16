@@ -12,7 +12,7 @@ const FORMATS = ['pdf', 'other'];
 
 export class ChintDocumentRow extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['format', 'href', 'target'];
+  static observedAttributes = ['format', 'href', 'target', 'generate'];
 
   render() {
     const content = document.createElement('div');
@@ -61,8 +61,10 @@ export class ChintDocumentRow extends ChintElement {
       this._thumb.dataset.format = format;
     }
     const href = this.getAttribute('href');
-    this._button.hidden = !href;
-    if (href) this._button.setAttribute('href', href);
+    // Sin archivo propio: `generate` igual muestra Descargar; la página arma el PDF al hacer clic.
+    const generate = this.hasAttribute('generate');
+    this._button.hidden = !href && !generate;
+    if (href && !generate) this._button.setAttribute('href', href);
     else this._button.removeAttribute('href');
     const target = this.getAttribute('target');
     if (target) this._button.setAttribute('target', target);

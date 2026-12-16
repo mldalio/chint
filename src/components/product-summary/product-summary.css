@@ -29,7 +29,7 @@
 
 /* Foto: en la ficha llega <chint-product-media> (zoom, ampliar y compartir). No se estira con los
    datos y, con datos largos, queda fija (sticky) debajo del navbar fijo mientras la columna de datos se desplaza
-   (decisiones 2026-12-01). Capa 1: el zoom de la galería pasa por encima de la columna de datos. */
+   (decisiones 2026-12-01). El zoom queda dentro del panel de la foto. */
 .media {
   position: sticky;
   z-index: 1;

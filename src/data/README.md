@@ -58,7 +58,7 @@ La search key está escrita en el código a propósito. Solo permite `documents:
 - **Variantes** (PROVISORIO): SKU de la misma familia y el mismo tipo de producto. Los ejes son los filtros de la familia que cambian dentro del grupo. `TODO`: cuando `serie` esté cargado, el grupo es la serie (el código ya lo usa si viene).
 - **Ficha técnica:** `especificaciones` (`{ campo, nombre, valor }`). La etiqueta es `nombre`. El grupo sale de `grupos-especificaciones.js`, y un campo que no está ahí va al final de «Generales». Alto, ancho, largo y peso se muestran juntos en «Dimensiones» y «Peso».
 - **Imagen:** `url_imagen` (codificada si trae espacios). Sin imagen, la card y la ficha usan placeholder/image.
-- **Descargas:** `url_datasheet` (Ficha técnica, PDF).
+- **Descargas:** la ficha técnica se arma en el navegador con los datos de la ficha (`src/data/ficha-tecnica.js`). La foto es `url_imagen` y se lee por el CloudFront con CORS (el mismo que Macroarq); en la demo, si eso falla, Vite la reenvía por `/chint-img/<host>`. `url_datasheet` queda en la base y se ofrece como link «Catálogo», no como el archivo del botón.
 - **`url_web`:** reservado para la URL de la ficha que vendrá del CMS de Webflow. No se usa para navegar.
 - **`sincronizado`:** interno, se ignora.
 - **Accesorios** (PROVISORIO): `grupo_accesorio` y `compatible_con` se eliminaron de la planilla y de n8n (2026-12-09): los accesorios vendrán de columnas `Acc_N` de SAP, vinculadas por SKU (`docs/sincronizacion.md` §7). Mientras tanto se usa `accesorios-inferidos.json`. Los puntos de reemplazo están marcados con `REEMPLAZO` en `catalogo.js · loadAccessories`, `productos.js · getProductPage` y `buscar.js · searchResults`.

@@ -24,7 +24,7 @@ Figma: [document/row · 1315:23949](https://www.figma.com/design/nXF3np2alZS19qd
 | Format | `format` | `pdf` (por defecto) · `other` | Pdf: ícono propio `file-pdf`. Other: icon/document (`file-text`). La página lo pone según el formato del archivo. |
 | Layout | — | — | No es prop: Inline en Desktop y Tablet, Stacked con `@media (max-width: 767px)`. |
 | button · Label | slot `action-label` | texto | Por defecto «Descargar». |
-| — | `href`, `target` | URL | Archivo. Sin `href` no se muestra el botón. |
+| — | `href`, `target` | URL | Archivo. Sin `href` no se muestra el botón, salvo con `generate`: la página arma el archivo al hacer clic. |
 
 - El botón es un `<chint-button>` Primary md con ícono `download`, como la instancia de Figma. Su nombre accesible suma el título («Descargar: Ficha técnica — …»), porque cada fila repite el mismo texto.
 
