@@ -99,10 +99,8 @@ class ExploreBento extends ChintElement {
     if (m.image && (variant !== 'glass' || big)) card.append(el('img', 'prod', { src: m.image, alt: '', loading: 'lazy' }));
 
     const body = el('div', 'body');
-    if (v2) {
-      const g = glassOnly(ICON[m.slug] || 'breaker');
-      if (g) body.append(g);
-    } else if (variant !== 'glass' || big) body.append(el('chint-icon-glass', 'glass', { icon: ICON[m.slug] || 'breaker', size: 'sm' }));
+    // v2: sin ícono; alcanzan el patrón y la foto (pedido 2026-12-16).
+    if (v2) { /* sin ícono */ } else if (variant !== 'glass' || big) body.append(el('chint-icon-glass', 'glass', { icon: ICON[m.slug] || 'breaker', size: 'sm' }));
     // v2: todos los títulos del mismo tamaño.
     const title = el('p', v2 ? 'title role-heading-3' : big ? 'title role-heading-2' : 'title role-body-xl-strong');
     const a = el('a', 'cover', { href: m.href });
