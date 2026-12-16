@@ -68,7 +68,6 @@
 /* ── Destacados ─────────────────────────────────── */
 /* Figma: banda blanca (section/related-products va sobre color/bg/subtle en la ficha). */
 .featured-band { position: relative; isolation: isolate; background: var(--chint-color-bg-page); }
-chint-pattern-circuit { z-index: -1; }
 /* Sin degradé ni fondo propio: lo único que hay detrás de las cards es el patrón. */
 .featured { background: transparent; }
 /* Cards blancas y opacas: las fotos de producto traen fondo blanco o gris, así que el juego queda detrás (sin tocar card/product). */

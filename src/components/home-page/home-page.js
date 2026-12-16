@@ -13,7 +13,6 @@ import '../carousel-dot/carousel-dot.js';
 import '../section-related-products/section-related-products.js';
 import '../card-product/card-product.js';
 import '../bento-categories/bento-categories.js';
-import '../pattern-circuit/pattern-circuit.js';
 import '../tag-feature/tag-feature.js';
 import '../button/button.js';
 import css from './home-page.css?inline';
@@ -83,8 +82,8 @@ export class ChintHomePage extends ChintElement {
     this._featured = el('chint-section-related-products', { class: 'featured', bleed: '', hidden: true },
       el('slot', { name: 'featured-heading', slot: 'title' }));
 
-    // Banda de Destacados: el patrón de circuito va detrás de la sección (decorativo, sin degradé).
-    this._featuredBand = el('div', { class: 'featured-band', hidden: true }, el('chint-pattern-circuit'), this._featured);
+    // Banda de Destacados, sin patrón detrás.
+    this._featuredBand = el('div', { class: 'featured-band', hidden: true }, this._featured);
 
     // ── Categorías: bento de categorías (datos propios, src/data/familias.js). Sobre blanco: cards grises con toque azul
     // y collage de productos.
@@ -196,7 +195,7 @@ export class ChintHomePage extends ChintElement {
   _card(p) {
     return el('chint-card-product', { href: this._href(p.slug), 'show-copy-code': true },
       p.image ? img({ slot: 'image', src: p.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
-      p.pills.slice(0, 4).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
+      p.pills.slice(0, 3).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
       p.sku,
       p.description ? el('span', { slot: 'description' }, p.description) : null);
   }
