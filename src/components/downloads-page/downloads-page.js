@@ -337,7 +337,7 @@ export class ChintDownloadsPage extends ChintElement {
         placeholder.classList.add('fam-placeholder');
         img.addEventListener('error', () => { img.remove(); art.append(placeholder); }, { once: true });
         return el('a', { class: 'fam-card', href: f.href, 'aria-label': `${f.name}, ${T.familyDetail(f.count)}` }, art,
-          el('span', { class: 'fam-text role-heading-3', 'aria-hidden': 'true' },
+          el('span', { class: 'fam-text role-body-xl-strong', 'aria-hidden': 'true' },
             el('span', { class: 'fam-name' }, f.name), ' ', el('span', { class: 'fam-count' }, `· ${fmt.format(f.count)}`)));
       }));
     } catch (err) {

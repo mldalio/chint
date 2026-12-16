@@ -71,12 +71,12 @@ chint-section-heading { align-self: stretch; }
 :host([bleed]) chint-section-heading {
   /* El encabezado conserva el ancho de contenido. */
   box-sizing: border-box;
-  padding-inline: max(var(--chint-layout-gutter), calc((100% - var(--chint-layout-max-width)) / 2 + var(--chint-layout-gutter)));
+  padding-inline: max(var(--chint-layout-gutter), calc((100% - var(--chint-layout-max-width)) / 2));
 }
 :host([bleed]) .carousel { position: relative; display: block; }
 :host([bleed]) .arrow { display: none; }
 :host([bleed]) .track {
-  --edge: max(var(--chint-layout-gutter), calc((100% - var(--chint-layout-max-width)) / 2 + var(--chint-layout-gutter)));
+  --edge: max(var(--chint-layout-gutter), calc((100% - var(--chint-layout-max-width)) / 2));
   padding-inline: var(--edge);
   scroll-padding-inline: var(--edge);
   box-sizing: border-box;

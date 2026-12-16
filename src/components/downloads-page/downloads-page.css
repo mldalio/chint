@@ -208,10 +208,10 @@
 .fam-art { position: absolute; inset: 0; z-index: 0; }
 .fam-art img {
   position: absolute;
-  inset-inline: 20%;
-  inset-block-end: -36%;
+  inset-inline: 26%;
+  inset-block-end: -26%;
   display: block;
-  inline-size: 60%;
+  inline-size: 48%;
   aspect-ratio: 1;
   object-fit: contain;
 }
