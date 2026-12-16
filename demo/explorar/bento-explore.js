@@ -84,11 +84,11 @@ class ExploreBento extends ChintElement {
       card.append(stage);
     }
     const body = el('div', 'body');
-    const title = el('p', 'title role-heading-3');
+    const title = el('p', 'title role-body-xl-strong');
     const a = el('a', 'cover', { href: m.href });
     a.textContent = m.name;
     title.append(a);
-    const meta = el('p', 'meta role-body-lg');
+    const meta = el('p', 'meta role-body');
     meta.textContent = `${m.count} productos`;
     body.append(title, meta);
     const go = el('span', 'go', { 'aria-hidden': 'true' });
