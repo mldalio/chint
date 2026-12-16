@@ -329,18 +329,16 @@ export class ChintDownloadsPage extends ChintElement {
       this._familyGrid.replaceChildren(...families.map((f) => {
         const img = el('img', { slot: 'image', src: `${FAMILY_IMAGE_BASE}/${f.slug}.webp`, alt: '', width: 288, height: 288, loading: 'lazy' });
         img.addEventListener('error', () => img.remove(), { once: true });
-        // Card cuadrada en fondo gris (referencia 1785:44): botón redondo arriba a la izquierda, foto de un producto de la
-        // familia sobre una forma suave y el nombre abajo a la izquierda. Sin foto, placeholder/image.
+        // Card en fondo gris (referencia de diseño 1785:38): nombre y cantidad arriba, foto del producto abajo cortada
+        // por el borde; con hover la card se pone azul. Sin foto, placeholder/image.
         img.removeAttribute('slot');
         const art = el('span', { class: 'fam-art' }, img);
         const placeholder = icon('placeholder-image');
         placeholder.classList.add('fam-placeholder');
         img.addEventListener('error', () => { img.remove(); art.append(placeholder); }, { once: true });
-        const go = el('span', { class: 'fam-go', 'aria-hidden': 'true' }, icon('arrow-up-right'));
-        return el('a', { class: 'fam-card', href: f.href }, art, go,
-          el('span', { class: 'fam-text' },
-            el('span', { class: 'fam-name role-body-xl-strong' }, f.name),
-            el('span', { class: 'fam-count role-body-sm' }, T.familyDetail(f.count))));
+        return el('a', { class: 'fam-card', href: f.href, 'aria-label': `${f.name}, ${T.familyDetail(f.count)}` }, art,
+          el('span', { class: 'fam-text role-heading-3', 'aria-hidden': 'true' },
+            el('span', { class: 'fam-name' }, f.name), ' ', el('span', { class: 'fam-count' }, `· ${fmt.format(f.count)}`)));
       }));
     } catch (err) {
       console.error('[chint] downloads-page:', err);
