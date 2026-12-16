@@ -7,6 +7,7 @@
 import { ChintElement } from '../../src/base/chint-element.js';
 import { getMenuFamilies } from '../../src/data/familias.js';
 import { icon, iconStyles } from '../../src/base/icons.js';
+import { glassSvg } from '../../src/base/icons-glass.js';
 import '../../src/components/icon-glass/icon-glass.js';
 import css from './bento-explore.css?inline';
 
@@ -51,6 +52,21 @@ function circuit(seed) {
   return svg;
 }
 
+/** Solo la pieza de vidrio del ícono glass: sin la forma azul sólida de atrás (pedido 2026-12-16). */
+function glassOnly(name) {
+  const src = glassSvg(name);
+  if (!src) return null;
+  const wrap = document.createElement('div');
+  wrap.innerHTML = src;
+  const svg = wrap.firstElementChild;
+  svg.querySelectorAll(':scope > use, g[clip-path] > use').forEach((u) => { if (u.getAttribute('href')?.endsWith('b')) u.remove(); });
+  // Sin la forma de atrás el vidrio queda muy claro: un velo de marca más presente y un borde de luz.
+  const tint = svg.querySelector('g[clip-path] > rect:last-child');
+  if (tint) { tint.setAttribute('opacity', '1'); tint.style.fill = 'color-mix(in srgb, var(--chint-color-bg-brand) 55%, var(--chint-color-bg-page))'; }
+  svg.setAttribute('class', 'glass-only');
+  return svg;
+}
+
 class ExploreBento extends ChintElement {
   static styles = iconStyles + css;
   static observedAttributes = ['variant'];
@@ -77,13 +93,18 @@ class ExploreBento extends ChintElement {
     const card = el('div', 'card', { 'data-big': big || null, 'data-fill': FILLS[i] });
     card.style.gridArea = AREAS[i];
 
-    if (variant === 'pattern') card.append(circuit(i + 3));
+    const v2 = variant === 'pattern2';
+    if (variant === 'pattern' || v2) card.append(circuit(i + 3));
     if (variant === 'glass' && !big) card.append(el('chint-icon-glass', 'hero-glass', { icon: ICON[m.slug] || 'breaker', 'aria-hidden': 'true' }));
     if (m.image && (variant !== 'glass' || big)) card.append(el('img', 'prod', { src: m.image, alt: '', loading: 'lazy' }));
 
     const body = el('div', 'body');
-    if (variant !== 'glass' || big) body.append(el('chint-icon-glass', 'glass', { icon: ICON[m.slug] || 'breaker', size: 'sm' }));
-    const title = el('p', big ? 'title role-heading-2' : 'title role-body-xl-strong');
+    if (v2) {
+      const g = glassOnly(ICON[m.slug] || 'breaker');
+      if (g) body.append(g);
+    } else if (variant !== 'glass' || big) body.append(el('chint-icon-glass', 'glass', { icon: ICON[m.slug] || 'breaker', size: 'sm' }));
+    // v2: todos los títulos del mismo tamaño.
+    const title = el('p', v2 ? 'title role-heading-3' : big ? 'title role-heading-2' : 'title role-body-xl-strong');
     const a = el('a', 'cover', { href: m.href });
     a.textContent = m.name;
     title.append(a);

@@ -62,6 +62,24 @@
 @keyframes chint-x-pulse { to { stroke-dashoffset: 0; } }
 [data-variant="pattern"] .prod { transition: transform .5s var(--ease); }
 
+/* ============ B2 · pattern2: patrón quieto, se mueve solo con hover ============ */
+/* Quieto: solo las pistas, sin pulsos. Con hover o foco aparecen los pulsos y corren. */
+[data-variant="pattern2"] .circuit { opacity: .7; }
+[data-variant="pattern2"] .pulse { opacity: 0; animation-play-state: paused; transition: opacity .4s var(--ease); }
+/* Ícono: solo la pieza de vidrio. */
+.glass-only { display: block; inline-size: var(--chint-size-thumbnail); block-size: var(--chint-size-thumbnail); overflow: visible; margin-block-end: var(--chint-space-gap-sm); }
+/* Flecha: cuadrada con el radio de button/icon (radius/md), sin giro. */
+[data-variant="pattern2"] .go { border-radius: var(--chint-radius-md); background: var(--chint-color-bg-page); }
+/* Producto: más grande y cortado por el borde de la card; cada lugar del bento con su encuadre. */
+[data-variant="pattern2"] .body { max-inline-size: 52%; }
+[data-variant="pattern2"] .prod { block-size: auto; aspect-ratio: 1; transform-origin: 70% 70%; transition: transform .7s var(--ease); }
+[data-variant="pattern2"] .card[data-big] .prod { block-size: auto; inline-size: 78%; margin: 0; inset-inline: auto -16%; inset-block-end: -12%; }
+[data-variant="pattern2"] .card:nth-child(2) .prod { block-size: auto; inline-size: 40%; inset-inline-end: -4%; inset-block-end: -34%; }
+[data-variant="pattern2"] .card:nth-child(3) .prod,
+[data-variant="pattern2"] .card:nth-child(4) .prod { block-size: auto; inline-size: 66%; inset-inline-end: -26%; inset-block-end: -20%; }
+[data-variant="pattern2"] .card:nth-child(5) .prod,
+[data-variant="pattern2"] .card:nth-child(6) .prod { block-size: auto; inline-size: 38%; inset-inline-end: -2%; inset-block-end: -42%; }
+
 /* ============ C · glass: objeto de vidrio grande, cortado por el borde ============ */
 [data-variant="glass"] .card:not([data-big]) { background: var(--chint-color-bg-brand-subtle); }
 [data-variant="glass"] .card[data-big] { background: var(--chint-color-bg-soft); }
@@ -80,9 +98,14 @@
   [data-variant="pattern"] .card:hover .circuit { opacity: 1; }
   [data-variant="pattern"] .card:hover .pulse { animation-duration: 2.5s !important; }
   [data-variant="pattern"] .card:hover .prod { transform: translateY(-3%); }
+  [data-variant="pattern2"] .card:hover .circuit { opacity: .9; }
+  [data-variant="pattern2"] .card:hover .pulse { opacity: 1; animation-play-state: running; }
+  [data-variant="pattern2"] .card:hover .go { transform: none; }
+  [data-variant="pattern2"] .card:hover .prod { transform: translate(-3%, -4%) scale(1.06); }
   [data-variant="glass"] .card:hover .hero-glass { transform: rotate(4deg) translate(-8%, -10%) scale(1.06); }
   [data-variant="glass"] .card[data-big]:hover .prod { transform: rotate(-5deg) scale(1.04); transition: transform .55s var(--ease); }
 }
+[data-variant="pattern2"] .card:focus-within .pulse { opacity: 1; animation-play-state: running; }
 .card:focus-within .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
 
 @media (prefers-reduced-motion: reduce) {
