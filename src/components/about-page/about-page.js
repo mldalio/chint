@@ -45,8 +45,6 @@ export class ChintAboutPage extends ChintElement {
 
     const inner = (...children) => el('div', { class: 'inner' }, ...children);
 
-    const crumbs = el('div', { class: 'crumbs' }, slot('breadcrumbs'));
-
     // Hero: imagen, bajada y acciones. El h1 no se ve en Figma (ver README, TODO): va oculto a la vista.
     const hero = el('section', { class: 'hero' }, inner(
       el('div', { class: 'title' }, slot('title')),
@@ -90,7 +88,7 @@ export class ChintAboutPage extends ChintElement {
       el('div', { class: 'grid quick-grid' }, slot('quick')),
     ));
 
-    this.shadowRoot.append(crumbs, hero, about, company, optional(articles, 'articles'), optional(quick, 'quick'));
+    this.shadowRoot.append(hero, about, company, optional(articles, 'articles'), optional(quick, 'quick'));
     this._load();
   }
 

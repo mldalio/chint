@@ -1,0 +1,15 @@
+/* <chint-accent> · Figma: accent (421:2476). Solo tokens semánticos.
+   Barra en gradient/brand-vertical con radius/xs: sobre un ancho de 6 u 8 queda de extremos totalmente redondeados. */
+:host {
+  display: block;
+  flex: none;
+  inline-size: var(--chint-size-accent-sm-width);
+  block-size: var(--chint-size-accent-sm-height);
+  border-radius: var(--chint-radius-xs);
+  background: var(--chint-gradient-brand-vertical);
+}
+/* Menu=Menu2: títulos de sección (section/heading). */
+:host([menu="menu2"]) {
+  inline-size: var(--chint-size-accent-width);
+  block-size: var(--chint-size-accent-height);
+}

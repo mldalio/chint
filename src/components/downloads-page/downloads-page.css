@@ -1,5 +1,5 @@
 /* <chint-downloads-page> · Figma: 05 Descargas (78:673), propuesta Unificada (493:348). Solo tokens semánticos.
-   Orden: migas → encabezado de búsqueda → (sin resultados | resultados | familias + preguntas frecuentes) → CTA. */
+   Orden: encabezado de búsqueda → migas → (sin resultados | resultados | familias + preguntas frecuentes) → CTA. */
 :host { display: block; min-inline-size: 0; background: var(--chint-color-bg-page); }
 [hidden] { display: none !important; }
 
@@ -81,9 +81,6 @@
 .hero-search { inline-size: 100%; max-inline-size: calc(2 * var(--chint-layout-measure-wide)); }
 .hero-search chint-search-bar { inline-size: 100%; }
 
-/* Migas: arriba del encabezado, como 09 Contacto. space/padding/sm-md arriba y abajo; el gutter lo da .inner. */
-.crumbs { padding-block: var(--chint-space-padding-sm-md); }
-
 .status {
   margin: 0;
   padding: var(--chint-space-section-padding-top) var(--chint-layout-gutter);
@@ -152,11 +149,19 @@
 /* ── Explorá por familia ────────────────────────── */
 /* Figma: 40 arriba, 80 abajo (space/padding/xl-2xl, space/padding/4xl); encabezado y grilla con 48 (space/gap/2xl);
    card/family md en 3 columnas con gap space/gap/md. */
-.families .inner {
+.families {
   display: flex;
   flex-direction: column;
   gap: var(--chint-space-gap-2xl);
-  padding-block: var(--chint-space-padding-xl-2xl) var(--chint-space-padding-4xl);
+  padding-block-end: var(--chint-space-section-md);
+}
+/* Tipo de descarga va primero; sin resultados, familias va sola y lleva el aire de arriba. */
+.families[data-empty] { padding-block-start: var(--chint-space-padding-3xl); }
+.types .inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-2xl);
+  padding-block: var(--chint-space-padding-3xl) var(--chint-space-section-md);
 }
 .families:not([data-empty]) .heading-empty,
 .families[data-empty] .heading-default { display: none; }
@@ -166,6 +171,65 @@
   gap: var(--chint-space-gap-md);
 }
 .family-grid:empty { display: none; }
+/* Carrusel de familias: section/related-products en modo bleed (a todo el ancho; la siguiente card asoma), sin su banda
+   gris ni su encabezado (el título es el de la página). */
+.family-carousel { background: transparent; padding-block: 0; }
+.family-carousel::part(heading) { display: none; }
+.family-carousel:empty { display: none; }
+
+/* Card de familia (referencia de diseño 1785:38): fondo gris, nombre y cantidad arriba, foto del producto abajo cortada
+   por el borde de la card. Con hover la card se pone azul de marca. Toda la card es un link.
+   PROVISORIO: sin nodo de componente en Figma. TODO (diseño): card y tamaños. */
+.fam-card {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: block;
+  aspect-ratio: 5 / 4;
+  padding: var(--chint-space-padding-lg);
+  overflow: hidden;
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-subtle);
+  color: var(--chint-color-text-primary);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 200ms ease-out;
+}
+.fam-card:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+/* Nombre y cantidad en el mismo tamaño; la cantidad pesa menos (Book, text/tertiary). */
+.fam-text { position: relative; z-index: 1; display: block; max-inline-size: 90%; overflow-wrap: anywhere; transition: color 200ms ease-out; }
+.fam-count { font-weight: var(--chint-font-weight-regular); color: var(--chint-color-text-tertiary); transition: color 200ms ease-out; }
+/* Foto: ancha, pegada abajo y cortada por el borde de la card (de la mitad del producto hacia abajo). */
+.fam-art { position: absolute; inset: 0; z-index: 0; }
+.fam-art img {
+  position: absolute;
+  inset-inline: 26%;
+  inset-block-end: -38%;
+  display: block;
+  inline-size: 48%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.fam-placeholder {
+  position: absolute;
+  inset-inline-end: var(--chint-space-padding-lg);
+  inset-block-end: var(--chint-space-padding-lg);
+  inline-size: var(--chint-icon-2xl);
+  block-size: var(--chint-icon-2xl);
+  color: var(--chint-color-icon-brand);
+  opacity: var(--chint-opacity-placeholder);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fam-card:hover { background: var(--chint-color-bg-brand); }
+  .fam-card:hover .fam-text { color: var(--chint-color-text-on-brand); }
+  .fam-card:hover .fam-count { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fam-card, .fam-text, .fam-count { transition: none; }
+}
 
 /* ── Resultados (como 04 Productos) ─────────────── */
 /* Columna de filtros size/menu-column (Figma 280) + listado, gap space/gap/2xl (Figma 48). */

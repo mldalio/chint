@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Íconos · Chint · Demo</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Book.TTF") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Bold.TTF") format("truetype"); font-weight: 700; font-display: swap; }
+    body { margin: 0; font-family: "Futura BT", sans-serif; color: var(--chint-color-text-primary); }
+    main { max-inline-size: var(--chint-layout-max-width); margin-inline: auto; padding: var(--chint-layout-gutter); }
+    h1, h2 { margin: 0 0 8px; }
+    p { margin: 0 0 24px; color: var(--chint-color-text-secondary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-block-end: 56px; }
+    .cell { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 12px 16px; border: 1px solid var(--chint-color-border-subtle); border-radius: var(--chint-radius-xl); text-align: center; }
+    .cell img { inline-size: 128px; block-size: 128px; object-fit: contain; }
+    .cell small { color: var(--chint-color-text-secondary); font-size: 14px; }
+    .sizes { display: flex; align-items: flex-end; gap: 12px; }
+    .on-subtle { background: var(--chint-color-bg-subtle); }
+  </style>
+  <script type="module" src="/src/index.js"></script>
+  <script type="module">import '/src/components/icon-glass/icon-glass.js';</script>
+</head>
+<body>
+<main>
+  <h1 class="role-heading-1">Íconos de familias y accesos</h1>
+  <p class="role-body-lg">Exploración sin nodo en Figma: dos estilos. Familias en 3D de vidrio (imágenes) y accesos y documentos en glass plano (SVG).</p>
+
+  <h2 class="role-heading-2">Familias · 3D de vidrio</h2>
+  <p class="role-body">Imágenes WebP con fondo transparente (demo/assets/familias/). Sobre blanco y sobre gris.</p>
+  <div class="grid">
+    <div class="cell"><img src="/demo/assets/familias/riel-din.webp" alt="" width="128" height="128"><small>Riel DIN</small></div>
+    <div class="cell"><img src="/demo/assets/familias/interruptor-caja-moldeada.webp" alt="" width="128" height="128"><small>Interruptor caja moldeada</small></div>
+    <div class="cell"><img src="/demo/assets/familias/interruptor-abierto-en-aire.webp" alt="" width="128" height="128"><small>Interruptor abierto en aire</small></div>
+    <div class="cell"><img src="/demo/assets/familias/fusible-y-base.webp" alt="" width="128" height="128"><small>Fusible y base</small></div>
+    <div class="cell"><img src="/demo/assets/familias/seccionador-y-conmutador.webp" alt="" width="128" height="128"><small>Seccionador y conmutador</small></div>
+    <div class="cell"><img src="/demo/assets/familias/comando-motor.webp" alt="" width="128" height="128"><small>Comando motor</small></div>
+    <div class="cell"><img src="/demo/assets/familias/senalizacion.webp" alt="" width="128" height="128"><small>Señalización</small></div>
+    <div class="cell"><img src="/demo/assets/familias/factor-de-potencia.webp" alt="" width="128" height="128"><small>Factor de potencia</small></div>
+    <div class="cell"><img src="/demo/assets/familias/medicion.webp" alt="" width="128" height="128"><small>Medición</small></div>
+    <div class="cell"><img src="/demo/assets/familias/cargador-de-auto-electrico.webp" alt="" width="128" height="128"><small>Cargador de auto eléctrico</small></div>
+    <div class="cell"><img src="/demo/assets/familias/automatismo.webp" alt="" width="128" height="128"><small>Automatismo</small></div>
+  </div>
+  <div class="grid on-subtle">
+    <div class="cell"><img src="/demo/assets/familias/riel-din.webp" alt="" width="128" height="128"><small>Riel DIN</small></div>
+    <div class="cell"><img src="/demo/assets/familias/interruptor-caja-moldeada.webp" alt="" width="128" height="128"><small>Interruptor caja moldeada</small></div>
+    <div class="cell"><img src="/demo/assets/familias/interruptor-abierto-en-aire.webp" alt="" width="128" height="128"><small>Interruptor abierto en aire</small></div>
+    <div class="cell"><img src="/demo/assets/familias/fusible-y-base.webp" alt="" width="128" height="128"><small>Fusible y base</small></div>
+    <div class="cell"><img src="/demo/assets/familias/seccionador-y-conmutador.webp" alt="" width="128" height="128"><small>Seccionador y conmutador</small></div>
+    <div class="cell"><img src="/demo/assets/familias/comando-motor.webp" alt="" width="128" height="128"><small>Comando motor</small></div>
+    <div class="cell"><img src="/demo/assets/familias/senalizacion.webp" alt="" width="128" height="128"><small>Señalización</small></div>
+    <div class="cell"><img src="/demo/assets/familias/factor-de-potencia.webp" alt="" width="128" height="128"><small>Factor de potencia</small></div>
+    <div class="cell"><img src="/demo/assets/familias/medicion.webp" alt="" width="128" height="128"><small>Medición</small></div>
+    <div class="cell"><img src="/demo/assets/familias/cargador-de-auto-electrico.webp" alt="" width="128" height="128"><small>Cargador de auto eléctrico</small></div>
+    <div class="cell"><img src="/demo/assets/familias/automatismo.webp" alt="" width="128" height="128"><small>Automatismo</small></div>
+  </div>
+
+  <h2 class="role-heading-2">Accesos y documentos · glass plano</h2>
+  <p class="role-body">SVG con tokens (&lt;chint-icon-glass icon="…"&gt;), en tres tamaños.</p>
+  <div class="grid">
+    <div class="cell"><div class="sizes"><chint-icon-glass icon="download" size="lg"></chint-icon-glass><chint-icon-glass icon="download"></chint-icon-glass><chint-icon-glass icon="download" size="sm"></chint-icon-glass></div><small>Acceso al centro de descargas<br>download</small></div>
+    <div class="cell"><div class="sizes"><chint-icon-glass icon="contact" size="lg"></chint-icon-glass><chint-icon-glass icon="contact"></chint-icon-glass><chint-icon-glass icon="contact" size="sm"></chint-icon-glass></div><small>Acceso a contacto<br>contact</small></div>
+    <div class="cell"><div class="sizes"><chint-icon-glass icon="blog" size="lg"></chint-icon-glass><chint-icon-glass icon="blog"></chint-icon-glass><chint-icon-glass icon="blog" size="sm"></chint-icon-glass></div><small>Blog<br>blog</small></div>
+    <div class="cell"><div class="sizes"><chint-icon-glass icon="datasheet" size="lg"></chint-icon-glass><chint-icon-glass icon="datasheet"></chint-icon-glass><chint-icon-glass icon="datasheet" size="sm"></chint-icon-glass></div><small>Ficha técnica<br>datasheet</small></div>
+    <div class="cell"><div class="sizes"><chint-icon-glass icon="catalog" size="lg"></chint-icon-glass><chint-icon-glass icon="catalog"></chint-icon-glass><chint-icon-glass icon="catalog" size="sm"></chint-icon-glass></div><small>Catálogo<br>catalog</small></div>
+    <div class="cell"><div class="sizes"><chint-icon-glass icon="manual" size="lg"></chint-icon-glass><chint-icon-glass icon="manual"></chint-icon-glass><chint-icon-glass icon="manual" size="sm"></chint-icon-glass></div><small>Manual de instalación<br>manual</small></div>
+    <div class="cell"><div class="sizes"><chint-icon-glass icon="ce" size="lg"></chint-icon-glass><chint-icon-glass icon="ce"></chint-icon-glass><chint-icon-glass icon="ce" size="sm"></chint-icon-glass></div><small>Certificado CE<br>ce</small></div>
+    <div class="cell"><div class="sizes"><chint-icon-glass icon="iram" size="lg"></chint-icon-glass><chint-icon-glass icon="iram"></chint-icon-glass><chint-icon-glass icon="iram" size="sm"></chint-icon-glass></div><small>Certificado IRAM<br>iram</small></div>
+    <div class="cell"><div class="sizes"><chint-icon-glass icon="cad" size="lg"></chint-icon-glass><chint-icon-glass icon="cad"></chint-icon-glass><chint-icon-glass icon="cad" size="sm"></chint-icon-glass></div><small>Plano CAD<br>cad</small></div>
+    <div class="cell"><div class="sizes"><chint-icon-glass icon="document" size="lg"></chint-icon-glass><chint-icon-glass icon="document"></chint-icon-glass><chint-icon-glass icon="document" size="sm"></chint-icon-glass></div><small>Documento<br>document</small></div>
+    <div class="cell"><div class="sizes"><chint-icon-glass icon="location" size="lg"></chint-icon-glass><chint-icon-glass icon="location"></chint-icon-glass><chint-icon-glass icon="location" size="sm"></chint-icon-glass></div><small>Ubicación<br>location</small></div>
+  </div>
+</main>
+</body>
+</html>

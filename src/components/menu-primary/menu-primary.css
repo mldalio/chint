@@ -112,7 +112,7 @@
   flex: none;
   inline-size: var(--chint-size-accent-sm-width);
   block-size: var(--chint-size-accent-sm-height);
-  border-radius: var(--chint-radius-2xs);
+  border-radius: var(--chint-radius-xs);
   background: var(--chint-gradient-brand-vertical);
 }
 .button[data-device="mobile"][aria-current="page"] .icon { color: var(--chint-color-icon-brand); }

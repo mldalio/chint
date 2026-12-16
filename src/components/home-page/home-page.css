@@ -14,6 +14,8 @@
 /* Encabezado (section/heading) y contenido: gap space/gap/xl (Figma 32). */
 .stack { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); }
 .band { background: var(--chint-color-bg-subtle); }
+/* Categorías: más aire arriba (space/section/md) para separarlas del hero; título grande (section/heading size=lg). */
+.categories .inner { padding-block-start: var(--chint-space-section-md); }
 .status { margin: 0; color: var(--chint-color-text-tertiary); }
 
 /* Columnas: 4 · 2 · 1 (categorías) y 3 · 2 · 1 (blog y descargas). Figma: gap 24 (space/gap/lg). */
@@ -67,7 +69,11 @@
 
 /* ── Destacados ─────────────────────────────────── */
 /* Figma: banda blanca (section/related-products va sobre color/bg/subtle en la ficha). */
-.featured { background: var(--chint-color-bg-page); }
+.featured-band { position: relative; isolation: isolate; background: var(--chint-color-bg-page); }
+/* Sin degradé ni fondo propio: lo único que hay detrás de las cards es el patrón. */
+.featured { background: transparent; }
+/* Cards blancas y opacas: las fotos de producto traen fondo blanco o gris, así que el juego queda detrás (sin tocar card/product). */
+.featured chint-card-product { background: var(--chint-color-bg-page); }
 
 /* ── Sobre CHINT ────────────────────────────────── */
 /* Banner de 400 (TODO: alto sin token, se usa como mínimo), radius/md, imagen con velo y bloque de texto de 560

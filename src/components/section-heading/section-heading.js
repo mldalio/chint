@@ -5,6 +5,7 @@
 // y el título usa role/heading-3, con media query.
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
+import '../accent/accent.js';
 import css from './section-heading.css?inline';
 
 export class ChintSectionHeading extends ChintElement {
@@ -15,9 +16,8 @@ export class ChintSectionHeading extends ChintElement {
     const group = document.createElement('div');
     group.className = 'title-group';
     // accent (421:2476) · Menu=Menu2: decorativo.
-    const accent = document.createElement('span');
-    accent.className = 'accent';
-    accent.setAttribute('aria-hidden', 'true');
+    const accent = document.createElement('chint-accent');
+    accent.setAttribute('menu', 'menu2');
     const title = document.createElement('slot');
     title.name = 'title';
     group.append(accent, title);

@@ -9,7 +9,6 @@ Figma: [09 Contacto — dirección D (elegida) · 1635:4074](https://www.figma.c
   <img slot="hero-image" src="…" alt="">
   <h1 slot="title">¿Dudas, consultas, sugerencias? ¡Escribinos!</h1>
   <p slot="lead">Elegí el tipo de consulta, completá el formulario y te respondemos a la brevedad.</p>
-  <chint-breadcrumbs slot="breadcrumbs"><a href="/">Inicio</a><span>Contacto</span></chint-breadcrumbs>
   <h2 slot="types" data-chint-type="tecnicas" data-chint-icon="wrench">Consultas Técnicas</h2>
   <p slot="descriptions" data-chint-type="tecnicas">Consultas sobre productos, instalación, compatibilidad o documentación técnica.</p>
   <h2 slot="types" data-chint-type="comerciales">Consultas Comerciales</h2>
@@ -30,7 +29,6 @@ navbar y footer no son parte del componente: van en la página (demo: `demo/cont
 | Foto del encabezado | slot `hero-image` | `<img>` | — | Banda detrás del título, `object-fit: cover` anclada abajo, velo `color/bg/brand` a `opacity/scrim`, sin onda. La tarjeta se monta `space/section/lg` sobre esa banda; debajo el fondo es `color/bg/page`. Con `width` y `height`. |
 | Título | slot `title` | `<h1>` | — | `role/heading-1` en `color/text/inverse`, centrado. En Mobile, alineado a la izquierda. |
 | Bajada | slot `lead` | `<p>` | — | `role/body-lg` en `color/text/inverse`, debajo del título (`space/gap/sm-md`). |
-| Migas | slot `breadcrumbs` | `<chint-breadcrumbs>` | — | Arriba de la foto, en el gutter. |
 | Tipos de consulta | slot `types` | un `<h2>` por tipo, con `data-chint-type` | — | Una pestaña tab/choice por h2, con el ícono de Lucide de `data-chint-icon`. En Mobile el h2 del tipo elegido se muestra arriba del formulario (`role/heading-2`); en Desktop queda en el HTML, oculto a la vista, porque el nombre ya está en la pestaña. `data-chint-type` es el valor de `?tipo=`. |
 | Descripción de cada tipo | slot `descriptions` | un `<p>` por tipo, mismo `data-chint-type` | — | `role/body` en `color/text/secondary`. Opcional. |
 | — | `endpoint` | URL | `config.contactEndpoint` | Destino del envío. Sin destino, el envío falla con aviso. |

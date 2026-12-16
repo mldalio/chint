@@ -1,5 +1,5 @@
 // <chint-home-page> · Figma: página 01 Home (20:2), frame «Home — Desktop 2561» (577:1679). Ver README.md.
-// Orden: hero (carrusel de imágenes) → Destacados → Categorías → Sobre CHINT → Blog → Descargas → Preguntas frecuentes →
+// Orden: hero (carrusel de imágenes) → Categorías → Sobre CHINT → Destacados → Blog → Descargas → Preguntas frecuentes →
 // Newsletter. navbar y footer no son parte de este componente: van en la página.
 // Todo el texto llega por slot desde el HTML de la página (indexable). Lo que arma el componente: los destacados
 // (card/product, desde los slugs de `featured`), las categorías (card/category, desde src/data/familias.js) y el
@@ -79,12 +79,15 @@ export class ChintHomePage extends ChintElement {
 
     // ── Destacados: section/related-products sobre fondo blanco, con card/product (datos). Como en la ficha, la card
     // solo lleva «Ver producto»: con 5 por página no entran «Descargas» y «Producto» de Figma (TODO diseño).
-    this._featured = el('chint-section-related-products', { class: 'featured', hidden: true },
+    this._featured = el('chint-section-related-products', { class: 'featured', bleed: '', hidden: true },
       el('slot', { name: 'featured-heading', slot: 'title' }));
 
-    // ── Categorías: section/heading + bento de categorías (datos propios, src/data/familias.js). Sobre blanco: las cards
-    // son un degradé gris sin borde.
-    const categories = el('section', {}, inner('stack', el('chint-bento-categories')));
+    // Banda de Destacados, sin patrón detrás.
+    this._featuredBand = el('div', { class: 'featured-band', hidden: true }, this._featured);
+
+    // ── Categorías: bento de categorías (datos propios, src/data/familias.js). Sobre blanco: cards grises con toque azul
+    // y collage de productos.
+    const categories = el('section', { class: 'categories' }, inner('stack', slot('categories-heading'), el('chint-bento-categories')));
 
     // ── Sobre CHINT: banner con imagen, velo y texto (eyebrow, h2, bajada, botón).
     const about = optional(el('section', { class: 'about' }, inner('',
@@ -123,7 +126,7 @@ export class ChintHomePage extends ChintElement {
         el('div', { class: 'newsletter-text' }, slot('newsletter-title'), slot('newsletter-text')),
         el('div', { class: 'newsletter-control' }, this._form, this._message))), 'newsletter-title');
 
-    this.shadowRoot.append(hero, categories, this._featured, about, articles, downloads, faq, newsletter);
+    this.shadowRoot.append(hero, categories, about, this._featuredBand, articles, downloads, faq, newsletter);
   }
 
   update(name) {
@@ -186,12 +189,13 @@ export class ChintHomePage extends ChintElement {
     this._featured.replaceChildren(...[...this._featured.children].filter((c) => c.localName === 'slot'),
       ...cards.map((p) => this._card(p)));
     this._featured.hidden = !cards.length;
+    this._featuredBand.hidden = !cards.length;
   }
 
   _card(p) {
     return el('chint-card-product', { href: this._href(p.slug), 'show-copy-code': true },
       p.image ? img({ slot: 'image', src: p.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
-      p.pills.slice(0, 4).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
+      p.pills.slice(0, 3).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
       p.sku,
       p.description ? el('span', { slot: 'description' }, p.description) : null);
   }

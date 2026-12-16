@@ -6,6 +6,8 @@
 import { ChintElement } from '../../base/chint-element.js';
 import '../section-heading/section-heading.js';
 import '../carousel-arrow/carousel-arrow.js';
+import '../button-icon/button-icon.js';
+import '../button-icon/button-icon.js';
 import '../carousel-dot/carousel-dot.js';
 import css from './section-related-products.css?inline';
 
@@ -18,7 +20,7 @@ const el = (tag, attrs = {}, ...children) => {
 
 export class ChintSectionRelatedProducts extends ChintElement {
   static styles = css;
-  static observedAttributes = ['href', 'target', 'show-link'];
+  static observedAttributes = ['href', 'target', 'show-link', 'bleed'];
 
   render() {
     const titleSlot = el('slot', { name: 'title', slot: 'title' });
@@ -27,15 +29,18 @@ export class ChintSectionRelatedProducts extends ChintElement {
 
     this._prev = el('chint-carousel-arrow', { direction: 'previous', class: 'arrow' });
     this._next = el('chint-carousel-arrow', { direction: 'next', class: 'arrow' });
+    // Con `bleed`: flechas button/icon que aparecen solo con hover o foco sobre el carrusel (TODO diseño: sin nodo en Figma).
+    this._prevB = el('chint-button-icon', { type: 'secondary', size: 'md', icon: 'arrow-left', 'aria-label': 'Anterior', class: 'arrow-bleed prev' });
+    this._nextB = el('chint-button-icon', { type: 'secondary', size: 'md', icon: 'arrow-right', 'aria-label': 'Siguiente', class: 'arrow-bleed next' });
     this._cardsSlot = el('slot');
     this._track = el('div', { class: 'track', part: 'track', role: 'list' }, this._cardsSlot);
-    const carousel = el('div', { class: 'carousel' }, this._prev, this._track, this._next);
+    const carousel = el('div', { class: 'carousel' }, this._prev, this._track, this._next, this._prevB, this._nextB);
     this._dots = el('div', { class: 'dots' });
     const inner = el('div', { class: 'inner' }, this._heading, carousel, this._dots);
     this.shadowRoot.append(inner);
 
-    this._prev.addEventListener('click', () => this._go(this._page - 1));
-    this._next.addEventListener('click', () => this._go(this._page + 1));
+    for (const a of [this._prev, this._prevB]) a.addEventListener('click', () => this._go(this._page - 1));
+    for (const a of [this._next, this._nextB]) a.addEventListener('click', () => this._go(this._page + 1));
     this._track.addEventListener('scroll', () => {
       cancelAnimationFrame(this._raf);
       this._raf = requestAnimationFrame(() => this._sync());
@@ -76,8 +81,7 @@ export class ChintSectionRelatedProducts extends ChintElement {
     }
     const single = pages < 2;
     this._dots.hidden = single;
-    this._prev.hidden = single;
-    this._next.hidden = single;
+    for (const a of [this._prev, this._next, this._prevB, this._nextB]) a.hidden = single;
     this._sync();
   }
 
@@ -106,8 +110,8 @@ export class ChintSectionRelatedProducts extends ChintElement {
     const atEnd = this._track.scrollLeft + this._track.clientWidth >= this._track.scrollWidth - 1;
     this._page = atEnd ? pages - 1 : Math.min(Math.floor(index / this._perPage), pages - 1);
     [...this._dots.children].forEach((d, i) => d.toggleAttribute('active', i === this._page));
-    this._prev.toggleAttribute('disabled', this._page === 0);
-    this._next.toggleAttribute('disabled', this._page === pages - 1);
+    for (const a of [this._prev, this._prevB]) a.toggleAttribute('disabled', this._page === 0);
+    for (const a of [this._next, this._nextB]) a.toggleAttribute('disabled', this._page === pages - 1);
   }
 }
 

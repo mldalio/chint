@@ -730,3 +730,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - El botón de ampliar deja de ser la lupa azul (button/icon Primary, `zoom-in`) y pasa a ser un cuadrado blanco con borde y el ícono `expand` (flechas hacia las esquinas), arriba a la derecha de la foto.
 - Compartir abre un menú con Copiar enlace, Correo y WhatsApp. Deja de copiar el enlace de un clic y de usar la hoja nativa en pantallas táctiles.
 - Los dos controles van adentro del panel, arriba a la derecha: Compartir es solo el ícono, al lado de Ampliar. **Pendiente (diseño):** reflejarlo en Figma (product/media).
+
+## 2026-12-16 · Bento de categorías «gris con toque azul»
+
+- `<chint-bento-categories>` pasa a la dirección elegida en `demo/explorar/home-cards.html`: card `bg/soft` con degradé `bg/brand-subtle` suave, circuito que esquiva el título y corre con hover, flecha blanca que pasa a `bg/brand`, cantidad de cards por ancho (4 · 5 · 4 · 5 · 6).
+- Sin Cargador de auto eléctrico. Orden: Riel DIN, Interruptor caja moldeada, Comando motor, Medición, Seccionador y conmutador, Factor de potencia.
+- Imagen definitiva de cada categoría: collage fijo de 3 productos de la base, armado con `demo/explorar/collage-tool` (hoy en `demo/fixtures/collages-categorias.json`; `TODO` datos: dónde se publican los PNG). Sin nodo en Figma (`TODO` diseño).

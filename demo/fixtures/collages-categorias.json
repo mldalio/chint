@@ -1,0 +1,9 @@
+{
+  "_comment": "Imagen definitiva de cada categoría en el bento de 01 Home: collage de 3 productos de la base (decisión 2026-12-16), armado con demo/explorar/collage-tool. TODO (datos): dónde se publican los PNG fuera de la demo. Sin collage, el bento usa la imagen de imagenes-categorias.json.",
+  "riel-din": "/demo/assets/home/collages/riel-din.png",
+  "interruptor-caja-moldeada": "/demo/assets/home/collages/interruptor-caja-moldeada.png",
+  "comando-motor": "/demo/assets/home/collages/comando-motor.png",
+  "medicion": "/demo/assets/home/collages/medicion.png",
+  "seccionador-y-conmutador": "/demo/assets/home/collages/seccionador-y-conmutador.png",
+  "factor-de-potencia": "/demo/assets/home/collages/factor-de-potencia.png"
+}

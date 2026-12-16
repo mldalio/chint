@@ -10,12 +10,15 @@
 // cta/contact (slot cta) va en los tres. navbar y footer no son parte de este componente: van en la página.
 import { ChintElement } from '../../base/chint-element.js';
 import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
+import { icon, iconStyles } from '../../base/icons.js';
 import { getDownloadFamilies, searchDownloads, DOWNLOAD_SORTS } from '../../data/descargas.js';
 import { getProductDownloads } from '../../data/productos.js';
 import { bindFichaDownload } from '../../data/ficha-tecnica.js';
 import '../button/button.js';
 import '../search-bar/search-bar.js';
 import '../card-family/card-family.js';
+import '../icon-glass/icon-glass.js';
+import '../section-related-products/section-related-products.js';
 import '../results-toolbar/results-toolbar.js';
 import '../field-dropdown/field-dropdown.js';
 import '../dropdown-option/dropdown-option.js';
@@ -70,6 +73,22 @@ const T = {
   error: 'No se pudieron cargar los documentos.',
 };
 
+// PROVISORIO (demo): carpeta de las ilustraciones de familia.
+const FAMILY_IMAGE_BASE = '/demo/assets/familias';
+
+// «Explorá por tipo de documento»: un ícono glass plano por tipo (src/base/icons-glass.js). Sin nodo en Figma todavía.
+// TODO (diseño): nodo de la sección. TODO (equipo): textos de cada tipo. TODO (datos): la base solo tiene la ficha técnica
+// (url_datasheet); los demás tipos no tienen archivos ni página de destino, por eso solo la ficha técnica lleva link
+// (lista los productos con descarga) y las otras cards quedan sin link hasta que haya datos.
+const DOC_TYPES = [
+  { slug: 'ficha-tecnica', name: 'Fichas técnicas', detail: 'Datos y medidas de cada producto', icon: 'datasheet', href: '/descargas?ver=todos' },
+  { slug: 'catalogo', name: 'Catálogos', detail: 'Cada línea de producto completa', icon: 'catalog' },
+  { slug: 'manual', name: 'Manuales de instalación', detail: 'Montaje y puesta en marcha', icon: 'manual' },
+  { slug: 'certificado-ce', name: 'Certificados CE', detail: 'Conformidad europea', icon: 'ce' },
+  { slug: 'certificado-iram', name: 'Certificados IRAM', detail: 'Normas argentinas', icon: 'iram' },
+  { slug: 'plano-cad', name: 'Planos CAD', detail: 'Dimensiones y modelos 2D y 3D', icon: 'cad' },
+];
+
 const el = (tag, attrs = {}, ...children) => {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -90,7 +109,7 @@ const img = (attrs) => {
 };
 
 export class ChintDownloadsPage extends ChintElement {
-  static styles = `${pageCss}\n${css}`;
+  static styles = `${pageCss}\n${iconStyles}\n${css}`;
   static observedAttributes = ['href-template', 'contact-href', 'results-href'];
 
   render() {
@@ -120,7 +139,6 @@ export class ChintDownloadsPage extends ChintElement {
     this._search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 250); });
     this._search.addEventListener('chint:search-submit', search);
 
-    const crumbs = inner('crumbs', slot('breadcrumbs'));
     this._status = el('p', { class: 'status role-body', role: 'status' });
 
     // ── Sin resultados: aviso con la búsqueda sugerida y acciones.
@@ -142,12 +160,26 @@ export class ChintDownloadsPage extends ChintElement {
         el('div', { class: 'empty-actions' }, this._suggestAction, this._advisor),
         this._siteSearch)));
 
+    // ── Explorá por tipo de documento (estado inicial): card/family md con el ícono glass de cada tipo.
+    this._types = el('section', { class: 'types', hidden: true }, inner('',
+      el('div', { class: 'heading' }, slot('types-heading')),
+      el('div', { class: 'family-grid' }, DOC_TYPES.map((t) => {
+        const card = el('chint-card-family', { size: 'md', layout: 'leading', 'show-image': true, ...(t.href ? { 'show-arrow': true, href: t.href } : {}) },
+          el('chint-icon-glass', { slot: 'image', icon: t.icon, size: 'lg' }), t.name, el('span', { slot: 'detail' }, t.detail));
+        card.style.setProperty('--chint-size-thumbnail', 'var(--chint-size-thumbnail-lg)');
+        return card;
+      }))));
+
     // ── Explorá por familia (estado inicial) / O explorá por familia (sin resultados).
-    this._familyGrid = el('div', { class: 'family-grid' });
-    this._families = el('section', { class: 'families', hidden: true }, inner('',
-      el('div', { class: 'heading heading-default' }, slot('families-heading')),
-      el('div', { class: 'heading heading-empty' }, slot('families-empty-heading')),
-      this._familyGrid));
+    // Carrusel de familias (section/related-products sin su encabezado, que es el de la página). PROVISORIO: cards
+    // propias sin nodo en Figma (fondo gris y forma suave detrás de la foto). TODO (diseño).
+    this._familyGrid = el('chint-section-related-products', { class: 'family-carousel', bleed: true });
+    // El carrusel va fuera de .inner para ocupar todo el ancho de la pantalla (bleed): la siguiente card asoma y se corta.
+    this._families = el('section', { class: 'families', hidden: true },
+      inner('',
+        el('div', { class: 'heading heading-default' }, slot('families-heading')),
+        el('div', { class: 'heading heading-empty' }, slot('families-empty-heading'))),
+      this._familyGrid);
 
     // ── Con resultados: columna con el filtro de familia (≥ 1024) + barra, grilla y paginación.
     this._asideGroup = el('div', { class: 'aside-groups' });
@@ -207,7 +239,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._skeleton = skeleton('section', 'results', inner('results-body',
       el('div', { class: 'aside' }, sk.filters(1, { nav: false })),
       el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar({ search: false })), sk.cards(6))));
-        this.shadowRoot.append(crumbs, hero, this._status, this._skeleton, this._empty, this._results, this._families, this._faq, cta, this._modal);
+        this.shadowRoot.append(hero, this._status, this._skeleton, this._empty, this._results, this._types, this._families, this._faq, cta, this._modal);
     this._readState();
     this._search.value = this._query;
     this._layoutSearch();
@@ -290,9 +322,24 @@ export class ChintDownloadsPage extends ChintElement {
   async _loadFamilies() {
     try {
       const families = await getDownloadFamilies();
-      // card/family Size=md, Layout=Leading (propuesta A). Sin imagen: la categoría no tiene imagen en la base (TODO).
-      this._familyGrid.replaceChildren(...families.map((f) => el('chint-card-family', { size: 'md', layout: 'leading', 'show-arrow': true, href: f.href },
-        f.name, el('span', { slot: 'detail' }, T.familyDetail(f.count)))));
+      // card/family Size=md, Layout=Leading (propuesta A). La familia no tiene imagen en la base: se usa la foto de un producto
+      // representativo (demo/assets/familias/, recortada de URL_Imagen; Automatismo no tiene foto). PROVISORIO: ruta de la
+      // demo; en producción las imágenes tienen que servirse desde jsDelivr o Webflow. TODO (equipo/datos): imagen de familia
+      // en la base y qué producto representa a cada una.
+      this._familyGrid.replaceChildren(...families.map((f) => {
+        const img = el('img', { slot: 'image', src: `${FAMILY_IMAGE_BASE}/${f.slug}.webp`, alt: '', width: 288, height: 288, loading: 'lazy' });
+        img.addEventListener('error', () => img.remove(), { once: true });
+        // Card en fondo gris (referencia de diseño 1785:38): nombre y cantidad arriba, foto del producto abajo cortada
+        // por el borde; con hover la card se pone azul. Sin foto, placeholder/image.
+        img.removeAttribute('slot');
+        const art = el('span', { class: 'fam-art' }, img);
+        const placeholder = icon('placeholder-image');
+        placeholder.classList.add('fam-placeholder');
+        img.addEventListener('error', () => { img.remove(); art.append(placeholder); }, { once: true });
+        return el('a', { class: 'fam-card', href: f.href, 'aria-label': `${f.name}, ${T.familyDetail(f.count)}` }, art,
+          el('span', { class: 'fam-text role-body-xl-strong', 'aria-hidden': 'true' },
+            el('span', { class: 'fam-name' }, f.name), ' ', el('span', { class: 'fam-count' }, `· ${fmt.format(f.count)}`)));
+      }));
     } catch (err) {
       console.error('[chint] downloads-page:', err);
     }
@@ -308,6 +355,7 @@ export class ChintDownloadsPage extends ChintElement {
     this.setAttribute('aria-busy', 'true');
     if (this._results.hidden) {
       this._families.hidden = true;
+      this._types.hidden = true;
       this._empty.hidden = true;
       this._status.textContent = T.loading;
       this._status.hidden = false;
@@ -346,6 +394,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._status.hidden = state !== 'error';
     this._results.hidden = state !== 'results';
     this._empty.hidden = state !== 'empty';
+    this._types.hidden = state !== 'initial';
     this._families.hidden = !(state === 'initial' || state === 'empty');
     this._families.toggleAttribute('data-empty', state === 'empty');
     this._faq.hidden = state !== 'initial';

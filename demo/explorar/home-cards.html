@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exploración · Cards de la Home · Chint</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Book.TTF") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Bold.TTF") format("truetype"); font-weight: 700; font-display: swap; }
+    body { margin: 0; font-family: var(--chint-font-family-sans); color: var(--chint-color-text-primary); background: var(--chint-color-bg-page); }
+    .x-wrap { max-inline-size: var(--chint-layout-max-width); margin-inline: auto; padding: var(--chint-space-padding-3xl) var(--chint-layout-gutter); }
+    .x-intro { max-inline-size: var(--chint-layout-measure-wide); margin-block-end: var(--chint-space-gap-3xl); }
+    .x-intro h1 { margin: 0 0 var(--chint-space-gap-sm); }
+    .x-intro p { margin: 0; color: var(--chint-color-text-secondary); }
+    .x-variant { padding-block: var(--chint-space-section-sm); border-block-start: var(--chint-border-default) solid var(--chint-color-border-default); }
+    .x-variant header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--chint-space-gap-sm) var(--chint-space-gap-lg); margin-block-end: var(--chint-space-gap-xl); }
+    .x-variant h2 { margin: 0; }
+    .x-variant header p { margin: 0; color: var(--chint-color-text-secondary); max-inline-size: var(--chint-layout-measure-wide); }
+    .x-tag { padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm-md); border-radius: var(--chint-radius-xs);
+      background: var(--chint-color-bg-brand-subtle); color: var(--chint-color-text-brand); }
+  </style>
+  <script type="module" src="/src/index.js"></script>
+  <script type="module" src="./bento-explore.js"></script>
+</head>
+<body>
+  <div class="x-wrap">
+    <div class="x-intro">
+      <h1 class="role-heading-1">Exploración: Bento con patrón vivo</h1>
+      <p class="role-body-lg">El patrón queda quieto y solo se mueve con hover. Dos tonos con los mismos datos. Cambiá el ancho de la ventana para ver cuántas cards muestra en laptop, desktop y wide. Página de exploración: no tiene nodo en Figma y no entra en el sitio.</p>
+    </div>
+
+    <section class="x-variant">
+      <header>
+        <span class="x-tag role-label-strong">A</span>
+        <h2 class="role-heading-2">Bento gris</h2>
+        <p class="role-body">Cards sin borde en gris, solo con el circuito fino detrás (esquiva el título). Producto grande y entero, apoyado en el borde de abajo. 4 cards en laptop, 5 en desktop y 6 en wide. Con hover corre el patrón; el producto queda quieto.</p>
+      </header>
+      <chint-x-bento layout="bento" tone="gris"></chint-x-bento>
+    </section>
+
+    <section class="x-variant">
+      <header>
+        <span class="x-tag role-label-strong">B</span>
+        <h2 class="role-heading-2">Bento gris con toque azul</h2>
+        <p class="role-body">Productos enteros dentro de la card. El degradé azul compensa el vacío: sale de la zona sin texto ni producto (arriba a la derecha; en la ancha, abajo a la izquierda). Con hover, el pulso del circuito en índigo de marca.</p>
+      </header>
+      <chint-x-bento layout="bento" tone="azul"></chint-x-bento>
+    </section>
+  </div>
+</body>
+</html>

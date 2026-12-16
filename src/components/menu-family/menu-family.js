@@ -5,6 +5,7 @@
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import { actionElement, syncActionAttributes, actionAttributes } from '../../base/action-element.js';
+import '../accent/accent.js';
 import css from './menu-family.css?inline';
 
 const DEVICES = ['desktop', 'mobile'];
@@ -16,9 +17,8 @@ export class ChintMenuFamily extends ChintElement {
 
   render() {
     // accent Menu=Default: decorativo.
-    this._accent = document.createElement('span');
+    this._accent = document.createElement('chint-accent');
     this._accent.className = 'accent';
-    this._accent.setAttribute('aria-hidden', 'true');
     this._label = document.createElement('span');
     this._label.className = 'label';
     this._label.append(document.createElement('slot'));

@@ -61,3 +61,43 @@ chint-section-heading { align-self: stretch; }
 @media (max-width: 767px) {
   .track { --per-page: 1; }
 }
+
+/* ── bleed (exploración 2026-12-16, TODO diseño: sin nodo en Figma) ───────────────────────────────
+   El carrusel ocupa todo el ancho de la banda: las cards empiezan alineadas al contenido, la siguiente asoma y se
+   corta en el borde de la pantalla. Las flechas (button/icon) salen solo con hover o foco. */
+.arrow-bleed { display: none; }
+:host([bleed]) { padding-inline: 0; }
+:host([bleed]) .inner { max-inline-size: none; align-items: stretch; }
+:host([bleed]) chint-section-heading {
+  /* El encabezado conserva el ancho de contenido. */
+  box-sizing: border-box;
+  padding-inline: max(var(--chint-layout-gutter), calc((100% - var(--chint-layout-max-width)) / 2));
+}
+:host([bleed]) .carousel { position: relative; display: block; }
+:host([bleed]) .arrow { display: none; }
+:host([bleed]) .track {
+  --edge: max(var(--chint-layout-gutter), calc((100% - var(--chint-layout-max-width)) / 2));
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+  box-sizing: border-box;
+  grid-auto-columns: calc((100% - 2 * var(--edge) - (var(--per-page) - 1) * var(--chint-space-gap-md)) / var(--per-page));
+}
+:host([bleed]) .arrow-bleed {
+  display: block; position: absolute; inset-block-start: 50%; translate: 0 -50%; z-index: 1;
+  opacity: 0; pointer-events: none; transition: opacity 250ms ease-out;
+}
+:host([bleed]) .arrow-bleed.prev { inset-inline-start: var(--chint-layout-gutter); }
+:host([bleed]) .arrow-bleed.next { inset-inline-end: var(--chint-layout-gutter); }
+:host([bleed]) .arrow-bleed[hidden] { display: none; }
+:host([bleed]) .carousel:focus-within .arrow-bleed:not([disabled]) { opacity: 1; pointer-events: auto; }
+@media (hover: hover) and (pointer: fine) {
+  :host([bleed]) .carousel:hover .arrow-bleed:not([disabled]) { opacity: 1; pointer-events: auto; }
+}
+/* Táctil: se desliza con el dedo, sin flechas. */
+@media (hover: none), (pointer: coarse) { :host([bleed]) .arrow-bleed { display: none; } }
+@media (prefers-reduced-motion: reduce) { :host([bleed]) .arrow-bleed { transition: none; } }
+
+/* bleed: en laptop las cards no bajan de ~260 px de ancho (5 solo desde 1600). */
+@media (max-width: 1599px) { :host([bleed]) .track { --per-page: 4; } }
+@media (max-width: 1199px) { :host([bleed]) .track { --per-page: 3; } }
+@media (max-width: 767px) { :host([bleed]) .track { --per-page: 1; } }

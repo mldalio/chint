@@ -120,7 +120,6 @@ export class ChintContactPage extends ChintElement {
     const slot = (name) => (this._slots[name] = el('slot'));
 
     // ── Encabezado: banda con foto a sangre y velo color/bg/brand (Figma dirección D).
-    const crumbs = el('div', { class: 'crumbs' }, slot('breadcrumbs'));
 
     this._tabs = el('chint-tab-list', { class: 'tabs', 'aria-label': T.tabs });
     this._tabs.addEventListener('change', () => this._onTab());
@@ -154,7 +153,7 @@ export class ChintContactPage extends ChintElement {
     // al lado del ícono (Figma muestra Desktop 1440 y Mobile 390). TODO (diseño): confirmar el corte.
     this._narrow = window.matchMedia('(max-width: 1199px)');
     this._narrow.addEventListener('change', () => this._setTabLayout());
-    this.shadowRoot.append(crumbs, hero, sheet);
+    this.shadowRoot.append(hero, sheet);
 
     // Los textos pueden llegar o cambiar después (Webflow o JS de la página).
     new MutationObserver(() => this._sync()).observe(this, { childList: true, subtree: true, characterData: true });
@@ -170,7 +169,7 @@ export class ChintContactPage extends ChintElement {
   _typeId(h, i) { return h.dataset.chintType || `tipo-${i + 1}`; }
 
   _sync() {
-    for (const name of ['hero-image', 'title', 'lead', 'breadcrumbs']) this._slots[name].assign(...this._bySlot(name));
+    for (const name of ['hero-image', 'title', 'lead']) this._slots[name].assign(...this._bySlot(name));
     const types = this.types;
     const key = types.map((h, i) => `${this._typeId(h, i)}|${h.dataset.chintIcon ?? ''}|${h.textContent.trim()}`).join('\n');
     if (key !== this._typesKey) {
