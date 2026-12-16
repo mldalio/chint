@@ -26,35 +26,26 @@
 <body>
   <div class="x-wrap">
     <div class="x-intro">
-      <h1 class="role-heading-1">Exploración: Patrón vivo</h1>
-      <p class="role-body-lg">El patrón queda quieto y solo se mueve con hover. Tres layouts con los mismos datos. Probá cambiar el ancho de la ventana: cada uno muestra distinta cantidad en laptop, desktop y wide. Página de exploración: no tiene nodo en Figma y no entra en el sitio.</p>
+      <h1 class="role-heading-1">Exploración: Bento con patrón vivo</h1>
+      <p class="role-body-lg">El patrón queda quieto y solo se mueve con hover. Dos tonos con los mismos datos. Cambiá el ancho de la ventana para ver cuántas cards muestra en laptop, desktop y wide. Página de exploración: no tiene nodo en Figma y no entra en el sitio.</p>
     </div>
 
     <section class="x-variant">
       <header>
-        <span class="x-tag role-label-strong">1</span>
-        <h2 class="role-heading-2">Bento</h2>
-        <p class="role-body">Una card grande y las demás chicas. 3 cards en laptop, 4 en desktop y 5 en wide. Flecha abajo a la izquierda, producto cortado por el borde con un halo claro detrás.</p>
+        <span class="x-tag role-label-strong">A</span>
+        <h2 class="role-heading-2">Bento gris</h2>
+        <p class="role-body">Cards sin borde en gris, con líneas de construcción detrás del producto (cruz y anillos) y el circuito más fino, sin puntos. 4 cards en laptop, 5 en desktop y 6 en wide. Con hover corre el patrón y giran los anillos; el producto queda quieto.</p>
       </header>
-      <chint-x-bento layout="bento"></chint-x-bento>
+      <chint-x-bento layout="bento" tone="gris"></chint-x-bento>
     </section>
 
     <section class="x-variant">
       <header>
-        <span class="x-tag role-label-strong">2</span>
-        <h2 class="role-heading-2">Objeto centrado</h2>
-        <p class="role-body">Grilla pareja como las cards de la referencia: producto en el centro con anillos y líneas de construcción; el circuito queda en los bordes. 3 en laptop, 4 en desktop y wide. Con hover giran los anillos.</p>
+        <span class="x-tag role-label-strong">B</span>
+        <h2 class="role-heading-2">Bento gris con toque azul</h2>
+        <p class="role-body">El mismo bento con un degradé azul muy suave que sale de la esquina del producto; las líneas de construcción en azul claro.</p>
       </header>
-      <chint-x-bento layout="centro"></chint-x-bento>
-    </section>
-
-    <section class="x-variant">
-      <header>
-        <span class="x-tag role-label-strong">3</span>
-        <h2 class="role-heading-2">Fila con scroll</h2>
-        <p class="role-body">Cards altas en una fila que se desliza, como las fotos de la referencia. Entran todas las categorías sin amontonarse: se ven 3 y algo en laptop, 4 en desktop y 5 en wide.</p>
-      </header>
-      <chint-x-bento layout="fila"></chint-x-bento>
+      <chint-x-bento layout="bento" tone="azul"></chint-x-bento>
     </section>
   </div>
 </body>
