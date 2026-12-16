@@ -11,8 +11,8 @@
   background: var(--chint-color-bg-soft); }
 /* Tono azul: el mismo gris con un degradé azul muy suave desde la esquina del producto. */
 [data-tone="azul"] .card { background:
-  radial-gradient(120% 110% at 100% 100%, var(--chint-color-bg-brand-subtle), transparent 75%),
-  radial-gradient(75% 70% at 95% 95%, var(--chint-color-bg-highlight), transparent 75%),
+  radial-gradient(120% 110% at var(--gx, 100%) var(--gy, 100%), var(--chint-color-bg-brand-subtle), transparent 75%),
+  radial-gradient(75% 70% at var(--gx, 95%) var(--gy, 95%), var(--chint-color-bg-highlight), transparent 75%),
   var(--chint-color-bg-soft); }
 
 /* Patrón de circuito: fino, sin nodos, quieto. Con hover corren los pulsos. */
@@ -24,7 +24,7 @@
   mask-composite: add; }
 .circuit path { vector-effect: non-scaling-stroke; }
 .circuit .trace { fill: none; stroke: var(--chint-color-border-brand-soft); stroke-width: var(--chint-border-default); }
-.circuit .pulse { fill: none; stroke: var(--chint-color-border-focus); stroke-width: var(--chint-border-strong); stroke-linecap: round;
+.circuit .pulse { fill: none; stroke: var(--chint-color-bg-accent); stroke-width: var(--chint-border-strong); stroke-linecap: round;
   stroke-dasharray: 8 92; stroke-dashoffset: 100; opacity: 0; animation: chint-x-pulse linear infinite paused; transition: opacity .4s var(--ease); }
 @keyframes chint-x-pulse { to { stroke-dashoffset: 0; } }
 
@@ -88,13 +88,53 @@
   .card[data-i="3"] { grid-area: d; } .card[data-i="4"] { grid-area: e; } .card[data-i="5"] { grid-area: f; }
 }
 
+/* ───────── Layout «compensado»: el texto cambia de lugar según la card (data-comp, lo pone el JS por ancho) ─────────
+   top-left (como el bento actual) · top-center · bottom-center · bottom-left. La flecha va dentro del bloque de texto.
+   El producto va del otro lado del texto y el degradé azul sale de donde está el producto. */
+[data-layout="compensado"] .body { max-inline-size: 100%; }
+[data-layout="compensado"] .foot { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); }
+[data-layout="compensado"] .go { position: static; flex: none; }
+[data-comp$="center"] .foot { justify-content: center; }
+[data-layout="compensado"] .circuit {
+  -webkit-mask-image: radial-gradient(var(--mw, 60%) calc(var(--pad) + var(--u) * 2) at var(--mx, 0%) var(--my, 0%), transparent 60%, black 100%);
+  mask-image: radial-gradient(var(--mw, 60%) calc(var(--pad) + var(--u) * 2) at var(--mx, 0%) var(--my, 0%), transparent 60%, black 100%); }
+[data-layout="compensado"] .stage { inset-block-start: var(--t, auto); }
+
+/* Celular y tablet: texto arriba a la izquierda, producto abajo a la derecha, por debajo de la cantidad. */
+[data-layout="compensado"] [data-comp="top-left"] .stage { --s: min(72cqb, 70cqi); --r: calc(var(--s) * -.06); --b: calc(var(--s) * -.2); }
+
+/* Texto arriba al centro, producto abajo al centro cortado por el borde. */
+[data-layout="compensado"] .card[data-comp="top-center"] { --mx: 50%; --mw: 45%; --gx: 50%; --gy: 100%; }
+[data-comp="top-center"] .body { align-items: center; text-align: center; }
+[data-layout="compensado"] [data-comp="top-center"] .stage { --s: min(96cqi, 82cqb); --r: calc((100cqi - var(--s)) / 2); --b: calc(var(--s) * -.3); }
+/* El cargador es alto y angosto: más grande y más cortado abajo. */
+[data-layout="compensado"] [data-comp="top-center"][data-i="2"] .stage { --s: min(96cqi, 86cqb); --b: calc(var(--s) * -.34); }
+@container (orientation: portrait) {
+  [data-layout="compensado"] [data-comp="top-center"] .stage { --s: min(104cqi, 62cqb); --b: calc(var(--s) * -.04); }
+}
+
+/* Producto arriba al centro, texto abajo al centro. */
+[data-layout="compensado"] .card[data-comp="bottom-center"] { --mx: 50%; --my: 100%; --mw: 50%; --gx: 50%; --gy: 0%; }
+[data-comp="bottom-center"] .body { position: absolute; inset-inline: 0; inset-block-end: 0; align-items: center; text-align: center; }
+[data-layout="compensado"] [data-comp="bottom-center"] .stage { --s: min(90cqi, calc(100cqb - var(--pad) - var(--u) * 2.4)); --r: calc((100cqi - var(--s)) / 2); --b: auto; --t: var(--pad); }
+
+/* Texto abajo a la izquierda, producto arriba a la derecha. */
+[data-layout="compensado"] .card[data-comp="bottom-left"] { --my: 100%; --mw: 55%; --gx: 100%; --gy: 0%; }
+[data-comp="bottom-left"] .body { position: absolute; inset-inline-start: 0; inset-block-end: 0; max-inline-size: 80%; }
+[data-layout="compensado"] [data-comp="bottom-left"] .stage { --s: min(70cqb, 72cqi); --r: calc(var(--s) * -.14); --b: auto; --t: calc(var(--s) * -.12); }
+/* Card ancha: producto entero, a la derecha y centrado en alto. */
+@container (min-aspect-ratio: 2 / 1) {
+  [data-layout="compensado"] [data-comp="bottom-left"] .stage { --s: min(104cqb, 52cqi); --r: calc(var(--s) * -.04); --t: calc((100cqb - var(--s)) / 2); }
+  [data-comp="bottom-left"] .body { max-inline-size: 50%; }
+}
+
 /* ───────── Movimiento: el producto queda quieto; solo el patrón, con hover o foco ───────── */
 @media (hover: hover) and (pointer: fine) {
   .card:hover .circuit { opacity: .9; }
-  .card:hover .pulse { opacity: 1; animation-play-state: running; }
+  .card:hover .pulse { opacity: .55; animation-play-state: running; }
   .card:hover .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
 }
-.card:focus-within .pulse { opacity: 1; animation-play-state: running; }
+.card:focus-within .pulse { opacity: .55; animation-play-state: running; }
 .card:focus-within .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
 
 @media (prefers-reduced-motion: reduce) {
