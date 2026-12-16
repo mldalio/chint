@@ -1,5 +1,5 @@
 /* <chint-bento-categories> · categorías de 01 Home en bento. Solo tokens semánticos. Responsive por container query.
-   Cards con degradé gris y sin borde; patrón apenas visible detrás del producto, que no se mueve. Sin rojo. */
+   Cards de relleno gris liso, sin borde; la misma guía suave detrás del producto, que no se mueve. Sin rojo. */
 :host { display: block; container: bento / inline-size; min-inline-size: 0; }
 .status { margin: 0; color: var(--chint-color-text-tertiary); }
 .status:empty { display: none; }
@@ -15,28 +15,33 @@
 }
 @container bento (max-width: 559px) { .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "b" "c" "d" "e" "f"; } }
 
-.card { --tex-color: var(--chint-color-bg-brand); --tex-opacity: .17; --h: var(--row);
+.card { --h: var(--row);
   position: relative; isolation: isolate; container-type: inline-size; border-radius: var(--chint-radius-xl); min-inline-size: 0; color: var(--chint-color-text-primary); }
 .card[data-big] { --h: calc(var(--row) * 2 + var(--chint-space-gap-md-lg)); }
-/* Fondo: solo degradé gris con una luz suave arriba a la izquierda. Sin borde. */
-.bg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden;
-  background: radial-gradient(ellipse 90% 55% at 15% 0%, var(--chint-color-bg-page), transparent 70%), linear-gradient(180deg, var(--chint-color-bg-soft), var(--chint-color-bg-muted)); }
-
-/* Patrón: muy sutil, detrás del producto; se desvanece hacia los bordes y se ilumina un poco con el cursor. */
-.pat { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 85% 90% at 78% 80%, #000, transparent 75%); mask-image: radial-gradient(ellipse 85% 90% at 78% 80%, #000, transparent 75%); }
-.card[data-treat="center"] .pat { -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 85%, #000, transparent 72%); mask-image: radial-gradient(ellipse 70% 65% at 50% 85%, #000, transparent 72%); }
+/* Fondo: relleno gris liso, sin borde ni degradé. Detrás del producto, la misma guía en todas las cards: un resplandor suave de
+   marca, anillos concéntricos y dos líneas en cruz, que se desvanecen hacia los bordes. --cx / --cy es donde queda el producto. */
+.card { --cx: 76%; --cy: 58%; --line: color-mix(in srgb, var(--chint-color-bg-brand) 13%, transparent); }
+.card[data-treat="center"] { --cx: 50%; --cy: 64%; }
+.card:nth-child(n+3):nth-child(-n+4) { --cx: 72%; --cy: 66%; }
+.bg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; background: var(--chint-color-bg-soft); }
+.bg::before { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--cx) var(--cy), color-mix(in srgb, var(--chint-color-bg-brand) 11%, transparent), transparent 55%); }
+.guides { position: absolute; inset: 0;
+  background:
+    linear-gradient(var(--line), var(--line)) 0 var(--cy) / 100% var(--chint-border-default) no-repeat,
+    linear-gradient(var(--line), var(--line)) var(--cx) 0 / var(--chint-border-default) 100% no-repeat,
+    repeating-radial-gradient(circle at var(--cx) var(--cy), var(--line) 0 var(--chint-border-default), transparent var(--chint-border-default) var(--chint-space-80));
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at var(--cx) var(--cy), #000 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 70% at var(--cx) var(--cy), #000 20%, transparent 100%); }
 
 /* Producto: entero dentro de la card (sin recortes). Quieto. */
 .stage { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
-.prod { position: absolute; aspect-ratio: 1; max-inline-size: none; object-fit: contain;
-  filter: drop-shadow(0 var(--chint-space-gap-md) var(--chint-space-gap-lg) color-mix(in srgb, var(--chint-color-bg-inverse) 22%, transparent)); }
+.prod { position: absolute; aspect-ratio: 1; max-inline-size: none; object-fit: contain; }
 .card[data-treat="crop"] .prod { block-size: 122%; inset-inline-end: -1%; inset-block-end: -8%; }
 .card[data-treat="crop"]:nth-child(n+3):nth-child(-n+4) .prod { block-size: 80%; inset-inline-end: -2%; inset-block-end: -4%; }
 .card[data-treat="crop"]:nth-child(n+3):nth-child(-n+4) .body { padding-inline-end: 42%; }
 .card[data-treat="crop"]:nth-child(n+5) .prod { block-size: 150%; inset-block-end: -22%; inset-inline-end: 0; }
 .card[data-treat="center"] .prod { inline-size: min(100%, calc(var(--h) * .9)); inset-inline: 0; margin-inline: auto; inset-block-end: 0; }
-.card[data-tex="hex"] { --tex-opacity: .07; }
-.card[data-tex="rings"] { --tex-opacity: .26; }
 
 /* Texto: arriba a la izquierda, lo mínimo. */
 .body { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-xs);

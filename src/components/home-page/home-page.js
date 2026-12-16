@@ -13,6 +13,7 @@ import '../carousel-dot/carousel-dot.js';
 import '../section-related-products/section-related-products.js';
 import '../card-product/card-product.js';
 import '../bento-categories/bento-categories.js';
+import '../pattern-circuit/pattern-circuit.js';
 import '../tag-feature/tag-feature.js';
 import '../button/button.js';
 import css from './home-page.css?inline';
@@ -79,8 +80,11 @@ export class ChintHomePage extends ChintElement {
 
     // ── Destacados: section/related-products sobre fondo blanco, con card/product (datos). Como en la ficha, la card
     // solo lleva «Ver producto»: con 5 por página no entran «Descargas» y «Producto» de Figma (TODO diseño).
-    this._featured = el('chint-section-related-products', { class: 'featured', hidden: true },
+    this._featured = el('chint-section-related-products', { class: 'featured', bleed: '', hidden: true },
       el('slot', { name: 'featured-heading', slot: 'title' }));
+
+    // Banda de Destacados: el patrón de circuito va detrás de la sección (decorativo, sin degradé).
+    this._featuredBand = el('div', { class: 'featured-band', hidden: true }, el('chint-pattern-circuit'), this._featured);
 
     // ── Categorías: section/heading + bento de categorías (datos propios, src/data/familias.js). Sobre blanco: las cards
     // son un degradé gris sin borde.
@@ -123,7 +127,7 @@ export class ChintHomePage extends ChintElement {
         el('div', { class: 'newsletter-text' }, slot('newsletter-title'), slot('newsletter-text')),
         el('div', { class: 'newsletter-control' }, this._form, this._message))), 'newsletter-title');
 
-    this.shadowRoot.append(hero, categories, this._featured, about, articles, downloads, faq, newsletter);
+    this.shadowRoot.append(hero, categories, this._featuredBand, about, articles, downloads, faq, newsletter);
   }
 
   update(name) {
@@ -186,6 +190,7 @@ export class ChintHomePage extends ChintElement {
     this._featured.replaceChildren(...[...this._featured.children].filter((c) => c.localName === 'slot'),
       ...cards.map((p) => this._card(p)));
     this._featured.hidden = !cards.length;
+    this._featuredBand.hidden = !cards.length;
   }
 
   _card(p) {

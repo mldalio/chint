@@ -1,0 +1,10 @@
+/* <chint-pattern-circuit> · patrón decorativo de fondo (exploración 2026-12-16, sin nodo en Figma). Solo tokens semánticos.
+   Pistas de circuito finas y quietas, con pulsos de luz que las recorren despacio. Es un fondo: va detrás del contenido. */
+:host { position: absolute; inset: 0; display: block; overflow: hidden; pointer-events: none; color: var(--chint-color-bg-brand); }
+svg { display: block; inline-size: 100%; block-size: 100%; }
+.trace, .pulse { fill: none; stroke: currentColor; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; stroke-width: var(--chint-border-default); }
+.trace { opacity: .1; }
+.node { fill: none; stroke: currentColor; stroke-width: var(--chint-border-default); vector-effect: non-scaling-stroke; opacity: .16; }
+.pulse { opacity: .55; stroke-dasharray: 6 94; stroke-dashoffset: 6; animation: chint-pulse linear infinite; }
+@keyframes chint-pulse { to { stroke-dashoffset: -94; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; opacity: 0; } }

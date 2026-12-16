@@ -7,12 +7,10 @@ import { ChintElement } from '../../base/chint-element.js';
 import { getMenuFamilies } from '../../data/familias.js';
 import '../icon-glass/icon-glass.js';
 import css from './bento-categories.css?inline';
-import texCss from '../../base/textures.css?inline';
 
 // Las cuatro primeras son fijas (card grande, ancha y dos chicas). treat: center (grande) · crop (recortada abajo).
 const MAIN = ['riel-din', 'interruptor-caja-moldeada', 'cargador-de-auto-electrico', 'comando-motor'];
-// Patrón de fondo según el producto (muy sutil, detrás de la imagen) e ícono de vidrio.
-const PATTERN = { 'riel-din': 'rail', 'interruptor-caja-moldeada': 'grid', 'cargador-de-auto-electrico': 'circuit', 'comando-motor': 'rings', medicion: 'lines' };
+// Ícono de vidrio por categoría.
 const ICON = { 'riel-din': 'din-rail', 'interruptor-caja-moldeada': 'shield', 'cargador-de-auto-electrico': 'ev', 'comando-motor': 'motor', medicion: 'gauge', 'fusible-y-base': 'bolt' };
 const AREAS = ['a', 'b', 'c', 'd', 'e', 'f'];
 
@@ -29,7 +27,7 @@ const el = (tag, cls, attrs = {}) => {
 };
 
 export class ChintBentoCategories extends ChintElement {
-  static styles = `${texCss}\n${css}`;
+  static styles = css;
   static observedAttributes = ['featured'];
 
   render() {
@@ -76,13 +74,11 @@ export class ChintBentoCategories extends ChintElement {
 
   _card(m, i) {
     const big = i === 0;
-    const card = el('div', 'card', { 'data-tex': PATTERN[m.slug] || 'hex', 'data-treat': big ? 'center' : 'crop', 'data-big': big ? '' : null });
+    const card = el('div', 'card', { 'data-treat': big ? 'center' : 'crop', 'data-big': big ? '' : null });
     card.style.gridArea = AREAS[i];
     card.style.setProperty('--i', i);
     const bg = el('div', 'bg');
-    const pat = el('div', 'pat');
-    pat.append(el('div', 'tex flow'));
-    bg.append(pat);
+    bg.append(el('div', 'guides'));
     const stage = el('div', 'stage', { 'aria-hidden': 'true' });
     if (m.image) stage.append(el('img', 'prod', { src: m.image, alt: '', loading: 'lazy', decoding: 'async' }));
 
