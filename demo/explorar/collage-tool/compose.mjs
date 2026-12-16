@@ -7,7 +7,8 @@ const SETS = {
   'riel-din': { items: [47, 21, 13], h: [0.78, 1, 0.74] },
   'interruptor-caja-moldeada': { items: [81, 88, 83], h: [0.74, 1, 0.82] },
   'comando-motor': { items: [116, 137, 123], h: [0.72, 0.9, 1] },
-  'seccionador-y-conmutador': { items: [177, 179, 196], h: [0.62, 1, 0.78], ov: 0.3 },
+  // Seccionador: 2 productos (con 3 quedaba muy ancho y cargado). Adelante la manija rotativa, detrás el seccionador.
+  'seccionador-y-conmutador': { items: [177, 179], h: [0.62, 1], ov: 0.3, front: 0 },
   'factor-de-potencia': { items: [317, 300, 313], h: [0.86, 1, 0.6] },
   'medicion': { items: [198, 204, 202], h: [0.85, 0.8, 0.85] },
 };
@@ -28,17 +29,19 @@ for (const [slug, set] of Object.entries(SETS)) {
   // Tamaños: cada producto a su alto relativo; los costados se apoyan 6 % más arriba (profundidad).
   let H = 1000;
   const lay = () => {
+    const front = set.front ?? 1;
     const ps = parts.map((p, i) => { const h = H * set.h[i]; return { ...p, h, w: (p.b.w / p.b.h) * h }; });
     const ov = set.ov ?? 0.14; // superposición entre vecinos (fracción del más angosto)
     let x = 0; ps.forEach((p, i) => { if (i) x -= Math.min(ps[i - 1].w, p.w) * ov; p.x = x; x += p.w; });
-    const base = H; ps.forEach((p, i) => { p.y = base - p.h - (i === 1 ? 0 : H * 0.06); });
+    const base = H; ps.forEach((p, i) => { p.y = base - p.h - (i === front ? 0 : H * 0.06); });
     const minY = Math.min(...ps.map((p) => p.y)), W = x, HH = base - minY;
     return { ps, W, HH, minY };
   };
   let L = lay(); const k = (SIZE * (1 - 2 * MARGIN)) / Math.max(L.W, L.HH); H *= k; L = lay();
   const ox = (SIZE - L.W) / 2, oy = SIZE * (1 - MARGIN) - H; // apoyado abajo
   const out = { w: SIZE, h: SIZE, data: Buffer.alloc(SIZE * SIZE * 4) };
-  for (const i of [0, 2, 1]) {
+  const front = set.front ?? 1;
+  for (const i of [...parts.keys()].filter((i) => i !== front).concat(front)) {
     const p = L.ps[i], sx = p.b.w / p.w, sy = p.b.h / p.h;
     for (let y = Math.max(0, Math.floor(oy + p.y)); y < Math.min(SIZE, Math.ceil(oy + p.y + p.h)); y++)
       for (let x = Math.max(0, Math.floor(ox + p.x)); x < Math.min(SIZE, Math.ceil(ox + p.x + p.w)); x++) {
