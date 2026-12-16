@@ -158,6 +158,12 @@
   gap: var(--chint-space-gap-2xl);
   padding-block: var(--chint-space-padding-xl-2xl) var(--chint-space-padding-4xl);
 }
+.types .inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-2xl);
+  padding-block-start: var(--chint-space-padding-xl-2xl);
+}
 .families:not([data-empty]) .heading-empty,
 .families[data-empty] .heading-default { display: none; }
 .family-grid {
@@ -166,21 +172,36 @@
   gap: var(--chint-space-gap-md);
 }
 .family-grid:empty { display: none; }
-/* PROVISORIO (prueba 2026-12-16): cuadrado plano de acento detrás de la ilustración (?plano=brand|info). */
-.family-art { position: relative; display: block; }
-.family-art::before {
+/* Foto del producto con dos formas planas, como los íconos glass: una azul de marca (bg/brand) atrás y un vidrio
+   esmerilado (bg/page translúcido con desenfoque) delante, que tapa una parte de la foto y de la forma azul.
+   PROVISORIO: sin nodo en Figma. TODO (diseño): formas, tamaños y desplazamiento. */
+.family-art { position: relative; display: block; isolation: isolate; }
+.family-art::before,
+.family-art::after {
   content: "";
   position: absolute;
+  border-radius: var(--chint-radius-md);
+}
+.family-art::before {
   inset-inline-end: 0;
   inset-block-end: 0;
   inline-size: 60%;
   block-size: 60%;
-  border-radius: var(--chint-radius-md);
-  background: var(--_accent);
+  background: var(--chint-color-bg-brand);
+  z-index: -1;
 }
-.family-art--brand { --_accent: var(--chint-color-bg-brand-subtle); }
-.family-art--info { --_accent: var(--chint-color-bg-info-subtle); }
-.family-art img { position: relative; display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
+.family-art::after {
+  inset-inline-end: 6%;
+  inset-block-end: 6%;
+  inline-size: 38%;
+  block-size: 38%;
+  background: color-mix(in srgb, var(--chint-color-bg-page) 42%, transparent);
+  border: var(--chint-border-default) solid color-mix(in srgb, var(--chint-color-bg-page) 70%, transparent);
+  -webkit-backdrop-filter: blur(var(--chint-space-gap-xs));
+  backdrop-filter: blur(var(--chint-space-gap-xs));
+  z-index: 1;
+}
+.family-art img { position: relative; display: block; inline-size: 100%; block-size: 100%; object-fit: contain; padding: 4% 22% 22% 4%; box-sizing: border-box; }
 
 /* ── Resultados (como 04 Productos) ─────────────── */
 /* Columna de filtros size/menu-column (Figma 280) + listado, gap space/gap/2xl (Figma 48). */

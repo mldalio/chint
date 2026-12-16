@@ -15,6 +15,7 @@ import { getProductDownloads } from '../../data/productos.js';
 import '../button/button.js';
 import '../search-bar/search-bar.js';
 import '../card-family/card-family.js';
+import '../icon-glass/icon-glass.js';
 import '../results-toolbar/results-toolbar.js';
 import '../field-dropdown/field-dropdown.js';
 import '../dropdown-option/dropdown-option.js';
@@ -71,6 +72,19 @@ const T = {
 
 // PROVISORIO (demo): carpeta de las ilustraciones de familia.
 const FAMILY_IMAGE_BASE = '/demo/assets/familias';
+
+// «Explorá por tipo de documento»: un ícono glass plano por tipo (src/base/icons-glass.js). Sin nodo en Figma todavía.
+// TODO (diseño): nodo de la sección. TODO (equipo): textos de cada tipo. TODO (datos): la base solo tiene la ficha técnica
+// (url_datasheet); los demás tipos no tienen archivos ni página de destino, por eso solo la ficha técnica lleva link
+// (lista los productos con descarga) y las otras cards quedan sin link hasta que haya datos.
+const DOC_TYPES = [
+  { slug: 'ficha-tecnica', name: 'Fichas técnicas', detail: 'Datos y medidas de cada producto', icon: 'datasheet', href: '/descargas?ver=todos' },
+  { slug: 'catalogo', name: 'Catálogos', detail: 'Cada línea de producto completa', icon: 'catalog' },
+  { slug: 'manual', name: 'Manuales de instalación', detail: 'Montaje y puesta en marcha', icon: 'manual' },
+  { slug: 'certificado-ce', name: 'Certificados CE', detail: 'Conformidad europea', icon: 'ce' },
+  { slug: 'certificado-iram', name: 'Certificados IRAM', detail: 'Normas argentinas', icon: 'iram' },
+  { slug: 'plano-cad', name: 'Planos CAD', detail: 'Dimensiones y modelos 2D y 3D', icon: 'cad' },
+];
 
 const el = (tag, attrs = {}, ...children) => {
   const n = document.createElement(tag);
@@ -144,6 +158,16 @@ export class ChintDownloadsPage extends ChintElement {
         el('div', { class: 'empty-actions' }, this._suggestAction, this._advisor),
         this._siteSearch)));
 
+    // ── Explorá por tipo de documento (estado inicial): card/family md con el ícono glass de cada tipo.
+    this._types = el('section', { class: 'types', hidden: true }, inner('',
+      el('div', { class: 'heading' }, slot('types-heading')),
+      el('div', { class: 'family-grid' }, DOC_TYPES.map((t) => {
+        const card = el('chint-card-family', { size: 'md', layout: 'leading', 'show-image': true, ...(t.href ? { 'show-arrow': true, href: t.href } : {}) },
+          el('chint-icon-glass', { slot: 'image', icon: t.icon, size: 'lg' }), t.name, el('span', { slot: 'detail' }, t.detail));
+        card.style.setProperty('--chint-size-thumbnail', 'var(--chint-size-thumbnail-lg)');
+        return card;
+      }))));
+
     // ── Explorá por familia (estado inicial) / O explorá por familia (sin resultados).
     this._familyGrid = el('div', { class: 'family-grid' });
     this._families = el('section', { class: 'families', hidden: true }, inner('',
@@ -209,7 +233,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._skeleton = skeleton('section', 'results', inner('results-body',
       el('div', { class: 'aside' }, sk.filters(1, { nav: false })),
       el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar({ search: false })), sk.cards(6))));
-        this.shadowRoot.append(hero, crumbs, this._status, this._skeleton, this._empty, this._results, this._families, this._faq, cta, this._modal);
+        this.shadowRoot.append(hero, crumbs, this._status, this._skeleton, this._empty, this._results, this._types, this._families, this._faq, cta, this._modal);
     this._readState();
     this._search.value = this._query;
     this._layoutSearch();
@@ -292,22 +316,21 @@ export class ChintDownloadsPage extends ChintElement {
   async _loadFamilies() {
     try {
       const families = await getDownloadFamilies();
-      // card/family Size=md, Layout=Leading (propuesta A). La familia no tiene imagen en la base: se usa una ilustración 3D
-      // de vidrio por familia (demo/assets/familias/, exploración sin nodo en Figma). PROVISORIO: ruta de la demo; en
-      // producción las imágenes tienen que servirse desde jsDelivr o Webflow. TODO (equipo/datos): imagen de familia en la base.
+      // card/family Size=md, Layout=Leading (propuesta A). La familia no tiene imagen en la base: se usa la foto de un producto
+      // representativo (demo/assets/familias/, recortada de URL_Imagen; Automatismo no tiene foto). PROVISORIO: ruta de la
+      // demo; en producción las imágenes tienen que servirse desde jsDelivr o Webflow. TODO (equipo/datos): imagen de familia
+      // en la base y qué producto representa a cada una.
       this._familyGrid.replaceChildren(...families.map((f) => {
         const img = el('img', { slot: 'image', src: `${FAMILY_IMAGE_BASE}/${f.slug}.webp`, alt: '', width: 288, height: 288, loading: 'lazy' });
         img.addEventListener('error', () => img.remove(), { once: true });
-        // PROVISORIO (prueba 2026-12-16): ?plano=brand|info dibuja un cuadrado plano de acento detrás de la ilustración y
-        // sube la imagen a size/thumbnail-lg (80). Sin el parámetro, la card queda como antes.
-        const accent = new URLSearchParams(location.search).get('plano');
-        const art = accent === 'brand' || accent === 'info'
-          ? el('span', { slot: 'image', class: `family-art family-art--${accent}` }, img)
-          : null;
-        if (art) img.removeAttribute('slot');
-        const card = el('chint-card-family', { size: 'md', layout: 'leading', 'show-arrow': true, 'show-image': true, href: f.href },
-          art || img, f.name, el('span', { slot: 'detail' }, T.familyDetail(f.count)));
-        if (art) card.style.setProperty('--chint-size-thumbnail', 'var(--chint-size-thumbnail-lg)');
+        // Foto de un producto de la familia sobre dos formas planas (azul de marca y vidrio esmerilado), como los
+        // íconos glass de «tipo de documento». Imagen a size/thumbnail-lg (80). Sin foto, placeholder/image.
+        img.removeAttribute('slot');
+        const art = el('span', { slot: 'image', class: 'family-art' }, img);
+        img.addEventListener('error', () => art.remove(), { once: true });
+        const card = el('chint-card-family', { size: 'md', layout: 'leading', 'show-arrow': true, 'show-image': true, placeholder: true, href: f.href },
+          art, f.name, el('span', { slot: 'detail' }, T.familyDetail(f.count)));
+        card.style.setProperty('--chint-size-thumbnail', 'var(--chint-size-thumbnail-lg)');
         return card;
       }));
     } catch (err) {
@@ -325,6 +348,7 @@ export class ChintDownloadsPage extends ChintElement {
     this.setAttribute('aria-busy', 'true');
     if (this._results.hidden) {
       this._families.hidden = true;
+      this._types.hidden = true;
       this._empty.hidden = true;
       this._status.textContent = T.loading;
       this._status.hidden = false;
@@ -363,6 +387,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._status.hidden = state !== 'error';
     this._results.hidden = state !== 'results';
     this._empty.hidden = state !== 'empty';
+    this._types.hidden = state !== 'initial';
     this._families.hidden = !(state === 'initial' || state === 'empty');
     this._families.toggleAttribute('data-empty', state === 'empty');
     this._faq.hidden = state !== 'initial';
