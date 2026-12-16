@@ -7,9 +7,10 @@ const SETS = {
   'riel-din': { items: [47, 21, 13], h: [0.78, 1, 0.74] },
   'interruptor-caja-moldeada': { items: [81, 88, 83], h: [0.74, 1, 0.82] },
   'comando-motor': { items: [116, 137, 123], h: [0.72, 0.9, 1] },
-  // Seccionador: 2 productos (con 3 quedaba muy ancho y cargado). Adelante la manija rotativa, detrás el seccionador.
-  'seccionador-y-conmutador': { items: [177, 179], h: [0.62, 1], ov: 0.3, front: 0 },
-  'factor-de-potencia': { items: [317, 300, 313], h: [0.86, 1, 0.6] },
+  // Seccionador: 2 productos (con 3 quedaba muy ancho y cargado). Adelante la manija rotativa negra (la amarilla no iba con la paleta), detrás el seccionador.
+  'seccionador-y-conmutador': { items: [176, 179], h: [0.62, 1], ov: 0.3, front: 0 },
+  // Factor de potencia: todos apoyados en la misma línea; el controlador (el más cercano a cámara) va adelante para que la base del capacitor del medio no lo pise.
+  'factor-de-potencia': { items: [317, 300, 313], h: [0.86, 1, 0.6], ov: 0.06, front: 2, raise: 0 },
   'medicion': { items: [198, 204, 202], h: [0.85, 0.8, 0.85] },
 };
 const load = (n) => { const im = decode(fs.readFileSync(new URL(`./src/${n}.png`, import.meta.url))); const b = bbox(im); return { im, b }; };
@@ -33,7 +34,7 @@ for (const [slug, set] of Object.entries(SETS)) {
     const ps = parts.map((p, i) => { const h = H * set.h[i]; return { ...p, h, w: (p.b.w / p.b.h) * h }; });
     const ov = set.ov ?? 0.14; // superposición entre vecinos (fracción del más angosto)
     let x = 0; ps.forEach((p, i) => { if (i) x -= Math.min(ps[i - 1].w, p.w) * ov; p.x = x; x += p.w; });
-    const base = H; ps.forEach((p, i) => { p.y = base - p.h - (i === front ? 0 : H * 0.06); });
+    const base = H; ps.forEach((p, i) => { p.y = base - p.h - (i === front ? 0 : H * (set.raise ?? 0.06)); });
     const minY = Math.min(...ps.map((p) => p.y)), W = x, HH = base - minY;
     return { ps, W, HH, minY };
   };
