@@ -687,4 +687,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - `<chint-bento-categories>` pasa a la dirección elegida en `demo/explorar/home-cards.html`: card `bg/soft` con degradé `bg/brand-subtle` suave, circuito que esquiva el título y corre con hover, flecha blanca que pasa a `bg/brand`, cantidad de cards por ancho (4 · 5 · 4 · 5 · 6).
 - Sin Cargador de auto eléctrico. Orden: Riel DIN, Interruptor caja moldeada, Comando motor, Medición, Seccionador y conmutador, Factor de potencia.
-- Imagen: collage fijo de 3 productos de la base por categoría (provisorio, `demo/fixtures/collages-categorias.json`). Sin nodo en Figma (`TODO` diseño).
+- Imagen definitiva de cada categoría: collage fijo de 3 productos de la base, armado con `demo/explorar/collage-tool` (hoy en `demo/fixtures/collages-categorias.json`; `TODO` datos: dónde se publican los PNG). Sin nodo en Figma (`TODO` diseño).

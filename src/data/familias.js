@@ -12,7 +12,7 @@ import menu from './menu-familias.json';
 import { macroName, familyName } from './nombres.js';
 // PROVISORIO: imagen de cada categoría (01 Home) exportada de Figma. TODO (datos): imagen de cada categoría en la base.
 import categoryImages from '../../demo/fixtures/imagenes-categorias.json';
-// PROVISORIO: collage de 3 productos por categoría (bento de 01 Home). TODO (datos): imagen de cada categoría en la base.
+// Imagen de cada categoría en el bento de 01 Home: collage de 3 productos de la base (decisión 2026-12-16). TODO (datos): URL definitiva de los PNG.
 import categoryCollages from '../../demo/fixtures/collages-categorias.json';
 
 /** URL de la página de una familia o subfamilia: /productos/<familia>/<subfamilia> (docs/urls.md). */
