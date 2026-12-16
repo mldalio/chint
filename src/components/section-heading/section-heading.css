@@ -14,25 +14,13 @@
   min-inline-size: 0;
 }
 
-/* accent · Menu=Menu2, redibujado con la «i» del logo (2026-12-16, TODO Figma): punto cuadrado en bg/attention (el rojo
-   del logo) y debajo la barra en gradient/brand-vertical, separados por space/gap/xs; radio radius/2xs, como las
-   esquinas del logo. Alto total: size/accent-height. */
+/* accent · Menu=Menu2: barra size/accent-width × size/accent-height en gradient/brand-vertical. Radio radius/2xs
+   (2026-12-16, antes radius/xs): esquinas apenas redondeadas, como button/icon y el logo. TODO Figma. */
 .accent {
   flex: none;
-  position: relative;
   inline-size: var(--chint-size-accent-width);
-  block-size: calc(var(--chint-size-accent-height) - var(--chint-size-accent-width) - var(--chint-space-gap-xs));
-  margin-block-start: calc(var(--chint-size-accent-width) + var(--chint-space-gap-xs));
+  block-size: var(--chint-size-accent-height);
   background: var(--chint-gradient-brand-vertical);
-  border-radius: var(--chint-radius-2xs);
-}
-.accent::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: calc(100% + var(--chint-space-gap-xs));
-  block-size: var(--chint-size-accent-width);
-  background: var(--chint-color-bg-attention);
   border-radius: var(--chint-radius-2xs);
 }
 
