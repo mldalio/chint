@@ -9,7 +9,8 @@
 //
 // Un documento por SKU; el id es el SKU. Fixture: el JSON de la demo se convierte al mismo formato de documento
 // que Typesense (fixtureDocument), así las dos fuentes pasan por la misma normalización.
-import { source, typesense as TS, fixture as FX, accessoriesUrl } from './typesense.config.js';
+import { source, typesense as TS, fixture as FX, accessoriesUrl, compatibilityCsvUrls } from './typesense.config.js';
+import { applyCompatibilityCsv, parseCompatibilityCsv } from './compatibilidad.js';
 import { search, searchAll, quote, MAX_PER_PAGE } from './typesense.js';
 import { skuToSlug } from './slug.js';
 import { sentenceCase } from './texto.js';
@@ -274,12 +275,14 @@ async function loadAccessories() {
   // PROVISORIO: accesorios inferidos (typesense.config.js · accessoriesUrl). Nunca en producción.
   // REEMPLAZO: cuando grupo_accesorio y compatible_con estén cargados en Typesense, los accesorios de un producto
   // salen de compatible_con (filter_by) y su grupo de grupo_accesorio; este JSON y esta función se borran.
-  try {
-    const r = await fetch(accessoriesUrl);
-    return r.ok ? await r.json() : null;
-  } catch {
-    return null;
-  }
+  // Las planillas de compatibilidad (una por familia) pisan ese vínculo en sus SKU (decisión 2026-12-16).
+  const [inferred, ...sheets] = await Promise.all([
+    fetch(accessoriesUrl).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ...compatibilityCsvUrls.map((url) => fetch(url).then((r) => (r.ok ? r.text() : '')).catch(() => '')),
+  ]);
+  const links = new Map();
+  for (const text of sheets) for (const [sku, items] of parseCompatibilityCsv(text)) links.set(sku, items);
+  return applyCompatibilityCsv(inferred, links);
 }
 
 let catalog = null;

@@ -40,3 +40,14 @@ export const fixture = {
  * archivo no existe: sin él, la ficha no muestra accesorios ni compatibilidad.
  */
 export const accessoriesUrl = '/demo/fixtures/accesorios-inferidos.json';
+
+/**
+ * PROVISORIO (decisión 2026-12-16): una planilla por familia, solo con los SKU de Compatible_N.
+ * Qué significa cada número está en COMPATIBLE_GROUPS, no en la planilla. Una familia nueva es otro archivo acá
+ * y su entrada en ese diccionario.
+ * En Webflow estos archivos no están: esos productos quedan como el resto.
+ */
+export const compatibilityCsvUrls = [
+  '/demo/fixtures/source/compatibilidad-nxm.csv',
+  '/demo/fixtures/source/compatibilidad-nxc.csv',
+];

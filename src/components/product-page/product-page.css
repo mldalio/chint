@@ -22,14 +22,16 @@
   overflow-wrap: anywhere;
 }
 
-/* tab/list a sangre con su línea inferior; las pestañas alineadas con el contenido.
-   TODO: Figma usa 24 arriba sin variable; se usa space/padding/xl (32 → 24). */
+/* La línea gris es la de tab/list: llega hasta el mismo borde que el contenido, no a sangre.
+   Un paso más gruesa que border/default (1): border/strong (2), el mismo alto que la pestaña activa.
+   TODO: Figma usa 24 arriba sin variable; se usa space/padding/lg. */
 .tabs {
   padding-block-start: var(--chint-space-padding-lg);
   padding-inline: max(var(--chint-layout-gutter), (100% - var(--chint-layout-max-width)) / 2);
-  border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
 }
-.tabs chint-tab-list { margin-block-end: calc(var(--chint-border-default) * -1); }
+.tabs chint-tab-list::part(track) {
+  box-shadow: inset 0 calc(var(--chint-border-strong) * -1) 0 var(--chint-color-border-default);
+}
 
 /* Panel de la pestaña: mismo ritmo vertical que las demás secciones (space/section/padding-*; Figma 06 Ficha: 24 · 32 · 48). */
 .panel {

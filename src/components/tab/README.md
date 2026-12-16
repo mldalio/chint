@@ -24,7 +24,7 @@ Figma: [tab · 520:124](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wire
 
 ## Tokens
 
-- Texto: sm `role/body-sm`, md `role/body`, lg `role/body-xl`; Active en la variante strong y `color/text/brand`.
+- Texto: sm `role/body-sm`, md `role/body`, lg `role/body-xl`; Active en la variante strong y `color/text/brand`. El tamaño queda en 18 px (`font-size/18`) en todos los Size.
 - Default: `color/text/tertiary` (sm, md) o `color/text/secondary` (lg).
 - Línea inferior de 2 px (`border/strong`): `color/border/brand` en Active, transparente en Default (no cambia el alto).
 - Alto 52 (sm), 56 (md), 60 (lg).

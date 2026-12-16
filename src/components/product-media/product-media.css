@@ -62,11 +62,31 @@
   .spinner { animation: none; }
 }
 @keyframes chint-media-spin { to { transform: rotate(1turn); } }
-.expand {
+/* Ampliar y Compartir: dos cuadrados blancos, arriba a la derecha del panel. */
+.tools {
   position: absolute;
+  z-index: 3;
   inset-block-start: var(--chint-space-padding-md);
   inset-inline-end: var(--chint-space-padding-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-xs);
 }
+.tool {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: var(--chint-space-padding-sm-md);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-md);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-icon-default);
+  cursor: pointer;
+}
+.tool[aria-expanded="true"] { background: var(--chint-color-bg-subtle); }
 
 /* Zoom: lupa circular que sigue el cursor, dentro del panel (no cruza a la columna de datos).
    El tamaño y la posición los pone el JS; acá solo la forma. Aumento 250 % de la foto visible. */
@@ -94,13 +114,52 @@
 }
 
 /* ── Compartir ───────────────────────────────────── */
-.actions {
+.share-wrap { position: relative; }
+.share-menu {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(100% + var(--chint-space-gap-xs));
+  inset-inline-end: 0;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 100%;
+  padding: var(--chint-space-padding-xs);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-lg);
+  background: var(--chint-color-bg-page);
+  box-shadow: var(--chint-elevation-overlay);
+}
+.share-item {
   display: flex;
   align-items: center;
-  gap: var(--chint-space-gap-sm-md);
+  gap: var(--chint-space-gap-sm);
+  margin: 0;
+  padding: var(--chint-space-padding-sm) var(--chint-space-padding-md);
+  border: 0;
+  border-radius: var(--chint-radius-md);
+  background: transparent;
+  color: var(--chint-color-text-primary);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tool:focus-visible,
+.share-item:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tool:hover { box-shadow: var(--chint-elevation-overlay); }
+  .share-item:hover { background: var(--chint-color-bg-subtle); }
 }
 .copied {
+  position: absolute;
+  inset-block-start: calc(100% + var(--chint-space-gap-xs));
+  inset-inline-end: 0;
   color: var(--chint-color-text-success);
+  white-space: nowrap;
   opacity: 0;
   transition: opacity 120ms ease;
 }

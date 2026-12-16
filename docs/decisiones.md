@@ -710,3 +710,23 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 ## 2026-12-15 · Categorías de la home en bento
 - 01 Home reemplaza la grilla de card/category por `<chint-bento-categories>` (6 cards, degradé gris sin borde, patrón sutil por producto, imagen estática). Sin card «Todas las categorías». Sin nodo en Figma por ahora. `card-category` no se tocó.
+
+## 2026-12-16 · Ficha: un atributo con una sola opción tachada no se muestra
+
+- Pedido: si un selector de variantes no tiene ninguna opción elegible, el atributo no se muestra, aunque haya varias tachadas. Ejemplo: Polos con solo «4P» punteado en SHT-X3, y Categoría de empleo en OUVT-X1 (AC-12 y AC-12 / DC-12, las dos tachadas).
+- Una sola opción válida sigue viéndose como chip Selected (decisión 2026-12-01). Si en el conjunto hay una sola opción que se puede elegir, las tachadas no se muestran. Ejemplo: en NXM-125S/3300 125A la corriente de cortocircuito es siempre 25 kA; 35 kA y 50 kA no aparecen. Si hay dos o más elegibles, las tachadas se siguen mostrando.
+- La tachada no se puede elegir: ni clic, ni Espacio, ni flechas. Antes llevaba al primer SKU con ese valor (descripción de Figma y decisión 2026-12-01). **Pendiente (diseño):** actualizar esa descripción en Figma.
+
+## 2026-12-16 · Compatibilidad por familia: las columnas se llaman igual, el significado no
+
+- En la base los accesorios van a llegar siempre como `Compatible_1`, `Compatible_2`, … (SKU). El número no nombra el accesorio y ese nombre no viene en la base. Está en `COMPATIBLE_GROUPS` (`src/data/compatibilidad.js`), con el código de Familia: en `CAJA MOLDEADA FIJA`, `Compatible_1` es el contacto auxiliar de posición; en `CONTACTORES`, el contacto auxiliar frontal. Cada familia se carga aparte. Algunas van a compartir un significado y otras no. Si la familia todavía no está en el diccionario, el accesorio se agrupa por su subfamilia.
+- Mientras la base no traiga los SKU, cada familia es un CSV en `demo/fixtures/source/` y una línea en `compatibilityCsvUrls`. La planilla solo aporta los SKU (varios en la misma celda, separados por `&`). El nombre del grupo sale del diccionario, no de la fila de títulos. En la ficha del accesorio, Compatibilidad son los productos que lo nombran.
+- Hoy están NXM regulación fija (`compatibilidad-nxm.csv`) y contactores NXC (`compatibilidad-nxc.csv`). El resto del catálogo sigue con `accesorios-inferidos.json`.
+- Si un SKU de la planilla no está en el catálogo, esa fila no se muestra. En NXM faltan el interruptor `NXM-400S/4300B 315A` y los accesorios `FCP-M1 4P`, `MD-M2 A2 S AC400V`, `MIT-M2 4P`, `MD-M3 A21 AC400V`, `AX-M4 L`, `SHT-M4 A2 R AC400V` y `MD-M4 A2 AC400V`.
+- **Provisorio.** Cuando la base tenga el campo, se borran los CSV y `src/data/compatibilidad.js`.
+
+## 2026-12-16 · Foto de la ficha: ampliar y compartir
+
+- El botón de ampliar deja de ser la lupa azul (button/icon Primary, `zoom-in`) y pasa a ser un cuadrado blanco con borde y el ícono `expand` (flechas hacia las esquinas), arriba a la derecha de la foto.
+- Compartir abre un menú con Copiar enlace, Correo y WhatsApp. Deja de copiar el enlace de un clic y de usar la hoja nativa en pantallas táctiles.
+- Los dos controles van adentro del panel, arriba a la derecha: Compartir es solo el ícono, al lado de Ampliar. **Pendiente (diseño):** reflejarlo en Figma (product/media).

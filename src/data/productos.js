@@ -9,6 +9,7 @@ import { familyHref } from './familias.js';
 import { familyName, macroName } from './nombres.js';
 import { SPEC_GROUPS, SPEC_LABELS } from './grupos-especificaciones.js';
 import { SPEC_HELP } from './ayudas-especificaciones.js';
+import { compatibleGroup } from './compatibilidad.js';
 
 
 /** Medidas: se muestran juntas en «Dimensiones» y «Peso» (filas de Figma), no una por campo. */
@@ -147,9 +148,12 @@ export async function getProductPage(slug) {
   const group = p.variantGroup ? groups.get(p.variantGroup) : null;
   const siblings = new Set(group?.skus ?? [p.sku]);
 
-  // PROVISORIO (accesorios-inferidos.json). REEMPLAZO: compatible_con y grupo_accesorio de Typesense (catalogo.js ·
-  // loadAccessories).
-  const accessories = (acc?.accesoriosPorProducto?.[p.sku] ?? []).map((s) => bySku.get(s)).filter(Boolean);
+  // PROVISORIO (accesorios-inferidos.json). Las familias con planilla salen de ahí (catalogo.js ·
+  // loadAccessories). El grupo es el nombre de esa columna Compatible_N para la familia del producto
+  // (COMPATIBLE_GROUPS): la base no lo trae. REEMPLAZO: el campo Compatible_N de Typesense.
+  const accessorySkus = acc?.accesoriosPorProducto?.[p.sku] ?? [];
+  const columnOf = acc?.columnaEnProducto?.[p.sku] ?? {};
+  const accessories = accessorySkus.map((s) => bySku.get(s)).filter(Boolean);
   const compatible = (acc?.productosPorAccesorio?.[p.sku] ?? []).map((s) => bySku.get(s)).filter(Boolean);
 
   // Compatibilidad por serie (decisión 2026-12-01): una fila por grupo de variantes (la serie), no una por SKU.
@@ -181,7 +185,7 @@ export async function getProductPage(slug) {
     // PROVISORIO (decisión 2026-12-01): accesorios por «Grupo_accesorio» con sus «Etiquetas_accesorio»
     // (acc.grupos, scripts/accesorios-grupos.mjs); compatibles por Familia, con la subfamilia como etiqueta.
     accessories: groupRows(
-      accessories.map((a) => ({ ...card(a), group: acc?.grupos?.[a.sku]?.group ?? a.subfamily, tags: acc?.grupos?.[a.sku]?.tags ?? [] })),
+      accessories.map((a) => ({ ...card(a), group: compatibleGroup(p.family, columnOf[a.sku]) ?? acc?.grupos?.[a.sku]?.group ?? a.subfamily, tags: acc?.grupos?.[a.sku]?.tags ?? [] })),
       (r) => r.group),
     accessoriesCount: accessories.length,
     compatible: compatibleGroups,

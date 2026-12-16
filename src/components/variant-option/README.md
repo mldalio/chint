@@ -18,13 +18,13 @@ Va en el slot `control` de `<chint-variant-selector>`. Todas las opciones de un 
 | --- | --- | --- | --- | --- |
 | Label | contenido (slot por defecto) | texto | — | |
 | State=Selected | `selected` | booleano | apagado | Una por grupo (`name`). En JS también `.checked`. Emite `input` y `change`. |
-| State=Unavailable | `unavailable` | booleano | apagado | Se puede elegir: la página cambia los otros atributos. Lectores de pantalla: «No disponible». |
+| State=Unavailable | `unavailable` | booleano | apagado | Visible y tachada. No se elige (clic, Espacio ni flechas). Lectores de pantalla: «No disponible». |
 | State=Hover | — | — | — | Pseudoclase. |
 | — | `name` · `value` · `form` | texto | `value` = `on` | Form-associated, como un radio nativo. |
 
 ## Comportamiento
 
-- Rol `radio` (base `src/base/radio-control.js`). Tab entra por la opción elegida; las flechas mueven y eligen; Espacio y clic eligen.
+- Rol `radio` (base `src/base/radio-control.js`). Tab entra por la opción elegida; las flechas mueven y eligen; Espacio y clic eligen. La tachada queda afuera: no recibe el clic ni entra en ese recorrido.
 - `<chint-variant-selector>` agrupa las opciones en un `radiogroup` con el nombre del atributo.
 
 ## Tokens
@@ -39,4 +39,4 @@ Va en el slot `control` de `<chint-variant-selector>`. Todas las opciones de un 
 - Ancho mínimo de 72 sin token.
 - Largo (8) y separación (4) de los guiones sin token: se usan `space/padding/sm` y `space/padding/xs`.
 - En Figma el tachado es una línea (`strike`, en `color/text/disabled`) y no `textDecoration`: el texto está enlazado a la propiedad Label y el tachado se copiaba a todas las variantes.
-- `color/text/disabled` no llega a 4.5:1 sobre blanco y la opción se puede elegir (decisión del equipo 2026-12-01; el nombre se lee igual y los lectores de pantalla reciben «No disponible»).
+- `color/text/disabled` no llega a 4.5:1 sobre blanco. Como la opción no se puede elegir, WCAG la exime. Los lectores de pantalla reciben «No disponible».

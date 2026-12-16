@@ -17,7 +17,7 @@
   <!-- Demo de 09 Contacto (Figma 331:7150, captura del sitio actual 984:16605). Con npm run dev, /contacto sirve esta página.
        Estados del envío (solo demo): sin parámetro falla porque src/config.js no tiene destino (TODO equipo);
        ?envio=ok simula un envío correcto y ?envio=error, un error del servidor. ?tipo=<data-chint-type> abre esa pestaña. -->
-    <chint-navbar>
+    <chint-navbar product-href="/demo/ficha.html?producto={slug}">
       <a slot="links" href="/productos" data-chint-menu="products">Productos</a>
       <a slot="links" href="/descargas">Descargas</a>
       <a slot="links" href="/blog">Blog</a>

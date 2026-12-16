@@ -4,7 +4,6 @@
 // La foto llega como un <img> hijo en el HTML (src y alt); el componente arma sus propias copias.
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
-import '../button/button.js';
 import '../button-icon/button-icon.js';
 import css from './product-media.css?inline';
 
@@ -22,6 +21,9 @@ const T = {
   loading: 'Cargando foto',
   expand: 'Ampliar foto',
   share: 'Compartir',
+  copy: 'Copiar enlace',
+  mail: 'Correo',
+  whatsapp: 'WhatsApp',
   copied: 'Enlace copiado',
   close: 'Cerrar',
   viewer: 'Foto ampliada',
@@ -29,7 +31,6 @@ const T = {
 
 // Zoom solo con mouse y con lugar al costado (dos columnas desde 1024).
 const canZoom = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
-const coarse = matchMedia('(pointer: coarse)');
 
 export class ChintProductMedia extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
@@ -42,24 +43,34 @@ export class ChintProductMedia extends ChintElement {
     this._placeholder = icon('placeholder-image');
     this._placeholder.setAttribute('class', 'icon placeholder');
     this._spinner = el('span', { class: 'spinner', part: 'spinner', hidden: true, 'aria-hidden': 'true' });
-    this._expand = el('chint-button-icon', { class: 'expand', part: 'expand', type: 'primary', size: 'sm', icon: 'zoom-in', 'aria-label': T.expand });
+    const expandIcon = icon('expand');
+    expandIcon.classList.add('icon-md');
+    this._expand = el('button', { class: 'tool expand', part: 'expand', type: 'button', 'aria-label': T.expand }, expandIcon);
     this._expand.addEventListener('click', () => this.openViewer());
-    this._stage = el('div', { class: 'stage', part: 'stage' }, this._img, this._placeholder, this._spinner, this._expand);
-    // Clic en la foto: abre el visor (en Mobile es la forma de ampliar).
-    this._stage.addEventListener('click', (e) => {
-      if (!e.composedPath().includes(this._expand) && this._src) this.openViewer();
-    });
 
     // Zoom: lupa circular que sigue el cursor. Decorativo (aria-hidden).
     this._zoom = el('div', { class: 'zoom', part: 'zoom', 'aria-hidden': 'true' });
-    this._stage.addEventListener('pointermove', (e) => this._moveZoom(e));
-    this._stage.addEventListener('pointerleave', () => this._zoom.classList.remove('on'));
 
-    this._share = el('chint-button', { class: 'share', part: 'share', type: 'secondary', size: 'sm', 'show-left-icon': true, 'left-icon': 'share-2' }, T.share);
-    this._share.addEventListener('click', () => this._shareLink());
+    const shareIcon = icon('share-2');
+    shareIcon.classList.add('icon-md');
+    this._share = el('button', { class: 'tool share', part: 'share', type: 'button', 'aria-label': T.share, 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, shareIcon);
+    this._share.addEventListener('click', () => this._setShareOpen(this._share.getAttribute('aria-expanded') !== 'true'));
+    this._shareMenu = el('div', { class: 'share-menu', role: 'menu', hidden: true },
+      this._shareAction('copy', T.copy, () => this._copyLink()),
+      this._shareAction('mail', T.mail),
+      this._shareAction('message-circle', T.whatsapp),
+    );
     // Aviso para lectores de pantalla: región siempre presente y vacía (DESIGN.md §9).
     this._status = el('span', { class: 'visually-hidden', role: 'status' });
-    this._copied = el('span', { class: 'copied role-label-lg', 'aria-hidden': 'true' }, T.copied);
+    this._copied = el('span', { class: 'copied role-label', 'aria-hidden': 'true' }, T.copied);
+    this._tools = el('div', { class: 'tools' }, el('div', { class: 'share-wrap' }, this._share, this._shareMenu), this._expand, this._copied);
+    this._stage = el('div', { class: 'stage', part: 'stage' }, this._img, this._placeholder, this._spinner);
+    // Clic en la foto: abre el visor (en Mobile es la forma de ampliar). Los botones de arriba no.
+    this._stage.addEventListener('click', () => {
+      if (this._src) this.openViewer();
+    });
+    this._stage.addEventListener('pointermove', (e) => this._moveZoom(e));
+    this._stage.addEventListener('pointerleave', () => this._zoom.classList.remove('on'));
 
     // Visor: <dialog> modal a pantalla completa sobre bg/page (sin scrim: no hay token, DESIGN.md §8).
     this._viewerImg = el('img', { class: 'viewer-img', alt: '', decoding: 'async' });
@@ -70,9 +81,14 @@ export class ChintProductMedia extends ChintElement {
       el('div', { class: 'viewer-body' }, this._viewerImg),
     );
 
+    this.shadowRoot.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || this._shareMenu.hidden) return;
+      this._setShareOpen(false);
+      this._share.focus();
+    });
+
     this.shadowRoot.append(
-      el('div', { class: 'stage-wrap' }, this._stage, this._zoom),
-      el('div', { class: 'actions' }, this._share, this._copied),
+      el('div', { class: 'stage-wrap' }, this._stage, this._tools, this._zoom),
       this._status,
       this._viewer,
     );
@@ -83,6 +99,10 @@ export class ChintProductMedia extends ChintElement {
   }
 
   update() {}
+
+  disconnectedCallback() {
+    document.removeEventListener('pointerdown', this._onDocPointer);
+  }
 
   _readImage() {
     const img = this.querySelector('img[src]');
@@ -157,8 +177,8 @@ export class ChintProductMedia extends ChintElement {
 
   _moveZoom(e) {
     const photo = this._photoBox();
-    const overExpand = e.composedPath().includes(this._expand);
-    if (!canZoom.matches || !this._src || !photo || overExpand || !this._spinner.hidden) {
+    const overTools = e.composedPath().includes(this._tools);
+    if (!canZoom.matches || !this._src || !photo || overTools || !this._spinner.hidden) {
       this._zoom.classList.remove('on');
       return;
     }
@@ -187,21 +207,48 @@ export class ChintProductMedia extends ChintElement {
     this._zoom.classList.add('on');
   }
 
-  // Compartir: en pantallas táctiles, la hoja nativa del sistema; con mouse, copia el enlace.
-  async _shareLink() {
-    const url = location.href;
-    const title = this.getAttribute('share-title') || document.title;
-    if (coarse.matches && navigator.share) {
-      try {
-        await navigator.share({ title, url });
-      } catch { /* cancelado */ }
-      return;
+  /** Opción del menú de Compartir: botón (copiar) o enlace (correo, WhatsApp). */
+  _shareAction(name, label, onClick) {
+    const glyph = icon(name);
+    glyph.classList.add('icon-sm');
+    const item = onClick
+      ? el('button', { class: 'share-item role-body', type: 'button', role: 'menuitem' }, glyph, label)
+      : el('a', { class: 'share-item role-body', role: 'menuitem', target: '_blank', rel: 'noopener' }, glyph, label);
+    item.addEventListener('click', () => {
+      if (onClick) onClick();
+      else this._setShareOpen(false);
+    });
+    return item;
+  }
+
+  _setShareOpen(open) {
+    this._share.setAttribute('aria-expanded', String(open));
+    this._shareMenu.hidden = !open;
+    if (open) {
+      const title = this.getAttribute('share-title') || document.title;
+      const url = location.href.split('#')[0];
+      const [mail, chat] = [...this._shareMenu.querySelectorAll('a')];
+      mail.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`;
+      chat.href = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`;
+      this._onDocPointer ??= (e) => {
+        if (this._shareMenu.hidden) return;
+        const path = e.composedPath();
+        if (path.includes(this._share) || path.includes(this._shareMenu)) return;
+        this._setShareOpen(false);
+      };
+      document.addEventListener('pointerdown', this._onDocPointer);
+    } else {
+      document.removeEventListener('pointerdown', this._onDocPointer);
     }
+  }
+
+  async _copyLink() {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(location.href.split('#')[0]);
     } catch {
       return;
     }
+    this._setShareOpen(false);
     this._copied.classList.add('on');
     this._status.textContent = T.copied;
     clearTimeout(this._copiedTimer);

@@ -1,8 +1,8 @@
 // <chint-variant-option> · Figma: variant/option (1192:3404). Ver README.md.
 // Opción de un atributo de variante en la ficha (selección única, rol radio). Va en el slot "control"
 // de <chint-variant-selector>, con el mismo name en todas las opciones del atributo.
-// State=Selected → selected; State=Unavailable → unavailable (se puede elegir: la página cambia
-// los otros atributos). Hover es pseudoclase.
+// State=Selected → selected; State=Unavailable → unavailable (visible y tachada, no se puede elegir).
+// Hover es pseudoclase.
 import { ChintRadioControl } from '../../base/radio-control.js';
 import css from './variant-option.css?inline';
 
@@ -27,6 +27,9 @@ export class ChintVariantOption extends ChintRadioControl {
   }
 
   get unavailable() { return this.hasAttribute('unavailable'); }
+  // Tachada: mismo trato que disabled (no clic, no Espacio, fuera de las flechas). El atributo sigue siendo unavailable.
+  get disabled() { return super.disabled || this.unavailable; }
+  set disabled(v) { super.disabled = v; }
   /** Texto de la opción. */
   get label() { return this.textContent.trim(); }
 

@@ -9,7 +9,7 @@
 import {
   Search, Menu, X, ChevronLeft, ChevronRight, ChevronUp, ChevronDown,
   ArrowLeft, ArrowRight, ArrowUp, ArrowDown, ArrowUpRight,
-  Download, Upload, Funnel, FunnelX, Plus, Minus, Copy, Check, Share2, ZoomIn, TriangleAlert, FileText, LayoutGrid, List,
+  Download, Upload, Funnel, FunnelX, Plus, Minus, Copy, Check, Share2, ZoomIn, Expand, TriangleAlert, FileText, LayoutGrid, List,
   BookOpen, Book, BadgeCheck, DraftingCompass,
   Phone, Mail, MapPin, Info, Eye, MessageCircle,
   Wrench, Briefcase, ShieldCheck, Users,
@@ -37,7 +37,8 @@ const ICONS = {
   plus: Plus,
   minus: Minus,
   copy: Copy,
-  'zoom-in': ZoomIn, // icon/zoom-in: ampliar la foto (product/media)
+  'zoom-in': ZoomIn, // icon/zoom-in
+  expand: Expand, // ampliar la foto (product/media): flechas hacia las esquinas
   'share-2': Share2, // icon/share: compartir la ficha (product/media)
   check: Check,
   'triangle-alert': TriangleAlert, // icon/alert

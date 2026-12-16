@@ -33,4 +33,8 @@
 }
 :host([active]) .tab { border-block-end-color: var(--chint-color-border-brand); }
 
+/* 18 px en la ficha. No hay un role fijo de 18: role/body es 16 y role/body-lg es fluido (16–18). */
+.label,
+.count { font-size: var(--chint-font-size-18); }
+
 .count[hidden] { display: none; }

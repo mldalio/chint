@@ -48,14 +48,14 @@
 :host([selected]) .label { color: var(--chint-color-text-brand); }
 
 /* Unavailable: borde punteado claro (color/border/default) con guiones largos y espaciados, texto en
-   color/text/disabled y tachado (pedido del equipo 2026-12-01, se pasa a Figma). Se puede elegir: lleva
-   al producto que tiene ese valor. Sin sombra. El borde lo dibuja .frame (SVG): border-style: dashed
-   no deja elegir el largo ni la separación de los guiones. */
+   color/text/disabled y tachado (pedido del equipo 2026-12-01). No se puede elegir (2026-12-16).
+   Sin sombra. El borde lo dibuja .frame (SVG): border-style: dashed no deja elegir el largo ni la separación. */
 .frame { display: none; }
 :host([unavailable]:not([selected])) {
   --_bg: var(--chint-color-bg-page);
   --_border: transparent;
   --_shadow: none;
+  cursor: not-allowed;
 }
 :host([unavailable]:not([selected])) .frame {
   display: block;

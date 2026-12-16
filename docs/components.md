@@ -272,7 +272,7 @@
 
 > Opción de un atributo de variante en la ficha (ej. tensión de bobina). Selección única. Selected: borde de marca de 2 px y texto en negrita. Unavailable: la combinación no existe con lo ya elegido; queda visible, apagada y tachada (borde punteado claro, texto disabled) y al elegirla lleva al producto que tiene ese valor. Misma altura y radio que field/dropdown. Usar para hasta 6 opciones con etiquetas cortas.
 
-- Props: Label, State (Default · Hover · Selected · Unavailable). 4 variantes. En código: contenido, `selected`, `unavailable`, `name`, `value`. Rol radio, form-associated.
+- Props: Label, State (Default · Hover · Selected · Unavailable). 4 variantes. En código: contenido, `selected`, `unavailable`, `name`, `value`. Rol radio, form-associated. Unavailable queda visible y tachada, y no se puede elegir (decisión 2026-12-16; en Figma la descripción todavía dice que al elegirla lleva a otro producto).
 
 ## variant/selector
 
@@ -441,7 +441,7 @@
 
 ## product/media
 
-> Foto del producto en la ficha (siempre una): panel color/bg/subtle (radius/xl, padding space/padding/2xl) a todo el ancho de la columna, con la foto entera adentro (contain, nunca recortada; en código, multiply funde el fondo blanco de las fotos opacas con el panel). Mientras la foto nueva no llegó, un anillo gira en el centro (no está en Figma). Ampliar: button/icon Primary sm con icon/zoom-in, abre product/media-viewer. Compartir: button Secondary sm con icon/share; con mouse copia el enlace y avisa «Enlace copiado», en pantallas táctiles abre la hoja nativa. State=Zoom: al pasar el mouse (Desktop), lupa circular que sigue el cursor sobre la foto, con la foto agrandada (250 %). Breakpoint=Mobile: tocar la foto abre el visor. La foto no supera el alto de la pantalla menos el navbar.
+> Foto del producto en la ficha (siempre una): panel color/bg/subtle (radius/xl, padding space/padding/2xl) a todo el ancho de la columna, con la foto entera adentro (contain, nunca recortada; en código, multiply funde el fondo blanco de las fotos opacas con el panel). Mientras la foto nueva no llegó, un anillo gira en el centro (no está en Figma). Ampliar y Compartir: dos botones blancos de solo ícono, arriba a la derecha del panel. Ampliar (`expand`) abre product/media-viewer. Compartir (`share-2`) abre un menú con Copiar enlace, Correo y WhatsApp; copiar avisa «Enlace copiado». State=Zoom: al pasar el mouse (Desktop), lupa circular que sigue el cursor sobre la foto, con la foto agrandada (250 %). Breakpoint=Mobile: tocar la foto abre el visor. La foto no supera el alto de la pantalla menos el navbar.
 
 - Breakpoint y State son media query y hover. En código: `<img>` hijo, `share-title`, `openViewer()`. Construido primero en código a pedido del equipo (decisiones 2026-12-01).
 

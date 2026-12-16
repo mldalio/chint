@@ -231,8 +231,11 @@ export class ChintProductPage extends ChintElement {
     // Con más de 6 se cuentan solo las válidas (decisión 2026-12-01): las no disponibles eran la mayoría y tapaban
     // las válidas. 6 válidas o menos: variant/option solo con las válidas; más: field/dropdown solo con las válidas.
     const valid = axis.options.filter((o) => !o.unavailable);
-    const shown = axis.options.length <= MAX_OPTIONS ? axis.options : valid;
-    if (!shown.length) return null;
+    // Ninguna opción elegible: el producto no tiene ese atributo. No se muestra, aunque haya tachadas
+    // (decisión 2026-12-16). Una sola elegible: tampoco se muestran las tachadas.
+    // Con más de una elegible y hasta 6 en total, las inexistentes siguen en Unavailable.
+    if (!valid.length) return null;
+    const shown = valid.length === 1 ? valid : (axis.options.length <= MAX_OPTIONS ? axis.options : valid);
     let control;
     if (shown.length <= MAX_OPTIONS) {
       control = shown.map((o) => {

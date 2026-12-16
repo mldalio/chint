@@ -11,6 +11,7 @@
   inline-size: 100%;
   padding: var(--chint-space-padding-md);
   border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  background: var(--chint-color-bg-brand-subtle);
   color: var(--chint-color-text-primary);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
