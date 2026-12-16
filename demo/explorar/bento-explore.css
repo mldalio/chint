@@ -44,10 +44,10 @@
 .cover:focus-visible { outline: none; }
 .cover:focus-visible::after { border-radius: var(--chint-radius-xl); outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(var(--chint-border-focus) * -3); }
 
-/* Acción: cuadrada (radius/md, como button/icon), abajo a la izquierda. En bg/page (blanco) con elevation/card para que se despegue del gris. Hover y foco: bg/brand con flecha blanca. */
+/* Acción: cuadrada (radius/md, como button/icon), abajo a la izquierda. En bg/page (blanco) con un filete border/subtle de 1 px (sin sombra) para que se despegue del gris. Hover y foco: bg/brand con flecha blanca. */
 .go { position: absolute; z-index: 2; inset-inline-start: var(--pad); inset-block-end: var(--pad);
   display: grid; place-items: center; inline-size: var(--chint-size-thumbnail-sm); block-size: var(--chint-size-thumbnail-sm);
-  border-radius: var(--chint-radius-md); background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand); box-shadow: var(--chint-elevation-card);
+  border-radius: var(--chint-radius-md); background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand); box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-subtle);
   transition: background-color .3s var(--ease), color .3s var(--ease); }
 .go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
 
