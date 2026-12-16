@@ -51,9 +51,9 @@
 .go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
 
 /* Cards altas: producto grande y levantado, por encima de la flecha. */
-.card[data-i="0"] { --s: min(92cqi, 72cqb); --b: 11cqb; }
-/* Card ancha: producto más alto que la card, cortado abajo. */
-.card[data-i="1"] { --s: min(125cqb, 60cqi); --b: calc(var(--s) * -.28); }
+.card[data-i="0"] { --s: min(92cqi, 72cqb); --b: 11cqb; --r: calc((100cqi - var(--s)) / 2); }
+/* Card ancha: producto entero, sin cortar. */
+.card[data-i="1"] { --s: min(108cqb, 54cqi); --r: calc(var(--s) * -.04); --b: calc(var(--s) * -.08); }
 
 /* ───────── Cantidad y layout por ancho ───────── */
 /* Celular: 4 apiladas. */
@@ -78,7 +78,10 @@
 @container cards (min-width: 1600px) {
   .grid { grid-template-areas: "a b b e" "a c d f"; grid-auto-rows: calc(var(--u) * 4); }
   .card:nth-child(6) { display: block; }
-  .card[data-i="4"] { --s: min(92cqb, 76cqi); --r: calc(var(--s) * -.06); --b: calc(var(--s) * -.22); }
+  /* Las 4 cards chicas: producto más grande, cortado abajo y a la derecha. */
+  .card:is([data-i="2"], [data-i="3"], [data-i="4"], [data-i="5"]) { --s: min(110cqb, 88cqi); --r: calc(var(--s) * -.12); --b: calc(var(--s) * -.26); }
+  /* El cargador es alto: se corta más abajo para no subir hasta el título. */
+  .card[data-i="2"] { --r: calc(var(--s) * -.2); --b: calc(var(--s) * -.36); }
 }
 @container cards (min-width: 560px) {
   .card[data-i="0"] { grid-area: a; } .card[data-i="1"] { grid-area: b; } .card[data-i="2"] { grid-area: c; }

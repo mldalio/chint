@@ -81,7 +81,7 @@ class ExploreBento extends ChintElement {
     const a = el('a', 'cover', { href: m.href });
     a.textContent = m.name;
     title.append(a);
-    const meta = el('p', 'meta role-body-sm');
+    const meta = el('p', 'meta role-body-lg');
     meta.textContent = `${m.count} productos`;
     body.append(title, meta);
     const go = el('span', 'go', { 'aria-hidden': 'true' });
