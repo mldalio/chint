@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exploración · Cards de la Home · Chint</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Book.TTF") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Bold.TTF") format("truetype"); font-weight: 700; font-display: swap; }
+    body { margin: 0; font-family: var(--chint-font-family-sans); color: var(--chint-color-text-primary); background: var(--chint-color-bg-page); }
+    .x-wrap { max-inline-size: var(--chint-layout-max-width); margin-inline: auto; padding: var(--chint-space-padding-3xl) var(--chint-layout-gutter); }
+    .x-intro { max-inline-size: var(--chint-layout-measure-wide); margin-block-end: var(--chint-space-gap-4xl); }
+    .x-intro h1 { margin: 0 0 var(--chint-space-gap-sm); }
+    .x-intro p { margin: 0; color: var(--chint-color-text-secondary); }
+    .x-variant { padding-block: var(--chint-space-section-sm); border-block-start: var(--chint-border-default) solid var(--chint-color-border-default); }
+    .x-variant header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--chint-space-gap-sm) var(--chint-space-gap-lg); margin-block-end: var(--chint-space-gap-xl); }
+    .x-variant h2 { margin: 0; }
+    .x-variant header p { margin: 0; color: var(--chint-color-text-secondary); max-inline-size: var(--chint-layout-measure-wide); }
+    .x-tag { padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm-md); border-radius: var(--chint-radius-full);
+      background: var(--chint-color-bg-brand-subtle); color: var(--chint-color-text-brand); }
+  </style>
+  <script type="module" src="/src/index.js"></script>
+  <script type="module" src="./bento-explore.js"></script>
+</head>
+<body>
+  <div class="x-wrap">
+    <div class="x-intro">
+      <h1 class="role-heading-1">Exploración: cards de Categorías</h1>
+      <p class="role-body-lg">Tres direcciones con los mismos datos. Pasá el mouse por las cards para ver el movimiento. Página de exploración: no tiene nodo en Figma y no entra en el sitio.</p>
+    </div>
+
+    <section class="x-variant">
+      <header>
+        <span class="x-tag role-label-strong">A</span>
+        <h2 class="role-heading-2">Rellenos + giro</h2>
+        <p class="role-body">Cada card con su relleno de color (la grande en azul Chint). Con hover el producto gira y sube un poco, como en Hims, y la flecha se rellena.</p>
+      </header>
+      <chint-x-bento variant="fill"></chint-x-bento>
+    </section>
+
+    <section class="x-variant">
+      <header>
+        <span class="x-tag role-label-strong">B</span>
+        <h2 class="role-heading-2">Patrón vivo</h2>
+        <p class="role-body">Cards grises con pistas de circuito y pulsos de luz lentos. Con hover el patrón se enciende y los pulsos se aceleran; el producto sube apenas.</p>
+      </header>
+      <chint-x-bento variant="pattern"></chint-x-bento>
+    </section>
+
+    <section class="x-variant">
+      <header>
+        <span class="x-tag role-label-strong">C</span>
+        <h2 class="role-heading-2">Objeto de vidrio</h2>
+        <p class="role-body">Como las cards azules del moodboard: el ícono de vidrio grande, cortado por el borde, en lugar de la foto. Con hover el objeto gira y se acerca.</p>
+      </header>
+      <chint-x-bento variant="glass"></chint-x-bento>
+    </section>
+  </div>
+</body>
+</html>

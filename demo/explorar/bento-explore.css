@@ -1,0 +1,92 @@
+/* EXPLORACIÓN · tres direcciones para las cards de Categorías. Solo tokens semánticos. */
+:host { display: block; container: bento / inline-size; }
+
+.bento { --row: calc(var(--chint-size-thumbnail-lg) * 3); --ease: cubic-bezier(.2, .7, .2, 1);
+  display: grid; gap: var(--chint-space-gap-md-lg);
+  grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "a a b b" "a a c d" "e e f f";
+  grid-template-rows: var(--row) var(--row) calc(var(--chint-size-thumbnail-lg) * 2.5); }
+@container bento (max-width: 899px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "b c" "d e" "f f"; grid-template-rows: none; }
+  .card { min-block-size: calc(var(--chint-size-thumbnail-lg) * 3); }
+  .card[data-big] { min-block-size: calc(var(--chint-size-thumbnail-lg) * 4.25); }
+}
+@container bento (max-width: 559px) { .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "b" "c" "d" "e" "f"; } }
+
+/* Base común: card con relleno, sin borde; texto arriba a la izquierda; flecha abajo a la derecha. */
+.card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-soft); color: var(--chint-color-text-primary); }
+.body { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-xs);
+  padding: var(--chint-space-padding-lg); max-inline-size: 60%; pointer-events: none; }
+.card[data-big] .body { max-inline-size: 70%; }
+.glass { margin-block-end: var(--chint-space-gap-sm); }
+.title, .meta { margin: 0; }
+.meta { color: var(--chint-color-text-secondary); }
+.cover { color: inherit; text-decoration: none; pointer-events: auto; }
+.cover::after { content: ''; position: absolute; inset: 0; z-index: 3; }
+.cover:focus-visible { outline: none; }
+.cover:focus-visible::after { border-radius: var(--chint-radius-xl); outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(var(--chint-border-focus) * -3); }
+
+.prod { position: absolute; z-index: 1; block-size: 78%; aspect-ratio: 1; object-fit: contain;
+  inset-inline-end: 0; inset-block-end: 0; transform-origin: 60% 80%; mix-blend-mode: multiply; }
+/* Cards chicas (c, d): producto más chico abajo a la derecha y texto angosto, para que no se pisen. */
+.card:nth-child(3) .prod, .card:nth-child(4) .prod { block-size: 52%; }
+.card:nth-child(3) .body, .card:nth-child(4) .body { max-inline-size: 58%; }
+.card[data-big] .prod { block-size: 66%; inset-inline: 0; margin-inline: auto; inset-block-end: var(--chint-space-padding-lg); }
+
+.go { position: absolute; z-index: 2; inset-inline-end: var(--chint-space-padding-lg); inset-block-end: var(--chint-space-padding-lg);
+  display: grid; place-items: center; inline-size: var(--chint-size-thumbnail-sm); block-size: var(--chint-size-thumbnail-sm);
+  border-radius: var(--chint-radius-full); background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand);
+  transition: background-color .3s var(--ease), color .3s var(--ease), transform .4s var(--ease); }
+.go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
+
+/* ============ A · fill: rellenos de color + el producto gira con hover ============ */
+[data-variant="fill"] .card[data-fill="brand"] { background: var(--chint-color-bg-brand); color: var(--chint-color-text-on-brand); }
+[data-variant="fill"] .card[data-fill="brand"] .meta { color: var(--chint-color-text-on-brand); opacity: var(--chint-opacity-pressed); }
+[data-variant="fill"] .card[data-fill="brand"] .prod { mix-blend-mode: normal; }
+/* Sobre el azul, el ícono de vidrio va sobre una pastilla blanca para no perderse. */
+[data-variant="fill"] .card[data-fill="brand"] .glass { padding: var(--chint-space-padding-xs); border-radius: var(--chint-radius-md); background: var(--chint-color-bg-page); }
+[data-variant="fill"] .card[data-fill="brand-subtle"] { background: var(--chint-color-bg-brand-subtle); }
+[data-variant="fill"] .card[data-fill="accent-subtle"] { background: var(--chint-color-bg-accent-subtle); }
+[data-variant="fill"] .card[data-fill="subtle"] { background: var(--chint-color-bg-subtle); }
+[data-variant="fill"] .prod { transition: transform .55s var(--ease); }
+
+/* ============ B · pattern: circuito vivo dentro de la card ============ */
+.circuit { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 0;
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 70% 60%, #000 25%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 85% at 70% 60%, #000 25%, transparent 100%);
+  opacity: .55; transition: opacity .5s var(--ease); }
+.circuit .trace { fill: none; stroke: var(--chint-color-border-brand-soft); stroke-width: 1.5; }
+.circuit .node { fill: var(--chint-color-bg-page); stroke: var(--chint-color-border-brand-soft); stroke-width: 1.5; }
+.circuit .pulse { fill: none; stroke: var(--chint-color-border-focus); stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 6 94; stroke-dashoffset: 100; animation: chint-x-pulse linear infinite; }
+@keyframes chint-x-pulse { to { stroke-dashoffset: 0; } }
+[data-variant="pattern"] .prod { transition: transform .5s var(--ease); }
+
+/* ============ C · glass: objeto de vidrio grande, cortado por el borde ============ */
+[data-variant="glass"] .card:not([data-big]) { background: var(--chint-color-bg-brand-subtle); }
+[data-variant="glass"] .card[data-big] { background: var(--chint-color-bg-soft); }
+.hero-glass { position: absolute; z-index: 0; inline-size: calc(var(--chint-size-thumbnail-lg) * 2.6); block-size: calc(var(--chint-size-thumbnail-lg) * 2.6);
+  inset-inline-end: calc(var(--chint-size-thumbnail-lg) * -0.5); inset-block-end: calc(var(--chint-size-thumbnail-lg) * -0.6);
+  transform: rotate(-12deg); transition: transform .7s var(--ease); }
+
+/* En C la flecha va abajo a la izquierda: el objeto de vidrio ocupa la esquina derecha. */
+[data-variant="glass"] .card:not([data-big]) .go { inset-inline-end: auto; inset-inline-start: var(--chint-space-padding-lg); }
+
+/* Hover: solo con mouse. La card no crece ni salta: se mueve lo de adentro. */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); transform: rotate(45deg); }
+  [data-variant="fill"] .card[data-fill="brand"]:hover .go { background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand); }
+  [data-variant="fill"] .card:hover .prod { transform: rotate(-7deg) translateY(-3%) scale(1.05); }
+  [data-variant="pattern"] .card:hover .circuit { opacity: 1; }
+  [data-variant="pattern"] .card:hover .pulse { animation-duration: 2.5s !important; }
+  [data-variant="pattern"] .card:hover .prod { transform: translateY(-3%); }
+  [data-variant="glass"] .card:hover .hero-glass { transform: rotate(4deg) translate(-8%, -10%) scale(1.06); }
+  [data-variant="glass"] .card[data-big]:hover .prod { transform: rotate(-5deg) scale(1.04); transition: transform .55s var(--ease); }
+}
+.card:focus-within .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none !important; }
+  .prod, .hero-glass, .go { transition: none; }
+  .card:hover .prod, .card:hover .hero-glass { transform: none !important; }
+}
