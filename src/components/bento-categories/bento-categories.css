@@ -88,13 +88,18 @@
   .card:hover .title { color: var(--chint-color-text-on-brand); }
   .card:hover .meta { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
   .card:hover .circuit { opacity: .9; }
-  .card:hover .trace { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 25%, transparent); }
-  .card:hover .trace-muted { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 12%, transparent); }
-  .card:hover .trace-strong { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 45%, transparent); }
-  .card:hover .pulse { stroke: var(--chint-color-text-on-brand); opacity: .6; animation-play-state: running; }
+  /* Los tres tonos siguen separados sobre el azul: intenso 55 %, suave 22 %, gris 8 %. */
+  .card:hover .trace-strong { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 55%, transparent); }
+  .card:hover .trace-soft { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 22%, transparent); }
+  .card:hover .trace-muted { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 8%, transparent); }
+  /* Pulsos: fuertes en las pistas intensas, tenues en las suaves y ninguno en las grises. */
+  .card:hover .pulse { stroke: var(--chint-color-text-on-brand); animation-play-state: running; }
+  .card:hover .pulse-strong { opacity: .9; }
+  .card:hover .pulse-soft { opacity: .35; }
   .card:hover .node { fill: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
 }
-.card:focus-within .pulse { opacity: .6; animation-play-state: running; }
+.card:focus-within .pulse-strong { opacity: .6; animation-play-state: running; }
+.card:focus-within .pulse-soft { opacity: .3; animation-play-state: running; }
 
 @media (prefers-reduced-motion: reduce) {
   .pulse { animation: none !important; opacity: 0 !important; }

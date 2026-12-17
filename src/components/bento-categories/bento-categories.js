@@ -66,9 +66,10 @@ function circuit(seed, w, h) {
     const dur = (2.2 + rnd() * 2.4).toFixed(1), delay = (-rnd() * 4).toFixed(1);
     // Tres tonos: las pistas con pad (van a la zona vacía) y una de cada tres en azul intenso, otra de cada tres en azul
     // suave y el resto en gris. Así el azul llena los espacios libres y el patrón tiene profundidad.
-    const tone = pad || t % 3 === 0 ? 'trace trace-strong' : t % 3 === 2 ? 'trace' : 'trace trace-muted';
-    out += `<path class="${tone}" d="${d}"/>`
-      + `<path class="pulse" pathLength="100" d="${d}" style="animation-duration:${dur}s;animation-delay:${delay}s"/>`;
+    // El pulso lleva el mismo tono que su pista, así en hover se siguen distinguiendo.
+    const tone = pad || t % 3 === 0 ? 'strong' : t % 3 === 2 ? 'soft' : 'muted';
+    out += `<path class="trace trace-${tone}" d="${d}"/>`
+      + `<path class="pulse pulse-${tone}" pathLength="100" d="${d}" style="animation-duration:${dur}s;animation-delay:${delay}s"/>`;
     if (pad) { out += `<circle class="node" cx="${pad[0]}" cy="${pad[1]}" r="2.5"/>`; pads++; }
   }
   return out;
