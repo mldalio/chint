@@ -17,6 +17,10 @@
 /* Categorías: más aire arriba (space/section/md) para separarlas del hero; título grande (section/heading size=lg). */
 .categories .inner { padding-block-start: var(--chint-space-section-md); }
 .status { margin: 0; color: var(--chint-color-text-tertiary); }
+/* Líneas en formato Descargas (EXPLORACIÓN 2026-12-17): encabezado con el ancho del contenido y carrusel a sangre debajo
+   (family-card.css), separados como el encabezado y el contenido de las demás secciones (space/gap/xl). */
+.lines { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); padding-block-end: var(--chint-space-section-padding-bottom); }
+.lines .inner { padding-block-end: 0; }
 
 /* Columnas: 4 · 2 · 1 (categorías) y 3 · 2 · 1 (blog y descargas). Figma: gap 24 (space/gap/lg). */
 .grid { display: grid; gap: var(--chint-space-gap-lg); }

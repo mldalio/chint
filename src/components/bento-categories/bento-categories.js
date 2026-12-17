@@ -101,7 +101,7 @@ export class ChintBentoCategories extends ChintElement {
     }
     const body = el('div', 'body');
     // El título no es un encabezado: los h1–h6 los escribe la página (AGENTS.md · Componentes).
-    const title = el('p', 'title role-body-xl-strong');
+    const title = el('p', 'title role-heading-3');
     const a = el('a', 'cover', { href: m.href });
     a.textContent = m.name;
     title.append(a);

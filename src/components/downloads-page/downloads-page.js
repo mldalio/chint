@@ -34,6 +34,8 @@ import '../modal-product-downloads/modal-product-downloads.js';
 import '../download-row/download-row.js';
 import wave from './wave.svg?raw';
 import css from './downloads-page.css?inline';
+import familyCss from './family-card.css?inline';
+import { familyCard } from './family-card.js';
 
 /** Productos por página: los de 04 Productos. */
 const PAGE_SIZE = 24;
@@ -73,9 +75,6 @@ const T = {
   error: 'No se pudieron cargar los documentos.',
 };
 
-// PROVISORIO (demo): carpeta de las ilustraciones de familia.
-const FAMILY_IMAGE_BASE = '/demo/assets/familias';
-
 // «Explorá por tipo de documento»: un ícono glass plano por tipo (src/base/icons-glass.js). Sin nodo en Figma todavía.
 // TODO (diseño): nodo de la sección. TODO (equipo): textos de cada tipo. TODO (datos): la base solo tiene la ficha técnica
 // (url_datasheet); los demás tipos no tienen archivos ni página de destino, por eso solo la ficha técnica lleva link
@@ -109,7 +108,7 @@ const img = (attrs) => {
 };
 
 export class ChintDownloadsPage extends ChintElement {
-  static styles = `${pageCss}\n${iconStyles}\n${css}`;
+  static styles = `${pageCss}\n${iconStyles}\n${css}\n${familyCss}`;
   static observedAttributes = ['href-template', 'contact-href', 'results-href'];
 
   render() {
@@ -322,24 +321,9 @@ export class ChintDownloadsPage extends ChintElement {
   async _loadFamilies() {
     try {
       const families = await getDownloadFamilies();
-      // card/family Size=md, Layout=Leading (propuesta A). La familia no tiene imagen en la base: se usa la foto de un producto
-      // representativo (demo/assets/familias/, recortada de URL_Imagen; Automatismo no tiene foto). PROVISORIO: ruta de la
-      // demo; en producción las imágenes tienen que servirse desde jsDelivr o Webflow. TODO (equipo/datos): imagen de familia
-      // en la base y qué producto representa a cada una.
-      this._familyGrid.replaceChildren(...families.map((f) => {
-        const img = el('img', { slot: 'image', src: `${FAMILY_IMAGE_BASE}/${f.slug}.webp`, alt: '', width: 288, height: 288, loading: 'lazy' });
-        img.addEventListener('error', () => img.remove(), { once: true });
-        // Card en fondo gris (referencia de diseño 1785:38): nombre y cantidad arriba, foto del producto abajo cortada
-        // por el borde; con hover la card se pone azul. Sin foto, placeholder/image.
-        img.removeAttribute('slot');
-        const art = el('span', { class: 'fam-art' }, img);
-        const placeholder = icon('placeholder-image');
-        placeholder.classList.add('fam-placeholder');
-        img.addEventListener('error', () => { img.remove(); art.append(placeholder); }, { once: true });
-        return el('a', { class: 'fam-card', href: f.href, 'aria-label': `${f.name}, ${T.familyDetail(f.count)}` }, art,
-          el('span', { class: 'fam-text role-body-xl-strong', 'aria-hidden': 'true' },
-            el('span', { class: 'fam-name' }, f.name), ' ', el('span', { class: 'fam-count' }, `· ${fmt.format(f.count)}`)));
-      }));
+      // Card de familia con foto (family-card.js, compartida con 01 Home). La familia no tiene imagen en la base: se usa
+      // la foto de un producto representativo (demo/assets/familias/). TODO (equipo/datos): imagen de familia en la base.
+      this._familyGrid.replaceChildren(...families.map((f) => familyCard(f, T.familyDetail)));
     } catch (err) {
       console.error('[chint] downloads-page:', err);
     }
