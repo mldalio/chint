@@ -111,32 +111,17 @@
   outline-offset: 2px;
 }
 
-/* explicable: el código con subrayado punteado (convención de «esto tiene explicación»), como abreviatura. */
+/* explicable: el código con subrayado punteado en azul de marca (color/border/brand), convención de «esto tiene
+   explicación», como abreviatura. Hover: cursor de ayuda (definición, no link) y el código pasa a text/brand. */
 :host([data-guide="explicable"]) .code-trigger {
   display: inline;
-  text-decoration: underline dotted var(--chint-color-border-control);
+  text-decoration: underline dotted var(--chint-color-border-brand);
   text-decoration-thickness: var(--chint-border-strong);
   text-underline-offset: var(--chint-space-gap-xs);
 }
-/* Al pasar el mouse (o con foco de teclado): cursor de ayuda (definición, no link) y el código se separa en sus partes.
-   El separador se dibuja dentro del espacio que ya hay entre partes: el texto no se mueve. La parte bajo el mouse va en azul. */
-:host([data-guide="explicable"]) .sep { position: relative; }
-:host([data-guide="explicable"]) .sep::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 50%;
-  inline-size: var(--chint-border-default);
-  background: var(--chint-color-border-strong);
-  opacity: 0;
-}
-:host([data-guide="explicable"]) .code-trigger:focus-visible { text-decoration-color: var(--chint-color-border-brand); }
-:host([data-guide="explicable"]) .code-trigger:focus-visible .sep::after { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   :host([data-guide="explicable"]) .code-trigger { cursor: help; }
-  :host([data-guide="explicable"]) .code-trigger:hover { text-decoration-color: var(--chint-color-border-brand); }
-  :host([data-guide="explicable"]) .code-trigger:hover .sep::after { opacity: 1; }
-  :host([data-guide="explicable"]) .seg:hover { color: var(--chint-color-text-brand); }
+  :host([data-guide="explicable"]) .code-trigger:hover { color: var(--chint-color-text-brand); }
 }
 
 /* link: texto explícito debajo del código. */

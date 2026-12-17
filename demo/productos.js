@@ -50,9 +50,4 @@ for (const [k, label] of GUIAS) {
   if (k === guia) a.setAttribute('aria-current', 'true');
   bar.append(a);
 }
-const reset = document.createElement('button');
-reset.type = 'button';
-reset.textContent = 'Volver a mostrar «Nuevo»';
-reset.addEventListener('click', () => { localStorage.removeItem('chint:code-guide-seen'); location.reload(); });
-if (guia === 'explicable') bar.append(reset);
 document.addEventListener('DOMContentLoaded', () => document.body.append(bar));

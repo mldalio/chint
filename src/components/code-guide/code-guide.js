@@ -27,7 +27,13 @@ export class ChintCodeGuide extends ChintElement {
       const r = this._panel.getBoundingClientRect();
       const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
       // El clic en el velo (::backdrop) llega con el panel en el path: se decide por las coordenadas.
-      if (!(path.includes(this._panel) && inside) && !path.includes(this._anchor)) this.close();
+      if (!(path.includes(this._panel) && inside) && !path.includes(this._anchor)) {
+        this.close();
+        // El velo es una sombra y no frena el clic: el clic que cierra no activa lo que hay debajo (por ejemplo otra card).
+        const stop = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+        addEventListener('click', stop, { capture: true, once: true });
+        setTimeout(() => removeEventListener('click', stop, { capture: true }), 600);
+      }
     };
     // Desktop: el panel va pegado a la card, al desplazar se cierra. Mobile: la hoja queda y el hueco sigue a la card.
     this._onScroll = () => { if (!this.isOpen) return; if (this._mobile.matches) this._hole(); else this.close(); };
@@ -76,6 +82,7 @@ export class ChintCodeGuide extends ChintElement {
   close() {
     if (this.isOpen) this._panel.hidePopover();
     this._card?.removeAttribute('data-code-open');
+    this._panel.removeAttribute('data-hole');
     document.removeEventListener('pointerdown', this._onDown, true);
     document.removeEventListener('keydown', this._onKey);
     removeEventListener('scroll', this._onScroll, { capture: true });
@@ -85,21 +92,23 @@ export class ChintCodeGuide extends ChintElement {
 
   disconnectedCallback() { this.close(); }
 
-  /** Hueco del velo sobre la card (coordenadas de pantalla, con aire de space/gap/sm). */
+  /** Recorte del velo con la forma de la card (coordenadas de pantalla y su radio). No sube por encima del navbar fijo. */
   _hole() {
     const c = this._card?.getBoundingClientRect();
     if (!c) return;
     const cs = getComputedStyle(this._panel);
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const pad = parseFloat(cs.getPropertyValue('--chint-space-gap-sm')) * rem || 0;
-    // El hueco no sube por encima del navbar fijo (layout/navbar-height): lo que queda debajo de la barra no se aclara.
     const navbar = parseFloat(cs.getPropertyValue('--chint-layout-navbar-height')) * rem || 0;
-    const set = (k, v) => this._panel.style.setProperty(`--hole-${k}`, `${Math.round(v)}px`);
-    set('left', c.left - pad);
-    set('top', Math.max(c.top - pad, navbar));
-    set('right', c.right + pad);
-    set('bottom', c.bottom + pad);
+    const top = Math.max(c.top, navbar);
+    const set = (k, v) => this._panel.style.setProperty(`--hole-${k}`, v);
+    set('left', `${c.left}px`);
+    set('top', `${top}px`);
+    set('width', `${c.width}px`);
+    set('height', `${Math.max(0, c.bottom - top)}px`);
+    set('radius', getComputedStyle(this._card).borderRadius);
+    this._panel.setAttribute('data-hole', '');
   }
+
 
   _place() {
     const c = this._card.getBoundingClientRect();

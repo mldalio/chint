@@ -7,7 +7,6 @@
 // navbar y footer no son parte de este componente: van en la página. La banda de videos y notas llega por slot.
 import { ChintElement } from '../../base/chint-element.js';
 import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
-import { icon, iconStyles } from '../../base/icons.js';
 import { getListing, applyFilters, cleanSelection, SORTS, TYPE_FILTER } from '../../data/listado.js';
 import { getProductDownloads } from '../../data/productos.js';
 import { bindFichaDownload } from '../../data/ficha-tecnica.js';
@@ -93,7 +92,7 @@ const img = (attrs) => {
 const paramOf = (key) => (key === 'subfamily' ? 'tipo' : key.replace(/^U_/, '').toLowerCase());
 
 export class ChintProductsPage extends ChintElement {
-  static styles = `${pageCss}\n${iconStyles}\n${css}`;
+  static styles = `${pageCss}\n${css}`;
   static observedAttributes = ['data-category', 'data-family', 'href-template', 'results-href'];
 
   render() {
@@ -127,7 +126,7 @@ export class ChintProductsPage extends ChintElement {
     this.shadowRoot.append(this._guide);
     this._root.addEventListener('chint:code-info', (e) => {
       const card = e.target.closest('[data-slug]');
-      if (card && this._guide.show(card.dataset.sku, e.detail.button, card, e.detail.segment)) this._guideSeen();
+      if (card) this._guide.show(card.dataset.sku, e.detail.button, card, e.detail.segment);
     });
   }
 
@@ -354,7 +353,7 @@ export class ChintProductsPage extends ChintElement {
       this._list.focus({ preventScroll: true });
     });
 
-    const main = el('div', { class: 'main' }, toolbar, this._guideIntro(), this._list, this._paging = el('div', { class: 'paging' }, this._more, this._pagination));
+    const main = el('div', { class: 'main' }, toolbar, this._list, this._paging = el('div', { class: 'paging' }, this._more, this._pagination));
     this._root.replaceChildren(
       el('div', { class: 'crumbs' }, crumbs),
       header,
@@ -571,7 +570,7 @@ export class ChintProductsPage extends ChintElement {
   _card(p) {
     return el('chint-card-product', { href: this._href(p.slug), 'data-slug': p.slug, layout: this._mobile.matches ? 'mobile-2-columns' : 'desktop', 'show-copy-code': true, 'show-downloads': true, 'show-code-info': explainCode(p.sku) ? true : null, 'data-sku': p.sku,
       // EXPLORACIÓN (explore/card-product-codigo): presentación de «Cómo leer el código».
-      'guide-style': this._guideStyle(), 'data-segments': ['segmented', 'explicable'].includes(this._guideStyle()) ? JSON.stringify(explainCode(p.sku)?.segs.map((s) => [s[0], s[1]]) ?? []) : null },
+      'guide-style': this._guideStyle(), 'data-segments': this._guideStyle() === 'segmented' ? JSON.stringify(explainCode(p.sku)?.segs.map((s) => [s[0], s[1]]) ?? []) : null },
       p.image ? img({ slot: 'image', src: p.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
       p.pills.slice(0, 4).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
       p.sku,
@@ -580,28 +579,6 @@ export class ChintProductsPage extends ChintElement {
 
   // ── EXPLORACIÓN «Cómo leer el código» (rama explore/card-product-codigo, sin nodo en Figma) ──
   _guideStyle() { return this.getAttribute('code-guide-style') || null; }
-
-  /** Dirección «explicable»: la función se presenta una sola vez, arriba de la grilla, con «Nuevo» hasta el primer uso. */
-  _guideIntro() {
-    if (this._guideStyle() !== 'explicable') return null;
-    let seen = false;
-    try { seen = localStorage.getItem('chint:code-guide-seen') === '1'; } catch { /* sin almacenamiento */ }
-    const close = el('chint-button-icon', { type: 'tertiary', size: 'sm', icon: 'x', 'aria-label': 'Cerrar aviso', class: 'guide-intro-close' });
-    this._guideNew = seen ? null : el('span', { class: 'guide-intro-new role-label-strong' }, 'Nuevo');
-    const infoIcon = icon('info');
-    infoIcon.classList.add('icon-md');
-    const intro = el('p', { class: 'guide-intro role-body-sm' },
-      infoIcon, this._guideNew,
-      el('span', {}, 'Cada código describe el producto. Tocá un código ', el('span', { class: 'guide-intro-sample' }, 'subrayado'), ' para ver qué significa cada parte.'),
-      close);
-    close.addEventListener('click', () => { intro.remove(); this._guideSeen(); });
-    return intro;
-  }
-
-  _guideSeen() {
-    try { localStorage.setItem('chint:code-guide-seen', '1'); } catch { /* sin almacenamiento */ }
-    this._guideNew?.remove();
-  }
 
   // Vista lista PROVISORIA (decisión 2026-12-01): Figma no tiene la vista Lista; se usa product/related-row.
   _row(p) {

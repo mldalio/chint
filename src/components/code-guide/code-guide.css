@@ -78,13 +78,18 @@
   }
 }
 
-/* Velo detrás del panel (DESIGN.md · Overlays): color/bg/inverse a opacity/scrim, con un hueco sobre la card del producto
-   para que se vea qué código se está explicando. El hueco lo calcula show() en --hole-* (el ::backdrop hereda del panel);
-   tiene space/gap/sm de aire para que entren las esquinas redondeadas de la card. Sin hueco, velo completo. */
+/* Velo detrás del panel (DESIGN.md · Overlays): color/bg/inverse a opacity/scrim alrededor de la card del producto, para
+   que se vea qué código se está explicando. El ::backdrop toma la posición y el radio de la card (--hole-*, los calcula
+   show(); el ::backdrop hereda del panel) y el velo es su sombra hacia afuera: queda a la vista solo la card, con su forma.
+   Sin card, velo completo. */
 .panel::backdrop {
   background: color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent);
-  clip-path: polygon(evenodd,
-    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-    var(--hole-left, 0) var(--hole-top, 0), var(--hole-right, 0) var(--hole-top, 0),
-    var(--hole-right, 0) var(--hole-bottom, 0), var(--hole-left, 0) var(--hole-bottom, 0), var(--hole-left, 0) var(--hole-top, 0));
+}
+.panel[data-hole]::backdrop {
+  inset: var(--hole-top) auto auto var(--hole-left);
+  inline-size: var(--hole-width);
+  block-size: var(--hole-height);
+  border-radius: var(--hole-radius);
+  background: transparent;
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent);
 }
