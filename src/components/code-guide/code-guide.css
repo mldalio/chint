@@ -41,7 +41,7 @@
 .part[data-on] { text-decoration: underline; text-decoration-thickness: var(--chint-border-default); text-underline-offset: var(--chint-space-4); }
 
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--chint-space-gap-none); }
-.row { display: grid; grid-template-columns: auto 1fr; gap: var(--chint-space-gap-sm-md); align-items: baseline; padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm); border-radius: var(--chint-radius-sm); }
+.row { display: grid; grid-template-columns: 1fr auto; gap: var(--chint-space-gap-sm-md); align-items: start; text-align: start; padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm); border-radius: var(--chint-radius-sm); }
 .row[data-on] { background: var(--chint-color-bg-brand-subtle); }
 .seg {
   min-inline-size: var(--chint-space-48);

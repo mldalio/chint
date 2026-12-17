@@ -56,8 +56,9 @@ export class ChintCodeGuide extends ChintElement {
       ...info.segs.map((s, i) => el('span', { class: 'part', 'data-i': i }, s[0])));
     const list = el('ul', { class: 'list' },
       ...info.segs.map((s, i) => el('li', { class: 'row', 'data-i': i },
-        el('span', { class: 'seg role-label', 'data-i': i }, s[0]),
-        el('div', {}, el('b', { class: 'label role-label-strong' }, s[1]), el('span', { class: 'meaning role-body-sm' }, s[2])))));
+        // Nombre y explicación a la izquierda; la parte del código sola, a la derecha.
+        el('div', {}, el('b', { class: 'label role-label-strong' }, s[1]), el('span', { class: 'meaning role-body-sm' }, s[2])),
+        el('span', { class: 'seg role-label', 'data-i': i }, s[0]))));
     const body = el('div', {}, code, list);
     const mark = (i, on) => body.querySelectorAll(`[data-i="${i}"]`).forEach((n) => n.toggleAttribute('data-on', on));
     body.addEventListener('pointerover', (e) => { const n = e.target.closest('[data-i]'); if (n) mark(n.dataset.i, true); });
