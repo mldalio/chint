@@ -112,7 +112,7 @@
 }
 
 /* explicable: el código con subrayado punteado en azul de marca (color/border/brand), convención de «esto tiene
-   explicación», como abreviatura. Hover: cursor de ayuda (definición, no link) y el código pasa a text/brand. */
+   explicación», como abreviatura. Hover: el código pasa a text/brand. */
 :host([data-guide="explicable"]) .code-trigger {
   display: inline;
   text-decoration: underline dotted var(--chint-color-border-brand);
@@ -120,7 +120,7 @@
   text-underline-offset: var(--chint-space-gap-xs);
 }
 @media (hover: hover) and (pointer: fine) {
-  :host([data-guide="explicable"]) .code-trigger { cursor: help; }
+  :host([data-guide="explicable"]) .code-trigger { cursor: pointer; }
   :host([data-guide="explicable"]) .code-trigger:hover { color: var(--chint-color-text-brand); }
 }
 
