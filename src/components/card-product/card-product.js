@@ -12,7 +12,8 @@ const LAYOUTS = ['desktop', 'mobile-1-column', 'mobile-2-columns'];
 //   icon: ícono ⓘ junto a copiar (lo actual) · explicable: el código subrayado punteado abre la guía; al pasar el mouse,
 //   cursor de ayuda y separadores entre las partes (data-segments)
 //   link: link con texto debajo del código · segmented: el código partido en sus partes (data-segments)
-const GUIDE_STYLES = ['icon', 'explicable', 'link', 'segmented'];
+//   icons: dos íconos con peso distinto: copiar gris (conocido) y «?» azul en un círculo (nuevo), con burbuja al pasar el mouse
+const GUIDE_STYLES = ['icon', 'explicable', 'link', 'segmented', 'icons'];
 
 const el = (tag, attrs = {}, ...children) => {
   const n = document.createElement(tag);
@@ -56,6 +57,12 @@ export class ChintCardProduct extends ChintElement {
     this._codeInfo.append(icon('info'));
     this._codeInfo.firstChild.classList.add('icon-sm');
     this._codeInfo.addEventListener('click', (e) => this._openGuide(e, this._codeInfo));
+    // EXPLORACIÓN «icons»: «?» en azul de marca sobre un círculo; se distingue de copiar por color, forma e ícono.
+    this._codeHelp = el('button', { type: 'button', class: 'code-help', 'aria-label': 'Cómo leer el código', 'aria-haspopup': 'dialog', 'data-tip': 'Qué significa' });
+    const helpIcon = icon('question-mark');
+    helpIcon.classList.add('icon-sm');
+    this._codeHelp.append(helpIcon);
+    this._codeHelp.addEventListener('click', (e) => this._openGuide(e, this._codeHelp));
     // EXPLORACIÓN: el texto del código puede ir suelto (span) o como disparador de la guía (button).
     this._codeText = el('span', { class: 'code-text' });
     // span con rol de botón (no <button>): así fluye como texto y «Copiar» queda pegado a la última palabra.
@@ -69,7 +76,17 @@ export class ChintCardProduct extends ChintElement {
     });
     this._segments = el('span', { class: 'segments', 'aria-hidden': 'true' });
     this._codeText.append(this._nameSlot);
-    name.append(this._codeText, this._codeTrigger, this._copy, this._codeInfo);
+    // Los íconos van juntos en un grupo que no se parte: si no entran en el renglón, bajan los dos.
+    const tools = el('span', { class: 'tools' }, this._copy, this._codeInfo, this._codeHelp);
+    // Burbuja del ícono (exploración «icons»): se abre hacia el lado de la card donde hay lugar.
+    tools.addEventListener('pointerover', (e) => {
+      const b = e.target.closest('[data-tip]');
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      const c = this.getBoundingClientRect();
+      b.dataset.tipSide = r.left + r.width / 2 > c.left + c.width / 2 ? 'end' : 'start';
+    });
+    name.append(this._codeText, this._codeTrigger, tools);
     this._codeLink = el('button', { type: 'button', class: 'code-link role-label-lg', 'aria-haspopup': 'dialog' }, '¿Qué significa este código?');
     this._codeLink.addEventListener('click', (e) => this._openGuide(e, this._codeLink));
     const code = el('div', { class: 'code' }, name, this._codeLink);
@@ -125,6 +142,10 @@ export class ChintCardProduct extends ChintElement {
     this.dataset.guide = guide ? style : '';
     this._codeInfo.hidden = !guide || style !== 'icon';
     this._codeLink.hidden = !guide || style !== 'link';
+    this._codeHelp.hidden = !guide || style !== 'icons';
+    // Burbuja con el nombre de la acción al pasar el mouse (solo en la exploración «icons»).
+    if (style === 'icons') this._copy.setAttribute('data-tip', 'Copiar código');
+    else this._copy.removeAttribute('data-tip');
     const trigger = guide && (style === 'explicable' || style === 'segmented');
     this._codeTrigger.hidden = !trigger;
     this._codeText.hidden = trigger;

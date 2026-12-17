@@ -145,6 +145,59 @@
   .code-link:hover { color: var(--chint-color-text-link-hover); text-decoration: underline; }
 }
 
+/* Íconos junto al código: un grupo que no se parte entre renglones. */
+.tools { white-space: nowrap; }
+
+/* icons: copiar queda gris y chico (gesto conocido); «Cómo leer el código» es un «?» en icon/brand sobre un círculo
+   bg/brand-subtle del mismo tamaño que el área táctil (icon/lg), un poco más separado (space/gap/sm). */
+.code-help {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  inline-size: var(--chint-icon-lg);
+  block-size: var(--chint-icon-lg);
+  margin-block: calc(var(--chint-space-padding-xs) / -2);
+  margin-inline-start: var(--chint-space-gap-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-bg-brand-subtle);
+  color: var(--chint-color-icon-brand);
+  cursor: pointer;
+}
+.code-help[hidden] { display: none; }
+.code-help:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .code-help:hover { background: var(--chint-color-bg-highlight); color: var(--chint-color-icon-highlight); }
+}
+/* Burbuja con el nombre de la acción (como tooltip): encima del ícono, alineada a su borde derecho para no salirse de la card. */
+.copy[data-tip], .code-help { position: relative; }
+.copy[data-tip]::after, .code-help::after {
+  content: attr(data-tip);
+  position: absolute;
+  inset-block-end: calc(100% + var(--chint-space-gap-xs));
+  inset-inline-start: 0;
+  z-index: 1;
+  padding: var(--chint-space-padding-2xs) var(--chint-space-padding-sm);
+  border-radius: var(--chint-radius-xs);
+  background: var(--chint-color-bg-inverse);
+  color: var(--chint-color-text-inverse);
+  font-size: var(--chint-type-label-size);
+  line-height: var(--chint-type-label-leading);
+  font-weight: var(--chint-type-label-weight-strong);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+[data-tip-side="end"]::after { inset-inline: auto 0; }
+@media (hover: hover) and (pointer: fine) {
+  .copy[data-tip]:hover::after, .code-help:hover::after { opacity: 1; }
+}
+
 /* segmented: cada parte del código en una caja; al pasar el mouse, su significado en una burbuja. */
 :host([data-guide="segmented"]) .code-trigger { display: inline; }
 .segments { display: inline; }

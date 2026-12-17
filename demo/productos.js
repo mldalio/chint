@@ -33,8 +33,8 @@ if (family) page.dataset.family = family;
 // Este script corre antes de src/index.js (ver productos.html): el componente arranca con el nivel ya fijado.
 
 // EXPLORACIÓN (rama explore/card-product-codigo): dirección de «Cómo leer el código» en card/product.
-// ?guia=icon (lo actual) · explicable · link · segmented. El selector flotante recarga la página con la elegida.
-const GUIAS = [['icon', 'Actual (ícono)'], ['explicable', '1 · Código explicable'], ['link', '2 · Link con texto'], ['segmented', '3 · Código segmentado']];
+// ?guia=icon (lo actual) · explicable · icons. (link y segmented quedan en el código, fuera del selector.) El selector flotante recarga la página con la elegida.
+const GUIAS = [['icon', 'Actual (ícono)'], ['explicable', '1 · Código explicable'], ['icons', '2 · Dos íconos']];
 const guia = GUIAS.some(([k]) => k === q.get('guia')) ? q.get('guia') : 'icon';
 page.setAttribute('code-guide-style', guia);
 const bar = document.createElement('nav');
