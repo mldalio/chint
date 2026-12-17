@@ -37,14 +37,19 @@ function circuit(seed, w, h) {
   const free = (x, y) => x > w * 0.4 && x < w - 2 * C && y > h * 0.45 && y < h - 2 * C;
   let out = '';
   let pads = 0;
-  for (let t = 0; t < 9; t++) {
+  // Densidad según el tamaño: las cards chicas llevan menos pistas, un solo pad y menos azul intenso, para que no pesen.
+  // ~290 × 290 → 5 pistas · ~600 × 290 → 7 · ~430 × 600 → 9.
+  const count = Math.max(4, Math.min(9, Math.round(3 + (w * h) / 40000)));
+  const big = count >= 7;
+  const maxPads = big ? 3 : 1;
+  for (let t = 0; t < count; t++) {
     // Entrada: un borde al azar y dirección hacia adentro (0 → derecha, 2 → abajo, 4 → izquierda, 6 → arriba).
     const edge = Math.floor(rnd() * 4);
     let x = edge === 0 ? 0 : edge === 2 ? w : snap(C + rnd() * (w - 2 * C));
     let y = edge === 1 ? 0 : edge === 3 ? h : snap(C + rnd() * (h - 2 * C));
     const inward = [0, 2, 4, 6][edge];
     let dir = inward;
-    const wantsPad = pads < 3 && t % 3 === 1; // hasta 3 pistas por card terminan en un pad
+    const wantsPad = pads < maxPads && t % 3 === 1; // hasta 3 pistas (1 en las chicas) terminan en un pad
     let d = `M${x} ${y}`;
     let pad = null;
     for (let k = 0; k < 14; k++) {
@@ -67,7 +72,7 @@ function circuit(seed, w, h) {
     // Tres tonos: las pistas con pad (van a la zona vacía) y una de cada tres en azul intenso, otra de cada tres en azul
     // suave y el resto en gris. Así el azul llena los espacios libres y el patrón tiene profundidad.
     // El pulso lleva el mismo tono que su pista, así en hover se siguen distinguiendo.
-    const tone = pad || t % 3 === 0 ? 'strong' : t % 3 === 2 ? 'soft' : 'muted';
+    const tone = pad || (t % 3 === 0 && (big || t === 0)) ? 'strong' : t % 3 === 2 ? 'soft' : 'muted';
     out += `<path class="trace trace-${tone}" d="${d}"/>`
       + `<path class="pulse pulse-${tone}" pathLength="100" d="${d}" style="animation-duration:${dur}s;animation-delay:${delay}s"/>`;
     if (pad) { out += `<circle class="node" cx="${pad[0]}" cy="${pad[1]}" r="2.5"/>`; pads++; }
