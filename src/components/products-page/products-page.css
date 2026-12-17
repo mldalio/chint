@@ -142,3 +142,34 @@
   .results[data-view="list"] { padding-inline: var(--chint-layout-gutter); }
   .empty { padding-inline: var(--chint-layout-gutter); }
 }
+
+/* ── EXPLORACIÓN «Cómo leer el código», dirección explicable (rama explore/card-product-codigo, sin nodo en Figma) ── */
+.guide-intro {
+  display: flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  margin: 0;
+  padding: var(--chint-space-padding-sm) var(--chint-space-padding-sm) var(--chint-space-padding-sm) var(--chint-space-padding-md);
+  border-radius: var(--chint-radius-md);
+  background: var(--chint-color-bg-brand-subtle);
+  color: var(--chint-color-text-secondary);
+}
+.guide-intro > .icon { color: var(--chint-color-icon-brand); }
+.guide-intro > span:not(.guide-intro-new) { flex: 1 1 auto; min-inline-size: 0; }
+.guide-intro-new {
+  flex: none;
+  padding: 0 var(--chint-space-padding-sm);
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-bg-brand);
+  color: var(--chint-color-text-on-brand);
+}
+.guide-intro-sample {
+  color: var(--chint-color-text-primary);
+  text-decoration: underline dotted var(--chint-color-border-control);
+  text-decoration-thickness: var(--chint-border-strong);
+  text-underline-offset: var(--chint-space-gap-xs);
+}
+.guide-intro-close { flex: none; }
+@media (max-width: 767px) {
+  .guide-intro { margin-inline: var(--chint-layout-gutter); align-items: flex-start; }
+}

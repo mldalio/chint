@@ -36,7 +36,7 @@ export class ChintCodeGuide extends ChintElement {
   get isOpen() { return this._panel?.matches(':popover-open') ?? false; }
 
   /** Abre el panel para `sku`. `anchor` es el botón que lo abre; `card` la card a la que se acomoda. */
-  show(sku, anchor, card = anchor) {
+  show(sku, anchor, card = anchor, focus) {
     const info = explainCode(sku);
     if (!info) return false;
     this._anchor = anchor;
@@ -59,6 +59,8 @@ export class ChintCodeGuide extends ChintElement {
       el('div', { class: 'head' }, el('h3', { class: 'title role-body-sm-strong', id: 'title' }, 'Cómo leer este código'), close),
       body,
       el('p', { class: 'note role-label' }, info.sum));
+    // EXPLORACIÓN: si se abrió desde una parte del código (card segmentada), esa parte queda marcada.
+    if (focus != null) mark(focus, true);
     if (!this.isOpen) this._panel.showPopover();
     this._place();
     document.addEventListener('pointerdown', this._onDown, true);

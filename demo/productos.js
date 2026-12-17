@@ -31,3 +31,28 @@ getListing({ category, family }).then((l) => {
 if (category) page.dataset.category = category;
 if (family) page.dataset.family = family;
 // Este script corre antes de src/index.js (ver productos.html): el componente arranca con el nivel ya fijado.
+
+// EXPLORACIÓN (rama explore/card-product-codigo): dirección de «Cómo leer el código» en card/product.
+// ?guia=icon (lo actual) · explicable · link · segmented. El selector flotante recarga la página con la elegida.
+const GUIAS = [['icon', 'Actual (ícono)'], ['explicable', '1 · Código explicable'], ['link', '2 · Link con texto'], ['segmented', '3 · Código segmentado']];
+const guia = GUIAS.some(([k]) => k === q.get('guia')) ? q.get('guia') : 'icon';
+page.setAttribute('code-guide-style', guia);
+const bar = document.createElement('nav');
+bar.className = 'demo-explore';
+bar.setAttribute('aria-label', 'Exploración: Cómo leer el código');
+bar.innerHTML = '<b>Cómo leer el código</b>';
+for (const [k, label] of GUIAS) {
+  const a = document.createElement('a');
+  const u = new URL(location.href);
+  u.searchParams.set('guia', k);
+  a.href = u.pathname + u.search;
+  a.textContent = label;
+  if (k === guia) a.setAttribute('aria-current', 'true');
+  bar.append(a);
+}
+const reset = document.createElement('button');
+reset.type = 'button';
+reset.textContent = 'Volver a mostrar «Nuevo»';
+reset.addEventListener('click', () => { localStorage.removeItem('chint:code-guide-seen'); location.reload(); });
+if (guia === 'explicable') bar.append(reset);
+document.addEventListener('DOMContentLoaded', () => document.body.append(bar));

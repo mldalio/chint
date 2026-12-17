@@ -93,6 +93,77 @@
   .copy:hover { color: var(--chint-color-icon-brand); }
 }
 
+/* ── EXPLORACIÓN «Cómo leer el código» (rama explore/card-product-codigo, sin nodo en Figma) ── */
+.code { display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-xs); }
+.code-text[hidden], .code-trigger[hidden], .code-link[hidden] { display: none; }
+.code-trigger, .code-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  border-radius: var(--chint-radius-xs);
+}
+.code-trigger:focus-visible, .code-link:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* explicable: el código con subrayado punteado (convención de «esto tiene explicación»), como abreviatura. */
+:host([data-guide="explicable"]) .code-trigger {
+  display: inline;
+  text-decoration: underline dotted var(--chint-color-border-control);
+  text-decoration-thickness: var(--chint-border-strong);
+  text-underline-offset: var(--chint-space-gap-xs);
+}
+@media (hover: hover) and (pointer: fine) {
+  :host([data-guide="explicable"]) .code-trigger:hover {
+    color: var(--chint-color-text-brand);
+    text-decoration-color: var(--chint-color-border-brand);
+  }
+}
+
+/* link: texto explícito debajo del código. */
+.code-link { display: inline-flex; align-items: center; color: var(--chint-color-text-link); }
+@media (hover: hover) and (pointer: fine) {
+  .code-link:hover { color: var(--chint-color-text-link-hover); text-decoration: underline; }
+}
+
+/* segmented: cada parte del código en una caja; al pasar el mouse, su significado en una burbuja. */
+:host([data-guide="segmented"]) .code-trigger { display: inline; }
+.segments { display: inline; }
+.seg {
+  position: relative;
+  display: inline-block;
+  padding-inline: var(--chint-space-padding-2xs);
+  border-block-end: var(--chint-border-strong) solid var(--chint-color-border-default);
+  border-radius: var(--chint-radius-2xs);
+  background: var(--chint-color-bg-subtle);
+}
+.seg::after {
+  content: attr(data-label);
+  position: absolute;
+  inset-block-start: calc(100% + var(--chint-space-gap-xs));
+  inset-inline-start: 0;
+  z-index: 1;
+  padding: var(--chint-space-padding-2xs) var(--chint-space-padding-sm);
+  border-radius: var(--chint-radius-xs);
+  background: var(--chint-color-bg-inverse);
+  color: var(--chint-color-text-inverse);
+  font-size: var(--chint-type-label-size);
+  line-height: var(--chint-type-label-leading);
+  font-weight: var(--chint-type-label-weight-strong);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .seg:hover { background: var(--chint-color-bg-brand-subtle); color: var(--chint-color-text-brand); border-block-end-color: var(--chint-color-border-brand); }
+  .seg:hover::after { opacity: 1; }
+}
+
 .actions { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); margin-block-start: auto; }
 .actions chint-button { flex: 1 1 0; min-inline-size: 0; }
 .actions chint-button[hidden] { display: none; }

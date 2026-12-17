@@ -8,6 +8,10 @@ import '../button/button.js';
 import css from './card-product.css?inline';
 
 const LAYOUTS = ['desktop', 'mobile-1-column', 'mobile-2-columns'];
+// EXPLORACIÓN (rama explore/card-product-codigo, sin nodo en Figma): cómo se presenta «Cómo leer el código».
+//   icon: ícono ⓘ junto a copiar (lo actual) · explicable: el código subrayado punteado abre la guía
+//   link: link con texto debajo del código · segmented: el código partido en sus partes (data-segments)
+const GUIDE_STYLES = ['icon', 'explicable', 'link', 'segmented'];
 
 const el = (tag, attrs = {}, ...children) => {
   const n = document.createElement(tag);
@@ -23,7 +27,7 @@ const slot = (name, fallback) => {
 
 export class ChintCardProduct extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['href', 'layout', 'show-downloads', 'show-copy-code', 'show-code-info'];
+  static observedAttributes = ['href', 'layout', 'show-downloads', 'show-copy-code', 'show-code-info', 'guide-style', 'data-segments'];
 
   render() {
     const media = el('div', { class: 'media', part: 'media' });
@@ -50,12 +54,24 @@ export class ChintCardProduct extends ChintElement {
     this._codeInfo = el('button', { type: 'button', class: 'copy code-info', 'aria-label': 'Cómo leer el código', 'aria-haspopup': 'dialog' });
     this._codeInfo.append(icon('info'));
     this._codeInfo.firstChild.classList.add('icon-sm');
-    this._codeInfo.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.dispatchEvent(new CustomEvent('chint:code-info', { bubbles: true, composed: true, detail: { button: this._codeInfo } }));
+    this._codeInfo.addEventListener('click', (e) => this._openGuide(e, this._codeInfo));
+    // EXPLORACIÓN: el texto del código puede ir suelto (span) o como disparador de la guía (button).
+    this._codeText = el('span', { class: 'code-text' });
+    // span con rol de botón (no <button>): así fluye como texto y «Copiar» queda pegado a la última palabra.
+    this._codeTrigger = el('span', { role: 'button', tabindex: '0', class: 'code-trigger', 'aria-haspopup': 'dialog' });
+    this._codeTrigger.addEventListener('click', (e) => {
+      const seg = e.target.closest('[data-i]');
+      this._openGuide(e, this._codeTrigger, seg ? Number(seg.dataset.i) : undefined);
     });
-    name.append(this._copy, this._codeInfo);
-    const code = el('div', { class: 'code' }, name);
+    this._codeTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this._openGuide(e, this._codeTrigger); }
+    });
+    this._segments = el('span', { class: 'segments', 'aria-hidden': 'true' });
+    this._codeText.append(this._nameSlot);
+    name.append(this._codeText, this._codeTrigger, this._copy, this._codeInfo);
+    this._codeLink = el('button', { type: 'button', class: 'code-link role-label-lg', 'aria-haspopup': 'dialog' }, '¿Qué significa este código?');
+    this._codeLink.addEventListener('click', (e) => this._openGuide(e, this._codeLink));
+    const code = el('div', { class: 'code' }, name, this._codeLink);
 
     this._descSlot = slot('description');
     const desc = (this._desc = el('div', { class: 'description' }, this._descSlot));
@@ -75,7 +91,7 @@ export class ChintCardProduct extends ChintElement {
     this._status = el('span', { class: 'visually-hidden', role: 'status' });
 
     this.shadowRoot.append(content, actions, this._status);
-    for (const s of [this._imageSlot, this._pillsSlot, this._descSlot]) s.addEventListener('slotchange', () => this.update());
+    for (const s of [this._imageSlot, this._pillsSlot, this._descSlot, this._nameSlot]) s.addEventListener('slotchange', () => this.update());
   }
 
   update() {
@@ -93,12 +109,58 @@ export class ChintCardProduct extends ChintElement {
     else this._view.removeAttribute('href');
     this._downloads.hidden = !this.hasAttribute('show-downloads');
     this._copy.hidden = !this.hasAttribute('show-copy-code');
-    this._codeInfo.hidden = !this.hasAttribute('show-code-info');
+    this._updateGuide();
 
     const has = (s) => s.assignedNodes({ flatten: true }).some((n) => n.nodeType === 1 || n.textContent.trim());
     this._placeholder.style.display = has(this._imageSlot) ? 'none' : '';
     this._pills.hidden = !has(this._pillsSlot);
     this._desc.hidden = !has(this._descSlot);
+  }
+
+  // EXPLORACIÓN: arma la presentación de «Cómo leer el código» según guide-style.
+  _updateGuide() {
+    const guide = this.hasAttribute('show-code-info');
+    const style = guide ? this.enumAttr('guide-style', GUIDE_STYLES, 'icon') : 'icon';
+    this.dataset.guide = guide ? style : '';
+    this._codeInfo.hidden = !guide || style !== 'icon';
+    this._codeLink.hidden = !guide || style !== 'link';
+    const trigger = guide && (style === 'explicable' || style === 'segmented');
+    this._codeTrigger.hidden = !trigger;
+    this._codeText.hidden = trigger;
+    let segs = [];
+    try { segs = JSON.parse(this.dataset.segments || '[]'); } catch { /* sin segmentos */ }
+    const text = this._nameSlot.assignedNodes({ flatten: true }).map((n) => n.textContent).join('').trim();
+    // Mover el slot dispara slotchange: solo se rearma si cambió algo (evita un bucle).
+    const key = `${trigger}|${style}|${text}|${this.dataset.segments || ''}`;
+    if (key === this._guideKey) return;
+    this._guideKey = key;
+    if (trigger) {
+      this._codeTrigger.setAttribute('aria-label', `Cómo leer el código ${text}`);
+      if (style === 'segmented' && segs.length) {
+        // Cada parte del código en su caja; lo que hay entre partes (espacios, guiones) queda como texto.
+        let rest = text;
+        const kids = [];
+        segs.forEach(([part, label], i) => {
+          const at = rest.indexOf(part);
+          if (at < 0) return;
+          if (at > 0) kids.push(rest.slice(0, at));
+          kids.push(el('span', { class: 'seg', 'data-i': i, 'data-label': label }, part));
+          rest = rest.slice(at + part.length);
+        });
+        if (rest) kids.push(rest);
+        this._segments.replaceChildren(...kids);
+        this._codeTrigger.replaceChildren(this._segments, el('span', { class: 'visually-hidden' }, this._nameSlot));
+      } else {
+        this._codeTrigger.replaceChildren(this._nameSlot);
+      }
+    } else if (this._nameSlot.parentNode !== this._codeText) {
+      this._codeText.append(this._nameSlot);
+    }
+  }
+
+  _openGuide(e, button, segment) {
+    e.stopPropagation();
+    this.dispatchEvent(new CustomEvent('chint:code-info', { bubbles: true, composed: true, detail: { button, segment } }));
   }
 
   async _copyCode() {
