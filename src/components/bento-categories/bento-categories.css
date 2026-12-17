@@ -19,16 +19,19 @@
 .circuit path { vector-effect: non-scaling-stroke; }
 /* Pad: punto chico al final de una pista intensa (bg/brand al 50 %), sin protagonismo. */
 .circuit .node { fill: color-mix(in srgb, var(--chint-color-bg-brand) 50%, transparent); transition: fill .3s var(--ease); }
-/* Pistas: no se dibujan (2026-12-17: la red completa armaba formas raras); solo se ven los guiones de los pulsos. */
-.circuit .trace { fill: none; stroke: none; stroke-width: var(--chint-border-default); }
-/* Pulsos: lo único que se ve del circuito. Un tren de guiones (dash y desfase en el SVG, en px de la grilla) sobre cada
-   pista, como si pasara corriente. En reposo están quietos (cada uno en un punto distinto de su recorrido); con hover
+/* Pistas: la línea principal, suave, para que la red no arme formas pesadas. Tres tonos: buses en azul (bg/brand al 18 %),
+   suaves (al 10 %) y grises (border/default). */
+.circuit .trace { fill: none; stroke: color-mix(in srgb, var(--chint-color-bg-brand) 10%, transparent); stroke-width: var(--chint-border-default); transition: stroke .3s var(--ease); }
+.circuit .trace-strong { stroke: color-mix(in srgb, var(--chint-color-bg-brand) 18%, transparent); }
+.circuit .trace-muted { stroke: var(--chint-color-border-default); }
+/* Pulsos: un tren de guiones más marcados (dash y desfase en el SVG, en px de la grilla) sobre la línea principal, como
+   si pasara corriente. En reposo están quietos (cada uno en un punto distinto de su recorrido); con hover
    corren a velocidad pareja y se ponen blancos sobre la card azul. Azul de marca en los buses, más tenue en las suaves,
    nada en las grises. */
 .circuit .pulse { fill: none; stroke: var(--chint-color-bg-brand); stroke-width: var(--chint-border-strong); stroke-linecap: round;
   opacity: 0; animation: chint-bento-pulse linear infinite paused; transition: opacity .4s var(--ease), stroke .3s var(--ease); }
-.circuit .pulse-strong { opacity: .5; }
-.circuit .pulse-soft { opacity: .2; }
+.circuit .pulse-strong { opacity: .7; }
+.circuit .pulse-soft { opacity: .35; }
 @keyframes chint-bento-pulse { to { stroke-dashoffset: 0; } }
 
 /* Producto entero dentro de la card, abajo a la derecha (nunca cortado; los collages vienen recortados al contenido, así que el aire lo da --r y --b).
@@ -90,6 +93,9 @@
   .card:hover { background: var(--chint-color-bg-brand); }
   .card:hover .title { color: var(--chint-color-text-on-brand); }
   .card:hover .meta { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
+  .card:hover .trace { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 12%, transparent); }
+  .card:hover .trace-strong { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 25%, transparent); }
+  .card:hover .trace-muted { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 8%, transparent); }
   .card:hover .pulse { stroke: var(--chint-color-text-on-brand); animation-play-state: running; }
   .card:hover .pulse-strong { opacity: 1; }
   .card:hover .pulse-soft { opacity: .45; }
@@ -99,7 +105,7 @@
 @media (prefers-reduced-motion: reduce) {
   /* Sin movimiento: los guiones quedan quietos también con hover. */
   .card:hover .pulse { animation-play-state: paused; }
-  .card, .title, .meta, .circuit .trace, .circuit .node { transition: none; }
+  .card, .title, .meta, .circuit .trace, .circuit .pulse, .circuit .node { transition: none; }
 }
 
 .status { margin: 0; color: var(--chint-color-text-secondary); }
