@@ -7,6 +7,7 @@
 // Datos de src/data/familias.js (imagen: `collage`, o `image` si no hay collage).
 import { ChintElement } from '../../base/chint-element.js';
 import { getMenuFamilies } from '../../data/familias.js';
+import { icon, iconStyles } from '../../base/icons.js';
 import css from './bento-categories.css?inline';
 
 // Orden de las categorías. `featured` (slugs separados por espacio) lo reemplaza.
@@ -90,7 +91,7 @@ const svgEl = () => {
 
 
 export class ChintBentoCategories extends ChintElement {
-  static styles = css;
+  static styles = `${iconStyles}\n${css}`;
   static observedAttributes = ['featured'];
 
   render() {
@@ -172,8 +173,13 @@ export class ChintBentoCategories extends ChintElement {
     const count = el('p', 'meta role-body');
     count.textContent = T.products(m.count);
     body.append(title, count);
-    // Sin flecha por ahora (2026-12-17): toda la card es el link y con hover se pone azul. TODO (equipo): ¿indicador en touch?
-    card.append(body);
+    // Flecha solo en Mobile (2026-12-17): ahí no hay hover que ponga la card azul, así que indica que se puede tocar.
+    // En Desktop no se muestra: toda la card es el link y el hover la pone azul.
+    const go = el('span', 'go', { 'aria-hidden': 'true' });
+    const arrow = icon('arrow-up-right');
+    arrow.classList.add('icon-md');
+    go.append(arrow);
+    card.append(body, go);
     return card;
   }
 }

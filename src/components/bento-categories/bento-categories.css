@@ -36,6 +36,13 @@
 
 .body { position: relative; z-index: 2; display: flex; flex-direction: column; gap: var(--chint-space-gap-xs);
   padding: var(--pad); max-inline-size: max(52%, calc(var(--u) * 2.8)); pointer-events: none; }
+/* Flecha (solo Mobile): cuadrado blanco (bg/page, size/thumbnail-sm, radius/md, como button/icon) con arrow-up-right
+   icon/md en icon/brand, abajo a la izquierda. */
+.go { position: absolute; z-index: 2; inset-inline-start: var(--pad); inset-block-end: var(--pad);
+  display: none; place-items: center; inline-size: var(--chint-size-thumbnail-sm); block-size: var(--chint-size-thumbnail-sm);
+  border-radius: var(--chint-radius-md); background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand); }
+.go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
+@media (max-width: 767px) { .go { display: grid; } }
 .title, .meta { margin: 0; }
 .title { color: var(--chint-color-text-primary); transition: color .3s var(--ease); }
 .meta { color: var(--chint-color-text-tertiary); transition: color .3s var(--ease); }
