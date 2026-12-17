@@ -6,10 +6,6 @@
 // formulario del newsletter.
 import { ChintElement } from '../../base/chint-element.js';
 import { pageCss } from '../../base/page.js';
-import { iconStyles } from '../../base/icons.js';
-import { getMenuFamilies } from '../../data/familias.js';
-import { familyCard } from '../downloads-page/family-card.js';
-import familyCss from '../downloads-page/family-card.css?inline';
 import { getProductCards } from '../../data/productos.js';
 import { config } from '../../config.js';
 import '../carousel-arrow/carousel-arrow.js';
@@ -32,7 +28,6 @@ const T = {
   sent: '¡Listo! Ya estás suscripto.',
   failed: 'No pudimos completar la suscripción. Probá de nuevo más tarde.',
   page: (i) => `Imagen ${i}`,
-  products: (n) => `${n} ${n === 1 ? 'producto' : 'productos'}`,
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -50,7 +45,7 @@ const slot = (name) => el('slot', { name });
 const img = (attrs) => el('img', attrs);
 
 export class ChintHomePage extends ChintElement {
-  static styles = `${pageCss}\n${iconStyles}\n${css}\n${familyCss}`;
+  static styles = `${pageCss}\n${css}`;
   static observedAttributes = ['featured', 'featured-href', 'href-template'];
 
   render() {
@@ -94,12 +89,6 @@ export class ChintHomePage extends ChintElement {
     // y collage de productos.
     const categories = el('section', { class: 'categories' }, inner('stack', slot('categories-heading'), el('chint-bento-categories')));
 
-    // ── Líneas en formato Descargas (EXPLORACIÓN 2026-12-17, para comparar con el bento): carrusel a sangre de la card de
-    // familia con foto de 05 Descargas (family-card.js). Solo aparece si la página manda el slot `lines-heading` (hoy, solo
-    // la demo). TODO (equipo): elegir bento o carrusel y quitar el otro.
-    this._lines = el('chint-section-related-products', { class: 'family-carousel', bleed: true });
-    const lines = optional(el('section', { class: 'lines' }, inner('', slot('lines-heading')), this._lines), 'lines-heading');
-
     // ── Sobre CHINT: banner con imagen, velo y texto (eyebrow, h2, bajada, botón).
     const about = optional(el('section', { class: 'about' }, inner('',
       el('div', { class: 'banner' },
@@ -137,11 +126,10 @@ export class ChintHomePage extends ChintElement {
         el('div', { class: 'newsletter-text' }, slot('newsletter-title'), slot('newsletter-text')),
         el('div', { class: 'newsletter-control' }, this._form, this._message))), 'newsletter-title');
 
-    this.shadowRoot.append(hero, categories, lines, about, this._featuredBand, articles, downloads, faq, newsletter);
+    this.shadowRoot.append(hero, categories, about, this._featuredBand, articles, downloads, faq, newsletter);
   }
 
   update(name) {
-    if (!name) this._loadLines();
     if (!name || name === 'featured' || name === 'href-template') this._loadFeatured();
     if (!name || name === 'featured-href') {
       const href = this.getAttribute('featured-href');
@@ -188,15 +176,6 @@ export class ChintHomePage extends ChintElement {
   }
 
   // ── Destacados ──────────────────────────────────
-  async _loadLines() {
-    try {
-      const families = await getMenuFamilies();
-      this._lines.replaceChildren(...families.map((f) => familyCard(f, T.products)));
-    } catch (err) {
-      console.error('[chint] home-page (líneas):', err);
-    }
-  }
-
   async _loadFeatured() {
     const slugs = (this.getAttribute('featured') || '').split(/\s+/).filter(Boolean);
     const token = (this._featuredToken = {});

@@ -1,4 +1,4 @@
-/* Card de familia con foto (family-card.js) y su carrusel. Compartido por 05 Descargas y 01 Home. Solo tokens semánticos. */
+/* Card de familia con foto (family-card.js) y su carrusel. Lo usa 05 Descargas. Solo tokens semánticos. */
 /* Carrusel de familias: section/related-products en modo bleed (a todo el ancho; la siguiente card asoma), sin su banda
    gris ni su encabezado (el título es el de la página). */
 .family-carousel { background: transparent; padding-block: 0; }
@@ -27,10 +27,12 @@
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
 }
-/* Nombre (role/body-xl-strong) y debajo la cantidad (role/body, text/tertiary), centrados (2026-12-17), con la foto centrada debajo. */
-.fam-text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--chint-space-gap-xs);
-  max-inline-size: 90%; margin-inline: auto; text-align: center; overflow-wrap: anywhere; transition: color 200ms ease-out; }
-.fam-count { color: var(--chint-color-text-tertiary); transition: color 200ms ease-out; }
+/* «Nombre · 247 descargas» alineado a la izquierda: nombre role/body-xl-strong; número en el mismo tamaño, Book y
+   text/tertiary; la palabra en role/body-sm, también text/tertiary. */
+.fam-text { position: relative; z-index: 1; display: block; max-inline-size: 90%; overflow-wrap: anywhere; transition: color 200ms ease-out; }
+.fam-count { font-weight: var(--chint-font-weight-regular); color: var(--chint-color-text-tertiary); transition: color 200ms ease-out; }
+.fam-qty { white-space: nowrap; }
+.fam-unit { color: var(--chint-color-text-tertiary); transition: color 200ms ease-out; }
 /* Foto: ancha, pegada abajo y cortada por el borde de la card (de la mitad del producto hacia abajo). */
 .fam-art { position: absolute; inset: 0; z-index: 0; }
 .fam-art img {
@@ -54,8 +56,9 @@
 @media (hover: hover) and (pointer: fine) {
   .fam-card:hover { background: var(--chint-color-bg-brand); }
   .fam-card:hover .fam-text { color: var(--chint-color-text-on-brand); }
-  .fam-card:hover .fam-count { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
+  .fam-card:hover .fam-count,
+  .fam-card:hover .fam-unit { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fam-card, .fam-text, .fam-count { transition: none; }
+  .fam-card, .fam-text, .fam-count, .fam-unit { transition: none; }
 }
