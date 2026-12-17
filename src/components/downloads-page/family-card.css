@@ -27,12 +27,11 @@
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
 }
-/* «Nombre · 247 descargas» alineado a la izquierda: nombre role/body-xl-strong; número en el mismo tamaño, Book y
-   text/tertiary; la palabra en role/body-sm, también text/tertiary. */
-.fam-text { position: relative; z-index: 1; display: block; max-inline-size: 90%; overflow-wrap: anywhere; transition: color 200ms ease-out; }
-.fam-count { font-weight: var(--chint-font-weight-regular); color: var(--chint-color-text-tertiary); transition: color 200ms ease-out; }
-.fam-qty { white-space: nowrap; }
-.fam-unit { color: var(--chint-color-text-tertiary); transition: color 200ms ease-out; }
+/* Arriba, en una fila: nombre a la izquierda (role/body-xl-strong) y número a la derecha, en el mismo tamaño, Book y
+   text/tertiary. Si el nombre ocupa dos líneas, el número queda alineado con la primera. */
+.fam-text { position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: var(--chint-space-gap-md);
+  overflow-wrap: anywhere; transition: color 200ms ease-out; }
+.fam-count { flex: none; font-weight: var(--chint-font-weight-regular); color: var(--chint-color-text-tertiary); transition: color 200ms ease-out; }
 /* Foto: ancha, pegada abajo y cortada por el borde de la card (de la mitad del producto hacia abajo). */
 .fam-art { position: absolute; inset: 0; z-index: 0; }
 .fam-art img {
@@ -56,9 +55,8 @@
 @media (hover: hover) and (pointer: fine) {
   .fam-card:hover { background: var(--chint-color-bg-brand); }
   .fam-card:hover .fam-text { color: var(--chint-color-text-on-brand); }
-  .fam-card:hover .fam-count,
-  .fam-card:hover .fam-unit { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
+  .fam-card:hover .fam-count { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fam-card, .fam-text, .fam-count, .fam-unit { transition: none; }
+  .fam-card, .fam-text, .fam-count { transition: none; }
 }

@@ -58,7 +58,6 @@ const T = {
   // Cantidad de descargas de la familia. Hoy cada producto tiene un solo archivo (la ficha técnica generada), así que es
   // la cantidad de productos. TODO (datos): contar archivos cuando haya más tipos (catálogos, manuales, certificados, CAD).
   familyDetail: (n) => `${fmt.format(n)} ${n === 1 ? 'descarga' : 'descargas'}`,
-  familyUnit: (n) => (n === 1 ? 'descarga' : 'descargas'),
   sort: 'Ordenar por',
   results: 'Productos con documentos',
   loadMore: 'Cargar más productos',
@@ -326,7 +325,7 @@ export class ChintDownloadsPage extends ChintElement {
       const families = await getDownloadFamilies();
       // Card de familia con foto (family-card.js). La familia no tiene imagen en la base: se usa
       // la foto de un producto representativo (demo/assets/familias/). TODO (equipo/datos): imagen de familia en la base.
-      this._familyGrid.replaceChildren(...families.map((f) => familyCard(f, T.familyDetail, T.familyUnit)));
+      this._familyGrid.replaceChildren(...families.map((f) => familyCard(f, T.familyDetail)));
     } catch (err) {
       console.error('[chint] downloads-page:', err);
     }
