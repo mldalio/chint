@@ -9,8 +9,10 @@
   --pad: var(--chint-space-padding-xl-2xl); --clear-x: 30%; --clear-y: calc(var(--pad) + var(--u) * .9);
   --s: min(62cqb, 64cqi); --r: var(--pad); --b: var(--pad); --pos: 100% 100%; --gx: 100%; --gy: 0%;
   background: var(--chint-color-bg-subtle); }
-/* Toque azul: el degradé compensa el vacío. Sale de la zona sin texto ni producto (--gx, --gy por card): por defecto arriba a la derecha. Solo bg/brand-subtle al 70 %, más abierto y sin el centro en bg/highlight. */
-.card { background:
+/* Variante «degradé» (la de hoy, sin atributo): el degradé compensa el vacío. Sale de la zona sin texto ni producto (--gx, --gy por card): por defecto arriba a la derecha. Solo bg/brand-subtle al 70 %, más abierto y sin el centro en bg/highlight.
+   Las demás variantes (exploración 2026-12-17) quedan en gris plano: el azul sale del circuito, del hover o de la flecha. */
+:host(:not([variant])) .card,
+:host([variant="degrade"]) .card { background:
   radial-gradient(120% 110% at var(--gx) var(--gy), color-mix(in srgb, var(--chint-color-bg-brand-subtle) 70%, transparent), transparent 70%),
   var(--chint-color-bg-subtle); }
 
@@ -22,6 +24,8 @@
   mask-image: linear-gradient(to right, transparent var(--clear-x), black calc(var(--clear-x) + 8%)), linear-gradient(to bottom, transparent var(--clear-y), black calc(var(--clear-y) + var(--u) * .5));
   mask-composite: add; }
 .circuit path { vector-effect: non-scaling-stroke; }
+/* Pads del circuito (variantes «nodos» y «producto»): puntos azules de marca. */
+.circuit .node { fill: var(--chint-color-bg-brand); transition: fill .3s var(--ease); }
 .circuit .trace { fill: none; stroke: var(--chint-color-border-brand-soft); stroke-width: var(--chint-border-default); }
 .circuit .pulse { fill: none; stroke: var(--chint-color-bg-indigo); stroke-width: var(--chint-border-strong); stroke-linecap: round;
   stroke-dasharray: 8 92; stroke-dashoffset: 100; opacity: 0; animation: chint-bento-pulse linear infinite paused; transition: opacity .4s var(--ease); }
@@ -95,8 +99,35 @@
 .card:focus-within .pulse { opacity: .6; animation-play-state: running; }
 .card:focus-within .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
 
+/* ───────── Exploración del toque azul (2026-12-17). TODO (equipo): elegir una y borrar las demás. ───────── */
+/* «nodos»: gris plano, pads azules en el circuito; con hover la card se pone bg/brand como las cards de familia de Descargas,
+   el circuito y el texto pasan a blanco y la flecha queda blanca con el ícono azul. */
+:host([variant="nodos"]) .card { transition: background-color .3s var(--ease); }
+:host([variant="nodos"]) .title,
+:host([variant="nodos"]) .meta { transition: color .3s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  :host([variant="nodos"]) .card:hover { background: var(--chint-color-bg-brand); }
+  :host([variant="nodos"]) .card:hover .title { color: var(--chint-color-text-on-brand); }
+  :host([variant="nodos"]) .card:hover .meta { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
+  :host([variant="nodos"]) .card:hover .trace { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 25%, transparent); }
+  :host([variant="nodos"]) .card:hover .pulse { stroke: var(--chint-color-text-on-brand); }
+  :host([variant="nodos"]) .card:hover .node { fill: var(--chint-color-text-on-brand); }
+  :host([variant="nodos"]) .card:hover .go { background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand); }
+}
+/* «producto»: las pistas nacen debajo del producto (pad azul pegado a él) y se van hacia afuera; con hover corren los pulsos. */
+:host([variant="producto"]) .circuit { opacity: 1; }
+/* En «nodos» y «producto» la pista se marca un poco más (bg/brand al 18 %) para que los pads no queden sueltos. */
+:host([variant="nodos"]) .trace,
+:host([variant="producto"]) .trace { stroke: color-mix(in srgb, var(--chint-color-bg-brand) 18%, transparent); }
+/* «flecha»: gris plano y circuito como hoy; el único azul en reposo es la flecha (bg/brand, ícono blanco). */
+:host([variant="flecha"]) .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
+@media (hover: hover) and (pointer: fine) {
+  :host([variant="flecha"]) .card:hover .go { background: var(--chint-color-bg-brand-hover); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pulse { animation: none !important; opacity: 0 !important; }
+  :host([variant="nodos"]) .card, :host([variant="nodos"]) .title, :host([variant="nodos"]) .meta { transition: none; }
 }
 
 .status { margin: 0; color: var(--chint-color-text-secondary); }

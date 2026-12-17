@@ -51,7 +51,7 @@ const img = (attrs) => el('img', attrs);
 
 export class ChintHomePage extends ChintElement {
   static styles = `${pageCss}\n${iconStyles}\n${css}\n${familyCss}`;
-  static observedAttributes = ['featured', 'featured-href', 'href-template'];
+  static observedAttributes = ['featured', 'featured-href', 'href-template', 'bento-variant'];
 
   render() {
     // Secciones que dependen de su contenido: si la página no manda nada por el slot, la sección no se muestra.
@@ -92,7 +92,8 @@ export class ChintHomePage extends ChintElement {
 
     // ── Categorías: bento de categorías (datos propios, src/data/familias.js). Sobre blanco: cards grises con toque azul
     // y collage de productos.
-    const categories = el('section', { class: 'categories' }, inner('stack', slot('categories-heading'), el('chint-bento-categories')));
+    this._bento = el('chint-bento-categories');
+    const categories = el('section', { class: 'categories' }, inner('stack', slot('categories-heading'), this._bento));
 
     // ── Líneas en formato Descargas (EXPLORACIÓN 2026-12-17, para comparar con el bento): carrusel a sangre de la card de
     // familia con foto de 05 Descargas (family-card.js). Solo aparece si la página manda el slot `lines-heading` (hoy, solo
@@ -142,6 +143,11 @@ export class ChintHomePage extends ChintElement {
 
   update(name) {
     if (!name) this._loadLines();
+    // EXPLORACIÓN 2026-12-17: variante del toque azul del bento (bento-categories `variant`).
+    if (!name || name === 'bento-variant') {
+      const v = this.getAttribute('bento-variant');
+      if (v) this._bento.setAttribute('variant', v); else this._bento.removeAttribute('variant');
+    }
     if (!name || name === 'featured' || name === 'href-template') this._loadFeatured();
     if (!name || name === 'featured-href') {
       const href = this.getAttribute('featured-href');

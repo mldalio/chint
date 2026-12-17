@@ -14,3 +14,4 @@
 | Atributo | Valores |
 | --- | --- |
 | `featured` | slugs de categorías en orden (separados por espacio o coma), opcional |
+| `variant` | `degrade` (por defecto) · `nodos` · `producto` · `flecha` | EXPLORACIÓN 2026-12-17 del toque azul. `degrade`: la de hoy. `nodos`: gris plano, pads azules en el circuito y hover `bg/brand` como Descargas. `producto`: pistas que nacen del producto con un pad azul. `flecha`: gris plano y flecha `bg/brand`. En la demo de Home se cambia con las pestañas de abajo o `?bento=`. `TODO` (equipo): elegir una y borrar las demás |
