@@ -19,7 +19,9 @@
 .circuit path { vector-effect: non-scaling-stroke; }
 /* Pad: punto chico y suave (bg/brand al 45 %), sin protagonismo. */
 .circuit .node { fill: color-mix(in srgb, var(--chint-color-bg-brand) 45%, transparent); transition: fill .3s var(--ease); }
-.circuit .trace { fill: none; stroke: color-mix(in srgb, var(--chint-color-bg-brand) 18%, transparent); stroke-width: var(--chint-border-default); transition: stroke .3s var(--ease); }
+/* Pistas en dos tonos, muy suaves: azul (bg/brand al 12 %) y gris (border/default). */
+.circuit .trace { fill: none; stroke: color-mix(in srgb, var(--chint-color-bg-brand) 12%, transparent); stroke-width: var(--chint-border-default); transition: stroke .3s var(--ease); }
+.circuit .trace-muted { stroke: var(--chint-color-border-default); }
 .circuit .pulse { fill: none; stroke: var(--chint-color-bg-indigo); stroke-width: var(--chint-border-strong); stroke-linecap: round;
   stroke-dasharray: 8 92; stroke-dashoffset: 100; opacity: 0; animation: chint-bento-pulse linear infinite paused; transition: opacity .4s var(--ease); }
 @keyframes chint-bento-pulse { to { stroke-dashoffset: 0; } }
@@ -97,6 +99,7 @@
   .card:hover .meta { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
   .card:hover .circuit { opacity: .9; }
   .card:hover .trace { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 25%, transparent); }
+  .card:hover .trace-muted { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 12%, transparent); }
   .card:hover .pulse { stroke: var(--chint-color-text-on-brand); opacity: .6; animation-play-state: running; }
   .card:hover .node { fill: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
 }

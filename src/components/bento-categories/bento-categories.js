@@ -65,7 +65,9 @@ function circuit(seed, w, h) {
       d += `L${x} ${y}`;
     }
     const dur = (2.2 + rnd() * 2.4).toFixed(1), delay = (-rnd() * 4).toFixed(1);
-    out += `<path class="trace" d="${d}"/>`
+    // Dos tonos: las pistas con pad y una de cada tres van en azul; el resto en gris, para que el patrón tenga profundidad.
+    const tone = pad || t % 3 === 0 ? 'trace' : 'trace trace-muted';
+    out += `<path class="${tone}" d="${d}"/>`
       + `<path class="pulse" pathLength="100" d="${d}" style="animation-duration:${dur}s;animation-delay:${delay}s"/>`;
     if (pad) { out += `<circle class="node" cx="${pad[0]}" cy="${pad[1]}" r="2.5"/>`; pads++; }
   }

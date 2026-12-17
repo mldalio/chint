@@ -4,7 +4,7 @@
 
 - **Figma:** sin nodo (exploración del 2026-12-16 en `demo/explorar/home-cards.html`, `TODO` diseño: dibujar el set).
 - Card en `bg/subtle` plano (mismo gris que las cards de familia de Descargas), sin borde. Toque azul «nodos» (elegido el 2026-12-17, en lugar del degradé).
-- Circuito fino (`bg/brand` al 18 %) que esquiva el título. Cada pista entra por un borde y sale por otro; 2 por card terminan en un pad: punto chico en `bg/brand` al 45 %, solo en la zona libre.
+- Circuito fino en dos tonos, muy suave: pistas azules (`bg/brand` al 12 %, las que tienen pad y una de cada tres) y grises (`border/default`). Esquiva el título. Cada pista entra por un borde y sale por otro; 2 por card terminan en un pad: punto chico en `bg/brand` al 45 %, solo en la zona libre.
 - Hover: la card pasa a `bg/brand` (como Descargas); título `text/on-brand`, cantidad y circuito en blanco transparente, pulsos blancos (con `prefers-reduced-motion`, no). Con foco de teclado corren los pulsos en `bg/indigo`.
 - Imagen: collage fijo de 3 productos de la base por categoría: es la imagen definitiva (`collage` de `src/data/familias.js`, hoy en `demo/fixtures/collages-categorias.json`; se arma con `demo/explorar/collage-tool`). Sin collage usa `image`. El producto va entero, nunca cortado, y no se mueve.
 - Título `role/heading-3` en todos los anchos (24 en Desktop y Wide, 20 en Mobile; antes 20 hasta Desktop), cantidad `role/body` en `text/tertiary` (como Descargas). Título como `<p>` (los encabezados los escribe la página).
