@@ -611,14 +611,22 @@ ${linkRows ? `<h2>Links Útiles</h2><table>${linkRows}</table>` : ''}
 }
 
 /** Abre el PDF en otra pestaña. La ventana se abre en el clic, antes de armar el archivo, para que el navegador no la bloquee. */
+// `sheet` puede ser una promesa (Descargas, modo documento: los datos se piden en el mismo clic).
 export function openFichaTecnica(sheet) {
-  if (!sheet?.sku) return;
+  if (!sheet) return;
   const win = window.open('', '_blank');
   if (!win) return;
   const doc = win.document;
-  doc.title = `Ficha Técnica — ${sheet.sku}`;
+  doc.title = 'Ficha Técnica';
   doc.body.textContent = 'Generando la ficha…';
-  loadImage(sheet.image).then((image) => {
+  let data;
+  Promise.resolve(sheet).then((s) => {
+    if (!s?.sku) throw new Error('Sin datos de la ficha');
+    data = s;
+    doc.title = `Ficha Técnica — ${s.sku}`;
+    return loadImage(s.image);
+  }).then((image) => {
+    sheet = data;
     const bytes = buildFichaPdf(sheet, image);
     const url = URL.createObjectURL(new File([bytes], fileName(sheet.sku), { type: 'application/pdf' }));
     win.location.replace(url);
