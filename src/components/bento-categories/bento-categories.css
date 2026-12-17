@@ -17,11 +17,13 @@
   mask-image: linear-gradient(to right, transparent var(--clear-x), black calc(var(--clear-x) + 8%)), linear-gradient(to bottom, transparent var(--clear-y), black calc(var(--clear-y) + var(--u) * .5));
   mask-composite: add; }
 .circuit path { vector-effect: non-scaling-stroke; }
-/* Pad: punto chico y suave (bg/brand al 45 %), sin protagonismo. */
-.circuit .node { fill: color-mix(in srgb, var(--chint-color-bg-brand) 45%, transparent); transition: fill .3s var(--ease); }
-/* Pistas en dos tonos, muy suaves: azul (bg/brand al 12 %) y gris (border/default). */
+/* Pad: punto chico al final de una pista intensa (bg/brand al 50 %), sin protagonismo. */
+.circuit .node { fill: color-mix(in srgb, var(--chint-color-bg-brand) 50%, transparent); transition: fill .3s var(--ease); }
+/* Pistas en tres tonos: azul intenso (bg/brand al 40 %: las que llegan a un pad en la zona vacía y una de cada tres), azul suave (al 12 %) y
+   gris (border/default). */
 .circuit .trace { fill: none; stroke: color-mix(in srgb, var(--chint-color-bg-brand) 12%, transparent); stroke-width: var(--chint-border-default); transition: stroke .3s var(--ease); }
 .circuit .trace-muted { stroke: var(--chint-color-border-default); }
+.circuit .trace-strong { stroke: color-mix(in srgb, var(--chint-color-bg-brand) 40%, transparent); }
 .circuit .pulse { fill: none; stroke: var(--chint-color-bg-indigo); stroke-width: var(--chint-border-strong); stroke-linecap: round;
   stroke-dasharray: 8 92; stroke-dashoffset: 100; opacity: 0; animation: chint-bento-pulse linear infinite paused; transition: opacity .4s var(--ease); }
 @keyframes chint-bento-pulse { to { stroke-dashoffset: 0; } }
@@ -42,12 +44,6 @@
 .cover:focus-visible { outline: none; }
 .cover:focus-visible::after { border-radius: var(--chint-radius-xl); outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(var(--chint-border-focus) * -3); }
 
-/* Acción: solo el ícono arrow-up-right (icon/md, icon/brand), sin caja, abajo a la izquierda alineado con el título.
-   Con hover pasa a blanco sobre la card azul y se corre apenas hacia arriba a la derecha. */
-.go { position: absolute; z-index: 2; inset-inline-start: var(--pad); inset-block-end: var(--pad);
-  display: block; color: var(--chint-color-icon-brand);
-  transition: color .3s var(--ease), transform .3s var(--ease); }
-.go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
 
 /* Cards altas: producto grande y levantado, por encima de la flecha. */
 .card[data-i="0"] { --s: min(84cqi, 62cqb); --b: 13cqb; --r: calc((100cqi - var(--s)) / 2); --pos: 50% 50%; }
@@ -86,7 +82,7 @@
 }
 
 /* ───────── Movimiento: el producto queda quieto; solo el patrón, con hover o foco ───────── */
-/* Hover: la card se pone bg/brand como las cards de familia de Descargas; texto, circuito, pads y flecha en blanco. */
+/* Hover: la card se pone bg/brand como las cards de familia de Descargas; texto, circuito y pads en blanco. */
 @media (hover: hover) and (pointer: fine) {
   .card:hover { background: var(--chint-color-bg-brand); }
   .card:hover .title { color: var(--chint-color-text-on-brand); }
@@ -94,16 +90,15 @@
   .card:hover .circuit { opacity: .9; }
   .card:hover .trace { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 25%, transparent); }
   .card:hover .trace-muted { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 12%, transparent); }
+  .card:hover .trace-strong { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 45%, transparent); }
   .card:hover .pulse { stroke: var(--chint-color-text-on-brand); opacity: .6; animation-play-state: running; }
   .card:hover .node { fill: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
-  .card:hover .go { color: var(--chint-color-icon-inverse); transform: translate(var(--chint-space-gap-xs), calc(var(--chint-space-gap-xs) * -1)); }
 }
 .card:focus-within .pulse { opacity: .6; animation-play-state: running; }
 
 @media (prefers-reduced-motion: reduce) {
   .pulse { animation: none !important; opacity: 0 !important; }
-  .card, .title, .meta, .circuit .trace, .circuit .node, .go { transition: none; }
-  .card:hover .go { transform: none; }
+  .card, .title, .meta, .circuit .trace, .circuit .node { transition: none; }
 }
 
 .status { margin: 0; color: var(--chint-color-text-secondary); }

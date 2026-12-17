@@ -4,11 +4,11 @@
 
 - **Figma:** sin nodo (exploración del 2026-12-16 en `demo/explorar/home-cards.html`, `TODO` diseño: dibujar el set).
 - Card en `bg/subtle` plano (mismo gris que las cards de familia de Descargas), sin borde. Toque azul «nodos» (elegido el 2026-12-17, en lugar del degradé).
-- Circuito fino en dos tonos, muy suave: pistas azules (`bg/brand` al 12 %, las que tienen pad y una de cada tres) y grises (`border/default`). Esquiva el título. Cada pista entra por un borde y sale por otro; 2 por card terminan en un pad: punto chico en `bg/brand` al 45 %, solo en la zona libre.
+- Circuito fino en tres tonos: azul intenso (`bg/brand` al 40 %: las pistas que llegan a un pad en la zona vacía y una de cada tres, para llenar los espacios), azul suave (al 12 %) y gris (`border/default`). Esquiva el título. Cada pista entra por un borde y sale por otro; hasta 3 por card terminan en un pad: punto chico en `bg/brand` al 50 %, solo en la zona libre.
 - Hover: la card pasa a `bg/brand` (como Descargas); título `text/on-brand`, cantidad y circuito en blanco transparente, pulsos blancos (con `prefers-reduced-motion`, no). Con foco de teclado corren los pulsos en `bg/indigo`.
 - Imagen: collage fijo de 3 productos de la base por categoría: es la imagen definitiva (`collage` de `src/data/familias.js`, hoy en `demo/fixtures/collages-categorias.json`; se arma con `demo/explorar/collage-tool`). Sin collage usa `image`. El producto va entero, nunca cortado, y no se mueve.
 - Título `role/heading-3` en todos los anchos (24 en Desktop y Wide, 20 en Mobile; antes 20 hasta Desktop), cantidad `role/body` en `text/tertiary` (como Descargas). Título como `<p>` (los encabezados los escribe la página).
-- Flecha: solo el ícono `arrow-up-right` `icon/md` en `icon/brand`, sin caja, abajo a la izquierda (2026-12-17: el cuadrado blanco pesaba demasiado). Con hover pasa a `icon/inverse` y se corre `space/gap/xs` hacia arriba a la derecha. Toda la card es el link del título.
+- Sin flecha por ahora (2026-12-17: no hay otro ícono suelto en el sitio). `TODO` (equipo): cómo se indica que es un link en touch, donde no hay hover. Toda la card es el link del título.
 - Cantidad por ancho del contenedor (container query): 4 en celular, 5 en tablet, 4 en laptop (≥ 900), 5 en desktop (≥ 1300), 6 en wide (≥ 1600).
 - Orden por defecto: Riel DIN, Interruptor caja moldeada, Comando motor, Medición, Seccionador y conmutador, Factor de potencia. `TODO` (equipo): confirmar.
 

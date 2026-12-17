@@ -7,7 +7,6 @@
 // Datos de src/data/familias.js (imagen: `collage`, o `image` si no hay collage).
 import { ChintElement } from '../../base/chint-element.js';
 import { getMenuFamilies } from '../../data/familias.js';
-import { icon, iconStyles } from '../../base/icons.js';
 import css from './bento-categories.css?inline';
 
 // Orden de las categorías. `featured` (slugs separados por espacio) lo reemplaza.
@@ -45,7 +44,7 @@ function circuit(seed, w, h) {
     let y = edge === 1 ? 0 : edge === 3 ? h : snap(C + rnd() * (h - 2 * C));
     const inward = [0, 2, 4, 6][edge];
     let dir = inward;
-    const wantsPad = pads < 2 && t % 3 === 1; // 2 pistas por card terminan en un pad
+    const wantsPad = pads < 3 && t % 3 === 1; // hasta 3 pistas por card terminan en un pad
     let d = `M${x} ${y}`;
     let pad = null;
     for (let k = 0; k < 14; k++) {
@@ -65,8 +64,9 @@ function circuit(seed, w, h) {
       d += `L${x} ${y}`;
     }
     const dur = (2.2 + rnd() * 2.4).toFixed(1), delay = (-rnd() * 4).toFixed(1);
-    // Dos tonos: las pistas con pad y una de cada tres van en azul; el resto en gris, para que el patrón tenga profundidad.
-    const tone = pad || t % 3 === 0 ? 'trace' : 'trace trace-muted';
+    // Tres tonos: las pistas con pad (van a la zona vacía) y una de cada tres en azul intenso, otra de cada tres en azul
+    // suave y el resto en gris. Así el azul llena los espacios libres y el patrón tiene profundidad.
+    const tone = pad || t % 3 === 0 ? 'trace trace-strong' : t % 3 === 2 ? 'trace' : 'trace trace-muted';
     out += `<path class="${tone}" d="${d}"/>`
       + `<path class="pulse" pathLength="100" d="${d}" style="animation-duration:${dur}s;animation-delay:${delay}s"/>`;
     if (pad) { out += `<circle class="node" cx="${pad[0]}" cy="${pad[1]}" r="2.5"/>`; pads++; }
@@ -83,7 +83,7 @@ const svgEl = () => {
 
 
 export class ChintBentoCategories extends ChintElement {
-  static styles = `${iconStyles}\n${css}`;
+  static styles = css;
   static observedAttributes = ['featured'];
 
   render() {
@@ -157,11 +157,8 @@ export class ChintBentoCategories extends ChintElement {
     const count = el('p', 'meta role-body');
     count.textContent = T.products(m.count);
     body.append(title, count);
-    const go = el('span', 'go', { 'aria-hidden': 'true' });
-    const arrow = icon('arrow-up-right');
-    arrow.classList.add('icon-md');
-    go.append(arrow);
-    card.append(body, go);
+    // Sin flecha por ahora (2026-12-17): toda la card es el link y con hover se pone azul. TODO (equipo): ¿indicador en touch?
+    card.append(body);
     return card;
   }
 }
