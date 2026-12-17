@@ -42,11 +42,11 @@
 .cover:focus-visible { outline: none; }
 .cover:focus-visible::after { border-radius: var(--chint-radius-xl); outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(var(--chint-border-focus) * -3); }
 
-/* Acción: cuadrada (radius/md, como button/icon), abajo a la izquierda. En bg/page (blanco), sin borde ni sombra. Hover y foco: bg/brand con flecha blanca. */
+/* Acción: solo el ícono arrow-up-right (icon/md, icon/brand), sin caja, abajo a la izquierda alineado con el título.
+   Con hover pasa a blanco sobre la card azul y se corre apenas hacia arriba a la derecha. */
 .go { position: absolute; z-index: 2; inset-inline-start: var(--pad); inset-block-end: var(--pad);
-  display: grid; place-items: center; inline-size: var(--chint-size-thumbnail-sm); block-size: var(--chint-size-thumbnail-sm);
-  border-radius: var(--chint-radius-md); background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand);
-  transition: background-color .3s var(--ease), color .3s var(--ease); }
+  display: block; color: var(--chint-color-icon-brand);
+  transition: color .3s var(--ease), transform .3s var(--ease); }
 .go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
 
 /* Cards altas: producto grande y levantado, por encima de la flecha. */
@@ -67,11 +67,6 @@
   .grid { grid-template-columns: 1.4fr 1fr 1fr; grid-template-areas: "a b b" "a c d"; grid-auto-rows: calc(var(--u) * 3.3); }
   .card:nth-child(5) { display: none; }
 }
-/* Laptop (900–1299): cards más chicas, flecha más chica para que no llene (size/thumbnail-xs con icon/sm). */
-@container cards (min-width: 900px) and (max-width: 1299px) {
-  .go { inline-size: var(--chint-size-thumbnail-xs); block-size: var(--chint-size-thumbnail-xs); border-radius: var(--chint-radius-sm); }
-  .go svg { --icon-size: var(--chint-icon-sm); --icon-stroke: 2.25; inline-size: var(--icon-size); block-size: var(--icon-size); } /* trazo de icon/sm (1.5), como .icon-sm */
-}
 /* Desktop: 5 (una más, alta a la derecha). */
 @container cards (min-width: 1300px) {
   .grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; grid-template-areas: "a b b e" "a c d e"; grid-auto-rows: calc(var(--u) * 3.6); }
@@ -91,8 +86,7 @@
 }
 
 /* ───────── Movimiento: el producto queda quieto; solo el patrón, con hover o foco ───────── */
-/* Hover: la card se pone bg/brand como las cards de familia de Descargas; texto, circuito y pads en blanco; la flecha queda
-   blanca con el ícono azul. */
+/* Hover: la card se pone bg/brand como las cards de familia de Descargas; texto, circuito, pads y flecha en blanco. */
 @media (hover: hover) and (pointer: fine) {
   .card:hover { background: var(--chint-color-bg-brand); }
   .card:hover .title { color: var(--chint-color-text-on-brand); }
@@ -102,13 +96,14 @@
   .card:hover .trace-muted { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 12%, transparent); }
   .card:hover .pulse { stroke: var(--chint-color-text-on-brand); opacity: .6; animation-play-state: running; }
   .card:hover .node { fill: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
+  .card:hover .go { color: var(--chint-color-icon-inverse); transform: translate(var(--chint-space-gap-xs), calc(var(--chint-space-gap-xs) * -1)); }
 }
 .card:focus-within .pulse { opacity: .6; animation-play-state: running; }
-.card:focus-within .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
 
 @media (prefers-reduced-motion: reduce) {
   .pulse { animation: none !important; opacity: 0 !important; }
-  .card, .title, .meta, .circuit .trace, .circuit .node { transition: none; }
+  .card, .title, .meta, .circuit .trace, .circuit .node, .go { transition: none; }
+  .card:hover .go { transform: none; }
 }
 
 .status { margin: 0; color: var(--chint-color-text-secondary); }
