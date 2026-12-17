@@ -11,7 +11,8 @@ El estado sale de la URL (`docs/urls.md`):
 | Estado | URL | Qué se ve |
 | --- | --- | --- |
 | Inicial | `/descargas` | Encabezado de búsqueda → migas → «Explorá por familia» (card/family md Leading, propuesta A) → preguntas frecuentes → CTA. |
-| Con resultados | `?q=NXC-25` · `?familia=riel-din` · `?ver=todos` | Columna con el filtro Familia (filter/group Box, radios) + results/toolbar + grilla de card/product, como 04 Productos (decisión 2026-12-02). «Descargas» de cada card abre modal/product-downloads. Paginación híbrida de 24. → CTA. |
+| Con resultados | `?q=NXC-25` · `?familia=riel-din` · `?ver=todos` | Columna con el filtro Familia (filter/group Box, radios) + results/toolbar + lista de filas (exploración 2026-12-17: sin grilla ni selector de vista). «Ver descargas» de cada fila abre modal/product-downloads. Paginación híbrida de 24. → CTA. |
+| Con resultados · por tipo (exploración) | `?tipo=ficha-tecnica` | Lo abre la card «Fichas técnicas» de «Buscá por tipo de descarga». Una fila por documento con «Descargar ficha»: baja el PDF directo, sin modal. Filtro «Tipo de documento» (radios, como Familia; los tipos sin archivos en 0 y deshabilitados) y chip en la barra (con × vuelve al modo producto). Escribir «ficha técnica» o «fichas» en el buscador aplica el filtro. |
 | Sin resultados | `?q=NXC-25-220X` | Aviso «No encontramos documentos para «…»» con «¿Quisiste decir …?», ideas y acciones → «O explorá por familia» → CTA. |
 
 - La búsqueda del encabezado filtra en el lugar (sin recargar) y guarda `q` en la URL. Elegir una familia (card o filtro) guarda `familia`.
@@ -40,12 +41,15 @@ El estado sale de la URL (`docs/urls.md`):
 </chint-downloads-page>
 ```
 
+> **Exploración 2026-12-17 (rama `explore/descargas-fila`, sin nodo en Figma).** Resultados solo en fila. Atributo `row-style`: `button` (por defecto: button md, Secondary «Ver descargas» o Secondary «Descargar ficha» con `download`; el código es link a la ficha) o `link` (sin botón: toda la fila es la acción, con la etiqueta en `text/link` y un círculo `bg/brand-subtle` con `chevron-right` o `download`; en Mobile solo el círculo). En la demo, el selector flotante «Fila» o `&fila=con-boton` · `&fila=sin-boton`.
+
 ## Atributos
 
 | Atributo | Valores | Notas |
 | --- | --- | --- |
 | `href-template` | URL con `{slug}` | Ficha de cada producto. Por defecto `/productos/{slug}` (TODO: estructura de URL de la ficha). |
 | `contact-href` | URL | «Consultar a un asesor» del aviso sin resultados. Por defecto `/contacto`. |
+| `row-style` | `button` · `link` | Exploración: estilo de la fila de resultados. |
 | `results-href` | URL | Página de resultados del buscador general. Sin él, no se muestra «¿Buscabas un producto? Buscar «…» en todo el sitio» (TODO equipo). |
 
 ## Slots
