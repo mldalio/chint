@@ -167,6 +167,16 @@ export class ChintBentoCategories extends ChintElement {
     if (!cards.length) return;
     const markup = network(7, Math.round(grid.width), Math.round(grid.height), cards);
     for (const c of cards) {
+      // La zona que el circuito esquiva sigue al bloque real del título y la cantidad (los títulos largos son más anchos).
+      // Se mide el texto (Range), no la caja, que es más ancha que el título.
+      const range = document.createRange();
+      range.selectNodeContents(c.el.querySelector('.body'));
+      const text = range.getBoundingClientRect();
+      const pad = parseFloat(getComputedStyle(c.el.querySelector('.body')).paddingBottom) || 0;
+      const body = { right: text.right + pad / 2, bottom: text.bottom + pad / 2 };
+      const card = c.el.getBoundingClientRect();
+      c.el.style.setProperty('--clear-x', `${Math.round(body.right - card.left)}px`);
+      c.el.style.setProperty('--clear-y', `${Math.round(body.bottom - card.top)}px`);
       const svg = c.el.querySelector('.circuit');
       svg.setAttribute('viewBox', `${c.x} ${c.y} ${c.w} ${c.h}`);
       svg.innerHTML = markup;
