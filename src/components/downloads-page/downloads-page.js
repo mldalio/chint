@@ -48,6 +48,7 @@ const T = {
   searchPlaceholderShort: 'Código o modelo',
   searchLabel: 'Buscar documentos',
   families: 'Familia',
+  docTypes: 'Tipo de documento',
   filters: 'Filtros',
   clear: 'Borrar filtros',
   apply: (n) => `Ver ${fmt.format(n)} resultados`,
@@ -138,6 +139,13 @@ export class ChintDownloadsPage extends ChintElement {
       clearTimeout(timer);
       if (this._search.value === this._query) return;
       this._query = this._search.value;
+      // Buscar el nombre de un tipo de documento («ficha técnica», «fichas») aplica el filtro Tipo de documento.
+      const type = this._matchType(this._query);
+      if (type) {
+        this._type = type.slug;
+        this._query = '';
+        this._search.value = '';
+      }
       this._page = 1;
       this._writeState();
       this._refresh();
@@ -206,7 +214,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._drawerApply = el('span', { slot: 'apply-label' });
     this._drawer = el('chint-filter-drawer', { 'show-footer': true },
       el('span', { slot: 'title' }, T.filters), this._drawerGroups, el('span', { slot: 'clear-label' }, T.clear), this._drawerApply);
-    this._drawer.addEventListener('chint:clear', () => this._setFamily(null));
+    this._drawer.addEventListener('chint:clear', () => { this._type = null; this._setFamily(null); });
 
     this._list = el('div', { class: 'list', role: 'region', 'aria-label': T.results, tabindex: '-1' });
     this._list.addEventListener('click', (e) => this._onRowAction(e));
@@ -270,6 +278,9 @@ export class ChintDownloadsPage extends ChintElement {
     this._family = q.get('familia') || null;
     this._all = q.get('ver') === 'todos';
     this._type = DOC_TYPES.find((t) => t.one && t.slug === q.get('tipo'))?.slug ?? null;
+    // Un link con ?q=ficha técnica también llega con el filtro aplicado.
+    const typed = this._matchType(this._query);
+    if (typed) { this._type = typed.slug; this._query = ''; }
     this._sort = DOWNLOAD_SORTS.some((s) => s.value === q.get('orden')) ? q.get('orden') : null;
     this._page = Math.max(1, parseInt(q.get('pagina'), 10) || 1);
   }
@@ -288,6 +299,21 @@ export class ChintDownloadsPage extends ChintElement {
   }
 
   _searching() { return Boolean(this._query.trim() || this._family || this._all || this._type); }
+
+  /** Tipo de documento con archivos cuyo nombre coincide con el texto buscado (sin tildes ni mayúsculas). */
+  _matchType(q) {
+    const norm = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const text = norm(q);
+    if (!text) return null;
+    return DOC_TYPES.find((t) => t.one && [t.name, t.kind, t.one, t.many, t.slug.replace(/-/g, ' ')].some((n) => norm(n) === text)) ?? null;
+  }
+
+  _setType(slug) {
+    this._type = slug;
+    this._page = 1;
+    this._writeState();
+    this._refresh();
+  }
 
   /** Tipo de documento elegido (modo documento) o null (modo producto). */
   _docType() { return DOC_TYPES.find((t) => t.slug === this._type) ?? null; }
@@ -427,19 +453,27 @@ export class ChintDownloadsPage extends ChintElement {
   // ---------- Filtro de familia (radio: una sola) ----------
 
   _renderFilters() {
-    const { families } = this._data;
-    const group = (name) => el('chint-filter-group', { type: 'box', open: true },
-      el('span', { slot: 'title' }, T.families),
-      families.map((f) => {
+    const { families, products } = this._data;
+    // Tipo de documento (exploración 2026-12-17): radios como Familia. Cada producto tiene su ficha técnica, así que su
+    // cantidad es la de productos de la búsqueda; los tipos sin archivos en la base quedan en 0, deshabilitados (como
+    // una familia sin resultados). TODO (datos): cantidades reales cuando haya catálogos, manuales, certificados y CAD.
+    const types = DOC_TYPES.map((t) => ({ value: t.slug, label: t.name, count: t.one ? products.length : 0, selected: t.slug === this._type }));
+    const radios = (title, name, items, onPick) => el('chint-filter-group', { type: 'box', open: true },
+      el('span', { slot: 'title' }, title),
+      items.map((f) => {
         const opt = el('chint-filter-option', { slot: 'options', control: 'radio', name, value: f.value, selected: f.selected || null, 'show-count': true, disabled: f.count === 0 && !f.selected ? true : null },
           f.label, el('span', { slot: 'count' }, fmt.format(f.count)));
-        opt.addEventListener('change', () => { if (opt.checked) this._setFamily(f.value); });
+        opt.addEventListener('change', () => { if (opt.checked) onPick(f.value); });
         return opt;
       }));
-    this._asideGroup.replaceChildren(group('aside-familia'));
-    this._drawerGroups.replaceChildren(group('drawer-familia'));
+    const groups = (prefix) => [
+      radios(T.docTypes, `${prefix}-tipo`, types, (v) => this._setType(v)),
+      radios(T.families, `${prefix}-familia`, families, (v) => this._setFamily(v)),
+    ];
+    this._asideGroup.replaceChildren(...groups('aside'));
+    this._drawerGroups.replaceChildren(...groups('drawer'));
 
-    // Chips de lo aplicado (con ×): tipo de documento y familia. Contador del botón Filtros: solo la familia.
+    // Chips de lo aplicado (con ×): tipo de documento y familia, también en el contador del botón Filtros.
     for (const c of this._toolbar.querySelectorAll('[slot="applied"]')) c.remove();
     const chip = (label, onRemove) => {
       const c = el('chint-chip-filter', { slot: 'applied', selected: true, 'show-close': true, 'aria-label': T.removeChip(label) }, label);
@@ -447,10 +481,11 @@ export class ChintDownloadsPage extends ChintElement {
       this._toolbar.append(c);
     };
     const type = this._docType();
-    if (type) chip(type.name, () => { this._type = null; this._page = 1; this._writeState(); this._refresh(); });
+    if (type) chip(type.name, () => this._setType(null));
     const chosen = this._data.family;
     if (chosen) chip(chosen.label, () => this._setFamily(null));
-    if (chosen) this._toolbar.setAttribute('filters-count', 1);
+    const applied = Number(Boolean(type)) + Number(Boolean(chosen));
+    if (applied) this._toolbar.setAttribute('filters-count', applied);
     else this._toolbar.removeAttribute('filters-count');
     this._toolbar.toggleAttribute('show-applied', Boolean(chosen || type));
     this._drawerApply.textContent = T.apply(this._data.products.length);
@@ -504,7 +539,7 @@ export class ChintDownloadsPage extends ChintElement {
   // Misma fila para los dos modos; lo que cambia es la acción:
   //   producto  → «Ver descargas» abre modal/product-downloads
   //   documento → «Descargar ficha» genera el PDF y lo abre (sin modal); arriba del código, el tipo y el formato
-  // row-style="button": button md (Secondary en producto, Primary con download en documento); el código es link a la ficha.
+  // row-style="button": button Secondary md (en documento, con download); el código es link a la ficha.
   // row-style="link": sin botón; toda la fila es la acción (el ::after del <button> cubre la fila) con un ícono al final.
   _row(p, type) {
     const linkStyle = this.getAttribute('row-style') === 'link';
@@ -538,7 +573,7 @@ export class ChintDownloadsPage extends ChintElement {
         el('span', { class: 'drow-link-icon', 'aria-hidden': 'true' }, glyph));
     } else {
       act = el('chint-button', type
-        ? { class: 'drow-act', type: 'primary', size: 'md', 'show-right-icon': true, 'right-icon': 'download', 'aria-label': T.rowLabel(action, p.sku) }
+        ? { class: 'drow-act', type: 'secondary', size: 'md', 'show-right-icon': true, 'right-icon': 'download', 'aria-label': T.rowLabel(action, p.sku) }
         : { class: 'drow-act', type: 'secondary', size: 'md', 'aria-label': T.rowLabel(action, p.sku) }, action);
     }
     return el('article', { class: `drow${linkStyle ? ' drow--link' : ''}`, 'data-slug': p.slug }, thumb, texts, act);
