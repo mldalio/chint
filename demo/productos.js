@@ -31,23 +31,3 @@ getListing({ category, family }).then((l) => {
 if (category) page.dataset.category = category;
 if (family) page.dataset.family = family;
 // Este script corre antes de src/index.js (ver productos.html): el componente arranca con el nivel ya fijado.
-
-// EXPLORACIÓN (rama explore/card-product-codigo): dirección de «Cómo leer el código» en card/product.
-// ?guia=icon (lo actual) · explicable · icons. (link y segmented quedan en el código, fuera del selector.) El selector flotante recarga la página con la elegida.
-const GUIAS = [['icon', 'Actual (ícono)'], ['explicable', '1 · Código explicable'], ['icons', '2 · Dos íconos']];
-const guia = GUIAS.some(([k]) => k === q.get('guia')) ? q.get('guia') : 'icon';
-page.setAttribute('code-guide-style', guia);
-const bar = document.createElement('nav');
-bar.className = 'demo-explore';
-bar.setAttribute('aria-label', 'Exploración: Cómo leer el código');
-bar.innerHTML = '<b>Cómo leer el código</b>';
-for (const [k, label] of GUIAS) {
-  const a = document.createElement('a');
-  const u = new URL(location.href);
-  u.searchParams.set('guia', k);
-  a.href = u.pathname + u.search;
-  a.textContent = label;
-  if (k === guia) a.setAttribute('aria-current', 'true');
-  bar.append(a);
-}
-document.addEventListener('DOMContentLoaded', () => document.body.append(bar));

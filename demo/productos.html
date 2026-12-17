@@ -10,11 +10,6 @@
     @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Book.TTF") format("truetype"); font-weight: 400; font-display: swap; }
     @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Bold.TTF") format("truetype"); font-weight: 700; font-display: swap; }
     body { margin: 0; }
-    /* Solo demo: selector de la exploración «Cómo leer el código» (no es parte del sitio). */
-    .demo-explore { position: fixed; inset: auto auto 16px 16px; z-index: 10; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: calc(100vw - 32px); padding: 8px 10px; border-radius: 12px; background: #081029; color: #fff; font: 13px/1.3 system-ui, sans-serif; box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
-    .demo-explore b { margin-inline-end: 4px; }
-    .demo-explore a, .demo-explore button { padding: 4px 10px; border: 1px solid rgb(255 255 255 / .3); border-radius: 999px; background: none; color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
-    .demo-explore a[aria-current] { background: #fff; color: #081029; }
   </style>
   <!-- Primero la demo: fija el nivel (data-*) antes de que se registre el componente. -->
   <script type="module" src="/demo/productos.js"></script>

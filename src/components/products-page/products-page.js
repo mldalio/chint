@@ -126,7 +126,7 @@ export class ChintProductsPage extends ChintElement {
     this.shadowRoot.append(this._guide);
     this._root.addEventListener('chint:code-info', (e) => {
       const card = e.target.closest('[data-slug]');
-      if (card) this._guide.show(card.dataset.sku, e.detail.button, card, e.detail.segment);
+      if (card) this._guide.show(card.dataset.sku, e.detail.button, card);
     });
   }
 
@@ -568,17 +568,12 @@ export class ChintProductsPage extends ChintElement {
   }
 
   _card(p) {
-    return el('chint-card-product', { href: this._href(p.slug), 'data-slug': p.slug, layout: this._mobile.matches ? 'mobile-2-columns' : 'desktop', 'show-copy-code': true, 'show-downloads': true, 'show-code-info': explainCode(p.sku) ? true : null, 'data-sku': p.sku,
-      // EXPLORACIÓN (explore/card-product-codigo): presentación de «Cómo leer el código».
-      'guide-style': this._guideStyle(), 'data-segments': this._guideStyle() === 'segmented' ? JSON.stringify(explainCode(p.sku)?.segs.map((s) => [s[0], s[1]]) ?? []) : null },
+    return el('chint-card-product', { href: this._href(p.slug), 'data-slug': p.slug, layout: this._mobile.matches ? 'mobile-2-columns' : 'desktop', 'show-copy-code': true, 'show-downloads': true, 'show-code-info': explainCode(p.sku) ? true : null, 'data-sku': p.sku },
       p.image ? img({ slot: 'image', src: p.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
       p.pills.slice(0, 4).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
       p.sku,
       p.description ? el('span', { slot: 'description' }, p.description) : null);
   }
-
-  // ── EXPLORACIÓN «Cómo leer el código» (rama explore/card-product-codigo, sin nodo en Figma) ──
-  _guideStyle() { return this.getAttribute('code-guide-style') || null; }
 
   // Vista lista PROVISORIA (decisión 2026-12-01): Figma no tiene la vista Lista; se usa product/related-row.
   _row(p) {

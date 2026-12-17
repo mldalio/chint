@@ -2,7 +2,7 @@
 
 **Sin nodo en Figma** (TODO diseño: dibujarlo en 00 Componentes). Prototipo aprobado en la exploración del 2026-12-15.
 
-Panel «Cómo leer este código»: muestra el código (SKU) de un producto partido en segmentos y el significado de cada uno. Desktop: popover a un costado de la card (a la derecha si entra, si no a la izquierda, debajo o arriba). Mobile (≤ 767 px): hoja inferior con handle. Lo abre `<chint-products-page>` al tocar el botón de información de una `<chint-card-product show-code-info>`.
+Panel «Cómo leer este código»: muestra el código (SKU) de un producto partido en segmentos y el significado de cada uno. Desktop: popover a un costado de la card (a la derecha si entra, si no a la izquierda, debajo o arriba). Mobile (≤ 767 px): hoja inferior con handle. Lo abre `<chint-products-page>` al tocar el código subrayado de una `<chint-card-product show-code-info>`. El velo (`bg/inverse` a `opacity/scrim`) rodea la card: queda a la vista solo la card, con su forma, y el panel.
 
 ```js
 guide.show('NXR-630 315A-630A', buttonEl, cardEl); // false si el código no tiene definición
@@ -12,8 +12,9 @@ guide.close();
 | Parte | Notas |
 | --- | --- |
 | Código | `role/body-lg-strong` en `text/brand`, segmentos separados por `border/default`; el segmento activo se subraya. |
-| Lista | Una fila por segmento: pastilla `bg/subtle` (`bg/brand-subtle` al activarse), nombre `role/label-strong`, significado `role/body-sm` en `text/secondary`. Hover o toque resaltan el segmento en el código y en la lista. |
-| Panel | `bg/page`, borde `border/subtle`, `radius/xl`, `elevation/overlay`; capa top layer (`popover="manual"`). Cierra con Esc, clic afuera, la X, redimensionar o (Desktop) desplazar. |
+| Lista | Una fila por segmento: nombre `role/label-strong` y significado `role/body-sm` en `text/secondary` a la izquierda; la parte del código, sola a la derecha, en pastilla `bg/subtle` (`bg/brand-subtle` al activarse). Hover o toque resaltan el segmento en el código y en la lista. |
+| Panel | `bg/page`, borde `border/subtle`, `radius/xl`, `elevation/overlay`; capa top layer (`popover="manual"`). Cierra con Esc, clic afuera, la X, redimensionar o (Desktop) desplazar. El clic que cierra desde el velo no activa lo que hay debajo. |
+| Velo | `::backdrop` con la posición y el radio de la card y el velo como sombra hacia afuera; no sube por encima del navbar (`layout/navbar-height`). En Mobile sigue a la card al desplazar. |
 
 **Datos:** `src/data/nomenclatura.js` (`explainCode(sku)`), en dos capas: un diccionario de tipos de segmento compartidos (polos, curva, corriente, poder de corte, sensibilidad, tipo de fuga, tensión de bobina, frecuencia…) y, por línea, el patrón del código con el orden de sus segmentos. Para sumar una línea se escribe su patrón y su lista de tipos; los textos no se repiten. Hoy hay 20 líneas definidas (NXB, NB1-DC, NXL, NL1, NB4LE-AFD, NXHB, NZK1, NXM, NXC, RT36, RT28, NXR, NF2, NH40, NXA, NJR2, NQ1, NVF2L, NWC6, DDSU/DTSU), unos 517 de 1227 SKU. Los demás códigos no muestran el botón.
 

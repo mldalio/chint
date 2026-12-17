@@ -1,5 +1,6 @@
 // <chint-card-product> · Figma: card/product (1291:14651). Ver README.md.
-// Card de producto: imagen, pills (hasta 4 <chint-tag-feature>), nombre/código con botón «Copiar código», descripción y
+// Card de producto: imagen, pills (hasta 4 <chint-tag-feature>), nombre/código con botón «Copiar código» (y, con
+// show-code-info, el código subrayado que abre «Cómo leer el código»), descripción y
 // acciones «Descargas» (button Secondary, opcional) y «Ver producto» (button Primary, link a la ficha).
 // Layout (desktop · mobile-1-column · mobile-2-columns) es una prop de Figma, no un breakpoint: lo elige el listado.
 import { ChintElement } from '../../base/chint-element.js';
@@ -8,12 +9,6 @@ import '../button/button.js';
 import css from './card-product.css?inline';
 
 const LAYOUTS = ['desktop', 'mobile-1-column', 'mobile-2-columns'];
-// EXPLORACIÓN (rama explore/card-product-codigo, sin nodo en Figma): cómo se presenta «Cómo leer el código».
-//   icon: ícono ⓘ junto a copiar (lo actual) · explicable: el código subrayado punteado abre la guía; al pasar el mouse,
-//   cursor de ayuda y separadores entre las partes (data-segments)
-//   link: link con texto debajo del código · segmented: el código partido en sus partes (data-segments)
-//   icons: dos íconos con peso distinto: copiar gris (conocido) y «?» azul en un círculo (nuevo), con burbuja al pasar el mouse
-const GUIDE_STYLES = ['icon', 'explicable', 'link', 'segmented', 'icons'];
 
 const el = (tag, attrs = {}, ...children) => {
   const n = document.createElement(tag);
@@ -29,7 +24,7 @@ const slot = (name, fallback) => {
 
 export class ChintCardProduct extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['href', 'layout', 'show-downloads', 'show-copy-code', 'show-code-info', 'guide-style', 'data-segments'];
+  static observedAttributes = ['href', 'layout', 'show-downloads', 'show-copy-code', 'show-code-info'];
 
   render() {
     const media = el('div', { class: 'media', part: 'media' });
@@ -52,44 +47,18 @@ export class ChintCardProduct extends ChintElement {
     checkIcon.classList.add('icon-sm', 'done');
     this._copy.append(copyIcon, checkIcon);
     this._copy.addEventListener('click', () => this._copyCode());
-    // «Cómo leer el código» (opcional): la página lo muestra solo si el código tiene definición (src/data/nomenclatura.js).
-    this._codeInfo = el('button', { type: 'button', class: 'copy code-info', 'aria-label': 'Cómo leer el código', 'aria-haspopup': 'dialog' });
-    this._codeInfo.append(icon('info'));
-    this._codeInfo.firstChild.classList.add('icon-sm');
-    this._codeInfo.addEventListener('click', (e) => this._openGuide(e, this._codeInfo));
-    // EXPLORACIÓN «icons»: «?» en azul de marca sobre un círculo; se distingue de copiar por color, forma e ícono.
-    this._codeHelp = el('button', { type: 'button', class: 'code-help', 'aria-label': 'Cómo leer el código', 'aria-haspopup': 'dialog', 'data-tip': 'Qué significa' });
-    const helpIcon = icon('question-mark');
-    helpIcon.classList.add('icon-sm');
-    this._codeHelp.append(helpIcon);
-    this._codeHelp.addEventListener('click', (e) => this._openGuide(e, this._codeHelp));
-    // EXPLORACIÓN: el texto del código puede ir suelto (span) o como disparador de la guía (button).
-    this._codeText = el('span', { class: 'code-text' });
-    // span con rol de botón (no <button>): así fluye como texto y «Copiar» queda pegado a la última palabra.
-    this._codeTrigger = el('span', { role: 'button', tabindex: '0', class: 'code-trigger', 'aria-haspopup': 'dialog' });
-    this._codeTrigger.addEventListener('click', (e) => {
-      const seg = e.target.closest('[data-i]');
-      this._openGuide(e, this._codeTrigger, seg ? Number(seg.dataset.i) : undefined);
+    // «Cómo leer el código» (opcional, show-code-info; la página lo enciende solo si el código tiene definición en
+    // src/data/nomenclatura.js): el código mismo es el disparador, con subrayado punteado en azul de marca. Es un span con
+    // rol de botón (no un <button>) para que fluya como texto y «Copiar» quede pegado a la última palabra.
+    // Sin nodo en Figma (decisión 2026-12-17, exploración «Código explicable»).
+    this._codeText = el('span', { class: 'code-text' }, this._nameSlot);
+    this._codeText.addEventListener('click', (e) => { if (this._guide) this._openGuide(e); });
+    this._codeText.addEventListener('keydown', (e) => {
+      if (this._guide && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); this._openGuide(e); }
     });
-    this._codeTrigger.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this._openGuide(e, this._codeTrigger); }
-    });
-    this._segments = el('span', { class: 'segments', 'aria-hidden': 'true' });
-    this._codeText.append(this._nameSlot);
-    // Los íconos van juntos en un grupo que no se parte: si no entran en el renglón, bajan los dos.
-    const tools = el('span', { class: 'tools' }, this._copy, this._codeInfo, this._codeHelp);
-    // Burbuja del ícono (exploración «icons»): se abre hacia el lado de la card donde hay lugar.
-    tools.addEventListener('pointerover', (e) => {
-      const b = e.target.closest('[data-tip]');
-      if (!b) return;
-      const r = b.getBoundingClientRect();
-      const c = this.getBoundingClientRect();
-      b.dataset.tipSide = r.left + r.width / 2 > c.left + c.width / 2 ? 'end' : 'start';
-    });
-    name.append(this._codeText, this._codeTrigger, tools);
-    this._codeLink = el('button', { type: 'button', class: 'code-link role-label-lg', 'aria-haspopup': 'dialog' }, '¿Qué significa este código?');
-    this._codeLink.addEventListener('click', (e) => this._openGuide(e, this._codeLink));
-    const code = el('div', { class: 'code' }, name, this._codeLink);
+    // Copiar va en un grupo que no se parte: si no entra en el renglón, baja entero.
+    name.append(this._codeText, el('span', { class: 'tools' }, this._copy));
+    const code = el('div', { class: 'code' }, name);
 
     this._descSlot = slot('description');
     const desc = (this._desc = el('div', { class: 'description' }, this._descSlot));
@@ -135,55 +104,24 @@ export class ChintCardProduct extends ChintElement {
     this._desc.hidden = !has(this._descSlot);
   }
 
-  // EXPLORACIÓN: arma la presentación de «Cómo leer el código» según guide-style.
+  // «Cómo leer el código»: con show-code-info, el código pasa a ser un botón que abre la guía.
   _updateGuide() {
-    const guide = this.hasAttribute('show-code-info');
-    const style = guide ? this.enumAttr('guide-style', GUIDE_STYLES, 'icon') : 'icon';
-    this.dataset.guide = guide ? style : '';
-    this._codeInfo.hidden = !guide || style !== 'icon';
-    this._codeLink.hidden = !guide || style !== 'link';
-    this._codeHelp.hidden = !guide || style !== 'icons';
-    // Burbuja con el nombre de la acción al pasar el mouse (solo en la exploración «icons»).
-    if (style === 'icons') this._copy.setAttribute('data-tip', 'Copiar código');
-    else this._copy.removeAttribute('data-tip');
-    const trigger = guide && (style === 'explicable' || style === 'segmented');
-    this._codeTrigger.hidden = !trigger;
-    this._codeText.hidden = trigger;
-    let segs = [];
-    try { segs = JSON.parse(this.dataset.segments || '[]'); } catch { /* sin segmentos */ }
+    this._guide = this.hasAttribute('show-code-info');
+    this.toggleAttribute('data-guide', this._guide);
     const text = this._nameSlot.assignedNodes({ flatten: true }).map((n) => n.textContent).join('').trim();
-    // Mover el slot dispara slotchange: solo se rearma si cambió algo (evita un bucle).
-    const key = `${trigger}|${style}|${text}|${this.dataset.segments || ''}`;
-    if (key === this._guideKey) return;
-    this._guideKey = key;
-    if (trigger) {
-      this._codeTrigger.setAttribute('aria-label', `Cómo leer el código ${text}`);
-      if (segs.length) {
-        // Cada parte del código en su caja; lo que hay entre partes (espacios, guiones) queda como texto.
-        let rest = text;
-        const kids = [];
-        segs.forEach(([part, label], i) => {
-          const at = rest.indexOf(part);
-          if (at < 0) return;
-          // Lo que hay entre partes va en .sep: en explicable dibuja el separador al pasar el mouse sin mover el texto.
-          if (at > 0) kids.push(i ? el('span', { class: 'sep' }, rest.slice(0, at)) : rest.slice(0, at));
-          kids.push(el('span', { class: 'seg', 'data-i': i, 'data-label': label }, part));
-          rest = rest.slice(at + part.length);
-        });
-        if (rest) kids.push(rest);
-        this._segments.replaceChildren(...kids);
-        this._codeTrigger.replaceChildren(this._segments, el('span', { class: 'visually-hidden' }, this._nameSlot));
-      } else {
-        this._codeTrigger.replaceChildren(this._nameSlot);
-      }
-    } else if (this._nameSlot.parentNode !== this._codeText) {
-      this._codeText.append(this._nameSlot);
+    if (this._guide) {
+      this._codeText.setAttribute('role', 'button');
+      this._codeText.setAttribute('tabindex', '0');
+      this._codeText.setAttribute('aria-haspopup', 'dialog');
+      this._codeText.setAttribute('aria-label', `Cómo leer el código ${text}`);
+    } else {
+      for (const a of ['role', 'tabindex', 'aria-haspopup', 'aria-label']) this._codeText.removeAttribute(a);
     }
   }
 
-  _openGuide(e, button, segment) {
+  _openGuide(e) {
     e.stopPropagation();
-    this.dispatchEvent(new CustomEvent('chint:code-info', { bubbles: true, composed: true, detail: { button, segment } }));
+    this.dispatchEvent(new CustomEvent('chint:code-info', { bubbles: true, composed: true, detail: { button: this._codeText } }));
   }
 
   async _copyCode() {

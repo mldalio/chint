@@ -78,9 +78,6 @@
   cursor: pointer;
 }
 .copy[hidden] { display: none; }
-/* «Cómo leer el código» junto a «Copiar código»: mismo ícono icon/sm y área de 24, más chico que un botón de ícono sm. */
-.code-info { margin-inline-start: calc(var(--chint-space-gap-xs) / 2); }
-:host([data-code-open]) { border-color: var(--chint-color-border-brand); }
 .copy > .icon { grid-area: 1 / 1; }
 .copy .done { visibility: hidden; color: var(--chint-color-text-success); }
 .copy.copied .done { visibility: visible; }
@@ -93,128 +90,27 @@
   .copy:hover { color: var(--chint-color-icon-brand); }
 }
 
-/* ── EXPLORACIÓN «Cómo leer el código» (rama explore/card-product-codigo, sin nodo en Figma) ── */
-.code { display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-xs); }
-.code-text[hidden], .code-trigger[hidden], .code-link[hidden] { display: none; }
-.code-trigger, .code-link {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  text-align: start;
-  cursor: pointer;
-  border-radius: var(--chint-radius-xs);
-}
-.code-trigger:focus-visible, .code-link:focus-visible {
-  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
-  outline-offset: 2px;
-}
+/* Copiar en un grupo que no se parte: si no entra en el renglón, baja entero. */
+.tools { white-space: nowrap; }
 
-/* explicable: el código con subrayado punteado en azul de marca (color/border/brand), convención de «esto tiene
-   explicación», como abreviatura. Hover: el código pasa a text/brand. */
-:host([data-guide="explicable"]) .code-trigger {
-  display: inline;
+/* «Cómo leer el código» (show-code-info): el código con subrayado punteado en azul de marca (color/border/brand), la
+   convención de «esto tiene explicación»; hover en text/brand. Sin nodo en Figma (decisión 2026-12-17). */
+:host([data-guide]) .code-text {
   text-decoration: underline dotted var(--chint-color-border-brand);
   text-decoration-thickness: var(--chint-border-strong);
   text-underline-offset: var(--chint-space-gap-xs);
-}
-@media (hover: hover) and (pointer: fine) {
-  :host([data-guide="explicable"]) .code-trigger { cursor: pointer; }
-  :host([data-guide="explicable"]) .code-trigger:hover { color: var(--chint-color-text-brand); }
-}
-
-/* link: texto explícito debajo del código. */
-.code-link { display: inline-flex; align-items: center; color: var(--chint-color-text-link); }
-@media (hover: hover) and (pointer: fine) {
-  .code-link:hover { color: var(--chint-color-text-link-hover); text-decoration: underline; }
-}
-
-/* Íconos junto al código: un grupo que no se parte entre renglones. */
-.tools { white-space: nowrap; }
-
-/* icons: copiar queda gris y chico (gesto conocido); «Cómo leer el código» es un «?» en icon/brand sobre un círculo
-   bg/brand-subtle del mismo tamaño que el área táctil (icon/lg), un poco más separado (space/gap/sm). */
-.code-help {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  vertical-align: middle;
-  inline-size: var(--chint-icon-lg);
-  block-size: var(--chint-icon-lg);
-  margin-block: calc(var(--chint-space-padding-xs) / -2);
-  margin-inline-start: var(--chint-space-gap-sm);
-  padding: 0;
-  border: 0;
-  border-radius: var(--chint-radius-full);
-  background: var(--chint-color-bg-brand-subtle);
-  color: var(--chint-color-icon-brand);
+  border-radius: var(--chint-radius-xs);
   cursor: pointer;
 }
-.code-help[hidden] { display: none; }
-.code-help:focus-visible {
+:host([data-guide]) .code-text:focus-visible {
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .code-help:hover { background: var(--chint-color-bg-highlight); color: var(--chint-color-icon-highlight); }
+  :host([data-guide]) .code-text:hover { color: var(--chint-color-text-brand); }
 }
-/* Burbuja con el nombre de la acción (como tooltip): encima del ícono, alineada a su borde derecho para no salirse de la card. */
-.copy[data-tip], .code-help { position: relative; }
-.copy[data-tip]::after, .code-help::after {
-  content: attr(data-tip);
-  position: absolute;
-  inset-block-end: calc(100% + var(--chint-space-gap-xs));
-  inset-inline-start: 0;
-  z-index: 1;
-  padding: var(--chint-space-padding-2xs) var(--chint-space-padding-sm);
-  border-radius: var(--chint-radius-xs);
-  background: var(--chint-color-bg-inverse);
-  color: var(--chint-color-text-inverse);
-  font-size: var(--chint-type-label-size);
-  line-height: var(--chint-type-label-leading);
-  font-weight: var(--chint-type-label-weight-strong);
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-}
-[data-tip-side="end"]::after { inset-inline: auto 0; }
-@media (hover: hover) and (pointer: fine) {
-  .copy[data-tip]:hover::after, .code-help:hover::after { opacity: 1; }
-}
-
-/* segmented: cada parte del código en una caja; al pasar el mouse, su significado en una burbuja. */
-:host([data-guide="segmented"]) .code-trigger { display: inline; }
-.segments { display: inline; }
-:host([data-guide="segmented"]) .seg {
-  position: relative;
-  display: inline-block;
-  padding-inline: var(--chint-space-padding-2xs);
-  border-block-end: var(--chint-border-strong) solid var(--chint-color-border-default);
-  border-radius: var(--chint-radius-2xs);
-  background: var(--chint-color-bg-subtle);
-}
-:host([data-guide="segmented"]) .seg::after {
-  content: attr(data-label);
-  position: absolute;
-  inset-block-start: calc(100% + var(--chint-space-gap-xs));
-  inset-inline-start: 0;
-  z-index: 1;
-  padding: var(--chint-space-padding-2xs) var(--chint-space-padding-sm);
-  border-radius: var(--chint-radius-xs);
-  background: var(--chint-color-bg-inverse);
-  color: var(--chint-color-text-inverse);
-  font-size: var(--chint-type-label-size);
-  line-height: var(--chint-type-label-leading);
-  font-weight: var(--chint-type-label-weight-strong);
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-}
-@media (hover: hover) and (pointer: fine) {
-  :host([data-guide="segmented"]) .seg:hover { background: var(--chint-color-bg-brand-subtle); color: var(--chint-color-text-brand); border-block-end-color: var(--chint-color-border-brand); }
-  :host([data-guide="segmented"]) .seg:hover::after { opacity: 1; }
-}
+/* Con la guía abierta, la card se marca con borde border/brand (el velo la deja a la vista). */
+:host([data-code-open]) { border-color: var(--chint-color-border-brand); }
 
 .actions { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); margin-block-start: auto; }
 .actions chint-button { flex: 1 1 0; min-inline-size: 0; }
