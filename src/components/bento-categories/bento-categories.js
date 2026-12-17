@@ -24,81 +24,60 @@ const el = (tag, cls, attrs = {}) => {
   return n;
 };
 
-/** Un solo circuito para todo el bento, en px de la grilla (W × H). `cards`: rectángulos de cada card visible en esas
- *  coordenadas. Cada card muestra su parte (mismo dibujo, viewBox corrido), así las pistas siguen de una card a la otra
- *  a través del espacio entre cards y la red se lee como una sola forma.
- *  - Buses (azul intenso): pocas pistas largas que cruzan toda la grilla de borde a borde.
- *  - Suaves (azul claro) y grises: completan la red, también de borde a borde.
- *  - Pads: ramitas cortas que salen de un bus dentro de una card y terminan en un punto en su zona libre (abajo y a la
- *    derecha del título). 1 por card chica, hasta 2 por card grande. Ninguna pista termina en el aire. */
-function network(seed, W, H, cards) {
+/** Pistas de circuito (SVG) en px reales de la card (w × h), con una semilla por card. Cada pista entra por un borde y
+ *  recorre la card hasta salir por otro; las que terminan adentro lo hacen en un pad (punto), nunca en el aire. Los pads
+ *  solo caen en la zona libre (abajo y a la derecha del título). Pulsos quietos hasta el hover o el foco. */
+function circuit(seed, w, h) {
   let s = (seed * 7919) % 2147483647 || 11;
   const rnd = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
   const C = 24; // paso de la grilla, en px
   const D = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
   const snap = (v) => Math.round(v / C) * C;
-  const inside = (x, y) => x > 0 && x < W && y > 0 && y < H;
-  const cardAt = (x, y) => cards.find((c) => x > c.x && x < c.x + c.w && y > c.y && y < c.y + c.h);
-  const free = (c, x, y) => x > c.x + c.w * 0.4 && x < c.x + c.w - 2 * C && y > c.y + c.h * 0.45 && y < c.y + c.h - 2 * C;
-  const traces = [];
-
-  /** Pista que entra por un borde de la grilla y la cruza hasta salir; devuelve sus vértices. */
-  const walk = (edge, minLen, maxLen) => {
-    let x = edge === 0 ? 0 : edge === 2 ? W : snap(C + rnd() * (W - 2 * C));
-    let y = edge === 1 ? 0 : edge === 3 ? H : snap(C + rnd() * (H - 2 * C));
+  const inside = (x, y) => x > 0 && x < w && y > 0 && y < h;
+  const free = (x, y) => x > w * 0.4 && x < w - 2 * C && y > h * 0.45 && y < h - 2 * C;
+  let out = '';
+  let pads = 0;
+  // Densidad según el tamaño: las cards chicas llevan menos pistas, un solo pad y menos azul intenso, para que no pesen.
+  // ~290 × 290 → 5 pistas · ~600 × 290 → 7 · ~430 × 600 → 9.
+  const count = Math.max(4, Math.min(9, Math.round(3 + (w * h) / 40000)));
+  const big = count >= 7;
+  const maxPads = big ? 3 : 1;
+  for (let t = 0; t < count; t++) {
+    // Entrada: un borde al azar y dirección hacia adentro (0 → derecha, 2 → abajo, 4 → izquierda, 6 → arriba).
+    const edge = Math.floor(rnd() * 4);
+    let x = edge === 0 ? 0 : edge === 2 ? w : snap(C + rnd() * (w - 2 * C));
+    let y = edge === 1 ? 0 : edge === 3 ? h : snap(C + rnd() * (h - 2 * C));
     const inward = [0, 2, 4, 6][edge];
     let dir = inward;
-    const pts = [[x, y]];
-    for (let k = 0; k < 60 && (k === 0 || inside(x, y)); k++) {
-      const len = minLen + Math.floor(rnd() * (maxLen - minLen + 1));
-      x += D[dir][0] * C * len; y += D[dir][1] * C * len;
-      pts.push([x, y]);
+    const wantsPad = pads < maxPads && t % 3 === 1; // hasta 3 pistas (1 en las chicas) terminan en un pad
+    let d = `M${x} ${y}`;
+    let pad = null;
+    for (let k = 0; k < 14; k++) {
+      const len = 2 + Math.floor(rnd() * 4);
+      x += D[dir][0] * C * len; y += D[dir][1] * C * len; d += `L${x} ${y}`;
+      if (!inside(x, y)) break; // salió por un borde
+      if (wantsPad && k >= 1 && free(x, y)) { pad = [x, y]; break; }
+      // Gira 45° o sigue derecho, sin alejarse más de 45° de la dirección de entrada (así cruza la card).
       const r = rnd();
-      const next = r < 0.3 ? (dir + 1) % 8 : r < 0.6 ? (dir + 7) % 8 : dir;
+      const next = r < 0.35 ? (dir + 1) % 8 : r < 0.7 ? (dir + 7) % 8 : dir;
       const off = Math.min((next - inward + 8) % 8, (inward - next + 8) % 8);
-      dir = off <= 1 ? next : inward; // nunca más de 45° fuera de la dirección de entrada: cruza la grilla
+      dir = off <= 1 ? next : inward;
     }
-    return pts;
-  };
-
-  // Cantidades según el área de la grilla (1360 × 600 → 4 buses, 5 suaves, 7 grises).
-  const area = (W * H) / 200000;
-  const nBus = Math.max(2, Math.min(6, Math.round(area)));
-  // Buses: alternan entrada por la izquierda y por arriba, para que se crucen.
-  for (let t = 0; t < nBus; t++) traces.push({ tone: 'strong', pts: walk(t % 2 ? 1 : 0, 3, 7) });
-  for (let t = 0; t < Math.round(nBus * 1.25); t++) traces.push({ tone: 'soft', pts: walk(Math.floor(rnd() * 4), 2, 5) });
-  for (let t = 0; t < Math.round(nBus * 1.75); t++) traces.push({ tone: 'muted', pts: walk(Math.floor(rnd() * 4), 2, 5) });
-
-  // Pads: ramitas que salen de un vértice de bus dentro de una card hacia su zona libre.
-  const pads = new Map();
-  const nodes = [];
-  for (const bus of traces.filter((t) => t.tone === 'strong')) {
-    for (const [vx, vy] of bus.pts) {
-      const c = cardAt(vx, vy);
-      if (!c) continue;
-      const max = c.w * c.h > 150000 ? 2 : 1;
-      if ((pads.get(c) ?? 0) >= max) continue;
-      // Ramita de 2 o 3 tramos que se va a 45° hacia abajo o la derecha; vale si termina en la zona libre de la card.
-      let x = vx, y = vy;
-      const dir = [1, 0, 2, 7][Math.floor(rnd() * 4)];
-      const pts = [[x, y]];
-      for (let k = 0; k < 2 + Math.floor(rnd() * 2); k++) { x += D[dir][0] * C * 2; y += D[dir][1] * C * 2; pts.push([x, y]); }
-      if (!free(c, x, y)) continue;
-      traces.push({ tone: 'strong', pts });
-      nodes.push([x, y]);
-      pads.set(c, (pads.get(c) ?? 0) + 1);
+    // Si no salió ni encontró dónde poner el pad, la pista sigue derecho hasta el borde.
+    if (!pad && inside(x, y)) {
+      while (inside(x, y)) { x += D[dir][0] * C; y += D[dir][1] * C; }
+      d += `L${x} ${y}`;
     }
-  }
-
-  let out = '';
-  for (const { tone, pts } of traces) {
-    const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join('');
     const dur = (1.4 + rnd() * 0.8).toFixed(2), delay = (-rnd() * 2).toFixed(2);
-    // Tren de pulsos (dash 24, cada 200 px) a velocidad pareja: siempre hay alguno pasando por la card en hover.
-    out += `<path class="trace trace-${tone}" d="${d}"/>`;
-    if (tone !== 'muted') out += `<path class="pulse pulse-${tone}" d="${d}" stroke-dasharray="24 176" stroke-dashoffset="200" style="animation-duration:${dur}s;animation-delay:${delay}s"/>`;
+    // Tres tonos: las pistas con pad (van a la zona vacía) y una de cada tres en azul intenso, otra de cada tres en azul
+    // suave y el resto en gris. Así el azul llena los espacios libres y el patrón tiene profundidad.
+    // El pulso lleva el mismo tono que su pista, así en hover se siguen distinguiendo.
+    const tone = pad || (t % 3 === 0 && (big || t === 0)) ? 'strong' : t % 3 === 2 ? 'soft' : 'muted';
+    out += `<path class="trace trace-${tone}" d="${d}"/>`
+      // Tren de pulsos (dash 24 cada 200 px) a velocidad pareja: en hover siempre hay alguno pasando.
+      + `<path class="pulse pulse-${tone}" d="${d}" stroke-dasharray="24 176" stroke-dashoffset="200" style="animation-duration:${dur}s;animation-delay:${delay}s"/>`;
+    if (pad) { out += `<circle class="node" cx="${pad[0]}" cy="${pad[1]}" r="2.5"/>`; pads++; }
   }
-  for (const [x, y] of nodes) out += `<circle class="node" cx="${x}" cy="${y}" r="2.5"/>`;
   return out;
 }
 
@@ -157,30 +136,22 @@ export class ChintBentoCategories extends ChintElement {
     this._ro.observe(this._grid);
   }
 
-  /** Dibuja el circuito de toda la grilla y le da a cada card su parte (viewBox en la posición de la card). */
   _circuits() {
-    const grid = this._grid.getBoundingClientRect();
-    const cards = [...this._grid.children].map((el) => {
-      const r = el.getBoundingClientRect();
-      return { el, x: Math.round(r.left - grid.left), y: Math.round(r.top - grid.top), w: Math.round(r.width), h: Math.round(r.height) };
-    }).filter((c) => c.w > 0);
-    if (!cards.length) return;
-    const markup = network(7, Math.round(grid.width), Math.round(grid.height), cards);
-    for (const c of cards) {
-      // La zona que el circuito esquiva sigue al bloque real del título y la cantidad (los títulos largos son más anchos).
-      // Se mide el texto (Range), no la caja, que es más ancha que el título.
+    [...this._grid.children].forEach((card, i) => {
+      const { width: w, height: h, left, top } = card.getBoundingClientRect();
+      if (!w) return;
+      // La zona que el circuito esquiva sigue al texto real del título y la cantidad (los títulos largos son más anchos).
+      const body = card.querySelector('.body');
       const range = document.createRange();
-      range.selectNodeContents(c.el.querySelector('.body'));
+      range.selectNodeContents(body);
       const text = range.getBoundingClientRect();
-      const pad = parseFloat(getComputedStyle(c.el.querySelector('.body')).paddingBottom) || 0;
-      const body = { right: text.right + pad / 2, bottom: text.bottom + pad / 2 };
-      const card = c.el.getBoundingClientRect();
-      c.el.style.setProperty('--clear-x', `${Math.round(body.right - card.left)}px`);
-      c.el.style.setProperty('--clear-y', `${Math.round(body.bottom - card.top)}px`);
-      const svg = c.el.querySelector('.circuit');
-      svg.setAttribute('viewBox', `${c.x} ${c.y} ${c.w} ${c.h}`);
-      svg.innerHTML = markup;
-    }
+      const pad = (parseFloat(getComputedStyle(body).paddingBottom) || 0) / 2;
+      card.style.setProperty('--clear-x', `${Math.round(text.right + pad - left)}px`);
+      card.style.setProperty('--clear-y', `${Math.round(text.bottom + pad - top)}px`);
+      const svg = card.querySelector('.circuit');
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.innerHTML = circuit(i + 3, Math.round(w), Math.round(h));
+    });
   }
 
   _card(m, i) {
