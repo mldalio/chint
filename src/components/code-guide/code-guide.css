@@ -78,7 +78,13 @@
   }
 }
 
-/* Velo detrás del panel (DESIGN.md · Overlays): color/bg/inverse a opacity/scrim. Aísla el panel del resto de la página. */
+/* Velo detrás del panel (DESIGN.md · Overlays): color/bg/inverse a opacity/scrim, con un hueco sobre la card del producto
+   para que se vea qué código se está explicando. El hueco lo calcula show() en --hole-* (el ::backdrop hereda del panel);
+   tiene space/gap/sm de aire para que entren las esquinas redondeadas de la card. Sin hueco, velo completo. */
 .panel::backdrop {
   background: color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent);
+  clip-path: polygon(evenodd,
+    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    var(--hole-left, 0) var(--hole-top, 0), var(--hole-right, 0) var(--hole-top, 0),
+    var(--hole-right, 0) var(--hole-bottom, 0), var(--hole-left, 0) var(--hole-bottom, 0), var(--hole-left, 0) var(--hole-top, 0));
 }

@@ -29,7 +29,8 @@ export class ChintCodeGuide extends ChintElement {
       // El clic en el velo (::backdrop) llega con el panel en el path: se decide por las coordenadas.
       if (!(path.includes(this._panel) && inside) && !path.includes(this._anchor)) this.close();
     };
-    this._onScroll = () => { if (this.isOpen && !this._mobile.matches) this.close(); };
+    // Desktop: el panel va pegado a la card, al desplazar se cierra. Mobile: la hoja queda y el hueco sigue a la card.
+    this._onScroll = () => { if (!this.isOpen) return; if (this._mobile.matches) this._hole(); else this.close(); };
     this._onResize = () => this.close();
   }
 
@@ -63,6 +64,7 @@ export class ChintCodeGuide extends ChintElement {
     if (focus != null) mark(focus, true);
     if (!this.isOpen) this._panel.showPopover();
     this._place();
+    this._hole();
     document.addEventListener('pointerdown', this._onDown, true);
     document.addEventListener('keydown', this._onKey);
     addEventListener('scroll', this._onScroll, { passive: true, capture: true });
@@ -82,6 +84,22 @@ export class ChintCodeGuide extends ChintElement {
   }
 
   disconnectedCallback() { this.close(); }
+
+  /** Hueco del velo sobre la card (coordenadas de pantalla, con aire de space/gap/sm). */
+  _hole() {
+    const c = this._card?.getBoundingClientRect();
+    if (!c) return;
+    const cs = getComputedStyle(this._panel);
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const pad = parseFloat(cs.getPropertyValue('--chint-space-gap-sm')) * rem || 0;
+    // El hueco no sube por encima del navbar fijo (layout/navbar-height): lo que queda debajo de la barra no se aclara.
+    const navbar = parseFloat(cs.getPropertyValue('--chint-layout-navbar-height')) * rem || 0;
+    const set = (k, v) => this._panel.style.setProperty(`--hole-${k}`, `${Math.round(v)}px`);
+    set('left', c.left - pad);
+    set('top', Math.max(c.top - pad, navbar));
+    set('right', c.right + pad);
+    set('bottom', c.bottom + pad);
+  }
 
   _place() {
     const c = this._card.getBoundingClientRect();
