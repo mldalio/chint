@@ -9,7 +9,8 @@ import css from './card-product.css?inline';
 
 const LAYOUTS = ['desktop', 'mobile-1-column', 'mobile-2-columns'];
 // EXPLORACIÓN (rama explore/card-product-codigo, sin nodo en Figma): cómo se presenta «Cómo leer el código».
-//   icon: ícono ⓘ junto a copiar (lo actual) · explicable: el código subrayado punteado abre la guía
+//   icon: ícono ⓘ junto a copiar (lo actual) · explicable: el código subrayado punteado abre la guía; al pasar el mouse,
+//   cursor de ayuda y separadores entre las partes (data-segments)
 //   link: link con texto debajo del código · segmented: el código partido en sus partes (data-segments)
 const GUIDE_STYLES = ['icon', 'explicable', 'link', 'segmented'];
 
@@ -136,14 +137,15 @@ export class ChintCardProduct extends ChintElement {
     this._guideKey = key;
     if (trigger) {
       this._codeTrigger.setAttribute('aria-label', `Cómo leer el código ${text}`);
-      if (style === 'segmented' && segs.length) {
+      if (segs.length) {
         // Cada parte del código en su caja; lo que hay entre partes (espacios, guiones) queda como texto.
         let rest = text;
         const kids = [];
         segs.forEach(([part, label], i) => {
           const at = rest.indexOf(part);
           if (at < 0) return;
-          if (at > 0) kids.push(rest.slice(0, at));
+          // Lo que hay entre partes va en .sep: en explicable dibuja el separador al pasar el mouse sin mover el texto.
+          if (at > 0) kids.push(i ? el('span', { class: 'sep' }, rest.slice(0, at)) : rest.slice(0, at));
           kids.push(el('span', { class: 'seg', 'data-i': i, 'data-label': label }, part));
           rest = rest.slice(at + part.length);
         });

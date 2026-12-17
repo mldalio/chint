@@ -118,11 +118,25 @@
   text-decoration-thickness: var(--chint-border-strong);
   text-underline-offset: var(--chint-space-gap-xs);
 }
+/* Al pasar el mouse (o con foco de teclado): cursor de ayuda (definición, no link) y el código se separa en sus partes.
+   El separador se dibuja dentro del espacio que ya hay entre partes: el texto no se mueve. La parte bajo el mouse va en azul. */
+:host([data-guide="explicable"]) .sep { position: relative; }
+:host([data-guide="explicable"]) .sep::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: var(--chint-border-default);
+  background: var(--chint-color-border-strong);
+  opacity: 0;
+}
+:host([data-guide="explicable"]) .code-trigger:focus-visible { text-decoration-color: var(--chint-color-border-brand); }
+:host([data-guide="explicable"]) .code-trigger:focus-visible .sep::after { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
-  :host([data-guide="explicable"]) .code-trigger:hover {
-    color: var(--chint-color-text-brand);
-    text-decoration-color: var(--chint-color-border-brand);
-  }
+  :host([data-guide="explicable"]) .code-trigger { cursor: help; }
+  :host([data-guide="explicable"]) .code-trigger:hover { text-decoration-color: var(--chint-color-border-brand); }
+  :host([data-guide="explicable"]) .code-trigger:hover .sep::after { opacity: 1; }
+  :host([data-guide="explicable"]) .seg:hover { color: var(--chint-color-text-brand); }
 }
 
 /* link: texto explícito debajo del código. */
@@ -134,7 +148,7 @@
 /* segmented: cada parte del código en una caja; al pasar el mouse, su significado en una burbuja. */
 :host([data-guide="segmented"]) .code-trigger { display: inline; }
 .segments { display: inline; }
-.seg {
+:host([data-guide="segmented"]) .seg {
   position: relative;
   display: inline-block;
   padding-inline: var(--chint-space-padding-2xs);
@@ -142,7 +156,7 @@
   border-radius: var(--chint-radius-2xs);
   background: var(--chint-color-bg-subtle);
 }
-.seg::after {
+:host([data-guide="segmented"]) .seg::after {
   content: attr(data-label);
   position: absolute;
   inset-block-start: calc(100% + var(--chint-space-gap-xs));
@@ -160,8 +174,8 @@
   opacity: 0;
 }
 @media (hover: hover) and (pointer: fine) {
-  .seg:hover { background: var(--chint-color-bg-brand-subtle); color: var(--chint-color-text-brand); border-block-end-color: var(--chint-color-border-brand); }
-  .seg:hover::after { opacity: 1; }
+  :host([data-guide="segmented"]) .seg:hover { background: var(--chint-color-bg-brand-subtle); color: var(--chint-color-text-brand); border-block-end-color: var(--chint-color-border-brand); }
+  :host([data-guide="segmented"]) .seg:hover::after { opacity: 1; }
 }
 
 .actions { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); margin-block-start: auto; }

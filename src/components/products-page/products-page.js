@@ -571,7 +571,7 @@ export class ChintProductsPage extends ChintElement {
   _card(p) {
     return el('chint-card-product', { href: this._href(p.slug), 'data-slug': p.slug, layout: this._mobile.matches ? 'mobile-2-columns' : 'desktop', 'show-copy-code': true, 'show-downloads': true, 'show-code-info': explainCode(p.sku) ? true : null, 'data-sku': p.sku,
       // EXPLORACIÓN (explore/card-product-codigo): presentación de «Cómo leer el código».
-      'guide-style': this._guideStyle(), 'data-segments': this._guideStyle() === 'segmented' ? JSON.stringify(explainCode(p.sku)?.segs.map((s) => [s[0], s[1]]) ?? []) : null },
+      'guide-style': this._guideStyle(), 'data-segments': ['segmented', 'explicable'].includes(this._guideStyle()) ? JSON.stringify(explainCode(p.sku)?.segs.map((s) => [s[0], s[1]]) ?? []) : null },
       p.image ? img({ slot: 'image', src: p.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
       p.pills.slice(0, 4).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
       p.sku,
