@@ -1,7 +1,8 @@
-// <chint-bento-categories> · Categorías de 01 Home en formato bento, dirección «gris con toque azul» (exploración 2026-12-16).
+// <chint-bento-categories> · Categorías de 01 Home en formato bento (exploración 2026-12-16; toque azul «nodos», 2026-12-17).
 // Sin nodo en Figma todavía (TODO diseño). Ver README.md.
-// Cards en bg/soft con un degradé bg/brand-subtle muy suave que sale de la zona vacía, circuito fino que esquiva el título
-// y corre solo con hover o foco, collage de 3 productos entero dentro de la card y flecha cuadrada blanca abajo a la izquierda.
+// Cards en bg/subtle (como las de familia de Descargas), circuito fino con pads azules sutiles que esquiva el título;
+// con hover la card se pone bg/brand y corren los pulsos. Collage de 3 productos entero dentro de la card y flecha
+// cuadrada blanca abajo a la izquierda.
 // Cantidad por ancho del contenedor: 4 (celular y laptop) · 5 (tablet y desktop) · 6 (wide). El producto no se mueve.
 // Datos de src/data/familias.js (imagen: `collage`, o `image` si no hay collage).
 import { ChintElement } from '../../base/chint-element.js';
@@ -24,82 +25,64 @@ const el = (tag, cls, attrs = {}) => {
   return n;
 };
 
-/** Pistas de circuito (SVG) con una semilla por card: pistas quietas y pulsos que solo corren con hover o foco. */
-function circuit(seed) {
+/** Pistas de circuito (SVG) en px reales de la card (w × h), con una semilla por card. Cada pista entra por un borde y
+ *  recorre la card hasta salir por otro; las que terminan adentro lo hacen en un pad (punto), nunca en el aire. Los pads
+ *  solo caen en la zona libre (abajo y a la derecha del título). Pulsos quietos hasta el hover o el foco. */
+function circuit(seed, w, h) {
   let s = (seed * 7919) % 2147483647 || 11;
   const rnd = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
-  const W = 600, H = 400, C = 40;
+  const C = 24; // paso de la grilla, en px
   const D = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  const snap = (v) => Math.round(v / C) * C;
+  const inside = (x, y) => x > 0 && x < w && y > 0 && y < h;
+  const free = (x, y) => x > w * 0.4 && x < w - 2 * C && y > h * 0.45 && y < h - 2 * C;
   let out = '';
-  const all = [];
-  for (let t = 0; t < 12; t++) {
-    let x = Math.round((rnd() * W) / C) * C, y = Math.round((rnd() * H) / C) * C, dir = Math.floor(rnd() * 4) * 2;
+  let pads = 0;
+  for (let t = 0; t < 9; t++) {
+    // Entrada: un borde al azar y dirección hacia adentro (0 → derecha, 2 → abajo, 4 → izquierda, 6 → arriba).
+    const edge = Math.floor(rnd() * 4);
+    let x = edge === 0 ? 0 : edge === 2 ? w : snap(C + rnd() * (w - 2 * C));
+    let y = edge === 1 ? 0 : edge === 3 ? h : snap(C + rnd() * (h - 2 * C));
+    const inward = [0, 2, 4, 6][edge];
+    let dir = inward;
+    const wantsPad = pads < 2 && t % 3 === 1; // 2 pistas por card terminan en un pad
     let d = `M${x} ${y}`;
-    const pts = [];
-    for (let k = 0; k < 3 + Math.floor(rnd() * 3); k++) {
-      const len = 1 + Math.floor(rnd() * 3);
+    let pad = null;
+    for (let k = 0; k < 14; k++) {
+      const len = 2 + Math.floor(rnd() * 4);
       x += D[dir][0] * C * len; y += D[dir][1] * C * len; d += `L${x} ${y}`;
-      pts.push([x, y]);
-      dir = (dir + (rnd() < 0.5 ? 1 : 7)) % 8;
+      if (!inside(x, y)) break; // salió por un borde
+      if (wantsPad && k >= 1 && free(x, y)) { pad = [x, y]; break; }
+      // Gira 45° o sigue derecho, sin alejarse más de 45° de la dirección de entrada (así cruza la card).
+      const r = rnd();
+      const next = r < 0.35 ? (dir + 1) % 8 : r < 0.7 ? (dir + 7) % 8 : dir;
+      const off = Math.min((next - inward + 8) % 8, (inward - next + 8) % 8);
+      dir = off <= 1 ? next : inward;
+    }
+    // Si no salió ni encontró dónde poner el pad, la pista sigue derecho hasta el borde.
+    if (!pad && inside(x, y)) {
+      while (inside(x, y)) { x += D[dir][0] * C; y += D[dir][1] * C; }
+      d += `L${x} ${y}`;
     }
     const dur = (2.2 + rnd() * 2.4).toFixed(1), delay = (-rnd() * 4).toFixed(1);
     out += `<path class="trace" d="${d}"/>`
       + `<path class="pulse" pathLength="100" d="${d}" style="animation-duration:${dur}s;animation-delay:${delay}s"/>`;
-    // Variante «nodos»: una de cada tres pistas termina en un pad azul (como una soldadura de placa).
-    all.push(...pts);
+    if (pad) { out += `<circle class="node" cx="${pad[0]}" cy="${pad[1]}" r="2.5"/>`; pads++; }
   }
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-  svg.setAttribute('class', 'circuit');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.innerHTML = out;
-  svg._points = all; // quiebres de las pistas, para los pads de la variante «nodos»
-  return svg;
+  return out;
 }
 
-/** Variante «producto»: pistas que nacen debajo del producto (cx, cy, r en px de la card) y se van hacia afuera.
- *  Cada pista empieza con un pad azul pegado al producto. */
-function circuitFromProduct(seed, w, h, cx, cy, r) {
-  let s = (seed * 7919) % 2147483647 || 11;
-  const rnd = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
-  const C = 24;
-  const D = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
-  const snap = (v) => Math.round(v / C) * C;
-  let out = '';
-  for (let t = 0; t < 10; t++) {
-    const a = (t / 10) * Math.PI * 2 + rnd() * 0.5;
-    let x = snap(cx + Math.cos(a) * r * 0.5), y = snap(cy + Math.sin(a) * r * 0.5);
-    const x0 = x, y0 = y;
-    const out8 = (Math.round(a / (Math.PI / 4)) + 8) % 8; // dirección hacia afuera
-    let dir = out8;
-    let d = `M${x} ${y}`;
-    for (let k = 0; k < 3 + Math.floor(rnd() * 3); k++) {
-      const len = 2 + Math.floor(rnd() * 3);
-      x += D[dir][0] * C * len; y += D[dir][1] * C * len; d += `L${x} ${y}`;
-      // Gira 45° a un lado u otro, sin volver hacia el producto.
-      const next = (dir + (rnd() < 0.5 ? 1 : 7)) % 8;
-      dir = Math.min((next - out8 + 8) % 8, (out8 - next + 8) % 8) <= 1 ? next : out8;
-    }
-    const dur = (2.2 + rnd() * 2.4).toFixed(1), delay = (-rnd() * 4).toFixed(1);
-    out += `<path class="trace" d="${d}"/>`
-      + `<path class="pulse" pathLength="100" d="${d}" style="animation-duration:${dur}s;animation-delay:${delay}s"/>`
-      + `<circle class="node" cx="${x0}" cy="${y0}" r="3.5"/>`;
-  }
+const svgEl = () => {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   svg.setAttribute('class', 'circuit');
   svg.setAttribute('aria-hidden', 'true');
-  svg.innerHTML = out;
   return svg;
-}
+};
 
-/** Variantes de la exploración del toque azul (2026-12-17). Sin atributo: la actual (degradé). */
-const VARIANTS = ['degrade', 'nodos', 'producto', 'flecha'];
 
 export class ChintBentoCategories extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['featured', 'variant'];
+  static observedAttributes = ['featured'];
 
   render() {
     this._grid = el('div', 'grid');
@@ -110,11 +93,6 @@ export class ChintBentoCategories extends ChintElement {
   }
 
   update() { if (this._data) this._build(); }
-
-  get _variant() {
-    const v = this.getAttribute('variant');
-    return VARIANTS.includes(v) ? v : 'degrade';
-  }
 
   disconnectedCallback() { this._ro?.disconnect(); }
 
@@ -140,57 +118,28 @@ export class ChintBentoCategories extends ChintElement {
 
   _build() {
     this._grid.replaceChildren(...this._pick().map((m, i) => this._card(m, i)));
-    // «producto»: el circuito depende de dónde quedó el producto en cada card; se rearma si cambia el tamaño.
+    // El circuito se dibuja con el tamaño real de cada card; se rearma si cambia el tamaño.
     this._ro?.disconnect();
-    if (this._variant === 'producto' || this._variant === 'nodos') {
-      this._ro = new ResizeObserver(() => {
-        cancelAnimationFrame(this._raf);
-        this._raf = requestAnimationFrame(() => (this._variant === 'nodos' ? this._nodes() : this._productCircuits()));
-      });
-      this._ro.observe(this._grid);
-    }
-  }
-
-  /** «nodos»: 3 pads azules por card, en quiebres de las pistas que se ven (el SVG se recorta con «slice») y que caen en
-   *  la zona libre: abajo y a la derecha del título, lejos del borde y de la flecha. */
-  _nodes() {
-    const W = 600, H = 400, M = 24;
-    [...this._grid.children].forEach((card) => {
-      const svg = card.querySelector('.circuit');
-      const box = card.getBoundingClientRect();
-      if (!svg || !box.width) return;
-      svg.querySelectorAll('.node').forEach((n) => n.remove());
-      const k = Math.max(box.width / W, box.height / H); // escala de «slice»
-      const vw = box.width / k, vh = box.height / k, x0 = (W - vw) / 2, y0 = (H - vh) / 2;
-      const free = svg._points.filter(([x, y]) => {
-        const u = (x - x0) / vw, v = (y - y0) / vh; // posición relativa dentro de la card (0 a 1)
-        return u > 0.35 && u < 1 - M / box.width && v > 0.4 && v < 1 - M / box.height;
-      });
-      const seen = new Set();
-      free.filter(([x, y]) => !seen.has(`${x},${y}`) && seen.add(`${x},${y}`)).slice(0, 3).forEach(([x, y]) => {
-        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        c.setAttribute('class', 'node');
-        c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', String(4 / k));
-        svg.append(c);
-      });
+    this._ro = new ResizeObserver(() => {
+      cancelAnimationFrame(this._raf);
+      this._raf = requestAnimationFrame(() => this._circuits());
     });
+    this._ro.observe(this._grid);
   }
 
-  _productCircuits() {
+  _circuits() {
     [...this._grid.children].forEach((card, i) => {
-      const box = card.getBoundingClientRect();
-      if (!box.width) return;
-      const stage = card.querySelector('.stage');
-      const p = stage ? stage.getBoundingClientRect() : { left: box.right - box.width / 3, top: box.bottom - box.height / 3, width: 0, height: 0 };
-      const svg = circuitFromProduct(i + 3, box.width, box.height,
-        p.left - box.left + p.width / 2, p.top - box.top + p.height / 2, Math.max(p.width, p.height) / 2);
-      card.querySelector('.circuit').replaceWith(svg);
+      const { width: w, height: h } = card.getBoundingClientRect();
+      if (!w) return;
+      const svg = card.querySelector('.circuit');
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.innerHTML = circuit(i + 3, Math.round(w), Math.round(h));
     });
   }
 
   _card(m, i) {
     const card = el('div', 'card', { 'data-i': i });
-    card.append(circuit(i + 3));
+    card.append(svgEl());
     const src = m.collage || m.image;
     if (src) {
       const stage = el('div', 'stage', { 'aria-hidden': 'true' });

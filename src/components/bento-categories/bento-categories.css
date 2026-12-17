@@ -1,4 +1,4 @@
-/* <chint-bento-categories> · dirección «gris con toque azul». Solo tokens semánticos.
+/* <chint-bento-categories> · gris plano con circuito y pads azules; hover bg/brand (como Descargas). Solo tokens semánticos.
    Anchos del contenedor (con layout/gutter): laptop 1024 → ~950, laptop 1280 → ~1200, desktop 1440 → 1360, wide 1920 → 1664. */
 :host { display: block; container: cards / inline-size; --ease: cubic-bezier(.2, .7, .2, 1); --u: var(--chint-size-thumbnail-lg); }
 
@@ -7,16 +7,9 @@
 /* ───────── Card: sin borde, relleno plano ───────── */
 .card { position: relative; isolation: isolate; overflow: hidden; container-type: size; border-radius: var(--chint-radius-xl);
   --pad: var(--chint-space-padding-xl-2xl); --clear-x: 30%; --clear-y: calc(var(--pad) + var(--u) * .9);
-  --s: min(62cqb, 64cqi); --r: var(--pad); --b: var(--pad); --pos: 100% 100%; --gx: 100%; --gy: 0%;
-  background: var(--chint-color-bg-subtle); }
-/* Variante «degradé» (la de hoy, sin atributo): el degradé compensa el vacío. Sale de la zona sin texto ni producto (--gx, --gy por card): por defecto arriba a la derecha. Solo bg/brand-subtle al 70 %, más abierto y sin el centro en bg/highlight.
-   Las demás variantes (exploración 2026-12-17) quedan en gris plano: el azul sale del circuito, del hover o de la flecha. */
-:host(:not([variant])) .card,
-:host([variant="degrade"]) .card { background:
-  radial-gradient(120% 110% at var(--gx) var(--gy), color-mix(in srgb, var(--chint-color-bg-brand-subtle) 70%, transparent), transparent 70%),
-  var(--chint-color-bg-subtle); }
-
-/* Patrón de circuito: fino, sin nodos, quieto. Con hover corren los pulsos. */
+  --s: min(62cqb, 64cqi); --r: var(--pad); --b: var(--pad); --pos: 100% 100%;
+  background: var(--chint-color-bg-subtle); transition: background-color .3s var(--ease); }
+/* Patrón de circuito: fino y quieto, con pads (puntos) sutiles donde termina alguna pista. Con hover corren los pulsos. */
 .circuit { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 0; opacity: .75; transition: opacity .5s var(--ease);
   /* El circuito esquiva el bloque del título (arriba a la izquierda) y la flecha: se borra ahí con una máscara. */
   -webkit-mask-image: linear-gradient(to right, transparent var(--clear-x), black calc(var(--clear-x) + 8%)), linear-gradient(to bottom, transparent var(--clear-y), black calc(var(--clear-y) + var(--u) * .5));
@@ -24,9 +17,9 @@
   mask-image: linear-gradient(to right, transparent var(--clear-x), black calc(var(--clear-x) + 8%)), linear-gradient(to bottom, transparent var(--clear-y), black calc(var(--clear-y) + var(--u) * .5));
   mask-composite: add; }
 .circuit path { vector-effect: non-scaling-stroke; }
-/* Pads del circuito (variantes «nodos» y «producto»): puntos azules de marca. */
-.circuit .node { fill: var(--chint-color-bg-brand); transition: fill .3s var(--ease); }
-.circuit .trace { fill: none; stroke: var(--chint-color-border-brand-soft); stroke-width: var(--chint-border-default); }
+/* Pad: punto chico y suave (bg/brand al 45 %), sin protagonismo. */
+.circuit .node { fill: color-mix(in srgb, var(--chint-color-bg-brand) 45%, transparent); transition: fill .3s var(--ease); }
+.circuit .trace { fill: none; stroke: color-mix(in srgb, var(--chint-color-bg-brand) 18%, transparent); stroke-width: var(--chint-border-default); transition: stroke .3s var(--ease); }
 .circuit .pulse { fill: none; stroke: var(--chint-color-bg-indigo); stroke-width: var(--chint-border-strong); stroke-linecap: round;
   stroke-dasharray: 8 92; stroke-dashoffset: 100; opacity: 0; animation: chint-bento-pulse linear infinite paused; transition: opacity .4s var(--ease); }
 @keyframes chint-bento-pulse { to { stroke-dashoffset: 0; } }
@@ -40,8 +33,8 @@
 .body { position: relative; z-index: 2; display: flex; flex-direction: column; gap: var(--chint-space-gap-xs);
   padding: var(--pad); max-inline-size: max(52%, calc(var(--u) * 2.8)); pointer-events: none; }
 .title, .meta { margin: 0; }
-.title { color: var(--chint-color-text-primary); }
-.meta { color: var(--chint-color-text-tertiary); }
+.title { color: var(--chint-color-text-primary); transition: color .3s var(--ease); }
+.meta { color: var(--chint-color-text-tertiary); transition: color .3s var(--ease); }
 .cover { color: inherit; text-decoration: none; pointer-events: auto; }
 .cover::after { content: ''; position: absolute; inset: 0; z-index: 3; }
 .cover:focus-visible { outline: none; }
@@ -55,9 +48,9 @@
 .go svg { inline-size: var(--chint-icon-md); block-size: var(--chint-icon-md); }
 
 /* Cards altas: producto grande y levantado, por encima de la flecha. */
-.card[data-i="0"] { --s: min(84cqi, 62cqb); --b: 13cqb; --r: calc((100cqi - var(--s)) / 2); --pos: 50% 50%; --gx: 100%; --gy: 0%; }
-/* Card ancha: producto a la derecha a todo el alto, separado del borde (aire a la derecha, como la grande); el vacío queda abajo a la izquierda y ahí va el azul. */
-.card[data-i="1"] { --s: min(calc(100cqb - var(--pad) * 1.5), 52cqi); --r: 7cqi; --b: var(--pad); --pos: 50% 100%; --gx: 0%; --gy: 100%; }
+.card[data-i="0"] { --s: min(84cqi, 62cqb); --b: 13cqb; --r: calc((100cqi - var(--s)) / 2); --pos: 50% 50%; }
+/* Card ancha: producto a la derecha a todo el alto, separado del borde (aire a la derecha, como la grande). */
+.card[data-i="1"] { --s: min(calc(100cqb - var(--pad) * 1.5), 52cqi); --r: 7cqi; --b: var(--pad); --pos: 50% 100%; }
 
 /* ───────── Cantidad y layout por ancho ───────── */
 /* Celular: 4 apiladas. */
@@ -71,6 +64,11 @@
 @container cards (min-width: 900px) {
   .grid { grid-template-columns: 1.4fr 1fr 1fr; grid-template-areas: "a b b" "a c d"; grid-auto-rows: calc(var(--u) * 3.3); }
   .card:nth-child(5) { display: none; }
+}
+/* Laptop (900–1299): cards más chicas, flecha más chica para que no llene (size/thumbnail-xs con icon/sm). */
+@container cards (min-width: 900px) and (max-width: 1299px) {
+  .go { inline-size: var(--chint-size-thumbnail-xs); block-size: var(--chint-size-thumbnail-xs); border-radius: var(--chint-radius-sm); }
+  .go svg { --icon-size: var(--chint-icon-sm); --icon-stroke: 2.25; inline-size: var(--icon-size); block-size: var(--icon-size); } /* trazo de icon/sm (1.5), como .icon-sm */
 }
 /* Desktop: 5 (una más, alta a la derecha). */
 @container cards (min-width: 1300px) {
@@ -91,43 +89,23 @@
 }
 
 /* ───────── Movimiento: el producto queda quieto; solo el patrón, con hover o foco ───────── */
+/* Hover: la card se pone bg/brand como las cards de familia de Descargas; texto, circuito y pads en blanco; la flecha queda
+   blanca con el ícono azul. */
 @media (hover: hover) and (pointer: fine) {
+  .card:hover { background: var(--chint-color-bg-brand); }
+  .card:hover .title { color: var(--chint-color-text-on-brand); }
+  .card:hover .meta { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
   .card:hover .circuit { opacity: .9; }
-  .card:hover .pulse { opacity: .6; animation-play-state: running; }
-  .card:hover .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
+  .card:hover .trace { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 25%, transparent); }
+  .card:hover .pulse { stroke: var(--chint-color-text-on-brand); opacity: .6; animation-play-state: running; }
+  .card:hover .node { fill: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
 }
 .card:focus-within .pulse { opacity: .6; animation-play-state: running; }
 .card:focus-within .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
 
-/* ───────── Exploración del toque azul (2026-12-17). TODO (equipo): elegir una y borrar las demás. ───────── */
-/* «nodos»: gris plano, pads azules en el circuito; con hover la card se pone bg/brand como las cards de familia de Descargas,
-   el circuito y el texto pasan a blanco y la flecha queda blanca con el ícono azul. */
-:host([variant="nodos"]) .card { transition: background-color .3s var(--ease); }
-:host([variant="nodos"]) .title,
-:host([variant="nodos"]) .meta { transition: color .3s var(--ease); }
-@media (hover: hover) and (pointer: fine) {
-  :host([variant="nodos"]) .card:hover { background: var(--chint-color-bg-brand); }
-  :host([variant="nodos"]) .card:hover .title { color: var(--chint-color-text-on-brand); }
-  :host([variant="nodos"]) .card:hover .meta { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
-  :host([variant="nodos"]) .card:hover .trace { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 25%, transparent); }
-  :host([variant="nodos"]) .card:hover .pulse { stroke: var(--chint-color-text-on-brand); }
-  :host([variant="nodos"]) .card:hover .node { fill: var(--chint-color-text-on-brand); }
-  :host([variant="nodos"]) .card:hover .go { background: var(--chint-color-bg-page); color: var(--chint-color-icon-brand); }
-}
-/* «producto»: las pistas nacen debajo del producto (pad azul pegado a él) y se van hacia afuera; con hover corren los pulsos. */
-:host([variant="producto"]) .circuit { opacity: 1; }
-/* En «nodos» y «producto» la pista se marca un poco más (bg/brand al 18 %) para que los pads no queden sueltos. */
-:host([variant="nodos"]) .trace,
-:host([variant="producto"]) .trace { stroke: color-mix(in srgb, var(--chint-color-bg-brand) 18%, transparent); }
-/* «flecha»: gris plano y circuito como hoy; el único azul en reposo es la flecha (bg/brand, ícono blanco). */
-:host([variant="flecha"]) .go { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
-@media (hover: hover) and (pointer: fine) {
-  :host([variant="flecha"]) .card:hover .go { background: var(--chint-color-bg-brand-hover); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .pulse { animation: none !important; opacity: 0 !important; }
-  :host([variant="nodos"]) .card, :host([variant="nodos"]) .title, :host([variant="nodos"]) .meta { transition: none; }
+  .card, .title, .meta, .circuit .trace, .circuit .node { transition: none; }
 }
 
 .status { margin: 0; color: var(--chint-color-text-secondary); }

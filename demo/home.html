@@ -10,20 +10,6 @@
     @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Book.TTF") format("truetype"); font-weight: 400; font-display: swap; }
     @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Bold.TTF") format("truetype"); font-weight: 700; font-display: swap; }
     body { margin: 0; }
-    /* Exploración del bento (solo demo): barra fija abajo para cambiar de variante. */
-    .demo-bento-switch {
-      position: fixed; inset-block-end: var(--chint-space-gap-md); inset-inline-start: 50%; transform: translateX(-50%); z-index: 5;
-      display: flex; align-items: center; gap: var(--chint-space-gap-md); max-inline-size: calc(100vw - 2 * var(--chint-layout-gutter));
-      padding: var(--chint-space-padding-xs) var(--chint-space-padding-md); box-sizing: border-box;
-      background: var(--chint-color-bg-page); border: var(--chint-border-default) solid var(--chint-color-border-subtle);
-      border-radius: var(--chint-radius-lg); box-shadow: var(--chint-elevation-overlay);
-      font-family: var(--chint-font-family-sans);
-    }
-    .demo-bento-switch > span {
-      flex: none; color: var(--chint-color-text-tertiary);
-      font-size: var(--chint-type-label-size); line-height: var(--chint-type-label-leading); font-weight: var(--chint-font-weight-bold);
-    }
-    .demo-bento-switch chint-tab-list { min-inline-size: 0; }
   </style>
   <script type="module" src="/src/index.js"></script>
 </head>
@@ -122,32 +108,6 @@
       <p slot="newsletter-text">Recibí lanzamientos, novedades y fichas técnicas de CHINT.</p>
     </chint-home-page>
   </main>
-    <!-- EXPLORACIÓN 2026-12-17 (solo demo): pestañas para cambiar el toque azul del bento. También por URL: ?bento=nodos -->
-    <div class="demo-bento-switch" role="region" aria-label="Variantes del bento">
-      <span>Bento</span>
-      <chint-tab-list aria-label="Variante del bento">
-        <chint-tab slot="tabs" size="sm" data-variant="degrade">Degradé (hoy)</chint-tab>
-        <chint-tab slot="tabs" size="sm" data-variant="nodos">Nodos + hover azul</chint-tab>
-        <chint-tab slot="tabs" size="sm" data-variant="producto">Circuito del producto</chint-tab>
-        <chint-tab slot="tabs" size="sm" data-variant="flecha">Flecha azul</chint-tab>
-      </chint-tab-list>
-    </div>
-    <script type="module">
-      const page = document.querySelector('chint-home-page');
-      const list = document.querySelector('.demo-bento-switch chint-tab-list');
-      const tabs = [...list.querySelectorAll('chint-tab')];
-      const apply = (v) => {
-        page.setAttribute('bento-variant', v);
-        tabs.forEach((t) => t.toggleAttribute('active', t.dataset.variant === v));
-        const url = new URL(location.href);
-        url.searchParams.set('bento', v);
-        history.replaceState(null, '', url);
-      };
-      const start = new URLSearchParams(location.search).get('bento');
-      apply(tabs.some((t) => t.dataset.variant === start) ? start : 'degrade');
-      list.addEventListener('change', () => apply(list.selected?.dataset.variant ?? 'degrade'));
-    </script>
-
     <chint-footer>
       <p slot="description">Representante oficial de CHINT en Argentina. Soluciones de protección y control eléctrico para la industria y la construcción.</p>
       <a slot="phone" href="tel:08102222882">0810-222-2882</a>
