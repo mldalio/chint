@@ -41,7 +41,7 @@
 .part[data-on] { text-decoration: underline; text-decoration-thickness: var(--chint-border-default); text-underline-offset: var(--chint-space-4); }
 
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--chint-space-gap-none); }
-.row { display: grid; grid-template-columns: auto 1fr; gap: var(--chint-space-gap-sm-md); align-items: baseline; padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm); border-radius: var(--chint-radius-sm); }
+.row { display: grid; grid-template-columns: 1fr auto; gap: var(--chint-space-gap-sm-md); align-items: start; text-align: start; padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm); border-radius: var(--chint-radius-sm); }
 .row[data-on] { background: var(--chint-color-bg-brand-subtle); }
 .seg {
   min-inline-size: var(--chint-space-48);
@@ -78,7 +78,18 @@
   }
 }
 
-/* Velo detrás del panel (DESIGN.md · Overlays): color/bg/inverse a opacity/scrim. Aísla el panel del resto de la página. */
+/* Velo detrás del panel (DESIGN.md · Overlays): color/bg/inverse a opacity/scrim alrededor de la card del producto, para
+   que se vea qué código se está explicando. El ::backdrop toma la posición y el radio de la card (--hole-*, los calcula
+   show(); el ::backdrop hereda del panel) y el velo es su sombra hacia afuera: queda a la vista solo la card, con su forma.
+   Sin card, velo completo. */
 .panel::backdrop {
   background: color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent);
+}
+.panel[data-hole]::backdrop {
+  inset: var(--hole-top) auto auto var(--hole-left);
+  inline-size: var(--hole-width);
+  block-size: var(--hole-height);
+  border-radius: var(--hole-radius);
+  background: transparent;
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent);
 }

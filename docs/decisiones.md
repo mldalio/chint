@@ -736,3 +736,11 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - `<chint-bento-categories>` pasa a la dirección elegida en `demo/explorar/home-cards.html`: card `bg/soft` con degradé `bg/brand-subtle` suave, circuito que esquiva el título y corre con hover, flecha blanca que pasa a `bg/brand`, cantidad de cards por ancho (4 · 5 · 4 · 5 · 6).
 - Sin Cargador de auto eléctrico. Orden: Riel DIN, Interruptor caja moldeada, Comando motor, Medición, Seccionador y conmutador, Factor de potencia.
 - Imagen definitiva de cada categoría: collage fijo de 3 productos de la base, armado con `demo/explorar/collage-tool` (hoy en `demo/fixtures/collages-categorias.json`; `TODO` datos: dónde se publican los PNG). Sin nodo en Figma (`TODO` diseño).
+
+## 2026-12-17 · «Cómo leer el código»: el código subrayado abre la guía
+
+- Se exploraron en la demo de 04 Productos cinco formas de presentar la guía en card/product: el ícono «i» junto a Copiar (lo de antes), el código subrayado, un link con texto, el código segmentado y dos íconos con pesos distintos. Con el «i», ninguno de los dos íconos se distinguía y la función nueva no se descubría.
+- **Elegida: código explicable.** El código lleva un subrayado punteado en azul de marca (`color/border/brand`, `border/strong`), la convención de «esto tiene explicación», y al tocarlo se abre `<chint-code-guide>`. Hover: el código pasa a `text/brand`. Copiar código sigue siendo el ícono gris (gesto conocido). Sin aviso arriba de la grilla, sin separar el código en partes al pasar el mouse y sin cursor de ayuda.
+- **Velo:** rodea la card con su forma exacta (posición y radio); quedan a la vista solo la card, con borde `border/brand`, y la guía. El clic en el velo cierra sin activar lo de abajo.
+- **Guía:** en cada fila, nombre y significado a la izquierda y la parte del código sola a la derecha.
+- **Pendiente (diseño):** dibujarlo en Figma (card/product con el código subrayado y un nodo para `<chint-code-guide>`).

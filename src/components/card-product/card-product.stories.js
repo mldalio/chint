@@ -30,7 +30,7 @@ export default {
     pills: { control: 'object', description: 'Slot pills: hasta 4 <chint-tag-feature>' },
     image: { control: 'text', description: 'Slot image (URL). Vacío: placeholder/image' },
     'show-copy-code': { control: 'boolean', description: 'En Figma viene activado; en código arranca apagado' },
-    'show-code-info': { control: 'boolean', description: 'Botón «Cómo leer el código» (sin nodo en Figma). La página lo enciende solo si el código tiene definición' },
+    'show-code-info': { control: 'boolean', description: '«Cómo leer el código» (sin nodo en Figma): el código va subrayado y abre la guía. La página lo enciende solo si el código tiene definición' },
     'show-downloads': { control: 'boolean', description: 'En Figma viene activado; en código arranca apagado' },
     href: { control: 'text', description: '«Ver producto» es el link a la ficha' },
   },
@@ -60,7 +60,7 @@ export const Content = {
   ], { min: 300, gap: 40 }),
 };
 
-/** «Cómo leer el código»: el botón emite `chint:code-info` y la página abre <chint-code-guide> con la nomenclatura del SKU (src/data/nomenclatura.js). */
+/** «Cómo leer el código»: el código subrayado emite `chint:code-info` y la página abre <chint-code-guide> con la nomenclatura del SKU (src/data/nomenclatura.js). */
 export const CodeGuide = {
   args: { 'show-code-info': true, 'show-copy-code': true },
   render: (args) => {

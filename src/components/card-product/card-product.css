@@ -78,9 +78,6 @@
   cursor: pointer;
 }
 .copy[hidden] { display: none; }
-/* «Cómo leer el código» junto a «Copiar código»: mismo ícono icon/sm y área de 24, más chico que un botón de ícono sm. */
-.code-info { margin-inline-start: calc(var(--chint-space-gap-xs) / 2); }
-:host([data-code-open]) { border-color: var(--chint-color-border-brand); }
 .copy > .icon { grid-area: 1 / 1; }
 .copy .done { visibility: hidden; color: var(--chint-color-text-success); }
 .copy.copied .done { visibility: visible; }
@@ -92,6 +89,28 @@
 @media (hover: hover) and (pointer: fine) {
   .copy:hover { color: var(--chint-color-icon-brand); }
 }
+
+/* Copiar en un grupo que no se parte: si no entra en el renglón, baja entero. */
+.tools { white-space: nowrap; }
+
+/* «Cómo leer el código» (show-code-info): el código con subrayado punteado en azul de marca (color/border/brand), la
+   convención de «esto tiene explicación»; hover en text/brand. Sin nodo en Figma (decisión 2026-12-17). */
+:host([data-guide]) .code-text {
+  text-decoration: underline dotted var(--chint-color-border-brand);
+  text-decoration-thickness: var(--chint-border-strong);
+  text-underline-offset: var(--chint-space-gap-xs);
+  border-radius: var(--chint-radius-xs);
+  cursor: pointer;
+}
+:host([data-guide]) .code-text:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :host([data-guide]) .code-text:hover { color: var(--chint-color-text-brand); }
+}
+/* Con la guía abierta, la card se marca con borde border/brand (el velo la deja a la vista). */
+:host([data-code-open]) { border-color: var(--chint-color-border-brand); }
 
 .actions { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); margin-block-start: auto; }
 .actions chint-button { flex: 1 1 0; min-inline-size: 0; }

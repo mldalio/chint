@@ -1,5 +1,6 @@
 // <chint-card-product> · Figma: card/product (1291:14651). Ver README.md.
-// Card de producto: imagen, pills (hasta 4 <chint-tag-feature>), nombre/código con botón «Copiar código», descripción y
+// Card de producto: imagen, pills (hasta 4 <chint-tag-feature>), nombre/código con botón «Copiar código» (y, con
+// show-code-info, el código subrayado que abre «Cómo leer el código»), descripción y
 // acciones «Descargas» (button Secondary, opcional) y «Ver producto» (button Primary, link a la ficha).
 // Layout (desktop · mobile-1-column · mobile-2-columns) es una prop de Figma, no un breakpoint: lo elige el listado.
 import { ChintElement } from '../../base/chint-element.js';
@@ -46,15 +47,17 @@ export class ChintCardProduct extends ChintElement {
     checkIcon.classList.add('icon-sm', 'done');
     this._copy.append(copyIcon, checkIcon);
     this._copy.addEventListener('click', () => this._copyCode());
-    // «Cómo leer el código» (opcional): la página lo muestra solo si el código tiene definición (src/data/nomenclatura.js).
-    this._codeInfo = el('button', { type: 'button', class: 'copy code-info', 'aria-label': 'Cómo leer el código', 'aria-haspopup': 'dialog' });
-    this._codeInfo.append(icon('info'));
-    this._codeInfo.firstChild.classList.add('icon-sm');
-    this._codeInfo.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.dispatchEvent(new CustomEvent('chint:code-info', { bubbles: true, composed: true, detail: { button: this._codeInfo } }));
+    // «Cómo leer el código» (opcional, show-code-info; la página lo enciende solo si el código tiene definición en
+    // src/data/nomenclatura.js): el código mismo es el disparador, con subrayado punteado en azul de marca. Es un span con
+    // rol de botón (no un <button>) para que fluya como texto y «Copiar» quede pegado a la última palabra.
+    // Sin nodo en Figma (decisión 2026-12-17, exploración «Código explicable»).
+    this._codeText = el('span', { class: 'code-text' }, this._nameSlot);
+    this._codeText.addEventListener('click', (e) => { if (this._guide) this._openGuide(e); });
+    this._codeText.addEventListener('keydown', (e) => {
+      if (this._guide && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); this._openGuide(e); }
     });
-    name.append(this._copy, this._codeInfo);
+    // Copiar va en un grupo que no se parte: si no entra en el renglón, baja entero.
+    name.append(this._codeText, el('span', { class: 'tools' }, this._copy));
     const code = el('div', { class: 'code' }, name);
 
     this._descSlot = slot('description');
@@ -75,7 +78,7 @@ export class ChintCardProduct extends ChintElement {
     this._status = el('span', { class: 'visually-hidden', role: 'status' });
 
     this.shadowRoot.append(content, actions, this._status);
-    for (const s of [this._imageSlot, this._pillsSlot, this._descSlot]) s.addEventListener('slotchange', () => this.update());
+    for (const s of [this._imageSlot, this._pillsSlot, this._descSlot, this._nameSlot]) s.addEventListener('slotchange', () => this.update());
   }
 
   update() {
@@ -93,12 +96,32 @@ export class ChintCardProduct extends ChintElement {
     else this._view.removeAttribute('href');
     this._downloads.hidden = !this.hasAttribute('show-downloads');
     this._copy.hidden = !this.hasAttribute('show-copy-code');
-    this._codeInfo.hidden = !this.hasAttribute('show-code-info');
+    this._updateGuide();
 
     const has = (s) => s.assignedNodes({ flatten: true }).some((n) => n.nodeType === 1 || n.textContent.trim());
     this._placeholder.style.display = has(this._imageSlot) ? 'none' : '';
     this._pills.hidden = !has(this._pillsSlot);
     this._desc.hidden = !has(this._descSlot);
+  }
+
+  // «Cómo leer el código»: con show-code-info, el código pasa a ser un botón que abre la guía.
+  _updateGuide() {
+    this._guide = this.hasAttribute('show-code-info');
+    this.toggleAttribute('data-guide', this._guide);
+    const text = this._nameSlot.assignedNodes({ flatten: true }).map((n) => n.textContent).join('').trim();
+    if (this._guide) {
+      this._codeText.setAttribute('role', 'button');
+      this._codeText.setAttribute('tabindex', '0');
+      this._codeText.setAttribute('aria-haspopup', 'dialog');
+      this._codeText.setAttribute('aria-label', `Cómo leer el código ${text}`);
+    } else {
+      for (const a of ['role', 'tabindex', 'aria-haspopup', 'aria-label']) this._codeText.removeAttribute(a);
+    }
+  }
+
+  _openGuide(e) {
+    e.stopPropagation();
+    this.dispatchEvent(new CustomEvent('chint:code-info', { bubbles: true, composed: true, detail: { button: this._codeText } }));
   }
 
   async _copyCode() {
