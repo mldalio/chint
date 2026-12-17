@@ -1,0 +1,62 @@
+/* Card de familia con foto (family-card.js) y su carrusel. Lo usa 05 Descargas. Solo tokens semánticos. */
+/* Carrusel de familias: section/related-products en modo bleed (a todo el ancho; la siguiente card asoma), sin su banda
+   gris ni su encabezado (el título es el de la página). */
+.family-carousel { background: transparent; padding-block: 0; }
+.family-carousel::part(heading) { display: none; }
+.family-carousel:empty { display: none; }
+
+/* Card de familia (referencia de diseño 1785:38): fondo gris, nombre y cantidad arriba, foto del producto abajo cortada
+   por el borde de la card. Con hover la card se pone azul de marca. Toda la card es un link.
+   PROVISORIO: sin nodo de componente en Figma. TODO (diseño): card y tamaños. */
+.fam-card {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: block;
+  aspect-ratio: 5 / 4;
+  padding: var(--chint-space-padding-lg);
+  overflow: hidden;
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-subtle);
+  color: var(--chint-color-text-primary);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 200ms ease-out;
+}
+.fam-card:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+/* Arriba, en una fila: nombre a la izquierda (role/body-xl-strong) y número a la derecha, en el mismo tamaño, Book y
+   text/tertiary. Si el nombre ocupa dos líneas, el número queda alineado con la primera. */
+.fam-text { position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: var(--chint-space-gap-md);
+  overflow-wrap: anywhere; transition: color 200ms ease-out; }
+.fam-count { flex: none; font-weight: var(--chint-font-weight-regular); color: var(--chint-color-text-tertiary); transition: color 200ms ease-out; }
+/* Foto: ancha, pegada abajo y cortada por el borde de la card (de la mitad del producto hacia abajo). */
+.fam-art { position: absolute; inset: 0; z-index: 0; }
+.fam-art img {
+  position: absolute;
+  inset-inline: 26%;
+  inset-block-end: -38%;
+  display: block;
+  inline-size: 48%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.fam-placeholder {
+  position: absolute;
+  inset-inline-end: var(--chint-space-padding-lg);
+  inset-block-end: var(--chint-space-padding-lg);
+  inline-size: var(--chint-icon-2xl);
+  block-size: var(--chint-icon-2xl);
+  color: var(--chint-color-icon-brand);
+  opacity: var(--chint-opacity-placeholder);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fam-card:hover { background: var(--chint-color-bg-brand); }
+  .fam-card:hover .fam-text { color: var(--chint-color-text-on-brand); }
+  .fam-card:hover .fam-count { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fam-card, .fam-text, .fam-count { transition: none; }
+}
