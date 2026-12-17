@@ -55,7 +55,9 @@ const T = {
   apply: (n) => `Ver ${fmt.format(n)} resultados`,
   removeChip: (v) => `Quitar filtro: ${v}`,
   count: (n, q) => `${fmt.format(n)} ${n === 1 ? 'producto' : 'productos'} con documentos${q ? ` para «${q}»` : ''}`,
-  familyDetail: (n) => `${fmt.format(n)} ${n === 1 ? 'producto' : 'productos'}`,
+  // Cantidad de descargas de la familia. Hoy cada producto tiene un solo archivo (la ficha técnica generada), así que es
+  // la cantidad de productos. TODO (datos): contar archivos cuando haya más tipos (catálogos, manuales, certificados, CAD).
+  familyDetail: (n) => `${fmt.format(n)} ${n === 1 ? 'descarga' : 'descargas'}`,
   sort: 'Ordenar por',
   results: 'Productos con documentos',
   loadMore: 'Cargar más productos',

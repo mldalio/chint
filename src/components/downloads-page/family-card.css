@@ -27,8 +27,9 @@
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
 }
-/* Nombre (role/body-xl-strong) y debajo la cantidad (role/body, text/tertiary), como en el bento de 01 Home. */
-.fam-text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); max-inline-size: 90%; overflow-wrap: anywhere; transition: color 200ms ease-out; }
+/* Nombre (role/body-xl-strong) y debajo la cantidad (role/body, text/tertiary), centrados (2026-12-17), con la foto centrada debajo. */
+.fam-text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--chint-space-gap-xs);
+  max-inline-size: 90%; margin-inline: auto; text-align: center; overflow-wrap: anywhere; transition: color 200ms ease-out; }
 .fam-count { color: var(--chint-color-text-tertiary); transition: color 200ms ease-out; }
 /* Foto: ancha, pegada abajo y cortada por el borde de la card (de la mitad del producto hacia abajo). */
 .fam-art { position: absolute; inset: 0; z-index: 0; }

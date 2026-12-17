@@ -15,7 +15,7 @@ const el = (tag, attrs = {}, ...children) => {
   return n;
 };
 
-/** `f`: { name, slug, href, count }. `label(n)`: texto de la cantidad («247 productos»), visible y en el nombre accesible. */
+/** `f`: { name, slug, href, count }. `label(n)`: texto de la cantidad («247 descargas» en Descargas, «247 productos» en Home), visible y en el nombre accesible. */
 export function familyCard(f, label) {
   const img = el('img', { src: `${FAMILY_IMAGE_BASE}/${f.slug}.webp`, alt: '', width: 288, height: 288, loading: 'lazy' });
   const art = el('span', { class: 'fam-art' }, img);
@@ -23,7 +23,7 @@ export function familyCard(f, label) {
   placeholder.classList.add('fam-placeholder');
   img.addEventListener('error', () => { img.remove(); art.append(placeholder); }, { once: true });
   return el('a', { class: 'fam-card', href: f.href, 'aria-label': `${f.name}, ${label(f.count)}` }, art,
-    // Nombre arriba y «247 productos» debajo, más chico (como las cards del bento de 01 Home, 2026-12-17).
+    // Nombre arriba y la cantidad debajo, más chica y centrados (2026-12-17).
     el('span', { class: 'fam-text', 'aria-hidden': 'true' },
       el('span', { class: 'fam-name role-body-xl-strong' }, f.name), el('span', { class: 'fam-count role-body' }, label(f.count))));
 }
