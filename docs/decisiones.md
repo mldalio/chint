@@ -820,5 +820,10 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - **Hover** de search/bar, field/dropdown `fill` y los campos de 09 Contacto: pasa del anillo de 2 px en `color/border/brand-soft` (casi invisible) a una línea de `border/default` en `color/border/brand`. El foco sigue con esa línea + el anillo suave. search/bar conserva `elevation/card` en hover y foco.
 - **filter/option:** etiqueta de `role/body-sm` (14) a `role/body` (16), elegida `role/body-strong`; cantidad de `role/label` (12) a `role/body-sm` (14). Con Futura, 14 quedaba chico en la columna. Mismo interlineado (24): el alto de las filas no cambia. Aplica a 04 Productos, 05 Descargas y 08 Blog.
-- **Hover de familia y subfamilia** (Control=None): sigue siendo solo el fondo `bg/subtle`, sin pasar a strong: cambiar el peso en hover hace saltar el texto (DESIGN.md §6).
+- **Hover de familia y subfamilia** (Control=None): fondo `bg/subtle` y etiqueta en strong (ver entrada siguiente).
 - **Pendiente (diseño):** reflejar en Figma.
+
+## 2026-12-18 · filter/option None: hover en strong
+
+- En las opciones de navegación (Control=None: subfamilias de 04 Productos, 08 Blog, 05 Descargas) el hover suma la etiqueta en strong al fondo `bg/subtle`: el gris solo quedaba plano. La elegida sigue en `bg/brand-subtle` con texto de marca.
+- Excepción a «no cambiar el peso en hover» (DESIGN.md §6): la etiqueta ocupa todo el ancho y la cantidad queda fija a la derecha, así que no empuja nada; a lo sumo un nombre muy largo baja a dos líneas. Checkbox y Radio no cambian (su hover es la etiqueta en `text/link`).

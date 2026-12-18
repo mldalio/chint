@@ -58,6 +58,10 @@
 @media (hover: hover) and (pointer: fine) {
   :host(:not([disabled]):not([data-chint-control="none"]):hover) .label { color: var(--chint-color-text-link); }
   :host([data-chint-control="none"]:not([disabled]):not([selected]):hover) .row { --_bg: var(--chint-color-bg-subtle); }
+  /* None (navegación: subfamilias, Blog, Descargas): en hover la etiqueta pasa a strong (pedido del equipo, 2026-12-18).
+     Excepción a «no cambiar el peso en hover» (DESIGN.md §6): la etiqueta ocupa todo el ancho y la cantidad queda fija a
+     la derecha, así que no empuja nada; a lo sumo un nombre muy largo baja a dos líneas. */
+  :host([data-chint-control="none"]:not([disabled]):not([selected]):hover) .label { font-weight: var(--chint-type-body-weight-strong); }
 }
 
 /* Selected (None): fondo de marca suave, etiqueta en color/text/brand e ícono en color/icon/brand para que llame la atención (2026-12-09; ícono 2026-12-15); pasa a
