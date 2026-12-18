@@ -1,12 +1,12 @@
 // <chint-section-related-products> · Figma: section/related-products (1311:14102). Ver README.md.
-// Sección «Productos relacionados» de la ficha: section/heading, carrusel de card/product con carousel/arrow a los lados
-// y paginación con carousel/dot. Size de Figma (Desktop · Desktop XL · Tablet · Mobile) no es atributo: media queries.
+// Sección «Productos relacionados» de la ficha: section/heading, carrusel de card/product y paginación con carousel/dot.
+// Flechas (2026-12-18): dos button/icon Primary md juntos, abajo a la derecha (controls="bottom", por defecto, en la fila
+// de los puntos) o arriba a la derecha en lugar del link (controls="top", Destacados de 01 Home). Reemplazan a
+// carousel/arrow a los lados y a las flechas con hover de `bleed`. Size de Figma (Desktop · Desktop XL · Tablet · Mobile) no es atributo: media queries.
 // Cards por página: 5 (Desktop), 3 (Tablet), 1 (Mobile). El carrusel es un contenedor con scroll horizontal y
 // scroll-snap: también se mueve con el dedo, la rueda o el teclado.
 import { ChintElement } from '../../base/chint-element.js';
 import '../section-heading/section-heading.js';
-import '../carousel-arrow/carousel-arrow.js';
-import '../button-icon/button-icon.js';
 import '../button-icon/button-icon.js';
 import '../carousel-dot/carousel-dot.js';
 import css from './section-related-products.css?inline';
@@ -20,27 +20,28 @@ const el = (tag, attrs = {}, ...children) => {
 
 export class ChintSectionRelatedProducts extends ChintElement {
   static styles = css;
-  static observedAttributes = ['href', 'target', 'show-link', 'bleed'];
+  static observedAttributes = ['href', 'target', 'show-link', 'bleed', 'controls'];
 
   render() {
     const titleSlot = el('slot', { name: 'title', slot: 'title' });
     const linkSlot = el('slot', { name: 'link', slot: 'link' }, 'Ver todos');
     this._heading = el('chint-section-heading', { part: 'heading' }, titleSlot, linkSlot);
 
-    this._prev = el('chint-carousel-arrow', { direction: 'previous', class: 'arrow' });
-    this._next = el('chint-carousel-arrow', { direction: 'next', class: 'arrow' });
-    // Con `bleed`: flechas button/icon que aparecen solo con hover o foco sobre el carrusel (TODO diseño: sin nodo en Figma).
-    this._prevB = el('chint-button-icon', { type: 'secondary', size: 'md', icon: 'arrow-left', 'aria-label': 'Anterior', class: 'arrow-bleed prev' });
-    this._nextB = el('chint-button-icon', { type: 'secondary', size: 'md', icon: 'arrow-right', 'aria-label': 'Siguiente', class: 'arrow-bleed next' });
+    // button/icon Primary md (el del buscador del navbar). TODO (diseño): sin nodo en Figma para esta ubicación.
+    this._prev = el('chint-button-icon', { type: 'primary', size: 'md', icon: 'arrow-left', 'aria-label': 'Anterior' });
+    this._next = el('chint-button-icon', { type: 'primary', size: 'md', icon: 'arrow-right', 'aria-label': 'Siguiente' });
+    this._controls = el('div', { class: 'controls', part: 'controls' }, this._prev, this._next);
     this._cardsSlot = el('slot');
     this._track = el('div', { class: 'track', part: 'track', role: 'list' }, this._cardsSlot);
-    const carousel = el('div', { class: 'carousel' }, this._prev, this._track, this._next, this._prevB, this._nextB);
+    const carousel = el('div', { class: 'carousel' }, this._track);
     this._dots = el('div', { class: 'dots' });
-    const inner = el('div', { class: 'inner' }, this._heading, carousel, this._dots);
+    this._header = el('div', { class: 'header' }, this._heading);
+    this._footer = el('div', { class: 'footer' }, this._dots);
+    const inner = el('div', { class: 'inner' }, this._header, carousel, this._footer);
     this.shadowRoot.append(inner);
 
-    for (const a of [this._prev, this._prevB]) a.addEventListener('click', () => this._go(this._page - 1));
-    for (const a of [this._next, this._nextB]) a.addEventListener('click', () => this._go(this._page + 1));
+    this._prev.addEventListener('click', () => this._go(this._page - 1));
+    this._next.addEventListener('click', () => this._go(this._page + 1));
     this._track.addEventListener('scroll', () => {
       cancelAnimationFrame(this._raf);
       this._raf = requestAnimationFrame(() => this._sync());
@@ -57,6 +58,9 @@ export class ChintSectionRelatedProducts extends ChintElement {
       else this._heading.removeAttribute(a);
     }
     this._heading.toggleAttribute('show-link', this.hasAttribute('show-link'));
+    // controls: top (junto al título) · bottom (por defecto, a la derecha de los puntos).
+    const top = this.getAttribute('controls') === 'top';
+    (top ? this._header : this._footer).append(this._controls);
   }
 
   get _cards() {
@@ -81,7 +85,8 @@ export class ChintSectionRelatedProducts extends ChintElement {
     }
     const single = pages < 2;
     this._dots.hidden = single;
-    for (const a of [this._prev, this._next, this._prevB, this._nextB]) a.hidden = single;
+    this._controls.hidden = single;
+    this._footer.hidden = single;
     this._sync();
   }
 
@@ -110,8 +115,8 @@ export class ChintSectionRelatedProducts extends ChintElement {
     const atEnd = this._track.scrollLeft + this._track.clientWidth >= this._track.scrollWidth - 1;
     this._page = atEnd ? pages - 1 : Math.min(Math.floor(index / this._perPage), pages - 1);
     [...this._dots.children].forEach((d, i) => d.toggleAttribute('active', i === this._page));
-    for (const a of [this._prev, this._prevB]) a.toggleAttribute('disabled', this._page === 0);
-    for (const a of [this._next, this._nextB]) a.toggleAttribute('disabled', this._page === pages - 1);
+    this._prev.toggleAttribute('disabled', this._page === 0);
+    this._next.toggleAttribute('disabled', this._page === pages - 1);
   }
 }
 
