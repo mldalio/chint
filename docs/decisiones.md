@@ -835,3 +835,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
   - Navegación (`href`, subfamilias de 04 Productos): fondo `bg/subtle`, strong, texto `text/brand` e ícono `icon/brand`.
   - Selección en el lugar (08 Blog, 05 Descargas): fondo `bg/subtle`, strong, texto e ícono en `text/primary` (negro), para no competir con la opción elegida, que ya es azul. `TODO` (tokens): no hay `color/icon/*` tan oscuro.
 - **accent** (títulos de página, section/heading, menu/family elegido): radio de `radius/xs` a `radius/2xs`. Sobre un ancho de 6 u 8, `radius/xs` dejaba los extremos totalmente redondeados; con 2 las esquinas quedan apenas suavizadas, como las terminaciones del logo. **Pendiente (diseño):** reflejar en Figma.
+
+## 2026-12-18 · 05 Descargas: «Centro de descargas» y títulos
+
+- El h1 pasa de «Fichas técnicas, manuales y catálogos» a **«Centro de descargas»** (demo y `src/pages/descargas.html`).
+- Las cards de tipo de documento van sin título («Buscá por tipo de descarga» se quita; se elimina el slot `types-heading`), apenas debajo del encabezado.
+- «Preguntas frecuentes» usa section/heading, con el acento como las demás secciones.

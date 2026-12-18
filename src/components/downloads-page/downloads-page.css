@@ -262,8 +262,10 @@ a.drow-title:focus-visible { outline: var(--chint-border-focus) solid var(--chin
 }
 .faq-intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-sm-md); }
 .faq-list { display: flex; flex-direction: column; min-inline-size: 0; }
-/* Título role/heading-2, bajada role/body en text/secondary (Figma #6b6b6b sin variable), link role/label-lg-strong. */
-::slotted([slot="faq-heading"]) {
+/* Título: <chint-section-heading> (con el acento, como las demás secciones; 2026-12-18). Si llega un <h2> suelto,
+   role/heading-2. Bajada role/body en text/secondary (Figma #6b6b6b sin variable), link role/label-lg-strong. */
+::slotted(chint-section-heading[slot="faq-heading"]) { align-self: stretch; }
+::slotted(h2[slot="faq-heading"]) {
   margin: 0;
   color: var(--chint-color-text-primary);
   font-family: var(--chint-font-family-sans);

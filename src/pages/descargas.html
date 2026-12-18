@@ -9,13 +9,10 @@
        TODO (equipo): URL de Contacto (contact-href). results-href: la de 03 Buscador y resultados (provisoria, docs/urls.md). -->
   <chint-downloads-page href-template="/productos/{slug}" contact-href="/contacto" results-href="/productos">
     <img slot="hero-image" src="TODO-asset/descargas/hero.jpg" alt="">
-    <h1 slot="title">Fichas técnicas, manuales y catálogos</h1>
+    <h1 slot="title">Centro de descargas</h1>
     <p slot="lead">Buscá por código, modelo o familia y descargá la documentación de cada producto CHINT.</p>
 
 
-    <chint-section-heading slot="types-heading">
-      <h2 slot="title">Buscá por tipo de descarga</h2>
-    </chint-section-heading>
     <chint-section-heading slot="families-heading" show-link href="/descargas?ver=todos">
       <h2 slot="title">Buscá por familia</h2>
     </chint-section-heading>
@@ -23,7 +20,9 @@
       <h2 slot="title">O buscá por familia</h2>
     </chint-section-heading>
 
-    <h2 slot="faq-heading">Preguntas frecuentes</h2>
+    <chint-section-heading slot="faq-heading">
+      <h2 slot="title">Preguntas frecuentes</h2>
+    </chint-section-heading>
     <p slot="faq-body">¿No encontrás lo que buscás? Escribinos y te ayudamos.</p>
     <a slot="faq-link" href="/contacto">Ir a Contacto →</a>
     <chint-faq-item slot="faq">¿Cómo encuentro la ficha técnica de un producto?<p slot="answer">Buscá el código o el modelo arriba, o elegí su familia. En la card del producto, «Descargas» muestra todos sus archivos.</p></chint-faq-item>
