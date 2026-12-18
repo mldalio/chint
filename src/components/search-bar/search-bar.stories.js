@@ -64,8 +64,8 @@ export const Content = {
  */
 export const Usage = {
   render: () => {
-    // Mismo gris que contact-page.css (TODO tokens: semántico color/bg/field). Solo para la comparación.
-    const field = `<div style="box-sizing:border-box;block-size:58px;display:flex;align-items:center;padding-inline:var(--chint-space-padding-md);border-radius:var(--chint-radius-lg);background:color-mix(in srgb, var(--chint-color-bg-soft) 50%, var(--chint-color-bg-subtle));color:var(--chint-color-text-tertiary);font:var(--chint-type-body-size)/var(--chint-type-body-leading) var(--chint-font-family-sans)">Nombre y apellido</div>`;
+    // Mismo gris que contact-page.css (color/bg/soft). Solo para la comparación.
+    const field = `<div style="box-sizing:border-box;block-size:58px;display:flex;align-items:center;padding-inline:var(--chint-space-padding-md);border-radius:var(--chint-radius-lg);background:var(--chint-color-bg-soft);color:var(--chint-color-text-tertiary);font:var(--chint-type-body-size)/var(--chint-type-body-leading) var(--chint-font-family-sans)">Nombre y apellido</div>`;
     const band = (bg, html) => `<div style="box-sizing:border-box;inline-size:420px;max-inline-size:100%;background:var(--chint-color-bg-${bg});padding:var(--chint-space-padding-xl)">${html}</div>`;
     return grid([
       ['navbar · Descargas (md) sobre bg/page', band('page', bar({ name: 'q' }))],

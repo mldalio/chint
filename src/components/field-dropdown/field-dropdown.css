@@ -75,10 +75,9 @@
 /* ---------- Fill: relleno gris plano (decisión 2026-12-18) ----------
    Sin borde visible ni sombra; hover y foco con mouse pasan a blanco con el anillo suave de search/bar (border/brand-soft);
    abierto o con foco, además, la línea color/border/brand. Lo usan results/toolbar («Ordenar por») y el formulario de
-   09 Contacto. TODO (tokens): el gris es la mezcla 50 % de bg/soft y bg/subtle (#f6f6f6), sin token (p. ej.
-   color/bg/field). TODO (diseño): agregar la propiedad a Figma. */
+   09 Contacto. Gris color/bg/soft, el mismo de la caja de filtros (filter/group Box). TODO (diseño): agregar la propiedad a Figma. */
 :host([fill]) .control {
-  background: color-mix(in srgb, var(--chint-color-bg-soft) 50%, var(--chint-color-bg-subtle));
+  background: var(--chint-color-bg-soft);
   border-color: transparent;
   box-shadow: none;
   transition: background 120ms ease, box-shadow 120ms ease;

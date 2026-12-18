@@ -43,7 +43,6 @@ Las teclas (↑ ↓ Esc) burbujean desde la barra: el panel de sugerencias del f
 
 ## Tokens
 
-- Sombra: `elevation/card` + una capa con tinte de marca (`color/bg/brand` a `opacity/overlay-pressed`, desplazamiento `space/gap/sm`, desenfoque `space/gap/2xl`), en todos los estados. **TODO** (tokens): pasarla a un estilo de efecto de Figma (p. ej. `elevation/raised`).
 - Todas las barras de búsqueda (navbar, Descargas, results/toolbar de 04 Productos, columna del Blog) son blancas y elevadas. El relleno gris plano es solo de los campos de formulario (09 Contacto), no de la búsqueda (decisión 2026-12-18; antes, el 2026-12-15, Size=sm y el atributo `fill` iban en gris).
 - Alto 64: padding `space/padding/sm` alrededor de un campo de 48 (padding `space/padding/sm-md` + interlineado 24). Fondo `color/bg/page`, radio `radius/lg`, `elevation/card`. Hover: anillo de `border/strong` en `color/border/brand-soft` (sin sombra); foco: línea de `border/default` en `color/border/brand` por fuera + el mismo anillo por dentro (el salto hover → foco es suave y el tamaño no cambia). El foco de teclado sigue con el anillo separado.
 - Borde interior de `border/default`: Empty `color/border/subtle`, Filled `color/border/default`, Focus y Typing `color/border/focus`. Compact: Empty y Filled `color/border/default`; Typing con `border/strong` (2 px).

@@ -157,10 +157,10 @@
 .label { color: var(--chint-color-text-secondary); }
 
 /* Control de 58: padding space/padding/md, radius/lg. Relleno gris plano, sin borde visible ni sombra (decisión 2026-12-15);
-   hover y foco con mouse pasan a blanco con el anillo suave de search/bar. TODO (tokens): el gris es la mezcla 50 % de
-   bg/soft y bg/subtle (#f6f6f6), sin token; igual que en search/bar. */
+   hover y foco con mouse pasan a blanco con el anillo suave de search/bar. Gris color/bg/soft, el mismo de la caja de
+   filtros y de field/dropdown fill (2026-12-18). */
 :host {
-  --_fill: color-mix(in srgb, var(--chint-color-bg-soft) 50%, var(--chint-color-bg-subtle));
+  --_fill: var(--chint-color-bg-soft);
   --_ring-hover: inset 0 0 0 var(--chint-border-strong) var(--chint-color-border-brand-soft);
   --_ring-focus: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand), inset 0 0 0 var(--chint-border-strong) var(--chint-color-border-brand-soft);
 }
