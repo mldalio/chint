@@ -849,3 +849,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Nav Desktop: `role/body-lg` (16 → 18, Book), pensado desde Wide; el reescalado Wide → Desktop queda para el sistema tipográfico por dispositivo. Hover y Open sin cambios (fondo).
 - Ficha: tab Size lg en todas las medidas con `role/heading-3` (20 → 24; el global usa 22, fuera de la escala) en el mismo peso en Default y Active. La pestaña hace de título: se quitan los títulos «Accesorios», «Compatibilidad» y «Documentos» de los paneles, que repetían el nombre de la pestaña.
 - Pendiente: reflejar en Figma (tab, menu/primary) y decidir si la nav sigue marcando la página actual (el global no lo hace).
+
+## 2026-12-18 · Suavizado de la tipografía
+
+- `ChintElement` ya no pone `-webkit-font-smoothing: antialiased` en cada `:host`. En macOS esa regla quita el engrosado que el navegador aplica al texto y Futura BT Book (400) se veía casi como Light al lado del sitio global de CHINT. El peso no cambió: sigue siendo Book (400) y Bold (700).

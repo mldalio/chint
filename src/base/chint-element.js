@@ -14,7 +14,8 @@ const baseSheet = sheet(`
 :host {
   font-family: var(--chint-font-family-sans);
   color: var(--chint-color-text-primary);
-  -webkit-font-smoothing: antialiased;
+  /* Sin -webkit-font-smoothing: antialiased (2026-12-18): en macOS afinaba Futura BT Book hasta parecer Light.
+     El texto usa el suavizado por defecto del sistema, como el sitio global de CHINT. */
 }
 :host([hidden]) { display: none !important; }
 `);
