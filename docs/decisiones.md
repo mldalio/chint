@@ -865,3 +865,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Banda en `color/bg/soft` (el gris del mega menú; antes `bg/subtle`) y padding vertical `space/section/sm` (40 → 64).
 - Las flechas pasan a dos **button/icon Primary md** juntos (el del buscador del navbar), en lugar de carousel/arrow a los costados y de las flechas con hover de `bleed`. Atributo `controls`: `bottom` (por defecto; esquina inferior derecha, en la fila de los puntos) en la ficha, donde arriba está «Ver todos»; `top` (arriba a la derecha) en Destacados de 01 Home.
 - 01 Home: Destacados sin «Ver todos» (llevaba a todo el catálogo); se quita el atributo `featured-href`. Figma sin reflejar.
+
+## 2026-12-18 · navbar Mobile: botones de ícono todos azules
+
+- En el navbar Mobile y Tablet, Menú (`menu`) y Cerrar (`x`) pasan de button/icon Secondary (gris) a **Primary** (azul), como Buscar. Al lado de uno azul, el gris se leía como deshabilitado; el color no marca jerarquía entre acciones del mismo nivel. Figma sin reflejar.

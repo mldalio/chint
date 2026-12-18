@@ -82,7 +82,8 @@ export class ChintNavbar extends ChintElement {
     const nav = el('nav', { class: 'nav', 'aria-label': T.nav }, this._menu);
     const search = (this._searchButton = el('chint-button-icon', { class: 'search', type: 'primary', size: 'md', icon: 'search', 'aria-label': T.search, 'aria-controls': this._ids.search }));
     search.addEventListener('click', () => (this._searchPanel.hidden ? this.openSearch() : this.closeSearch()));
-    this._menuButton = el('chint-button-icon', { class: 'menu-button', type: 'secondary', size: 'md', icon: 'menu', 'aria-label': T.openMenu });
+    // Menú y Cerrar en Primary, como Buscar (2026-12-18): un botón gris al lado de uno azul parecía deshabilitado.
+    this._menuButton = el('chint-button-icon', { class: 'menu-button', type: 'primary', size: 'md', icon: 'menu', 'aria-label': T.openMenu });
     this._menuButton.addEventListener('click', () => this.openDrawer());
     const actions = el('div', { class: 'actions' }, search, this._menuButton);
     const container = el('div', { class: 'container' }, this._home, el('div', { class: 'end' }, nav, actions));
@@ -128,7 +129,7 @@ export class ChintNavbar extends ChintElement {
 
     // ── Drawer (Mobile y Tablet) ──
     this._drawer = el('dialog', { class: 'drawer', id: this._ids.drawer, 'aria-label': T.nav, part: 'drawer' });
-    const close = el('chint-button-icon', { type: 'secondary', size: 'md', icon: 'x', 'aria-label': T.closeMenu });
+    const close = el('chint-button-icon', { type: 'primary', size: 'md', icon: 'x', 'aria-label': T.closeMenu });
     close.addEventListener('click', () => this.closeDrawer());
     const drawerSearch = el('chint-button-icon', { type: 'primary', size: 'md', icon: 'search', 'aria-label': T.search });
     drawerSearch.addEventListener('click', () => {
