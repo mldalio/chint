@@ -453,7 +453,8 @@ export class ChintDownloadsPage extends ChintElement {
     ];
     const allFamilies = families.reduce((n, f) => n + f.count, 0);
     const familyItems = [{ value: '', label: T.allFamilies, count: allFamilies, selected: !this._data.family }, ...families];
-    const options = (title, name, items, onPick) => el('chint-filter-group', { type: 'box', open: true },
+    // Como 08 Blog: en la columna, grupos Type=Divider (sin caja, línea debajo del primero); en el drawer, Type=Box.
+    const options = (title, name, items, onPick, { type = 'box', divider = false } = {}) => el('chint-filter-group', { type, open: true, 'show-divider': divider || null },
       el('span', { slot: 'title' }, title),
       items.map((f) => {
         const opt = el('chint-filter-option', { slot: 'options', control: 'none', name, value: f.value || 'all', selected: f.selected || null, 'show-count': true, disabled: f.count === 0 && !f.selected ? true : null },
@@ -461,10 +462,13 @@ export class ChintDownloadsPage extends ChintElement {
         opt.addEventListener('change', () => { if (opt.checked) onPick(f.value || null); });
         return opt;
       }));
-    const groups = (prefix) => [
-      options(T.docTypes, `${prefix}-tipo`, types, (v) => this._setType(v)),
-      options(T.families, `${prefix}-familia`, familyItems, (v) => this._setFamily(v)),
-    ];
+    const groups = (prefix) => {
+      const type = prefix === 'aside' ? 'divider' : 'box';
+      return [
+        options(T.docTypes, `${prefix}-tipo`, types, (v) => this._setType(v), { type, divider: type === 'divider' }),
+        options(T.families, `${prefix}-familia`, familyItems, (v) => this._setFamily(v), { type }),
+      ];
+    };
     this._asideGroup.replaceChildren(...groups('aside'));
     this._drawerGroups.replaceChildren(...groups('drawer'));
 
