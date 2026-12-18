@@ -7,7 +7,7 @@
 //   con resultados: filtro de familia + results/toolbar + lista de filas (EXPLORACIÓN 2026-12-17, rama
 //                   explore/descargas-fila: sin grilla ni selector de vista). Dos modos:
 //                   · producto (?q, ?familia, ?ver=todos): una fila por producto, «Ver descargas» abre modal/product-downloads
-//                   · documento (?tipo=ficha-tecnica, desde «Buscá por tipo de descarga»): una fila por documento,
+//                   · documento (?tipo=ficha-tecnica, desde las cards de tipo de documento): una fila por documento,
 //                     «Descargar ficha» baja el archivo directo, sin modal
 //                   Tipo de documento y Familia se eligen en la columna (no son filtros aplicados: sin chips ni
 //                   «Borrar filtros» en la barra; en Mobile y Tablet, el botón Filtros abre el drawer). 2026-12-18.
@@ -176,9 +176,9 @@ export class ChintDownloadsPage extends ChintElement {
         el('div', { class: 'empty-actions' }, this._suggestAction, this._advisor),
         this._siteSearch)));
 
-    // ── Explorá por tipo de documento (estado inicial): card/family md con el ícono glass de cada tipo.
+    // ── Tipos de documento (estado inicial): card/family md con el ícono glass de cada tipo, sin título: las cards
+    // van apenas debajo del encabezado (2026-12-18).
     this._types = el('section', { class: 'types', hidden: true }, inner('',
-      el('div', { class: 'heading' }, slot('types-heading')),
       el('div', { class: 'family-grid' }, DOC_TYPES.map((t) => {
         const card = el('chint-card-family', { size: 'md', layout: 'leading', 'show-image': true, ...(t.href ? { 'show-arrow': true, href: t.href } : {}) },
           el('chint-icon-glass', { slot: 'image', icon: t.icon, size: 'lg' }), t.name, el('span', { slot: 'detail' }, t.detail));

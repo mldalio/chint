@@ -21,14 +21,13 @@ El estado sale de la URL (`docs/urls.md`):
 ```html
 <chint-downloads-page href-template="/productos/{slug}" contact-href="/contacto" results-href="/productos">
   <img slot="hero-image" src="…" alt="">
-  <h1 slot="title">Fichas técnicas, manuales y catálogos</h1>
+  <h1 slot="title">Centro de descargas</h1>
   <p slot="lead">Buscá por código, modelo o familia y descargá la documentación de cada producto CHINT.</p>
 
-  <chint-section-heading slot="types-heading"><h2 slot="title">Explorá por tipo de documento</h2></chint-section-heading>
   <chint-section-heading slot="families-heading" show-link href="/descargas?ver=todos"><h2 slot="title">Explorá por familia</h2></chint-section-heading>
   <chint-section-heading slot="families-empty-heading" show-link href="/descargas?ver=todos"><h2 slot="title">O explorá por familia</h2></chint-section-heading>
 
-  <h2 slot="faq-heading">Preguntas frecuentes</h2>
+  <chint-section-heading slot="faq-heading"><h2 slot="title">Preguntas frecuentes</h2></chint-section-heading>
   <p slot="faq-body">¿No encontrás lo que buscás? Escribinos y te ayudamos.</p>
   <a slot="faq-link" href="/contacto">Ir a Contacto →</a>
   <chint-faq-item slot="faq">¿Cómo encuentro la ficha técnica de un producto?<p slot="answer">…</p></chint-faq-item>
@@ -59,9 +58,8 @@ El estado sale de la URL (`docs/urls.md`):
 | --- | --- | --- |
 | `hero-image` | `<img alt="">` | Foto de fondo del encabezado (decorativa), con velo `color/bg/brand` y la onda de marca (SVG de Figma, dentro del componente). |
 | `title` · `lead` | `<h1>` · `<p>` | `role/heading-2` y `role/body` en `color/text/inverse`, centrados. |
-| `types-heading` | section/heading | «Explorá por tipo de documento» (estado inicial, antes de las familias): card/family md con un ícono glass (`<chint-icon-glass>`) por tipo. **Provisorio, sin nodo en Figma**: solo Fichas técnicas lleva link (`?ver=todos`); el resto queda sin link hasta que la base tenga esos archivos. |
 | `families-heading` · `families-empty-heading` | section/heading | El primero en el estado inicial; el segundo («O explorá por familia») en el sin resultados. |
-| `faq-heading` · `faq-body` · `faq-link` · `faq` | `<h2>` · `<p>` · `<a>` · `<chint-faq-item>` | Solo en el estado inicial. Intro (1 parte) + lista (2 partes); apilado por debajo de 1024. |
+| `faq-heading` · `faq-body` · `faq-link` · `faq` | `<chint-section-heading>` (con `<h2 slot="title">`; también acepta un `<h2>` suelto) · `<p>` · `<a>` · `<chint-faq-item>` | Solo en el estado inicial. Intro (1 parte) + lista (2 partes); apilado por debajo de 1024. |
 | `cta` | `<chint-cta-contact>` | En los tres estados. Desde 2026-12-02, el mismo cta/contact de 03 Buscador y resultados. |
 
 ## Datos
@@ -87,3 +85,5 @@ El estado sale de la URL (`docs/urls.md`):
 - Imagen de cada familia en la base (card/family Leading muestra una miniatura).
 - Tokens: velo del encabezado al 55 % (se usa `opacity/scrim`, mismo valor); ancho de 960 del buscador (se usa 2 × `layout/measure-wide`); radio de 6 del aviso (`radius/sm`); gap de 6 de las ideas; paddings y gaps del encabezado escritos a mano.
 - URL de la página de resultados del buscador general (`results-href`; provisoria `/productos`, 03 Buscador y resultados).
+
+Cards de tipo de documento (estado inicial): card/family md con un ícono glass (`<chint-icon-glass>`) por tipo, sin título, apenas debajo del encabezado (2026-12-18). **Provisorio, sin nodo en Figma**: solo Fichas técnicas lleva link; el resto queda sin link hasta que la base tenga esos archivos.
