@@ -38,11 +38,12 @@
 /* Size lg (la ficha, 2026-12-18): la pestaña hace de título de su panel, como en el sitio global (22, sin token:
    se usa role/body-xl-strong, 18 → 20), en el mismo peso en los dos estados; la cantidad, en role/body-xl.
    Como el global, la línea pasa el ancho de la palabra (padding lateral space/padding/lg) y queda separada del texto
-   (space/padding/lg abajo). Las pestañas van juntas: el aire entre textos es el padding (tab/list sin gap en la ficha).
+   (space/padding/xl abajo). Las pestañas van juntas: el aire entre textos es el padding (tab/list sin gap en la ficha).
    TODO (diseño): reflejar en Figma (lg en role/body-xl con Active strong, padding 0 lateral). */
 :host([data-chint-size="lg"]) .tab {
   padding-inline: var(--chint-space-padding-lg);
-  padding-block: var(--chint-space-padding-md) var(--chint-space-padding-lg);
+  /* Abajo más que a los costados (global: 24 · 34): space/padding/xl (24 → 32), el token más cercano a 34. */
+  padding-block: var(--chint-space-padding-md) var(--chint-space-padding-xl);
 }
 :host([data-chint-size="lg"]) .count { color: var(--chint-color-text-tertiary); }
 
