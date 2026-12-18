@@ -810,3 +810,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - **control/checkbox:** radio `radius/xs` (4) en vez de `radius/2xs` (2), el que DESIGN.md indica para elementos ≤ 20 px.
 - **05 Descargas:** «Ordenar por» solo con el valor (Label inside apagado), como en Mobile.
 - **Pendiente (diseño):** reflejar en Figma (filter/option, control/checkbox, regla de filtros).
+
+## 2026-12-18 · 05 Descargas: cantidad y «Ordenar por» en una fila
+
+- results/toolbar sin buscador: la cantidad ocupa el lugar del buscador, en la misma fila que el orden y centrada con él (antes, fila propia arriba). 04 Productos (con buscador) no cambia.
+- En Descargas, «Ordenar por» mide `layout/card-min` (280) con `--chint-results-toolbar-trailing`: el valor y el menú abierto no quedan apretados.

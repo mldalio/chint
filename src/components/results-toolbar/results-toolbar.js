@@ -127,10 +127,13 @@ export class ChintResultsToolbar extends ChintElement {
       this._toolbar.style.gridTemplateColumns = controls.map((a) => (a === 'trail' ? 'minmax(0, 1fr)' : 'auto')).join(' ');
     } else {
       // Cantidad; buscador (todo el ancho que queda) · orden y vista (el ancho de una card, si la página lo pasa); chips.
-      const main = [search ? 'search' : '.', trail && 'trail'].filter(Boolean);
+      // Sin buscador (05 Descargas): la cantidad ocupa su lugar, en la misma fila que el orden y centrada con él
+      // (2026-12-18).
+      const inline = !search && count;
+      const main = [search ? 'search' : inline ? 'count' : '.', trail && 'trail'].filter(Boolean);
       cols = main.length;
       const full = (a) => row(...Array(cols).fill(a));
-      rows = [count && full('count'), row(...main), first && full('first')];
+      rows = [count && !inline && full('count'), row(...main), first && full('first')];
       this._toolbar.style.gridTemplateColumns = cols > 1 ? 'minmax(0, 1fr) var(--chint-results-toolbar-trailing, auto)' : 'minmax(0, 1fr)';
     }
     this._toolbar.style.gridTemplateAreas = rows.filter(Boolean).join(' ');
