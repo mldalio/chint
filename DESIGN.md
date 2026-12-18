@@ -275,7 +275,7 @@ Desde 2026-11-30. Medidas fijas que comparten varios componentes y no son espaci
 | Token | Valor | Uso |
 | --- | --- | --- |
 | `size/thumbnail` | 52 | Lado de la miniatura de producto o archivo en filas de lista (product/related-row, product/compatibility-link, document/row). |
-| `size/accent-width` · `size/accent-height` | 8 · 32 (alias `space/8` · `space/32`) | Acento de títulos de sección (accent Menu=Menu2, en section/heading). |
+| `size/accent-width` · `size/accent-height` | 8 · 32 (alias `space/8` · `space/32`) | Acento de títulos de sección (accent Menu=Menu2, en section/heading). En código, radio `radius/2xs` (2026-12-18). |
 | `size/thumbnail-lg` | 80 (alias `space/80`) | Imagen de card/family Size sm (mega menú). |
 | `size/thumbnail-sm` · `size/thumbnail-xs` | 40 · 32 (alias `space/40` · `space/32`) | Miniatura de search/suggestion Size md · sm. Desde 2026-12-01. |
 | `size/play` | 56 (alias `space/56`) | Ícono de play sobre la miniatura de un video (card/blog-article Type=Video). Desde 2026-12-01. |
@@ -382,7 +382,7 @@ Estilos de texto de Figma (tamaño/interlineado en px). En código son clases `.
 - **Tracking:** los títulos grandes en Futura Bold se cierran (negativo); el texto de lectura queda en 0. En Figma es el `letterSpacing` del estilo en % (no se puede enlazar a una variable en %). En código sale como `--chint-type-<rol>-tracking` (en em) en `tokens.css` y como `letter-spacing` en la clase `.role-*`; los encabezados que llegan por slot usan la variable. El eyebrow (text/eyebrow, en mayúsculas) lleva +6 % en su capa, no en el estilo.
 - `TODO` (diseño): la página 00 Tokens muestra roles que no existen como estilos de texto (por ejemplo `role/heading-1-bold`, `role/heading-3-light`, `role/body-medium`, `role/caption`). En código solo existen los 17 de la tabla.
 - `TODO` (diseño): `role/body-sm` sigue en 14/24 (interlineado de 1,71, suelto para metadatos de dos líneas). Pasarlo a 14/20 achica 4 px los controles que lo usan y ajustan al contenido (button md 48 → 44, sm 40 → 36, tab sm). Primero hay que darles a esos controles un rol propio de etiqueta o un alto fijo.
-- No crear estilos por estado. **No cambiar el peso en hover**: hace saltar el layout. Excepción (2026-12-18): filter/option Control=None (navegación de subfamilias, Blog y Descargas) pasa a strong y a `text/brand` (ícono `icon/brand`) en hover; la etiqueta ocupa todo el ancho y la cantidad queda fija, así que no empuja nada.
+- No crear estilos por estado. **No cambiar el peso en hover**: hace saltar el layout. Excepción (2026-12-18): filter/option Control=None (navegación de subfamilias, Blog y Descargas) pasa a strong en hover, en `text/brand` (ícono `icon/brand`) cuando es navegación (`href`, subfamilias de 04 Productos) y en `text/primary` cuando se elige en el lugar (Blog, Descargas, donde la elegida ya es azul); la etiqueta ocupa todo el ancho y la cantidad queda fija, así que no empuja nada.
 - Si un diseño tiene un tamaño fuera de la escala, se normaliza al rol más cercano.
 - Mayúsculas de interfaz: el dato va en caja normal y la mayúscula la pone el estilo (`text-transform`). Los textos que vienen de la base se muestran como llegan, salvo las descripciones de producto y los nombres de categoría, familia, subfamilia y tipo, que se pasan a minúsculas con mayúscula inicial y sin repetir su categoría (decisiones 2026-12-09).
 
