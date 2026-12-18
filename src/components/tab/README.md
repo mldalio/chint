@@ -26,7 +26,7 @@ Figma: [tab · 520:124](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wire
 
 - Texto: sm `role/body-sm`, md `role/body`; Active en la variante strong y `color/text/brand`. lg (la ficha, 2026-12-18): `role/body-xl-strong` en Default y Active (la pestaña hace de título de su panel), cantidad `role/body-xl` en `color/text/tertiary`; padding lateral `space/padding/lg` e inferior `space/padding/xl` (como el global: 24 · 34), para que la línea pase el ancho de la palabra y quede separada del texto (como el sitio global). Figma tiene lg en `role/body-xl` (`TODO` reflejar). Ya no se pisa el tamaño a 18 px.
 - Default: `color/text/tertiary` (sm, md) o `color/text/secondary` (lg).
-- Línea inferior de 4 (`border/strong` × 2, 2026-12-18, `TODO` token; Figma 2): `color/border/brand` en Active, transparente en Default (no cambia el alto). menu/primary usa el mismo indicador en 2 (`border/strong`), por su texto más chico.
+- Línea inferior de 4 (`border/strong` × 2, 2026-12-18, `TODO` token; Figma 2): `color/border/brand` en Active, transparente en Default (no cambia el alto). menu/primary usa el mismo indicador en 3, por su texto más chico.
 - Alto 52 (sm), 56 (md), 60 (lg).
 
 ## Comportamiento
