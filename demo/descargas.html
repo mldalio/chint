@@ -20,7 +20,7 @@
        Sin resultados (sin sugerencia): /descargas?q=zzzz
        EXPLORACIÓN (rama explore/descargas-fila): resultados solo en fila.
        Modo producto («Ver descargas» → modal): /descargas?q=NXB-63 · Modo documento («Descargar ficha», sin modal):
-       /descargas?tipo=ficha-tecnica (o la card «Fichas técnicas»). Estilo de fila: &fila=con-boton · &fila=sin-boton -->
+       /descargas?tipo=ficha-tecnica (o la card «Fichas técnicas»). -->
     <chint-navbar product-href="/demo/ficha.html?producto={slug}">
       <a slot="links" href="/productos" data-chint-menu="products">Productos</a>
       <a slot="links" href="/descargas" aria-current="page">Descargas</a>
@@ -66,32 +66,6 @@
       </chint-cta-contact>
     </chint-downloads-page>
   </main>
-  <!-- EXPLORACIÓN: selector del estilo de fila (no va a Webflow). -->
-  <div class="explore-switch" role="group" aria-label="Estilo de fila (exploración)">
-    <span>Fila:</span>
-    <button type="button" data-fila="con-boton">Con botón</button>
-    <button type="button" data-fila="sin-boton">Sin botón</button>
-  </div>
-  <style>
-    .explore-switch { position: fixed; inset: auto 16px 16px auto; z-index: 10; display: flex; gap: 6px; align-items: center; padding: 8px 10px; border-radius: 12px; background: #081029; color: #fff; font: 14px/1 system-ui, sans-serif; box-shadow: 0 4px 16px rgb(0 0 0 / .25); }
-    .explore-switch button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid #ffffff55; background: none; color: inherit; cursor: pointer; }
-    .explore-switch button[aria-pressed="true"] { background: #fff; color: #081029; }
-  </style>
-  <script type="module">
-    const page = document.querySelector('chint-downloads-page');
-    const buttons = document.querySelectorAll('.explore-switch [data-fila]');
-    const apply = (fila) => {
-      page.setAttribute('row-style', fila === 'sin-boton' ? 'link' : 'button');
-      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.fila === fila));
-    };
-    apply(new URLSearchParams(location.search).get('fila') || 'con-boton');
-    for (const b of buttons) b.addEventListener('click', () => {
-      const q = new URLSearchParams(location.search);
-      q.set('fila', b.dataset.fila);
-      history.replaceState(history.state, '', `${location.pathname}?${q}${location.hash}`);
-      apply(b.dataset.fila);
-    });
-  </script>
     <chint-footer>
       <p slot="description">Representante oficial de CHINT en Argentina. Soluciones de protección y control eléctrico para la industria y la construcción.</p>
       <a slot="phone" href="tel:08102222882">0810-222-2882</a>

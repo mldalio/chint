@@ -209,9 +209,11 @@
   flex: none;
   display: grid;
   place-items: center;
-  inline-size: var(--chint-size-thumbnail-lg);
-  block-size: var(--chint-size-thumbnail-lg);
-  padding: var(--chint-space-padding-xs);
+  /* Más grande que size/thumbnail-lg (80), para que se aprecie el producto (2026-12-18): 1,5 × 80 = 120.
+     TODO (tokens): sin semántico de 120 (p. ej. size/thumbnail-xl). */
+  inline-size: calc(var(--chint-size-thumbnail-lg) * 1.5);
+  block-size: calc(var(--chint-size-thumbnail-lg) * 1.5);
+  padding: var(--chint-space-padding-sm);
   box-sizing: border-box;
   overflow: hidden;
   background: var(--chint-color-bg-subtle);
@@ -219,13 +221,10 @@
 }
 .drow-thumb img { inline-size: 100%; block-size: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .drow-thumb .icon { color: var(--chint-color-icon-brand); opacity: var(--chint-opacity-placeholder); }
-.drow-texts { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); overflow-wrap: anywhere; }
-/* Modo documento: tipo y formato arriba del código, en text/brand (como text/eyebrow, sin mayúsculas). */
-.drow-kind { display: inline-flex; align-items: center; gap: var(--chint-space-gap-xs); color: var(--chint-color-text-brand); }
-.drow-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-xs) var(--chint-space-gap-sm); }
+.drow-texts { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-xs); overflow-wrap: anywhere; }
 .drow-title { color: var(--chint-color-text-primary); text-decoration: none; }
 a.drow-title:focus-visible { outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: 2px; border-radius: var(--chint-radius-2xs); }
-.drow-pills { display: inline-flex; flex-wrap: wrap; gap: var(--chint-space-gap-xs); }
+/* Descripción role/body (16) en text/secondary, hasta 2 líneas. */
 .drow-detail {
   color: var(--chint-color-text-secondary);
   display: -webkit-box;
@@ -234,43 +233,12 @@ a.drow-title:focus-visible { outline: var(--chint-border-focus) solid var(--chin
   line-clamp: 2;
   overflow: hidden;
 }
+/* Modo documento: tipo y formato en una pastilla gris (tag/feature) debajo de la descripción (2026-12-18). */
+.drow-kind { display: flex; margin-block-start: var(--chint-space-gap-xs); }
 .drow-act { flex: none; }
 
-/* Sin botón: el <button> cubre toda la fila con su ::after; al final, la etiqueta en text/link y el ícono en un
-   círculo bg/brand-subtle (icon/brand). Hover: borde border/brand, título text/brand, círculo bg/brand. */
-.drow-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--chint-space-gap-sm-md);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--chint-color-text-link);
-  font: inherit;
-  cursor: pointer;
-}
-.drow-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.drow-link:focus-visible { outline: none; }
-.drow--link:has(.drow-link:focus-visible) { outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: 2px; }
-.drow-link-icon {
-  display: grid;
-  place-items: center;
-  inline-size: var(--chint-size-thumbnail-sm);
-  block-size: var(--chint-size-thumbnail-sm);
-  border-radius: var(--chint-radius-full);
-  background: var(--chint-color-bg-brand-subtle);
-  color: var(--chint-color-icon-brand);
-}
 @media (hover: hover) and (pointer: fine) {
   a.drow-title:hover { color: var(--chint-color-text-link-hover); text-decoration: underline; }
-  .drow--link:hover { border-color: var(--chint-color-border-brand); }
-  .drow--link:hover .drow-title { color: var(--chint-color-text-brand); }
-  .drow--link:hover .drow-link { color: var(--chint-color-text-link-hover); }
-  .drow--link:hover .drow-link-icon { background: var(--chint-color-bg-brand); color: var(--chint-color-text-on-brand); }
-}
-.drow--link:active .drow-link-icon { background: var(--chint-color-bg-brand-pressed); color: var(--chint-color-text-on-brand); }
-@media (prefers-reduced-motion: no-preference) {
-  .drow--link, .drow-title, .drow-link, .drow-link-icon { transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
 }
 .paging {
   display: flex;
@@ -337,12 +305,10 @@ a.drow-title:focus-visible { outline: var(--chint-border-focus) solid var(--chin
   .results-body { padding-inline: 0; }
   .toolbar, .paging, .list-empty { padding-inline: var(--chint-layout-gutter); }
   .list, .sk-rows { padding-inline: var(--chint-layout-gutter); }
-  /* Con botón: la acción baja debajo de los textos, a todo el ancho. Sin botón: solo el círculo, sin etiqueta. */
+  /* La acción baja debajo de los textos, a todo el ancho; miniatura de size/thumbnail-lg (80). */
   .drow { flex-wrap: wrap; align-items: flex-start; gap: var(--chint-space-gap-md); padding: var(--chint-space-padding-sm-md); }
-  .drow-thumb { inline-size: var(--chint-size-thumbnail); block-size: var(--chint-size-thumbnail); }
-  .drow:not(.drow--link) .drow-act { flex-basis: 100%; }
-  .drow--link { flex-wrap: nowrap; align-items: center; }
-  .drow-link-label { display: none; } /* el nombre accesible está en el aria-label del botón */
+  .drow-thumb { inline-size: var(--chint-size-thumbnail-lg); block-size: var(--chint-size-thumbnail-lg); padding: var(--chint-space-padding-xs); }
+  .drow-act { flex-basis: 100%; }
   .empty-actions { flex-direction: column; align-self: stretch; }
   .empty-actions chint-button { inline-size: 100%; }
 }
