@@ -45,7 +45,7 @@
 .icon { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
 
 /* ── Device=Desktop ───────────────────────────────
-   Pastilla de 40 (role/body 24 + space/padding/sm × 2), radius/md como los controles de 40–50. */
+   Pastilla de 40–44 (role/body-lg 24–28 + space/padding/sm × 2; 2026-12-18, antes role/body), radius/md como los controles de 40–50. */
 .button[data-device="desktop"] {
   gap: var(--chint-space-gap-xs);
   padding-block: var(--chint-space-padding-sm);
@@ -55,18 +55,22 @@
 }
 .button[data-device="desktop"] .icon { color: var(--chint-color-icon-default); }
 
-/* Current page: texto en color/text/brand y un indicador de border/strong en gradient/brand al pie de la
-   pastilla, del ancho del contenido. Es el único trazo del ítem: Hover y Open no suman otra línea. */
+/* Current page: texto en color/text/brand y un indicador sólido en color/border/brand del ancho del texto
+   (2026-12-18, como el sitio global de CHINT). Dentro del navbar, el indicador baja hasta el borde inferior de la
+   barra (--chint-menu-primary-indicator-offset, que pone <chint-navbar>); suelto, va al pie de la pastilla.
+   Es el único trazo del ítem: Hover y Open no suman otra línea.
+   TODO (diseño): grosor de indicador sin token (4 = border/strong × 2, el mismo que tab). */
 .button[data-device="desktop"][aria-current="page"] { color: var(--chint-color-text-brand); }
 .button[data-device="desktop"][aria-current="page"] .icon { color: var(--chint-color-icon-brand); }
 .button[data-device="desktop"][aria-current="page"]::after {
   content: "";
   position: absolute;
   inset-inline: var(--chint-space-padding-sm-md);
-  inset-block-end: 0;
-  block-size: var(--chint-border-strong);
-  border-radius: var(--chint-radius-2xs);
-  background: var(--chint-gradient-brand);
+  inset-block-end: var(--chint-menu-primary-indicator-offset, 0);
+  block-size: calc(var(--chint-border-strong) * 2);
+  border-start-start-radius: var(--chint-radius-2xs);
+  border-start-end-radius: var(--chint-radius-2xs);
+  background: var(--chint-color-border-brand);
 }
 
 /* Open: el panel que controla está abierto. color/bg/brand-subtle + color/text/brand (mismo peso) y el

@@ -1,6 +1,8 @@
 /* <chint-tab> · Figma: tab (520:124). Solo tokens semánticos.
-   La línea inferior de 2 px (border/strong) está siempre: transparente en Default y color/border/brand en Active,
-   así la pestaña no cambia de alto al activarse (en Figma, Active mide 2 px más). */
+   La línea inferior está siempre: transparente en Default y color/border/brand en Active, así la pestaña no cambia
+   de alto al activarse (en Figma, Active mide 2 px más). Desde 2026-12-18 mide 4 (border/strong × 2), el mismo
+   indicador que menu/primary en la nav, para que se lea (como el sitio global de CHINT).
+   TODO (diseño): grosor de indicador sin token; en Figma, 2. */
 :host {
   display: inline-flex;
   flex: none;
@@ -23,18 +25,19 @@
   /* TODO (diseño): gap de 6 px enlazado al primitivo space/6, sin semántico; se usa space/gap/xs. */
   gap: var(--chint-space-gap-xs);
   /* TODO (diseño): 14 px sin token; se arma con space/padding/sm-md + border/strong (12 + 2). */
-  padding-block: var(--chint-space-padding-md) calc(var(--chint-space-padding-sm-md) + var(--chint-border-strong));
-  border-block-end: var(--chint-border-strong) solid transparent;
+  padding-block: var(--chint-space-padding-md) var(--chint-space-padding-sm-md);
+  border-block-end: calc(var(--chint-border-strong) * 2) solid transparent;
   color: var(--_fg);
   white-space: nowrap;
 }
 :host([data-chint-size="sm"]) .tab {
-  padding-block: calc(var(--chint-space-padding-sm-md) + var(--chint-border-strong)) var(--chint-space-padding-sm-md);
+  padding-block: calc(var(--chint-space-padding-sm-md) + var(--chint-border-strong)) calc(var(--chint-space-padding-sm-md) - var(--chint-border-strong));
 }
 :host([active]) .tab { border-block-end-color: var(--chint-color-border-brand); }
 
-/* 18 px en la ficha. No hay un role fijo de 18: role/body es 16 y role/body-lg es fluido (16–18). */
-.label,
-.count { font-size: var(--chint-font-size-18); }
+/* Size lg (la ficha, 2026-12-18): la pestaña hace de título de su panel, como en el sitio global (22 en Wide).
+   Se normaliza a role/heading-3 (20 → 24), en el mismo peso en los dos estados; la cantidad, en role/body-xl.
+   TODO (diseño): Figma tiene lg en role/body-xl · body-xl-strong. */
+:host([data-chint-size="lg"]) .count { color: var(--chint-color-text-tertiary); }
 
 .count[hidden] { display: none; }

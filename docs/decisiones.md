@@ -841,3 +841,11 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - El h1 pasa de «Fichas técnicas, manuales y catálogos» a **«Centro de descargas»** (demo y `src/pages/descargas.html`).
 - Las cards de tipo de documento van sin título («Buscá por tipo de descarga» se quita; se elimina el slot `types-heading`), apenas debajo del encabezado.
 - «Preguntas frecuentes» usa section/heading, con el acento como las demás secciones.
+
+## 2026-12-18 · Indicador de página actual (nav) y de pestaña activa (ficha)
+
+- Referencia: el sitio global de CHINT. La página actual de la nav se marca con una **línea sólida en `color/border/brand`, de 4** (`border/strong` × 2, sin token de grosor), del ancho del texto y **pegada al borde inferior de la barra** (no al pie de la pastilla). Reemplaza la línea de 2 en `gradient/brand`, que se perdía: su extremo celeste no llega a 3:1 sobre blanco.
+- Las pestañas usan el mismo indicador (4, `border/brand`) para que se lea qué panel está abierto.
+- Nav Desktop: `role/body-lg` (16 → 18, Book), pensado desde Wide; el reescalado Wide → Desktop queda para el sistema tipográfico por dispositivo. Hover y Open sin cambios (fondo).
+- Ficha: tab Size lg en todas las medidas con `role/heading-3` (20 → 24; el global usa 22, fuera de la escala) en el mismo peso en Default y Active. La pestaña hace de título: se quitan los títulos «Accesorios», «Compatibilidad» y «Documentos» de los paneles, que repetían el nombre de la pestaña.
+- Pendiente: reflejar en Figma (tab, menu/primary) y decidir si la nav sigue marcando la página actual (el global no lo hace).
