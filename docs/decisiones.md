@@ -772,3 +772,10 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - El relleno de `fill` (field/dropdown, control/view-switcher) y de los campos de 09 Contacto pasa de la mezcla 50 % de `bg/soft` y `bg/subtle` (#f6f6f6, sin token) a **`color/bg/soft`** (#f9f9f9), el mismo de la caja de filtros (filter/group Box). Se cierra el pendiente del semántico del gris.
 - Con los controles grises al lado, search/bar vuelve a su sombra de siempre (`elevation/card`, sin capa azul): reemplaza la decisión «Sombra de las barras de búsqueda con tinte de marca» de hoy.
+
+## 2026-12-18 · Dos grises: controles de barra y campos de formulario
+
+- Corrige la entrada «Un solo gris» de hoy: en 09 Contacto `bg/soft` se veía muy claro sobre la tarjeta blanca.
+- **Controles de la barra de resultados** («Ordenar por», vista): `color/bg/soft` (#f9f9f9), el de la caja de filtros. Es el valor por defecto de `fill`.
+- **Campos de formulario** (09 Contacto): vuelven al gris anterior, mezcla 50 % de `bg/soft` y `bg/subtle` (#f6f6f6). Contacto lo define en `--chint-field-fill` y field/dropdown `fill` lo hereda. **Pendiente (tokens):** semántico propio (p. ej. `color/bg/field`).
+- Documentado en Storybook: field-dropdown · Fill muestra los dos grises lado a lado.
