@@ -784,3 +784,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - Los campos de 09 Contacto pasan de la mezcla sin token (#f6f6f6) a **`color/bg/subtle`** (#f3f3f3), el token existente más cercano. Revisado en la página: se leen como campos sin quedar intensos. Ya no hace falta un semántico nuevo para el gris.
 - Mega menú (navbar Desktop): el fondo del área de productos (card/family) pasa de `color/bg/subtle` a **`color/bg/soft`**, más suave. El drawer de Mobile y Tablet sigue en `bg/subtle`. **Pendiente (diseño):** reflejarlo en Figma (02 Mega menu).
+
+## 2026-12-18 · Filtros de 05 Descargas como los de 08 Blog
+
+- Tipo de documento y Familia dejan los radios: filter/option Control=None, la opción elegida con `color/bg/brand-subtle` y texto `color/text/brand`, igual que el Blog. Son de selección única.
+- Cada grupo suma una primera opción «Todos» / «Todas las familias» (elegida cuando no hay filtro), como el Blog: sin radio no había forma de volver a ver todo desde la lista. Los chips de la barra con × siguen funcionando.
+- Las cajas siguen siendo filter/group Box (como 04 Productos).
