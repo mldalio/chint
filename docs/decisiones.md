@@ -857,3 +857,5 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-18 · 05 Descargas: título principal más grande
 
 - El h1 «Centro de descargas» pasa de `role/heading-2` (el mismo de «Explorá por familia» o «Preguntas frecuentes») a **`role/heading-1`** (32 → 40), para distinguirlo como título de la página. El encabezado gana aire: padding vertical `space/padding/5xl` (antes `4xl`). Figma sin reflejar.
+
+- Ajuste: la línea de la página actual de la nav baja a `border/strong` (2); la de las pestañas queda en 4. Cada una en proporción a su texto (18 · 20 bold).
