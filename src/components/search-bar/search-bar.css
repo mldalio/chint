@@ -97,15 +97,15 @@
 .bar[data-size="sm"][data-layout="compact"] { padding-block: var(--chint-space-padding-none); }
 
 /* ---------- Hover y foco: anillo suave y línea de marca (decisión 2026-12-15) ----------
-   Hover: anillo de border/strong en color/border/brand-soft (brand/100). Foco: línea de border/default en
+   Hover: línea de border/default en color/border/brand (2026-12-18; antes el anillo brand-soft, casi invisible). Foco: línea de border/default en
    color/border/brand por fuera + el mismo anillo por dentro, para suavizar el salto hover → foco. Las sombras son
    inset: no cambian el tamaño. */
 .bar[data-layout="horizontal"]:focus-within {
-  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand), inset 0 0 0 var(--chint-border-strong) var(--_ring);
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand), inset 0 0 0 var(--chint-border-strong) var(--_ring), var(--chint-elevation-card);
 }
 @media (hover: hover) and (pointer: fine) {
   .bar[data-layout="horizontal"]:not(:focus-within):hover {
-    box-shadow: inset 0 0 0 var(--chint-border-strong) var(--_ring);
+    box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand), var(--chint-elevation-card);
   }
 }
 

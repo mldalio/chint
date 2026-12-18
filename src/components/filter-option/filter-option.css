@@ -1,5 +1,5 @@
 /* <chint-filter-option> · Figma: filter/option (1174:3436). Solo tokens semánticos.
-   Alto 34 con Checkbox y Radio: 5 + 24 (interlineado de role/body-sm) + 5. None: 40 (ver abajo). */
+   Alto 34 con Checkbox y Radio: 5 + 24 (interlineado de role/body, igual que el de role/body-sm) + 5. None: 40 (ver abajo). */
 :host {
   display: block;
   cursor: pointer;
@@ -61,7 +61,7 @@
 }
 
 /* Selected (None): fondo de marca suave, etiqueta en color/text/brand e ícono en color/icon/brand para que llame la atención (2026-12-09; ícono 2026-12-15); pasa a
-   role/body-sm-strong (en el JS). */
+   role/body-strong (en el JS). */
 :host([data-chint-control="none"][selected]) .row { --_bg: var(--chint-color-bg-brand-subtle); }
 /* Etiqueta elegida en color/text/brand (y strong, en el JS) con cualquier control: None y, desde 2026-12-18, Checkbox y
    Radio, para seguir la misma lógica al ir eligiendo filtros. */

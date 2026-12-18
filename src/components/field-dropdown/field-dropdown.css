@@ -91,7 +91,8 @@
 @media (hover: hover) and (pointer: fine) {
   :host([fill]:not([open])) .control:hover:not(:focus) {
     background: var(--chint-color-bg-page);
-    box-shadow: inset 0 0 0 var(--chint-border-strong) var(--chint-color-border-brand-soft);
+    /* Hover: línea de marca de 1 px, como search/bar (2026-12-18). */
+    box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand);
   }
 }
 /* Error (formulario): borde color/border/error, también con fill. */

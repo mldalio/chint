@@ -37,7 +37,8 @@ export class ChintFilterOption extends ChintFormControl {
     this._label = document.createElement('span');
     this._label.append(document.createElement('slot'));
     this._count = document.createElement('span');
-    this._count.className = 'count role-label';
+    // Cantidad role/body-sm (14), con la etiqueta en role/body (16) desde 2026-12-18.
+    this._count.className = 'count role-body-sm';
     const countSlot = document.createElement('slot');
     countSlot.name = 'count';
     countSlot.addEventListener('slotchange', () => this.update());
@@ -95,8 +96,9 @@ export class ChintFilterOption extends ChintFormControl {
     }
     this._icon.hidden = !this._icon.firstChild;
 
-    // Selected: la etiqueta pasa a strong (None en Figma; Checkbox y Radio desde 2026-12-18, como None).
-    this._label.className = `label ${this.checked ? 'role-body-sm-strong' : 'role-body-sm'}`;
+    // Etiqueta role/body (16; antes role/body-sm, 2026-12-18: con Futura el 14 quedaba chico). Selected: strong (None
+    // en Figma; Checkbox y Radio desde 2026-12-18, como None).
+    this._label.className = `label ${this.checked ? 'role-body-strong' : 'role-body'}`;
     const hasCount = this._count.firstChild.assignedNodes({ flatten: true }).some((n) => n.textContent.trim());
     this._count.hidden = !(this.hasAttribute('show-count') && hasCount);
 
