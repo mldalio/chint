@@ -4,7 +4,7 @@
   vertical-align: middle;
   flex: none;
   cursor: pointer;
-  border-radius: var(--chint-radius-2xs);
+  border-radius: var(--chint-radius-xs);
   -webkit-tap-highlight-color: transparent;
 }
 :host([disabled]) { cursor: not-allowed; }
@@ -19,10 +19,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* 20 × 20 (Figma desde 2026-12-01), con el check de icon/sm adentro. */
+  /* 20 × 20 (Figma desde 2026-12-01), con el check de icon/sm adentro. Radio radius/xs (elementos ≤ 20 px, DESIGN.md §5;
+     antes radius/2xs, 2026-12-18). */
   inline-size: var(--chint-icon-md);
   block-size: var(--chint-icon-md);
-  border-radius: var(--chint-radius-2xs);
+  border-radius: var(--chint-radius-xs);
   background: var(--chint-color-bg-page);
   /* Borde interior (stroke INSIDE). TODO (diseño): Figma usa 1,5 px, sin token; se usa border/default. */
   box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-control);

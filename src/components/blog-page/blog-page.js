@@ -271,7 +271,8 @@ export class ChintBlogPage extends ChintElement {
       const selected = this._state[key] === value;
       count.textContent = fmt.format(n);
       opt.toggleAttribute('selected', selected);
-      opt.toggleAttribute('disabled', !n && !selected);
+      // Sin resultados: oculta, no deshabilitada (2026-12-18, como 04 Productos y 05 Descargas).
+      opt.toggleAttribute('hidden', !n && !selected);
     }
   }
 

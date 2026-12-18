@@ -504,8 +504,9 @@ export class ChintProductsPage extends ChintElement {
       if (!o) continue;
       opt.querySelector('[slot="count"]').textContent = fmt.format(o.count);
       if (opt.checked !== o.selected) opt.checked = o.selected;
-      // Sin resultados: deshabilitada, no oculta (regla de filtros de Figma). La elegida nunca se deshabilita.
-      opt.toggleAttribute('disabled', o.count === 0 && !o.selected);
+      // Sin resultados: oculta (2026-12-18, pedido del equipo; antes deshabilitada según la regla de filtros de Figma),
+      // para no dejar listas largas de opciones en 0. La elegida siempre se ve.
+      opt.toggleAttribute('hidden', o.count === 0 && !o.selected);
     }
 
     // Chips de lo aplicado, con × (el único lugar donde se usan chips); «Borrar filtros» lo pone results/toolbar.
