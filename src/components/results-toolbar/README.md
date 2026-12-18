@@ -49,3 +49,7 @@ El orden lo maneja el `<chint-field-dropdown>` del slot (`change`, `.value`).
 - Grilla: entre controles de una fila `space/gap/sm`, entre filas `space/gap/md`. Buscador, orden y vista miden 48 (Size=sm). La barra pone `size="sm"` al dropdown del slot `sort`.
 - Cantidad `role/body` en `color/text/secondary`.
 - `TODO` (token): ancho de «Ordenar por» en Desktop (Figma 300) sin variable; se usa `layout/card-min` (280). En la variante Mobile ocupa su fila.
+
+## Alineación con la grilla (2026-12-18)
+
+Desde 1024 px, «Ordenar por» y la vista van juntos en un bloque. Si la página define `--chint-results-toolbar-trailing` en la barra (el ancho de una columna de su grilla), ese bloque mide eso: el buscador termina donde termina la anteúltima card (3 columnas → la 2.ª, 4 → la 3.ª), separado por `space/gap/md`, el mismo gap que las cards. `<chint-products-page>` lo mide con un `ResizeObserver` sobre la grilla y lo quita en la vista Lista. Sin la variable, el bloque toma su ancho propio («Ordenar por» de `layout/card-min`).

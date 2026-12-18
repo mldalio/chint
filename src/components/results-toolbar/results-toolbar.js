@@ -71,7 +71,10 @@ export class ChintResultsToolbar extends ChintElement {
     this._compact.addEventListener('change', relayout);
     this._mobile.addEventListener('change', relayout);
 
-    this._toolbar = el('div', { class: 'toolbar', part: 'toolbar' }, this._search, this._filters, this._first, this._count, this._sort, this._view);
+    // Orden y vista van juntos en un bloque (trail): así el bloque puede medir lo mismo que una card de la grilla y el
+    // buscador termina donde termina la anteúltima card (--chint-results-toolbar-trailing, lo pone la página).
+    this._trail = el('div', { class: 'trail' }, this._sort, this._view);
+    this._toolbar = el('div', { class: 'toolbar', part: 'toolbar' }, this._search, this._filters, this._first, this._count, this._trail);
     this.shadowRoot.append(this._toolbar);
   }
 
@@ -111,20 +114,22 @@ export class ChintResultsToolbar extends ChintElement {
     // La cantidad va siempre en una fila propia, arriba de todo (Figma, results/toolbar).
     let rows;
     let cols;
+    const trail = sort || view;
+    this._trail.hidden = !trail;
     if (compact) {
       // Cantidad; buscador; Filtros · orden (ocupa lo que queda) · vista en Tablet, en una fila; chips.
-      const controls = [filters && 'filters', sort ? 'sort' : '.', view && 'view'].filter(Boolean);
+      const controls = [filters && 'filters', trail && 'trail'].filter(Boolean);
       cols = controls.length;
       const full = (a) => row(...Array(cols).fill(a));
-      rows = [count && full('count'), search && full('search'), (filters || sort || view) && row(...controls), first && full('first')];
-      this._toolbar.style.gridTemplateColumns = controls.map((a) => (a === 'sort' || a === '.' ? 'minmax(0, 1fr)' : 'auto')).join(' ');
+      rows = [count && full('count'), search && full('search'), controls.length && row(...controls), first && full('first')];
+      this._toolbar.style.gridTemplateColumns = controls.map((a) => (a === 'trail' ? 'minmax(0, 1fr)' : 'auto')).join(' ');
     } else {
-      // Cantidad; buscador (todo el ancho que queda) · orden · vista; chips.
-      const main = [search ? 'search' : '.', sort && 'sort', view && 'view'].filter(Boolean);
+      // Cantidad; buscador (todo el ancho que queda) · orden y vista (el ancho de una card, si la página lo pasa); chips.
+      const main = [search ? 'search' : '.', trail && 'trail'].filter(Boolean);
       cols = main.length;
       const full = (a) => row(...Array(cols).fill(a));
       rows = [count && full('count'), row(...main), first && full('first')];
-      this._toolbar.style.gridTemplateColumns = ['minmax(0, 1fr)', ...Array(cols - 1).fill('auto')].join(' ');
+      this._toolbar.style.gridTemplateColumns = cols > 1 ? 'minmax(0, 1fr) var(--chint-results-toolbar-trailing, auto)' : 'minmax(0, 1fr)';
     }
     this._toolbar.style.gridTemplateAreas = rows.filter(Boolean).join(' ');
   }

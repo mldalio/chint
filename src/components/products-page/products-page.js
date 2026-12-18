@@ -341,6 +341,17 @@ export class ChintProductsPage extends ChintElement {
     this._drawer.addEventListener('chint:clear', () => this._setSelection({}));
 
     this._list = el('div', { class: 'results', role: 'region', 'aria-label': T.results, tabindex: '-1' });
+    // El bloque «Ordenar por» · vista de la barra mide lo mismo que una card: el buscador termina donde termina la
+    // anteúltima card de la fila (3 columnas → la 2.ª, 4 → la 3.ª). Se mide la grilla real porque las columnas salen de
+    // auto-fill. Con una sola columna (vista Lista) la barra vuelve a su ancho propio.
+    this._alignToolbar = () => {
+      const cols = getComputedStyle(this._list).gridTemplateColumns.split(' ').filter((c) => c.endsWith('px'));
+      if (cols.length > 1) toolbar.style.setProperty('--chint-results-toolbar-trailing', cols.at(-1));
+      else toolbar.style.removeProperty('--chint-results-toolbar-trailing');
+    };
+    this._resize?.disconnect();
+    this._resize = new ResizeObserver(this._alignToolbar);
+    this._resize.observe(this._list);
     this._more = el('chint-button', { type: 'secondary', class: 'more', 'show-right-icon': true }, T.loadMore);
     this._more.addEventListener('click', () => { this._to += 1; this._writeState(); this._renderResults(); });
     this._pagination = el('chint-pagination', { class: 'pagination' });
@@ -558,6 +569,7 @@ export class ChintProductsPage extends ChintElement {
     // En Mobile no hay selector de vista (oculto en Figma): siempre grilla de 2 columnas.
     const list = this._view === 'list' && !this._mobile.matches;
     this._list.dataset.view = list ? 'list' : 'grid';
+    this._alignToolbar();
     if (!shown.length) {
       const suggestion = this._listing.suggestions?.[0];
       this._list.replaceChildren(el('p', { class: 'empty role-body' }, this._query.trim() ? T.emptyQuery(this._query.trim()) : T.empty,

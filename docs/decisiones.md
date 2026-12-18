@@ -751,3 +751,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Se quita el atributo `fill` de `<chint-search-bar>` (solo lo usaba el Blog).
 - Los campos de formulario (field/text y field/dropdown de 09 Contacto) siguen en gris plano.
 - **Pendiente (diseño):** reflejarlo en Figma (search/bar Size=sm sin la propiedad `Style` Filled).
+
+## 2026-12-18 · Buscador de results/toolbar alineado con la grilla
+
+- En 04 Productos (y 03 Resultados), desde 1024 px el buscador termina donde termina la anteúltima card de la fila y «Ordenar por» + vista ocupan el ancho de la última. Se ajusta solo según las columnas (2, 3 o 4). Gap entre el buscador y el orden: `space/gap/md` (antes `sm`), el mismo que entre cards.
+- **Pendiente (diseño):** reflejarlo en Figma (results/toolbar).
