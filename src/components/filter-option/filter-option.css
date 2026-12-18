@@ -64,11 +64,16 @@
      la derecha, así que no empuja nada; a lo sumo un nombre muy largo baja a dos líneas. */
   :host([data-chint-control="none"]:not([disabled]):not([selected]):hover) .label {
     font-weight: var(--chint-type-body-weight-strong);
-    color: var(--chint-color-text-brand);
+    color: var(--chint-color-text-primary);
   }
-  /* Y el ícono en color/icon/brand (Tipo de contenido del Blog), como la elegida. La elegida se distingue por el fondo
-     bg/brand-subtle; el hover queda en bg/subtle. */
-  :host([data-chint-control="none"]:not([disabled]):not([selected]):hover) .icon-wrap { color: var(--chint-color-icon-brand); }
+  /* Selección en el lugar (Blog, Descargas: hay una opción elegida en azul): hover en negro, texto e ícono en
+     color/text/primary, para no competir con la elegida. TODO (tokens): no hay color/icon/* tan oscuro; se usa
+     color/text/primary. */
+  :host([data-chint-control="none"]:not([disabled]):not([selected]):hover) .icon-wrap { color: var(--chint-color-text-primary); }
+  /* Navegación (None con href: subfamilias de 04 Productos, sin opción elegida a la vista): hover en marca, texto
+     color/text/brand e ícono color/icon/brand. */
+  :host([data-chint-control="none"][href]:not([disabled]):not([selected]):hover) .label { color: var(--chint-color-text-brand); }
+  :host([data-chint-control="none"][href]:not([disabled]):not([selected]):hover) .icon-wrap { color: var(--chint-color-icon-brand); }
 }
 
 /* Selected (None): fondo de marca suave, etiqueta en color/text/brand e ícono en color/icon/brand para que llame la atención (2026-12-09; ícono 2026-12-15); pasa a

@@ -828,3 +828,10 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - En las opciones de navegación (Control=None: subfamilias de 04 Productos, 08 Blog, 05 Descargas) el hover suma la etiqueta en strong al fondo `bg/subtle`: el gris solo quedaba plano. La elegida sigue en `bg/brand-subtle` con texto de marca.
 - Excepción a «no cambiar el peso en hover» (DESIGN.md §6): la etiqueta ocupa todo el ancho y la cantidad queda fija a la derecha, así que no empuja nada; a lo sumo un nombre muy largo baja a dos líneas. Checkbox y Radio no cambian (su hover es la etiqueta en `text/link`).
 - Ajuste del mismo día: en hover la etiqueta también pasa a `color/text/brand` y el ícono a `color/icon/brand`. Hover = fondo `bg/subtle` + texto e ícono de marca en strong; elegida = fondo `bg/brand-subtle` + texto e ícono de marca en strong.
+
+## 2026-12-18 · Hover según el uso de filter/option None; acento menos redondo
+
+- **filter/option None, dos hovers** (sin propiedad nueva: lo decide `href`):
+  - Navegación (`href`, subfamilias de 04 Productos): fondo `bg/subtle`, strong, texto `text/brand` e ícono `icon/brand`.
+  - Selección en el lugar (08 Blog, 05 Descargas): fondo `bg/subtle`, strong, texto e ícono en `text/primary` (negro), para no competir con la opción elegida, que ya es azul. `TODO` (tokens): no hay `color/icon/*` tan oscuro.
+- **accent** (títulos de página, section/heading, menu/family elegido): radio de `radius/xs` a `radius/2xs`. Sobre un ancho de 6 u 8, `radius/xs` dejaba los extremos totalmente redondeados; con 2 las esquinas quedan apenas suavizadas, como las terminaciones del logo. **Pendiente (diseño):** reflejar en Figma.
