@@ -853,3 +853,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-18 · Suavizado de la tipografía
 
 - `ChintElement` ya no pone `-webkit-font-smoothing: antialiased` en cada `:host`. En macOS esa regla quita el engrosado que el navegador aplica al texto y Futura BT Book (400) se veía casi como Light al lado del sitio global de CHINT. El peso no cambió: sigue siendo Book (400) y Bold (700).
+
+## 2026-12-18 · 05 Descargas: título principal más grande
+
+- El h1 «Centro de descargas» pasa de `role/heading-2` (el mismo de «Explorá por familia» o «Preguntas frecuentes») a **`role/heading-1`** (32 → 40), para distinguirlo como título de la página. El encabezado gana aire: padding vertical `space/padding/5xl` (antes `4xl`). Figma sin reflejar.
