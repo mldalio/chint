@@ -9,7 +9,8 @@ const SIZES = ['sm', 'md', 'lg'];
 const ROLE = {
   sm: ['role-body-sm', 'role-body-sm-strong'],
   md: ['role-body', 'role-body-strong'],
-  lg: ['role-body-xl', 'role-body-xl-strong'],
+  // lg: role/heading-3 en Default y Active (2026-12-18, ver tab.css); la cantidad en role/body-xl.
+  lg: ['role-heading-3', 'role-heading-3'],
 };
 
 export class ChintTab extends ChintElement {
@@ -45,7 +46,7 @@ export class ChintTab extends ChintElement {
     this.dataset.chintSize = size;
     const active = this.active;
     this._label.className = `label ${ROLE[size][active ? 1 : 0]}`;
-    this._count.className = `count ${ROLE[size][0]}`;
+    this._count.className = `count ${size === 'lg' ? 'role-body-xl' : ROLE[size][0]}`;
     const hasCount = this._count.firstChild.assignedNodes({ flatten: true }).some((n) => n.textContent.trim());
     this._count.hidden = !(this.hasAttribute('show-count') && hasCount);
     this.internals.ariaSelected = String(active);

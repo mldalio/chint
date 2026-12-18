@@ -61,6 +61,11 @@ p { margin: 0; }
   align-items: center;
   gap: var(--chint-space-gap-md);
 }
+/* Indicador de página actual de menu/primary pegado al borde inferior de la barra (2026-12-18): la pastilla está
+   centrada en la barra, así que baja la mitad de lo que le sobra a la barra (el % es el alto de la pastilla). */
+.menu chint-menu-primary {
+  --chint-menu-primary-indicator-offset: calc((100% - var(--chint-layout-navbar-height)) / 2);
+}
 .actions {
   display: flex;
   align-items: center;

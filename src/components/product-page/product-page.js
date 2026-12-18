@@ -19,7 +19,6 @@ import '../tab-list/tab-list.js';
 import '../tab/tab.js';
 import '../product-spec-group/product-spec-group.js';
 import '../product-spec-row/product-spec-row.js';
-import '../section-heading/section-heading.js';
 import '../product-related-group/product-related-group.js';
 import '../product-related-row/product-related-row.js';
 import '../document-row/document-row.js';
@@ -173,8 +172,8 @@ export class ChintProductPage extends ChintElement {
     // Pestañas: Especificaciones siempre; Accesorios (producto principal) y Compatibilidad (accesorio) según los datos;
     // Documentos si hay archivos. En un accesorio, Compatibilidad es la pestaña por defecto (Figma).
     const tabs = [{ id: 'specs', label: T.specs, panel: this._specsPanel(page) }];
-    if (page.accessoriesCount) tabs.push({ id: 'accessories', label: T.accessories, count: page.accessoriesCount, panel: this._groupsPanel(T.accessories, page.accessories) });
-    if (page.compatibleCount) tabs.push({ id: 'compatibility', label: T.compatibility, count: page.compatibleCount, panel: this._groupsPanel(T.compatibility, page.compatible) });
+    if (page.accessoriesCount) tabs.push({ id: 'accessories', label: T.accessories, count: page.accessoriesCount, panel: this._groupsPanel(page.accessories) });
+    if (page.compatibleCount) tabs.push({ id: 'compatibility', label: T.compatibility, count: page.compatibleCount, panel: this._groupsPanel(page.compatible) });
     if (page.documents.length) tabs.push({ id: 'documents', label: T.documents, count: page.documents.length, panel: this._documentsPanel(page.documents) });
     const initial = page.compatibleCount && !page.accessoriesCount ? 'compatibility' : 'specs';
 
@@ -203,8 +202,9 @@ export class ChintProductPage extends ChintElement {
   }
 
   _sizeTabs() {
-    // tab Size: md en la ficha, sm en mobile (descripción de tab en Figma).
-    for (const { tab } of this._tabs ?? []) tab.setAttribute('size', this._mobile.matches ? 'sm' : 'md');
+    // tab Size lg en todas las medidas (2026-12-18): la pestaña hace de título del panel. role/heading-3 ya es
+    // fluido (20 en Mobile → 24); lo que no entra se desplaza en tab/list.
+    for (const { tab } of this._tabs ?? []) tab.setAttribute('size', 'lg');
   }
 
   _summary(page) {
@@ -267,8 +267,9 @@ export class ChintProductPage extends ChintElement {
     return wrap;
   }
 
-  _groupsPanel(title, groups) {
-    const wrap = el('div', { class: 'groups' }, el('chint-section-heading', {}, el('h2', { slot: 'title' }, title)));
+  // Sin título propio (2026-12-18): repetía el nombre de la pestaña, que ya hace de título (tab Size lg).
+  _groupsPanel(groups) {
+    const wrap = el('div', { class: 'groups' });
     for (const g of groups) {
       const group = el('chint-product-related-group', { open: true },
         el('span', { slot: 'title' }, g.title),
@@ -291,7 +292,6 @@ export class ChintProductPage extends ChintElement {
 
   _documentsPanel(docs) {
     return el('div', { class: 'groups' },
-      el('chint-section-heading', {}, el('h2', { slot: 'title' }, T.documents)),
       el('div', { class: 'documents' }, ...docs.map((d) => {
         const row = el('chint-document-row', d.generated ? { format: d.format, generate: '' } : { href: d.href, target: '_blank', format: d.format }, d.title, el('span', { slot: 'meta' }, d.format.toUpperCase()));
         if (d.generated) bindFichaDownload(row, this._sheet);
