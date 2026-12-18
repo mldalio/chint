@@ -827,3 +827,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - En las opciones de navegación (Control=None: subfamilias de 04 Productos, 08 Blog, 05 Descargas) el hover suma la etiqueta en strong al fondo `bg/subtle`: el gris solo quedaba plano. La elegida sigue en `bg/brand-subtle` con texto de marca.
 - Excepción a «no cambiar el peso en hover» (DESIGN.md §6): la etiqueta ocupa todo el ancho y la cantidad queda fija a la derecha, así que no empuja nada; a lo sumo un nombre muy largo baja a dos líneas. Checkbox y Radio no cambian (su hover es la etiqueta en `text/link`).
+- Ajuste del mismo día: en hover la etiqueta también pasa a `color/text/brand` y el ícono a `color/icon/brand`. Hover = fondo `bg/subtle` + texto e ícono de marca en strong; elegida = fondo `bg/brand-subtle` + texto e ícono de marca en strong.
