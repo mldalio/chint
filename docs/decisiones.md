@@ -767,3 +767,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Como las cards de producto son de línea, «Ordenar por» (field/dropdown) y el selector de vista (control/view-switcher) de results/toolbar pasan a gris plano, sin borde ni sombra. El buscador queda blanco y elevado: es la acción principal.
 - Se resuelve con una propiedad `fill` en `<chint-field-dropdown>` y `<chint-control-view-switcher>` (no pisando estilos desde afuera). El formulario de 09 Contacto pasa a usar `fill` en sus desplegables en vez de su CSS propio; se ve igual.
 - **Pendiente (diseño):** definir si `fill` queda como propiedad de los componentes en Figma (p. ej. `Style` Outlined · Filled en field/dropdown y control/view-switcher) y crear el semántico del gris.
+
+## 2026-12-18 · Un solo gris: `color/bg/soft`; la barra vuelve a `elevation/card`
+
+- El relleno de `fill` (field/dropdown, control/view-switcher) y de los campos de 09 Contacto pasa de la mezcla 50 % de `bg/soft` y `bg/subtle` (#f6f6f6, sin token) a **`color/bg/soft`** (#f9f9f9), el mismo de la caja de filtros (filter/group Box). Se cierra el pendiente del semántico del gris.
+- Con los controles grises al lado, search/bar vuelve a su sombra de siempre (`elevation/card`, sin capa azul): reemplaza la decisión «Sombra de las barras de búsqueda con tinte de marca» de hoy.
