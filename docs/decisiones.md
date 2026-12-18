@@ -869,3 +869,10 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-18 · navbar Mobile: botones de ícono todos azules
 
 - En el navbar Mobile y Tablet, Menú (`menu`) y Cerrar (`x`) pasan de button/icon Secondary (gris) a **Primary** (azul), como Buscar. Al lado de uno azul, el gris se leía como deshabilitado; el color no marca jerarquía entre acciones del mismo nivel. Figma sin reflejar.
+
+## 2026-12-18 · button/icon Primary: estado Disabled
+
+- Figma dibuja Primary Disabled con fondo `color/bg/muted` (gris) y el ícono azul: se confundía con Type=Secondary, que es otro botón (gris) con otro uso (por ejemplo, limpiar la búsqueda).
+- En código, Disabled es **el mismo botón de Default (`bg/brand-subtle` + `icon/brand`) atenuado a `opacity/disabled` (40 %)**, sin hover ni pressed y con cursor `not-allowed`. Se lee como el mismo botón, apagado, sobre blanco y sobre gris. El contraste bajo está permitido en elementos deshabilitados (WCAG 1.4.3 y 1.4.11 los exceptúan).
+- Lo usan, por ejemplo, las flechas de section/related-products en el extremo del carrusel.
+- `opacity/disabled` amplía su uso (antes solo sobre fondo oscuro). Pendiente: reflejar en Figma el estado y la descripción del token.

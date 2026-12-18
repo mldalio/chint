@@ -64,10 +64,14 @@
   --_stroke: var(--chint-color-bg-brand);
   --_stroke-w: var(--chint-border-default);
 }
+/* Disabled (2026-12-18): el mismo botón (bg/brand-subtle + icon/brand) atenuado a opacity/disabled (40 %). Reemplaza el
+   fondo color/bg/muted de Figma, que se confundía con Type=Secondary (gris). Sin hover ni pressed.
+   TODO (diseño): reflejar en Figma (button/icon Primary Disabled). */
 .button[data-type="primary"]:is(:disabled, [aria-disabled="true"]) {
-  --_bg: var(--chint-color-bg-muted);
+  --_bg: var(--chint-color-bg-brand-subtle);
   --_icon: var(--chint-color-icon-brand);
   --_stroke-w: 0;
+  opacity: var(--chint-opacity-disabled);
 }
 
 /* ---------- Type=Secondary ---------- */
