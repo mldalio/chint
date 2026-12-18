@@ -790,3 +790,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Tipo de documento y Familia dejan los radios: filter/option Control=None, la opción elegida con `color/bg/brand-subtle` y texto `color/text/brand`, igual que el Blog. Son de selección única.
 - Cada grupo suma una primera opción «Todos» / «Todas las familias» (elegida cuando no hay filtro), como el Blog: sin radio no había forma de volver a ver todo desde la lista. Los chips de la barra con × siguen funcionando.
 - También el formato del Blog: en la columna, filter/group Type=Divider (sin caja gris, línea debajo de Tipo de documento, gap `space/gap/lg`); en el drawer de Mobile y Tablet, Type=Box.
+
+## 2026-12-18 · filter/option None más redonda y aireada
+
+- La opción sin control (Blog, Descargas, navegación de familias de 04 Productos) pasa de 34 de alto, padding lateral 12 y `radius/sm` a **40 de alto** (padding vertical `space/padding/sm`, el 8 de Figma, sin alto fijo), **padding lateral `space/padding/md`** y **`radius/md`**, el de los elementos de 40–50 px (botones, ítems de menú). Checkbox y Radio no cambian.
+- **Pendiente (diseño):** reflejarlo en filter/option Control=None de Figma.

@@ -40,7 +40,7 @@ Figma: [filter/option · 1174:3436](https://www.figma.com/design/nXF3np2alZS19qd
 
 ## Tokens
 
-- Alto 34 (5 + 24 + 5). Gap `space/gap/sm`. Checkbox y Radio sin padding lateral; None con `space/padding/sm-md` y radio `radius/sm`.
+- Checkbox y Radio: alto 34 (5 + 24 + 5), sin padding lateral. None: alto 40, padding `space/padding/sm` · `space/padding/md` y radio `radius/md` (2026-12-18, pedido del equipo: más redonda y aireada, como los demás controles de 40–50 px). Gap `space/gap/sm`.
 - Etiqueta `role/body-sm` en `color/text/primary`; cantidad `role/label` en `color/text/secondary`.
 - Hover: Checkbox y Radio pasan la etiqueta a `color/text/link`; None pinta `color/bg/subtle`.
 - Selected: el control se tilda. None: `color/bg/brand-subtle` y etiqueta `role/body-sm-strong` en `color/text/brand` (2026-12-09, para que llame la atención); el ícono pasa a `color/icon/brand` (2026-12-15). `TODO` (diseño): dibujarlo en Figma (hoy el ícono de None Selected está en `icon/default`).
@@ -49,5 +49,5 @@ Figma: [filter/option · 1174:3436](https://www.figma.com/design/nXF3np2alZS19qd
 ## Pendientes (TODO)
 
 - El padding vertical de Checkbox y Radio está enlazado al primitivo `space/5`, sin semántico: se arma con `space/padding/xs` + `border/default` (4 + 1).
-- None tiene padding vertical de 8 con alto fijo de 34: el texto de 24 no entra. En código se usa el mismo padding vertical que las otras filas para mantener el alto de 34.
+- None: en Figma tiene padding vertical de 8 con alto fijo de 34 (el texto de 24 no entra). Desde 2026-12-18 el código usa el padding de 8 sin alto fijo (40), con padding lateral 16 y `radius/md`; falta reflejarlo en Figma.
 - Figma no tiene Hover para None Selected ni Focus: el foco usa el anillo estándar.
