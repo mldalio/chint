@@ -847,7 +847,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Referencia: el sitio global de CHINT. La página actual de la nav se marca con una **línea sólida en `color/border/brand`, de 4** (`border/strong` × 2, sin token de grosor), del ancho del texto y **pegada al borde inferior de la barra** (no al pie de la pastilla). Reemplaza la línea de 2 en `gradient/brand`, que se perdía: su extremo celeste no llega a 3:1 sobre blanco.
 - Las pestañas usan el mismo indicador (4, `border/brand`) para que se lea qué panel está abierto.
 - Nav Desktop: `role/body-lg` (16 → 18, Book), pensado desde Wide; el reescalado Wide → Desktop queda para el sistema tipográfico por dispositivo. Hover y Open sin cambios (fondo).
-- Ficha: tab Size lg en todas las medidas con `role/heading-3` (20 → 24; el global usa 22, fuera de la escala) en el mismo peso en Default y Active. La pestaña hace de título: se quitan los títulos «Accesorios», «Compatibilidad» y «Documentos» de los paneles, que repetían el nombre de la pestaña.
+- Ficha: tab Size lg en todas las medidas con `role/body-xl-strong` (18 → 20; el global usa 22, fuera de la escala; `role/heading-3` resultó grande) en el mismo peso en Default y Active, con padding lateral e inferior `space/padding/lg`: la línea pasa el ancho de la palabra y queda separada del texto, como en el global. Las pestañas van sin gap (el aire es el padding). La pestaña hace de título: se quitan los títulos «Accesorios», «Compatibilidad» y «Documentos» de los paneles, que repetían el nombre de la pestaña.
 - Pendiente: reflejar en Figma (tab, menu/primary) y decidir si la nav sigue marcando la página actual (el global no lo hace).
 
 ## 2026-12-18 · Suavizado de la tipografía
