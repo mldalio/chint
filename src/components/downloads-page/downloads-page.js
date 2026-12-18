@@ -51,6 +51,8 @@ const T = {
   searchLabel: 'Buscar documentos',
   families: 'Familia',
   docTypes: 'Tipo de documento',
+  allTypes: 'Todos',
+  allFamilies: 'Todas las familias',
   filters: 'Filtros',
   clear: 'Borrar filtros',
   apply: (n) => `Ver ${fmt.format(n)} resultados`,
@@ -436,25 +438,32 @@ export class ChintDownloadsPage extends ChintElement {
     }
   }
 
-  // ---------- Filtro de familia (radio: una sola) ----------
+  // ---------- Filtros: tipo de documento y familia (selección única, como 08 Blog) ----------
 
   _renderFilters() {
     const { families, products } = this._data;
-    // Tipo de documento (exploración 2026-12-17): radios como Familia. Cada producto tiene su ficha técnica, así que su
-    // cantidad es la de productos de la búsqueda; los tipos sin archivos en la base quedan en 0, deshabilitados (como
-    // una familia sin resultados). TODO (datos): cantidades reales cuando haya catálogos, manuales, certificados y CAD.
-    const types = DOC_TYPES.map((t) => ({ value: t.slug, label: t.name, count: t.one ? products.length : 0, selected: t.slug === this._type }));
-    const radios = (title, name, items, onPick) => el('chint-filter-group', { type: 'box', open: true },
+    // Tipo de documento (exploración 2026-12-17). Cada producto tiene su ficha técnica, así que su cantidad es la de
+    // productos de la búsqueda; los tipos sin archivos en la base quedan en 0, deshabilitados (como una familia sin
+    // resultados). TODO (datos): cantidades reales cuando haya catálogos, manuales, certificados y CAD.
+    // Selección única como en 08 Blog (2026-12-18): filter/option Control=None (la elegida en bg/brand-subtle con texto
+    // de marca, sin radio) y una primera opción «Todos» / «Todas las familias» para volver a ver todo.
+    const types = [
+      { value: '', label: T.allTypes, count: products.length, selected: !this._type },
+      ...DOC_TYPES.map((t) => ({ value: t.slug, label: t.name, count: t.one ? products.length : 0, selected: t.slug === this._type })),
+    ];
+    const allFamilies = families.reduce((n, f) => n + f.count, 0);
+    const familyItems = [{ value: '', label: T.allFamilies, count: allFamilies, selected: !this._data.family }, ...families];
+    const options = (title, name, items, onPick) => el('chint-filter-group', { type: 'box', open: true },
       el('span', { slot: 'title' }, title),
       items.map((f) => {
-        const opt = el('chint-filter-option', { slot: 'options', control: 'radio', name, value: f.value, selected: f.selected || null, 'show-count': true, disabled: f.count === 0 && !f.selected ? true : null },
+        const opt = el('chint-filter-option', { slot: 'options', control: 'none', name, value: f.value || 'all', selected: f.selected || null, 'show-count': true, disabled: f.count === 0 && !f.selected ? true : null },
           f.label, el('span', { slot: 'count' }, fmt.format(f.count)));
-        opt.addEventListener('change', () => { if (opt.checked) onPick(f.value); });
+        opt.addEventListener('change', () => { if (opt.checked) onPick(f.value || null); });
         return opt;
       }));
     const groups = (prefix) => [
-      radios(T.docTypes, `${prefix}-tipo`, types, (v) => this._setType(v)),
-      radios(T.families, `${prefix}-familia`, families, (v) => this._setFamily(v)),
+      options(T.docTypes, `${prefix}-tipo`, types, (v) => this._setType(v)),
+      options(T.families, `${prefix}-familia`, familyItems, (v) => this._setFamily(v)),
     ];
     this._asideGroup.replaceChildren(...groups('aside'));
     this._drawerGroups.replaceChildren(...groups('drawer'));
