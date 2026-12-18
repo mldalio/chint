@@ -756,3 +756,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - En 04 Productos (y 03 Resultados), desde 1024 px el buscador termina donde termina la anteúltima card de la fila y «Ordenar por» + vista ocupan el ancho de la última. Se ajusta solo según las columnas (2, 3 o 4). Gap entre el buscador y el orden: `space/gap/md` (antes `sm`), el mismo que entre cards.
 - **Pendiente (diseño):** reflejarlo en Figma (results/toolbar).
+
+## 2026-12-18 · Sombra de las barras de búsqueda con tinte de marca
+
+- `elevation/card` sola casi no se veía. search/bar suma una capa azul: `color/bg/brand` a `opacity/overlay-pressed` (20 %), desplazamiento `space/gap/sm`, contracción `space/gap/sm` y desenfoque `space/gap/2xl`. Se mantiene en hover y foco (antes la sombra desaparecía con hover).
+- Sin tocar Figma por ahora (pedido del equipo). **Pendiente (tokens/diseño):** crear el estilo de efecto (p. ej. `elevation/raised`) y reemplazar la mezcla del CSS.
