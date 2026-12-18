@@ -241,7 +241,7 @@ export class ChintContactPage extends ChintElement {
     this._errors[name] = error;
 
     if (f.kind === 'select') {
-      const control = el('chint-field-dropdown', { class: 'dropdown', name, 'show-label': true },
+      const control = el('chint-field-dropdown', { class: 'dropdown', name, 'show-label': true, fill: true },
         el('span', { slot: 'label' }, f.label),
         el('chint-dropdown-option', { slot: 'options', value: '', selected: true }, T.select),
         f.options.map((p) => el('chint-dropdown-option', { slot: 'options', value: p }, p)));

@@ -269,6 +269,7 @@
 > Label: "Show Label" lo muestra arriba del control; "Label inside" lo muestra dentro, antes del valor ("Label: Valor"). Usar uno u otro. El menú abierto queda anclado 8 px debajo del control con o sin label.
 
 - Props: Label, Show Label, Label inside, State (Closed · Open). 2 variantes; el texto del valor está enlazado a la variable string `dropdown/value`. En código: slot `label`, `show-label`, `label-inside`, `open`, slot `options`; form-associated (`name`, `value`), emite `input` y `change`.
+- 2026-12-18: propiedad `fill` (gris plano, sin borde ni sombra) solo en código; la usan results/toolbar y 09 Contacto. Pendiente en Figma.
 
 ## variant/option
 
@@ -293,6 +294,7 @@
 > Alterna resultados entre vista lista y grilla. Usar en Encabezado de segmento. Nombres accesibles: botones «Lista» y «Grilla» (aria-pressed en el activo); grupo «Vista».
 
 - Props: Active view (List · Grid). 2 variantes, con dos instancias de button/icon sm (Primary la activa, Tertiary la otra). En código: `active-view` y evento `change` (`detail.view`).
+- 2026-12-18: propiedad `fill` (gris plano, sin borde ni sombra) solo en código; la usan results/toolbar y 09 Contacto. Pendiente en Figma.
 
 ## product/spec-row
 

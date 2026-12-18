@@ -71,3 +71,28 @@
     border-radius: var(--chint-radius-lg);
   }
 }
+
+/* ---------- Fill: relleno gris plano (decisión 2026-12-18) ----------
+   Sin borde visible ni sombra; hover y foco con mouse pasan a blanco con el anillo suave de search/bar (border/brand-soft);
+   abierto o con foco, además, la línea color/border/brand. Lo usan results/toolbar («Ordenar por») y el formulario de
+   09 Contacto. TODO (tokens): el gris es la mezcla 50 % de bg/soft y bg/subtle (#f6f6f6), sin token (p. ej.
+   color/bg/field). TODO (diseño): agregar la propiedad a Figma. */
+:host([fill]) .control {
+  background: color-mix(in srgb, var(--chint-color-bg-soft) 50%, var(--chint-color-bg-subtle));
+  border-color: transparent;
+  box-shadow: none;
+  transition: background 120ms ease, box-shadow 120ms ease;
+}
+:host([fill][open]) .control,
+:host([fill]) .control:focus {
+  background: var(--chint-color-bg-page);
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand), inset 0 0 0 var(--chint-border-strong) var(--chint-color-border-brand-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  :host([fill]:not([open])) .control:hover:not(:focus) {
+    background: var(--chint-color-bg-page);
+    box-shadow: inset 0 0 0 var(--chint-border-strong) var(--chint-color-border-brand-soft);
+  }
+}
+/* Error (formulario): borde color/border/error, también con fill. */
+:host([fill][aria-invalid="true"]) .control { border-color: var(--chint-color-border-error); box-shadow: none; }

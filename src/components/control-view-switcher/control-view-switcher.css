@@ -19,3 +19,11 @@
     border-radius: var(--chint-radius-lg);
   }
 }
+
+/* Fill: fondo gris plano sin borde (decisión 2026-12-18), como «Ordenar por» en results/toolbar. El borde queda
+   transparente para no cambiar el alto. TODO (tokens): gris sin token (mezcla 50 % de bg/soft y bg/subtle), como
+   field/dropdown fill. TODO (diseño): agregar la propiedad a Figma. */
+:host([fill]) .group {
+  background: color-mix(in srgb, var(--chint-color-bg-soft) 50%, var(--chint-color-bg-subtle));
+  border-color: transparent;
+}

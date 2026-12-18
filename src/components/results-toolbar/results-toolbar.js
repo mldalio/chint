@@ -54,11 +54,13 @@ export class ChintResultsToolbar extends ChintElement {
         if (!('labelInside' in f.dataset)) f.dataset.labelInside = f.hasAttribute('label-inside') ? 'true' : 'false';
         f.toggleAttribute('label-inside', f.dataset.labelInside === 'true' && !this._compact.matches);
         f.setAttribute('size', 'sm');
+        // Relleno gris plano, como la vista (decisión 2026-12-18: las cards son de línea; los controles, grises).
+        f.setAttribute('fill', '');
       }
     };
     sortSlot.addEventListener('slotchange', syncSort);
 
-    this._view = el('chint-control-view-switcher', { class: 'view' });
+    this._view = el('chint-control-view-switcher', { class: 'view', fill: true });
     this._view.addEventListener('change', (e) => {
       e.stopPropagation();
       this.setAttribute('active-view', e.detail.view);
