@@ -23,7 +23,7 @@ export default {
     'show-label': { control: 'boolean', description: 'Etiqueta arriba. En Figma viene activado; en código arranca apagado' },
     'label-inside': { control: 'boolean', description: '«Etiqueta: Valor» dentro del control. Usar uno u otro' },
     size: { control: 'inline-radio', options: ['md', 'sm'], description: 'md 58 (formularios) · sm 48 (barra de resultados)' },
-    fill: { control: 'boolean', description: 'Relleno gris plano sin borde ni sombra («Ordenar por» en results/toolbar, formulario de Contacto). Sin propiedad en Figma todavía' },
+    fill: { control: 'boolean', description: 'Relleno gris plano sin borde ni sombra. bg/soft por defecto («Ordenar por»); un formulario puede pedir otro gris con --chint-field-fill (Contacto). Sin propiedad en Figma todavía' },
     open: { control: 'boolean' },
     name: { control: 'text', description: 'Nombre del campo en un <form>' },
   },
@@ -44,17 +44,28 @@ export const Variants = {
 };
 
 /**
- * Fill: relleno gris plano (decisión 2026-12-18). Las cards son de línea, así que los controles de la barra de
- * resultados («Ordenar por») y los campos de formulario (09 Contacto) van en gris; hover y foco pasan a blanco con el
- * anillo suave de search/bar. Sin propiedad en Figma todavía (TODO diseño).
+ * Fill: relleno gris plano (decisión 2026-12-18). Las cards son de línea, así que los controles van en gris; hover y
+ * foco pasan a blanco con el anillo suave de search/bar. Hay dos grises:
+ *
+ * - **Controles de la barra de resultados** («Ordenar por», junto a control/view-switcher `fill`): `color/bg/soft`
+ *   (#f9f9f9), el mismo de la caja de filtros (filter/group Box). Es el valor por defecto de `fill`.
+ * - **Campos de formulario** (09 Contacto: field/text y field/dropdown): un escalón más oscuro (#f6f6f6, mezcla 50 % de
+ *   `bg/soft` y `bg/subtle`), porque sobre la tarjeta blanca `bg/soft` se ve muy claro. El formulario lo define con
+ *   `--chint-field-fill` y el desplegable lo hereda. TODO (tokens): semántico propio, p. ej. `color/bg/field`.
+ *
+ * Sin propiedad en Figma todavía (TODO diseño).
  */
 export const Fill = {
-  render: () => room(grid([
-    ['md · fill (formulario)', dropdown({ label: 'Provincia', 'show-label': true, fill: true })],
-    ['sm · fill · etiqueta dentro (Ordenar por)', dropdown({ label: 'Ordenar por', 'label-inside': true, size: 'sm', fill: true })],
-    ['md · fill · abierto', dropdown({ label: 'Provincia', 'show-label': true, fill: true, open: true })],
-    ['md · fill · error', dropdown({ label: 'Provincia', 'show-label': true, fill: true, 'aria-invalid': 'true' })],
-  ], { min: 300, gap: 24, cellHeight: 340 }), 0),
+  render: () => {
+    const form = (html) => `<div style="--chint-field-fill:color-mix(in srgb, var(--chint-color-bg-soft) 50%, var(--chint-color-bg-subtle))">${html}</div>`;
+    return room(grid([
+      ['barra de resultados · bg/soft (por defecto)', dropdown({ label: 'Ordenar por', 'label-inside': true, size: 'sm', fill: true })],
+      ['formulario · --chint-field-fill (Contacto)', form(dropdown({ label: 'Provincia', 'show-label': true, fill: true }))],
+      ['caja de filtros (bg/soft), para comparar', `<div style="box-sizing:border-box;inline-size:300px;block-size:58px;border-radius:var(--chint-radius-lg);background:var(--chint-color-bg-soft)"></div>`],
+      ['formulario · abierto', form(dropdown({ label: 'Provincia', 'show-label': true, fill: true, open: true }))],
+      ['formulario · error', form(dropdown({ label: 'Provincia', 'show-label': true, fill: true, 'aria-invalid': 'true' }))],
+    ], { min: 300, gap: 24, cellHeight: 340 }), 0);
+  },
 };
 
 /** Cerrado, abierto, con opciones no disponibles y deshabilitadas. */
