@@ -30,6 +30,8 @@
   padding-inline: max(var(--chint-layout-gutter), (100% - var(--chint-layout-max-width)) / 2);
 }
 .tabs chint-tab-list::part(track) {
+  /* tab Size lg lleva su propio padding lateral: las pestañas van juntas (2026-12-18). */
+  gap: var(--chint-space-gap-none);
   box-shadow: inset 0 calc(var(--chint-border-strong) * -1) 0 var(--chint-color-border-default);
 }
 

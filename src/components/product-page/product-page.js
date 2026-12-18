@@ -203,7 +203,7 @@ export class ChintProductPage extends ChintElement {
 
   _sizeTabs() {
     // tab Size lg en todas las medidas (2026-12-18): la pestaña hace de título del panel. role/heading-3 ya es
-    // fluido (20 en Mobile → 24); lo que no entra se desplaza en tab/list.
+    // tab lg: role/body-xl-strong, fluido (18 en Mobile → 20); lo que no entra se desplaza en tab/list.
     for (const { tab } of this._tabs ?? []) tab.setAttribute('size', 'lg');
   }
 

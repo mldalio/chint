@@ -9,8 +9,8 @@ const SIZES = ['sm', 'md', 'lg'];
 const ROLE = {
   sm: ['role-body-sm', 'role-body-sm-strong'],
   md: ['role-body', 'role-body-strong'],
-  // lg: role/heading-3 en Default y Active (2026-12-18, ver tab.css); la cantidad en role/body-xl.
-  lg: ['role-heading-3', 'role-heading-3'],
+  // lg: role/body-xl-strong (18 → 20) en Default y Active (2026-12-18, ver tab.css); la cantidad en role/body-xl.
+  lg: ['role-body-xl-strong', 'role-body-xl-strong'],
 };
 
 export class ChintTab extends ChintElement {
