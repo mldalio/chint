@@ -53,3 +53,5 @@ El orden lo maneja el `<chint-field-dropdown>` del slot (`change`, `.value`).
 ## Alineación con la grilla (2026-12-18)
 
 Desde 1024 px, «Ordenar por» y la vista van juntos en un bloque. Si la página define `--chint-results-toolbar-trailing` en la barra (el ancho de una columna de su grilla), ese bloque mide eso: el buscador termina donde termina la anteúltima card (3 columnas → la 2.ª, 4 → la 3.ª), separado por `space/gap/md`, el mismo gap que las cards. `<chint-products-page>` lo mide con un `ResizeObserver` sobre la grilla y lo quita en la vista Lista. Sin la variable, el bloque toma su ancho propio («Ordenar por» de `layout/card-min`).
+
+Sin buscador (`show-search` apagado, 05 Descargas), la cantidad va en la misma fila que el bloque orden · vista, a la izquierda y centrada con él (2026-12-18).
