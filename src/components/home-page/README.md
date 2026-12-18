@@ -7,7 +7,7 @@ Página de inicio. No es un componente de 00 Componentes: arma las secciones con
 Orden: hero → Destacados → Categorías → Sobre CHINT → Blog → Descargas → Preguntas frecuentes → Newsletter.
 
 ```html
-<chint-home-page featured="nxc-09-24v-50hz nxb-63-1p-c1-6ka …" featured-href="/productos" href-template="/productos/{slug}">
+<chint-home-page featured="nxc-09-24v-50hz nxb-63-1p-c1-6ka …" href-template="/productos/{slug}">
   <h1 slot="title">CHINT Argentina</h1>
   <img slot="slides" src="…" alt="…">
   <h2 slot="featured-heading">Destacados</h2>
@@ -35,7 +35,6 @@ Orden: hero → Destacados → Categorías → Sobre CHINT → Blog → Descarga
 | Atributo | Valores | Notas |
 | --- | --- | --- |
 | `featured` | slugs separados por espacio | Productos de Destacados, en ese orden. Sin productos, la sección no se muestra. TODO (equipo): de dónde sale la lista. |
-| `featured-href` | URL | «Ver todos» de Destacados. Sin él, no se muestra. |
 | `href-template` | URL con `{slug}` | Ficha de cada producto. Por defecto `/productos/{slug}`. |
 
 ## Slots

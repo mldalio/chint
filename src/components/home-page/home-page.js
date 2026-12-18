@@ -46,7 +46,7 @@ const img = (attrs) => el('img', attrs);
 
 export class ChintHomePage extends ChintElement {
   static styles = `${pageCss}\n${css}`;
-  static observedAttributes = ['featured', 'featured-href', 'href-template'];
+  static observedAttributes = ['featured', 'href-template'];
 
   render() {
     // Secciones que dependen de su contenido: si la página no manda nada por el slot, la sección no se muestra.
@@ -79,7 +79,8 @@ export class ChintHomePage extends ChintElement {
 
     // ── Destacados: section/related-products sobre fondo blanco, con card/product (datos). Como en la ficha, la card
     // solo lleva «Ver producto»: con 5 por página no entran «Descargas» y «Producto» de Figma (TODO diseño).
-    this._featured = el('chint-section-related-products', { class: 'featured', bleed: '', hidden: true },
+    // Sin «Ver todos» (2026-12-18: llevaba a todo el catálogo); en su lugar, las flechas del carrusel arriba a la derecha.
+    this._featured = el('chint-section-related-products', { class: 'featured', bleed: '', controls: 'top', hidden: true },
       el('slot', { name: 'featured-heading', slot: 'title' }));
 
     // Banda de Destacados, sin patrón detrás.
@@ -131,11 +132,6 @@ export class ChintHomePage extends ChintElement {
 
   update(name) {
     if (!name || name === 'featured' || name === 'href-template') this._loadFeatured();
-    if (!name || name === 'featured-href') {
-      const href = this.getAttribute('featured-href');
-      if (href) this._featured.setAttribute('href', href); else this._featured.removeAttribute('href');
-      this._featured.toggleAttribute('show-link', Boolean(href));
-    }
   }
 
   _href(slug) {

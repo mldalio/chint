@@ -859,3 +859,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - El h1 «Centro de descargas» pasa de `role/heading-2` (el mismo de «Explorá por familia» o «Preguntas frecuentes») a **`role/heading-1`** (32 → 40), para distinguirlo como título de la página. El encabezado gana aire: padding vertical `space/padding/5xl` (antes `4xl`). Figma sin reflejar.
 
 - Ajuste: la línea de la página actual de la nav baja a 3 (2 se veía demasiado fina); la de las pestañas queda en 4. Los dos grosores no tienen token (en código, `border/strong` × 1,5 y × 2): hay que crearlos en Figma. Cada una en proporción a su texto (18 · 20 bold).
+
+## 2026-12-18 · section/related-products: flechas y fondo
+
+- Banda en `color/bg/soft` (el gris del mega menú; antes `bg/subtle`) y padding vertical `space/section/sm` (40 → 64).
+- Las flechas pasan a dos **button/icon Primary md** juntos (el del buscador del navbar), en lugar de carousel/arrow a los costados y de las flechas con hover de `bleed`. Atributo `controls`: `bottom` (por defecto; esquina inferior derecha, en la fila de los puntos) en la ficha, donde arriba está «Ver todos»; `top` (arriba a la derecha) en Destacados de 01 Home.
+- 01 Home: Destacados sin «Ver todos» (llevaba a todo el catálogo); se quita el atributo `featured-href`. Figma sin reflejar.

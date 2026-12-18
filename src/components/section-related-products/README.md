@@ -20,6 +20,8 @@ Figma: [section/related-products · 1311:14102](https://www.figma.com/design/nXF
 | Size (Desktop · Desktop XL · Tablet · Mobile) | — | — | Media queries: 5 cards por página (Desktop), 3 (768–1023), 1 (≤ 767). Desde 1920 el contenido se centra con `layout/max-width`. |
 | section/heading · Title | slot `title` | `<h2>` de la página | Se pasa a `<chint-section-heading>`. |
 | section/heading · Link · Show link | slot `link`, `show-link`, `href`, `target` | | Por defecto «Ver todos». |
+| — | `controls` | `bottom` · `top` | Dónde van las flechas (2026-12-18). `bottom` (por defecto): esquina inferior derecha, en la fila de los puntos (la ficha, que tiene «Ver todos» arriba). `top`: arriba a la derecha, junto al título (Destacados de 01 Home, sin link). |
+| — | `bleed` | presencia | Exploración (sin nodo en Figma): el carrusel llega a los bordes de la pantalla y la card siguiente asoma. Encabezado y pie conservan el ancho de contenido. |
 | Track | hijos | `<chint-card-product>` (Layout Desktop) | Cantidad libre. Cada card recibe `role="listitem"`. |
 
 ## Comportamiento
@@ -30,12 +32,12 @@ Figma: [section/related-products · 1311:14102](https://www.figma.com/design/nXF
 
 ## Tokens
 
-- Banda `color/bg/subtle`, padding lateral `layout/gutter`, ancho máximo `layout/max-width`.
-- Cards y flechas separadas por `space/gap/md`; puntos por `space/gap/sm`.
+- Banda `color/bg/soft` (2026-12-18, antes `bg/subtle`), padding vertical `space/section/sm` (40 → 64), lateral `layout/gutter`, ancho máximo `layout/max-width`.
+- Flechas: dos `<chint-button-icon>` Primary md (`arrow-left` · `arrow-right`, como el buscador del navbar) separados por `space/gap/sm`. Cards separadas por `space/gap/md`; puntos por `space/gap/sm`.
 
 ## Pendientes (TODO)
 
-- Padding vertical `space/section/padding-top` y `-bottom` (24 → 48), el mismo ritmo que el resumen y el panel de pestaña. En Figma, valores fijos 48 · 32 · 24 sin variable enlazada.
+- Padding vertical `space/section/sm` (40 → 64) para dar lugar a la fila de flechas; en Figma, valores fijos 48 · 32 · 24 sin variable enlazada.
 - Separación entre encabezado y carrusel: 32 fijo sin variable; se usa `space/gap/xl` (24 en Mobile).
 - En Figma Desktop los puntos quedan fuera del frame (posición absoluta); en código van debajo del carrusel, como en Tablet y Mobile.
-- carousel/arrow no tiene estado Disabled en Figma (DESIGN.md §12).
+- Flechas en button/icon Primary (antes carousel/arrow a los costados) sin reflejar en Figma.
