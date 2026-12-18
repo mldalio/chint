@@ -779,3 +779,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - **Controles de la barra de resultados** («Ordenar por», vista): `color/bg/soft` (#f9f9f9), el de la caja de filtros. Es el valor por defecto de `fill`.
 - **Campos de formulario** (09 Contacto): vuelven al gris anterior, mezcla 50 % de `bg/soft` y `bg/subtle` (#f6f6f6). Contacto lo define en `--chint-field-fill` y field/dropdown `fill` lo hereda. **Pendiente (tokens):** semántico propio (p. ej. `color/bg/field`).
 - Documentado en Storybook: field-dropdown · Fill muestra los dos grises lado a lado.
+
+## 2026-12-18 · Gris de formulario con token; mega menú en `bg/soft`
+
+- Los campos de 09 Contacto pasan de la mezcla sin token (#f6f6f6) a **`color/bg/subtle`** (#f3f3f3), el token existente más cercano. Revisado en la página: se leen como campos sin quedar intensos. Ya no hace falta un semántico nuevo para el gris.
+- Mega menú (navbar Desktop): el fondo del área de productos (card/family) pasa de `color/bg/subtle` a **`color/bg/soft`**, más suave. El drawer de Mobile y Tablet sigue en `bg/subtle`. **Pendiente (diseño):** reflejarlo en Figma (02 Mega menu).

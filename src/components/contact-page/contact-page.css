@@ -158,12 +158,11 @@
 
 /* Control de 58: padding space/padding/md, radius/lg. Relleno gris plano, sin borde visible ni sombra (decisión 2026-12-15);
    hover y foco con mouse pasan a blanco con el anillo suave de search/bar.
-   Gris de formulario (2026-12-18): un escalón más oscuro que color/bg/soft (el de los controles de la barra de
-   resultados), porque sobre la tarjeta blanca bg/soft se ve muy claro. --chint-field-fill lo hereda field/dropdown fill.
-   TODO (tokens): es la mezcla 50 % de bg/soft y bg/subtle (#f6f6f6), sin token; proponer un semántico (p. ej.
-   color/bg/field). */
+   Gris de formulario (2026-12-18): color/bg/subtle, un escalón más oscuro que color/bg/soft (el de los controles de
+   la barra de resultados), porque sobre la tarjeta blanca bg/soft se ve muy claro. --chint-field-fill lo hereda
+   field/dropdown fill. */
 :host {
-  --chint-field-fill: color-mix(in srgb, var(--chint-color-bg-soft) 50%, var(--chint-color-bg-subtle));
+  --chint-field-fill: var(--chint-color-bg-subtle);
   --_fill: var(--chint-field-fill);
   --_ring-hover: inset 0 0 0 var(--chint-border-strong) var(--chint-color-border-brand-soft);
   --_ring-focus: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand), inset 0 0 0 var(--chint-border-strong) var(--chint-color-border-brand-soft);

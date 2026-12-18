@@ -133,7 +133,8 @@ p { margin: 0; }
 .area {
   position: relative;
   min-block-size: 0;
-  background: var(--chint-color-bg-subtle);
+  /* Fondo del área de productos: color/bg/soft (antes bg/subtle; más suave, pedido del equipo 2026-12-18). */
+  background: var(--chint-color-bg-soft);
 }
 /* Fuera de flujo: el alto del panel lo marca .families. El scroll de las cards no estira la columna izquierda. */
 .area-body {
@@ -172,7 +173,7 @@ p { margin: 0; }
   inset-block: 0;
   inset-inline-start: 100%;
   inline-size: 100vw;
-  background: var(--chint-color-bg-subtle);
+  background: var(--chint-color-bg-soft);
 }
 .area-head {
   display: flex;

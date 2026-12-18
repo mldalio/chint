@@ -49,15 +49,15 @@ export const Variants = {
  *
  * - **Controles de la barra de resultados** («Ordenar por», junto a control/view-switcher `fill`): `color/bg/soft`
  *   (#f9f9f9), el mismo de la caja de filtros (filter/group Box). Es el valor por defecto de `fill`.
- * - **Campos de formulario** (09 Contacto: field/text y field/dropdown): un escalón más oscuro (#f6f6f6, mezcla 50 % de
- *   `bg/soft` y `bg/subtle`), porque sobre la tarjeta blanca `bg/soft` se ve muy claro. El formulario lo define con
- *   `--chint-field-fill` y el desplegable lo hereda. TODO (tokens): semántico propio, p. ej. `color/bg/field`.
+ * - **Campos de formulario** (09 Contacto: field/text y field/dropdown): `color/bg/subtle` (#f3f3f3), un escalón más
+ *   oscuro, porque sobre la tarjeta blanca `bg/soft` se ve muy claro. El formulario lo define con `--chint-field-fill`
+ *   y el desplegable lo hereda.
  *
  * Sin propiedad en Figma todavía (TODO diseño).
  */
 export const Fill = {
   render: () => {
-    const form = (html) => `<div style="--chint-field-fill:color-mix(in srgb, var(--chint-color-bg-soft) 50%, var(--chint-color-bg-subtle))">${html}</div>`;
+    const form = (html) => `<div style="--chint-field-fill:var(--chint-color-bg-subtle)">${html}</div>`;
     return room(grid([
       ['barra de resultados · bg/soft (por defecto)', dropdown({ label: 'Ordenar por', 'label-inside': true, size: 'sm', fill: true })],
       ['formulario · --chint-field-fill (Contacto)', form(dropdown({ label: 'Provincia', 'show-label': true, fill: true }))],
