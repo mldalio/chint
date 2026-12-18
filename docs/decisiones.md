@@ -789,4 +789,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - Tipo de documento y Familia dejan los radios: filter/option Control=None, la opción elegida con `color/bg/brand-subtle` y texto `color/text/brand`, igual que el Blog. Son de selección única.
 - Cada grupo suma una primera opción «Todos» / «Todas las familias» (elegida cuando no hay filtro), como el Blog: sin radio no había forma de volver a ver todo desde la lista. Los chips de la barra con × siguen funcionando.
-- Las cajas siguen siendo filter/group Box (como 04 Productos).
+- También el formato del Blog: en la columna, filter/group Type=Divider (sin caja gris, línea debajo de Tipo de documento, gap `space/gap/lg`); en el drawer de Mobile y Tablet, Type=Box.
