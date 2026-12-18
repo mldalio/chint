@@ -8,12 +8,16 @@
   align-items: center;
   gap: var(--chint-space-gap-md) var(--chint-space-gap-sm);
 }
+/* Desktop: entre el buscador y el bloque orden · vista, el mismo gap que entre cards (space/gap/md), para que el
+   buscador termine donde termina la anteúltima card. */
+.toolbar:not([data-compact]) { column-gap: var(--chint-space-gap-md); }
 .search { grid-area: search; min-inline-size: 0; }
 .filters { grid-area: filters; }
 .first { grid-area: first; display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
 .count { grid-area: count; }
-.sort { grid-area: sort; }
-.view { grid-area: view; }
+.trail { grid-area: trail; display: flex; align-items: center; justify-content: flex-end; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
+.sort { min-inline-size: 0; }
+.view { flex: none; }
 
 .applied { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm) var(--chint-space-gap-md); min-inline-size: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-sm); }
@@ -23,7 +27,7 @@
 
 /* «Ordenar por»: Figma 300 en Desktop, sin variable.
    En la variante Mobile ocupa su fila. TODO (token): se usa layout/card-min (280). */
-.sort { inline-size: var(--chint-layout-card-min); }
+.sort { flex: 1 1 var(--chint-layout-card-min); }
 ::slotted([slot="search"]),
 ::slotted([slot="sort"]) { display: block; inline-size: 100%; }
 
@@ -34,7 +38,7 @@
 /* «Borrar filtros» va en el pie del panel de filtros en Tablet y Mobile. */
 .toolbar[data-compact] .clear { display: none; }
 /* Variante Mobile (Tablet y Mobile): el orden ocupa lo que queda de la fila de controles (Figma: Sort FILL). */
-.toolbar[data-compact] .sort { inline-size: auto; }
+.toolbar[data-compact] .sort { flex-basis: 0; }
 
 @media (max-width: 767px) {
   .view { display: none !important; }
