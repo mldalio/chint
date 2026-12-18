@@ -27,11 +27,15 @@ export class ChintCardProduct extends ChintElement {
   static observedAttributes = ['href', 'layout', 'show-downloads', 'show-copy-code', 'show-code-info'];
 
   render() {
-    const media = el('div', { class: 'media', part: 'media' });
+    // La imagen también lleva a la ficha (2026-12-18): es lo que el usuario espera al tocar una card, y la card entera no
+    // puede ser link (tiene Descargas, Copiar y el código explicable). Es un link redundante con «Ver producto»: fuera del
+    // orden de tabulación y oculto a lectores de pantalla, que llegan a la ficha por ese botón.
+    const media = el('a', { class: 'media', part: 'media', tabindex: '-1', 'aria-hidden': 'true' });
     this._imageSlot = slot('image');
     this._placeholder = icon('placeholder-image');
     this._placeholder.setAttribute('class', 'icon placeholder');
     media.append(this._imageSlot, this._placeholder);
+    this._media = media;
 
     this._pillsSlot = slot('pills');
     const pills = (this._pills = el('div', { class: 'pills' }, this._pillsSlot));
@@ -92,8 +96,10 @@ export class ChintCardProduct extends ChintElement {
     this._downloads.setAttribute('size', size);
     this._view.setAttribute('size', size);
     const href = this.getAttribute('href');
-    if (href) this._view.setAttribute('href', href);
-    else this._view.removeAttribute('href');
+    for (const a of [this._view, this._media]) {
+      if (href) a.setAttribute('href', href);
+      else a.removeAttribute('href');
+    }
     this._downloads.hidden = !this.hasAttribute('show-downloads');
     this._copy.hidden = !this.hasAttribute('show-copy-code');
     this._updateGuide();
