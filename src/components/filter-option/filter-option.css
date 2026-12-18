@@ -1,5 +1,5 @@
 /* <chint-filter-option> · Figma: filter/option (1174:3436). Solo tokens semánticos.
-   Alto 34 en todas las variantes: 5 + 24 (interlineado de role/body-sm) + 5. */
+   Alto 34 con Checkbox y Radio: 5 + 24 (interlineado de role/body-sm) + 5. None: 40 (ver abajo). */
 :host {
   display: block;
   cursor: pointer;
@@ -7,7 +7,8 @@
   border-radius: var(--chint-radius-xs);
 }
 :host([disabled]) { cursor: not-allowed; }
-:host([data-chint-control="none"]) { border-radius: var(--chint-radius-sm); }
+/* Control=None: pastilla de 40 con radius/md, el de los elementos de 40–50 px (botones, ítems de menú). 2026-12-18. */
+:host([data-chint-control="none"]) { border-radius: var(--chint-radius-md); }
 
 /* Foco: anillo separado, solo con teclado. */
 :host(:focus-visible) {
@@ -39,9 +40,12 @@
   background: var(--_bg, transparent);
   color: var(--chint-color-text-primary);
 }
-/* Control=None: fila resaltada con padding lateral. En Figma el padding vertical es 8 con alto fijo de 34
-   (el texto de 24 no entra); se mantiene el alto de 34 con el mismo padding vertical que las otras filas. */
-:host([data-chint-control="none"]) .row { padding-inline: var(--chint-space-padding-sm-md); }
+/* Control=None: fila resaltada, más aireada que las de checkbox y radio (pedido del equipo, 2026-12-18): padding
+   vertical space/padding/sm (el 8 de Figma; alto 8 + 24 + 8 = 40 en vez del fijo de 34) y lateral space/padding/md. */
+:host([data-chint-control="none"]) .row {
+  padding-block: var(--chint-space-padding-sm);
+  padding-inline: var(--chint-space-padding-md);
+}
 
 .control, .icon-wrap { display: inline-flex; flex: none; }
 .control[hidden], .icon-wrap[hidden], .count[hidden] { display: none; }
