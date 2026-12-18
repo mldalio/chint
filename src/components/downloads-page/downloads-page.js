@@ -9,7 +9,8 @@
 //                   · producto (?q, ?familia, ?ver=todos): una fila por producto, «Ver descargas» abre modal/product-downloads
 //                   · documento (?tipo=ficha-tecnica, desde «Buscá por tipo de descarga»): una fila por documento,
 //                     «Descargar ficha» baja el archivo directo, sin modal
-//                   Atributo `row-style` (exploración): button (con botón, por defecto) · link (sin botón: toda la fila es el clic)
+//                   Tipo de documento y Familia se eligen en la columna (no son filtros aplicados: sin chips ni
+//                   «Borrar filtros» en la barra; en Mobile y Tablet, el botón Filtros abre el drawer). 2026-12-18.
 //   sin resultados: aviso con búsqueda sugerida + «O explorá por familia»
 // cta/contact (slot cta) va en los tres. navbar y footer no son parte de este componente: van en la página.
 import { ChintElement } from '../../base/chint-element.js';
@@ -26,7 +27,6 @@ import '../section-related-products/section-related-products.js';
 import '../results-toolbar/results-toolbar.js';
 import '../field-dropdown/field-dropdown.js';
 import '../dropdown-option/dropdown-option.js';
-import '../chip-filter/chip-filter.js';
 import '../filter-group/filter-group.js';
 import '../filter-option/filter-option.js';
 import '../filter-drawer/filter-drawer.js';
@@ -56,7 +56,6 @@ const T = {
   filters: 'Filtros',
   clear: 'Borrar filtros',
   apply: (n) => `Ver ${fmt.format(n)} resultados`,
-  removeChip: (v) => `Quitar filtro: ${v}`,
   count: (n, q) => `${fmt.format(n)} ${n === 1 ? 'producto' : 'productos'} con documentos${q ? ` para «${q}»` : ''}`,
   countDocs: (n, type, q) => `${fmt.format(n)} ${n === 1 ? type.one : type.many}${q ? ` para «${q}»` : ''}`,
   viewDownloads: 'Ver descargas',
@@ -120,7 +119,7 @@ const img = (attrs) => {
 
 export class ChintDownloadsPage extends ChintElement {
   static styles = `${pageCss}\n${iconStyles}\n${css}\n${familyCss}`;
-  static observedAttributes = ['href-template', 'contact-href', 'results-href', 'row-style'];
+  static observedAttributes = ['href-template', 'contact-href', 'results-href'];
 
   render() {
     this._mobile = matchMedia('(max-width: 767px)');
@@ -263,7 +262,6 @@ export class ChintDownloadsPage extends ChintElement {
 
   update(name) {
     if (!name) return;
-    if (name === 'row-style') { if (this._data) this._renderResults(); return; }
     if (name === 'contact-href' || name === 'results-href') this._syncEmpty();
     else if (this._data) this._renderResults();
   }
@@ -313,6 +311,8 @@ export class ChintDownloadsPage extends ChintElement {
 
   _setType(slug) {
     this._type = slug;
+    // «Todos» (o quitar el tipo) deja la lista completa: no vuelve al estado inicial (2026-12-18).
+    if (!slug) this._all = true;
     this._page = 1;
     this._writeState();
     this._refresh();
@@ -339,6 +339,8 @@ export class ChintDownloadsPage extends ChintElement {
 
   _setFamily(slug) {
     this._family = slug;
+    // «Todas las familias» (o borrar filtros) deja la lista completa: no vuelve al estado inicial (2026-12-18).
+    if (!slug) this._all = true;
     this._page = 1;
     this._writeState();
     this._refresh();
@@ -472,21 +474,11 @@ export class ChintDownloadsPage extends ChintElement {
     this._asideGroup.replaceChildren(...groups('aside'));
     this._drawerGroups.replaceChildren(...groups('drawer'));
 
-    // Chips de lo aplicado (con ×): tipo de documento y familia, también en el contador del botón Filtros.
-    for (const c of this._toolbar.querySelectorAll('[slot="applied"]')) c.remove();
-    const chip = (label, onRemove) => {
-      const c = el('chint-chip-filter', { slot: 'applied', selected: true, 'show-close': true, 'aria-label': T.removeChip(label) }, label);
-      c.addEventListener('change', onRemove);
-      this._toolbar.append(c);
-    };
-    const type = this._docType();
-    if (type) chip(type.name, () => this._setType(null));
-    const chosen = this._data.family;
-    if (chosen) chip(chosen.label, () => this._setFamily(null));
-    const applied = Number(Boolean(type)) + Number(Boolean(chosen));
+    // Sin chips ni «Borrar filtros» en la barra: el tipo y la familia se eligen en la columna (2026-12-18). Lo elegido
+    // solo suma al contador del botón Filtros (Mobile y Tablet).
+    const applied = Number(Boolean(this._docType())) + Number(Boolean(this._data.family));
     if (applied) this._toolbar.setAttribute('filters-count', applied);
     else this._toolbar.removeAttribute('filters-count');
-    this._toolbar.toggleAttribute('show-applied', Boolean(chosen || type));
     this._drawerApply.textContent = T.apply(this._data.products.length);
     this._syncSort();
   }
@@ -534,14 +526,13 @@ export class ChintDownloadsPage extends ChintElement {
     this._list.replaceChildren(...shown.map((p) => this._row(p, type)));
   }
 
-  // Fila horizontal de resultados. EXPLORACIÓN 2026-12-17 (rama explore/descargas-fila), sin nodo en Figma. TODO (diseño).
+  // Fila horizontal de resultados (exploración 2026-12-17, sin nodo en Figma: TODO diseño). Con botón (2026-12-18).
   // Misma fila para los dos modos; lo que cambia es la acción:
-  //   producto  → «Ver descargas» abre modal/product-downloads
-  //   documento → «Descargar ficha» genera el PDF y lo abre (sin modal); arriba del código, el tipo y el formato
-  // row-style="button": button Secondary md (en documento, con download); el código es link a la ficha.
-  // row-style="link": sin botón; toda la fila es la acción (el ::after del <button> cubre la fila) con un ícono al final.
+  //   producto  → «Ver descargas» (button Secondary md) abre modal/product-downloads
+  //   documento → «Descargar ficha» (con download) genera el PDF y lo abre, sin modal; debajo de la descripción, una
+  //               pastilla (tag/feature) con el tipo y el formato del documento
+  // Sin las pastillas de características del producto: en Descargas no hacen falta (2026-12-18).
   _row(p, type) {
-    const linkStyle = this.getAttribute('row-style') === 'link';
     const action = type ? type.action : T.viewDownloads;
     const sized = (name, size) => { const n = icon(name); n?.classList.add(`icon-${size}`); return n; };
     const thumb = el('span', { class: 'drow-thumb' });
@@ -552,30 +543,14 @@ export class ChintDownloadsPage extends ChintElement {
     } else {
       thumb.append(sized('placeholder-image', 'lg'));
     }
-    const kind = type
-      ? el('span', { class: 'drow-kind role-label-strong' }, sized('file-pdf', 'sm'), `${type.kind} · ${type.format}`)
-      : null;
-    const title = linkStyle
-      ? el('span', { class: 'drow-title role-body-lg-strong' }, p.sku)
-      : el('a', { class: 'drow-title role-body-lg-strong', href: this._href(p.slug) }, p.sku);
-    const pills = p.pills.length ? el('span', { class: 'drow-pills' }, p.pills.slice(0, 2).map((t) => el('chint-tag-feature', {}, t))) : null;
     const texts = el('div', { class: 'drow-texts' },
-      kind,
-      el('div', { class: 'drow-head' }, title, pills),
-      p.description ? el('span', { class: 'drow-detail role-body-sm' }, p.description) : null);
-
-    let act;
-    if (linkStyle) {
-      const glyph = sized(type ? 'download' : 'chevron-right', 'md');
-      act = el('button', { type: 'button', class: 'drow-act drow-link', 'aria-label': T.rowLabel(action, p.sku) },
-        el('span', { class: 'drow-link-label role-body-strong', 'aria-hidden': 'true' }, action),
-        el('span', { class: 'drow-link-icon', 'aria-hidden': 'true' }, glyph));
-    } else {
-      act = el('chint-button', type
-        ? { class: 'drow-act', type: 'secondary', size: 'md', 'show-right-icon': true, 'right-icon': 'download', 'aria-label': T.rowLabel(action, p.sku) }
-        : { class: 'drow-act', type: 'secondary', size: 'md', 'aria-label': T.rowLabel(action, p.sku) }, action);
-    }
-    return el('article', { class: `drow${linkStyle ? ' drow--link' : ''}`, 'data-slug': p.slug }, thumb, texts, act);
+      el('a', { class: 'drow-title role-body-lg-strong', href: this._href(p.slug) }, p.sku),
+      p.description ? el('span', { class: 'drow-detail role-body' }, p.description) : null,
+      type ? el('span', { class: 'drow-kind' }, el('chint-tag-feature', {}, `${type.kind} · ${type.format}`)) : null);
+    const act = el('chint-button', type
+      ? { class: 'drow-act', type: 'secondary', size: 'md', 'show-right-icon': true, 'right-icon': 'download', 'aria-label': T.rowLabel(action, p.sku) }
+      : { class: 'drow-act', type: 'secondary', size: 'md', 'aria-label': T.rowLabel(action, p.sku) }, action);
+    return el('article', { class: 'drow', 'data-slug': p.slug }, thumb, texts, act);
   }
 
   /** Acción de la fila: modal (modo producto) o descarga directa (modo documento). */
