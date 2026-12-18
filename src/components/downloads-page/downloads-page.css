@@ -54,18 +54,21 @@
   gap: var(--chint-space-gap-2xl);
   max-inline-size: calc(var(--chint-layout-max-width) + 2 * var(--chint-layout-gutter));
   margin-inline: auto;
-  padding: var(--chint-space-padding-4xl) var(--chint-layout-gutter);
+  /* Más aire vertical que en Figma (4xl) para el título más grande (2026-12-18): space/padding/5xl. */
+  padding: var(--chint-space-padding-5xl) var(--chint-layout-gutter);
   text-align: center;
 }
-/* Título (h1 de la página): role/heading-2 en color/text/inverse; bajada role/body. Gap 12 = space/gap/sm-md. */
+/* Título (h1 de la página): role/heading-1 (32 → 40) en color/text/inverse, un paso arriba de los títulos de sección
+   (role/heading-2) para que se lea como título principal (2026-12-18; Figma usa role/heading-2). Bajada role/body.
+   Gap 12 = space/gap/sm-md. */
 .hero-text { display: flex; flex-direction: column; align-items: center; gap: var(--chint-space-gap-sm-md); }
 ::slotted([slot="title"]) {
   margin: 0;
   color: var(--chint-color-text-inverse);
   font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-heading-2-size);
-  line-height: var(--chint-type-heading-2-leading);
-  letter-spacing: var(--chint-type-heading-2-tracking);
+  font-size: var(--chint-type-heading-1-size);
+  line-height: var(--chint-type-heading-1-leading);
+  letter-spacing: var(--chint-type-heading-1-tracking);
   font-weight: var(--chint-font-weight-bold);
   overflow-wrap: anywhere;
 }
