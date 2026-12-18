@@ -33,7 +33,7 @@ El componente no abre ni cierra nada: quien lo usa escucha el `click` y alterna 
 - sm: padding `space/padding/sm`, radio `radius/sm`, ícono `icon/sm` (16, trazo 1.5).
 - md: padding `space/padding/sm-md`, radio `radius/md`, ícono `icon/lg` (24, trazo 2).
 - lg: padding `space/padding/md`, radio `radius/lg`, ícono `icon/lg` (24, trazo 2).
-- Primary: fondo `color/bg/brand-subtle`, ícono `color/icon/brand`; Hover agrega borde `color/border/brand`; Pressed fondo `color/bg/brand` e ícono `color/icon/inverse`; Disabled fondo `color/bg/muted`.
+- Primary: fondo `color/bg/brand-subtle`, ícono `color/icon/brand`; Hover agrega borde `color/border/brand`; Pressed fondo `color/bg/brand` e ícono `color/icon/inverse`; Disabled: el mismo botón de Default (`color/bg/brand-subtle` + `color/icon/brand`) atenuado a `opacity/disabled` (40 %), sin hover ni pressed (2026-12-18; Figma usa fondo `color/bg/muted`, que se confundía con Secondary).
 - Secondary: fondo `color/bg/subtle`, ícono `color/icon/default`; Hover `color/bg/muted`; Pressed `color/bg/muted` con borde `color/border/strong`.
 - Tertiary: sin fondo, ícono `color/icon/default`; Hover y Pressed `color/bg/subtle`.
 - Bordes de `border/default`, interiores (no cambian el tamaño). Foco: `outline` de `border/focus` en `color/border/focus`, separado 2 px, solo con teclado.
@@ -41,5 +41,5 @@ El componente no abre ni cierra nada: quien lo usa escucha el `click` y alterna 
 ## Pendientes (TODO)
 
 - **Open:** la descripción de Figma lo nombra, pero el set no tiene variante Open (tiene Pressed). En código, Open usa el aspecto de Pressed. Confirmar o sumar la variante.
-- **Disabled:** en Secondary y Tertiary se ve igual que Default (en Primary solo cambia el fondo). Sin una diferencia visual, no se distingue de un botón activo.
+- **Disabled:** en Secondary y Tertiary se ve igual que Default (Primary: atenuado a `opacity/disabled`, ver Tokens). Sin una diferencia visual, no se distingue de un botón activo.
 - **Anillo de foco:** igual que en button, Figma dibuja 2 px pegado; el token `border/focus` vale 1 y se usa el token.

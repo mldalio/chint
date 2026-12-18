@@ -338,7 +338,7 @@ Desde 2026-11-30. Primitivos en la colección `1 · Primitive · Opacity` (`opac
 
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `opacity/disabled` | 40 % | Elemento deshabilitado sobre fondo oscuro (button On dark Disabled). |
+| `opacity/disabled` | 40 % | Elemento deshabilitado sobre fondo oscuro (button On dark Disabled) y, desde 2026-12-18, button/icon Primary Disabled sobre cualquier fondo: el mismo botón atenuado. |
 | `opacity/pressed` | 80 % | Pressed que atenúa el elemento (button Tertiary On dark Pressed). |
 | `opacity/overlay-hover` | 12 % | Velo claro de hover sobre fondo oscuro: `color/bg/page` a esta opacidad (button Secondary On dark Hover). |
 | `opacity/overlay-pressed` | 20 % | Velo claro de pressed sobre fondo oscuro (button Secondary On dark Pressed). |
@@ -444,7 +444,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | Componente | Variantes / propiedades | Tokens y notas |
 | --- | --- | --- |
 | `<chint-button>` | Type (primary · secondary · tertiary), Tone (default · on-dark), Size (sm · md · lg), íconos izquierdo y derecho, `show-counter` + slot `counter` (sm · md), `href`, `disabled` | `bg/brand` (primary), borde `gradient/brand-vertical` (secondary), `text/link` (tertiary). Alto 40 · 48 · 56; tertiary 24. Ver su README |
-| `<chint-button-icon>` | Type (primary · secondary · tertiary), Size (sm · md · lg), `icon`, `open`, `aria-controls`, `href`, `disabled` | `bg/brand-subtle` (primary), `bg/subtle` (secondary), sin fondo (tertiary). 32 · 48 · 56. `aria-label` obligatorio. Ver su README |
+| `<chint-button-icon>` | Type (primary · secondary · tertiary), Size (sm · md · lg), `icon`, `open`, `aria-controls`, `href`, `disabled` | `bg/brand-subtle` (primary; Disabled al 40 % con `opacity/disabled`, 2026-12-18), `bg/subtle` (secondary), sin fondo (tertiary). 32 · 48 · 56. `aria-label` obligatorio. Ver su README |
 | `<chint-tag-feature>` | Label (contenido) | `bg/soft` con borde interno `border/subtle` (2026-12-15), `role/label`, `radius/full`. Alto 24. No interactiva |
 | `<chint-text-eyebrow>` | Label (contenido, en caja normal) | `role/label-strong` en `text/brand`, mayúsculas por estilo y tracking de 6 %. Rol paragraph |
 | `<chint-badge-certification>` | Label (contenido), slot `logo` | `bg/page`, borde `border/subtle`, `radius/sm`, `role/label-lg-strong`. Alto 42 |
@@ -594,7 +594,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Tipografía: `role/body-sm` en 14/20 cuando los controles que lo usan (button md y sm, tab sm) tengan un rol de etiqueta o un alto fijo (§6). Token de tracking para mayúsculas (hoy +6 % solo en la capa de text/eyebrow).
 - Grosor del anillo de foco: la variante Focus del button dibuja 2 px pegado al borde; el token `border/focus` vale 1 y la regla de código lo separa 2 px.
 - button: Size=sm con padding y estilo de texto distintos según el estado; ícono de Tertiary Pressed enlazado a `bg/brand-hover`; Tertiary On dark Pressed en `text/disabled` al 80 %.
-- button/icon: la descripción nombra un estado Open que el set no tiene (en código usa el aspecto de Pressed); Disabled de Secondary y Tertiary igual a Default.
+- button/icon: la descripción nombra un estado Open que el set no tiene (en código usa el aspecto de Pressed); Disabled de Secondary y Tertiary igual a Default. Primary Disabled en código es el botón de Default al 40 % (`opacity/disabled`, 2026-12-18); Figma sigue con fondo `bg/muted`: reflejar y actualizar la descripción de `opacity/disabled`.
 - footer: logo lg en Mobile (la descripción del logo pide md); links sin Hover; URLs de redes.
 - chip/filter: Selected hover (#DCE6FD, brand/100) y Disabled (#FAFAFA, #B8B8B8) en hex sin semántico; borde de Hover en el primitivo `neutral/700`; Size sm igual a md.
 - control/checkbox y control/radio: bordes de 1,5 px y anillo de 5 px sin token; área táctil de 20 px (checkbox) y 16 px (radio).
