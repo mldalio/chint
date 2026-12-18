@@ -59,7 +59,8 @@
    (2026-12-18, como el sitio global de CHINT). Dentro del navbar, el indicador baja hasta el borde inferior de la
    barra (--chint-menu-primary-indicator-offset, que pone <chint-navbar>); suelto, va al pie de la pastilla.
    Es el único trazo del ítem: Hover y Open no suman otra línea.
-   Grosor border/strong (2): más fino que el de tab (4), en proporción al texto más chico (2026-12-18). */
+   Grosor 3: más fino que el de tab (4), en proporción al texto más chico (2026-12-18).
+   TODO (token): grosor de indicador de 3 sin token; se usa border/strong × 1,5. */
 .button[data-device="desktop"][aria-current="page"] { color: var(--chint-color-text-brand); }
 .button[data-device="desktop"][aria-current="page"] .icon { color: var(--chint-color-icon-brand); }
 .button[data-device="desktop"][aria-current="page"]::after {
@@ -67,7 +68,7 @@
   position: absolute;
   inset-inline: var(--chint-space-padding-sm-md);
   inset-block-end: var(--chint-menu-primary-indicator-offset, 0);
-  block-size: var(--chint-border-strong);
+  block-size: calc(var(--chint-border-strong) * 1.5);
   border-start-start-radius: var(--chint-radius-2xs);
   border-start-end-radius: var(--chint-radius-2xs);
   background: var(--chint-color-border-brand);
