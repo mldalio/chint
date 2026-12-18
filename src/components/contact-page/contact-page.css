@@ -201,22 +201,9 @@ textarea.control {
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
 }
-.control[aria-invalid="true"],
-.dropdown[aria-invalid="true"]::part(control) { border-color: var(--chint-color-border-error); }
+.control[aria-invalid="true"] { border-color: var(--chint-color-border-error); }
 
-/* field/dropdown dentro del formulario: mismo relleno gris plano que los campos de texto (el set de Figma es de línea con
-   border/control y sombra; se pisa solo acá, por la part control). Abierto o con foco: blanco con el anillo de foco. */
-.dropdown::part(control) {
-  background: var(--_fill);
-  border-color: transparent;
-  box-shadow: none;
-  transition: background 120ms ease, box-shadow 120ms ease;
-}
-.dropdown[open]::part(control),
-.dropdown::part(control):focus { background: var(--chint-color-bg-page); box-shadow: var(--_ring-focus); }
-@media (hover: hover) and (pointer: fine) {
-  .dropdown:not([open])::part(control):hover:not(:focus) { background: var(--chint-color-bg-page); box-shadow: var(--_ring-hover); }
-}
+/* field/dropdown dentro del formulario: propiedad fill del componente (mismo gris y anillos que los campos de texto). */
 
 /* Error del campo: icon/alert sm + role/body-sm en color/text/error, gap space/gap/xs. */
 .error {

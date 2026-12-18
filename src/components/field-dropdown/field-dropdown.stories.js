@@ -17,12 +17,13 @@ export default {
   title: '4 · Controles y formularios/field-dropdown',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
-  args: { label: 'Tipo de contenido', 'show-label': true, 'label-inside': false, size: 'md', open: false, name: 'tipo' },
+  args: { label: 'Tipo de contenido', 'show-label': true, 'label-inside': false, size: 'md', fill: false, open: false, name: 'tipo' },
   argTypes: {
     label: { control: 'text', description: 'Slot label (siempre es el nombre accesible)' },
     'show-label': { control: 'boolean', description: 'Etiqueta arriba. En Figma viene activado; en código arranca apagado' },
     'label-inside': { control: 'boolean', description: '«Etiqueta: Valor» dentro del control. Usar uno u otro' },
     size: { control: 'inline-radio', options: ['md', 'sm'], description: 'md 58 (formularios) · sm 48 (barra de resultados)' },
+    fill: { control: 'boolean', description: 'Relleno gris plano sin borde ni sombra («Ordenar por» en results/toolbar, formulario de Contacto). Sin propiedad en Figma todavía' },
     open: { control: 'boolean' },
     name: { control: 'text', description: 'Nombre del campo en un <form>' },
   },
@@ -40,6 +41,20 @@ export const Variants = {
     ['sm · etiqueta dentro', dropdown({ label: 'Ordenar', 'label-inside': true, size: 'sm' })],
     ['sm · etiqueta arriba', dropdown({ label: 'Tipo de contenido', 'show-label': true, size: 'sm' })],
   ], { min: 300, cellHeight: 120 }), 0),
+};
+
+/**
+ * Fill: relleno gris plano (decisión 2026-12-18). Las cards son de línea, así que los controles de la barra de
+ * resultados («Ordenar por») y los campos de formulario (09 Contacto) van en gris; hover y foco pasan a blanco con el
+ * anillo suave de search/bar. Sin propiedad en Figma todavía (TODO diseño).
+ */
+export const Fill = {
+  render: () => room(grid([
+    ['md · fill (formulario)', dropdown({ label: 'Provincia', 'show-label': true, fill: true })],
+    ['sm · fill · etiqueta dentro (Ordenar por)', dropdown({ label: 'Ordenar por', 'label-inside': true, size: 'sm', fill: true })],
+    ['md · fill · abierto', dropdown({ label: 'Provincia', 'show-label': true, fill: true, open: true })],
+    ['md · fill · error', dropdown({ label: 'Provincia', 'show-label': true, fill: true, 'aria-invalid': 'true' })],
+  ], { min: 300, gap: 24, cellHeight: 340 }), 0),
 };
 
 /** Cerrado, abierto, con opciones no disponibles y deshabilitadas. */

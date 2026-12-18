@@ -759,5 +759,11 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 ## 2026-12-18 · Sombra de las barras de búsqueda con tinte de marca
 
-- `elevation/card` sola casi no se veía. search/bar suma una capa azul: `color/bg/brand` a `opacity/overlay-pressed` (20 %), desplazamiento `space/gap/sm`, contracción `space/gap/sm` y desenfoque `space/gap/2xl`. Se mantiene en hover y foco (antes la sombra desaparecía con hover).
+- `elevation/card` sola casi no se veía. search/bar suma una capa azul: `color/bg/brand` a `opacity/overlay-hover` (12 %; se probó 20 % y quedó intensa), desplazamiento `space/gap/sm`, contracción `space/gap/sm` y desenfoque `space/gap/2xl`. Se mantiene en hover y foco (antes la sombra desaparecía con hover).
 - Sin tocar Figma por ahora (pedido del equipo). **Pendiente (tokens/diseño):** crear el estilo de efecto (p. ej. `elevation/raised`) y reemplazar la mezcla del CSS.
+
+## 2026-12-18 · Controles de la barra de resultados en gris (`fill`)
+
+- Como las cards de producto son de línea, «Ordenar por» (field/dropdown) y el selector de vista (control/view-switcher) de results/toolbar pasan a gris plano, sin borde ni sombra. El buscador queda blanco y elevado: es la acción principal.
+- Se resuelve con una propiedad `fill` en `<chint-field-dropdown>` y `<chint-control-view-switcher>` (no pisando estilos desde afuera). El formulario de 09 Contacto pasa a usar `fill` en sus desplegables en vez de su CSS propio; se ve igual.
+- **Pendiente (diseño):** definir si `fill` queda como propiedad de los componentes en Figma (p. ej. `Style` Outlined · Filled en field/dropdown y control/view-switcher) y crear el semántico del gris.

@@ -14,6 +14,7 @@ Figma: [control/view-switcher · 446:2644](https://www.figma.com/design/nXF3np2a
 | Figma | En código | Valores | Por defecto | Notas |
 | --- | --- | --- | --- | --- |
 | Active view | `active-view` | `list` · `grid` | `list` | También `.activeView` en JS. |
+| — | `fill` | booleano | apagado | Fondo gris plano sin borde (mismo gris que field/dropdown `fill`). Lo pone `<chint-results-toolbar>`. Decisión 2026-12-18. **TODO:** gris sin token y propiedad sin reflejar en Figma. |
 | — | evento `change` | `detail.view` | — | Al elegir la otra vista. La página cambia la grilla de resultados. |
 
 ## Comportamiento

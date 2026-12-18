@@ -5,11 +5,11 @@
 .bar {
   --_ring: var(--chint-color-border-brand-soft);
   /* Sombra elevada con tinte de marca (2026-12-18, pedido del equipo: elevation/card sola casi no se ve). Se arma con
-     tokens: elevation/card + color/bg/brand a opacity/overlay-pressed (20 %), desplazamiento space/gap/sm, contracción space/gap/sm y desenfoque
+     tokens: elevation/card + color/bg/brand a opacity/overlay-hover (12 %), desplazamiento space/gap/sm, contracción space/gap/sm y desenfoque
      space/gap/2xl. TODO (tokens): pasarla a un estilo de efecto de Figma (p. ej. elevation/raised) y usarlo acá. */
   --_elev: var(--chint-elevation-card),
     0 var(--chint-space-gap-sm) var(--chint-space-gap-2xl) calc(-1 * var(--chint-space-gap-sm))
-    color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-overlay-pressed) * 100%), transparent);
+    color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-overlay-hover) * 100%), transparent);
   box-sizing: border-box;
   display: flex;
   align-items: center;
