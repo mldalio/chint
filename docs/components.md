@@ -132,6 +132,7 @@
 
 - Props: Layout (Horizontal · Compact), Placeholder, Value, Show scope, Scope, State (Empty · Focus · Filled · Typing). En código State sale del valor y del foco; Show scope y Scope no se construyeron.
 - Flujo de uso: Buscador general (406:1261, página 03 Buscador y resultados): la lupa del navbar abre un panel con la barra, sugerencias en vivo (search/suggestion), esqueleto de carga y «Ver todos los resultados».
+- 2026-12-18: todas las barras (md y sm, en navbar, Descargas, results/toolbar y Blog) son blancas y elevadas (`elevation/card`); se quita el relleno gris y el atributo `fill`. El gris queda solo para los campos de formulario (09 Contacto). Pendiente reflejarlo en Figma.
 
 ## search/suggestion
 

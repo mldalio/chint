@@ -21,8 +21,7 @@ Figma: [search/bar · 812:3133](https://www.figma.com/design/nXF3np2alZS19qd64wv
 | Figma | En código | Valores | Por defecto | Notas |
 | --- | --- | --- | --- | --- |
 | Layout | `layout` | `horizontal` · `compact` | `horizontal` | Compact para Mobile. Quien usa la barra elige el layout (no cambia solo por media query, porque el placeholder también cambia). |
-| Size | `size` | `md` · `sm` | `md` | md 64: buscador principal (navbar, encabezado de Descargas): blanco y elevado. sm 48: dentro de `<chint-results-toolbar>` (slot `search`), a la altura de field/dropdown sm y la vista; `radius/md`, relleno gris plano sin borde ni sombra (barra secundaria). |
-| Fill | `fill` | presencia | apagado | Relleno gris también en md (barra secundaria de 64, por ejemplo la columna de filtros del Blog). Size=sm ya lo lleva. Decisión 2026-12-15; **TODO (diseño):** agregarlo a Figma (propiedad `Style` Outlined/Filled en search/bar). |
+| Size | `size` | `md` · `sm` | `md` | md 64: buscador principal (navbar, encabezado de Descargas): blanco y elevado. sm 48: dentro de `<chint-results-toolbar>` (slot `search`), a la altura de field/dropdown sm y la vista; `radius/md` (`radius/lg` desde 1024). Las dos medidas son blancas y elevadas (decisión 2026-12-18). |
 | Placeholder | `placeholder` | texto | «Buscá por código, modelo o familia» | El de Figma. |
 | Value | `value` | texto | — | Valor inicial. También la propiedad `value`. |
 | State | — | Empty · Focus · Filled · Typing | — | No es atributo: Empty/Filled salen del valor; Focus/Typing, del foco (`:focus-within`). |
@@ -44,7 +43,7 @@ Las teclas (↑ ↓ Esc) burbujean desde la barra: el panel de sugerencias del f
 
 ## Tokens
 
-- Relleno gris (Size=sm o `fill`): mezcla 50 % de `color/bg/soft` y `color/bg/subtle` (#f6f6f6), sin token (**TODO** tokens: proponer un semántico, p. ej. `color/bg/field`); con hover o foco pasa a `color/bg/page` con el anillo de arriba.
+- Todas las barras de búsqueda (navbar, Descargas, results/toolbar de 04 Productos, columna del Blog) son blancas y elevadas. El relleno gris plano es solo de los campos de formulario (09 Contacto), no de la búsqueda (decisión 2026-12-18; antes, el 2026-12-15, Size=sm y el atributo `fill` iban en gris).
 - Alto 64: padding `space/padding/sm` alrededor de un campo de 48 (padding `space/padding/sm-md` + interlineado 24). Fondo `color/bg/page`, radio `radius/lg`, `elevation/card`. Hover: anillo de `border/strong` en `color/border/brand-soft` (sin sombra); foco: línea de `border/default` en `color/border/brand` por fuera + el mismo anillo por dentro (el salto hover → foco es suave y el tamaño no cambia). El foco de teclado sigue con el anillo separado.
 - Borde interior de `border/default`: Empty `color/border/subtle`, Filled `color/border/default`, Focus y Typing `color/border/focus`. Compact: Empty y Filled `color/border/default`; Typing con `border/strong` (2 px).
 - Campo: ícono `icon/search` en `icon/md`, `color/icon/default` en reposo y `color/icon/brand` con hover o foco, gap `space/gap/sm-md`, padding lateral `space/padding/md` (Horizontal) o `space/padding/sm-md` (Compact).

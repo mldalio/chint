@@ -72,7 +72,7 @@ export class ChintBlogPage extends ChintElement {
     const inner = (cls, ...children) => el('div', { class: `inner ${cls}` }, ...children);
 
     // Buscador (search/bar) y, por debajo de 1024, el botón Filtros (button Secondary lg con icon/filters).
-    this._search = el('chint-search-bar', { fill: true, name: 'q', placeholder: T.search, 'aria-label': T.search, value: this._state.query || null });
+    this._search = el('chint-search-bar', { name: 'q', placeholder: T.search, 'aria-label': T.search, value: this._state.query || null });
     this._search.addEventListener('input', () => this._set({ query: this._search.value ?? '' }));
     this._search.addEventListener('chint:search-submit', (e) => this._set({ query: e.detail.query }));
     const filtersButton = el('chint-button', { type: 'secondary', size: 'lg', class: 'filters-button', 'show-left-icon': true }, T.filters);
