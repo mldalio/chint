@@ -815,3 +815,10 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - results/toolbar sin buscador: la cantidad ocupa el lugar del buscador, en la misma fila que el orden y centrada con él (antes, fila propia arriba). 04 Productos (con buscador) no cambia.
 - En Descargas, «Ordenar por» mide `layout/card-min` (280) con `--chint-results-toolbar-trailing`: el valor y el menú abierto no quedan apretados.
+
+## 2026-12-18 · Hover con línea de marca y filtros a 16
+
+- **Hover** de search/bar, field/dropdown `fill` y los campos de 09 Contacto: pasa del anillo de 2 px en `color/border/brand-soft` (casi invisible) a una línea de `border/default` en `color/border/brand`. El foco sigue con esa línea + el anillo suave. search/bar conserva `elevation/card` en hover y foco.
+- **filter/option:** etiqueta de `role/body-sm` (14) a `role/body` (16), elegida `role/body-strong`; cantidad de `role/label` (12) a `role/body-sm` (14). Con Futura, 14 quedaba chico en la columna. Mismo interlineado (24): el alto de las filas no cambia. Aplica a 04 Productos, 05 Descargas y 08 Blog.
+- **Hover de familia y subfamilia** (Control=None): sigue siendo solo el fondo `bg/subtle`, sin pasar a strong: cambiar el peso en hover hace saltar el texto (DESIGN.md §6).
+- **Pendiente (diseño):** reflejar en Figma.
