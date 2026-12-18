@@ -744,3 +744,10 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - **Velo:** rodea la card con su forma exacta (posición y radio); quedan a la vista solo la card, con borde `border/brand`, y la guía. El clic en el velo cierra sin activar lo de abajo.
 - **Guía:** en cada fila, nombre y significado a la izquierda y la parte del código sola a la derecha.
 - **Pendiente (diseño):** dibujarlo en Figma (card/product con el código subrayado y un nodo para `<chint-code-guide>`).
+
+## 2026-12-18 · Todas las barras de búsqueda blancas y elevadas
+
+- search/bar deja de tener relleno gris: Size=sm (results/toolbar de 04 Productos, 03 Resultados y 05 Descargas con resultados) y la columna de filtros del Blog pasan a ser blancas, con borde interior `color/border/subtle` y `elevation/card`, igual que la del navbar y la del encabezado de Descargas. Mismo hover y foco (anillo `color/border/brand-soft`, línea `color/border/brand`). Reemplaza en esta parte la decisión del 2026-12-15.
+- Se quita el atributo `fill` de `<chint-search-bar>` (solo lo usaba el Blog).
+- Los campos de formulario (field/text y field/dropdown de 09 Contacto) siguen en gris plano.
+- **Pendiente (diseño):** reflejarlo en Figma (search/bar Size=sm sin la propiedad `Style` Filled).
