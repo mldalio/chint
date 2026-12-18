@@ -876,3 +876,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - En código, Disabled es **el mismo botón de Default (`bg/brand-subtle` + `icon/brand`) atenuado a `opacity/disabled` (40 %)**, sin hover ni pressed y con cursor `not-allowed`. Se lee como el mismo botón, apagado, sobre blanco y sobre gris. El contraste bajo está permitido en elementos deshabilitados (WCAG 1.4.3 y 1.4.11 los exceptúan).
 - Lo usan, por ejemplo, las flechas de section/related-products en el extremo del carrusel.
 - `opacity/disabled` amplía su uso (antes solo sobre fondo oscuro). Pendiente: reflejar en Figma el estado y la descripción del token.
+
+## 2026-12-18 · card/product: la imagen lleva a la ficha
+
+- La card no puede ser un link entero (tiene Descargas, Copiar y el código explicable con su subrayado punteado), pero el hábito de los usuarios es tocar la card para entrar al producto. Con `href`, **la imagen es un link a la ficha**, igual que «Ver producto».
+- Es un link redundante: `tabindex="-1"` y `aria-hidden`, así teclado y lectores de pantalla tienen un solo camino (el botón «Ver producto») y no oyen el link dos veces.
+- Hover (puntero fino): cursor de link y la foto crece apenas (`scale(1.04)`, solo transform; sin animación con `prefers-reduced-motion`). `TODO` (diseño): tokens de movimiento y reflejarlo en Figma.
