@@ -802,3 +802,11 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - **Arreglo:** elegir «Todos», «Todas las familias» o borrar filtros sin texto buscado ya no vuelve a la página inicial de Descargas: queda la lista de todos los productos (`?ver=todos`).
 - **Fila de resultados con botón** (se descarta la variante sin botón y el selector de la demo). Miniatura más grande (120, `size/thumbnail-lg` × 1,5; `TODO` token), descripción en `role/body` (16), sin las pastillas de características del producto. En modo documento, el tipo y el formato («Ficha técnica · PDF») pasan de texto azul arriba del código a una pastilla gris tag/feature debajo de la descripción.
 - **Pendiente (diseño):** dibujar la fila en Figma (hoy sin nodo).
+
+## 2026-12-18 · Filtros: opciones en 0 ocultas, elegidas en azul y checkbox más redondo
+
+- **Opciones sin resultados:** en 04 Productos, 05 Descargas y 08 Blog se **ocultan** en vez de deshabilitarse (antes, regla de filtros de Figma). Evita listas largas en 0 al combinar filtros (por ejemplo Tensión con un solo valor posible). La elegida siempre se ve. filter/group no cuenta las ocultas para `max-options` ni para «Ver más (n)».
+- **Opción elegida** con Checkbox o Radio: etiqueta en `color/text/brand` y strong, como Control=None (Blog, Descargas).
+- **control/checkbox:** radio `radius/xs` (4) en vez de `radius/2xs` (2), el que DESIGN.md indica para elementos ≤ 20 px.
+- **05 Descargas:** «Ordenar por» solo con el valor (Label inside apagado), como en Mobile.
+- **Pendiente (diseño):** reflejar en Figma (filter/option, control/checkbox, regla de filtros).

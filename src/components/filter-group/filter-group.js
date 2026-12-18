@@ -52,7 +52,7 @@ export class ChintFilterGroup extends ChintElement {
     this._expanded = false;
     // Lo elegido sube arriba de la lista: se vuelve a calcular cuando cambia `selected` de una opción.
     this._observer = new MutationObserver(() => this._limit());
-    this._observer.observe(this, { attributes: true, attributeFilter: ['selected'], subtree: true });
+    this._observer.observe(this, { attributes: true, attributeFilter: ['selected', 'hidden'], subtree: true });
 
     // El header arma su <button> al conectarse: se conecta acá mismo, al agregarlo al Shadow DOM.
     this._disclosure = disclosure(header.trigger, options, (open) => {
@@ -94,7 +94,10 @@ export class ChintFilterGroup extends ChintElement {
    * en el mismo lugar. Las opciones ya vienen ordenadas de menor a mayor desde `src/data/`.
    */
   _limit() {
-    const opts = this._optionsSlot.assignedElements({ flatten: true });
+    // Las opciones ocultas (sin resultados, `hidden`) no cuentan para el máximo ni para «Ver más (n)».
+    const all = this._optionsSlot.assignedElements({ flatten: true });
+    for (const o of all) if (o.hidden) o.toggleAttribute('data-chint-more-hidden', false);
+    const opts = all.filter((o) => !o.hidden);
     const max = Number.parseInt(this.getAttribute('max-options'), 10);
     const limited = max > 0 && opts.length > max;
     const hide = (o, on) => o.toggleAttribute('data-chint-more-hidden', on);

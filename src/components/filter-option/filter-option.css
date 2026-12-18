@@ -63,7 +63,9 @@
 /* Selected (None): fondo de marca suave, etiqueta en color/text/brand e ícono en color/icon/brand para que llame la atención (2026-12-09; ícono 2026-12-15); pasa a
    role/body-sm-strong (en el JS). */
 :host([data-chint-control="none"][selected]) .row { --_bg: var(--chint-color-bg-brand-subtle); }
-:host([data-chint-control="none"][selected]:not([disabled])) .label { color: var(--chint-color-text-brand); }
+/* Etiqueta elegida en color/text/brand (y strong, en el JS) con cualquier control: None y, desde 2026-12-18, Checkbox y
+   Radio, para seguir la misma lógica al ir eligiendo filtros. */
+:host([selected]:not([disabled])) .label { color: var(--chint-color-text-brand); }
 :host([data-chint-control="none"][selected]:not([disabled])) .icon-wrap { color: var(--chint-color-icon-brand); }
 
 /* Disabled: opción sin resultados. */

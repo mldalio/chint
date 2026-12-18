@@ -95,8 +95,8 @@ export class ChintFilterOption extends ChintFormControl {
     }
     this._icon.hidden = !this._icon.firstChild;
 
-    // None + Selected: la etiqueta pasa a strong (así está en Figma).
-    this._label.className = `label ${control === 'none' && this.checked ? 'role-body-sm-strong' : 'role-body-sm'}`;
+    // Selected: la etiqueta pasa a strong (None en Figma; Checkbox y Radio desde 2026-12-18, como None).
+    this._label.className = `label ${this.checked ? 'role-body-sm-strong' : 'role-body-sm'}`;
     const hasCount = this._count.firstChild.assignedNodes({ flatten: true }).some((n) => n.textContent.trim());
     this._count.hidden = !(this.hasAttribute('show-count') && hasCount);
 

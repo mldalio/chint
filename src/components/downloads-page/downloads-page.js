@@ -200,7 +200,8 @@ export class ChintDownloadsPage extends ChintElement {
     // ── Con resultados: columna con el filtro de familia (≥ 1024) + barra, grilla y paginación.
     this._asideGroup = el('div', { class: 'aside-groups' });
     this._countText = el('span', { slot: 'count' });
-    this._sortField = el('chint-field-dropdown', { slot: 'sort', name: 'orden', 'label-inside': true }, el('span', { slot: 'label' }, T.sort));
+    // «Ordenar por» solo con el valor (Label inside apagado): la etiqueta sigue siendo el nombre accesible (2026-12-18).
+    this._sortField = el('chint-field-dropdown', { slot: 'sort', name: 'orden' }, el('span', { slot: 'label' }, T.sort));
     this._sortField.addEventListener('change', () => {
       this._sort = this._sortField.value;
       this._page = 1;
@@ -459,7 +460,8 @@ export class ChintDownloadsPage extends ChintElement {
     const options = (title, name, items, onPick, { type = 'box', divider = false } = {}) => el('chint-filter-group', { type, open: true, 'show-divider': divider || null },
       el('span', { slot: 'title' }, title),
       items.map((f) => {
-        const opt = el('chint-filter-option', { slot: 'options', control: 'none', name, value: f.value || 'all', selected: f.selected || null, 'show-count': true, disabled: f.count === 0 && !f.selected ? true : null },
+        // Sin resultados: oculta, no deshabilitada (2026-12-18). La elegida siempre se ve.
+        const opt = el('chint-filter-option', { slot: 'options', control: 'none', name, value: f.value || 'all', selected: f.selected || null, 'show-count': true, hidden: f.count === 0 && !f.selected ? true : null },
           f.label, el('span', { slot: 'count' }, fmt.format(f.count)));
         opt.addEventListener('change', () => { if (opt.checked) onPick(f.value || null); });
         return opt;
