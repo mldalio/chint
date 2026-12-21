@@ -972,3 +972,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Se cargan todas las hojas con `Compatible_N`: NXM, NXMS, NXMLE, NXHM, NS2, NXC, NXC-M, NXR, NXB-63, NXB-125, NF2, RT36, NHR17, NHR40, NHRT40, RT28, NXJ, NP8, BAGB y NXA. NXQ no tiene esas columnas: es la tabla de referencia casetina ↔ contactor, y el vínculo ya está en NXC (`Compatible_7`, Casetina).
 - La clave de `COMPATIBLE_GROUPS` sigue siendo el código de Familia, salvo tres familias donde la planilla usa el mismo número con otro significado: minicontactores dentro de `CONTACTORES` (subfamilia Mini), bases RT28 dentro de `BASE FUSIBLE` (SKU RT28) y NXB-125 dentro de `RIEL DIN-TERMICAS 10` (SKU NXB-125).
 - Un SKU de la planilla que no está en el catálogo no se muestra. Sigue siendo provisorio: cuando la base traiga `Compatible_N`, se borran los CSV.
+
+## 2026-12-21 — Compatibilidad y accesorios: solo lo que dicen las planillas
+
+- Los vínculos inferidos de `accesorios-inferidos.json` (producto → accesorios y accesorio → productos) dejan de usarse como respaldo: un producto muestra accesorios y compatibilidad únicamente si están en la planilla de su línea. Los grupos y etiquetas (`grupos`) se conservan.
+- Motivo: la planilla maestra (`Compatibilidad de accesorios CHINT`) ya es la fuente y no se debe inventar compatibilidad. Ejemplo: OUVT-X3 sale compatible con las 21 termomagnéticas NXB-125 porque está en la columna Compatible_4 de esa hoja.

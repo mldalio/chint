@@ -282,7 +282,9 @@ async function loadAccessories() {
   ]);
   const links = new Map();
   for (const text of sheets) for (const [sku, items] of parseCompatibilityCsv(text)) links.set(sku, items);
-  return applyCompatibilityCsv(inferred, links);
+  // Los vínculos inferidos ya no se usan (decisión 2026-12-21): solo vale lo que dicen las planillas. Se conservan los grupos y etiquetas.
+  const base = inferred ? { ...inferred, accesoriosPorProducto: {}, productosPorAccesorio: {} } : null;
+  return applyCompatibilityCsv(base, links);
 }
 
 let catalog = null;
