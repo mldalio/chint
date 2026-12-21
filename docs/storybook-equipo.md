@@ -40,7 +40,7 @@ Cada vez:
 ## Qué se documenta
 
 - Componentes y sus variantes.
-- Tokens: color, tipografía, espaciado, radio y elevación. Se leen de los mismos archivos que usa el código, así que se actualizan solos cuando cambian los tokens (en construcción).
+- Tokens: color, tipografía, espaciado, radio y elevación. Se leen de los mismos archivos que usa el código, así que se actualizan solos cuando cambian los tokens. Están en el menú **Fundamentos**.
 - No se documentan páginas completas ni exploraciones sin decidir.
 
 ## Dónde se ve

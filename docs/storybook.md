@@ -20,6 +20,7 @@ npm run storybook      # http://localhost:6006
 .storybook/main.js        ← framework, addons (docs, a11y) y carpeta fonts/
 .storybook/preview.js     ← tokens, fuente, viewports de Figma y orden del menú
 .storybook/helpers.js     ← attrs, grid, box, onDark y ayudas de teclado para Shadow DOM
+.storybook/tokens/         ← páginas de Fundamentos (color, tipografía, espaciado, forma y efectos): leen tokens/tokens.json y el CSS real, sin copiar valores
 src/components/<nombre>/<nombre>.stories.js
 ```
 
