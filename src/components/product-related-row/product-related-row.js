@@ -27,7 +27,7 @@ export class ChintProductRelatedRow extends ChintElement {
     const texts = document.createElement('div');
     texts.className = 'texts';
     const title = document.createElement('span');
-    title.className = 'title role-body-lg-strong';
+    title.className = 'title role-body-strong';
     this._titleSlot = document.createElement('slot');
     this._titleSlot.addEventListener('slotchange', () => this.update());
     title.append(this._titleSlot);
@@ -41,8 +41,11 @@ export class ChintProductRelatedRow extends ChintElement {
     head.className = 'head';
     const pills = document.createElement('slot');
     pills.name = 'pills';
+    this._pills = pills;
+    pills.addEventListener('slotchange', () => this.update());
+    this._head = head;
     head.append(pills);
-    texts.append(head, title, detail);
+    texts.append(title, head, detail);
 
     // Botón «Ver» (button Secondary md con flecha): link a la ficha, con su hover, pressed y foco.
     const button = (this._button = document.createElement('chint-button'));
@@ -81,6 +84,7 @@ export class ChintProductRelatedRow extends ChintElement {
     this._arrow.setAttribute('aria-label', label);
     const hasImage = this._imageSlot.assignedElements({ flatten: true }).length > 0;
     this._placeholder.style.display = hasImage ? 'none' : '';
+    this._head.hidden = this._pills.assignedElements().length === 0;
   }
 }
 

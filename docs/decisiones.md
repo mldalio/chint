@@ -946,3 +946,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - La fila pierde caja y radio: solo línea inferior `border/subtle` (la última sin pie no la lleva). Botón «Ver» pasa de lg (16 px) a sm (14 px). Los chips van arriba del nombre y, en tone accent, en bold (`label-strong`; no hay Medium en Futura BT). El grupo (`related-group`) queda con padding lateral `space/padding/md` y filas sin gap.
 - Corrección: el botón «Ver» de related-row pasa de sm a **md**, el mismo button Secondary md que «Descargar» de document-row (14 px, `role/body-sm-strong`, alto 48). sm es otro estilo de texto (`label-lg-strong`) y más bajo.
+
+## 2026-12-21 · related-row: título, tags y pie sin relleno
+
+- Nombre del producto en la fila: `role/body-strong` (16/24), un escalón menos que el título del grupo (`role/body-lg-strong`).
+- Chips debajo del nombre (arriba del código); tone accent con texto `text/primary` (ya no azul de acción) y fondo `bg/accent-subtle`.
+- product/see-more («Ver los N…») sin fondo ni radio: solo texto en `text/link`.

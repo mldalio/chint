@@ -38,7 +38,7 @@
 .title { color: var(--chint-color-text-primary); }
 .detail { color: var(--chint-color-text-tertiary); }
 /* Nombre + chips en una línea (gap space/gap/sm); si no entran, los chips bajan. */
-.head { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-xs); }
+.head { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-xs); margin-block: var(--chint-space-gap-xs); }
 
 
 /* Final de la fila: botón «Ver» (show-button) o flecha (show-arrow). */
@@ -70,3 +70,4 @@
 @media (hover: hover) and (pointer: fine) {
   .arrow[href]:hover { color: var(--chint-color-text-link-hover); }
 }
+.head[hidden] { display: none; }
