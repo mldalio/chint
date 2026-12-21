@@ -55,19 +55,23 @@
       <span slot="meta">Mayo 6, 2026 · 3:40 min</span>
     </chint-card-blog-article>
 
-    <chint-section-heading slot="downloads-heading" show-link href="/descargas">
-      <h2 slot="title">Descargas</h2>
-      <span slot="link">Ver todas las descargas</span>
+    <chint-section-heading slot="downloads-heading">
+      <h2 slot="title">Accesos rápidos</h2>
     </chint-section-heading>
     <chint-card-download slot="downloads" media="icon" icon="book-open">
       <h3 slot="title">Catálogo general CHINT</h3>
       <span slot="description">PDF · Todas las familias de producto</span>
-      <chint-button slot="action" type="secondary" href="#catalogo" show-right-icon right-icon="download">Descargar catálogo</chint-button>
+      <chint-button slot="action" type="secondary" href="#catalogo" target="_blank" show-right-icon right-icon="arrow-up-right">Ver catálogo</chint-button>
     </chint-card-download>
     <chint-card-download slot="downloads" media="icon" icon="file-text">
-      <h3 slot="title">Accesorios y manuales</h3>
-      <span slot="description">Buscá por código o modelo de producto</span>
-      <chint-button slot="action" type="secondary" href="/descargas" show-right-icon>Ir a accesorios</chint-button>
+      <h3 slot="title">Lista de precios</h3>
+      <span slot="description">PDF · Lista vigente</span>
+      <chint-button slot="action" type="secondary" href="#lista-de-precios" target="_blank" show-right-icon right-icon="arrow-up-right">Ver lista</chint-button>
+    </chint-card-download>
+    <chint-card-download slot="downloads" media="icon" icon="download">
+      <h3 slot="title">Centro de descargas</h3>
+      <span slot="description">Fichas técnicas, manuales, planos y certificados por producto</span>
+      <chint-button slot="action" type="secondary" href="/descargas" show-right-icon>Ir al centro de descargas</chint-button>
     </chint-card-download>
 
     <h2 slot="faq-heading">Preguntas frecuentes</h2>
