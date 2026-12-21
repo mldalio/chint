@@ -956,3 +956,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-21 · related-row más sobria
 
 - Los chips vuelven al estilo normal de tag/feature (`bg/soft`, borde `border/subtle`, `role/label`); se quita `tone="accent"`. El nombre del producto pasa a `role/body` (Book): Futura BT no tiene Medium (solo Light, Book y Bold).
+
+## 2026-12-21 · related-row: jerarquía
+
+- Nombre en `role/body-strong` con `text/secondary` (bold sin el negro de `text/primary`); orden nombre → código → chips, con más aire (`space/gap/xs` entre líneas y `space/gap/sm` antes de los chips). La foto de la miniatura usa `mix-blend-mode: multiply` para que el blanco de la imagen no se vea como un recuadro sobre el gris.

@@ -25,7 +25,7 @@
   border-radius: var(--chint-radius-sm);
   background: var(--chint-color-bg-subtle);
 }
-::slotted([slot="image"]) { inline-size: 100%; block-size: 100%; object-fit: contain; }
+::slotted([slot="image"]) { inline-size: 100%; block-size: 100%; object-fit: contain; mix-blend-mode: multiply; } /* el blanco de la foto se funde con el gris de la miniatura */
 /* placeholder/image: icon/lg en icon/brand a opacity/placeholder. */
 .placeholder {
   inline-size: var(--chint-icon-lg);
@@ -34,11 +34,11 @@
   opacity: var(--chint-opacity-placeholder);
 }
 
-.texts { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
-.title { color: var(--chint-color-text-primary); }
+.texts { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); overflow-wrap: anywhere; }
+.title { color: var(--chint-color-text-secondary); }
 .detail { color: var(--chint-color-text-tertiary); }
 /* Nombre + chips en una línea (gap space/gap/sm); si no entran, los chips bajan. */
-.head { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-xs); margin-block: var(--chint-space-gap-xs); }
+.head { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-xs); margin-block-start: var(--chint-space-gap-sm); }
 
 
 /* Final de la fila: botón «Ver» (show-button) o flecha (show-arrow). */

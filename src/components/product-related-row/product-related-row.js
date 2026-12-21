@@ -27,7 +27,7 @@ export class ChintProductRelatedRow extends ChintElement {
     const texts = document.createElement('div');
     texts.className = 'texts';
     const title = document.createElement('span');
-    title.className = 'title role-body';
+    title.className = 'title role-body-strong';
     this._titleSlot = document.createElement('slot');
     this._titleSlot.addEventListener('slotchange', () => this.update());
     title.append(this._titleSlot);
@@ -45,7 +45,7 @@ export class ChintProductRelatedRow extends ChintElement {
     pills.addEventListener('slotchange', () => this.update());
     this._head = head;
     head.append(pills);
-    texts.append(title, head, detail);
+    texts.append(title, detail, head);
 
     // Botón «Ver» (button Secondary md con flecha): link a la ficha, con su hover, pressed y foco.
     const button = (this._button = document.createElement('chint-button'));
