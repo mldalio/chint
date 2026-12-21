@@ -177,11 +177,11 @@ document.querySelector('#demo-modal-data').addEventListener('click', async () =>
   if (!data) return;
   const node = (tag, attrs, text) => Object.assign(document.createElement(tag), attrs, text != null ? { textContent: text } : {});
   const rows = data.files.map((f) => {
-    const row = node('chint-download-row', {}, f.title);
+    const row = node('chint-document-row', {}, f.title);
     row.setAttribute('icon', f.icon);
     row.setAttribute('href', f.href);
     row.setAttribute('target', '_blank');
-    row.append(Object.assign(node('span', {}, f.format), { slot: 'format' }));
+    row.append(Object.assign(node('span', {}, f.format), { slot: 'meta' }));
     return row;
   });
   const img = node('img', { src: data.product.image, alt: '' }); img.slot = 'image';

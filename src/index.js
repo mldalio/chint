@@ -52,7 +52,7 @@ import './components/accent/accent.js';
 import './components/section-heading/section-heading.js';
 import './components/faq-item/faq-item.js';
 import './components/document-row/document-row.js';
-import './components/download-row/download-row.js';
+
 import './components/modal-product-downloads/modal-product-downloads.js';
 import './components/logo/logo.js';
 import './components/menu-primary/menu-primary.js';
@@ -75,7 +75,6 @@ import './components/about-page/about-page.js';
 import './components/downloads-page/downloads-page.js';
 import './components/search-results-heading/search-results-heading.js';
 import './components/cta-contact/cta-contact.js';
-import './components/card-category/card-category.js';
 import './components/home-page/home-page.js';
 import './components/contact-page/contact-page.js';
 import './components/article-step/article-step.js';

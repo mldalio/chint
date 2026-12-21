@@ -12,7 +12,7 @@
   background: var(--_bg, var(--chint-color-bg-page));
   border: var(--chint-border-default) var(--_border-style, solid) var(--_border, var(--chint-color-border-default));
   border-radius: var(--chint-radius-lg);
-  box-shadow: var(--_shadow, var(--chint-elevation-card));
+  box-shadow: var(--_shadow, none);
   color: var(--chint-color-text-primary);
   white-space: nowrap;
   cursor: pointer;

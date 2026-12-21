@@ -48,7 +48,7 @@ Figma: [field/dropdown · 1154:3601](https://www.figma.com/design/nXF3np2alZS19q
 ## Tokens
 
 - Etiqueta `role/body` en `color/text/secondary`; gap `space/gap/sm`.
-- Control: alto 58, padding `space/padding/md`, `color/bg/page`, borde `border/default` en `color/border/control`, radio `radius/lg`, `elevation/card`.
+- Control: alto 58, padding `space/padding/md`, `color/bg/page`, borde `border/default` en `color/border/control`, radio `radius/lg`, sin sombra (2026-12-21).
 - Valor `role/body` en `color/text/primary`, con puntos suspensivos si no entra. Etiqueta interna en `color/text/secondary`.
 - Chevron `chevron-down` / `chevron-up` (`icon/md`) en `color/icon/muted`, a 16 del valor.
 

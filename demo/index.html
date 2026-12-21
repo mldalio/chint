@@ -1052,16 +1052,6 @@
       </chint-card-download>
     </div>
   </section>
-  <section class="demo-section" aria-labelledby="demo-card-category">
-    <h2 id="demo-card-category" class="role-heading-3">card/category</h2>
-    <p class="role-body-sm demo-muted">Figma 573:1124. Con imagen, sin imagen (placeholder/image) y con texto largo.</p>
-    <div class="demo-card-grid">
-      <chint-card-category href="/productos/riel-din"><img slot="image" src="/demo/assets/home/categorias/riel-din.png" alt="">Riel DIN</chint-card-category>
-      <chint-card-category href="/productos/senalizacion">Señalización</chint-card-category>
-      <chint-card-category href="/productos/interruptor-caja-moldeada"><img slot="image" src="/demo/assets/home/categorias/interruptor-caja-moldeada.png" alt="">Interruptores de caja moldeada y accesorios de maniobra para tableros</chint-card-category>
-    </div>
-  </section>
-
   <section class="demo-section" aria-labelledby="demo-results-heading">
     <h2 id="demo-results-heading" class="role-heading-3">search/results-heading · cta/contact</h2>
     <p class="role-body-sm demo-muted">Figma 1178:15256 · 1243:8919 (propuesta, página 03). Título de resultados (en la página es el h1) con el total o el mensaje sin resultados; sin descripción y texto largo. cta/contact: Horizontal (Vertical en Mobile), forzado Vertical y texto largo.</p>
@@ -1099,9 +1089,9 @@
     <h2 id="demo-downloads" class="role-heading-3">download/row · modal/product-downloads</h2>
     <p class="role-body-sm demo-muted">Figma 1543:16297 · 1279:5586. Fila con el ícono del tipo de archivo; en Mobile la acción es un button/icon. El modal es un &lt;dialog&gt; con scrim: centrado desde 768, bottom sheet en Mobile.</p>
     <div class="demo-form demo-measure">
-      <chint-download-row icon="file-text" href="#ficha">Ficha técnica<span slot="format">PDF</span></chint-download-row>
-      <chint-download-row icon="drafting-compass" href="#cad">Plano CAD 2D con un nombre largo que ocupa dos líneas<span slot="format">DWG</span></chint-download-row>
-      <chint-download-row icon="book">Manual (sin href: sin acción)<span slot="format">PDF</span></chint-download-row>
+      <chint-document-row icon="file-text" href="#ficha">Ficha técnica<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="drafting-compass" href="#cad">Plano CAD 2D con un nombre largo que ocupa dos líneas<span slot="meta">DWG</span></chint-document-row>
+      <chint-document-row icon="book">Manual (sin href: sin acción)<span slot="meta">PDF</span></chint-document-row>
     </div>
     <div class="demo-row">
       <chint-button type="secondary" id="demo-modal-open">Abrir modal (ejemplo con 6 archivos)</chint-button>
@@ -1111,12 +1101,12 @@
       <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925727.png" alt="">
       <span slot="name">NXC-25 110V 50/60Hz</span>
       <span slot="description">Contactor 3 polos + Aux. 1NA</span>
-      <chint-download-row icon="file-text" href="#ficha">Ficha técnica<span slot="format">PDF</span></chint-download-row>
-      <chint-download-row icon="book-open" href="#catalogo">Catálogo<span slot="format">PDF</span></chint-download-row>
-      <chint-download-row icon="book" href="#manual">Manual de instalación<span slot="format">PDF</span></chint-download-row>
-      <chint-download-row icon="badge-check" href="#ce">Certificado CE<span slot="format">PDF</span></chint-download-row>
-      <chint-download-row icon="badge-check" href="#iram">Certificado IRAM<span slot="format">PDF</span></chint-download-row>
-      <chint-download-row icon="drafting-compass" href="#cad">Plano CAD 2D<span slot="format">DWG</span></chint-download-row>
+      <chint-document-row icon="file-text" href="#ficha">Ficha técnica<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="book-open" href="#catalogo">Catálogo<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="book" href="#manual">Manual de instalación<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="badge-check" href="#ce">Certificado CE<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="badge-check" href="#iram">Certificado IRAM<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="drafting-compass" href="#cad">Plano CAD 2D<span slot="meta">DWG</span></chint-document-row>
     </chint-modal-product-downloads>
     <chint-modal-product-downloads id="demo-modal-2" show-image></chint-modal-product-downloads>
   </section>

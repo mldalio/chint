@@ -21,9 +21,7 @@ p { margin: 0; }
   box-sizing: border-box;
   block-size: var(--chint-layout-navbar-height);
   background: var(--chint-color-bg-page);
-  border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
-  /* Sombra leve elevation/card, combinada con el borde border/subtle como pide el token (set navbar, 2026-12-04). */
-  box-shadow: var(--chint-elevation-card);
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-default); /* solo línea inferior, sin sombra (2026-12-21) */
 }
 .container {
   display: flex;
@@ -274,7 +272,7 @@ p { margin: 0; }
   inline-size: 100%;
   box-sizing: border-box;
   max-inline-size: none;
-  border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-default); /* solo línea inferior, sin sombra (2026-12-21) */
 }
 .drawer-body {
   flex: 1 1 auto;

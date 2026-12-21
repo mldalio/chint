@@ -29,7 +29,7 @@ Hover y Focus son `:hover` y `:focus-visible`.
 ## Tokens
 
 - Padding `space/padding/sm-md` · `space/padding/md`, gap `space/gap/sm`, `radius/md`.
-- Default: `color/bg/page`, borde `border/default` en `color/border/default`, `elevation/card`; texto `color/text/primary`.
+- Default: `color/bg/page`, borde `border/default` en `color/border/default`, sin sombra (2026-12-21); texto `color/text/primary`.
 - Hover: borde `color/border/control`.
 - Selected: `color/bg/brand-subtle`, borde `border/strong` en `color/border/brand`, texto `color/text/brand`, sin sombra.
 - Ícono `icon/md` en `color/icon/brand`; nombre `role/body-strong`.
