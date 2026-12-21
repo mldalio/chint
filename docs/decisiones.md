@@ -932,3 +932,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - `card/category` se elimina (la Home usa el bento).
 - `download-row` se fusiona en `document-row`: una sola fila de archivo (ficha y modal de descargas), con `icon` y acción Secondary (la principal es «Generar ficha técnica»). `format` pasa a slot `meta`.
 - product/related-row: miniatura más grande (`size/thumbnail-lg`) y chips con `tone="accent"` en tag-feature (`bg/accent-subtle`).
+
+## 2026-12-21 · Compatibilidad y Accesorios sin fondo gris
+
+- product/related-group pasa de `bg/soft` a `bg/page`: la caja queda con borde y las filas blancas. Se agrega la story de document-row con los cinco íconos de archivo.

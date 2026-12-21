@@ -34,7 +34,7 @@ Anotación de Figma: «Ver todo» expande la lista en el lugar (`<button aria-ex
 
 ## Tokens
 
-- `color/bg/soft` (antes `bg/container`, 2026-12-09), borde `border/default` en `color/border/default`, `radius/lg`.
+- `color/bg/page` (sin gris desde 2026-12-21; antes `bg/soft`), borde `border/default` en `color/border/default`, `radius/lg`.
 - Filas con padding `space/padding/sm` y gap `space/gap/sm`. Pie en `color/bg/brand-subtle` con padding `space/padding/sm` (sin arriba).
 
 ## Pendientes (TODO)
