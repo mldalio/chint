@@ -18,6 +18,7 @@ Figma: [document/row · 1315:23949](https://www.figma.com/design/nXF3np2alZS19qd
 | --- | --- | --- | --- |
 | Title | contenido | texto | Nombre del archivo. |
 | Meta | slot `meta` | texto | Formato, peso e idioma. |
+| Size | `size` | `md` (por defecto, la ficha) · `sm` (el modal de descargas lo pone solo) | `md` | sm: sin caja detrás y ícono glass de `size/thumbnail-sm`. |
 | Icon | `icon` | `datasheet` (por defecto) · `catalog` · `manual` · `certificate` · `cad` (también `ce` e `iram`) | Ícono glass del tipo de archivo, los mismos de «Explorá por tipo de documento» en Descargas (`chint-icon-glass`). Provisorios: se van a trabajar mejor (`TODO` diseño). |
 | Breakpoint | — | — | No es prop: Desktop y Tablet con button Secondary md; Mobile (menos de 768) con button/icon Secondary md (`download`). |
 | button · Label | slot `action-label` | texto | Por defecto «Descargar». |

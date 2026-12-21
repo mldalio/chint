@@ -32,3 +32,10 @@ export const Edge = {
     <chint-document-row icon="manual" href="#">Manual de instalación y mantenimiento de interruptores de caja moldeada NM8N-125S a NM8N-1250S<span slot="meta">PDF · 14,8 MB · Español e inglés</span></chint-document-row>
     <chint-document-row icon="certificate">Certificado sin archivo<span slot="meta">PDF</span></chint-document-row></div>`,
 };
+
+/** md: la ficha (ícono sobre caja). sm: el modal de descargas (ícono chico, sin caja). */
+export const Sizes = {
+  render: () => `<div style="display:grid;gap:8px;max-width:620px">
+    <chint-document-row icon="manual" href="#">Manual de instalación (md)<span slot="meta">PDF</span></chint-document-row>
+    <chint-document-row size="sm" icon="manual" href="#">Manual de instalación (sm)<span slot="meta">PDF</span></chint-document-row></div>`,
+};

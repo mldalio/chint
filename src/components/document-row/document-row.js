@@ -18,7 +18,7 @@ const T = { action: 'Descargar' };
 
 export class ChintDocumentRow extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['icon', 'href', 'target', 'generate'];
+  static observedAttributes = ['icon', 'size', 'href', 'target', 'generate'];
 
   render() {
     this._box = document.createElement('span');
@@ -62,11 +62,13 @@ export class ChintDocumentRow extends ChintElement {
 
   update() {
     const name = this.enumAttr('icon', ICONS, 'datasheet');
-    if (this._box.dataset.icon !== name) {
+    const key = `${name}|${this.getAttribute('size')}`;
+    if (this._box.dataset.icon !== key) {
       const glass = document.createElement('chint-icon-glass');
       glass.setAttribute('icon', GLASS[name] ?? name);
+      if (this.getAttribute('size') === 'sm') glass.setAttribute('size', 'sm');
       this._box.replaceChildren(glass);
-      this._box.dataset.icon = name;
+      this._box.dataset.icon = key;
     }
     const href = this.getAttribute('href');
     const generate = this.hasAttribute('generate');
