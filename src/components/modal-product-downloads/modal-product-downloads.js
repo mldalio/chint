@@ -105,7 +105,10 @@ export class ChintModalProductDownloads extends ChintElement {
     this._placeholder.style.display = has(this._imageSlot) ? 'none' : '';
     this._desc.hidden = !has(this._descSlot);
     // Las filas son ítems de la lista.
-    for (const row of this.querySelectorAll(':scope > chint-document-row')) if (!row.hasAttribute('role')) row.setAttribute('role', 'listitem');
+    for (const row of this.querySelectorAll(':scope > chint-document-row')) {
+      if (!row.hasAttribute('role')) row.setAttribute('role', 'listitem');
+      if (!row.hasAttribute('size')) row.setAttribute('size', 'sm'); // en el modal, ícono chico
+    }
   }
 }
 

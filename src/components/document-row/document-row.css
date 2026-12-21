@@ -13,8 +13,8 @@
 }
 [hidden] { display: none !important; }
 
-/* Ícono del tipo de archivo: icon/lg en color/icon/default sobre color/bg/brand-subtle, radius/md,
-   padding space/padding/sm-md (48). */
+/* Ícono glass del tipo de archivo sobre color/bg/brand-subtle, radius/md, padding space/padding/sm-md (size=md, la ficha).
+   size=sm (el modal de descargas): sin caja y el glass chico (size/thumbnail-sm). */
 .icon-box {
   flex: none;
   display: grid;
@@ -22,8 +22,8 @@
   padding: var(--chint-space-padding-sm-md);
   border-radius: var(--chint-radius-md);
   background: var(--chint-color-bg-brand-subtle);
-  color: var(--chint-color-icon-default);
 }
+:host([size="sm"]) .icon-box { padding: var(--chint-space-padding-none); background: none; }
 
 .texts {
   flex: 1 1 0;

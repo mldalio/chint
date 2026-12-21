@@ -940,3 +940,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-21 · document-row con los íconos glass de Descargas
 
 - `icon` de document-row pasa a los íconos glass de «Explorá por tipo de documento» (`datasheet`, `catalog`, `manual`, `certificate`, `cad`; también `ce` e `iram`), sin la caja `bg/brand-subtle` de antes. `certificate` usa el glass de IRAM mientras no haya uno genérico (`TODO` diseño).
+- document-row tiene `size`: `md` (la ficha, ícono sobre caja) y `sm` (el modal de descargas, glass chico sin caja; el modal lo pone solo).
