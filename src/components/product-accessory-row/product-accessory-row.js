@@ -7,7 +7,7 @@ import css from './product-accessory-row.css?inline';
 
 export class ChintProductAccessoryRow extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['href'];
+  static observedAttributes = ['href', 'image'];
 
   render() {
     const link = (this._link = document.createElement('a'));

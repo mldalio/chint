@@ -297,7 +297,7 @@ export class ChintProductPage extends ChintElement {
         ...g.blocks.map((b) => el('chint-product-accessory-block', {},
           b.image ? img({ slot: 'image', src: b.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
           el('span', { slot: 'title' }, b.title),
-          ...b.rows.map((r) => el('chint-product-accessory-row', { href: this._href(r.slug) },
+          ...b.rows.map((r) => el('chint-product-accessory-row', { href: this._href(r.slug), ...(r.image ? { image: r.image } : {}) },
             el('span', { slot: 'code' }, r.sku), r.label ?? r.description ?? ''))))));
     }
     return wrap;

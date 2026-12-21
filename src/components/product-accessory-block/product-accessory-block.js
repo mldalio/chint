@@ -16,7 +16,15 @@ export class ChintProductAccessoryBlock extends ChintElement {
     imageSlot.addEventListener('slotchange', () => this.update());
     const placeholder = (this._placeholder = icon('placeholder-image'));
     placeholder.setAttribute('class', 'icon placeholder');
-    thumb.append(imageSlot, placeholder);
+    // Al pasar el mouse (o enfocar) una variante, la imagen del bloque cambia a la de esa variante.
+    const swap = (this._swap = document.createElement('div'));
+    swap.className = 'swap';
+    swap.hidden = true;
+    const swapImg = (this._swapImg = document.createElement('img'));
+    swapImg.alt = '';
+    swapImg.addEventListener('error', () => { swap.hidden = true; });
+    swap.append(swapImg);
+    thumb.append(imageSlot, placeholder, swap);
 
     const title = document.createElement('div');
     title.className = 'title role-body-lg-strong';
@@ -31,6 +39,14 @@ export class ChintProductAccessoryBlock extends ChintElement {
     body.className = 'body';
     body.append(title, rows);
     this.shadowRoot.append(thumb, body);
+    const show = (row) => {
+      const src = row?.getAttribute?.('image');
+      if (src) { this._swapImg.src = src; this._swap.hidden = false; } else this._swap.hidden = true;
+    };
+    rows.addEventListener('pointerover', (e) => show(e.target.closest?.('[image]')));
+    rows.addEventListener('pointerleave', () => show(null));
+    rows.addEventListener('focusin', (e) => show(e.target.closest?.('[image]')));
+    rows.addEventListener('focusout', () => show(null));
     const slot = rows.firstChild;
     slot.addEventListener('slotchange', () => {
       const list = slot.assignedElements();
