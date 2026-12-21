@@ -213,7 +213,7 @@ export class ChintProductPage extends ChintElement {
   _summary(page) {
     const { product: p } = page;
     const crumbs = el('chint-breadcrumbs', { slot: 'breadcrumbs' }, ...page.breadcrumbs.map((c) => (c.href ? el('a', { href: c.href }, c.label) : el('span', {}, c.label))));
-    const summary = el('chint-product-summary', {},
+    const summary = el('chint-product-summary', { 'show-copy-code': true },
       crumbs,
       // Foto del producto (siempre una, URL_Imagen): zoom, Ampliar y Compartir. Sin foto, placeholder del resumen.
       p.image ? el('chint-product-media', { slot: 'image', 'share-title': p.sku }, img({ src: p.image, alt: p.sku, decoding: 'async' })) : null,

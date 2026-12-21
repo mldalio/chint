@@ -15,6 +15,7 @@ const el = (tag, attrs = {}, ...children) => {
 
 export class ChintProductSummary extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
+  static observedAttributes = ['show-copy-code'];
 
   render() {
     const s = (this._slots = {});
@@ -28,7 +29,16 @@ export class ChintProductSummary extends ChintElement {
 
     this._category = el('div', { class: 'category role-body' }, s.category);
     this._summary = el('div', { class: 'summary role-body-lg' }, s.summary);
-    const heading = el('div', { class: 'heading' }, this._category, el('div', { class: 'title' }, s.title), this._summary);
+    // Copiar código (show-copy-code): botón chico junto al nombre, que en la ficha es el código del producto.
+    const copy = (this._copy = el('button', { type: 'button', class: 'copy', 'aria-label': 'Copiar código' }));
+    const done = icon('check');
+    done.setAttribute('class', 'icon icon-sm done');
+    const copyIcon = icon('copy');
+    copyIcon.setAttribute('class', 'icon icon-sm');
+    copy.append(copyIcon, done);
+    copy.addEventListener('click', () => this._copyCode());
+    this._status = el('span', { class: 'sr-only', role: 'status' });
+    const heading = el('div', { class: 'heading' }, this._category, el('div', { class: 'title' }, s.title, copy, this._status), this._summary);
     this._variants = el('div', { class: 'variants' }, s.variants);
     this._actions = el('div', { class: 'actions' }, s.actions);
     this._dividers = [el('hr', { class: 'divider' }), el('hr', { class: 'divider' })];
@@ -46,6 +56,7 @@ export class ChintProductSummary extends ChintElement {
     this._crumbs.hidden = !has('breadcrumbs');
     this._category.hidden = !has('category');
     this._summary.hidden = !has('summary');
+    this._copy.hidden = !this.hasAttribute('show-copy-code') || !has('title');
     // Sin variantes (producto sin variantes o accesorio) no queda un divisor de más.
     const variants = has('variants');
     const actions = has('actions');
@@ -55,5 +66,21 @@ export class ChintProductSummary extends ChintElement {
     this._dividers[1].hidden = !(variants && actions);
   }
 }
+
+ChintProductSummary.prototype._copyCode = async function () {
+  const text = this._slots.title.assignedNodes({ flatten: true }).map((n) => n.textContent).join('').trim();
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    return;
+  }
+  this._copy.classList.add('copied');
+  this._status.textContent = 'Copiado';
+  clearTimeout(this._copiedTimer);
+  this._copiedTimer = setTimeout(() => {
+    this._copy.classList.remove('copied');
+    this._status.textContent = '';
+  }, 2000);
+};
 
 ChintProductSummary.define('chint-product-summary');
