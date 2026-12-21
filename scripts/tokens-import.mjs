@@ -127,6 +127,7 @@ for (const [codeMode, cfg] of Object.entries(modes.modes)) {
 }
 
 // ---------- Estilos de texto role/* ----------
+const textStyleOverrides = readJSON(join(ROOT, 'tokens/overrides.json')).textStyles ?? {};
 const roles = readJSON(join(FIGMA, 'text-styles.json')).styles.map((s) => ({
   name: s.name,
   fontFamily: 'font/family/sans',
@@ -135,7 +136,7 @@ const roles = readJSON(join(FIGMA, 'text-styles.json')).styles.map((s) => ({
   lineHeight: s.bound.lineHeight,
   // Tracking: Figma lo guarda en % del tamaño en el estilo (no se puede enlazar a una variable en %).
   // -2 % = -0.02em. 0 = sin letter-spacing.
-  letterSpacing: s.letterSpacing ?? 0,
+  letterSpacing: textStyleOverrides.letterSpacing ? textStyleOverrides.letterSpacing.value : (s.letterSpacing ?? 0), // override 2026-12-21: sin tracking negativo
 }));
 
 const out = {

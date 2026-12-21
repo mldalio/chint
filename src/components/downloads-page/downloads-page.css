@@ -68,7 +68,6 @@
   font-family: var(--chint-font-family-sans);
   font-size: var(--chint-type-heading-1-size);
   line-height: var(--chint-type-heading-1-leading);
-  letter-spacing: var(--chint-type-heading-1-tracking);
   font-weight: var(--chint-font-weight-bold);
   overflow-wrap: anywhere;
 }
@@ -108,7 +107,6 @@
   color: var(--chint-color-text-primary);
   font-size: var(--chint-type-heading-2-size);
   line-height: var(--chint-type-heading-2-leading);
-  letter-spacing: var(--chint-type-heading-2-tracking);
   font-weight: var(--chint-font-weight-bold);
   overflow-wrap: anywhere;
 }
@@ -274,7 +272,6 @@ a.drow-title:focus-visible { outline: var(--chint-border-focus) solid var(--chin
   font-family: var(--chint-font-family-sans);
   font-size: var(--chint-type-heading-2-size);
   line-height: var(--chint-type-heading-2-leading);
-  letter-spacing: var(--chint-type-heading-2-tracking);
   font-weight: var(--chint-font-weight-bold);
 }
 ::slotted([slot="faq-body"]) {

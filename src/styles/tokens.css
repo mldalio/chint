@@ -310,11 +310,7 @@
   --chint-size-handle-height: var(--chint-space-4); /** Alto del handle de un bottom sheet. */
   --chint-size-accent-sm-width: var(--chint-space-6); /** Ancho del acento de menú (accent Menu=Default, en menu/family Selected). */
   --chint-size-accent-sm-height: var(--chint-space-24); /** Alto del acento de menú (accent Menu=Default, en menu/family Selected). */
-  --chint-type-display-tracking: -0.02em; /** Tracking del estilo role/display (-2 % en Figma). */
-  --chint-type-display-sm-tracking: -0.02em; /** Tracking del estilo role/display-sm (-2 % en Figma). */
-  --chint-type-heading-1-tracking: -0.02em; /** Tracking del estilo role/heading-1 (-2 % en Figma). */
-  --chint-type-heading-2-tracking: -0.01em; /** Tracking del estilo role/heading-2 (-1 % en Figma). */
-  --chint-type-heading-3-tracking: -0.01em; /** Tracking del estilo role/heading-3 (-1 % en Figma). */
+
 }
 
 /* Tablet */

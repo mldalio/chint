@@ -16,5 +16,12 @@
       "figma": "Bold",
       "reason": "Figma guarda el nombre del estilo. Futura BT Bold = 700."
     }
+  },
+  "textStyles": {
+    "letterSpacing": {
+      "value": 0,
+      "figma": "-2 % (display, display-sm, heading-1) y -1 % (heading-2, heading-3)",
+      "reason": "Decisión 2026-12-21: ningún estilo de texto lleva letter-spacing negativo. TODO (diseño): poner letterSpacing 0 en los estilos role/* de Figma y borrar este override."
+    }
   }
 }

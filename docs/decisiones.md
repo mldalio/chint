@@ -892,3 +892,10 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - **`demo/index.html`:** ya no se actualiza (estaba desfasada de los componentes). Se retira cuando todos los componentes tengan story. Las páginas completas no se documentan en Storybook: solo componentes, tokens y variantes.
 - **Storybook:** por ahora solo local (`npm run storybook`); no se publica. Guía para el equipo: `docs/storybook-equipo.md`.
 - **Pendiente:** actualizar en Figma la copia de AGENTS.md, DESIGN.md y CLAUDE.md (página 00 Plan del proyecto, `1344:3493`).
+
+## 2026-12-21 · Sin letter-spacing negativo en los estilos de texto
+
+- Los estilos `role/display`, `display-sm`, `heading-1` (−2 %), `heading-2` y `heading-3` (−1 %) se veían raros con Futura BT. Ahora ningún `role/*` lleva tracking.
+- Se aplica con un override (`tokens/overrides.json` · `textStyles.letterSpacing`, leído por `scripts/tokens-import.mjs`). Desaparecen las variables `--chint-type-*-tracking` y las líneas `letter-spacing` de las clases `.role-*` y de los componentes.
+- Se reemplaza la decisión de tracking del 2026-12-01. El eyebrow conserva su +6 %.
+- Pendiente (diseño): poner `letterSpacing` en 0 en los estilos `role/*` de Figma y borrar el override.
