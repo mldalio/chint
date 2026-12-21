@@ -945,3 +945,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-21 · product/related-row en líneas
 
 - La fila pierde caja y radio: solo línea inferior `border/subtle` (la última sin pie no la lleva). Botón «Ver» pasa de lg (16 px) a sm (14 px). Los chips van arriba del nombre y, en tone accent, en bold (`label-strong`; no hay Medium en Futura BT). El grupo (`related-group`) queda con padding lateral `space/padding/md` y filas sin gap.
+- Corrección: el botón «Ver» de related-row pasa de sm a **md**, el mismo button Secondary md que «Descargar» de document-row (14 px, `role/body-sm-strong`, alto 48). sm es otro estilo de texto (`label-lg-strong`) y más bajo.
