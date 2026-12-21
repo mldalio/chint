@@ -9,7 +9,6 @@
   background: var(--chint-color-bg-page);
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
   border-radius: var(--chint-radius-lg);
-  box-shadow: var(--chint-elevation-card);
 }
 
 /* Miniatura size/thumbnail. */
@@ -17,12 +16,13 @@
   flex: none;
   display: grid;
   place-items: center;
-  inline-size: var(--chint-size-thumbnail);
-  block-size: var(--chint-size-thumbnail);
-  padding: var(--chint-space-padding-2xs);
+  inline-size: var(--chint-size-thumbnail-lg);
+  block-size: var(--chint-size-thumbnail-lg);
+  padding: var(--chint-space-padding-xs);
   box-sizing: border-box;
   overflow: hidden;
-  border-radius: var(--chint-radius-xs);
+  border-radius: var(--chint-radius-sm);
+  background: var(--chint-color-bg-subtle);
 }
 ::slotted([slot="image"]) { inline-size: 100%; block-size: 100%; object-fit: contain; }
 /* placeholder/image: icon/lg en icon/brand a opacity/placeholder. */

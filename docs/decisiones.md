@@ -925,3 +925,10 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - «Accesos rápidos» va justo debajo de «Productos destacados» (antes del blog).
 - El h2 de Destacados llegaba por el slot `featured-heading` y no recibía el estilo de section/heading (que solo estiliza `slot="title"`): ahora `home-page.css` le da `role/heading-2`, igual que las demás secciones.
+
+## 2026-12-21 · Sin sombras en filas y controles; un solo componente de archivo
+
+- Se quita `elevation/card` de document-row, product-related-row, field-dropdown, variant-option, tab-choice y navbar (la barra queda con línea inferior `border/default`). El sistema es de líneas; la sombra queda solo en overlays (`elevation/overlay`).
+- `card/category` se elimina (la Home usa el bento).
+- `download-row` se fusiona en `document-row`: una sola fila de archivo (ficha y modal de descargas), con `icon` y acción Secondary (la principal es «Generar ficha técnica»). `format` pasa a slot `meta`.
+- product/related-row: miniatura más grande (`size/thumbnail-lg`) y chips con `tone="accent"` en tag-feature (`bg/accent-subtle`).

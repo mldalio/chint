@@ -21,3 +21,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* tone="accent" (2026-12-21): celeste de acento, para distinguir de un vistazo una fila de otra (product/related-row). */
+:host([tone="accent"]) .tag {
+  background: var(--chint-color-bg-accent-subtle);
+  box-shadow: none;
+  color: var(--chint-color-text-brand);
+}

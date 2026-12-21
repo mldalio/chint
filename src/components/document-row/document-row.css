@@ -1,54 +1,45 @@
-/* <chint-document-row> · Figma: document/row (1315:23949). Solo tokens semánticos. */
-/* Layout=Inline (Desktop y Tablet). Misma card que product/related-row (desde 2026-12-01). */
+/* <chint-document-row> · Figma: document/row (1315:23949, unificado con download/row 2026-12-21). Solo tokens semánticos.
+   Card color/bg/page, borde border/default en color/border/default, radius/lg, sin sombra (2026-12-21); padding y gap
+   space/padding/sm-md · space/gap/sm-md. */
 :host {
   display: flex;
   align-items: center;
-  gap: var(--chint-space-gap-md);
+  gap: var(--chint-space-gap-sm-md);
   padding: var(--chint-space-padding-sm-md);
   background: var(--chint-color-bg-page);
-  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border: var(--chint-border-default) solid var(--chint-color-border-default);
   border-radius: var(--chint-radius-lg);
-  box-shadow: var(--chint-elevation-card);
+  min-inline-size: 0;
 }
 [hidden] { display: none !important; }
 
-.content {
-  flex: 1 1 0;
-  min-inline-size: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--chint-space-gap-md);
-}
-
-/* Miniatura size/thumbnail. Format=Pdf: el ícono la llena con space/padding/sm (36).
-   Format=Other: icon/document en icon/lg, centrado. */
-.thumb {
+/* Ícono del tipo de archivo: icon/lg en color/icon/default sobre color/bg/brand-subtle, radius/md,
+   padding space/padding/sm-md (48). */
+.icon-box {
   flex: none;
   display: grid;
   place-items: center;
-  box-sizing: border-box;
-  inline-size: var(--chint-size-thumbnail);
-  block-size: var(--chint-size-thumbnail);
-  padding: var(--chint-space-padding-sm);
-  background: var(--chint-color-bg-subtle);
-  border-radius: var(--chint-radius-xs);
+  padding: var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-md);
+  background: var(--chint-color-bg-brand-subtle);
+  color: var(--chint-color-icon-default);
 }
-.file { color: var(--chint-color-icon-brand); }
-.file-pdf { inline-size: 100%; block-size: 100%; }
 
-.texts { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.texts {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
 .title { color: var(--chint-color-text-primary); }
-.meta { color: var(--chint-color-text-tertiary); }
-.action { flex: none; }
+.meta { color: var(--chint-color-text-secondary); }
 
-/* Layout=Stacked (Mobile): contenido arriba y botón Descargar a todo el ancho. */
+.action { flex: none; }
+.action-icon { display: none; }
+
+/* Breakpoint=Mobile: button/icon con icon/download en lugar del botón con texto. */
 @media (max-width: 767px) {
-  :host {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--chint-space-gap-sm-md);
-    padding: var(--chint-space-padding-sm-md);
-  }
-  .content { gap: var(--chint-space-gap-sm-md); }
-  .action { inline-size: 100%; }
+  .action-text { display: none; }
+  .action-icon:not([hidden]) { display: inline-flex; }
 }

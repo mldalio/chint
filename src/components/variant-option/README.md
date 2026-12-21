@@ -29,7 +29,7 @@ Va en el slot `control` de `<chint-variant-selector>`. Todas las opciones de un 
 
 ## Tokens
 
-- Alto 58 (igual que field/dropdown): padding `space/padding/md` y `space/padding/md-lg`, `role/body`, borde `border/default` en `color/border/default`, radio `radius/lg`, `elevation/card`.
+- Alto 58 (igual que field/dropdown): padding `space/padding/md` y `space/padding/md-lg`, `role/body`, borde `border/default` en `color/border/default`, radio `radius/lg`, sin sombra (2026-12-21).
 - Hover `color/bg/subtle`.
 - Selected: `color/bg/brand-subtle`, borde de 2 px (`border/strong`) en `color/border/brand`, `role/body-strong` en `color/text/brand`, sin sombra.
 - Unavailable (desde 2026-12-01, pedido del equipo): `color/bg/page`, borde punteado claro en `color/border/default` con guiones de 8 y separación de 4, texto en `color/text/disabled` tachado, sin sombra. El punteado lo dibuja un `<rect>` SVG (`.frame`), porque `border-style: dashed` no deja elegir los guiones.

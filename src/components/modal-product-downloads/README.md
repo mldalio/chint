@@ -12,8 +12,8 @@ Figma: [modal/product-downloads · 1279:5586](https://www.figma.com/design/nXF3n
   <img slot="image" src="…" alt="">
   <span slot="name">NXC-25 110V 50/60Hz</span>
   <span slot="description">Contactor 3 polos + Aux. 1NA</span>
-  <chint-download-row icon="file-text" href="…">Ficha técnica<span slot="format">PDF</span></chint-download-row>
-  <chint-download-row icon="drafting-compass" href="…">Plano CAD 2D<span slot="format">DWG</span></chint-download-row>
+  <chint-document-row icon="file-text" href="…">Ficha técnica<span slot="meta">PDF</span></chint-document-row>
+  <chint-document-row icon="drafting-compass" href="…">Plano CAD 2D<span slot="meta">DWG</span></chint-document-row>
 </chint-modal-product-downloads>
 
 <script type="module">
@@ -29,7 +29,7 @@ Figma: [modal/product-downloads · 1279:5586](https://www.figma.com/design/nXF3n
 | Product name | slot `name` | texto | — | Nombre accesible del diálogo. |
 | Description | slot `description` | texto | — | Sin dato, no se muestra. |
 | Show image | `show-image` + slot `image` | booleano · `<img alt="">` | **apagado** | En Figma viene activado. Sin imagen, placeholder/image. |
-| Downloads (slot) | hijos | `<chint-download-row>` | — | Lista (`role="list"`). |
+| Downloads (slot) | hijos | `<chint-document-row>` | — | Lista (`role="list"`). |
 | Size | — | | | Media query: modal centrado desde 768; bottom sheet en Mobile. |
 | — | `open` · `show()` · `close()` | | cerrado | `<dialog>` con `showModal()`. Evento `toggle` (`detail.open`). |
 

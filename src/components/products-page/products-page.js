@@ -12,6 +12,7 @@ import { getProductDownloads } from '../../data/productos.js';
 import { bindFichaDownload } from '../../data/ficha-tecnica.js';
 import '../breadcrumbs/breadcrumbs.js';
 import '../button/button.js';
+import '../document-row/document-row.js';
 import '../chip-filter/chip-filter.js';
 import '../results-toolbar/results-toolbar.js';
 import '../search-bar/search-bar.js';
@@ -27,7 +28,6 @@ import '../product-related-row/product-related-row.js';
 import '../tag-feature/tag-feature.js';
 import '../pagination/pagination.js';
 import '../modal-product-downloads/modal-product-downloads.js';
-import '../download-row/download-row.js';
 import '../code-guide/code-guide.js';
 import { explainCode } from '../../data/nomenclatura.js';
 import css from './products-page.css?inline';
@@ -595,7 +595,7 @@ export class ChintProductsPage extends ChintElement {
       el('span', { slot: 'name' }, p.sku),
       p.description ? el('span', { slot: 'description' }, p.description) : null,
       ...files.map((f) => {
-        const row = el('chint-download-row', { icon: f.icon, ...(f.sheet ? { generate: '' } : { href: f.href, target: '_blank' }) }, f.title, el('span', { slot: 'format' }, f.format));
+        const row = el('chint-document-row', { icon: f.icon, ...(f.sheet ? { generate: '' } : { href: f.href, target: '_blank' }) }, f.title, el('span', { slot: 'meta' }, f.format));
         if (f.sheet) bindFichaDownload(row, f.sheet);
         return row;
       }),

@@ -3,11 +3,11 @@
 // Esc cierra, scrim color/bg/inverse a opacity/scrim). Size no es prop: Desktop y Tablet = modal centrado de
 // layout/modal-width como máximo; Mobile (menos de 768) = bottom sheet anclado abajo con handle (media query).
 // Header: imagen, nombre (Product name) y descripción (Description) del producto, y Cerrar.
-// Downloads: <chint-download-row> hijos.
+// Downloads: <chint-document-row> hijos.
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import '../button-icon/button-icon.js';
-import '../download-row/download-row.js';
+import '../document-row/document-row.js';
 import css from './modal-product-downloads.css?inline';
 
 const T = { close: 'Cerrar' };
@@ -105,7 +105,7 @@ export class ChintModalProductDownloads extends ChintElement {
     this._placeholder.style.display = has(this._imageSlot) ? 'none' : '';
     this._desc.hidden = !has(this._descSlot);
     // Las filas son ítems de la lista.
-    for (const row of this.querySelectorAll(':scope > chint-download-row')) if (!row.hasAttribute('role')) row.setAttribute('role', 'listitem');
+    for (const row of this.querySelectorAll(':scope > chint-document-row')) if (!row.hasAttribute('role')) row.setAttribute('role', 'listitem');
   }
 }
 
