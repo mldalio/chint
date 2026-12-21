@@ -1,7 +1,7 @@
-// PROVISORIO (decisión 2026-12-16). La base va a traer solo Compatible_1, Compatible_2, … (SKU).
-// Qué es cada número lo define la familia, y eso no viene en la base: está en COMPATIBLE_GROUPS.
-// Se carga familia por familia, con el código de Familia de la base.
-// Mientras el campo no exista, los SKU salen de un CSV por familia (compatibilityCsvUrls).
+// PROVISORIO (decisiones 2026-12-16 y 2026-12-21). La base va a traer solo Compatible_1, Compatible_2, … (SKU).
+// Qué es cada número no viene en la base: está en COMPATIBLE_GROUPS. La clave es el código de Familia.
+// Tres familias tienen dos líneas con significados distintos; ahí la clave suma la línea (compatibleScheme).
+// Mientras el campo no exista, los SKU salen de un CSV por línea (compatibilityCsvUrls).
 // Cuando la base los traiga, se borran los CSV; el diccionario se queda.
 
 /** Filas de un CSV, con comillas (una celda puede traer comas, como «NXQ-5,5P»). */
@@ -34,22 +34,68 @@ function csvRows(text) {
 
 const COMPATIBLE = /^compatible_(\d+)$/i;
 
+const MCCB = {
+  1: 'Contacto auxiliar de posición (AX)',
+  2: 'Contacto abierto por falla (AL)',
+  3: 'Contacto AX + AL',
+  4: 'Relé mínima tensión (UVT)',
+  5: 'Relé de disparo remoto (SHT)',
+  6: 'Manija a puerta',
+  7: 'Mando motorizado (MD)',
+  8: 'Terminal prolongado',
+  9: 'Enclavam. mecánico',
+};
+
+const NXB_63 = {
+  1: 'Aux. posición',
+  2: 'Aux. abierto por falla',
+  3: 'Bobina de disparo remoto',
+  4: 'Protección tensión',
+  5: 'Bloqueo a candado',
+  6: 'Conmutación (2 térmicas)',
+};
+
+const NF2 = {
+  1: '4º polo',
+  2: 'Barras',
+  3: 'Contactos auxiliares',
+  4: 'Manija a puerta',
+};
+
+const NH_FUSE = {
+  1: 'Fusibles NH gG compatibles (mismo tamaño, In ≤ In seccionador)',
+  2: 'Herramienta',
+};
+
+const NP8 = {
+  1: 'Bloques de contacto',
+  2: 'Repuesto LED (mismo color y tensión)',
+  3: 'Montaje',
+  4: 'Caja vacía 22 mm IP65',
+  5: 'Porta etiqueta',
+  6: 'Aro amarillo',
+};
+
 /**
- * Número de columna → nombre del grupo en la ficha. Clave = código de Familia de la base.
+ * Número de columna → nombre del grupo en la ficha. Clave = código de Familia de la base,
+ * o Familia + línea cuando la misma familia tiene dos significados (ver compatibleScheme).
  * Compatible_1 no significa lo mismo en dos familias. Las que no están acá todavía no tienen nombre:
  * el accesorio se agrupa por su subfamilia hasta que se cargue la familia.
+ * Los nombres salen del encabezado de la planilla de compatibilidad. Se saca «(ver hoja …)»: es una nota interna.
  */
 export const COMPATIBLE_GROUPS = {
-  'CAJA MOLDEADA FIJA': {
-    1: 'Contacto auxiliar de posición (AX)',
-    2: 'Contacto abierto por falla (AL)',
-    3: 'Contacto AX + AL',
-    4: 'Relé mínima tensión (UVT)',
-    5: 'Relé de disparo remoto (SHT)',
-    6: 'Manija a puerta',
-    7: 'Mando motorizado (MD)',
-    8: 'Terminal prolongado',
-    9: 'Enclavam. mecánico',
+  'CAJA MOLDEADA FIJA': MCCB,
+  'CAJA MOLDEADA ELECTR': MCCB,
+  'CAJA MOLDEADA DIFERENCIAL': MCCB,
+  'CAJA MOLDEADA SECCIONADOR': MCCB,
+  GUARDAMOTORES: {
+    1: 'Contacto auxiliar frontal',
+    2: 'Contacto lateral posición + falla',
+    3: 'Contacto auxiliar lateral',
+    4: 'Bobinas de disparo',
+    5: 'Manija a puerta',
+    6: 'Puente a contactor',
+    7: 'Caja IP55 (casetina)',
   },
   CONTACTORES: {
     1: 'Contacto auxiliar superior (frontal)',
@@ -60,14 +106,76 @@ export const COMPATIBLE_GROUPS = {
     6: 'Supresor',
     7: 'Casetina',
     8: 'Puente a guardamotor',
-    9: 'Relé térmico NXR',
+    9: 'Relé térmico NXR compatible',
     10: 'Base relé térmico',
+  },
+  'CONTACTORES MINI': {
+    1: 'Contacto auxiliar superior',
+    2: 'Relé térmico NXR-12',
+    3: 'Base relé térmico',
+  },
+  'R. TERMICO-CONTACTOR': {
+    1: 'Montaje',
+  },
+  'RIEL DIN-TERMICAS 6': NXB_63,
+  'RIEL DIN-TERMICAS 10': NXB_63,
+  'RIEL DIN NXB-125': {
+    1: 'Aux. posición',
+    2: 'Aux. abierto por falla',
+    3: 'Bobina de disparo remoto',
+    4: 'Protección tensión',
+    5: 'Conmutación (2 térmicas)',
+  },
+  'CONMUTADOR NF2': NF2,
+  'SECCIONADOR NF2': NF2,
+  'BASE FUSIBLE NH': {
+    1: 'Fusibles NH gG compatibles (mismo tamaño, In ≤ In base)',
+    2: 'Herramienta',
+  },
+  'BASE FUSIBLE RT28': {
+    1: 'Fusibles cilíndricos gG compatibles',
+  },
+  'SECCIONADOR FUSIBLE': NH_FUSE,
+  'RELE AUXILIAR': {
+    1: 'Base',
+    2: 'Accesorio',
+  },
+  'INDICADOR LUMINOSO NP8': NP8,
+  'PULSADOR Y SELECTORA NP8': NP8,
+  'CONJUNTO ARMADO': {
+    1: 'Controlador',
+    2: 'TC secundario',
+  },
+  'INT. ABIERTO EN AIRE': {
+    1: 'Mínima tensión (UVT)',
+    2: 'Cierre remoto 230VCA',
+    3: 'Disparo remoto 230VCA',
+    4: 'Cobertor de pulsadores',
+    5: 'Interfaz Modbus RU',
+    6: 'Unidad prueba SPTU',
+    7: 'Conexión',
   },
 };
 
-/** Nombre del grupo para esa familia y esa columna, o null si la familia todavía no está cargada. */
-export function compatibleGroup(family, column) {
-  return COMPATIBLE_GROUPS[family]?.[column] ?? null;
+/**
+ * Clave de COMPATIBLE_GROUPS para este producto.
+ * La familia alcanza salvo en tres casos de la planilla: minicontactores (misma familia CONTACTORES),
+ * bases RT28 frente a RT36 (misma familia BASE FUSIBLE) y NXB-125 frente a NXB-63 (misma familia RIEL DIN-TERMICAS 10).
+ */
+export function compatibleScheme(product) {
+  const family = product?.family;
+  if (!family) return null;
+  if (family === 'CONTACTORES' && /mini/i.test(product.subfamily ?? '')) return 'CONTACTORES MINI';
+  if (family === 'BASE FUSIBLE' && /^RT28/i.test(product.sku ?? '')) return 'BASE FUSIBLE RT28';
+  if (family === 'BASE FUSIBLE' && /^RT36/i.test(product.sku ?? '')) return 'BASE FUSIBLE NH';
+  if (family === 'RIEL DIN-TERMICAS 10' && /^NXB-125(?:\s|$)/i.test(product.sku ?? '')) return 'RIEL DIN NXB-125';
+  return family;
+}
+
+/** Nombre del grupo para ese producto y esa columna, o null si su línea todavía no está cargada. */
+export function compatibleGroup(product, column) {
+  const scheme = compatibleScheme(product);
+  return (scheme && COMPATIBLE_GROUPS[scheme]?.[column]) ?? null;
 }
 
 /**

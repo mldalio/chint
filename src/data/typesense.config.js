@@ -42,12 +42,31 @@ export const fixture = {
 export const accessoriesUrl = '/demo/fixtures/accesorios-inferidos.json';
 
 /**
- * PROVISORIO (decisión 2026-12-16): una planilla por familia, solo con los SKU de Compatible_N.
- * Qué significa cada número está en COMPATIBLE_GROUPS, no en la planilla. Una familia nueva es otro archivo acá
- * y su entrada en ese diccionario.
+ * PROVISORIO (decisiones 2026-12-16 y 2026-12-21): una planilla por línea, solo con los SKU de Compatible_N.
+ * Qué significa cada número está en COMPATIBLE_GROUPS, no en la planilla.
  * En Webflow estos archivos no están: esos productos quedan como el resto.
+ * NXQ no entra: es una tabla de referencia casetina ↔ contactor, sin columnas Compatible_N.
+ * La relación ya está en la hoja NXC (Compatible_7).
  */
 export const compatibilityCsvUrls = [
   '/demo/fixtures/source/compatibilidad-nxm.csv',
+  '/demo/fixtures/source/compatibilidad-nxms.csv',
+  '/demo/fixtures/source/compatibilidad-nxmle.csv',
+  '/demo/fixtures/source/compatibilidad-nxhm.csv',
+  '/demo/fixtures/source/compatibilidad-ns2.csv',
   '/demo/fixtures/source/compatibilidad-nxc.csv',
+  '/demo/fixtures/source/compatibilidad-nxc-m.csv',
+  '/demo/fixtures/source/compatibilidad-nxr.csv',
+  '/demo/fixtures/source/compatibilidad-nxb-63.csv',
+  '/demo/fixtures/source/compatibilidad-nxb-125.csv',
+  '/demo/fixtures/source/compatibilidad-nf2.csv',
+  '/demo/fixtures/source/compatibilidad-rt36.csv',
+  '/demo/fixtures/source/compatibilidad-nhr17.csv',
+  '/demo/fixtures/source/compatibilidad-nhr40.csv',
+  '/demo/fixtures/source/compatibilidad-nhrt40.csv',
+  '/demo/fixtures/source/compatibilidad-rt28.csv',
+  '/demo/fixtures/source/compatibilidad-nxj.csv',
+  '/demo/fixtures/source/compatibilidad-np8.csv',
+  '/demo/fixtures/source/compatibilidad-bagb.csv',
+  '/demo/fixtures/source/compatibilidad-nxa.csv',
 ];

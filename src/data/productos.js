@@ -150,7 +150,7 @@ export async function getProductPage(slug) {
 
   // PROVISORIO (accesorios-inferidos.json). Las familias con planilla salen de ahí (catalogo.js ·
   // loadAccessories). El grupo es el nombre de esa columna Compatible_N para la familia del producto
-  // (COMPATIBLE_GROUPS): la base no lo trae. REEMPLAZO: el campo Compatible_N de Typesense.
+  // (COMPATIBLE_GROUPS, según la familia y, si hace falta, la línea): la base no lo trae. REEMPLAZO: el campo Compatible_N de Typesense.
   const accessorySkus = acc?.accesoriosPorProducto?.[p.sku] ?? [];
   const columnOf = acc?.columnaEnProducto?.[p.sku] ?? {};
   const accessories = accessorySkus.map((s) => bySku.get(s)).filter(Boolean);
@@ -185,7 +185,7 @@ export async function getProductPage(slug) {
     // PROVISORIO (decisión 2026-12-01): accesorios por «Grupo_accesorio» con sus «Etiquetas_accesorio»
     // (acc.grupos, scripts/accesorios-grupos.mjs); compatibles por Familia, con la subfamilia como etiqueta.
     accessories: groupRows(
-      accessories.map((a) => ({ ...card(a), group: compatibleGroup(p.family, columnOf[a.sku]) ?? acc?.grupos?.[a.sku]?.group ?? a.subfamily, tags: acc?.grupos?.[a.sku]?.tags ?? [] })),
+      accessories.map((a) => ({ ...card(a), group: compatibleGroup(p, columnOf[a.sku]) ?? acc?.grupos?.[a.sku]?.group ?? a.subfamily, tags: acc?.grupos?.[a.sku]?.tags ?? [] })),
       (r) => r.group),
     accessoriesCount: accessories.length,
     compatible: compatibleGroups,
