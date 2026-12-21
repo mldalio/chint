@@ -44,11 +44,11 @@ export class ChintProductRelatedRow extends ChintElement {
     head.append(pills);
     texts.append(head, title, detail);
 
-    // Botón «Ver» (button Secondary sm con flecha): link a la ficha, con su hover, pressed y foco.
+    // Botón «Ver» (button Secondary md con flecha): link a la ficha, con su hover, pressed y foco.
     const button = (this._button = document.createElement('chint-button'));
     button.className = 'action';
     button.setAttribute('type', 'secondary');
-    button.setAttribute('size', 'sm');
+    button.setAttribute('size', 'md');
     button.setAttribute('show-right-icon', '');
     this._labelSlot = document.createElement('slot');
     this._labelSlot.name = 'action-label';
