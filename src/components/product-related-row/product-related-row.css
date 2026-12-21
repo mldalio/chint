@@ -6,12 +6,13 @@
   align-items: center;
   gap: var(--chint-space-gap-md);
   padding: var(--chint-space-padding-sm-md);
-  background: var(--chint-color-bg-page);
-  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
-  border-radius: var(--chint-radius-lg);
+  background: transparent;
+  /* Sin caja ni radio (2026-12-21): solo una línea inferior que separa cada fila; la última no la lleva. */
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
 }
 
-/* Miniatura size/thumbnail. */
+/* Miniatura size/thumbnail-lg. */
+:host([last]) { border-block-end: 0; }
 .thumb {
   flex: none;
   display: grid;
@@ -37,7 +38,7 @@
 .title { color: var(--chint-color-text-primary); }
 .detail { color: var(--chint-color-text-tertiary); }
 /* Nombre + chips en una línea (gap space/gap/sm); si no entran, los chips bajan. */
-.head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-xs) var(--chint-space-gap-sm); }
+.head { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-xs); }
 
 
 /* Final de la fila: botón «Ver» (show-button) o flecha (show-arrow). */

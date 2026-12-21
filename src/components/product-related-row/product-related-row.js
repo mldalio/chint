@@ -36,19 +36,19 @@ export class ChintProductRelatedRow extends ChintElement {
     const detailSlot = document.createElement('slot');
     detailSlot.name = 'detail';
     detail.append(detailSlot);
-    // Línea del nombre: Title + chips (slot "pills", tag/feature) que diferencian la fila dentro de su grupo.
+    // Línea del nombre: chips (slot "pills", tag/feature, arriba del nombre) que diferencian la fila dentro de su grupo, Title y Detail.
     const head = document.createElement('div');
     head.className = 'head';
     const pills = document.createElement('slot');
     pills.name = 'pills';
-    head.append(title, pills);
-    texts.append(head, detail);
+    head.append(pills);
+    texts.append(head, title, detail);
 
-    // Botón «Ver» (button Secondary lg con flecha): link a la ficha, con su hover, pressed y foco.
+    // Botón «Ver» (button Secondary sm con flecha): link a la ficha, con su hover, pressed y foco.
     const button = (this._button = document.createElement('chint-button'));
     button.className = 'action';
     button.setAttribute('type', 'secondary');
-    button.setAttribute('size', 'lg');
+    button.setAttribute('size', 'sm');
     button.setAttribute('show-right-icon', '');
     this._labelSlot = document.createElement('slot');
     this._labelSlot.name = 'action-label';

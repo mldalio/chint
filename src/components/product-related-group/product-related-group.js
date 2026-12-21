@@ -71,6 +71,10 @@ export class ChintProductRelatedGroup extends ChintElement {
     this._itemsSlot.assign(...(many && !expanded ? rows.slice(0, VISIBLE_ROWS) : rows));
     for (const r of rows) if (!r.hasAttribute('role')) r.setAttribute('role', 'listitem');
 
+    // La última fila visible no lleva línea inferior si no hay pie debajo.
+    const shown = many && !expanded ? rows.slice(0, VISIBLE_ROWS) : rows;
+    rows.forEach((r) => r.toggleAttribute('last', !many && r === shown[shown.length - 1]));
+
     this._count.textContent = rows.length ? String(rows.length) : '';
     this._footer.hidden = !many;
     this._more.open = expanded;
