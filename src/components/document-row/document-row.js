@@ -4,13 +4,16 @@
 // Breakpoint no es prop: Desktop y Tablet con button Secondary md; Mobile (menos de 768) con button/icon
 // Secondary md e icon/download (media query). Sin href (dato faltante) no hay acción.
 import { ChintElement } from '../../base/chint-element.js';
-import { icon, iconStyles } from '../../base/icons.js';
+import { iconStyles } from '../../base/icons.js';
+import '../icon-glass/icon-glass.js';
 import '../button/button.js';
 import '../button-icon/button-icon.js';
 import css from './document-row.css?inline';
 
 // Icon (swap de Figma): icon/document, icon/catalog, icon/manual, icon/certificate, icon/cad → nombre de Lucide.
-const ICONS = ['file-text', 'book-open', 'book', 'badge-check', 'drafting-compass'];
+// Icon: íconos glass de Descargas (src/base/icons-glass.js). `certificate` es el alias genérico de Certificados.
+const ICONS = ['datasheet', 'catalog', 'manual', 'certificate', 'cad', 'ce', 'iram'];
+const GLASS = { certificate: 'iram' };
 const T = { action: 'Descargar' };
 
 export class ChintDocumentRow extends ChintElement {
@@ -58,11 +61,11 @@ export class ChintDocumentRow extends ChintElement {
   }
 
   update() {
-    const name = this.enumAttr('icon', ICONS, 'file-text');
+    const name = this.enumAttr('icon', ICONS, 'datasheet');
     if (this._box.dataset.icon !== name) {
-      const svg = icon(name);
-      svg.setAttribute('class', 'icon icon-lg');
-      this._box.replaceChildren(svg);
+      const glass = document.createElement('chint-icon-glass');
+      glass.setAttribute('icon', GLASS[name] ?? name);
+      this._box.replaceChildren(glass);
       this._box.dataset.icon = name;
     }
     const href = this.getAttribute('href');
