@@ -36,7 +36,7 @@ Figma: [card/download · 951:736](https://www.figma.com/design/nXF3np2alZS19qd64
 
 ## Tokens
 
-- Card: `color/bg/page`, borde `border/default` en `color/border/subtle`, `radius/lg`, `elevation/card`.
+- Card: `color/bg/page`, borde `border/default` en `color/border/subtle`, `radius/xl`, sin sombra (2026-12-21).
 - Image: fondo `color/border/default` (sin imagen). Icon: fondo `color/bg/brand-subtle`, ícono `color/icon/brand`.
 - Datos: padding `space/padding/lg`, gap `space/gap/xl`. Título `role/body-xl-strong` en `color/text/primary`; descripción `role/body` en `color/text/secondary`.
 

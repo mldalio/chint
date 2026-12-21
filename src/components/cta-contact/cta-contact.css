@@ -9,7 +9,7 @@
   align-items: center;
   gap: var(--chint-space-gap-lg);
   padding: var(--chint-space-padding-xl-2xl) var(--chint-space-padding-xl);
-  border-radius: var(--chint-radius-sm);
+  border-radius: var(--chint-radius-xl);
   background: var(--chint-color-bg-subtle);
 }
 /* Spacer de Figma: los textos a la izquierda y el botón contra el borde derecho. */

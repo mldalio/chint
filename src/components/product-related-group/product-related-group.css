@@ -4,7 +4,7 @@
   display: block;
   background: var(--chint-color-bg-soft);
   border: var(--chint-border-default) solid var(--chint-color-border-default);
-  border-radius: var(--chint-radius-lg);
+  border-radius: var(--chint-radius-xl);
   overflow: hidden;
 }
 

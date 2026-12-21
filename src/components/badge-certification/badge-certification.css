@@ -13,7 +13,7 @@
   box-sizing: border-box;
   padding-block: var(--chint-space-padding-sm);
   padding-inline: var(--chint-space-padding-md);
-  border-radius: var(--chint-radius-sm);
+  border-radius: var(--chint-radius-md);
   background: var(--chint-color-bg-page);
   /* En Figma el trazo suma al tamaño (42 de alto): borde real. */
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
