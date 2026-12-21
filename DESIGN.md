@@ -2,10 +2,10 @@
 
 Referencia de diseño para todas las personas del equipo y todas las IAs (Claude, Codex, Cursor u otras). Se lee junto con [AGENTS.md](./AGENTS.md).
 
-- **Todo lo que se construye sale de Figma.** Este archivo resume y ordena lo que está en Figma; no lo reemplaza.
+- **Los tokens salen de Figma; los componentes se definen en el código** (decisión 2026-12-21). Este archivo resume los tokens de Figma y las reglas de los componentes; Storybook es la referencia viva de cada componente.
 - Si algo de este archivo contradice una suposición de la IA, manda este archivo.
 - Si falta un token, un estado o un componente, **no se inventa**: se deja un `TODO` en el código y se avisa al equipo.
-- Los `TODO` de este archivo son decisiones o datos pendientes. Se completan a medida que el diseño en Figma pasa de wireframe a final.
+- Los `TODO` de este archivo son decisiones o datos pendientes. Se completan a medida que el diseño pasa de wireframe a final.
 
 > Este archivo vive en el repo. Hay una copia en texto plano en la sección **DESIGN.md** de la página 00 Plan del proyecto del Figma (`1344:3493`). Si este archivo cambia, se actualizan los dos; si no coinciden, manda el repo.
 
@@ -15,16 +15,16 @@ Referencia de diseño para todas las personas del equipo y todas las IAs (Claude
 
 | Qué | Dónde |
 | --- | --- |
-| Diseño, variables y componentes | Figma: [Wireframes - CHINT](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT) (file key `nXF3np2alZS19qd64wv1LX`) |
+| Tokens (variables y estilos) y pantallas | Figma: [Wireframes - CHINT](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT) (file key `nXF3np2alZS19qd64wv1LX`) |
 | Tokens documentados (muestras) | Página **00 Tokens** (`320:258`) |
-| Componentes | Página **00 Componentes** (`414:899`) |
+| Componentes | El código (`src/components/`), su README y su story en Storybook. La página **00 Componentes** (`414:899`) es el punto de partida y puede estar desactualizada |
 | Pantallas | Una página por pantalla (lista en AGENTS.md · Fuente de verdad). `TODO` (diseño): confirmar cuáles están finales |
 | Recursos de marca | Página **00 Recursos brand** (`358:34`) |
 | Este documento, AGENTS.md y CLAUDE.md (copia) | Página **00 Plan del proyecto** (`1344:3493`) |
-| Fichas `doc/<nombre>` de cada componente | Página **00 Documentación** (`1344:3494`) |
+| Fichas `doc/<nombre>` de cada componente | Página **00 Documentación** (`1344:3494`). Ya no se actualiza: la documentación vive en Storybook |
 | Tokens en código | `tokens/figma/` (export) → `tokens/tokens.json` → `src/styles/tokens.css` y `roles.css` (no editar a mano) |
 
-- Figma manda sobre **cómo se ve** algo; el repo manda sobre **cómo se comporta**. Si el código y Figma no coinciden, es un bug.
+- Figma manda sobre los **tokens** y sobre la **composición de las pantallas finales**; el código y Storybook mandan sobre los **componentes** (cómo se ven y cómo se comportan). Si el código de un componente y su set de Figma no coinciden, manda el código y se anota la diferencia.
 - Cada variable semántica lleva su descripción de uso, visible en Dev Mode y por el MCP de Figma. El nombre CSS sale del nombre de la variable (§2 · Nombres en código), no del code syntax.
 - Los **wireframes** sirven para entender estructura y contenido, no para construir: se construye desde la página de componentes y las pantallas finales.
 
@@ -419,7 +419,7 @@ Estilos de texto de Figma (tamaño/interlineado en px). En código son clases `.
 
 ## 8. Componentes
 
-Web Components con prefijo `chint-` y Shadow DOM. Todos enlazados a Semantic y construidos desde su set de Figma (Anexo A).
+Web Components con prefijo `chint-` y Shadow DOM. Todos enlazados a Semantic. Se construyen y se ajustan en el código y se documentan en Storybook; el Anexo A lista el set de Figma que dio su punto de partida.
 
 ### Convención de propiedades (Figma y código)
 
@@ -571,15 +571,15 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 
 ## 10. Hacer / Evitar
 
-- **Hacer:** construir siempre desde un nodo de Figma; usar solo Semantic; reutilizar un componente antes de crear uno; revisar en Desktop y Mobile; leer el diseño desde Figma por MCP; usar slots; preferir valores fluidos (`clamp()`) a escalones.
-- **Evitar:** construir algo que no está en Figma; hex, px o rem a mano; Primitives en componentes; cards oscuras; modo oscuro de página; otra familia tipográfica que no sea Futura BT; cambiar el peso en hover; que el foco cambie el tamaño; inventar tokens, estados o campos de datos; spanglish en nombres de Figma o de código; la palabra «despiece».
+- **Hacer:** usar solo Semantic; reutilizar un componente antes de crear uno; documentar cada componente y variante en Storybook; revisar en Desktop y Mobile; leer los tokens desde Figma por MCP; usar slots; preferir valores fluidos (`clamp()`) a escalones.
+- **Evitar:** construir sin un pedido claro de variantes, estados y datos; hex, px o rem a mano; Primitives en componentes; cards oscuras; modo oscuro de página; otra familia tipográfica que no sea Futura BT; cambiar el peso en hover; que el foco cambie el tamaño; inventar tokens, estados o campos de datos; spanglish en nombres de Figma o de código; la palabra «despiece».
 
 ---
 
 ## 11. Cómo agregar algo nuevo
 
 1. **Token semántico:** se propone al equipo → se crea en Semantic de Figma con descripción → export por MCP a `tokens/figma/` → `npm run tokens:import` → `npm run tokens` → se documenta acá.
-2. **Componente:** primero se revisa si uno existente lo cubre con una variante o propiedad. Si no: se diseña en Componentes de Figma con todos sus estados, enlazado a Semantic → se suma al Anexo A con su node id → la IA lo construye desde ese nodo y lo suma a `demo/index.html`.
+2. **Componente:** primero se revisa si uno existente lo cubre con una variante o propiedad. Si no: se pide con sus variantes, estados y datos → la IA lo construye en `src/components/<nombre>/` con solo tokens semánticos → se documenta en su story de Storybook → se suma al Anexo A (con su node id si tiene set en Figma).
 3. **Si algo no está definido:** no se inventa. `TODO`, se suma a §12 y se avisa al equipo.
 
 ---

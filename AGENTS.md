@@ -3,7 +3,7 @@
 Reglas para todas las IAs que trabajan en este repo (Claude, Codex, Cursor u otras). Los cambios en este archivo y en DESIGN.md se hacen en una rama `docs/` y después se actualiza su copia en la página Plan del proyecto de Figma.
 
 - **Diseño:** leer [DESIGN.md](./DESIGN.md) antes de escribir cualquier componente. Si DESIGN.md y este archivo no cubren algo, **no se inventa**: se deja un `TODO` y se pregunta.
-- **Todo sale de Figma.** Cada componente, página, token y texto de interfaz que se construye tiene un nodo en Figma que lo define. Si no existe en Figma, no se construye: se pregunta.
+- **Los tokens salen de Figma; los componentes se definen en el código.** Los tokens (color, tipografía, espaciado, radio…) se cambian solo en Figma y se exportan (ver Tokens). Los componentes se construyen y se ajustan directamente en `src/components/` y se documentan en Storybook, que es su referencia viva; Figma ya no es requisito para construirlos (decisión 2026-12-21, `docs/decisiones.md`). Las pantallas finales de Figma siguen siendo la referencia de composición de cada página.
 - Si una regla impide hacer la tarea, preguntar en vez de romperla.
 - Lo marcado `TODO` en este archivo es una decisión pendiente del equipo: no se completa por cuenta propia.
 
@@ -25,14 +25,14 @@ Archivo de Figma: [Wireframes - CHINT](https://www.figma.com/design/nXF3np2alZS1
 
 Orden de prioridad cuando algo se contradice:
 
-1. Variables y componentes de Figma, incluidas la **descripción de cada componente** y la de cada variable
-2. DESIGN.md (copia en texto plano en la página 00 Plan del proyecto)
-3. Fichas `doc/<nombre>` de la página 00 Documentación (una por componente construido)
+1. **Tokens:** las variables y los estilos de Figma, con la descripción de cada variable
+2. **Componentes:** el código (`src/components/<nombre>/`), su README y su story en Storybook. La descripción de Figma y `docs/components.md` son el punto de partida: si no coinciden con el código, manda el código y se anota el cambio
+3. DESIGN.md (copia en texto plano en la página 00 Plan del proyecto)
 4. Este archivo
 
-Excepción: cuando DESIGN.md o la descripción de un componente describen un comportamiento que una variante estática de Figma no puede mostrar, manda el texto.
+Las pantallas finales de Figma mandan sobre la composición de cada página (qué bloques lleva y en qué orden).
 
-Qué leer por el MCP de Figma: la página de componentes y la de pantallas finales; tokens, documentación y plan del proyecto como referencia. El MCP puede listar solo algunas páginas: se accede a las demás por su node id.
+Qué leer por el MCP de Figma: los tokens y las pantallas finales; la página de componentes, la documentación y el plan del proyecto son referencia (pueden estar desactualizados respecto del código). El MCP puede listar solo algunas páginas: se accede a las demás por su node id.
 
 | Página | Node id |
 | --- | --- |
@@ -58,9 +58,9 @@ Qué leer por el MCP de Figma: la página de componentes y la de pantallas final
 
 ## Stack
 
-Web Components nativos, vanilla JS, sin framework · Vite (solo para desarrollar y generar `dist/`) · Storybook (solo desarrollo) · Style Dictionary · Typesense · Lucide (íconos) · jsDelivr
+Web Components nativos, vanilla JS, sin framework · Vite (solo para desarrollar y generar `dist/`) · Storybook (solo desarrollo, local por ahora) · Style Dictionary · Typesense · Lucide (íconos) · jsDelivr
 
-No se usa React ni componentes nativos de Webflow. **Storybook** (`@storybook/web-components-vite`, `npm run storybook`) es solo herramienta de desarrollo: documenta y prueba cada componente real en aislamiento, con los mismos archivos de `src/components/`; no tiene copias ni entra en `dist/`. `demo/index.html` sigue siendo la página de integración con todos los componentes y sus estados.
+No se usa React ni componentes nativos de Webflow. **Storybook** (`@storybook/web-components-vite`, `npm run storybook`) es solo herramienta de desarrollo: documenta y prueba cada componente real en aislamiento, con los mismos archivos de `src/components/`; no tiene copias ni entra en `dist/`. Es la referencia viva de los componentes (variantes y estados) y de los tokens. `demo/index.html` **ya no se actualiza**: queda como página de integración hasta que todos los componentes tengan su story, y después se retira.
 
 ## Estructura del repo
 
@@ -76,7 +76,9 @@ src/index.js                  ← entrada de dist/chint.js y dist/chint.css
 src/base/                     ← ChintElement (clase base), icons.js, disclosure.js, input-modality.js
 src/components/<nombre>/      ← <nombre>.js, <nombre>.css, README.md
 src/pages/                    ← un archivo por página con el HTML exacto de su Code Embed de Webflow (se edita acá y se pega en Webflow)
-demo/index.html               ← página de prueba: todos los componentes y sus estados
+src/components/<nombre>/<nombre>.stories.js ← story del componente (Storybook); docs/storybook.md explica la plantilla
+.storybook/                   ← configuración de Storybook (solo desarrollo)
+demo/index.html               ← página de integración obsoleta (ya no se actualiza; se retira al terminar la migración a Storybook)
 demo/fixtures/                ← datos de ejemplo (JSON) para la demo
 src/data/                     ← único acceso a Typesense
 src/config.js                 ← endpoints (host de Typesense, destino del formulario)
@@ -104,9 +106,9 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 - En Figma, nombres de componentes, propiedades, valores y capas están **en inglés** (sin spanglish); las descripciones, en español. En código se mantienen los mismos nombres en inglés: props y variantes **idénticos a Figma** (Type, Open, Size, Show …), escritos en kebab-case como atributos y valores: `type="outline"`, `show-icon`. Los booleanos son atributos de presencia.
 - **No son props:** `Breakpoint` (se resuelve con media query) ni los estados de interacción `Hover`, `Pressed` y `Focus` (`:hover`, `:active` y `:focus-visible`). Sí son props los estados que dependen de datos o de la app: `selected`, `current`, `checked`, `value`, `filled`, `error`, `disabled`, `loading`, `open`.
 - Todo componente extiende `ChintElement` (`src/base/`). Los íconos salen de `src/base/icons.js` y los desplegables usan `src/base/disclosure.js`.
-- Una carpeta por componente en `src/components/<nombre>/` con `.js`, `.css` y `README.md`. El README empieza con el link al nodo de Figma del set.
-- Antes de construir un componente, leer: el set en Figma por MCP (variantes, props y variables enlazadas), su **descripción** en Figma (copiada en `docs/components.md`; si no coincide con Figma, manda Figma) y su ficha `doc/<nombre>` si existe. El link al set está en el Anexo A de DESIGN.md. Si las fuentes no coinciden, avisar en vez de elegir.
-- Un componente que no está en Figma no se construye, aunque parezca obvio. Tampoco se agregan variantes, estados o props que Figma no tenga (salvo los estados de datos de la demo: cargando, vacío, error).
+- Una carpeta por componente en `src/components/<nombre>/` con `.js`, `.css`, `README.md` y `<nombre>.stories.js`. Si el componente tiene set en Figma, el README empieza con su link.
+- Antes de construir o cambiar un componente, leer su README y su story (si existen), el pedido de la tarea y, si el componente tiene set en Figma, ese set por MCP (variantes, props y variables enlazadas; el link está en el Anexo A de DESIGN.md) como punto de partida. Si el código y Figma no coinciden, manda el código; se anota la diferencia en el README del componente.
+- Un componente nuevo no necesita nodo en Figma, pero sí un pedido claro de la persona que lo encarga (qué es, variantes, estados y datos). Si falta algo de eso, preguntar en vez de inventar. Las propiedades, variantes y estados se nombran en inglés y en kebab-case, como siempre; todo usa solo tokens.
 - **Slots:** en Figma se componentiza con slots siempre que se puede; en código, cada slot de Figma es un `<slot>` con el mismo nombre (en kebab-case). El texto principal llega como slot desde el HTML (indexable), no se genera por JS.
 - Los encabezados (h1–h6) se escriben en el HTML de la página con slot; el componente los estiliza con `::slotted()` y nunca crea su propia etiqueta de encabezado.
 - **Foco:** siempre `:focus-visible` con un anillo separado (`outline` con el token de borde de foco y `outline-offset: 2px`). El foco nunca cambia el tamaño del componente. El anillo se dibuja solo con navegación por teclado (regla global en `src/base/input-modality.js`, como en Arq).
@@ -114,7 +116,7 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 - **Responsive:** Desktop es la base. Los tamaños fluidos ya vienen en los tokens (`clamp()`): no se repiten con media queries. Los cambios de layout del componente van con `@media (max-width: 767px)` (Mobile); Tablet (768–1023), Large (≥1920) y Wide (≥2560) solo si Figma los muestra. Ver DESIGN.md §2.
 - **Sin modo oscuro de página.** No hay cards oscuras. El footer y las bandas oscuras usan `color/bg/inverse` con `color/text/inverse` y `color/icon/inverse` (DESIGN.md §2). Nunca `prefers-color-scheme`.
 - Cantidades variables (filas, opciones, archivos) son libres en código aunque en Figma haya un número fijo. Excepción: los grupos de accesorios y relacionados muestran **como máximo 3 filas** (DESIGN.md §8).
-- Cada componente se agrega a `demo/index.html` con todas sus variantes de Figma + cargando, vacío, error, texto largo y sin imagen. Se revisa también en 390 px.
+- Cada componente tiene su story (`<nombre>.stories.js`, plantilla en `docs/storybook.md`) con todas sus variantes + cargando, vacío, error, texto largo y sin imagen. Se revisa también en 390 px. Ya no se agregan componentes a `demo/index.html`.
 - Actualizar `docs/components.md` al crear o modificar un componente.
 - Si un valor de Figma no tiene token o un texto no tiene estilo `role/*`: usar el más cercano y dejar un `TODO`.
 - Los nombres de imágenes de Figma son placeholders: las imágenes reales vienen de los datos.
@@ -132,7 +134,7 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 - Prohibido estilar `html`, `body` o selectores globales.
 - Todo lo global lleva prefijo: variables `--chint-*`, atributos `data-chint-*`, eventos `chint:<nombre>`, localStorage `chint:<clave>`, `@keyframes chint-<nombre>`, un único global `window.Chint`.
 - La tipografía (**Futura BT**) se carga a nivel página en Webflow (Project settings → Fonts, fuente propia subida al proyecto), no dentro del Shadow DOM. `ChintElement` la aplica en cada `:host` con `--chint-font-family-sans` para que nada tome la fuente del `body` de Webflow. La licencia de Futura BT permite uso web (confirmado por el equipo).
-- Archivos de fuente: Light, Book y Bold (`.TTF`) en `fonts/`, que está en `.gitignore`. Sirven solo para la demo local (`@font-face` en `demo/index.html`); nunca se suben al repo ni se sirven desde jsDelivr.
+- Archivos de fuente: Light, Book y Bold (`.TTF`) en `fonts/`, que está en `.gitignore`. Sirven solo para la demo y Storybook locales (`@font-face` en `demo/fonts.css`); nunca se suben al repo ni se sirven desde jsDelivr.
 - Las interacciones de Webflow y Finsweet no entran al Shadow DOM. No depender de scripts de terceros cargados en Webflow.
 - Salida final: solo `dist/chint.js` y `dist/chint.css`, publicados en jsDelivr con tag de versión (`@v1.0.0`), nunca `@main` ni `@latest` en producción.
 
@@ -171,16 +173,16 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 
 ## Flujo de trabajo
 
-1. El componente está en Figma con todos sus estados y marcado "Ready for dev" en Dev Mode.
-2. El pedido de la tarea incluye el link al nodo de Figma (el set del componente o el frame de la pantalla). Sin link, la IA lo busca en el Anexo A de DESIGN.md; si no está, pregunta.
-3. Rama `feat/chint-<nombre>`; la IA lo construye leyendo el nodo por el MCP de Figma y siguiendo DESIGN.md y este archivo.
-4. Sumarlo a `demo/index.html` con fixtures.
-5. Comparar contra Figma en la demo (`npm run dev`).
-6. Merge a `main`, actualizar `docs/components.md` y el Anexo A de DESIGN.md.
+1. El pedido de la tarea dice qué componente es, con sus variantes, estados y datos. Si hay nodo de Figma (Anexo A de DESIGN.md), se usa como punto de partida; no es obligatorio.
+2. Rama `feat/chint-<nombre>`; la IA construye o cambia el componente siguiendo DESIGN.md y este archivo.
+3. Escribir o actualizar su story en Storybook (`npm run storybook`) con fixtures: variantes, estados de datos, Desktop y Mobile.
+4. Revisarlo en Storybook (el panel A11y incluido).
+5. Merge a `main` y actualizar `docs/components.md`.
+6. Los tokens nuevos o cambiados se piden primero en Figma (ver Tokens).
 
 - Una rama por tarea: `feat/`, `fix/`, `tokens/`, `docs/`. Ramas cortas.
 - Hacer pull antes de empezar y antes de mergear a `main`.
-- No mergear si el build falla o la demo tiene errores en consola.
+- No mergear si el build falla o Storybook tiene errores en consola.
 - Antes de un release: `npm run build`, commit de `dist/` y tag de versión.
 - No modificar archivos fuera del alcance de la tarea.
 - Las decisiones se escriben: si no está en DESIGN.md, AGENTS.md o `docs/decisiones.md`, las IAs no lo saben.
@@ -188,9 +190,9 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 
 ## Definición de terminado
 
-- Coincide con su nodo de Figma en todas sus variantes, en Desktop y Mobile.
+- Cumple lo pedido en todas sus variantes y estados, en Desktop y Mobile.
 - Usa solo tokens semánticos, sin valores sueltos.
-- Está en `demo/index.html` con todos sus estados.
-- Se puede usar con teclado, tiene foco visible y pasa un chequeo de accesibilidad (Lighthouse o axe DevTools sobre la demo).
-- Tiene README con el link a Figma y sus props.
-- `npm run build` corre sin errores y la demo no tiene errores en consola.
+- Tiene su story en Storybook con todas sus variantes y estados.
+- Se puede usar con teclado, tiene foco visible y pasa el panel A11y de Storybook (o Lighthouse/axe sobre la story).
+- Tiene README con sus props (y el link a Figma si tiene set).
+- `npm run build` corre sin errores y Storybook no tiene errores en consola.

@@ -882,3 +882,13 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - La card no puede ser un link entero (tiene Descargas, Copiar y el código explicable con su subrayado punteado), pero el hábito de los usuarios es tocar la card para entrar al producto. Con `href`, **la imagen es un link a la ficha**, igual que «Ver producto».
 - Es un link redundante: `tabindex="-1"` y `aria-hidden`, así teclado y lectores de pantalla tienen un solo camino (el botón «Ver producto») y no oyen el link dos veces.
 - Hover (puntero fino): cursor de link y la foto crece apenas (`scale(1.04)`, solo transform; sin animación con `prefers-reduced-motion`). `TODO` (diseño): tokens de movimiento y reflejarlo en Figma.
+
+## 2026-12-21 · Tokens desde Figma, componentes desde el código y Storybook
+
+- **Tokens:** siguen naciendo en Figma (variables y estilos) y se exportan por MCP. Se cambian solo ahí; si hace falta un cambio urgente en código, va en `tokens/overrides.json` con su motivo y se refleja en Figma después.
+- **Componentes:** dejan de requerir un nodo de Figma. Se construyen y ajustan directo en `src/components/` y se documentan en Storybook (variantes y estados). Si el código y el set de Figma no coinciden, manda el código. El pedido de la tarea tiene que dejar claro qué se construye (variantes, estados y datos); si no, se pregunta.
+- **Pantallas:** las finales de Figma siguen siendo la referencia de composición de cada página.
+- **Documentación:** las fichas `doc/<nombre>` de Figma (00 Documentación) dejan de actualizarse. La documentación de cada componente es su README y su story.
+- **`demo/index.html`:** ya no se actualiza (estaba desfasada de los componentes). Se retira cuando todos los componentes tengan story. Las páginas completas no se documentan en Storybook: solo componentes, tokens y variantes.
+- **Storybook:** por ahora solo local (`npm run storybook`); no se publica. Guía para el equipo: `docs/storybook-equipo.md`.
+- **Pendiente:** actualizar en Figma la copia de AGENTS.md, DESIGN.md y CLAUDE.md (página 00 Plan del proyecto, `1344:3493`).

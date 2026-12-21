@@ -1,6 +1,6 @@
 # Storybook para el equipo
 
-Guía para quien no programa o recién se suma. Para la parte técnica (cómo escribir una story) ver [storybook.md](./storybook.md).
+Guía para quien colabore del proyecto. Para la parte técnica (cómo escribir una story) ver [storybook.md](./storybook.md).
 
 ## Qué es y para qué lo usamos
 
@@ -13,8 +13,6 @@ Sirve para:
 - Cambiar sus propiedades con controles y ver el resultado al instante.
 - Comprobar accesibilidad (contraste, teclado) con el panel A11y.
 - Leer qué hace cada componente y qué propiedades tiene.
-
-No es un sitio: no hay navegación entre páginas ni datos reales. Las páginas completas se prueban en Webflow.
 
 > Estado: hoy están button, card-product, field-dropdown, search-bar y tag-feature. El resto de los componentes y las páginas de tokens se están migrando desde `demo/index.html`, que ya no se actualiza.
 
@@ -45,28 +43,13 @@ Cada vez:
 - Tokens: color, tipografía, espaciado, radio y elevación. Se leen de los mismos archivos que usa el código, así que se actualizan solos cuando cambian los tokens (en construcción).
 - No se documentan páginas completas ni exploraciones sin decidir.
 
-## Dónde publicarlo
+## Dónde se ve
 
-Para que el equipo lo vea sin instalar nada hace falta publicarlo en un sitio. Tres consideraciones:
-
-- **Las fuentes tienen licencia.** Una versión publicada tiene que incluirlas para verse bien, y el repo es público. Conviene que el sitio no sea abierto a cualquiera: debe pedir ingreso.
-- **Costo:** que sea gratis para un equipo chico.
-- **Mantenimiento:** que se actualice solo al subir cambios.
-
-| Opción | Costo | ¿Acceso restringido? | Notas |
-| --- | --- | --- | --- |
-| Chromatic | Gratis hasta 5.000 «snapshots» al mes (solo Chrome). Colaboradores sin límite | Sí, por cuenta de GitHub | Hecha por el equipo de Storybook. La recomendada por su documentación. Se publica con un comando o desde GitHub Actions. Si se acaba la cuota se pausan las pruebas visuales; revisar si afecta solo a eso o también a la publicación |
-| Cloudflare Pages + Cloudflare Access | Pages gratis. Access gratis hasta 50 usuarios | Sí, con código por correo o Google | Hay que configurar a mano: más pasos que Chromatic. Verificar en el panel de Cloudflare los límites vigentes |
-| GitHub Pages | Gratis en repos públicos | No: es público. El acceso privado exige un plan Enterprise | Sirve solo si se decide publicar sin fuentes con licencia, con una de respaldo |
-| Archivos estáticos compartidos (carpeta de red, Drive) | Gratis | Según dónde estén | Sin servidor no funciona bien: Storybook necesita abrirse desde un sitio |
-
-**Recomendación:** empezar con **Chromatic** por ser la opción de menor esfuerzo y con acceso restringido. Si se prefiere no depender de un tercero, Cloudflare Pages con Access.
-
-`TODO` (equipo): decidir dónde se publica; confirmar con quien administre la licencia de Futura BT que se puede incluir en un Storybook con acceso restringido.
+Por ahora Storybook solo corre en cada computadora (`npm run storybook`); no está publicado. Si más adelante se quiere compartir sin instalar nada, hay que resolver antes la licencia de Futura BT (el repo es público y una versión publicada tendría que incluir las fuentes) y el acceso restringido.
 
 ## Preguntas frecuentes
 
-**¿Tengo que saber programar para usarlo?** No, para mirar y probar propiedades. Solo hace falta correrlo o recibir el enlace.
+**¿Tengo que saber programar para usarlo?** No, para mirar y probar propiedades. Solo hace falta correrlo en tu computadora.
 
 **¿Qué hago si algo se ve distinto que en Figma?** Avisar con una captura y el nombre del componente y de la variante.
 
