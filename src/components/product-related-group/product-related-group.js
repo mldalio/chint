@@ -15,7 +15,7 @@ const VISIBLE_ROWS = 3;
 export class ChintProductRelatedGroup extends ChintElement {
   static styles = css;
   static slotAssignment = 'manual';
-  static observedAttributes = ['open', 'expanded'];
+  static observedAttributes = ['open', 'expanded', 'count'];
 
   render() {
     const header = (this._header = document.createElement('chint-product-group-header'));
@@ -75,7 +75,7 @@ export class ChintProductRelatedGroup extends ChintElement {
     const shown = many && !expanded ? rows.slice(0, VISIBLE_ROWS) : rows;
     rows.forEach((r) => r.toggleAttribute('last', !many && r === shown[shown.length - 1]));
 
-    this._count.textContent = rows.length ? String(rows.length) : '';
+    this._count.textContent = this.getAttribute('count') ?? (rows.length ? String(rows.length) : '');
     this._footer.hidden = !many;
     this._more.open = expanded;
 
