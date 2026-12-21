@@ -50,8 +50,10 @@ El orden lo maneja el `<chint-field-dropdown>` del slot (`change`, `.value`).
 - Cantidad `role/body` en `color/text/secondary`.
 - `TODO` (token): ancho de «Ordenar por» en Desktop (Figma 300) sin variable; se usa `layout/card-min` (280). En la variante Mobile ocupa su fila.
 
-## Alineación con la grilla (2026-12-18)
+## Distribución (2026-12-21)
 
-Desde 1024 px, «Ordenar por» y la vista van juntos en un bloque. Si la página define `--chint-results-toolbar-trailing` en la barra (el ancho de una columna de su grilla), ese bloque mide eso: el buscador termina donde termina la anteúltima card (3 columnas → la 2.ª, 4 → la 3.ª), separado por `space/gap/md`, el mismo gap que las cards. `<chint-products-page>` lo mide con un `ResizeObserver` sobre la grilla y lo quita en la vista Lista. Sin la variable, el bloque toma su ancho propio («Ordenar por» de `layout/card-min`).
-
-Sin buscador (`show-search` apagado, 05 Descargas), la cantidad va en la misma fila que el bloque orden · vista, a la izquierda y centrada con él (2026-12-18).
+- Fila de arriba: la cantidad a la izquierda y «Ordenar por» al extremo derecho, en texto (`<chint-field-dropdown type="text" label-inside>`: «Ordenar por: valor ⌄»). Lo pone la barra: la página solo entrega el dropdown en el slot `sort`.
+- Desde 1024 px, debajo: buscador (todo el ancho que queda) y selector de vista, los dos blancos con borde. Ya no se alinea con la grilla (se quitó `--chint-results-toolbar-trailing`).
+- Por debajo de 1024 px: buscador a todo el ancho; Filtros (izquierda) y vista (derecha, solo Tablet); chips.
+- Sin buscador (05 Descargas): solo la fila de la cantidad y el orden.
+- Desde 2026-12-21 el orden y la vista ya no llevan relleno gris (`fill`); son blancos con borde, como la barra de búsqueda.

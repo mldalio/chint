@@ -905,3 +905,11 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - **Regla de radio por altura** (DESIGN.md §5), aplicada a la auditoría (`docs/auditoria-radios.md`): filas de lista → `radius/lg` (product/related-row, document/row, product/compatibility-link, search/suggestion); cards y contenedores de ≥ 80 px → `radius/xl` (card/download, cta/contact, product/spec-group, product/related-group, filter/group Box); controles de 40–50 px → `radius/md` (dropdown/option, pagination/item, badge/certification). Todo sigue saliendo de tokens `radius/*`.
 - **Sin sombra:** search/bar pasa a blanca con borde interior `border/default` (antes `border/subtle` con `elevation/card`); card/download pierde `elevation/card`. El resto de componentes con `elevation/card` queda igual hasta decidir (document/row, download/row, product/related-row, card/category, field/dropdown, navbar, tab/choice, variant/option).
 - Pendiente (diseño): sin medir callout/info, stat/item, tab/choice, product/mini-card y button lg.
+
+## 2026-12-21 · results/toolbar: orden en texto en la fila de la cantidad; vista y buscador con borde
+
+- El gris plano (`fill`) de «Ordenar por» y del selector de vista no iba con la barra de búsqueda, que pasó a blanca con borde. Los dos vuelven a blanco con borde `border/default` (el selector de vista) y el orden pierde la caja.
+- «Ordenar por» es un field/dropdown `type="text"` («Ordenar por: Más relevantes ⌄»): es un control de poco peso. Va en la fila de la cantidad ("24 de 247 productos"), al extremo derecho, sin sumar filas. Referencia: el «Most popular ⌄» de Mobbin.
+- Debajo quedan el buscador (todo el ancho que queda) y el selector de vista al costado. Se quita la medición de la card (`--chint-results-toolbar-trailing`) y el buscador ya no termina donde la anteúltima card.
+- Mobile y Tablet: buscador a todo el ancho; Filtros a la izquierda (y la vista a la derecha en Tablet). Por debajo de 480 px se oculta el texto «Ordenar por:» y queda el valor con el chevron.
+- `fill` sigue solo en field/dropdown para el formulario de 09 Contacto; se quitó de control/view-switcher.

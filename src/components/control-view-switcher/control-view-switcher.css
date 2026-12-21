@@ -20,9 +20,3 @@
   }
 }
 
-/* Fill: fondo gris plano sin borde (decisión 2026-12-18), como «Ordenar por» en results/toolbar. El borde queda
-   transparente para no cambiar el alto. Gris color/bg/soft, como field/dropdown fill y la caja de filtros. TODO (diseño): agregar la propiedad a Figma. */
-:host([fill]) .group {
-  background: var(--chint-color-bg-soft);
-  border-color: transparent;
-}
