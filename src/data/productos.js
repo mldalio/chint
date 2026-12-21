@@ -139,6 +139,24 @@ const card = (p) => ({ sku: p.sku, slug: p.slug, description: p.description, ima
  * Accesorios: dentro de cada grupo, los SKU de la misma subfamilia son un solo accesorio con variantes (decisión 2026-12-21):
  * un bloque con una imagen (la de la primera variante con foto), el nombre y una fila por SKU.
  */
+/**
+ * Lo que distingue a cada variante dentro de un bloque: a las descripciones se les quita el código numérico final
+ * «(938257)» y las palabras que todas tienen al principio y al final («… montaje superior P/nxc series - 2NC» → «2NC»).
+ * Con una sola variante no hay con qué comparar: queda la descripción sin el código.
+ */
+function distinctive(descriptions) {
+  const clean = descriptions.map((d) => String(d ?? '').replace(/\s*\(\d{4,}\)\s*$/, '').trim());
+  const trim = (t) => t.replace(/^[\s,;:\-–·+]+|[\s,;:\-–·]+$/g, '');
+  if (clean.length < 2) return clean;
+  const tokens = clean.map((d) => d.split(/\s+/));
+  const low = (t, i) => t[i]?.toLowerCase();
+  let head = 0;
+  while (tokens.every((t) => t.length > head + 1 && low(t, head) === low(tokens[0], head))) head++;
+  let tail = 0;
+  while (tokens.every((t) => t.length - head > tail + 1 && low(t, t.length - 1 - tail) === low(tokens[0], tokens[0].length - 1 - tail))) tail++;
+  return tokens.map((t, i) => trim(t.slice(head, t.length - tail).join(' ')) || clean[i]);
+}
+
 function accessoryBlocks(groups) {
   return groups.map((g) => {
     const blocks = new Map();
@@ -149,7 +167,12 @@ function accessoryBlocks(groups) {
       b.image ??= r.image;
       b.rows.push({ sku: r.sku, slug: r.slug, description: r.description });
     }
-    return { title: g.title, blocks: [...blocks.values()], items: g.items };
+    const out = [...blocks.values()];
+    for (const b of out) {
+      const labels = distinctive(b.rows.map((x) => x.description));
+      b.rows.forEach((x, i) => { x.label = labels[i]; });
+    }
+    return { title: g.title, blocks: out, items: g.items };
   });
 }
 
