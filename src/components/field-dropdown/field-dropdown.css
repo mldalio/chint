@@ -111,15 +111,14 @@
   box-shadow: none;
   white-space: nowrap;
 }
-:host([type="text"]) .value { flex: none; overflow: visible; font-weight: var(--chint-type-body-weight-strong); }
-:host([type="text"]) .chevron { margin-inline-start: var(--chint-space-gap-none); inline-size: var(--chint-icon-sm); block-size: var(--chint-icon-sm); color: var(--chint-color-icon-default); }
+/* Solo el valor («Más relevantes ⌄»), sin «Ordenar por:» (2026-12-21): peso regular en text/brand (Futura BT no tiene Medium). */
+:host([type="text"]) .inline-label { display: none; }
+:host([type="text"]) .value { flex: none; overflow: visible; font-weight: var(--chint-font-weight-regular); color: var(--chint-color-text-brand); }
+:host([type="text"]) .chevron { margin-inline-start: var(--chint-space-gap-none); inline-size: var(--chint-icon-sm); block-size: var(--chint-icon-sm); color: var(--chint-color-icon-brand); }
 :host([type="text"]) .menu { inset-inline: auto 0; inline-size: max-content; min-inline-size: var(--chint-layout-card-min); }
 @media (hover: hover) and (pointer: fine) {
   :host([type="text"]:not([open])) .control:hover { background: var(--chint-color-bg-subtle); }
 }
-:host([type="text"][open]) .control { background: var(--chint-color-bg-brand-subtle); }
-/* En pantallas angostas (< 480) el texto de la etiqueta se oculta y queda «Más relevantes ⌄» (el nombre accesible sigue
-   siendo «Ordenar por: …»), para que entre junto a la cantidad. */
-@media (max-width: 479px) {
-  :host([type="text"]) .inline-label { display: none; }
-}
+/* Abierto: sin relleno; solo la flecha pasa a mirar hacia arriba. */
+:host([type="text"][open]) .control { background: transparent; }
+/* La etiqueta «Ordenar por:» ya no se ve en ningún ancho; el nombre accesible sigue siendo «Ordenar por: …». */

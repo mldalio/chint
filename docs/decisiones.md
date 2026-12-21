@@ -995,3 +995,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - En `<chint-product-accessory-block>`, al pasar el mouse (o enfocar) una fila, la imagen del bloque cambia a la de esa variante (atributo `image` de `<chint-product-accessory-row>`). Con eso no hace falta agrupar por «misma imagen»: el bloque es el accesorio (misma subfamilia, regla general sin columnas nuevas) y cada variante muestra su foto.
 - Hover de la fila: fondo `bg/subtle` y código subrayado (también con foco de teclado). La burbuja del encabezado cuenta SKU (`count`).
 - Las filas de Compatibilidad (series de térmicas) siguen como estaban; el criterio de agrupado por eje (polos) queda pendiente.
+
+## 2026-12-21 — Copiar código en la ficha y selector de orden simplificado
+
+- product/summary suma `show-copy-code`: botón chico junto al nombre de la ficha (que es el código del producto), con ícono `copy` de Lucide (`icon/sm`, `icon/muted`; hover `icon/brand`) y aviso «Copiado». Mismo comportamiento que card/product.
+- field/dropdown Type=text (orden de results/toolbar): ya no muestra «Ordenar por:», solo el valor («Recomendados ⌄»), en `text/brand` con peso regular (Futura BT no tiene Medium). Abierto no lleva relleno: solo la flecha pasa a mirar hacia arriba. El nombre accesible sigue siendo «Ordenar por: …».
