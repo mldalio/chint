@@ -364,22 +364,22 @@ Familia única: **Futura BT** (Bitstream). Sin otra familia en el sitio.
 
 Estilos de texto de Figma (tamaño/interlineado en px). En código son clases `.role-*` en `src/styles/roles.css`. Los tamaños que cambian entre Mobile y Desktop son fluidos con `clamp()` (390 → 1440 px). **Desde 1440 px el texto no crece más** (Large y Wide valen lo mismo que Desktop, decisiones 2026-12-01): el tamaño del texto depende de la distancia de lectura, no del ancho de la pantalla; en pantallas grandes lo que crece es el aire (`layout/gutter`, `layout/max-width`).
 
-| Estilo | Peso | Mobile | Desktop, Large y Wide | Tracking |
-| --- | --- | --- | --- | --- |
-| role/display | Bold | 40/44 | 64/72 | −2 % |
-| role/display-sm | Bold | 32/40 | 48/56 | −2 % |
-| role/heading-1 | Bold | 32/40 | 40/48 | −2 % |
-| role/heading-2 | Bold | 24/32 | 32/40 | −1 % |
-| role/heading-3 | Bold | 20/28 | 24/32 | −1 % |
-| role/body-xl · body-xl-strong | Book · Bold | 18/28 | 20/28 | 0 |
-| role/body-lg · body-lg-strong | Book · Bold | 16/24 | 18/28 | 0 |
-| role/body · body-strong | Book · Bold | 16/24 | 16/24 | 0 |
-| role/body-sm · body-sm-strong | Book · Bold | 14/24 | 14/24 | 0 |
-| role/label-lg · label-lg-strong | Book · Bold | 14/16 | 14/16 | 0 |
-| role/label · label-strong | Book · Bold | 12/16 | 12/16 | 0 |
+| Estilo | Peso | Mobile | Desktop, Large y Wide |
+| --- | --- | --- | --- |
+| role/display | Bold | 40/44 | 64/72 |
+| role/display-sm | Bold | 32/40 | 48/56 |
+| role/heading-1 | Bold | 32/40 | 40/48 |
+| role/heading-2 | Bold | 24/32 | 32/40 |
+| role/heading-3 | Bold | 20/28 | 24/32 |
+| role/body-xl · body-xl-strong | Book · Bold | 18/28 | 20/28 |
+| role/body-lg · body-lg-strong | Book · Bold | 16/24 | 18/28 |
+| role/body · body-strong | Book · Bold | 16/24 | 16/24 |
+| role/body-sm · body-sm-strong | Book · Bold | 14/24 | 14/24 |
+| role/label-lg · label-lg-strong | Book · Bold | 14/16 | 14/16 |
+| role/label · label-strong | Book · Bold | 12/16 | 12/16 |
 
 - Mínimo 12 px (`role/label`). `role/label-sm` se borró el 2026-12-01: era idéntico a `role/label`.
-- **Tracking:** los títulos grandes en Futura Bold se cierran (negativo); el texto de lectura queda en 0. En Figma es el `letterSpacing` del estilo en % (no se puede enlazar a una variable en %). En código sale como `--chint-type-<rol>-tracking` (en em) en `tokens.css` y como `letter-spacing` en la clase `.role-*`; los encabezados que llegan por slot usan la variable. El eyebrow (text/eyebrow, en mayúsculas) lleva +6 % en su capa, no en el estilo.
+- **Tracking:** ningún estilo de texto lleva letter-spacing negativo (decisión 2026-12-21). Todos los estilos `role/*` valen 0. Hoy es un override en `tokens/overrides.json` (`textStyles.letterSpacing`) porque los estilos de Figma todavía tienen −2 % y −1 % (`TODO` diseño: ponerlos en 0 en Figma y borrar el override). La única excepción es el eyebrow (text/eyebrow, en mayúsculas), que lleva +6 % en su capa, no en el estilo.
 - `TODO` (diseño): la página 00 Tokens muestra roles que no existen como estilos de texto (por ejemplo `role/heading-1-bold`, `role/heading-3-light`, `role/body-medium`, `role/caption`). En código solo existen los 17 de la tabla.
 - `TODO` (diseño): `role/body-sm` sigue en 14/24 (interlineado de 1,71, suelto para metadatos de dos líneas). Pasarlo a 14/20 achica 4 px los controles que lo usan y ajustan al contenido (button md 48 → 44, sm 40 → 36, tab sm). Primero hay que darles a esos controles un rol propio de etiqueta o un alto fijo.
 - No crear estilos por estado. **No cambiar el peso en hover**: hace saltar el layout. Excepción (2026-12-18): filter/option Control=None (navegación de subfamilias, Blog y Descargas) pasa a strong en hover, en `text/brand` (ícono `icon/brand`) cuando es navegación (`href`, subfamilias de 04 Productos) y en `text/primary` cuando se elige en el lugar (Blog, Descargas, donde la elegida ya es azul); la etiqueta ocupa todo el ancho y la cantidad queda fija, así que no empuja nada.
@@ -589,6 +589,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Confirmar qué páginas de pantallas están finales y cuáles son wireframe.
 - Figma: cambiar `font/family/sans` de Inter a Futura BT, pasar los estilos `role/*` a Futura y definir el fallback (§6).
 - Figma: roles de la página 00 Tokens que no existen como estilos (§6).
+- Figma: poner letterSpacing 0 en los estilos role/* y borrar el override `textStyles.letterSpacing` de `tokens/overrides.json` (§6, 2026-12-21).
 - Trazo de `icon/xl` y `icon/2xl`.
 - Tokens de movimiento.
 - Tipografía: `role/body-sm` en 14/20 cuando los controles que lo usan (button md y sm, tab sm) tengan un rol de etiqueta o un alto fijo (§6). Token de tracking para mayúsculas (hoy +6 % solo en la capa de text/eyebrow).
