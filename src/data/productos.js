@@ -136,6 +136,24 @@ function toSeries(list) {
 const card = (p) => ({ sku: p.sku, slug: p.slug, description: p.description, image: p.image, subfamily: p.subfamily, pills: p.pills ?? [] });
 
 /**
+ * Accesorios: dentro de cada grupo, los SKU de la misma subfamilia son un solo accesorio con variantes (decisión 2026-12-21):
+ * un bloque con una imagen (la de la primera variante con foto), el nombre y una fila por SKU.
+ */
+function accessoryBlocks(groups) {
+  return groups.map((g) => {
+    const blocks = new Map();
+    for (const r of g.items) {
+      const k = r.subfamily ?? `sku:${r.sku}`;
+      if (!blocks.has(k)) blocks.set(k, { title: r.subfamily ?? r.description ?? r.sku, image: null, rows: [] });
+      const b = blocks.get(k);
+      b.image ??= r.image;
+      b.rows.push({ sku: r.sku, slug: r.slug, description: r.description });
+    }
+    return { title: g.title, blocks: [...blocks.values()], items: g.items };
+  });
+}
+
+/**
  * Todo lo que necesita la ficha de un producto.
  * @param {string} slug slug del SKU (skuToSlug)
  * @returns {Promise<null | { product, breadcrumbs, specGroups, variants, accessories, compatible, documents, related, familyHref }>}
@@ -184,9 +202,9 @@ export async function getProductPage(slug) {
     variants: variantAxes(p, group, bySku, labels),
     // PROVISORIO (decisión 2026-12-01): accesorios por «Grupo_accesorio» con sus «Etiquetas_accesorio»
     // (acc.grupos, scripts/accesorios-grupos.mjs); compatibles por Familia, con la subfamilia como etiqueta.
-    accessories: groupRows(
+    accessories: accessoryBlocks(groupRows(
       accessories.map((a) => ({ ...card(a), group: compatibleGroup(p, columnOf[a.sku]) ?? acc?.grupos?.[a.sku]?.group ?? a.subfamily, tags: acc?.grupos?.[a.sku]?.tags ?? [] })),
-      (r) => r.group),
+      (r) => r.group)),
     accessoriesCount: accessories.length,
     compatible: compatibleGroups,
     compatibleCount: compatibleSeries.length,

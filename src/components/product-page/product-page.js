@@ -21,6 +21,8 @@ import '../product-spec-group/product-spec-group.js';
 import '../product-spec-row/product-spec-row.js';
 import '../product-related-group/product-related-group.js';
 import '../product-related-row/product-related-row.js';
+import '../product-accessory-block/product-accessory-block.js';
+import '../product-accessory-row/product-accessory-row.js';
 import '../document-row/document-row.js';
 import '../section-related-products/section-related-products.js';
 import '../card-product/card-product.js';
@@ -37,6 +39,7 @@ const T = {
   related: 'Productos relacionados',
   datasheet: 'Generar ficha técnica',
   seeMore: (n) => `Ver los ${n} productos de este grupo ↓`,
+  seeMoreAccessories: (n) => `Ver los ${n} accesorios de este grupo ↓`,
   // Fila de serie en Compatibilidad (descripción de product/related-row en Figma).
   variants: (n) => `${n} variantes`,
   loading: 'Cargando producto…',
@@ -172,7 +175,7 @@ export class ChintProductPage extends ChintElement {
     // Pestañas: Especificaciones siempre; Accesorios (producto principal) y Compatibilidad (accesorio) según los datos;
     // Documentos si hay archivos. En un accesorio, Compatibilidad es la pestaña por defecto (Figma).
     const tabs = [{ id: 'specs', label: T.specs, panel: this._specsPanel(page) }];
-    if (page.accessoriesCount) tabs.push({ id: 'accessories', label: T.accessories, count: page.accessoriesCount, panel: this._groupsPanel(page.accessories) });
+    if (page.accessoriesCount) tabs.push({ id: 'accessories', label: T.accessories, count: page.accessoriesCount, panel: this._accessoriesPanel(page.accessories) });
     if (page.compatibleCount) tabs.push({ id: 'compatibility', label: T.compatibility, count: page.compatibleCount, panel: this._groupsPanel(page.compatible) });
     if (page.documents.length) tabs.push({ id: 'documents', label: T.documents, count: page.documents.length, panel: this._documentsPanel(page.documents) });
     const initial = page.compatibleCount && !page.accessoriesCount ? 'compatibility' : 'specs';
@@ -280,6 +283,22 @@ export class ChintProductPage extends ChintElement {
           el('span', { slot: 'detail' }, r.variants ? [r.code, T.variants(r.variants)].filter(Boolean).join(' · ') : r.sku),
           ...(r.tags ?? []).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)))));
       wrap.append(group);
+    }
+    return wrap;
+  }
+
+  // Accesorios (2026-12-21): un bloque por accesorio, con una sola imagen y una fila por variante.
+  _accessoriesPanel(groups) {
+    const wrap = el('div', { class: 'groups' });
+    for (const g of groups) {
+      wrap.append(el('chint-product-related-group', { open: true, count: g.items.length },
+        el('span', { slot: 'title' }, g.title),
+        g.blocks.length > 3 ? el('span', { slot: 'see-more' }, T.seeMoreAccessories(g.blocks.length)) : null,
+        ...g.blocks.map((b) => el('chint-product-accessory-block', {},
+          b.image ? img({ slot: 'image', src: b.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
+          el('span', { slot: 'title' }, b.title),
+          ...b.rows.map((r) => el('chint-product-accessory-row', { href: this._href(r.slug) },
+            el('span', { slot: 'code' }, r.sku), r.description ?? ''))))));
     }
     return wrap;
   }

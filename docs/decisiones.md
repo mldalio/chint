@@ -977,3 +977,10 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - Los vínculos inferidos de `accesorios-inferidos.json` (producto → accesorios y accesorio → productos) dejan de usarse como respaldo: un producto muestra accesorios y compatibilidad únicamente si están en la planilla de su línea. Los grupos y etiquetas (`grupos`) se conservan.
 - Motivo: la planilla maestra (`Compatibilidad de accesorios CHINT`) ya es la fuente y no se debe inventar compatibilidad. Ejemplo: OUVT-X3 sale compatible con las 21 termomagnéticas NXB-125 porque está en la columna Compatible_4 de esa hoja.
+
+## 2026-12-21 — Accesorios: un bloque por accesorio con una sola imagen
+
+- En la pestaña Accesorios, los SKU de una misma subfamilia dentro de un grupo son un solo accesorio con variantes: `<chint-product-accessory-block>` (imagen grande a la izquierda, nombre arriba) con una `<chint-product-accessory-row>` por SKU (código + descripción de la base, link a su ficha). Antes, una fila de product/related-row por SKU repetía la descripción larga como título.
+- `<chint-product-related-group>` suma el atributo `count` (cantidad del encabezado) porque sus hijos son bloques y la cantidad que importa es la de SKU. Sigue el tope de 3 hijos visibles.
+- Provisorio: cómo distinguir variantes (hoy la descripción completa). La compatibilidad por series no cambia.
+- Relación inversa (NXR y NXQ como accesorios de NXC): ya se calcula para todas las hojas en `applyCompatibilityCsv`, no hace falta cargarla a mano.
