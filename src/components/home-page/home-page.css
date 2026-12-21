@@ -72,6 +72,17 @@
 .featured-band { position: relative; isolation: isolate; background: var(--chint-color-bg-page); }
 /* Sin degradé ni fondo propio: lo único que hay detrás de las cards es el patrón. */
 .featured { background: transparent; }
+
+/* El h2 de Destacados llega por el slot featured-heading y section/heading solo estiliza slot="title": mismo estilo (role/heading-2). */
+::slotted([slot="featured-heading"]) {
+  margin: 0;
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-bold);
+  font-size: var(--chint-type-heading-2-size);
+  line-height: var(--chint-type-heading-2-leading);
+  color: var(--chint-color-text-primary);
+  overflow-wrap: anywhere;
+}
 /* Cards blancas y opacas: las fotos de producto traen fondo blanco o gris, así que el juego queda detrás (sin tocar card/product). */
 .featured chint-card-product { background: var(--chint-color-bg-page); }
 

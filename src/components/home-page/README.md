@@ -46,7 +46,7 @@ Orden: hero → Destacados → Categorías → Sobre CHINT → Blog → Descarga
 | `featured-heading` | `<h2>` | Título de section/related-products (banda blanca). |
 | `about-image` · `about-eyebrow` · `about-title` · `about-body` · `about-action` | `<img>` · `<p>` · `<h2>` · `<p>` · `<chint-button size="lg">` | Banner con velo oscuro y texto en `color/text/inverse`. |
 | `articles-heading` · `articles` | section/heading · card/blog-article | 3 · 2 · 1 columnas. |
-| `downloads-heading` · `downloads` | section/heading · card/download | «Accesos rápidos» (2026-12-21): banda `color/bg/subtle`, 3 · 2 · 1 columnas. Catálogo general y Lista de precios abren un PDF en pestaña nueva (button Secondary con `arrow-up-right`); Centro de descargas lleva a `/descargas` (`arrow-right`). URLs de los PDF y textos de las descripciones provisorios (`TODO`). |
+| `downloads-heading` · `downloads` | section/heading · card/download | «Accesos rápidos» (2026-12-21), justo debajo de Destacados: banda `color/bg/subtle`, 3 · 2 · 1 columnas. Catálogo general y Lista de precios abren un PDF en pestaña nueva (button Secondary con `arrow-up-right`); Centro de descargas lleva a `/descargas` (`arrow-right`). URLs de los PDF y textos de las descripciones provisorios (`TODO`). |
 | `faq-heading` · `faq-body` · `faq-link` · `faq` | como 05 Descargas | Intro + faq/item; apilado por debajo de 1024. |
 | `newsletter-image` · `newsletter-title` · `newsletter-text` | `<img>` · `<h2>` · `<p>` | El formulario lo arma el componente. |
 

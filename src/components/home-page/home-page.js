@@ -127,7 +127,7 @@ export class ChintHomePage extends ChintElement {
         el('div', { class: 'newsletter-text' }, slot('newsletter-title'), slot('newsletter-text')),
         el('div', { class: 'newsletter-control' }, this._form, this._message))), 'newsletter-title');
 
-    this.shadowRoot.append(hero, categories, about, this._featuredBand, articles, downloads, faq, newsletter);
+    this.shadowRoot.append(hero, categories, about, this._featuredBand, downloads, articles, faq, newsletter);
   }
 
   update(name) {

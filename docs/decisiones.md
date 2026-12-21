@@ -920,3 +920,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Tres card/download iguales, con la acción que dice qué hacen: **Catálogo general CHINT** («Ver catálogo») y **Lista de precios** («Ver lista») abren un PDF en pestaña nueva (`arrow-up-right`); **Centro de descargas** («Ir al centro de descargas») lleva a `/descargas` (`arrow-right`).
 - Pendiente (equipo): URLs de los dos PDF (hoy `#catalogo` y `#lista-de-precios`), si la lista de precios es pública, y los textos de las descripciones (provisorios). Pendiente (diseño): definir la card (hoy la de card/download con media de ícono, alta para un acceso rápido).
 - En Descargas, el catálogo general y la lista de precios van como franja destacada sobre las familias (por construir).
+
+## 2026-12-21 · Home: Accesos rápidos bajo Destacados y título de Destacados
+
+- «Accesos rápidos» va justo debajo de «Productos destacados» (antes del blog).
+- El h2 de Destacados llegaba por el slot `featured-heading` y no recibía el estilo de section/heading (que solo estiliza `slot="title"`): ahora `home-page.css` le da `role/heading-2`, igual que las demás secciones.
