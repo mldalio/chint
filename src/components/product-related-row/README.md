@@ -33,7 +33,7 @@ Figma: [product/related-row · 757:114](https://www.figma.com/design/nXF3np2alZS
 
 ## Tokens
 
-- `color/bg/page`, sin caja ni radio: línea inferior `border/default` en `color/border/subtle` (2026-12-21), padding `space/padding/sm-md`, gap `space/gap/md`.
+- `color/bg/page`, sin caja ni radio: línea inferior `border/default` en `color/border/subtle` (2026-12-21), padding `space/padding/md` vertical y `space/padding/sm-md` lateral (2026-12-21), gap `space/gap/md`.
 - Miniatura `color/bg/subtle`, radio `radius/xs`, padding `space/padding/2xs`, de `size/thumbnail`. placeholder/image de `icon/lg` en `color/icon/brand`.
 - Nombre `role/body-lg-strong` en `color/text/primary`; detalle `role/body-sm` en `color/text/tertiary`.
 

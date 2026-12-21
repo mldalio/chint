@@ -960,3 +960,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-21 · related-row: jerarquía
 
 - Nombre en `role/body-strong` con `text/secondary` (bold sin el negro de `text/primary`); orden nombre → código → chips, con más aire (`space/gap/xs` entre líneas y `space/gap/sm` antes de los chips). La foto de la miniatura usa `mix-blend-mode: multiply` para que el blanco de la imagen no se vea como un recuadro sobre el gris.
+- related-row: padding vertical `space/padding/md` (16, antes 12); el lateral sigue en `space/padding/sm-md`.
