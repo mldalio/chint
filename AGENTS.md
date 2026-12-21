@@ -3,7 +3,7 @@
 Reglas para todas las IAs que trabajan en este repo (Claude, Codex, Cursor u otras). Los cambios en este archivo y en DESIGN.md se hacen en una rama `docs/` y después se actualiza su copia en la página Plan del proyecto de Figma.
 
 - **Diseño:** leer [DESIGN.md](./DESIGN.md) antes de escribir cualquier componente. Si DESIGN.md y este archivo no cubren algo, **no se inventa**: se deja un `TODO` y se pregunta.
-- **Los tokens salen de Figma; los componentes se definen en el código.** Los tokens (color, tipografía, espaciado, radio…) se cambian solo en Figma y se exportan (ver Tokens). Los componentes se construyen y se ajustan directamente en `src/components/` y se documentan en Storybook, que es su referencia viva; Figma ya no es requisito para construirlos (decisión 2026-12-21, `docs/decisiones.md`). Las pantallas finales de Figma siguen siendo la referencia de composición de cada página.
+- **Los tokens salen de Figma; los componentes se definen en el código.** Los tokens (color, tipografía, espaciado, radio…) se cambian solo en Figma y se exportan (ver Tokens). Los componentes se construyen y se ajustan directamente en `src/components/` y se documentan en Storybook, que es su referencia viva; Figma ya no es requisito para construirlos (decisión 2026-12-21, `docs/decisiones.md`). Las páginas también se definen en el código; las pantallas de Figma son historial y quedarán desactualizadas.
 - Si una regla impide hacer la tarea, preguntar en vez de romperla.
 - Lo marcado `TODO` en este archivo es una decisión pendiente del equipo: no se completa por cuenta propia.
 
@@ -30,9 +30,9 @@ Orden de prioridad cuando algo se contradice:
 3. DESIGN.md (copia en texto plano en la página 00 Plan del proyecto)
 4. Este archivo
 
-Las pantallas finales de Figma mandan sobre la composición de cada página (qué bloques lleva y en qué orden).
+**Figma solo manda sobre los tokens.** Los componentes y las páginas (qué bloques lleva cada una y en qué orden) se definen en el código y en Storybook, así que las pantallas y los sets de Figma van a quedar desactualizados: son historial, no referencia vigente. Si lo que hay en Figma y en el código no coincide, manda el código.
 
-Qué leer por el MCP de Figma: los tokens y las pantallas finales; la página de componentes, la documentación y el plan del proyecto son referencia (pueden estar desactualizados respecto del código). El MCP puede listar solo algunas páginas: se accede a las demás por su node id.
+Qué leer por el MCP de Figma: los tokens. Las pantallas, la página de componentes, la documentación y el plan del proyecto son historial y pueden estar desactualizados respecto del código; se consultan solo como contexto si la tarea lo pide. El MCP puede listar solo algunas páginas: se accede a las demás por su node id.
 
 | Página | Node id |
 | --- | --- |
@@ -54,7 +54,7 @@ Qué leer por el MCP de Figma: los tokens y las pantallas finales; la página de
 | 00 Documentación | `1344:3494` (fichas `doc/<nombre>`) |
 
 - Componentes y pantallas viven en este mismo archivo, aunque se llame «Wireframes - CHINT».
-- `TODO` (diseño): marcar cuáles páginas de pantallas están finales; las que sigan siendo wireframe son solo referencia de estructura (no se construye desde wireframes).
+- Las páginas de pantallas de Figma ya no se mantienen: no hace falta marcar cuáles están finales.
 
 ## Stack
 
