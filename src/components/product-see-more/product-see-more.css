@@ -7,8 +7,7 @@
   display: flex;
   inline-size: 100%;
   padding: var(--chint-space-padding-sm-md) var(--chint-space-padding-lg);
-  background: var(--chint-color-bg-brand-subtle);
-  border-radius: var(--chint-radius-sm);
+  background: none; /* solo texto, sin relleno (2026-12-21) */
   color: var(--chint-color-text-link);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;

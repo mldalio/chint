@@ -26,6 +26,6 @@
 :host([tone="accent"]) .tag {
   background: var(--chint-color-bg-accent-subtle);
   box-shadow: none;
-  color: var(--chint-color-text-brand);
+  color: var(--chint-color-text-primary);
   font-weight: var(--chint-type-label-weight-strong); /* bold: solo hay Light, Book y Bold */
 }

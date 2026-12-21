@@ -19,6 +19,5 @@
 }
 
 .footer {
-  padding: var(--chint-space-padding-sm);
-  background: var(--chint-color-bg-brand-subtle);
+  padding: var(--chint-space-padding-xs) var(--chint-space-padding-md);
 }
