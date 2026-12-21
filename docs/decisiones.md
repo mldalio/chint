@@ -962,6 +962,6 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Nombre en `role/body-strong` con `text/secondary` (bold sin el negro de `text/primary`); orden nombre → código → chips, con más aire (`space/gap/xs` entre líneas y `space/gap/sm` antes de los chips). La foto de la miniatura usa `mix-blend-mode: multiply` para que el blanco de la imagen no se vea como un recuadro sobre el gris.
 - related-row: padding vertical `space/padding/md` (16, antes 12); el lateral sigue en `space/padding/sm-md`.
 
-## 2026-12-21 · group-header: cantidad junto al título
+## 2026-12-21 · group-header: la cantidad se queda junto a la flecha
 
-- Desde 768 px la cantidad va al lado del título y la flecha queda sola a la derecha; en Mobile sigue junto a la flecha (media query en product-group-header.css).
+- Se probó la cantidad al lado del título en Desktop y se descartó: funciona mejor al extremo, junto a la flecha.

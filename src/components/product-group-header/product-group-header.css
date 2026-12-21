@@ -33,10 +33,3 @@
 .count[hidden] { display: none; }
 .chevron { color: var(--chint-color-icon-brand); }
 
-/* Desktop y Tablet (2026-12-21): la cantidad va al lado del título y la flecha queda sola a la derecha.
-   En Mobile sigue junto a la flecha. */
-@media (min-width: 768px) {
-  .meta { display: contents; }
-  .title { flex: 0 1 auto; }
-  .chevron { margin-inline-start: auto; }
-}
