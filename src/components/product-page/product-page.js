@@ -293,7 +293,7 @@ export class ChintProductPage extends ChintElement {
   _documentsPanel(docs) {
     return el('div', { class: 'groups' },
       el('div', { class: 'documents' }, ...docs.map((d) => {
-        const row = el('chint-document-row', d.generated ? { icon: 'file-text', generate: '' } : { href: d.href, target: '_blank', icon: 'file-text' }, d.title, el('span', { slot: 'meta' }, d.format.toUpperCase()));
+        const row = el('chint-document-row', d.generated ? { icon: 'datasheet', generate: '' } : { href: d.href, target: '_blank', icon: 'datasheet' }, d.title, el('span', { slot: 'meta' }, d.format.toUpperCase()));
         if (d.generated) bindFichaDownload(row, this._sheet);
         return row;
       })));

@@ -6,7 +6,7 @@ Figma: [document/row · 1315:23949](https://www.figma.com/design/nXF3np2alZS19qd
 > Title = nombre; Meta = formato, peso e idioma (ej. "PDF · 1,2 MB"). Una sola acción: Descargar.
 
 ```html
-<chint-document-row icon="book" href="https://…/manual.pdf">
+<chint-document-row icon="manual" href="https://…/manual.pdf">
   Manual de instalación
   <span slot="meta">PDF · 1,2 MB</span>
 </chint-document-row>
@@ -18,7 +18,7 @@ Figma: [document/row · 1315:23949](https://www.figma.com/design/nXF3np2alZS19qd
 | --- | --- | --- | --- |
 | Title | contenido | texto | Nombre del archivo. |
 | Meta | slot `meta` | texto | Formato, peso e idioma. |
-| Icon | `icon` | `file-text` (por defecto) · `book-open` · `book` · `badge-check` · `drafting-compass` | Ícono del tipo de archivo (ficha, catálogo, manual, certificados, planos CAD). Provisorios: se van a trabajar mejor (`TODO` diseño). |
+| Icon | `icon` | `datasheet` (por defecto) · `catalog` · `manual` · `certificate` · `cad` (también `ce` e `iram`) | Ícono glass del tipo de archivo, los mismos de «Explorá por tipo de documento» en Descargas (`chint-icon-glass`). Provisorios: se van a trabajar mejor (`TODO` diseño). |
 | Breakpoint | — | — | No es prop: Desktop y Tablet con button Secondary md; Mobile (menos de 768) con button/icon Secondary md (`download`). |
 | button · Label | slot `action-label` | texto | Por defecto «Descargar». |
 | — | `href`, `target` | URL | Archivo. Sin `href` no hay acción, salvo con `generate`: la página arma el archivo al hacer clic. |
@@ -29,5 +29,5 @@ Figma: [document/row · 1315:23949](https://www.figma.com/design/nXF3np2alZS19qd
 ## Tokens
 
 - Card `color/bg/page`, borde `border/default` en `color/border/default`, `radius/lg`, **sin sombra** (2026-12-21); padding `space/padding/sm-md`, gap `space/gap/sm-md`.
-- Ícono `icon/lg` en `color/icon/default` sobre `color/bg/brand-subtle`, `radius/md`.
+- Ícono glass de `size/thumbnail` (52), sin caja detrás.
 - Title `role/body-lg-strong` en `color/text/primary`; Meta `role/body-sm` en `color/text/secondary`.

@@ -199,7 +199,7 @@ export async function getProductPage(slug) {
 /**
  * Descargas de un producto para modal/product-downloads.
  * La ficha técnica no es un archivo de la base: se genera al descargar (`sheet`). Faltan los demás tipos
- * (catálogo, manual, certificados, CAD). El ícono sale del tipo: file-text · book-open · book · badge-check · drafting-compass.
+ * (catálogo, manual, certificados, CAD). El ícono sale del tipo: datasheet · catalog · manual · certificate · cad.
  * @param {string} slug slug del SKU (skuToSlug)
  * @returns {Promise<null | { product: { sku, description, image }, files: Array<{ title, format, icon, href }> }>}
  */
@@ -211,7 +211,7 @@ export async function getProductDownloads(slug) {
   try { doc = await getDocument(p.sku); } catch { doc = null; }
   return {
     product: { sku: p.sku, description: p.description, image: p.image },
-    files: [{ title: 'Ficha técnica', format: 'PDF', icon: 'file-text', sheet: productSheet(p, specGroups(p, doc)) }],
+    files: [{ title: 'Ficha técnica', format: 'PDF', icon: 'datasheet', sheet: productSheet(p, specGroups(p, doc)) }],
   };
 }
 

@@ -12,8 +12,8 @@ Figma: [modal/product-downloads · 1279:5586](https://www.figma.com/design/nXF3n
   <img slot="image" src="…" alt="">
   <span slot="name">NXC-25 110V 50/60Hz</span>
   <span slot="description">Contactor 3 polos + Aux. 1NA</span>
-  <chint-document-row icon="file-text" href="…">Ficha técnica<span slot="meta">PDF</span></chint-document-row>
-  <chint-document-row icon="drafting-compass" href="…">Plano CAD 2D<span slot="meta">DWG</span></chint-document-row>
+  <chint-document-row icon="datasheet" href="…">Ficha técnica<span slot="meta">PDF</span></chint-document-row>
+  <chint-document-row icon="cad" href="…">Plano CAD 2D<span slot="meta">DWG</span></chint-document-row>
 </chint-modal-product-downloads>
 
 <script type="module">

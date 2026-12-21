@@ -146,7 +146,7 @@
       <div class="demo-filter-col" role="group" aria-label="Polos (Checkbox)">
         <chint-filter-option form="demo-form" name="f-polos" value="1" show-count>1 polo <span slot="count">12</span></chint-filter-option>
         <chint-filter-option form="demo-form" name="f-polos" value="2" show-count selected>2 polos <span slot="count">8</span></chint-filter-option>
-        <chint-filter-option form="demo-form" name="f-polos" value="3" show-count show-icon icon="file-text">Con ícono <span slot="count">5</span></chint-filter-option>
+        <chint-filter-option form="demo-form" name="f-polos" value="3" show-count show-icon icon="datasheet">Con ícono <span slot="count">5</span></chint-filter-option>
         <chint-filter-option form="demo-form" name="f-polos" value="4" show-count disabled>4 polos (sin resultados) <span slot="count">0</span></chint-filter-option>
         <chint-filter-option form="demo-form" name="f-polos" value="largo" show-count>Interruptor termomagnético de caja moldeada con etiqueta muy larga <span slot="count">1.204</span></chint-filter-option>
       </div>
@@ -1031,7 +1031,7 @@
     <h2 id="demo-card-download" class="role-heading-3">card/download</h2>
     <p class="role-body-sm demo-muted">Figma 951:736. Media Icon · Image; el botón llega por el slot action (flecha o descarga). Debajo: Image sin imagen, sin descripción y con texto largo, y sin botón.</p>
     <div class="demo-card-grid">
-      <chint-card-download media="icon" icon="file-text">
+      <chint-card-download media="icon" icon="datasheet">
         <h3 slot="title">Documentación técnica</h3>
         <span slot="description">Fichas técnicas, manuales, catálogos y certificados listos para descargar.</span>
         <chint-button slot="action" href="#descargas" show-right-icon>Ir a Descargas</chint-button>
@@ -1089,9 +1089,9 @@
     <h2 id="demo-downloads" class="role-heading-3">download/row · modal/product-downloads</h2>
     <p class="role-body-sm demo-muted">Figma 1543:16297 · 1279:5586. Fila con el ícono del tipo de archivo; en Mobile la acción es un button/icon. El modal es un &lt;dialog&gt; con scrim: centrado desde 768, bottom sheet en Mobile.</p>
     <div class="demo-form demo-measure">
-      <chint-document-row icon="file-text" href="#ficha">Ficha técnica<span slot="meta">PDF</span></chint-document-row>
-      <chint-document-row icon="drafting-compass" href="#cad">Plano CAD 2D con un nombre largo que ocupa dos líneas<span slot="meta">DWG</span></chint-document-row>
-      <chint-document-row icon="book">Manual (sin href: sin acción)<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="datasheet" href="#ficha">Ficha técnica<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="cad" href="#cad">Plano CAD 2D con un nombre largo que ocupa dos líneas<span slot="meta">DWG</span></chint-document-row>
+      <chint-document-row icon="manual">Manual (sin href: sin acción)<span slot="meta">PDF</span></chint-document-row>
     </div>
     <div class="demo-row">
       <chint-button type="secondary" id="demo-modal-open">Abrir modal (ejemplo con 6 archivos)</chint-button>
@@ -1101,12 +1101,12 @@
       <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925727.png" alt="">
       <span slot="name">NXC-25 110V 50/60Hz</span>
       <span slot="description">Contactor 3 polos + Aux. 1NA</span>
-      <chint-document-row icon="file-text" href="#ficha">Ficha técnica<span slot="meta">PDF</span></chint-document-row>
-      <chint-document-row icon="book-open" href="#catalogo">Catálogo<span slot="meta">PDF</span></chint-document-row>
-      <chint-document-row icon="book" href="#manual">Manual de instalación<span slot="meta">PDF</span></chint-document-row>
-      <chint-document-row icon="badge-check" href="#ce">Certificado CE<span slot="meta">PDF</span></chint-document-row>
-      <chint-document-row icon="badge-check" href="#iram">Certificado IRAM<span slot="meta">PDF</span></chint-document-row>
-      <chint-document-row icon="drafting-compass" href="#cad">Plano CAD 2D<span slot="meta">DWG</span></chint-document-row>
+      <chint-document-row icon="datasheet" href="#ficha">Ficha técnica<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="catalog" href="#catalogo">Catálogo<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="manual" href="#manual">Manual de instalación<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="certificate" href="#ce">Certificado CE<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="certificate" href="#iram">Certificado IRAM<span slot="meta">PDF</span></chint-document-row>
+      <chint-document-row icon="cad" href="#cad">Plano CAD 2D<span slot="meta">DWG</span></chint-document-row>
     </chint-modal-product-downloads>
     <chint-modal-product-downloads id="demo-modal-2" show-image></chint-modal-product-downloads>
   </section>
