@@ -1,6 +1,6 @@
 /* <chint-results-toolbar> · Figma: results/toolbar (1558:9689). Solo tokens semánticos.
-   Grilla: las áreas (count · search · sort · view · first) las arma el JS según el ancho y lo visible.
-   Entre controles de la fila, space/gap/sm; entre filas, space/gap/md. Buscador, orden y vista miden 48. */
+   Grilla de dos columnas: las áreas (count · sort · search · filters · view · first) las arma el JS según el ancho y lo visible.
+   Entre controles de la fila, space/gap/sm; entre filas, space/gap/md. Buscador y vista miden 48 (56 desde 1024). */
 :host { display: block; min-inline-size: 0; }
 
 .toolbar {
@@ -8,16 +8,12 @@
   align-items: center;
   gap: var(--chint-space-gap-md) var(--chint-space-gap-sm);
 }
-/* Desktop: entre el buscador y el bloque orden · vista, el mismo gap que entre cards (space/gap/md), para que el
-   buscador termine donde termina la anteúltima card. */
-.toolbar:not([data-compact]) { column-gap: var(--chint-space-gap-md); }
 .search { grid-area: search; min-inline-size: 0; }
-.filters { grid-area: filters; }
+.filters { grid-area: filters; justify-self: start; }
 .first { grid-area: first; display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
 .count { grid-area: count; }
-.trail { grid-area: trail; display: flex; align-items: center; justify-content: flex-end; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
-.sort { min-inline-size: 0; }
-.view { flex: none; }
+.sort { grid-area: sort; justify-self: end; min-inline-size: 0; }
+.view { grid-area: view; justify-self: end; }
 
 .applied { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm) var(--chint-space-gap-md); min-inline-size: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-sm); }
@@ -25,11 +21,8 @@
 /* Cantidad: role/body en color/text/secondary, en su propia fila arriba, alineada con el borde. */
 .count { margin: 0; color: var(--chint-color-text-secondary); }
 
-/* «Ordenar por»: Figma 300 en Desktop, sin variable.
-   En la variante Mobile ocupa su fila. TODO (token): se usa layout/card-min (280). */
-.sort { flex: 1 1 var(--chint-layout-card-min); }
-::slotted([slot="search"]),
-::slotted([slot="sort"]) { display: block; inline-size: 100%; }
+/* «Ordenar por»: texto con chevron (field/dropdown Type=text) al extremo derecho de la fila de la cantidad. */
+::slotted([slot="search"]) { display: block; inline-size: 100%; }
 
 .toolbar [hidden] { display: none !important; }
 
@@ -37,8 +30,6 @@
 .toolbar:not([data-compact]) .filters { display: none; }
 /* «Borrar filtros» va en el pie del panel de filtros en Tablet y Mobile. */
 .toolbar[data-compact] .clear { display: none; }
-/* Variante Mobile (Tablet y Mobile): el orden ocupa lo que queda de la fila de controles (Figma: Sort FILL). */
-.toolbar[data-compact] .sort { flex-basis: 0; }
 
 @media (max-width: 767px) {
   .view { display: none !important; }

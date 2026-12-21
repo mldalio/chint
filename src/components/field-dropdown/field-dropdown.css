@@ -97,3 +97,30 @@
 }
 /* Error (formulario): borde color/border/error, también con fill. */
 :host([fill][aria-invalid="true"]) .control { border-color: var(--chint-color-border-error); box-shadow: none; }
+
+/* ---------- Type=text: «Ordenar por: Más relevantes ⌄» (decisión 2026-12-21) ----------
+   Sin caja: solo texto con chevron, para controles de poco peso (el orden de results/toolbar, en la fila de la cantidad).
+   Etiqueta (label-inside) en text/secondary, valor en strong, chevron icon/sm. Alto de 32 como mínimo (área táctil ≥ 24).
+   El menú se abre alineado a la derecha, con el ancho de su contenido y un mínimo de layout/card-min. */
+:host([type="text"]) { display: inline-flex; flex-direction: row; }
+:host([type="text"]) .control {
+  inline-size: auto;
+  padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm);
+  background: transparent;
+  border-color: transparent;
+  border-radius: var(--chint-radius-md);
+  box-shadow: none;
+  white-space: nowrap;
+}
+:host([type="text"]) .value { flex: none; overflow: visible; font-weight: var(--chint-type-body-weight-strong); }
+:host([type="text"]) .chevron { margin-inline-start: var(--chint-space-gap-none); inline-size: var(--chint-icon-sm); block-size: var(--chint-icon-sm); color: var(--chint-color-icon-default); }
+:host([type="text"]) .menu { inset-inline: auto 0; inline-size: max-content; min-inline-size: var(--chint-layout-card-min); }
+@media (hover: hover) and (pointer: fine) {
+  :host([type="text"]:not([open])) .control:hover { background: var(--chint-color-bg-subtle); }
+}
+:host([type="text"][open]) .control { background: var(--chint-color-bg-brand-subtle); }
+/* En pantallas angostas (< 480) el texto de la etiqueta se oculta y queda «Más relevantes ⌄» (el nombre accesible sigue
+   siendo «Ordenar por: …»), para que entre junto a la cantidad. */
+@media (max-width: 479px) {
+  :host([type="text"]) .inline-label { display: none; }
+}

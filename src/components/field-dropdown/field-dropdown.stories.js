@@ -123,3 +123,16 @@ export const Interaction = {
     await expect(field.shadowRoot.activeElement).toBe(control);
   },
 };
+
+/** Type=text (2026-12-21): sin caja, para controles de poco peso como el orden de results/toolbar. */
+export const Text = {
+  render: () => `
+    <div style="display:flex;justify-content:flex-end;min-block-size:200px">
+      <chint-field-dropdown type="text" label-inside name="orden-texto">
+        <span slot="label">Ordenar por</span>
+        <chint-dropdown-option slot="options" value="relevancia" selected>Más relevantes</chint-dropdown-option>
+        <chint-dropdown-option slot="options" value="az">Nombre A–Z</chint-dropdown-option>
+        <chint-dropdown-option slot="options" value="za">Nombre Z–A</chint-dropdown-option>
+      </chint-field-dropdown>
+    </div>`,
+};
