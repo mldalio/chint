@@ -165,7 +165,7 @@ function accessoryBlocks(groups) {
       if (!blocks.has(k)) blocks.set(k, { title: r.subfamily ?? r.description ?? r.sku, image: null, rows: [] });
       const b = blocks.get(k);
       b.image ??= r.image;
-      b.rows.push({ sku: r.sku, slug: r.slug, description: r.description });
+      b.rows.push({ sku: r.sku, slug: r.slug, description: r.description, image: r.image });
     }
     const out = [...blocks.values()];
     for (const b of out) {

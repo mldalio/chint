@@ -989,3 +989,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - Cada fila de un bloque de accesorios muestra el código y solo lo que la distingue de las demás (`distinctive` en `src/data/productos.js`): se quita el código numérico final de la descripción y las palabras que comparten todas las filas al principio y al final. Ejemplo: «… montaje superior P/nxc series - 2NC (938257)» → «2NC».
 - No se puede agrupar por «misma imagen»: en la base cada SKU tiene su propio archivo de imagen, aunque la foto sea parecida. Pendiente de definir el criterio de agrupación (campo `serie` de Typesense o regla por eje, por ejemplo polos).
+
+## 2026-12-21 — Accesorios: la imagen sigue a la variante bajo el mouse
+
+- En `<chint-product-accessory-block>`, al pasar el mouse (o enfocar) una fila, la imagen del bloque cambia a la de esa variante (atributo `image` de `<chint-product-accessory-row>`). Con eso no hace falta agrupar por «misma imagen»: el bloque es el accesorio (misma subfamilia, regla general sin columnas nuevas) y cada variante muestra su foto.
+- Hover de la fila: fondo `bg/subtle` y código subrayado (también con foco de teclado). La burbuja del encabezado cuenta SKU (`count`).
+- Las filas de Compatibilidad (series de térmicas) siguen como estaban; el criterio de agrupado por eje (polos) queda pendiente.
