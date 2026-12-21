@@ -1,0 +1,18 @@
+Compatibilidad – Bases portafusibles RT36 (NH) y sus fusibles,,,,,
+,,,,,
+,,,,,
+,,,,"Fusibles NH gG compatibles (mismo tamaño, In ≤ In base)",Herramienta
+SKU base,Descripción,Tamaño,Polos,Compatible_1,Compatible_2
+RT36-00 160A,BASE FUSIBLE - NH00 - In:160A - UNIPOLAR (521260),NH00,1P,RT36-00 10A gG & RT36-00 16A gG & RT36-00 20A gG & RT36-00 25A gG & RT36-00 32A gG & RT36-00 35A gG & RT36-00 40A gG & RT36-00 50A gG & RT36-00 63A gG & RT36-00 80A gG & RT36-00 100A gG & RT36-00 125A gG & RT36-00 160A gG,Fuse Puller
+RT36-00 160A 3P,BASE FUSIBLE - NH00 - In:160A - TRIPOLAR (521261),NH00,3P,RT36-00 10A gG & RT36-00 16A gG & RT36-00 20A gG & RT36-00 25A gG & RT36-00 32A gG & RT36-00 35A gG & RT36-00 40A gG & RT36-00 50A gG & RT36-00 63A gG & RT36-00 80A gG & RT36-00 100A gG & RT36-00 125A gG & RT36-00 160A gG,Fuse Puller
+RT36-1 250A,BASE FUSIBLE - NH1 - In:250A - UNIPOLAR (521367),NH1,1P,RT36-1 80A gG & RT36-1 100A gG & RT36-1 125A gG & RT36-1 160A gG & RT36-1 200A gG & RT36-1 224A gG & RT36-1 250A gG,Fuse Puller
+RT36-2 400A,BASE FUSIBLE - NH2 - In:400A - UNIPOLAR (521368),NH2,1P,RT36-2 125A gG & RT36-2 160A gG & RT36-2 200A gG & RT36-2 224A gG & RT36-2 250A gG & RT36-2 315A gG & RT36-2 355A gG & RT36-2 400A gG,Fuse Puller
+RT36-3 630A,BASE FUSIBLE - NH3 - In:630A - UNIPOLAR (521369),NH3,1P,RT36-3 315A gG & RT36-3 355A gG & RT36-3 400A gG & RT36-3 500A gG & RT36-3 630A gG,Fuse Puller
+RT36-4 1250A,BASE FUSIBLE - NH4 - In:1250A - UNIPOLAR (521370),NH4,1P,RT36-4 800A gG & RT36-4 1000A gG & RT36-4 1250A gG,Fuse Puller
+,,,,,
+,,,,,
+Referencias,,,,,
+,Sin color: la descripción del accesorio en el maestro nombra este modelo o tamaño,,,,
+,"Celeste: la descripción es genérica (ej. ""P/NS2"", ""P/NXC SERIES""), sin indicar tamaño",,,,
+,Amarillo: inferido / a confirmar con CHINT,,,,
+,Vacío: el maestro no tiene accesorio compatible informado,,,,

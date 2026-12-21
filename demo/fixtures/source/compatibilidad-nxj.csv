@@ -1,0 +1,22 @@
+Compatibilidad – Relés auxiliares NXJ y sus bases,,,,,
+,,,,,
+,,,,,
+,,,,Base,Accesorio
+SKU relé,Descripción,Contactos,Bobina,Compatible_1,Compatible_2
+NXJ-12V-2Z1(B),RELÉ AUXILIAR CHINT NXJ - In:5A - 2 Inv - Bob: 12VCC + indicador de estado + supresor transitorios (829568),2 inversores,12VCC,RS-NXJ-2Z/C1,NG102
+NXJ-12V-4Z1(B),RELÉ AUXILIAR CHINT NXJ - In:3A - 4 Inv - Bob: 12VCC + indicador de estado + supresor transitorios (829676),4 inversores,12VCC,RS-NXJ-4Z/C1,NG102
+NXJ-24V-2Z1B,RELÉ AUXILIAR CHINT NXJ - In:5A - 2 Inv - Bob: 24VCC + indicador de estado + supresor transitorios (829569),2 inversores,24VCC,RS-NXJ-2Z/C1,NG102
+NXJ-24V-4Z1B,RELÉ AUXILIAR CHINT NXJ - In:3A - 4 Inv - Bob: 24VCC + indicador de estado + supresor transitorios (829677),4 inversores,24VCC,RS-NXJ-4Z/C1,NG102
+NXJ-A110V-4Z1(D),RELÉ AUXILIAR CHINT NXJ - In:3A - 4 Inv - Bob: 110VCA + indicador de estado (829935),4 inversores,110VCA,RS-NXJ-4Z/C1,NG102
+NXJ-A220V-2Z1D,RELÉ AUXILIAR CHINT NXJ - In:5A - 2 Inv - Bob: 220VCA + indicador de estado (829833),2 inversores,220VCA,RS-NXJ-2Z/C1,NG102
+NXJ-A220V-4Z1D,RELÉ AUXILIAR CHINT NXJ - In:3A - 4 Inv - Bob: 220VCA + indicador de estado (829937),4 inversores,220VCA,RS-NXJ-4Z/C1,NG102
+NXJ-A24V-2Z1D,RELÉ AUXILIAR CHINT NXJ - In:5A - 2 Inv - Bob: 24VCA + indicador de estado (829828),2 inversores,24VCA,RS-NXJ-2Z/C1,NG102
+NXJ-A24V-4Z1D,RELÉ AUXILIAR CHINT NXJ - In:3A - 4 Inv - Bob: 24VCA + indicador de estado (829932),4 inversores,24VCA,RS-NXJ-4Z/C1,NG102
+NXJ/2Z(B)12VDCPLU,RELÉ AUXILIAR CHINT NXJ - In:5A - 2 Inv - Bob: 12VCC + indicador de estado + supresor transitorios (829568),2 inversores,12VCC,RS-NXJ-2Z/C1,NG102
+,,,,,
+,,,,,
+Referencias,,,,,
+,Sin color: la descripción del accesorio en el maestro nombra este modelo o tamaño,,,,
+,"Celeste: la descripción es genérica (ej. ""P/NS2"", ""P/NXC SERIES""), sin indicar tamaño",,,,
+,Amarillo: inferido / a confirmar con CHINT,,,,
+,Vacío: el maestro no tiene accesorio compatible informado,,,,

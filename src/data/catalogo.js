@@ -275,7 +275,7 @@ async function loadAccessories() {
   // PROVISORIO: accesorios inferidos (typesense.config.js · accessoriesUrl). Nunca en producción.
   // REEMPLAZO: cuando grupo_accesorio y compatible_con estén cargados en Typesense, los accesorios de un producto
   // salen de compatible_con (filter_by) y su grupo de grupo_accesorio; este JSON y esta función se borran.
-  // Las planillas de compatibilidad (una por familia) pisan ese vínculo en sus SKU (decisión 2026-12-16).
+  // Las planillas de compatibilidad (una por línea) pisan ese vínculo en sus SKU (decisiones 2026-12-16 y 2026-12-21).
   const [inferred, ...sheets] = await Promise.all([
     fetch(accessoriesUrl).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ...compatibilityCsvUrls.map((url) => fetch(url).then((r) => (r.ok ? r.text() : '')).catch(() => '')),

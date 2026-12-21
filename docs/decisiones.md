@@ -721,7 +721,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - En la base los accesorios van a llegar siempre como `Compatible_1`, `Compatible_2`, … (SKU). El número no nombra el accesorio y ese nombre no viene en la base. Está en `COMPATIBLE_GROUPS` (`src/data/compatibilidad.js`), con el código de Familia: en `CAJA MOLDEADA FIJA`, `Compatible_1` es el contacto auxiliar de posición; en `CONTACTORES`, el contacto auxiliar frontal. Cada familia se carga aparte. Algunas van a compartir un significado y otras no. Si la familia todavía no está en el diccionario, el accesorio se agrupa por su subfamilia.
 - Mientras la base no traiga los SKU, cada familia es un CSV en `demo/fixtures/source/` y una línea en `compatibilityCsvUrls`. La planilla solo aporta los SKU (varios en la misma celda, separados por `&`). El nombre del grupo sale del diccionario, no de la fila de títulos. En la ficha del accesorio, Compatibilidad son los productos que lo nombran.
-- Hoy están NXM regulación fija (`compatibilidad-nxm.csv`) y contactores NXC (`compatibilidad-nxc.csv`). El resto del catálogo sigue con `accesorios-inferidos.json`.
+- Hoy están NXM regulación fija (`compatibilidad-nxm.csv`) y contactores NXC (`compatibilidad-nxc.csv`). El resto del catálogo sigue con `accesorios-inferidos.json`. El 2026-12-21 se cargó el resto de la planilla maestra (ver esa fecha).
 - Si un SKU de la planilla no está en el catálogo, esa fila no se muestra. En NXM faltan el interruptor `NXM-400S/4300B 315A` y los accesorios `FCP-M1 4P`, `MD-M2 A2 S AC400V`, `MIT-M2 4P`, `MD-M3 A21 AC400V`, `AX-M4 L`, `SHT-M4 A2 R AC400V` y `MD-M4 A2 AC400V`.
 - **Provisorio.** Cuando la base tenga el campo, se borran los CSV y `src/data/compatibilidad.js`.
 
@@ -965,3 +965,10 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-21 · group-header: la cantidad se queda junto a la flecha
 
 - Se probó la cantidad al lado del título en Desktop y se descartó: funciona mejor al extremo, junto a la flecha.
+
+## 2026-12-21 · Compatibilidad: se carga la planilla maestra
+
+- La planilla [Compatibilidad de accesorios](https://docs.google.com/spreadsheets/d/1-SqNhxosJW7hozpFrtcvHGKfWxANot7GmrdbxYRoPuE/edit) tiene una hoja por línea. Cada hoja trae los SKU de `Compatible_N` y, arriba del encabezado, el nombre de esa columna en esa línea.
+- Se cargan todas las hojas con `Compatible_N`: NXM, NXMS, NXMLE, NXHM, NS2, NXC, NXC-M, NXR, NXB-63, NXB-125, NF2, RT36, NHR17, NHR40, NHRT40, RT28, NXJ, NP8, BAGB y NXA. NXQ no tiene esas columnas: es la tabla de referencia casetina ↔ contactor, y el vínculo ya está en NXC (`Compatible_7`, Casetina).
+- La clave de `COMPATIBLE_GROUPS` sigue siendo el código de Familia, salvo tres familias donde la planilla usa el mismo número con otro significado: minicontactores dentro de `CONTACTORES` (subfamilia Mini), bases RT28 dentro de `BASE FUSIBLE` (SKU RT28) y NXB-125 dentro de `RIEL DIN-TERMICAS 10` (SKU NXB-125).
+- Un SKU de la planilla que no está en el catálogo no se muestra. Sigue siendo provisorio: cuando la base traiga `Compatible_N`, se borran los CSV.

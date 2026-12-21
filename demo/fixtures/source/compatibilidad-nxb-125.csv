@@ -1,0 +1,33 @@
+Compatibilidad de accesorios – Termomagnéticas NXB-125,,,,,,,,,
+,,,,,,,,,
+,,,,,,,,,
+,,,,,Aux. posición,Aux. abierto por falla,Bobina de disparo remoto,Protección tensión,Conmutación (2 térmicas)
+SKU termomagnética,Descripción,Polos,Curva,Icn,Compatible_1,Compatible_2,Compatible_3,Compatible_4,Compatible_5
+NXB-125 1P C80,"Int. Termomagnético CHINT NXB-125, In:80A, Icn:10kA, Curva C, 1-polo (816123)",1P,C,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 1P C100,"Int. Termomagnético CHINT NXB-125, In:100A, Icn:10kA, Curva C, 1-polo (816125)",1P,C,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 1P C125,"Int. Termomagnético CHINT NXB-125, In:125A, Icn:10kA, Curva C, 1-polo (816127)",1P,C,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 2P C80 10kA,"Int. Termomagnético CHINT NXB-125, In:80A, Icn:10kA, Curva C, 2-polos (816131)",2P,C,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 2P C100 10kA,"Int. Termomagnético CHINT NXB-125, In:100A, Icn:10kA, Curva C, 2-polos (816133)",2P,C,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 2P C125 10kA,"Int. Termomagnético CHINT NXB-125, In:125A, Icn:10kA, Curva C, 2-polos (816135)",2P,C,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 2P D80 10kA,Int. Termomagnético CHINT NXB-125. In:80A. Icn:10kA. Curva D. 2-polos (816132),2P,D,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 2P D100 10kA,Int. Termomagnético CHINT NXB-125. In:100A. Icn:10kA. Curva D. 2-polos (816134),2P,D,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 2P D125 10kA,Int. Termomagnético CHINT NXB-125. In:125A. Icn:10kA. Curva D. 2-polos (816136),2P,D,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 3P C80 10kA,"Int. Termomagnético CHINT NXB-125, In:80A, Icn:10kA, Curva C, 3-polos (816139)",3P,C,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 3P C100 10kA,"Int. Termomagnético CHINT NXB-125, In:100A, Icn:10kA, Curva C, 3-polos (816141)",3P,C,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 3P C125 10kA,"Int. Termomagnético CHINT NXB-125, In:125A, Icn:10kA, Curva C, 3-polos (816143)",3P,C,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 3P D80 10kA,Int. Termomagnético CHINT NXB-125. In:80A. Icn:10kA. Curva D. 3-polos (816140),3P,D,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 3P D100 10kA,Int. Termomagnético CHINT NXB-125. In:100A. Icn:10kA. Curva D. 3-polos (816142),3P,D,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 3P D125 10kA,Int. Termomagnético CHINT NXB-125. In:125A. Icn:10kA. Curva D. 3-polos (816144),3P,D,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 4P C80 10KA,"Int. Termomagnético CHINT NXB-125, In:80A, Icn:10kA, Curva C, 4-polos (816147)",4P,C,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 4P C100 10KA,"Int. Termomagnético CHINT NXB-125, In:100A, Icn:10kA, Curva C, 4-polos (816149)",4P,C,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 4P C125 10KA,"Int. Termomagnético CHINT NXB-125, In:125A, Icn:10kA, Curva C, 4-polos (816151)",4P,C,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 4P D80 10kA,Int. Termomagnético CHINT NXB-125. In:80A. Icn:10kA. Curva D. 4-polos (816148),4P,D,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 4P D100 10kA,Int. Termomagnético CHINT NXB-125. In:100A. Icn:10kA. Curva D. 4-polos (816150),4P,D,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+NXB-125 4P D125 10kA,Int. Termomagnético CHINT NXB-125. In:125A. Icn:10kA. Curva D. 4-polos (816152),4P,D,10kA,AX-X3,AL-X3,"SHT-X3 AC230V/400V & SHT-X3 AC24V/48V,DC24V/48V",OUVT-X3,LMI-12
+,,,,,,,,,
+,,,,,,,,,
+Referencias,,,,,,,,,
+,Sin color: la descripción del accesorio en el maestro nombra este modelo o tamaño,,,,,,,,
+,"Celeste: la descripción es genérica (ej. ""P/NS2"", ""P/NXC SERIES""), sin indicar tamaño",,,,,,,,
+,Amarillo: inferido / a confirmar con CHINT,,,,,,,,
+,Vacío: el maestro no tiene accesorio compatible informado,,,,,,,,
