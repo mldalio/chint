@@ -984,3 +984,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - `<chint-product-related-group>` suma el atributo `count` (cantidad del encabezado) porque sus hijos son bloques y la cantidad que importa es la de SKU. Sigue el tope de 3 hijos visibles.
 - Provisorio: cómo distinguir variantes (hoy la descripción completa). La compatibilidad por series no cambia.
 - Relación inversa (NXR y NXQ como accesorios de NXC): ya se calcula para todas las hojas en `applyCompatibilityCsv`, no hace falta cargarla a mano.
+
+## 2026-12-21 — Accesorios: solo lo distintivo en cada variante
+
+- Cada fila de un bloque de accesorios muestra el código y solo lo que la distingue de las demás (`distinctive` en `src/data/productos.js`): se quita el código numérico final de la descripción y las palabras que comparten todas las filas al principio y al final. Ejemplo: «… montaje superior P/nxc series - 2NC (938257)» → «2NC».
+- No se puede agrupar por «misma imagen»: en la base cada SKU tiene su propio archivo de imagen, aunque la foto sea parecida. Pendiente de definir el criterio de agrupación (campo `serie` de Typesense o regla por eje, por ejemplo polos).
