@@ -10,8 +10,8 @@
   margin: 0;
   background: var(--chint-color-bg-page);
   border-radius: var(--chint-radius-lg);
-  /* Borde interior (stroke INSIDE en Figma) + elevation/card. El grosor cambia sin mover el contenido. */
-  box-shadow: inset 0 0 0 var(--_bw, var(--chint-border-default)) var(--_bc, var(--chint-color-border-subtle)), var(--chint-elevation-card);
+  /* Borde interior de border/default (stroke INSIDE en Figma), sin sombra (2026-12-21). El grosor cambia sin mover el contenido. */
+  box-shadow: inset 0 0 0 var(--_bw, var(--chint-border-default)) var(--_bc, var(--chint-color-border-default));
   padding-block: var(--chint-space-padding-sm);
   padding-inline: var(--chint-space-padding-none) var(--chint-space-padding-sm);
   overflow: hidden;
@@ -90,8 +90,8 @@
 .clear { flex: none; }
 
 /* ---------- Size=sm (48): dentro de results/toolbar, a la altura de field/dropdown sm y la vista ----------
-   Sin padding vertical (el campo ya mide 48) y radius/md. Mismo aspecto que md: blanca, borde interior y
-   elevation/card (decisión 2026-12-18: todas las barras de búsqueda son blancas y elevadas; el gris plano queda solo
+   Sin padding vertical (el campo ya mide 48) y radius/md. Mismo aspecto que md: blanca con borde interior,
+   sin sombra (decisión 2026-12-21; antes elevada, 2026-12-18); el gris plano queda solo
    para los campos de formulario, como los de 09 Contacto). */
 .bar[data-size="sm"] { padding-block: var(--chint-space-padding-none); border-radius: var(--chint-radius-md); }
 .bar[data-size="sm"][data-layout="compact"] { padding-block: var(--chint-space-padding-none); }
@@ -101,11 +101,11 @@
    color/border/brand por fuera + el mismo anillo por dentro, para suavizar el salto hover → foco. Las sombras son
    inset: no cambian el tamaño. */
 .bar[data-layout="horizontal"]:focus-within {
-  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand), inset 0 0 0 var(--chint-border-strong) var(--_ring), var(--chint-elevation-card);
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand), inset 0 0 0 var(--chint-border-strong) var(--_ring);
 }
 @media (hover: hover) and (pointer: fine) {
   .bar[data-layout="horizontal"]:not(:focus-within):hover {
-    box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand), var(--chint-elevation-card);
+    box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand);
   }
 }
 

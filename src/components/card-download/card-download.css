@@ -1,5 +1,5 @@
 /* <chint-card-download> · Figma: card/download (951:736). Solo tokens semánticos.
-   Card color/bg/page con borde border/default en color/border/subtle, radius/lg y elevation/card.
+   Card color/bg/page con borde border/default en color/border/subtle, radius/xl, sin sombra (estilo plano).
    Toma el ancho de su columna (FILL) y el alto de la fila: el botón queda al pie. */
 :host { display: block; min-inline-size: 0; }
 [hidden] { display: none !important; }
@@ -11,8 +11,7 @@
   block-size: 100%;
   background: var(--chint-color-bg-page);
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
-  border-radius: var(--chint-radius-lg);
-  box-shadow: var(--chint-elevation-card);
+  border-radius: var(--chint-radius-xl);
   overflow: hidden;
 }
 

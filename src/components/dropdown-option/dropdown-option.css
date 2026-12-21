@@ -5,7 +5,7 @@
   align-items: center;
   gap: var(--chint-space-gap-sm);
   padding: var(--chint-space-padding-sm-md) var(--chint-space-padding-md);
-  border-radius: var(--chint-radius-sm);
+  border-radius: var(--chint-radius-md);
   background: var(--_bg, transparent);
   color: var(--chint-color-text-primary);
   cursor: pointer;

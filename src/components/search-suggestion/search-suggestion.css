@@ -9,7 +9,7 @@
   align-items: center;
   gap: var(--chint-space-gap-sm-md);
   padding: var(--chint-space-padding-md);
-  border-radius: var(--chint-radius-sm);
+  border-radius: var(--chint-radius-lg);
   inline-size: 100%;
 }
 .item[data-size="sm"],

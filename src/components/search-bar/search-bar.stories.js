@@ -26,7 +26,7 @@ export default {
 /** Una instancia con todos los controles: acá se explora sin dejar rastro. */
 export const Playground = {};
 
-/** Layout × Size. Hoy solo existen md y sm con Horizontal y Compact (Figma: Layout Horizontal · Compact, Size md · sm). Todas blancas con `elevation/card` (decisión 2026-12-18). */
+/** Layout × Size. Hoy solo existen md y sm con Horizontal y Compact (Figma: Layout Horizontal · Compact, Size md · sm). Todas blancas con borde `border/default` y sin sombra (decisión 2026-12-21). */
 export const Variants = {
   render: () => grid([
     ['horizontal · md (64)', bar({ name: 'q' })],

@@ -899,3 +899,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Se aplica con un override (`tokens/overrides.json` · `textStyles.letterSpacing`, leído por `scripts/tokens-import.mjs`). Desaparecen las variables `--chint-type-*-tracking` y las líneas `letter-spacing` de las clases `.role-*` y de los componentes.
 - Se reemplaza la decisión de tracking del 2026-12-01. El eyebrow conserva su +6 %.
 - Pendiente (diseño): poner `letterSpacing` en 0 en los estilos `role/*` de Figma y borrar el override.
+
+## 2026-12-21 · Radios por altura, sin sombra en la barra de búsqueda y en card/download
+
+- **Regla de radio por altura** (DESIGN.md §5), aplicada a la auditoría (`docs/auditoria-radios.md`): filas de lista → `radius/lg` (product/related-row, document/row, product/compatibility-link, search/suggestion); cards y contenedores de ≥ 80 px → `radius/xl` (card/download, cta/contact, product/spec-group, product/related-group, filter/group Box); controles de 40–50 px → `radius/md` (dropdown/option, pagination/item, badge/certification). Todo sigue saliendo de tokens `radius/*`.
+- **Sin sombra:** search/bar pasa a blanca con borde interior `border/default` (antes `border/subtle` con `elevation/card`); card/download pierde `elevation/card`. El resto de componentes con `elevation/card` queda igual hasta decidir (document/row, download/row, product/related-row, card/category, field/dropdown, navbar, tab/choice, variant/option).
+- Pendiente (diseño): sin medir callout/info, stat/item, tab/choice, product/mini-card y button lg.

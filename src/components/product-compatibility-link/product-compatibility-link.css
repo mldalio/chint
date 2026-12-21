@@ -10,7 +10,7 @@
   padding: var(--chint-space-padding-md);
   background: var(--chint-color-bg-brand-subtle);
   border: var(--chint-border-default) solid var(--chint-color-border-brand);
-  border-radius: var(--chint-radius-sm);
+  border-radius: var(--chint-radius-lg);
   color: inherit;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;

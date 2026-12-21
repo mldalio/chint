@@ -8,7 +8,7 @@
   padding: var(--chint-space-padding-sm-md);
   background: var(--chint-color-bg-page);
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
-  border-radius: var(--chint-radius-sm);
+  border-radius: var(--chint-radius-lg);
   box-shadow: var(--chint-elevation-card);
 }
 
