@@ -14,7 +14,7 @@ Las reglas del proyecto están en AGENTS.md y el sistema de diseño en DESIGN.md
 - Los nodos grandes (páginas enteras) superan el límite de respuesta del MCP: pedir primero `get_metadata` y bajar al set o frame concreto.
 - Para exportar tokens, leer las colecciones completas con `use_figma` en solo lectura (AGENTS.md · Tokens); `get_variable_defs` solo trae las variables usadas en un nodo.
 - El código que devuelve el MCP es una referencia: se adapta a Web Components con Shadow DOM y a los tokens `--chint-*`. Nunca copiar valores en px o hex del código generado.
-- No construir desde los wireframes: solo desde Componentes y las pantallas finales.
+- Las pantallas y los componentes de Figma son historial y pueden estar desactualizados: no se construye desde ellos salvo que la tarea lo pida. Solo los tokens son fuente de verdad en Figma.
 - No modificar el archivo de Figma desde una tarea de código salvo que la tarea lo pida.
 
 ## Antes de terminar una tarea

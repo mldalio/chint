@@ -18,15 +18,15 @@ Referencia de diseño para todas las personas del equipo y todas las IAs (Claude
 | Tokens (variables y estilos) y pantallas | Figma: [Wireframes - CHINT](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT) (file key `nXF3np2alZS19qd64wv1LX`) |
 | Tokens documentados (muestras) | Página **00 Tokens** (`320:258`) |
 | Componentes | El código (`src/components/`), su README y su story en Storybook. La página **00 Componentes** (`414:899`) es el punto de partida y puede estar desactualizada |
-| Pantallas | Una página por pantalla (lista en AGENTS.md · Fuente de verdad). `TODO` (diseño): confirmar cuáles están finales |
+| Pantallas | Una página por pantalla en Figma (lista en AGENTS.md · Fuente de verdad). Historial: ya no se mantienen y mandan el código y Storybook |
 | Recursos de marca | Página **00 Recursos brand** (`358:34`) |
 | Este documento, AGENTS.md y CLAUDE.md (copia) | Página **00 Plan del proyecto** (`1344:3493`) |
 | Fichas `doc/<nombre>` de cada componente | Página **00 Documentación** (`1344:3494`). Ya no se actualiza: la documentación vive en Storybook |
 | Tokens en código | `tokens/figma/` (export) → `tokens/tokens.json` → `src/styles/tokens.css` y `roles.css` (no editar a mano) |
 
-- Figma manda sobre los **tokens** y sobre la **composición de las pantallas finales**; el código y Storybook mandan sobre los **componentes** (cómo se ven y cómo se comportan). Si el código de un componente y su set de Figma no coinciden, manda el código y se anota la diferencia.
+- Figma manda solo sobre los **tokens**; el código y Storybook mandan sobre los **componentes y las páginas** (cómo se ven, cómo se comportan y qué bloques lleva cada página). Si el código de un componente y su set de Figma no coinciden, manda el código y se anota la diferencia.
 - Cada variable semántica lleva su descripción de uso, visible en Dev Mode y por el MCP de Figma. El nombre CSS sale del nombre de la variable (§2 · Nombres en código), no del code syntax.
-- Los **wireframes** sirven para entender estructura y contenido, no para construir: se construye desde la página de componentes y las pantallas finales.
+- Los **wireframes**, las pantallas y la página de componentes de Figma sirven para entender el origen de las decisiones, no para construir: se construye en el código.
 
 ---
 
@@ -586,7 +586,6 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 
 ## 12. Pendientes conocidos
 
-- Confirmar qué páginas de pantallas están finales y cuáles son wireframe.
 - Figma: cambiar `font/family/sans` de Inter a Futura BT, pasar los estilos `role/*` a Futura y definir el fallback (§6).
 - Figma: roles de la página 00 Tokens que no existen como estilos (§6).
 - Figma: poner letterSpacing 0 en los estilos role/* y borrar el override `textStyles.letterSpacing` de `tokens/overrides.json` (§6, 2026-12-21).

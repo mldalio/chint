@@ -887,7 +887,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - **Tokens:** siguen naciendo en Figma (variables y estilos) y se exportan por MCP. Se cambian solo ahí; si hace falta un cambio urgente en código, va en `tokens/overrides.json` con su motivo y se refleja en Figma después.
 - **Componentes:** dejan de requerir un nodo de Figma. Se construyen y ajustan directo en `src/components/` y se documentan en Storybook (variantes y estados). Si el código y el set de Figma no coinciden, manda el código. El pedido de la tarea tiene que dejar claro qué se construye (variantes, estados y datos); si no, se pregunta.
-- **Pantallas:** las finales de Figma siguen siendo la referencia de composición de cada página.
+- **Pantallas:** Figma tampoco manda sobre las páginas (qué bloques lleva cada una y en qué orden). Las pantallas y los sets quedan como historial y se van a desactualizar; manda el código y Storybook. En Figma solo mandan los tokens (corrección del mismo día).
 - **Documentación:** las fichas `doc/<nombre>` de Figma (00 Documentación) dejan de actualizarse. La documentación de cada componente es su README y su story.
 - **`demo/index.html`:** ya no se actualiza (estaba desfasada de los componentes). Se retira cuando todos los componentes tengan story. Las páginas completas no se documentan en Storybook: solo componentes, tokens y variantes.
 - **Storybook:** por ahora solo local (`npm run storybook`); no se publica. Guía para el equipo: `docs/storybook-equipo.md`.
