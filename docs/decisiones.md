@@ -952,3 +952,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Nombre del producto en la fila: `role/body-strong` (16/24), un escalón menos que el título del grupo (`role/body-lg-strong`).
 - Chips debajo del nombre (arriba del código); tone accent con texto `text/primary` (ya no azul de acción) y fondo `bg/accent-subtle`.
 - product/see-more («Ver los N…») sin fondo ni radio: solo texto en `text/link`.
+
+## 2026-12-21 · related-row más sobria
+
+- Los chips vuelven al estilo normal de tag/feature (`bg/soft`, borde `border/subtle`, `role/label`); se quita `tone="accent"`. El nombre del producto pasa a `role/body` (Book): Futura BT no tiene Medium (solo Light, Book y Bold).

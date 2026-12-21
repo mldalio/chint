@@ -278,7 +278,7 @@ export class ChintProductPage extends ChintElement {
           r.image ? img({ slot: 'image', src: r.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
           r.title ?? r.description ?? r.sku,
           el('span', { slot: 'detail' }, r.variants ? [r.code, T.variants(r.variants)].filter(Boolean).join(' · ') : r.sku),
-          ...(r.tags ?? []).map((t) => el('chint-tag-feature', { slot: 'pills', tone: 'accent' }, t)))));
+          ...(r.tags ?? []).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)))));
       wrap.append(group);
     }
     return wrap;
