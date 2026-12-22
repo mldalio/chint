@@ -34,3 +34,35 @@
 @media (max-width: 767px) {
   .view { display: none !important; }
 }
+
+/* Desktop (2026-12-22): la barra usa las mismas columnas que la grilla de cards de 04 Productos (como máximo 4, con
+   layout/card-min de mínimo, gap space/gap/md). El buscador ocupa todas menos la última y «Ordenar por» · vista quedan
+   en la última, así el borde derecho coincide con el de las cards. TODO: si cambia la grilla de las cards, cambiar acá. */
+.actions { display: contents; }
+.toolbar:not([data-compact]) {
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--chint-layout-card-min), (100% - 3 * var(--chint-space-gap-md)) / 4), 1fr));
+  column-gap: var(--chint-space-gap-md);
+}
+.toolbar:not([data-compact]) .count { grid-column: 1 / -1; }
+.toolbar:not([data-compact]) .search { grid-column: 1 / -2; }
+.toolbar:not([data-compact]) .actions {
+  grid-column: -2 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.toolbar:not([data-compact]) .first { grid-column: 1 / -1; }
+/* «Ordenar por» · línea corta · vista: 16 a cada lado de la línea. */
+.toolbar:not([data-compact]) .actions > .sort:not([hidden]) + .view:not([hidden]) {
+  position: relative;
+  margin-inline-start: calc(var(--chint-space-gap-xl) + var(--chint-space-gap-sm));
+}
+.toolbar:not([data-compact]) .actions > .sort:not([hidden]) + .view:not([hidden])::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--chint-space-gap-md) * -1);
+  inset-block-start: 50%;
+  block-size: var(--chint-icon-lg);
+  transform: translateY(-50%);
+  border-inline-start: var(--chint-border-default) solid var(--chint-color-border-default);
+}

@@ -36,7 +36,7 @@ Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd
 
 ## Tokens
 
-- Card: `color/bg/page`, borde `border/default` `color/border/subtle`, `radius/xl`, «Cómo leer el código» opcional (`show-code-info`: el código mismo, con subrayado punteado `border/strong` en `color/border/brand` y hover `text/brand`, es un botón que emite `chint:code-info` y abre `<chint-code-guide>`; con la guía abierta, la card lleva borde `border/brand`; sin nodo en Figma, decisión 2026-12-17), sin sombra (estilo de línea, decisión 2026-12-15; **TODO** diseño: quitar `elevation/card` del set en Figma), padding `space/padding/xl` · `md`, gap `space/gap/xl-2xl`.
+- Card: `color/bg/page`, borde `border/default` `color/border/subtle`, `radius/xl`, el nombre (código) es un link a la ficha, como la imagen, con hover en `text/brand`; hover de la card: solo el borde pasa a `border/brand` (2026-12-22; «Cómo leer este SKU» pasó a la ficha), sin sombra (estilo de línea, decisión 2026-12-15; **TODO** diseño: quitar `elevation/card` del set en Figma), padding `space/padding/xl` · `md`, gap `space/gap/xl-2xl`.
 - Imagen cuadrada con `space/padding/xl-2xl` a los lados, `radius/xs`. Pills con `space/gap/xs`. Descripción `role/label-lg` (2 columns `role/label`) en `color/text/secondary`.
 - Copiar: `icon/sm` en `color/icon/default`, área de `icon/lg`, pegado al nombre a `space/gap/sm` (en línea: sigue a la última palabra; Figma: Nombre HUG); hecho: `check` en `color/text/success`.
 - 2 columns: sin radio, bordes derecho e inferior, padding `space/padding/xl` · `sm-md`, botones apilados con `space/gap/sm`.

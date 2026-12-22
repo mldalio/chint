@@ -1,22 +1,9 @@
-/* <chint-control-view-switcher> · Figma: control/view-switcher (446:2644). Solo tokens semánticos. */
+/* <chint-control-view-switcher> · Figma: control/view-switcher (446:2644). Solo tokens semánticos.
+   Prueba 2026-12-22: solo los dos íconos, sin caja. */
 :host { display: inline-flex; }
 
 .group {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--chint-space-gap-xs);
-  /* Alto 48 (Figma): el borde no suma al layout, así que el padding lo descuenta. */
-  padding: calc(var(--chint-space-padding-sm) - var(--chint-border-default));
-  background: var(--chint-color-bg-page);
-  border: var(--chint-border-default) solid var(--chint-color-border-default);
-  border-radius: var(--chint-radius-md);
 }
-
-/* Desde 1024: 56 de alto y radius/lg, como la barra y Ordenar por en results/toolbar (decisión 2026-12-15). */
-@media (min-width: 1024px) {
-  .group {
-    padding: calc(var(--chint-space-padding-sm-md) - var(--chint-border-default));
-    border-radius: var(--chint-radius-lg);
-  }
-}
-

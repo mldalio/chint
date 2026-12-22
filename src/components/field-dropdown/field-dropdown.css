@@ -104,7 +104,7 @@
 :host([type="text"]) { display: inline-flex; flex-direction: row; }
 :host([type="text"]) .control {
   inline-size: auto;
-  padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm);
+  padding: var(--chint-space-padding-xs) var(--chint-space-padding-none) var(--chint-space-padding-xs) var(--chint-space-padding-sm);
   background: transparent;
   border-color: transparent;
   border-radius: var(--chint-radius-md);
@@ -113,11 +113,13 @@
 }
 /* Solo el valor («Más relevantes ⌄»), sin «Ordenar por:» (2026-12-21): peso regular en text/brand (Futura BT no tiene Medium). */
 :host([type="text"]) .inline-label { display: none; }
-:host([type="text"]) .value { flex: none; overflow: visible; font-weight: var(--chint-font-weight-regular); color: var(--chint-color-text-brand); }
-:host([type="text"]) .chevron { margin-inline-start: var(--chint-space-gap-none); inline-size: var(--chint-icon-sm); block-size: var(--chint-icon-sm); color: var(--chint-color-icon-brand); }
+:host([type="text"]) .value { flex: none; overflow: visible; font-weight: var(--chint-font-weight-regular); color: var(--chint-color-text-primary); }
+/* TODO (diseño): Futura BT apoya el texto más abajo que el centro de su caja; la flecha baja 2 px (space/gap/xs ÷ 2) para alinearse con las minúsculas. */
+:host([type="text"]) .chevron { position: relative; inset-block-start: calc(var(--chint-space-gap-xs) / 2); display: block; flex: none; align-self: center; margin-inline-start: var(--chint-space-gap-none); inline-size: var(--chint-icon-sm); block-size: var(--chint-icon-sm); color: var(--chint-color-icon-default); }
 :host([type="text"]) .menu { inset-inline: auto 0; inline-size: max-content; min-inline-size: var(--chint-layout-card-min); }
 @media (hover: hover) and (pointer: fine) {
-  :host([type="text"]:not([open])) .control:hover { background: var(--chint-color-bg-subtle); }
+  :host([type="text"]) .control:hover .value { color: var(--chint-color-text-brand); }
+  :host([type="text"]) .control:hover .chevron { color: var(--chint-color-icon-brand); }
 }
 /* Abierto: sin relleno; solo la flecha pasa a mirar hacia arriba. */
 :host([type="text"][open]) .control { background: transparent; }

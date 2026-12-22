@@ -1,8 +1,8 @@
 // <chint-results-toolbar> · Figma: results/toolbar (1558:9689). Ver README.md.
 // Barra de un listado de resultados (03 Resultados y 04 Productos), justo arriba de la grilla.
-// Arriba de todo, en su propia fila, la cantidad (slot count) a la izquierda y «Ordenar por» (slot sort, en texto) al
-// extremo derecho (2026-12-21).
-// Desktop (≥ 1024): buscador (slot search, todo el ancho que queda) · vista; debajo, solo con filtros aplicados, los
+// Desktop: la cantidad (slot count) arriba a la izquierda; debajo, buscador · «Ordenar por» (slot sort, en texto).
+// En Tablet y Mobile, la cantidad y «Ordenar por» van en la fila de arriba (2026-12-22).
+// Desktop (≥ 1024): buscador (slot search, todo el ancho que queda) · orden · vista; debajo, solo con filtros aplicados, los
 // chips (slot applied) y «Borrar filtros».
 // Mobile (< 1024, variante Mobile también en Tablet): buscador; Filtros · vista en Tablet; chips.
 // Breakpoint de Figma = media query. Las áreas de la grilla se arman según lo visible, así no quedan filas vacías.
@@ -70,7 +70,8 @@ export class ChintResultsToolbar extends ChintElement {
     this._compact.addEventListener('change', relayout);
     this._mobile.addEventListener('change', relayout);
 
-    this._toolbar = el('div', { class: 'toolbar', part: 'toolbar' }, this._search, this._filters, this._first, this._count, this._sort, this._view);
+    this._actions = el('div', { class: 'actions' }, this._sort, this._view);
+    this._toolbar = el('div', { class: 'toolbar', part: 'toolbar' }, this._search, this._filters, this._first, this._count, this._actions);
     this.shadowRoot.append(this._toolbar);
   }
 
@@ -106,21 +107,28 @@ export class ChintResultsToolbar extends ChintElement {
     this._toolbar.toggleAttribute('data-compact', compact);
     const count = !this._count.hidden;
     const sort = !this._sort.hidden;
-    const row = (l, r) => `"${l} ${r}"`;
+    this._actions.hidden = !(sort || !this._view.hidden);
     const rows = [];
-    // Fila de arriba: cantidad a la izquierda, orden al extremo derecho.
-    if (count || sort) rows.push(row(count ? 'count' : '.', sort ? 'sort' : count ? 'count' : '.'));
+    const row3 = (a, b, c) => `"${a} ${b} ${c}"`;
     if (compact) {
+      // Fila de arriba: cantidad a la izquierda, orden al extremo derecho.
+      if (count || sort) rows.push(row3(count ? 'count' : '.', sort ? 'sort' : 'count', sort ? 'sort' : 'count'));
       // Buscador a todo el ancho; Filtros (izquierda) · vista (derecha, solo Tablet); chips.
-      if (search) rows.push(row('search', 'search'));
-      if (filters || view) rows.push(row(filters ? 'filters' : '.', view ? 'view' : filters ? 'filters' : '.'));
-    } else if (search || view) {
-      // Buscador (todo el ancho que queda) · vista.
-      rows.push(row(search ? 'search' : '.', view ? 'view' : search ? 'search' : '.'));
+      if (search) rows.push(row3('search', 'search', 'search'));
+      if (filters || view) rows.push(row3(filters ? 'filters' : '.', view ? 'view' : 'filters', view ? 'view' : 'filters'));
     }
-    if (first) rows.push(row('first', 'first'));
-    this._toolbar.style.gridTemplateColumns = 'minmax(0, 1fr) auto';
-    this._toolbar.style.gridTemplateAreas = rows.join(' ');
+    // Desktop: filas explícitas (cantidad · buscador y orden/vista · chips), sin depender del autoplacement.
+    let r = 1;
+    const place = (node, shown, same) => { node.style.gridRow = !compact && shown ? String(same ? r : r++) : ''; };
+    place(this._count, count);
+    place(this._search, search, true);
+    place(this._actions, !this._actions.hidden, true);
+    if (search || !this._actions.hidden) r++;
+    place(this._first, first);
+    if (first) rows.push(row3('first', 'first', 'first'));
+    // Desktop: las columnas y la posición salen del CSS (misma grilla que las cards). Tablet y Mobile: áreas.
+    this._toolbar.style.gridTemplateColumns = compact ? 'minmax(0, 1fr) auto auto' : '';
+    this._toolbar.style.gridTemplateAreas = compact ? rows.join(' ') : '';
   }
 }
 

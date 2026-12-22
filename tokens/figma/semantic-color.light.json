@@ -193,6 +193,15 @@
       }
     },
     {
+      "name": "color/text/muted",
+      "type": "COLOR",
+      "alias": "color/neutral/500",
+      "description": "Texto muy tenue entre text/tertiary y text/disabled (neutral/500, 3,2:1 sobre blanco): solo para etiquetas decorativas que no llevan información crítica. No cumple AA para texto normal.",
+      "codeSyntax": {
+        "WEB": "var(--chint-color-text-muted)"
+      }
+    },
+    {
       "name": "color/text/disabled",
       "type": "COLOR",
       "alias": "color/neutral/400",
@@ -262,6 +271,15 @@
       "description": "Texto sobre bg/accent (el blanco no da contraste).",
       "codeSyntax": {
         "WEB": "var(--chint-color-text-on-accent)"
+      }
+    },
+    {
+      "name": "color/text/accent",
+      "type": "COLOR",
+      "alias": "color/light-blue/900",
+      "description": "Texto en celeste de acento (CHINT Light Blue, tono 900 por contraste): chips y etiquetas sobre bg/accent-subtle (≥4,5:1). No para texto sobre bg/accent: ahí va text/on-accent.",
+      "codeSyntax": {
+        "WEB": "var(--chint-color-text-accent)"
       }
     },
     {
@@ -433,6 +451,15 @@
       "description": "Anillo suave de marca: hover y foco con mouse de campos de búsqueda (search/bar). El foco de teclado sigue siendo color/border/focus.",
       "codeSyntax": {
         "WEB": "var(--chint-color-border-brand-soft)"
+      }
+    },
+    {
+      "name": "color/border/accent",
+      "type": "COLOR",
+      "alias": "color/light-blue/300",
+      "description": "Borde celeste suave (CHINT Light Blue 300): etiquetas de acento sobre bg/accent-subtle (tag de familia del blog). Decorativo: no es el único indicador de estado.",
+      "codeSyntax": {
+        "WEB": "var(--chint-color-border-accent)"
       }
     }
   ]

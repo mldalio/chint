@@ -105,24 +105,18 @@ a.media[href] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* Copiar en un grupo que no se parte: si no entra en el renglón, baja entero. */
 .tools { white-space: nowrap; }
 
-/* «Cómo leer el código» (show-code-info): el código con subrayado punteado en azul de marca (color/border/brand), la
-   convención de «esto tiene explicación»; hover en text/brand. Sin nodo en Figma (decisión 2026-12-17). */
-:host([data-guide]) .code-text {
-  text-decoration: underline dotted var(--chint-color-border-brand);
-  text-decoration-thickness: var(--chint-border-strong);
-  text-underline-offset: var(--chint-space-gap-xs);
-  border-radius: var(--chint-radius-xs);
-  cursor: pointer;
-}
-:host([data-guide]) .code-text:focus-visible {
+/* El nombre (código) es un link a la ficha, como la imagen (2026-12-22): hover en text/brand. */
+.code-text { color: inherit; text-decoration: none; border-radius: var(--chint-radius-xs); }
+.code-text[href] { cursor: pointer; }
+.code-text:focus-visible {
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
 }
+/* Hover de la card: solo el borde pasa a border/brand (2026-12-22). */
 @media (hover: hover) and (pointer: fine) {
-  :host([data-guide]) .code-text:hover { color: var(--chint-color-text-brand); }
+  .code-text[href]:hover { color: var(--chint-color-text-brand); }
+  :host(:hover) { border-color: var(--chint-color-border-brand); }
 }
-/* Con la guía abierta, la card se marca con borde border/brand (el velo la deja a la vista). */
-:host([data-code-open]) { border-color: var(--chint-color-border-brand); }
 
 .actions { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); margin-block-start: auto; }
 .actions chint-button { flex: 1 1 0; min-inline-size: 0; }

@@ -24,6 +24,7 @@ const T = {
   toc: 'En este artículo',
   intro: 'Introducción',
   play: 'Reproducir video',
+  player: 'Reproductor de video',
 };
 
 const el = (tag, attrs = {}, ...children) => {
@@ -57,8 +58,8 @@ export class ChintArticlePage extends ChintElement {
       el('div', { class: 'title' }, slot('title')),
       el('div', { class: 'tags' },
         el('span', { class: 'tag-group' },
-          el('span', { class: 'category role-label' }, slot('category')),
-          el('span', { class: 'type role-label' }, slot('type-label'))),
+          el('span', { class: 'category role-label-strong' }, slot('category')),
+          el('span', { class: 'type role-label-strong' }, slot('type-label'))),
         el('span', { class: 'meta role-label' }, slot('meta'))),
       el('div', { class: 'byline' },
         el('div', { class: 'author' }, avatar,
@@ -71,6 +72,7 @@ export class ChintArticlePage extends ChintElement {
     const play = icon('play-badge');
     play.classList.add('play');
     this._mediaLink = el('a', { class: 'media-link', 'aria-label': T.play, target: '_blank', rel: 'noopener' });
+    this._mediaLink.addEventListener('click', (e) => this._play(e));
     this._mediaBox = el('div', { class: 'media-box' }, slot('media'), play, el('span', { class: 'duration role-label-strong' }, slot('duration')), this._mediaLink);
     this._media = inner('media', this._mediaBox, el('div', { class: 'caption role-label' }, slot('caption')));
 
@@ -89,7 +91,8 @@ export class ChintArticlePage extends ChintElement {
       el('div', { class: 'related-titles' }, slot('related-heading'), slot('related-lead')),
       el('div', { class: 'related-grid' }, this._relatedSlot)));
 
-    this.shadowRoot.append(inner('crumbs', slot('breadcrumbs')), header, this._media, body, this._related);
+    // Banda oscura (color/bg/inverse con el brillo de marca de las portadas): encabezado y media principal.
+    this.shadowRoot.append(inner('crumbs', slot('breadcrumbs')), el('div', { class: 'hero' }, header, this._media), body, this._related);
 
     const sync = () => this._sync();
     for (const s of this.shadowRoot.querySelectorAll('slot')) s.addEventListener('slotchange', sync);
@@ -115,6 +118,32 @@ export class ChintArticlePage extends ChintElement {
     if (href) this._mediaLink.setAttribute('href', href);
     else this._mediaLink.removeAttribute('href');
     this._mediaBox.toggleAttribute('data-video', Boolean(href));
+  }
+
+  // ---------- Reproductor ----------
+
+  /** URL de embed (youtube-nocookie) si el video-href es de YouTube; si no, null y el link abre el video aparte. */
+  _embedUrl(href) {
+    let u;
+    try { u = new URL(href, location.href); } catch { return null; }
+    const host = u.hostname.replace(/^www\./, '');
+    let id = null;
+    if (host === 'youtu.be') id = u.pathname.slice(1);
+    else if (host.endsWith('youtube.com') || host.endsWith('youtube-nocookie.com')) {
+      id = u.searchParams.get('v') || (/^\/(embed|shorts)\/([\w-]{6,})/.exec(u.pathname) || [])[2] || null;
+    }
+    return id && /^[\w-]{6,}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : null;
+  }
+
+  /** Click en la portada: reproduce el video en el lugar (iframe); sin embed posible, sigue el link. */
+  _play(e) {
+    const src = this._embedUrl(this.getAttribute('video-href') || '');
+    if (!src || this._player) return;
+    e.preventDefault();
+    this._player = el('iframe', { class: 'player', src, title: T.player, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' });
+    this._mediaBox.setAttribute('data-playing', '');
+    this._mediaBox.append(this._player);
+    this._player.focus();
   }
 
   // ---------- Partes opcionales ----------
