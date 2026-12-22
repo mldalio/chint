@@ -1000,3 +1000,10 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - product/summary suma `show-copy-code`: botón chico junto al nombre de la ficha (que es el código del producto), con ícono `copy` de Lucide (`icon/sm`, `icon/muted`; hover `icon/brand`) y aviso «Copiado». Mismo comportamiento que card/product.
 - field/dropdown Type=text (orden de results/toolbar): ya no muestra «Ordenar por:», solo el valor («Recomendados ⌄»), en `text/brand` con peso regular (Futura BT no tiene Medium). Abierto no lleva relleno: solo la flecha pasa a mirar hacia arriba. El nombre accesible sigue siendo «Ordenar por: …».
+
+## 2026-12-22 — Cards de blog y detalle del artículo
+
+- card/blog-article sin productos relacionados (se ven dentro del artículo); título bold del mismo tamaño en Default y Featured con el rol nuevo `role/body-lg-strong-tight` (18/24, variable `type/body-lg-tight/leading`); tags en mayúsculas y bold; fecha o duración siempre debajo del título; hover con borde `border/brand`. Pedido del equipo.
+- Tokens nuevos de color: `color/text/muted` (neutral/500, 3,2:1: no cumple AA, solo etiquetas decorativas), `color/text/accent` y `color/border/accent` (hoy sin uso).
+- Portadas provisorias de las cards: fondo gris `bg/subtle`, trama de circuito con transparencias de azul de marca, celeste de acento y gris, producto y título en gris al 45 %; sin logo, sin nombre de familia y sin sombras. Las cards de video llevan el play directo sobre la portada. Se generan con `scripts/portadas-blog.mjs`; las definitivas las diseña el equipo.
+- article-page: banda oscura `bg/inverse` con brillo de marca, portada 1360:640 y reproductor de YouTube en el lugar (iframe `youtube-nocookie`) cuando `video-href` es un enlace de YouTube.

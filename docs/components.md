@@ -84,6 +84,8 @@
 
 > Etiqueta solo visual (no interactiva) para características técnicas. Unifica chip/característica y chip/característica interactiva.
 
+- 2026-12-22: en código va en `role/label-strong` (bold) y `text/muted`, sobre `bg/soft` con borde interno `border/subtle`.
+
 ## text/eyebrow
 
 > Antetítulo (eyebrow) en mayúsculas sobre un título: NOSOTROS, NOVEDAD, BLOG TÉCNICO. Solo decorativo; en código va como <p> encima del <h1>/<h2>, no como encabezado.
@@ -156,6 +158,7 @@
 
 - Props: Type (Video · Article), Size (Default · Featured), Category, Type label, Title, Meta, Products label, Product 1–3, Show products, Show product 2–3.
 - 2026-12-01: el set se enlazó a variables y estilos (antes tenía hex y tamaños sueltos); token nuevo `size/play`.
+- **2026-12-22, el código manda sobre esta descripción de Figma:** la card ya no lleva productos relacionados (van dentro del artículo): se quitaron `Products label`, `Product 1–3`, `Show products` y `Show product 2–3`. Título en `role/body-lg-strong-tight` (18/24) y del mismo tamaño en Default y Featured, máximo 3 líneas; tag de familia como píldora `bg/soft` con borde `border/subtle`, `role/label-strong` en `text/secondary` y mayúsculas; tag de tipo en `text/muted` y mayúsculas; fecha o duración siempre debajo del título, en `role/label-lg`; hover con borde `border/brand`; en Video, el play va directo sobre la portada. Portadas de marca provisorias (`scripts/portadas-blog.mjs`). El set de Figma está desactualizado.
 
 ## card/download
 
@@ -543,5 +546,5 @@
 > Página 08 Blog (`149:70`), sección «Blog - Viewports» ([`1234:32179`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1234-32179)): listado (Blog — 1440 `1067:28520`, 1920 `1247:3725`, 2560 `1247:4473`, 768 `1248:5611`, 390 `1248:6621`) y detalle de artículo (1440 `1067:28881`, 1920 `1247:4199`, 2560 `1247:4962`, 768 `1248:6180`, 390 `1248:7209`). No son componentes de la página 00 Componentes: son la composición de las páginas.
 
 - `<chint-blog-page>` (listado): migas; columna de filtros de selección única (search/bar, filter/group con filter/option Control=None: Tipo de contenido con íconos y Familia de producto, con cantidades); título y bajada; dos destacados (card/blog-article Size=Featured), grilla de card/blog-article de 3 · 2 · 1 columnas con «Ver más» (de a 9); «Explorar por familia» con card/family md Leading sobre `bg/subtle`. Por debajo de 1024, buscador + botón Filtros (filter/drawer). Las publicaciones llegan como cards en el HTML con `data-chint-type`, `data-chint-family` y `data-chint-featured`; estado en la URL (`?tipo=`, `?familia=`, `?q=`). Demo: `demo/blog.html` (`/blog`).
-- `<chint-article-page>` (detalle): encabezado (h1, categoría, tipo, meta, autor y Compartir: copiar enlace, correo y WhatsApp), media principal (miniatura con play y duración; `video-href`) y pie, cuerpo (`slot="body"`: p, h2, ul con list/check-item, ol con article/step, figure, callout/info) con sidebar (índice article/toc-item armado con los h2 y scroll spy, product/mini-card y cta/advisor), y «Artículos relacionados» (card/blog-article) sobre `bg/subtle`. Por debajo de 1024, la sidebar va debajo del contenido. Demo: `demo/articulo.html` (`/blog/<publicación>`).
+- `<chint-article-page>` (detalle): encabezado (h1, categoría, tipo, meta, autor y Compartir: copiar enlace, correo y WhatsApp), media principal (portada 1360:640 con play y duración; `video-href`: con enlace de YouTube se reproduce en el lugar) y pie, todo sobre una banda oscura `bg/inverse` con brillo de marca (2026-12-22), cuerpo (`slot="body"`: p, h2, ul con list/check-item, ol con article/step, figure, callout/info) con sidebar (índice article/toc-item armado con los h2 y scroll spy, product/mini-card y cta/advisor), y «Artículos relacionados» (card/blog-article) sobre `bg/subtle`. Por debajo de 1024, la sidebar va debajo del contenido. Demo: `demo/articulo.html` (`/blog/<publicación>`).
 - `TODO` (equipo): fuente de datos del blog. `TODO` (diseño): reproductor del video y comportamiento de la sidebar al desplazar. Frames alineados al sistema el 2026-12-04: h1 `role/heading-2`, section/heading en «Explorar por familia» y «Artículos relacionados», button Secondary en «Ver más».
