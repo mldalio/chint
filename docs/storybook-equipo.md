@@ -14,13 +14,13 @@ Sirve para:
 - Comprobar accesibilidad (contraste, teclado) con el panel A11y.
 - Leer qué hace cada componente y qué propiedades tiene.
 
-> Estado: hoy están button, card-product, field-dropdown, search-bar y tag-feature. El resto de los componentes y las páginas de tokens se están migrando desde `demo/index.html`, que ya no se actualiza.
+> Estado (2026-12-22): casi todos los componentes ya tienen su story (72 de 84 carpetas), más las páginas de tokens. Quedan afuera las páginas completas (home, productos, ficha…). `demo/index.html` ya no se actualiza.
 
 ## Cómo abrirlo (en tu computadora)
 
 Hace falta tener el repo clonado y Node instalado. Una sola vez:
 
-1. `git pull` y `npm install`.
+1. `git pull` y `npm install`. Para ver lo último hay que estar en `main` (o en la rama que se quiera revisar).
 2. Copiar los archivos de la fuente Futura BT (Light, Book y Bold, `.TTF`) en la carpeta `fonts/`. Tienen licencia: no están en el repo. Sin ellos se ve una barra roja de aviso y una fuente de respaldo.
 
 Cada vez:
@@ -30,9 +30,9 @@ Cada vez:
 
 ## Cómo leerlo
 
-- **Menú de la izquierda:** sigue las secciones del inventario de componentes (Acciones, Controles, Contenido…).
+- **Menú de la izquierda:** Fundamentos (tokens) y después las secciones de componentes (Navegación, Acciones, Controles y formularios, Contenido y datos…). Cada componente tiene **Docs** (README, propiedades y todas sus vistas juntas) y sus stories: **Playground** (todos los controles), **Variants** (todas las opciones de diseño), **States**, **Content**, **Constraints** e **Interaction**, según lo que tenga.
 - **Canvas:** el componente. Arriba hay una barra con el tamaño de pantalla (390, 768, 1440, 1920, igual que Figma) y el zoom.
-- **Controls:** panel inferior para cambiar propiedades. Los nombres son los mismos que en Figma (`type`, `size`, `show-icon`…).
+- **Controls:** panel inferior para cambiar propiedades y ver cómo se comporta (`type`, `size`, `show-icon`…). Solo cambia lo que ves en el navegador: si Storybook pregunta «You modified this story», **no guardar** (Reset controls), porque guardar escribe en el archivo de la story.
 - **Docs:** descripción del componente y todas sus variantes juntas.
 - **Accessibility:** avisos de contraste y de etiquetas faltantes.
 - **Hover, Focus y Pressed** no son controles: se ven pasando el mouse o con el teclado (Tab).
@@ -51,6 +51,6 @@ Por ahora Storybook solo corre en cada computadora (`npm run storybook`); no est
 
 **¿Tengo que saber programar para usarlo?** No, para mirar y probar propiedades. Solo hace falta correrlo en tu computadora.
 
-**¿Qué hago si algo se ve distinto que en Figma?** Avisar con una captura y el nombre del componente y de la variante.
+**¿Qué hago si algo se ve distinto que en Figma?** Manda el código y Storybook, no Figma (Figma solo manda sobre los tokens). Si algo no te cierra, avisar con una captura y el nombre del componente y de la variante.
 
-**¿Por qué no está X?** Si es un componente, todavía no se migró. Si es una exploración de diseño, no se publica hasta que esté decidida.
+**¿Por qué no está X?** Si es un componente, todavía no tiene story (pedir «pasá `<nombre>` a Storybook»). Si es una exploración de diseño, no se publica hasta que esté decidida.

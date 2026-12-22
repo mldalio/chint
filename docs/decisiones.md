@@ -902,7 +902,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 ## 2026-12-21 · Radios por altura, sin sombra en la barra de búsqueda y en card/download
 
-- **Regla de radio por altura** (DESIGN.md §5), aplicada a la auditoría (`docs/auditoria-radios.md`): filas de lista → `radius/lg` (product/related-row, document/row, product/compatibility-link, search/suggestion); cards y contenedores de ≥ 80 px → `radius/xl` (card/download, cta/contact, product/spec-group, product/related-group, filter/group Box); controles de 40–50 px → `radius/md` (dropdown/option, pagination/item, badge/certification). Todo sigue saliendo de tokens `radius/*`.
+- **Regla de radio por altura** (DESIGN.md §5), aplicada en la auditoría de radios del 2026-12-21 (el archivo se borró el 2026-12-22: la regla vive en DESIGN.md §5): filas de lista → `radius/lg` (product/related-row, document/row, product/compatibility-link, search/suggestion); cards y contenedores de ≥ 80 px → `radius/xl` (card/download, cta/contact, product/spec-group, product/related-group, filter/group Box); controles de 40–50 px → `radius/md` (dropdown/option, pagination/item, badge/certification). Todo sigue saliendo de tokens `radius/*`.
 - **Sin sombra:** search/bar pasa a blanca con borde interior `border/default` (antes `border/subtle` con `elevation/card`); card/download pierde `elevation/card`. El resto de componentes con `elevation/card` queda igual hasta decidir (document/row, download/row, product/related-row, card/category, field/dropdown, navbar, tab/choice, variant/option).
 - Pendiente (diseño): sin medir callout/info, stat/item, tab/choice, product/mini-card y button lg.
 

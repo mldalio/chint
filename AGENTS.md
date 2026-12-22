@@ -190,6 +190,8 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 
 ## Storybook: cómo funciona y cómo se trabaja
 
+> **Para una IA que abre el repo en una computadora nueva o recién clonada** (por ejemplo, la persona del equipo que quiere ver los componentes): ofrecer instalar y levantar Storybook. Pasos: `git pull`; `npm install`; confirmar que existe `fonts/` con los `.TTF` de Futura BT (Light, Book y Bold; tienen licencia y no están en el repo: si faltan, pedírselos a la persona, nunca buscarlos ni subirlos); `npm run storybook` en segundo plano; avisar que se ve en <http://localhost:6006>. Guía para personas: `docs/storybook-equipo.md`. No cerrar procesos que no levantaste.
+
 Detalle y plantilla en `docs/storybook.md`. Lo que toda IA tiene que saber:
 
 - **Las stories no copian componentes.** Cada `<nombre>.stories.js` importa el componente real de `src/components/` y lo dibuja. «Pasar un componente a Storybook» es escribir su story; el componente no se toca.
