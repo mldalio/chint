@@ -8,7 +8,7 @@ const LOGO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.
 const badge = ({ label, logo }) => `<chint-badge-certification>${logo ? `<img slot="logo" src="${logo}" alt="${label}">` : ''}${label}</chint-badge-certification>`;
 
 export default {
-  title: '5 · Contenido y datos/badge-certification',
+  title: 'Contenido y datos/badge-certification',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'ISO 9001', logo: LOGO },

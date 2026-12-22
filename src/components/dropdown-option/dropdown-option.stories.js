@@ -9,7 +9,7 @@ const menuOf = (html) => `<div style="inline-size:300px;max-inline-size:100%"><c
 const opt = ({ label, ...props }) => `<chint-dropdown-option slot="options" ${attrs(props)}>${label}</chint-dropdown-option>`;
 
 export default {
-  title: '4 · Controles y formularios/dropdown-option',
+  title: 'Controles y formularios/dropdown-option',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Fichas técnicas', value: 'fichas', selected: false, disabled: false, unavailable: false },

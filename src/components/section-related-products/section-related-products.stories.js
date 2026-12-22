@@ -23,7 +23,7 @@ const section = ({ title, count, link, controls, bleed, images = true }) => `
   </chint-section-related-products>`;
 
 export default {
-  title: '9 · Ficha de producto/section-related-products',
+  title: 'Ficha de producto/section-related-products',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } }, layout: 'fullscreen' },
   args: { title: 'Productos relacionados', count: 12, link: true, controls: 'bottom', bleed: false },

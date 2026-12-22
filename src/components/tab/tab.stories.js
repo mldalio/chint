@@ -9,7 +9,7 @@ const tab = ({ label, count, ...props }) =>
 const list = (tabs, label = 'Ejemplo') => `<chint-tab-list aria-label="${label}">${tabs}</chint-tab-list>`;
 
 export default {
-  title: '2 · Navegación/tab',
+  title: 'Navegación/tab',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Productos', size: 'md', active: true, 'show-count': true, count: '(128)', disabled: false },

@@ -6,7 +6,7 @@ import readme from './README.md?raw';
 const list = (items) => `<ul role="list" style="list-style:none;margin:0;padding:0;display:grid;gap:var(--chint-space-gap-sm)">${items.map((t) => `<chint-list-check-item>${t}</chint-list-check-item>`).join('')}</ul>`;
 
 export default {
-  title: '5 · Contenido y datos/list-check-item',
+  title: 'Contenido y datos/list-check-item',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { text: 'Encaja en 2 contactores: NXC-25 y NXC-32, del rango 25-38A.' },

@@ -11,7 +11,7 @@ const media = ({ src, alt = 'Contactor NXC-25', shareTitle }) => `
   <chint-product-media ${shareTitle ? `share-title="${shareTitle}"` : ''}>${src ? `<img src="${src}" alt="${alt}">` : ''}</chint-product-media>`;
 
 export default {
-  title: '9 · Ficha de producto/product-media',
+  title: 'Ficha de producto/product-media',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { src: IMG, alt: 'Contactor NXC-25', shareTitle: 'NXC-25' },

@@ -12,7 +12,7 @@ const menu = (options, label = 'Tipo de contenido') =>
 const base = () => OPTIONS.map((o, i) => opt(o, i === 0 ? 'selected' : '')).join('');
 
 export default {
-  title: '4 · Controles y formularios/dropdown-menu',
+  title: 'Controles y formularios/dropdown-menu',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { 'aria-label': 'Tipo de contenido', count: 4 },

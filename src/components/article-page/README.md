@@ -9,6 +9,7 @@ Figma: [Blog - Viewports · 1234:32179](https://www.figma.com/design/nXF3np2alZS
   <span slot="category">Comando de motor</span> <span slot="type">Guía</span> <span slot="meta">12 min · 3 dic 2026</span>
   <img slot="author-image" alt=""> <span slot="author-name">…</span> <span slot="author-meta">…</span>
   <img slot="media" alt="…"> <span slot="duration">12:45</span> <span slot="caption">…</span>
+  <span slot="summary-title">En resumen</span> <ul slot="summary" role="list"><chint-list-check-item>…</chint-list-check-item></ul>
   <div slot="body"><p>…</p><h2>Materiales necesarios</h2><ul role="list"><chint-list-check-item>…</chint-list-check-item></ul>…</div>
   <h2 slot="products-label">Productos en este artículo</h2>
   <chint-product-mini-card slot="products" href="…">…</chint-product-mini-card>
@@ -22,12 +23,14 @@ Figma: [Blog - Viewports · 1234:32179](https://www.figma.com/design/nXF3np2alZS
 ## Comportamiento
 
 - Las partes vacías no se muestran (sin texto de respaldo).
-- Compartir: copiar enlace (aviso «Enlace copiado» en una región `aria-live`), correo y WhatsApp con el h1 y la URL.
-- Banda oscura (2026-12-22): encabezado y media principal van sobre `color/bg/inverse` con el brillo de marca de las portadas (`color/bg/brand` y `color/bg/accent` difusos) y una trama de líneas suave; texto en `text/inverse`, categoría en píldora con velo claro (`opacity/overlay-*`). Las migas quedan arriba, sobre fondo claro.
-- Media: la portada va a 1360:640 (`demo/assets/blog/portadas/<id>-wide.png`). Con `video-href` de YouTube (`watch?v=`, `youtu.be/` o `/embed/`), el clic reproduce el video en el lugar (iframe `youtube-nocookie`, autoplay, `title` «Reproductor de video»). Con otra URL, el link abre el video aparte.
+- Layout (2026-12-22): encabezado claro (migas, h1, categoría, tipo, meta, autor y Compartir) y debajo dos columnas: contenido (media, «En resumen», cuerpo) y sidebar. Se quitó la banda oscura y el hero alto: la media va en la columna del contenido.
+- Video y artículo son la misma página: lo que cambia es `video-href` (la media pasa a ser el video con play y duración). Para quien no quiere ver o leer todo, el slot `summary` («En resumen») lista lo esencial; se puede extraer del propio video (capítulos o transcripción) y es opcional.
+- Sidebar fija: desde 1024 queda pegada debajo del navbar (`position: sticky`) mientras corre el contenido. Siempre arriba y hasta el borde de abajo de la pantalla: lo último (la asesoría) puede quedar cortado. Scrollea por dentro, sin barra visible, acompañando al scroll de la página: al terminar el contenido del documento ya se recorrió entera. Con el mouse encima también se puede scrollear a mano. Los ítems del índice son links con hover.
+- Compartir: un solo botón de ícono (`share-2`) que abre un menú de 3 opciones (copiar enlace, correo, WhatsApp), igual que product/media.
+- Media: 16:9 (`demo/assets/blog/portadas/<id>-wide.png`, 1280 × 720). Con `video-href` de YouTube (`watch?v=`, `youtu.be/` o `/embed/`), el clic reproduce el video en el lugar (iframe `youtube-nocookie`, autoplay, `title` «Reproductor de video»). Con otra URL, el link abre el video aparte.
 - Índice «En este artículo»: «Introducción» + un article/toc-item por cada h2 del cuerpo (ids `chint-<slug>` si faltan); scroll spy marca la sección visible. Con menos de 2 ítems no se muestra.
 - Por debajo de 1024 la sidebar va debajo del contenido; relacionados 3 · 2 · 1.
 
 ## Pendientes (TODO)
 
-- Fuente de datos. Frames en hex sin variables; título de 1000, contenido de 880, play de 90 y categoría/tipo de 11 px sin token ni rol. Sidebar fija al desplazar sin definir. Banda oscura del detalle sin diseño en Figma. «Ver todo el blog» dibujado a mano (en código button Secondary).
+- Fuente de datos. Frames en hex sin variables; título de 1000, contenido de 880, play de 90 y categoría/tipo de 11 px sin token ni rol. Layout nuevo del detalle (encabezado claro, media en columna, sidebar fija y «En resumen») sin diseño en Figma. Sin story en Storybook. «Ver todo el blog» dibujado a mano (en código button Secondary).

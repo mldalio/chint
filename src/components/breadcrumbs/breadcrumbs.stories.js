@@ -8,7 +8,7 @@ const crumbs = (n, navLabel) => `<chint-breadcrumbs${navLabel ? ` nav-label="${n
   i === a.length - 1 ? `<span>${t}</span>` : `<a href="${h}">${t}</a>`).join('')}</chint-breadcrumbs>`;
 
 export default {
-  title: '2 · Navegación/breadcrumbs',
+  title: 'Navegación/breadcrumbs',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { levels: 3, 'nav-label': 'Migas de pan' },

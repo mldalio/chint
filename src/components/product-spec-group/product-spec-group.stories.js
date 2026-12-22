@@ -21,7 +21,7 @@ const group = ({ title, open, rows = DEFAULT_ROWS }) =>
   `<chint-product-spec-group ${open ? 'open' : ''}><h3 slot="title">${title}</h3>${rows.map((r) => row(...r)).join('')}</chint-product-spec-group>`;
 
 export default {
-  title: '5 · Contenido y datos/product-spec-group',
+  title: 'Contenido y datos/product-spec-group',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Generales', open: true },

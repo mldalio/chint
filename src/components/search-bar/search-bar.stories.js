@@ -7,7 +7,7 @@ import readme from './README.md?raw';
 const bar = (props) => `<chint-search-bar ${attrs(props)}></chint-search-bar>`;
 
 export default {
-  title: '3 · Acciones/search-bar',
+  title: 'Acciones/search-bar',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { layout: 'horizontal', size: 'md', placeholder: '', value: '', name: 'q', 'aria-label': '', 'clear-label': '' },

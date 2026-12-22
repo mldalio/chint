@@ -2,7 +2,7 @@
    Fila con padding vertical space/padding/xs y gap space/gap/sm-md: indicador de 2 × 24 y etiqueta role/body-sm.
    Default: indicador color/border/strong, etiqueta color/text/secondary. Active: indicador gradient/brand-vertical
    (la barra de ítem activo del sistema) y etiqueta role/body-sm-strong en color/text/primary.
-   Variables y gradiente enlazados en Figma desde 2026-12-04. Sin Hover. */
+   Variables y gradiente enlazados en Figma desde 2026-12-04. Hover (2026-12-22, solo en código): etiqueta color/text/primary e indicador color/border/brand. */
 :host { display: block; min-inline-size: 0; }
 
 .item {
@@ -29,3 +29,7 @@
 
 :host([active]) .item { color: var(--chint-color-text-primary); }
 :host([active]) .indicator { background: var(--chint-gradient-brand-vertical); }
+@media (hover: hover) and (pointer: fine) {
+  .item:hover { color: var(--chint-color-text-primary); }
+  :host(:not([active])) .item:hover .indicator { background: var(--chint-color-border-brand); }
+}

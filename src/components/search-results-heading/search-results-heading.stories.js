@@ -7,7 +7,7 @@ const heading = ({ title, description, ...props }) =>
   `<chint-search-results-heading ${attrs(props)}><h1 slot="title">${title}</h1><span slot="description">${description}</span></chint-search-results-heading>`;
 
 export default {
-  title: '3 · Acciones/search-results-heading',
+  title: 'Acciones/search-results-heading',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Resultados para “Contactor”', description: '87 resultados en total', 'show-description': true },

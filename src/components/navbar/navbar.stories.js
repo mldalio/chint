@@ -21,7 +21,7 @@ const frame = (html, height = 720) => `<div style="position:relative;transform:t
 </div>`;
 
 export default {
-  title: '2 · Navegación/navbar',
+  title: 'Navegación/navbar',
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen', docs: { description: { component: readme } } },
   args: { current: 'productos', 'home-href': '/', cta: true, legal: true },

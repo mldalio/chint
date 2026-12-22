@@ -11,7 +11,7 @@ const tabs = ({ size = 'md', active = 0, disabled = -1 } = {}) => PANELS.map((l,
   `<chint-tab slot="tabs" size="${size}"${i === active ? ' active' : ''}${i === disabled ? ' disabled' : ''}>${l}</chint-tab>`).join('');
 
 export default {
-  title: '2 · Navegación/tab-list',
+  title: 'Navegación/tab-list',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { size: 'md', 'aria-label': 'Ficha' },

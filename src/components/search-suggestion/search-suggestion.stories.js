@@ -8,7 +8,7 @@ const item = ({ name, meta, ...props }) =>
 const list = (html) => `<div role="list" style="inline-size:420px;max-inline-size:100%">${html}</div>`;
 
 export default {
-  title: '3 · Acciones/search-suggestion',
+  title: 'Acciones/search-suggestion',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { name: 'NXC-25 220V 50/60Hz', meta: 'Comando motor · Contactores · 25 A', size: 'md', 'show-thumbnail': true, loading: false, href: '#' },

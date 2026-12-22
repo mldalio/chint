@@ -18,7 +18,7 @@ const card = ({ name, description, pills, image, ...props }) => `
   </chint-card-product>`;
 
 export default {
-  title: '6 · Cards y bloques/card-product',
+  title: 'Cards y bloques/card-product',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { layout: 'desktop', name: 'NXC-25 220V 50/60Hz', description: DESC, pills: ['3P', '25 A', '220 VCA'], image: IMG,
@@ -40,7 +40,7 @@ export default {
 export const Playground = {};
 
 /** Layout (Desktop · Mobile 1 column · Mobile 2 columns), como en el set de Figma. */
-export const Layouts = {
+export const Variants = {
   render: (args) => grid([
     ['desktop (280)', box(280, card({ ...args, layout: 'desktop' }))],
     ['mobile-1-column (390)', box(390, card({ ...args, layout: 'mobile-1-column' }))],

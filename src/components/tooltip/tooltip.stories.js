@@ -10,7 +10,7 @@ const tip = ({ title, text, ...props }) => `
 const stage = (html) => `<div style="padding:120px 160px;min-height:120px">${html}</div>`;
 
 export default {
-  title: '8 · Overlays/tooltip',
+  title: 'Overlays/tooltip',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { position: 'auto', title: 'Poder de corte (Icn)', text: TEXT },
@@ -27,7 +27,7 @@ export default {
 export const Playground = {};
 
 /** Position: top · bottom. Pasá el mouse o enfocá cada ícono para abrirlos (la burbuja flota en el top layer). */
-export const Positions = {
+export const Variants = {
   render: () => stage(grid([
     ['top', tip({ position: 'top', title: 'Poder de corte (Icn)', text: TEXT })],
     ['bottom', tip({ position: 'bottom', title: 'Poder de corte (Icn)', text: TEXT })],

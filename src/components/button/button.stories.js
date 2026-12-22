@@ -8,7 +8,7 @@ const button = ({ label, counter, ...props }) =>
   `<chint-button ${attrs(props)}>${label}${props['show-counter'] ? `<span slot="counter">${counter}</span>` : ''}</chint-button>`;
 
 export default {
-  title: '3 · Acciones/button',
+  title: 'Acciones/button',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Ver productos', type: 'primary', tone: 'default', size: 'md', 'show-left-icon': false, 'left-icon': 'funnel',

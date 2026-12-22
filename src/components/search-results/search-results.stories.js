@@ -17,7 +17,7 @@ const panel = ({ items = ITEMS.map((i) => suggestion(i)).join(''), ...props } = 
   `<div style="inline-size:440px;max-inline-size:100%"><chint-search-results ${attrs(props)}>${items}${props['show-footer'] ? footer : ''}</chint-search-results></div>`;
 
 export default {
-  title: '3 · Acciones/search-results',
+  title: 'Acciones/search-results',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { 'show-footer': true },

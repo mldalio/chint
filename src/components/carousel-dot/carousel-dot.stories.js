@@ -4,7 +4,7 @@ import './carousel-dot.js';
 import readme from './README.md?raw';
 
 export default {
-  title: '7 · Media/carousel-dot',
+  title: 'Media/carousel-dot',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { active: false, 'aria-label': 'Página 1' },

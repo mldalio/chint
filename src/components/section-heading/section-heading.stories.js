@@ -10,7 +10,7 @@ const heading = ({ title, link, ...props }) => `
   </chint-section-heading>`;
 
 export default {
-  title: '5 · Contenido y datos/section-heading',
+  title: 'Contenido y datos/section-heading',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Productos destacados', link: '', 'show-link': true, href: '/productos', target: '', size: '' },

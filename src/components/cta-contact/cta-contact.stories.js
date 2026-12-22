@@ -11,7 +11,7 @@ const cta = ({ title, text, action = 'Contactar a un asesor', ...props }) => `<c
 </chint-cta-contact>`;
 
 export default {
-  title: '3 · Acciones/cta-contact',
+  title: 'Acciones/cta-contact',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: '¿No encontraste lo que buscabas?', text: 'Probá con el código del producto o consultá con un asesor técnico.', layout: 'horizontal' },

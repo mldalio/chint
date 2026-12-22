@@ -12,7 +12,7 @@ const row = ({ label, value, info }) => `
   </chint-product-spec-row>`;
 
 export default {
-  title: '5 · Contenido y datos/product-spec-row',
+  title: 'Contenido y datos/product-spec-row',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Tensión de bobina', value: '220 VCA', info: 'Tensión de alimentación de la bobina.' },

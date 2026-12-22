@@ -31,4 +31,4 @@ Figma: [product/mini-card · 1246:3645](https://www.figma.com/design/nXF3np2alZS
 ## Pendientes (TODO)
 
 - El set está en hex sin variables. Foto de 72 sin token: se usa `size/thumbnail-lg` (80).
-- Sin Hover en Figma.
+- Sin Hover en Figma. En código (2026-12-22): el nombre pasa a `text/brand` y «Ver producto» a `text/link` subrayado, sin relleno (igual que card/family y card/product).

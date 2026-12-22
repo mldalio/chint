@@ -16,7 +16,7 @@ const group = ({ title = 'Cantidad de polos', options = opts(), ...props } = {})
 const wrap = (html, w = 300) => `<div style="width:${w}px">${html}</div>`;
 
 export default {
-  title: '4 · Controles y formularios/filter-group',
+  title: 'Controles y formularios/filter-group',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Cantidad de polos', type: 'divider', open: true, 'show-divider': false, 'max-options': '' },

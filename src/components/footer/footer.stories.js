@@ -20,7 +20,7 @@ const footer = ({ homeHref = '/', navLabel = '', inner }) =>
   `<chint-footer home-href="${homeHref}"${navLabel ? ` nav-label="${navLabel}"` : ''}>${inner}</chint-footer>`;
 
 export default {
-  title: '2 · Navegación/footer',
+  title: 'Navegación/footer',
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen', docs: { description: { component: readme } } },
   args: { 'home-href': '/', 'nav-label': 'Pie de página', description: true, phone: true, columns: true, bottom: true },

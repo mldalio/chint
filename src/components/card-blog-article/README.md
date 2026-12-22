@@ -32,7 +32,7 @@ Figma: [card/blog-article · 1246:3622](https://www.figma.com/design/nXF3np2alZS
 
 - Título: máximo 3 líneas (ideal 2), con «…» si se pasa (`line-clamp`). La fecha va pegada al pie de la card, así que en una fila de cards queda alineada aunque los títulos tengan 2 o 3 líneas.
 - Video: el play va directo sobre la portada, sin velo ni halo.
-- Portadas (provisorias, `demo/assets/blog/portadas/`, generadas con `scripts/portadas-blog.mjs`): fondo de marca (`bg/inverse`, `gradient/indigo` o `bg/brand`), producto sobre un disco claro, categoría y título grande con iniciales en rojo (`bg/attention`) y logo CHINT. Las portadas reales las diseña el equipo; la proporción es 323:190.
+- Portadas (provisorias, `demo/assets/blog/portadas/`, generadas con `scripts/portadas-blog.mjs`): todas con fondo `bg/brand` y un linear de la escala de marca (`brand/900` → `brand/600` → `brand/500`) que lo aclara de izquierda a derecha; título en `text/on-brand` con opacidad, siempre a la izquierda; producto siempre a la derecha, recortado del fondo blanco y con sombra suave; trama de circuito en blanco con tres transparencias (como las cards bento de la Home, sin hover ni movimiento) detrás de la placa. Las portadas reales las diseña el equipo; la proporción es 323:190.
 - Toda la card es clickeable: el link del título se estira sobre la card (`::after`). Los productos relacionados no van en la card: se muestran dentro del artículo (2026-12-22).
 - Foco: el anillo estándar rodea toda la card cuando el foco está en el título.
 

@@ -28,8 +28,8 @@ export default {
     controls: { expanded: true },
     options: {
       storySort: {
-        order: ['Bienvenida', 'Fundamentos', '1 · Fundamentos', '2 · Navegación', '3 · Acciones', '4 · Controles y formularios',
-          '5 · Contenido y datos', '6 · Cards y bloques', '7 · Media', '8 · Overlays', '9 · Ficha de producto', 'Componentes — Blog', 'Exploraciones'],
+        order: ['Bienvenida', 'Fundamentos', 'Navegación', 'Acciones', 'Controles y formularios',
+          'Contenido y datos', 'Cards y bloques', 'Media', 'Overlays', 'Ficha de producto', 'Componentes — Blog', 'Exploraciones'],
       },
     },
   },

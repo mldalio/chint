@@ -2,7 +2,7 @@
    Fila con gap space/gap/md: foto de 72 sobre color/bg/subtle y textos (nombre role/body-sm-strong, «Ver producto»
    role/label-lg) en color/text/primary con gap space/gap/xs.
    Foto con radius/md (variables enlazadas en Figma desde 2026-12-04). TODO (token): la foto mide 72 sin token (se usa
-   size/thumbnail-lg, 80, el más cercano). Sin Hover en Figma. */
+   size/thumbnail-lg, 80, el más cercano). Sin Hover en Figma: en código (2026-12-22), como card/family y card/product, el nombre pasa a color/text/brand y «Ver producto» a color/text/link subrayado; sin relleno. */
 :host { display: block; min-inline-size: 0; }
 
 .card {
@@ -33,6 +33,12 @@
   block-size: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
+}
+
+.name, .link { transition: color .15s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .name { color: var(--chint-color-text-brand); }
+  .card:hover .link { color: var(--chint-color-text-link); text-decoration: underline; }
 }
 
 .texts { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--chint-space-gap-xs); min-inline-size: 0; overflow-wrap: anywhere; }

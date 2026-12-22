@@ -7,7 +7,7 @@ import '../chip-filter/chip-filter.js';
 import readme from './README.md?raw';
 
 export default {
-  title: '4 · Controles y formularios/results-toolbar',
+  title: 'Controles y formularios/results-toolbar',
   tags: ['autodocs'],
   parameters: { layout: 'padded', docs: { description: { component: readme } } },
   args: { 'show-search': true, 'show-count': true, 'show-sort': true, 'show-view': true, 'show-filters': true, 'show-applied': false },
@@ -32,7 +32,7 @@ export default {
 /** Con todos los controles: cantidad y orden arriba; buscador y vista debajo; chips. */
 export const Playground = { args: { 'show-applied': true } };
 
-/** Sin buscador (05 Descargas): solo la fila de la cantidad y el orden. */
+/** Como 05 Descargas (el buscador está en el encabezado de la página): la cantidad y el orden comparten una sola fila. Con `show-view` la vista queda a la derecha del orden. */
 export const WithoutSearch = { args: { 'show-search': false, 'show-view': false, 'show-filters': false } };
 
 /** Ancho de Mobile: el buscador a todo el ancho y Filtros debajo (la vista solo en Tablet). */

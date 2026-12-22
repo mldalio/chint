@@ -8,7 +8,7 @@ const opt = ({ label = '220 VCA', ...props } = {}) => `<chint-variant-option ${a
 const row = (html) => `<div role="radiogroup" aria-label="Tensión de bobina" style="display:flex;gap:var(--chint-space-gap-sm);flex-wrap:wrap">${html}</div>`;
 
 export default {
-  title: '4 · Controles y formularios/variant-option',
+  title: 'Controles y formularios/variant-option',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: '220 VCA', selected: false, unavailable: false, name: 'tension', value: '220' },

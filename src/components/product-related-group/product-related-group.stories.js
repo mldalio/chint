@@ -23,7 +23,7 @@ const group = ({ title, seeMore, count, open, expanded, image = true, pills = tr
   </chint-product-related-group>`;
 
 export default {
-  title: '9 · Ficha de producto/product-related-group',
+  title: 'Ficha de producto/product-related-group',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Contactos auxiliares', seeMore: 'Ver los 9 contactos auxiliares ↓', count: 9, open: true, expanded: false },

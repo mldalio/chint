@@ -30,7 +30,7 @@ const summary = ({ media, image, category, title, text, variants, actions, ...pr
   </chint-product-summary>`;
 
 export default {
-  title: '9 · Ficha de producto/product-summary',
+  title: 'Ficha de producto/product-summary',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } }, layout: 'fullscreen' },
   args: { 'show-copy-code': true, media: 'product-media', image: IMG, category: 'Contactores', title: 'NXC-25 220V 50/60Hz',

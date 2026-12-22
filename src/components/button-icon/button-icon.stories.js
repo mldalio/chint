@@ -8,7 +8,7 @@ const btn = (props) => `<chint-button-icon ${attrs(props)}></chint-button-icon>`
 const ICONS = ['search', 'menu', 'x', 'arrow-up-right', 'download'];
 
 export default {
-  title: '3 · Acciones/button-icon',
+  title: 'Acciones/button-icon',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { type: 'primary', size: 'md', icon: 'search', 'aria-label': 'Buscar', open: false, disabled: false, href: '' },

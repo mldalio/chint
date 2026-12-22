@@ -8,7 +8,7 @@ const chip = ({ label, count, ...props }) =>
   `<chint-chip-filter ${attrs(props)}>${label}${props['show-count'] ? `<span slot="count">${count}</span>` : ''}</chint-chip-filter>`;
 
 export default {
-  title: '4 · Controles y formularios/chip-filter',
+  title: 'Controles y formularios/chip-filter',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Termomagnéticas', count: '(12)', 'show-count': true, 'show-close': true, selected: false, disabled: false, size: 'md' },

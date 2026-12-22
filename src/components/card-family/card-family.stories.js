@@ -12,7 +12,7 @@ const card = ({ title, detail, image, ...props }) => `
   </chint-card-family>`;
 
 export default {
-  title: '6 · Cards y bloques/card-family',
+  title: 'Cards y bloques/card-family',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Termomagnéticas', detail: '48 productos', size: 'sm', layout: 'trailing', 'show-image': true, placeholder: false, 'show-arrow': true, href: '#', image: img },

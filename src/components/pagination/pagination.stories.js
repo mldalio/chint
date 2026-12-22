@@ -8,7 +8,7 @@ import readme from './README.md?raw';
 const pag = (props) => `<chint-pagination ${attrs(props)}></chint-pagination>`;
 
 export default {
-  title: '2 · Navegación/pagination',
+  title: 'Navegación/pagination',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { current: 1, total: 25, 'href-template': '?pagina={page}', 'nav-label': 'Paginación' },

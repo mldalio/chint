@@ -14,7 +14,7 @@ const card = ({ image, category, typeLabel, title, meta, ...props }) => `
   </chint-card-blog-article>`;
 
 export default {
-  title: '6 · Cards y bloques/card-blog-article',
+  title: 'Cards y bloques/card-blog-article',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { type: 'video', size: 'default', href: '#', image: img, category: 'Comando motor', typeLabel: 'Video',

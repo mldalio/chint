@@ -26,7 +26,7 @@ const build = (sku) => {
 };
 
 export default {
-  title: '8 · Overlays/code-guide',
+  title: 'Overlays/code-guide',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } }, layout: 'padded' },
   args: { sku: SKU },

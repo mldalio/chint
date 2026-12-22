@@ -6,7 +6,7 @@ import readme from './README.md?raw';
 const logo = (props) => `<chint-logo ${attrs(props)}></chint-logo>`;
 
 export default {
-  title: '2 · Navegación/logo',
+  title: 'Navegación/logo',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { size: 'lg', tone: 'default' },

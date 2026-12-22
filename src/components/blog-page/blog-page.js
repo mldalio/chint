@@ -21,6 +21,10 @@ import '../card-family/card-family.js';
 import css from './blog-page.css?inline';
 import '../accent/accent.js';
 
+// Destacados (2 cards Featured arriba, sin filtros): apagados por ahora, el blog muestra siempre la grilla de 3. Se prenden con true;
+// las cards que llevan data-chint-featured ya están marcadas. TODO (equipo): decidir si se destacan las publicaciones nuevas.
+const DESTACAR = false;
+
 // Textos de interfaz (Figma) y de los estados de datos de la demo.
 const T = {
   search: 'Buscar por producto',
@@ -132,7 +136,7 @@ export class ChintBlogPage extends ChintElement {
       card,
       type: card.dataset.chintType ?? '',
       family: card.dataset.chintFamily ?? '',
-      featured: card.hasAttribute('data-chint-featured'),
+      featured: DESTACAR && card.hasAttribute('data-chint-featured'),
       category: card.querySelector('[slot="category"]')?.textContent.trim() ?? '',
       text: fold(card.textContent),
     }));

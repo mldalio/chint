@@ -26,6 +26,13 @@
     <span slot="duration">08:12</span>
     <p slot="caption">Video: armado completo de un arranque estrella-triángulo con contactores NXC, relé térmico NXR-25 y temporizador F5-T2.</p>
 
+    <span slot="summary-title">En resumen</span>
+    <ul slot="summary" role="list">
+      <chint-list-check-item>El arranque estrella-triángulo reduce la corriente de arranque a un tercio.</chint-list-check-item>
+      <chint-list-check-item>Se arma con tres contactores NXC, un relé térmico NXR-25 y un temporizador F5-T2.</chint-list-check-item>
+      <chint-list-check-item>El enclavamiento entre estrella y triángulo es obligatorio: evita el cortocircuito entre fases.</chint-list-check-item>
+    </ul>
+
     <p slot="body">El arranque estrella-triángulo es uno de los métodos más usados para poner en marcha motores trifásicos de mediana potencia. Al conectar primero el bobinado en estrella y luego en triángulo, la corriente de arranque se reduce a aproximadamente un tercio, protegiendo la red y el propio motor.</p>
     <h2 slot="body">¿Por qué usar un arranque estrella-triángulo?</h2>
     <p slot="body">Un arranque directo puede demandar entre 6 y 8 veces la corriente nominal del motor. Esto genera caídas de tensión, disparos de protecciones y esfuerzos mecánicos innecesarios en bombas, ventiladores y compresores.</p>
@@ -54,16 +61,17 @@
     <p slot="body">Los fallos más frecuentes son ajustar el relé térmico a la corriente de línea en lugar de la de fase, invertir el orden de las salidas U2-V2-W2 y configurar tiempos de conmutación demasiado cortos, lo que genera picos de corriente al pasar a triángulo.</p>
 
     <h2 slot="products-label">Productos relacionados</h2>
-    <chint-product-mini-card slot="products" href="/productos/nxc-25-220v-50-60hz">
-      <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="">
+    <chint-product-mini-card slot="products" href="/productos/nxc-25-380v-50-60hz">
+      <img slot="image" src="https://imagescoresabucket.s3.amazonaws.com/CHINT/NXC-25%20380V%2050_60Hz.png" alt="">
       Contactor CHINT NXC-25<span slot="link">Ver producto</span>
     </chint-product-mini-card>
-    <chint-product-mini-card slot="products" href="/productos/nxr-25-1-1-6a">
-      <img slot="image" src="https://imagescoresabucket.s3.amazonaws.com/CHINT/NXR-25%201-1.6A.png" alt="">
+    <chint-product-mini-card slot="products" href="/productos/nxr-25-9-13a">
+      <img slot="image" src="https://imagescoresabucket.s3.amazonaws.com/CHINT/NXR-25%209-13A.png" alt="">
       Relé térmico NXR-25<span slot="link">Ver producto</span>
     </chint-product-mini-card>
     <chint-product-mini-card slot="products" href="/productos/f5-t2">
-      Temporizador F5-T2 (sin imagen)<span slot="link">Ver producto</span>
+      <img slot="image" src="https://imagescoresabucket.s3.amazonaws.com/CHINT/F5-T2.png" alt="">
+      Temporizador neumático F5-T2<span slot="link">Ver producto</span>
     </chint-product-mini-card>
 
     <chint-cta-advisor slot="cta">

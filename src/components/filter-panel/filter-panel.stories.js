@@ -22,7 +22,7 @@ const panel = ({ title = 'Filtrar', clear = 'Limpiar filtros', body = groups(), 
 const col = (html, w = 280) => `<div style="width:${w}px">${html}</div>`;
 
 export default {
-  title: '4 · Controles y formularios/filter-panel',
+  title: 'Controles y formularios/filter-panel',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Filtrar', 'clear-label': 'Limpiar filtros', 'show-header': true, 'show-clear': true },

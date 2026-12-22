@@ -16,7 +16,7 @@ const row = ({ title, detail, image, pills = [], action, ...props }) => `
   </chint-product-related-row>`;
 
 export default {
-  title: '5 · Contenido y datos/product-related-row',
+  title: 'Contenido y datos/product-related-row',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Telerruptor DIN 16 A 1P', detail: 'Bobina 230 VCA · NJMC1-16/1P AC230V', image: IMG, pills: ['Lateral', 'Frontal'],

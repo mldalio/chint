@@ -8,7 +8,7 @@ const item = ({ question, answer, open }) =>
   `<chint-faq-item ${open ? 'open' : ''}>${question}${answer ? `<p slot="answer" style="margin:0">${answer}</p>` : ''}</chint-faq-item>`;
 
 export default {
-  title: '5 · Contenido y datos/faq-item',
+  title: 'Contenido y datos/faq-item',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { question: '¿Hacen envíos a todo el país?', answer: 'Sí, a través de nuestra red de distribuidores oficiales.', open: false },

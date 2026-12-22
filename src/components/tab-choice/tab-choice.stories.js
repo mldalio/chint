@@ -9,7 +9,7 @@ const choice = ({ label, ...props }) => `<chint-tab-choice slot="tabs" ${attrs(p
 const list = (items) => `<chint-tab-list aria-label="Tipo de consulta">${items}</chint-tab-list>`;
 
 export default {
-  title: '2 · Navegación/tab-choice',
+  title: 'Navegación/tab-choice',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Consultas Técnicas', icon: 'wrench', layout: 'horizontal', active: true, disabled: false },
