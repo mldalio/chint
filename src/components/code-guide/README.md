@@ -2,6 +2,8 @@
 
 **Sin nodo en Figma** (TODO diseño: dibujarlo en 00 Componentes). Prototipo aprobado en la exploración del 2026-12-15.
 
+Panel «Cómo leer este SKU» (desde 2026-12-22 solo en la ficha: lo abre `<chint-product-page>` con el botón de información de `<chint-product-summary show-code-info>`, al lado de Copiar, como modal centrado con velo completo; `show(sku, boton, null)`. Con una card como tercer argumento sigue funcionando como popover)
+
 Panel «Cómo leer este código»: muestra el código (SKU) de un producto partido en segmentos y el significado de cada uno. Desktop: popover a un costado de la card (a la derecha si entra, si no a la izquierda, debajo o arriba). Mobile (≤ 767 px): hoja inferior con handle. Lo abre `<chint-products-page>` al tocar el código subrayado de una `<chint-card-product show-code-info>`. El velo (`bg/inverse` a `opacity/scrim`) rodea la card: queda a la vista solo la card, con su forma, y el panel.
 
 ```js

@@ -1,6 +1,7 @@
 // <chint-code-guide> · «Cómo leer el código». Sin nodo en Figma (prototipo del 2026-12-15). Ver README.md.
 // Panel con el código de un producto partido en segmentos y el significado de cada uno (src/data/nomenclatura.js).
-// Desktop: popover a un costado de la card. Mobile: hoja inferior. API: show(sku, anchor, card) y close().
+// Con card: popover a un costado de la card (Desktop) u hoja inferior (Mobile). Sin card (card = null, la ficha): modal
+// centrado con velo completo. API: show(sku, anchor, card) y close().
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import { explainCode } from '../../data/nomenclatura.js';
@@ -36,7 +37,7 @@ export class ChintCodeGuide extends ChintElement {
       }
     };
     // Desktop: el panel va pegado a la card, al desplazar se cierra. Mobile: la hoja queda y el hueco sigue a la card.
-    this._onScroll = () => { if (!this.isOpen) return; if (this._mobile.matches) this._hole(); else this.close(); };
+    this._onScroll = () => { if (!this.isOpen) return; if (!this._card) return; if (this._mobile.matches) this._hole(); else this.close(); };
     this._onResize = () => this.close();
   }
 
@@ -56,20 +57,22 @@ export class ChintCodeGuide extends ChintElement {
       ...info.segs.map((s, i) => el('span', { class: 'part', 'data-i': i }, s[0])));
     const list = el('ul', { class: 'list' },
       ...info.segs.map((s, i) => el('li', { class: 'row', 'data-i': i },
-        // Nombre y explicación a la izquierda; la parte del código sola, a la derecha.
-        el('div', {}, el('b', { class: 'label role-label-strong' }, s[1]), el('span', { class: 'meaning role-body-sm' }, s[2])),
-        el('span', { class: 'seg role-label', 'data-i': i }, s[0]))));
+        // La parte del código a la izquierda, en pastilla (como tag/feature); nombre y explicación a la derecha.
+        el('span', { class: 'seg role-label', 'data-i': i }, s[0]),
+        el('div', {}, el('b', { class: 'label role-label-strong' }, s[1]), el('span', { class: 'meaning role-body-sm' }, s[2])))));
     const body = el('div', {}, code, list);
-    const mark = (i, on) => body.querySelectorAll(`[data-i="${i}"]`).forEach((n) => n.toggleAttribute('data-on', on));
-    body.addEventListener('pointerover', (e) => { const n = e.target.closest('[data-i]'); if (n) mark(n.dataset.i, true); });
-    body.addEventListener('pointerout', (e) => { const n = e.target.closest('[data-i]'); if (n) mark(n.dataset.i, false); });
+    // Siempre hay un segmento elegido: el primero al abrir; después, el último que se tocó o sobre el que se pasó el mouse.
+    const mark = (i) => body.querySelectorAll('[data-i]').forEach((n) => n.toggleAttribute('data-on', n.dataset.i === String(i)));
+    mark(0);
+    body.addEventListener('pointerover', (e) => { const n = e.target.closest('[data-i]'); if (n) mark(n.dataset.i); });
+    body.addEventListener('click', (e) => { const n = e.target.closest('[data-i]'); if (n) mark(n.dataset.i); });
     this._panel.replaceChildren(
-      el('div', { class: 'head' }, el('h3', { class: 'title role-body-sm-strong', id: 'title' }, 'Cómo leer este código'), close),
+      el('div', { class: 'head' }, el('h3', { class: 'title role-body-sm-strong', id: 'title' }, 'Cómo leer este SKU'), close),
       body,
       el('p', { class: 'note role-label' }, info.sum));
     if (!this.isOpen) this._panel.showPopover();
     this._place();
-    this._hole();
+    if (card) this._hole();
     document.addEventListener('pointerdown', this._onDown, true);
     document.addEventListener('keydown', this._onKey);
     addEventListener('scroll', this._onScroll, { passive: true, capture: true });
@@ -110,8 +113,16 @@ export class ChintCodeGuide extends ChintElement {
 
 
   _place() {
-    const c = this._card.getBoundingClientRect();
     const p = this._panel;
+    if (!this._card) {
+      // Modal de la ficha: centrado en la pantalla (en Mobile, la hoja inferior del CSS).
+      if (!this._mobile.matches) {
+        p.style.left = `${Math.max(0, (innerWidth - p.offsetWidth) / 2)}px`;
+        p.style.top = `${Math.max(0, (innerHeight - p.offsetHeight) / 2)}px`;
+      }
+      return;
+    }
+    const c = this._card.getBoundingClientRect();
     if (this._mobile.matches) {
       // Hoja inferior: se sube la página para que la card quede justo arriba, a la vista.
       const delta = c.bottom - (innerHeight - p.offsetHeight - 12);

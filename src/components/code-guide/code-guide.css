@@ -34,25 +34,39 @@
 .close:focus-visible { outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus); outline-offset: 2px; }
 
 /* El código partido: cada tramo con su separador; el activo se subraya. */
-.code { display: flex; flex-wrap: wrap; align-items: center; margin-block-end: var(--chint-space-gap-lg); color: var(--chint-color-text-brand); }
+.code { display: flex; flex-wrap: wrap; align-items: center; margin-block-end: var(--chint-space-gap-lg); color: var(--chint-color-text-primary); }
 .part { padding-inline: var(--chint-space-padding-sm); cursor: default; }
 .part:first-child { padding-inline-start: var(--chint-space-padding-none); }
 .part + .part { border-inline-start: var(--chint-border-default) solid var(--chint-color-border-default); }
-.part[data-on] { text-decoration: underline; text-decoration-thickness: var(--chint-border-default); text-underline-offset: var(--chint-space-4); }
+.part[data-on] { color: var(--chint-color-text-brand); text-decoration: underline; text-decoration-thickness: var(--chint-border-default); text-underline-offset: var(--chint-space-4); }
 
-.list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--chint-space-gap-none); }
-.row { display: grid; grid-template-columns: 1fr auto; gap: var(--chint-space-gap-sm-md); align-items: start; text-align: start; padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm); border-radius: var(--chint-radius-sm); }
+/* Lista en dos columnas compartidas (pastilla · texto) para que todo el texto quede alineado entre filas. Cada fila mide
+   ~56 (padding sm + label + significado): radius/lg según el alto (DESIGN.md · Radio). */
+.list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--chint-space-gap-none); }
+.row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  gap: var(--chint-space-gap-sm-md);
+  align-items: start;
+  text-align: start;
+  padding: var(--chint-space-padding-sm) var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-lg);
+}
 .row[data-on] { background: var(--chint-color-bg-brand-subtle); }
+/* Pastilla del segmento: la misma de tag/feature (bg/soft, borde interno border/subtle, radius/full); al activarse, marca. */
 .seg {
-  min-inline-size: var(--chint-space-48);
-  padding: var(--chint-space-padding-2xs) var(--chint-space-padding-sm);
-  border: var(--chint-border-default) solid transparent;
-  border-radius: var(--chint-radius-xs);
-  background: var(--chint-color-bg-subtle);
-  color: var(--chint-color-text-secondary);
+  justify-self: start;
+  box-sizing: border-box;
+  padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-bg-soft);
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-subtle);
+  color: var(--chint-color-text-muted);
+  white-space: nowrap;
   text-align: center;
 }
-.seg[data-on] { background: var(--chint-color-bg-brand-subtle); color: var(--chint-color-text-brand); border-color: var(--chint-color-border-brand); }
+.seg[data-on] { background: var(--chint-color-bg-page); color: var(--chint-color-text-brand); box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand); }
 .label { display: block; color: var(--chint-color-text-primary); }
 .meaning { color: var(--chint-color-text-secondary); }
 .note { margin: var(--chint-space-gap-md) 0 0; color: var(--chint-color-text-tertiary); }

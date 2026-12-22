@@ -22,7 +22,7 @@ export default {
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { layout: 'desktop', name: 'NXC-25 220V 50/60Hz', description: DESC, pills: ['3P', '25 A', '220 VCA'], image: IMG,
-    'show-copy-code': true, 'show-code-info': false, 'show-downloads': true, href: '#' },
+    'show-copy-code': true, 'show-downloads': true, href: '#' },
   argTypes: {
     layout: { control: 'inline-radio', options: ['desktop', 'mobile-1-column', 'mobile-2-columns'], description: 'Layout (no es un breakpoint: lo elige el listado)' },
     name: { control: 'text', description: 'Name (contenido, slot por defecto)' },
@@ -30,7 +30,6 @@ export default {
     pills: { control: 'object', description: 'Slot pills: hasta 4 <chint-tag-feature>' },
     image: { control: 'text', description: 'Slot image (URL). Vacío: placeholder/image' },
     'show-copy-code': { control: 'boolean', description: 'En Figma viene activado; en código arranca apagado' },
-    'show-code-info': { control: 'boolean', description: '«Cómo leer el código» (sin nodo en Figma): el código va subrayado y abre la guía. La página lo enciende solo si el código tiene definición' },
     'show-downloads': { control: 'boolean', description: 'En Figma viene activado; en código arranca apagado' },
     href: { control: 'text', description: '«Ver producto» es el link a la ficha' },
   },
@@ -58,19 +57,4 @@ export const Content = {
     ['4 pills', box(280, card({ ...args, pills: ['3P', '25 A', '220 VCA', '50/60 Hz'] }))],
     ['sin acciones', box(280, card({ ...args, 'show-copy-code': false, 'show-downloads': false }))],
   ], { min: 300, gap: 40 }),
-};
-
-/** «Cómo leer el código»: el código subrayado emite `chint:code-info` y la página abre <chint-code-guide> con la nomenclatura del SKU (src/data/nomenclatura.js). */
-export const CodeGuide = {
-  args: { 'show-code-info': true, 'show-copy-code': true },
-  render: (args) => {
-    const wrap = document.createElement('div');
-    wrap.innerHTML = box(280, card({ ...args, name: 'NXB-63 2P C20 6kA', pills: ['2P', 'C', '20 A'], description: 'INTERRUPTOR TERMOMAGNÉTICO CHINT NXB-63 - 2P - Curva C - 20A - 6kA' })) + '<chint-code-guide></chint-code-guide>';
-    const guide = wrap.querySelector('chint-code-guide');
-    wrap.addEventListener('chint:code-info', (e) => {
-      const c = e.target.closest('chint-card-product') || e.target;
-      guide.show('NXB-63 2P C20 6kA', e.detail.button, c);
-    });
-    return wrap;
-  },
 };

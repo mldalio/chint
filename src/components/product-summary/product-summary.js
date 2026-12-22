@@ -15,7 +15,7 @@ const el = (tag, attrs = {}, ...children) => {
 
 export class ChintProductSummary extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['show-copy-code'];
+  static observedAttributes = ['show-copy-code', 'show-code-info'];
 
   render() {
     const s = (this._slots = {});
@@ -37,8 +37,15 @@ export class ChintProductSummary extends ChintElement {
     copyIcon.setAttribute('class', 'icon icon-sm');
     copy.append(copyIcon, done);
     copy.addEventListener('click', () => this._copyCode());
+    // «Cómo leer este SKU» (show-code-info): botón de información al lado de Copiar; emite chint:code-info y la página abre
+    // <chint-code-guide> (2026-12-22).
+    const infoBtn = (this._info = el('button', { type: 'button', class: 'copy', 'aria-label': 'Cómo leer este SKU', 'aria-haspopup': 'dialog' }));
+    const infoIcon = icon('info');
+    infoIcon.setAttribute('class', 'icon icon-sm');
+    infoBtn.append(infoIcon);
+    infoBtn.addEventListener('click', () => this.dispatchEvent(new CustomEvent('chint:code-info', { bubbles: true, composed: true, detail: { button: infoBtn } })));
     this._status = el('span', { class: 'sr-only', role: 'status' });
-    const heading = el('div', { class: 'heading' }, this._category, el('div', { class: 'title' }, s.title, copy, this._status), this._summary);
+    const heading = el('div', { class: 'heading' }, this._category, el('div', { class: 'title' }, s.title, copy, infoBtn, this._status), this._summary);
     this._variants = el('div', { class: 'variants' }, s.variants);
     this._actions = el('div', { class: 'actions' }, s.actions);
     this._dividers = [el('hr', { class: 'divider' }), el('hr', { class: 'divider' })];
@@ -57,6 +64,7 @@ export class ChintProductSummary extends ChintElement {
     this._category.hidden = !has('category');
     this._summary.hidden = !has('summary');
     this._copy.hidden = !this.hasAttribute('show-copy-code') || !has('title');
+    this._info.hidden = !this.hasAttribute('show-code-info') || !has('title');
     // Sin variantes (producto sin variantes o accesorio) no queda un divisor de más.
     const variants = has('variants');
     const actions = has('actions');

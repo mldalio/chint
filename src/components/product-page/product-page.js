@@ -26,6 +26,8 @@ import '../product-accessory-row/product-accessory-row.js';
 import '../document-row/document-row.js';
 import '../section-related-products/section-related-products.js';
 import '../card-product/card-product.js';
+import '../code-guide/code-guide.js';
+import { explainCode } from '../../data/nomenclatura.js';
 import '../tag-feature/tag-feature.js';
 import css from './product-page.css?inline';
 
@@ -79,6 +81,10 @@ export class ChintProductPage extends ChintElement {
       el('div', { class: 'tabs' }, sk.tabs(3)),
       el('div', { class: 'panel' }, el('div', { class: 'groups' }, sk.specGroup(6))));
     this.shadowRoot.append(this._status, this._skeleton, this._root);
+    // «Cómo leer este SKU»: modal con el código partido en segmentos, abierto por el botón de información del resumen.
+    this._guide = el('chint-code-guide');
+    this.shadowRoot.append(this._guide);
+    this._root.addEventListener('chint:code-info', (e) => this._guide.show(this._sku, e.detail.button, null));
     this._mobile = matchMedia('(max-width: 767px)');
     this._mobile.addEventListener('change', () => this._sizeTabs());
   }
@@ -212,8 +218,9 @@ export class ChintProductPage extends ChintElement {
 
   _summary(page) {
     const { product: p } = page;
+    this._sku = p.sku;
     const crumbs = el('chint-breadcrumbs', { slot: 'breadcrumbs' }, ...page.breadcrumbs.map((c) => (c.href ? el('a', { href: c.href }, c.label) : el('span', {}, c.label))));
-    const summary = el('chint-product-summary', { 'show-copy-code': true },
+    const summary = el('chint-product-summary', { 'show-copy-code': true, 'show-code-info': explainCode(p.sku) ? true : null },
       crumbs,
       // Foto del producto (siempre una, URL_Imagen): zoom, Ampliar y Compartir. Sin foto, placeholder del resumen.
       p.image ? el('chint-product-media', { slot: 'image', 'share-title': p.sku }, img({ src: p.image, alt: p.sku, decoding: 'async' })) : null,
