@@ -10,8 +10,8 @@ import { pathToFileURL } from 'node:url';
 
 const root = resolve(import.meta.dirname, '..');
 const out = join(root, 'demo/assets/blog/portadas');
-// Formatos: card (323:190, como card/blog-article) y wide (1360:640, la media del detalle del artículo).
-const FORMATS = { card: { w: 1200, h: 706, suffix: '' }, wide: { w: 1360, h: 640, suffix: '-wide' } };
+// Formatos: card (323:190, como card/blog-article) y wide (16:9, la media del detalle del artículo).
+const FORMATS = { card: { w: 1200, h: 706, suffix: '' }, wide: { w: 1280, h: 720, suffix: '-wide' } };
 const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
 if (!CHROME) throw new Error('No encontré Chrome ni Edge.');
 
@@ -49,18 +49,20 @@ export const COVERS = [
   { id: 'selectividad-riel-din', cat: 'Riel DIN', lines: ['Selectividad', 'entre', 'térmicas'], img: 'mcb', theme: 'indigo' },
 ];
 
-// Fondo gris plano (bg/subtle) con trama de circuito en transparencias de azul de marca, celeste de acento y gris; el producto cambia de lado según el tema.
-const THEMES = { navy: 'right', indigo: 'left', brand: 'right' };
+// Fondo azul de marca (bg/brand) con un linear de la escala de marca (brand 900 → 600 → 500) que lo aclara de izquierda a derecha, y la trama de circuito detrás del producto en blanco
+// con tres transparencias (intensa, suave y tenue, como las cards bento de la Home, sin hover ni movimiento). Siempre texto a la izquierda y producto a la derecha.
+const THEMES = { navy: 'right', indigo: 'right', brand: 'right' };
 
-// Trama de circuito: pistas en ángulo recto con nodos, en celeste suave.
+// Trama de circuito: pistas en ángulo recto con nodos, en blanco con tres opacidades.
 const CIRCUIT = `<svg class="circuit" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs>
-<pattern id="c" width="640" height="640" patternUnits="userSpaceOnUse" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<g stroke="var(--chint-color-brand-600)" opacity=".28"><path d="M0 120H140L200 180H380"/><circle cx="380" cy="180" r="5" fill="var(--chint-color-brand-600)"/></g>
-<g stroke="var(--chint-color-light-blue-700)" opacity=".4"><path d="M640 460H500L440 400V320"/><circle cx="440" cy="320" r="5"/></g>
-<g stroke="var(--chint-color-neutral-400)" opacity=".5"><path d="M180 640V540L240 480H320"/><circle cx="320" cy="480" r="5" fill="var(--chint-color-neutral-400)"/></g>
+<pattern id="c" width="640" height="640" patternUnits="userSpaceOnUse" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<g opacity=".55"><path d="M0 120H140L200 180H380"/><circle cx="380" cy="180" r="5" fill="#fff" stroke="none"/></g>
+<g opacity=".22"><path d="M640 460H500L440 400V320"/><path d="M0 300H90L150 360V460"/><circle cx="440" cy="320" r="5"/></g>
+<g opacity=".1"><path d="M180 640V540L240 480H320"/><path d="M640 40H540L480 100H400"/><circle cx="320" cy="480" r="5" fill="#fff" stroke="none"/></g>
 </pattern></defs><rect width="100%" height="100%" fill="url(#c)"/></svg>`;
 
-const fontSize = (c, textW) => Math.max(48, Math.min(textW > 520 ? 84 : 76, Math.floor(textW / (Math.max(...c.lines.map((l) => l.length)) * 0.7))));
+// Mismo tamaño de título en todas las portadas (proporcional al ancho del formato: 56 px a 1200, 60 px a 1280).
+const fontSize = (c, textW, W) => Math.round(W * 0.0467);
 
 const cache = new Map();
 const dataUri = async (url) => {
@@ -72,13 +74,31 @@ const dataUri = async (url) => {
   return cache.get(url);
 };
 
+// Recorta el fondo blanco de la foto: relleno desde los bordes con las zonas casi blancas, con borde suave.
+const CUTOUT = `const im = document.getElementById('p');
+function go() {
+  const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, w, h), a = d.data, T = 251, seen = new Uint8Array(w * h), st = [];
+  const white = (i) => a[i * 4 + 3] < 8 || (a[i * 4] > T && a[i * 4 + 1] > T && a[i * 4 + 2] > T);
+  const push = (i) => { if (!seen[i] && white(i)) { seen[i] = 1; st.push(i); } };
+  for (let i = 0; i < w; i++) { push(i); push((h - 1) * w + i); }
+  for (let j = 0; j < h; j++) { push(j * w); push(j * w + w - 1); }
+  while (st.length) { const i = st.pop(), px = i % w; if (px > 0) push(i - 1); if (px < w - 1) push(i + 1); if (i >= w) push(i - w); if (i < w * (h - 1)) push(i + w); }
+  for (let i = 0; i < w * h; i++) if (seen[i]) a[i * 4 + 3] = 0;
+  // borde suave: los píxeles que tocan el recorte pierden la mitad de opacidad
+  for (let i = 0; i < w * h; i++) if (!seen[i]) { const px = i % w; if ((px > 0 && seen[i - 1]) || (px < w - 1 && seen[i + 1]) || (i >= w && seen[i - w]) || (i < w * (h - 1) && seen[i + w])) a[i * 4 + 3] = 140; }
+  x.putImageData(d, 0, 0); im.src = c.toDataURL();
+}
+im.complete ? go() : (im.onload = go);`;
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const headline = (lines) => lines.map((l) => esc(l.toUpperCase())).join('<br>');
 
 const page = (c, imgUri, logo, { w: W, h: H }) => {
   const D = Math.round(H * 0.82); // lado del área del producto
   const side = THEMES[c.theme];
-  const textW = Math.round(W * (W > 1300 ? 0.5 : 0.43));
+  const textW = Math.round(W * 0.43);
   const pos = side === 'right' ? 'right: 40px' : 'left: 40px';
   const txt = side === 'right' ? 'left: 72px' : 'right: 72px; text-align: right';
   return `<!doctype html><html lang="es"><meta charset="utf-8">
@@ -87,16 +107,17 @@ const page = (c, imgUri, logo, { w: W, h: H }) => {
 @font-face { font-family: "Futura BT"; font-weight: 700; src: url("${pathToFileURL(join(root, 'fonts/FuturaBT-Bold.TTF')).href}"); }
 * { box-sizing: border-box; }
 html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; }
-.cover { position: relative; width: ${W}px; height: ${H}px; overflow: hidden; font-family: "Futura BT", sans-serif; color: var(--chint-color-text-primary); background: var(--chint-color-bg-subtle); }
-.circuit { position: absolute; inset: 0; }
-.disc { position: absolute; width: ${D}px; height: ${D}px; ${pos}; top: ${Math.round((H - D) / 2)}px; }
-.disc img { position: absolute; inset: ${Math.round(D * 0.112)}px; width: ${D - 2 * Math.round(D * 0.112)}px; height: ${D - 2 * Math.round(D * 0.112)}px; object-fit: contain; mix-blend-mode: multiply; }
-.txt { opacity: .45; position: absolute; ${txt}; bottom: ${Math.round(H * 0.12)}px; width: ${textW}px; }
-h1 { margin: 0; font-weight: 700; font-size: ${fontSize(c, textW)}px; line-height: 1.05; text-transform: uppercase; }
+.cover { position: relative; width: ${W}px; height: ${H}px; overflow: hidden; font-family: "Futura BT", sans-serif; color: var(--chint-color-text-on-brand); background: linear-gradient(105deg, var(--chint-color-brand-900) 0%, var(--chint-color-brand-800) 22%, var(--chint-color-brand-600) 62%, var(--chint-color-brand-500) 100%); }
+.circuit { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(to right, transparent 34%, #000 58%); }
+.disc { position: absolute;  width: ${D}px; height: ${D}px; ${pos}; top: ${Math.round((H - D) / 2)}px; }
+.disc img { position: absolute; inset: ${Math.round(D * 0.112)}px; width: ${D - 2 * Math.round(D * 0.112)}px; height: ${D - 2 * Math.round(D * 0.112)}px; object-fit: contain; filter: drop-shadow(0 24px 32px rgba(8, 16, 41, .35)); }
+.txt { opacity: .85; position: absolute; ${txt}; bottom: ${Math.round(H * 0.12)}px; width: ${textW}px; }
+h1 { margin: 0; font-weight: 700; font-size: ${fontSize(c, textW, W)}px; line-height: 1.05; text-transform: uppercase; }
 </style>
 <div class="cover">
   ${CIRCUIT}
-  <div class="disc"><img src="${imgUri}" alt=""></div>
+  <div class="disc"><img id="p" src="${imgUri}" alt=""></div>
+  <script>${CUTOUT}</script>
   <div class="txt"><h1>${headline(c.lines)}</h1></div>
 </div></html>`;
 };

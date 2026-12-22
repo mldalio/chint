@@ -1,8 +1,9 @@
 // <chint-article-page> · Figma: 08 Blog (149:70), «Blog - Viewports» (1234:32179): Detalle de artículo — 1440
 // (1067:28881), 1920 (1247:4199), 2560 (1247:4962), 768 (1248:6180) y 390 (1248:7209). Ver README.md.
-// Detalle de una publicación del blog: encabezado (h1, categoría, tipo, meta, autor y Compartir), media principal
-// (miniatura del video con play y duración, y pie), cuerpo del artículo con sidebar (índice article/toc-item con
-// scroll spy, product/mini-card y cta/advisor) y «Artículos relacionados» (card/blog-article) sobre color/bg/subtle.
+// Detalle de una publicación del blog (artículo o video: la misma página). Encabezado claro (h1, categoría, tipo, meta, autor y
+// Compartir); debajo, dos columnas: contenido (media principal 16:9 —miniatura del video con play y duración—, «En resumen» opcional,
+// cuerpo) y sidebar fija al desplazar (índice article/toc-item con scroll spy, product/mini-card y cta/advisor);
+// «Artículos relacionados» (card/blog-article) sobre color/bg/soft.
 //
 // Todo el contenido llega por slot desde el HTML de la página (indexable). El cuerpo son elementos sueltos con
 // slot="body" (p, h2, ul con list/check-item, ol con article/step, figure, callout/info): el índice se arma con los h2.
@@ -10,7 +11,6 @@
 import { ChintElement } from '../../base/chint-element.js';
 import { pageCss } from '../../base/page.js';
 import { icon, iconStyles } from '../../base/icons.js';
-import '../button-icon/button-icon.js';
 import '../article-toc-item/article-toc-item.js';
 import css from './article-page.css?inline';
 
@@ -19,8 +19,8 @@ const T = {
   share: 'Compartir',
   copied: 'Enlace copiado',
   copy: 'Copiar enlace',
-  mail: 'Compartir por correo',
-  chat: 'Compartir por WhatsApp',
+  mail: 'Correo',
+  chat: 'WhatsApp',
   toc: 'En este artículo',
   intro: 'Introducción',
   play: 'Reproducir video',
@@ -47,12 +47,16 @@ export class ChintArticlePage extends ChintElement {
     const inner = (cls, ...children) => el('div', { class: `inner ${cls}` }, ...children);
 
     // Encabezado: h1, etiquetas (categoría en chip + tipo) y meta; autor y Compartir separados por un divisor.
-    this._copyLabel = el('span', { class: 'share-label role-label-strong', 'aria-hidden': 'true' }, T.share);
+    // Compartir: un solo botón de ícono (share-2) que abre un menú de 3 opciones, igual que product/media.
+    const shareIcon = icon('share-2');
+    shareIcon.classList.add('icon-md');
+    this._shareBtn = el('button', { class: 'share-btn', type: 'button', 'aria-label': T.share, 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, shareIcon);
+    this._shareBtn.addEventListener('click', () => this._setShareOpen(this._shareBtn.getAttribute('aria-expanded') !== 'true'));
+    this._mail = this._shareItem('mail', T.mail);
+    this._chat = this._shareItem('message-circle', T.chat);
+    this._shareMenu = el('div', { class: 'share-menu', role: 'menu', hidden: true }, this._shareItem('copy', T.copy, () => this._copyLink()), this._mail, this._chat);
+    this._copiedMsg = el('span', { class: 'copied role-label', 'aria-hidden': 'true' }, T.copied);
     this._live = el('span', { class: 'visually-hidden', role: 'status' });
-    const copy = el('chint-button-icon', { type: 'secondary', size: 'md', icon: 'copy', 'aria-label': T.copy });
-    copy.addEventListener('click', () => this._copyLink());
-    this._mail = el('chint-button-icon', { type: 'secondary', size: 'md', icon: 'mail', 'aria-label': T.mail });
-    this._chat = el('chint-button-icon', { type: 'secondary', size: 'md', icon: 'message-circle', 'aria-label': T.chat, target: '_blank' });
     const avatar = el('span', { class: 'avatar' }, slot('author-image'));
     const header = inner('header',
       el('div', { class: 'title' }, slot('title')),
@@ -66,7 +70,7 @@ export class ChintArticlePage extends ChintElement {
           el('div', { class: 'author-texts' },
             el('span', { class: 'author-name role-body-sm-strong' }, slot('author-name')),
             el('span', { class: 'author-meta role-label' }, slot('author-meta')))),
-        el('div', { class: 'share', role: 'group', 'aria-label': T.share }, this._copyLabel, copy, this._mail, this._chat, this._live)));
+        el('div', { class: 'share' }, this._shareBtn, this._shareMenu, this._copiedMsg, this._live)));
 
     // Media principal: miniatura (slot media) con play y duración; con video-href, toda la media es el link al video.
     const play = icon('play-badge');
@@ -74,16 +78,19 @@ export class ChintArticlePage extends ChintElement {
     this._mediaLink = el('a', { class: 'media-link', 'aria-label': T.play, target: '_blank', rel: 'noopener' });
     this._mediaLink.addEventListener('click', (e) => this._play(e));
     this._mediaBox = el('div', { class: 'media-box' }, slot('media'), play, el('span', { class: 'duration role-label-strong' }, slot('duration')), this._mediaLink);
-    this._media = inner('media', this._mediaBox, el('div', { class: 'caption role-label' }, slot('caption')));
+    this._media = el('div', { class: 'media' }, this._mediaBox, el('div', { class: 'caption role-label' }, slot('caption')));
+
+    // «En resumen»: lo esencial del video o del artículo para quien no quiere ver o leer todo (opcional).
+    this._summary = el('div', { class: 'summary' }, el('div', { class: 'summary-title role-body-strong' }, slot('summary-title')), slot('summary'));
 
     // Cuerpo + sidebar (índice, productos relacionados y cta/advisor).
     this._bodySlot = slot('body');
     this._toc = el('nav', { class: 'box toc', 'aria-label': T.toc });
     this._productsSlot = slot('products');
     this._products = el('div', { class: 'box products' }, slot('products-label'), this._productsSlot);
-    const body = inner('article',
-      el('div', { class: 'content' }, this._bodySlot, el('hr', { class: 'end' })),
-      el('div', { class: 'sidebar' }, this._toc, this._products, slot('cta')));
+    const body = this._article = inner('article',
+      el('div', { class: 'content' }, this._media, this._summary, this._bodySlot, el('hr', { class: 'end' })),
+      this._sidebar = el('div', { class: 'sidebar' }, this._toc, this._products, slot('cta')));
 
     // Artículos relacionados: encabezado (section/heading con el link y bajada) y una fila de card/blog-article.
     this._relatedSlot = slot('related');
@@ -91,16 +98,20 @@ export class ChintArticlePage extends ChintElement {
       el('div', { class: 'related-titles' }, slot('related-heading'), slot('related-lead')),
       el('div', { class: 'related-grid' }, this._relatedSlot)));
 
-    // Banda oscura (color/bg/inverse con el brillo de marca de las portadas): encabezado y media principal.
-    this.shadowRoot.append(inner('crumbs', slot('breadcrumbs')), el('div', { class: 'hero' }, header, this._media), body, this._related);
+    this.shadowRoot.append(inner('crumbs', slot('breadcrumbs')), header, body, this._related);
 
     const sync = () => this._sync();
     for (const s of this.shadowRoot.querySelectorAll('slot')) s.addEventListener('slotchange', sync);
     this._bodySlot.addEventListener('slotchange', () => this._buildToc());
     this._onScroll = () => {
       if (this._raf) return;
-      this._raf = requestAnimationFrame(() => { this._raf = 0; this._spy(); });
+      this._raf = requestAnimationFrame(() => { this._raf = 0; this._spy(); this._syncSidebar(); });
     };
+    this.shadowRoot.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || this._shareMenu.hidden) return;
+      this._setShareOpen(false);
+      this._shareBtn.focus();
+    });
     window.addEventListener('scroll', this._onScroll, { passive: true });
     window.addEventListener('resize', this._onScroll, { passive: true });
     this._buildToc();
@@ -108,6 +119,7 @@ export class ChintArticlePage extends ChintElement {
   }
 
   disconnectedCallback() {
+    document.removeEventListener('pointerdown', this._onDocPointer);
     window.removeEventListener('scroll', this._onScroll);
     window.removeEventListener('resize', this._onScroll);
   }
@@ -153,6 +165,7 @@ export class ChintArticlePage extends ChintElement {
     this._media.hidden = !has('media');
     this._mediaBox.querySelector('.duration').hidden = !has('duration');
     this._media.querySelector('.caption').hidden = !has('caption');
+    this._summary.hidden = !has('summary');
     this._products.hidden = !has('products');
     this._related.hidden = !has('related');
     this.shadowRoot.querySelector('.avatar').toggleAttribute('data-image', has('author-image'));
@@ -177,14 +190,41 @@ export class ChintArticlePage extends ChintElement {
       console.warn('[chint] article-page: no se pudo copiar el enlace.', err);
       return;
     }
-    // Aviso visible en la etiqueta «Compartir» y para lectores de pantalla.
-    this._copyLabel.textContent = T.copied;
+    // Aviso visible junto al botón y para lectores de pantalla.
+    this._setShareOpen(false);
+    this._copiedMsg.classList.add('on');
     this._live.textContent = T.copied;
     clearTimeout(this._copyTimer);
     this._copyTimer = setTimeout(() => {
-      this._copyLabel.textContent = T.share;
+      this._copiedMsg.classList.remove('on');
       this._live.textContent = '';
     }, 2000);
+  }
+
+  /** Opción del menú de Compartir: botón (copiar) o enlace (correo, WhatsApp). */
+  _shareItem(name, label, onClick) {
+    const glyph = icon(name);
+    glyph.classList.add('icon-sm');
+    const item = onClick
+      ? el('button', { class: 'share-item role-body', type: 'button', role: 'menuitem' }, glyph, label)
+      : el('a', { class: 'share-item role-body', role: 'menuitem', target: '_blank', rel: 'noopener' }, glyph, label);
+    item.addEventListener('click', () => { if (onClick) onClick(); else this._setShareOpen(false); });
+    return item;
+  }
+
+  _setShareOpen(open) {
+    this._shareBtn.setAttribute('aria-expanded', String(open));
+    this._shareMenu.hidden = !open;
+    if (open) {
+      this._onDocPointer ??= (e) => {
+        const path = e.composedPath();
+        if (path.includes(this._shareBtn) || path.includes(this._shareMenu)) return;
+        this._setShareOpen(false);
+      };
+      document.addEventListener('pointerdown', this._onDocPointer);
+    } else {
+      document.removeEventListener('pointerdown', this._onDocPointer);
+    }
   }
 
   // ---------- Índice «En este artículo» ----------
@@ -223,6 +263,22 @@ export class ChintArticlePage extends ChintElement {
     this._toc.replaceChildren(...items);
     this._toc.hidden = items.length < 2;
     this._spy();
+  }
+
+  /**
+   * Sidebar fija (desde 1024) con scroll propio: acompaña al de la página. El avance del contenido (de que la sidebar se pega hasta que
+   * termina el contenido) se traduce en su scrollTop, así al llegar al final del documento ya se recorrió entera, incluida la asesoría.
+   * Con el mouse encima se puede scrollear a mano; el siguiente scroll de la página vuelve a sincronizarla.
+   */
+  _syncSidebar() {
+    const sb = this._sidebar;
+    const max = sb.scrollHeight - sb.clientHeight;
+    if (max <= 0 || getComputedStyle(sb).position !== 'sticky') { sb.scrollTop = 0; return; }
+    const stick = parseFloat(getComputedStyle(sb).top) || 0;
+    const area = this._article.getBoundingClientRect();
+    const span = area.height - sb.clientHeight;
+    if (span <= 0) return;
+    sb.scrollTop = Math.min(1, Math.max(0, (stick - area.top) / span)) * max;
   }
 
   /** Scroll spy: activo el último encabezado que ya pasó la línea de debajo del navbar. */
