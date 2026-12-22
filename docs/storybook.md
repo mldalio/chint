@@ -2,6 +2,27 @@
 
 Herramienta de desarrollo para documentar y probar cada componente real en aislamiento. Usa los mismos archivos de `src/components/`: no tiene copias y **no entra en `dist/`**. `demo/index.html` sigue siendo la página de integración.
 
+## Cómo funciona (leer primero)
+
+- Storybook **no tiene copias** de los componentes. Cada story es un archivo corto (`src/components/<nombre>/<nombre>.stories.js`) que importa el componente real de `src/components/` y lo dibuja con distintos atributos.
+- Por eso **«pasar un componente a Storybook» = escribir su story**, no mover ni copiar código. El componente no se toca.
+- **Qué se actualiza solo:** cualquier cambio en el `.js` o `.css` del componente, o en los tokens (`npm run tokens`), se ve en Storybook al guardar (recarga en vivo), en todas las stories que lo usan. Las páginas de Fundamentos (color, tipografía, espaciado, forma) leen `tokens/tokens.json` y también se actualizan solas.
+- **Qué NO se actualiza solo:** la story misma. Si un componente gana una prop, una variante o un estado nuevo, hay que sumarlo a su story (`args`/`argTypes` y la grilla de variantes) y al README. Si no se suma, el componente funciona pero Storybook no lo muestra ni lo documenta.
+- **Reiniciar el servidor** (`Ctrl+C` y `npm run storybook`) cuando cambia `.storybook/main.js` o `preview.js`, o cuando se agregan archivos nuevos de stories que el servidor no detecta. Si algo que existe en el repo no aparece en el menú, casi siempre es un servidor viejo.
+- Dónde mirar: menú de la izquierda. Fundamentos (tokens) está arriba de todo, después las secciones del Anexo A (2 · Navegación, 3 · Acciones…). Cada componente tiene `Docs` (README + props + todas las stories) y sus stories sueltas.
+
+## Proceso de trabajo (dos personas + IA)
+
+1. `git pull` y `npm install` antes de empezar (y reiniciar Storybook si cambió algo).
+2. Rama `feat/chint-<nombre>` (componente nuevo o cambiado) o `docs/…`. Una rama por tarea; nunca dos personas en el mismo componente.
+3. Cambiar el componente y, **en la misma rama**, su story y su README. Una tarea de componente no está terminada sin story (ver Definición de terminado en AGENTS.md).
+4. Revisar en Storybook (Desktop 1440 y Mobile 390, panel A11y) y correr `npm run build`.
+5. Commit, merge local a `main`, `git pull` antes de mergear. Se sube (`git push`) cuando termina el set completo en curso, no componente por componente.
+6. Para pasar un componente existente que todavía no tiene story: pedirle a Claude «pasá `<nombre>` a Storybook» (parte del README, `docs/components.md` y la plantilla de abajo). Se puede pedir de a varios por tarea (por sección del Anexo A).
+7. Tokens: se cambian solo en Figma y se reexportan (AGENTS.md · Tokens). Las páginas de Fundamentos se actualizan solas.
+
+**¿Se puede automatizar?** Los cambios de código ya se reflejan solos. Lo que no se puede automatizar sin sumar herramientas es escribir las stories: la grilla de variantes y los casos (texto largo, vacío, error) piden criterio. Se puede automatizar la tabla de props (con un manifiesto de custom elements) y, más adelante, publicar Storybook solo en cada push (ver Pendientes). Mientras tanto la regla es: quien cambia un componente, actualiza su story.
+
 ## Cómo correrlo
 
 ```bash
@@ -48,6 +69,6 @@ Reglas del proyecto que siguen valiendo: solo tokens `--chint-*` (los `#hex` de 
 
 ## Pendientes
 
-- Stories de los demás componentes (hoy: button, field-dropdown, search-bar, tag-feature y card-product).
+- Stories de los demás componentes. Hoy tienen story 8 de 84 carpetas: button, card-product, document-row, field-dropdown, product-accessory-block, results-toolbar, search-bar y tag-feature (más las 4 páginas de Fundamentos). Algunas carpetas no son componentes con story propia (accent, icon-glass, pattern-circuit, bento-categories): confirmar cuáles quedan afuera. Orden sugerido: por sección del Anexo A.
 - Dónde se publica para que el equipo lo vea sin instalarlo.
 - Opcional: `typescript@^6` como devDependency (Storybook lo avisa).
