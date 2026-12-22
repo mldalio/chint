@@ -188,6 +188,23 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 - Las decisiones se escriben: si no está en DESIGN.md, AGENTS.md o `docs/decisiones.md`, las IAs no lo saben.
 - Los pendientes se listan en DESIGN.md §12 y se avisan al equipo en el mensaje final de la tarea.
 
+## Storybook: cómo funciona y cómo se trabaja
+
+Detalle y plantilla en `docs/storybook.md`. Lo que toda IA tiene que saber:
+
+- **Las stories no copian componentes.** Cada `<nombre>.stories.js` importa el componente real de `src/components/` y lo dibuja. «Pasar un componente a Storybook» es escribir su story; el componente no se toca.
+- **Lo que se actualiza solo:** un cambio en el `.js` o `.css` de un componente (color, tamaño, espaciado, comportamiento, bug) se ve en Storybook al guardar, sin tocar la story. Los tokens, después de `npm run tokens`, se ven solos en las páginas de Fundamentos.
+- **Lo que no se actualiza solo:** la story es un catálogo escrito a mano de lo que existe. Si un componente gana una prop, variante o estado (o cambia el nombre o los valores de una), hay que sumarlo en la **misma tarea** a su story (`args`, `argTypes` y la grilla de variantes) y a su README, y actualizar su fila en DESIGN.md §8 y `docs/components.md`. Si el componente todavía no tiene story, avisarlo en el mensaje final.
+- **Reiniciar Storybook** (cerrar el proceso y `npm run storybook`) cuando cambia `.storybook/main.js` o `preview.js`, o si algo que existe en el repo no aparece en el menú. Un servidor viejo es la causa más común. La IA no cierra procesos que no levantó.
+- **Pruebas visuales («probemos cómo se vería…»):** si la persona no confirmó que se queda con el cambio, trabajar en una rama `explore/<tema>` y **no commitear** (o commitear solo en esa rama). Nunca mergear a `main` ni subir una exploración. Si el pedido es ambiguo, preguntar «¿es una prueba o un cambio definitivo?» antes de empezar. Cuando la persona decide quedarse con una variante, se pasa a una rama `feat/` con su story, README y docs.
+- **Aviso al terminar cada tarea** (mensaje final), siempre que corresponda:
+  - qué quedó **sin commitear** o solo en una rama `explore/`;
+  - qué quedó **commiteado local sin subir** (`git push` pendiente, y que se sube al terminar el set en curso);
+  - qué **docs hay que actualizar** (story, README, DESIGN.md §8, `docs/components.md`) y si ya se hizo;
+  - si el cambio toca AGENTS.md, DESIGN.md o CLAUDE.md: falta actualizar su copia en la página 00 Plan del proyecto de Figma;
+  - si hay que reiniciar Storybook.
+- Dos personas trabajan en el repo: hacer `git pull` antes de empezar, una rama por tarea y nunca dos personas en el mismo componente a la vez.
+
 ## Definición de terminado
 
 - Cumple lo pedido en todas sus variantes y estados, en Desktop y Mobile.
