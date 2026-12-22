@@ -64,6 +64,13 @@
   line-height: var(--chint-type-body-lg-leading);
 }
 
+.role-body-lg-strong-tight {
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-type-body-lg-weight-strong);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-tight-leading);
+}
+
 .role-body {
   font-family: var(--chint-font-family-sans);
   font-weight: var(--chint-font-weight-regular);

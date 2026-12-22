@@ -41,7 +41,7 @@ valores crudos      roles con modos     usa SOLO Semantic
 | Nivel | Colecciones en Figma | ¿Se usa en componentes? |
 | --- | --- | --- |
 | 1 · Primitive | `Color` (79), `Space` (21), `Radius` (8), `Border` (2), `Type` (24), `Breakpoint` (6), `Opacity` (5). Un solo modo (`Value`) | Nunca directo |
-| 2 · Semantic | `Color` (49, modo Light), `Dimension` (69, modos Mobile · Tablet · Desktop · Large · Wide), `Type` (28, modos Desktop · Mobile · Wide; Wide = Desktop) | Sí: es lo único que usan los componentes |
+| 2 · Semantic | `Color` (52, modo Light), `Dimension` (69, modos Mobile · Tablet · Desktop · Large · Wide), `Type` (28, modos Desktop · Mobile · Wide; Wide = Desktop) | Sí: es lo único que usan los componentes |
 
 Sin nivel de componente (Mapped), igual que en Macroled Arq: cada componente se enlaza directo a los semánticos. Si un componente necesita un valor que no existe, se agrega un semántico nuevo que sirva para todos.
 
@@ -195,6 +195,7 @@ Cómo elegir un token:
 | `color/text/primary` | `neutral/900` #333333 | Títulos y texto principal (CHINT Black). |
 | `color/text/secondary` | `neutral/800` #505050 | Texto de apoyo y descripciones. |
 | `color/text/tertiary` | `neutral/700` #5a5a5a | Metadatos y placeholders. No para información importante. |
+| `color/text/muted` | `neutral/500` #919191 | Texto muy tenue entre tertiary y disabled (3,2:1 sobre blanco): solo etiquetas decorativas sin información crítica (tag de tipo del blog). No cumple AA para texto normal. |
 | `color/text/disabled` | `neutral/400` #b4b4b4 | Elementos inactivos. No para texto que se tenga que leer. |
 | `color/text/inverse` | `white` #ffffff | Texto sobre bg/inverse. |
 | `color/text/brand` | `brand/600` #1e50e6 | Texto destacado en azul de marca. |
@@ -202,6 +203,7 @@ Cómo elegir un token:
 | `color/text/link-hover` | `brand/800` #17369a | Hover de links. |
 | `color/text/highlight` | `indigo/600` #3d3ad9 | Texto del ítem activo (con bg/highlight). |
 | `color/text/on-brand` | `white` #ffffff | Texto sobre bg/brand. |
+| `color/text/accent` | `light-blue/900` #176891 | Texto celeste de acento sobre bg/accent-subtle (chips de familia). Tono 900 por contraste (≥4,5:1). |
 | `color/text/on-accent` | `neutral/900` #333333 | Texto sobre bg/accent (el blanco no da contraste). |
 | `color/text/attention` | `red/600` #e0003f | CHINT Red en texto: ofertas, etiquetas. Tono 600 por contraste. |
 | `color/text/success` | `success/700` #067647 | Mensajes de éxito. |
@@ -218,6 +220,7 @@ Cómo elegir un token:
 | `color/border/control` | `neutral/500` #919191 | Borde de controles de formulario (desplegables, chips, inputs). ≥3:1 sobre blanco (WCAG 1.4.11). |
 | `color/border/brand` | `brand/600` #1e50e6 | Botón secundario y elementos seleccionados. |
 | `color/border/brand-soft` | `brand/100` #dce6fd | Anillo suave de marca: hover y foco con mouse de campos de búsqueda y de texto (search/bar, formulario de contacto). El foco de teclado sigue siendo `color/border/focus`. Desde 2026-12-15. |
+| `color/border/accent` | `light-blue/300` #a0e6ff | Borde celeste suave: etiquetas de acento sobre bg/accent-subtle (tag de familia del blog). Decorativo. |
 | `color/border/focus` | `brand/500` #3463ec | Anillo de foco en todo elemento interactivo. |
 | `color/border/error` | `error/500` #f04438 | Inputs con error, siempre con mensaje en text/error. |
 
@@ -373,6 +376,7 @@ Estilos de texto de Figma (tamaño/interlineado en px). En código son clases `.
 | role/heading-3 | Bold | 20/28 | 24/32 |
 | role/body-xl · body-xl-strong | Book · Bold | 18/28 | 20/28 |
 | role/body-lg · body-lg-strong | Book · Bold | 16/24 | 18/28 |
+| role/body-lg-strong-tight | Bold | 16/24 | 18/24 |
 | role/body · body-strong | Book · Bold | 16/24 | 16/24 |
 | role/body-sm · body-sm-strong | Book · Bold | 14/24 | 14/24 |
 | role/label-lg · label-lg-strong | Book · Bold | 14/16 | 14/16 |
@@ -445,7 +449,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | --- | --- | --- |
 | `<chint-button>` | Type (primary · secondary · tertiary), Tone (default · on-dark), Size (sm · md · lg), íconos izquierdo y derecho, `show-counter` + slot `counter` (sm · md), `href`, `disabled` | `bg/brand` (primary), borde `gradient/brand-vertical` (secondary), `text/link` (tertiary). Alto 40 · 48 · 56; tertiary 24. Ver su README |
 | `<chint-button-icon>` | Type (primary · secondary · tertiary), Size (sm · md · lg), `icon`, `open`, `aria-controls`, `href`, `disabled` | `bg/brand-subtle` (primary; Disabled al 40 % con `opacity/disabled`, 2026-12-18), `bg/subtle` (secondary), sin fondo (tertiary). 32 · 48 · 56. `aria-label` obligatorio. Ver su README |
-| `<chint-tag-feature>` | Label (contenido) | `bg/soft` con borde interno `border/subtle` (2026-12-15), `role/label`, `radius/full`. Alto 24. No interactiva |
+| `<chint-tag-feature>` | Label (contenido) | `bg/soft` con borde interno `border/subtle` (2026-12-15), `role/label-strong` en `text/muted` (2026-12-22), `radius/full`. Alto 24. No interactiva |
 | `<chint-text-eyebrow>` | Label (contenido, en caja normal) | `role/label-strong` en `text/brand`, mayúsculas por estilo y tracking de 6 %. Rol paragraph |
 | `<chint-badge-certification>` | Label (contenido), slot `logo` | `bg/page`, borde `border/subtle`, `radius/md` (2026-12-21), `role/label-lg-strong`. Alto 42 |
 | `<chint-control-checkbox>` | `checked`, `disabled`, `name`, `value` | 20 × 20, `radius/xs` (2026-12-18); `bg/brand` tildado. Form-associated (`src/base/form-control.js`) |
@@ -501,7 +505,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-breadcrumbs>` | un hijo `<a>`/`<span>` por nivel (Levels 2–5), `nav-label` | `<nav><ol>` con un `<li>` por hijo (slots con asignación manual); `role/body-sm`, niveles `text/tertiary`, separador `text/disabled`, actual `text/brand` con `aria-current` |
 | `<chint-card-product>` | `layout` (desktop · mobile-1-column · mobile-2-columns), Name (contenido), slots `pills` (`<chint-tag-feature>`), `description`, `image`; `show-copy-code`, `show-code-info`, `show-downloads`, `href` | `bg/page`, borde `border/subtle`, `radius/xl`, sin sombra (estilo de línea, 2026-12-15); nombre `role/body-lg-strong`; «Copiar código» con aviso «Copiado»; con `show-code-info`, el código subrayado punteado en `border/brand` abre «Cómo leer el código»; Descargas (button Secondary) emite `chint:downloads`; Ver producto (button Primary) es el link, y la imagen también lleva a la ficha (2026-12-18; link redundante, fuera del tabulado, con la foto al 104 % en hover). 2 columns sin radio, bordes derecho e inferior |
 | `<chint-code-guide>` | método `show(sku, botón, card)`, `close()` | «Cómo leer el código»: código del producto partido en segmentos con su significado (`src/data/nomenclatura.js`, provisorio). Popover a un costado de la card en Desktop, hoja inferior en Mobile; `bg/page`, `radius/xl`, `elevation/overlay`. Velo alrededor de la card (queda a la vista con su forma). Sin nodo en Figma (`TODO` diseño). Lo abre el código subrayado (`show-code-info`) de card/product |
-| `<chint-card-blog-article>` | `type` (video · article), `size` (default · featured), slots `image`, `category`, `type-label`, `title` (h3), `meta`, `products-label`, `products` (links); `show-products`, `href` | `bg/page`, borde `border/subtle`, `radius/xl`; media 323:190 (Featured 502:300) con play `size/play`; padding `space/padding/xl` · `lg`; título `role/body-lg` (Featured `role/heading-3`). El link del título cubre la card; los productos son links propios |
+| `<chint-card-blog-article>` | `type` (video · article), `size` (default · featured), slots `image`, `category`, `type-label`, `title` (h3), `meta`; `href` | `bg/page`, borde `border/subtle`, `radius/xl`; media 323:190 (Featured 502:300) con play `size/play`; padding `space/padding/xl` · `lg`; título en bold y del mismo tamaño en los dos tamaños: `role/body-lg-strong-tight` (18/24); tag de familia: píldora como tag/feature con relleno `bg/soft` y borde `border/subtle`, `role/label-strong` en `text/secondary` y mayúsculas por estilo; tag de tipo en `role/label-strong`, `text/muted` y mayúsculas; meta siempre debajo del título; hover con borde `border/brand`. Sin productos relacionados (van dentro del artículo). Video: play directo sobre la portada; título máximo 3 líneas y fecha al pie; hover con borde `border/brand`. Portadas de marca (provisorias). El link del título cubre la card |
 | `<chint-modal-product-downloads>` | slots `image`, `name`, `description`, filas `<chint-document-row>`; `show-image`, `open`, `show()`, `close()` | `<dialog>` modal con scrim: centrado de `layout/modal-width`, `radius/xl`, `elevation/overlay`, padding `space/padding/lg`; en Mobile, bottom sheet con handle. Evento `toggle` |
 | `<chint-product-related-group>` | slots `title` y `see-more`, filas hijas, `open`, `expanded` | Caja `bg/page` (sin gris, 2026-12-21), borde `border/default`, `radius/xl`. Acordeón con product/group-header; hasta 3 filas y pie product/see-more que expande en el lugar. Cantidad = filas |
 | `<chint-section-related-products>` | slots `title` y `link`, `href`, `show-link`, `controls` (bottom · top), `bleed`, cards hijas | Banda `bg/soft` a sangre (2026-12-18), padding vertical `space/section/sm`; section/heading; track en grilla con scroll-snap de 5 · 3 · 1 cards por página (media queries), todas de la misma altura, carousel/dot. Flechas: dos button/icon Primary md juntos, abajo a la derecha junto a los puntos (`bottom`, la ficha) o arriba a la derecha en lugar del link (`top`, 01 Home) |
@@ -522,7 +526,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-cta-advisor>` | slots `title`, `text`, `action` (`<chint-button tone="on-dark">`) | `bg/brand-pressed`, `radius/xl`, padding `space/padding/xl-2xl` · `lg`; título `role/body-xl-strong` y texto `role/body-sm` en `text/inverse` |
 | `<chint-article-toc-item>` | Label (contenido), `href`, `active` (State) | Indicador `border/strong` × `size/accent-sm-height`: `border/strong` (Default) o `gradient/brand-vertical` (Active, `aria-current="location"`); `role/body-sm` en `text/secondary` → `role/body-sm-strong` en `text/primary` |
 | `<chint-blog-page>` | slots `breadcrumbs`, `title` (h1), `lead`, `posts` (card/blog-article con `data-chint-type`, `data-chint-family`, `data-chint-featured`), `families-heading`, `families-lead` | 08 Blog (`1234:32179`): columna de filtros (search/bar, filter/group con filter/option None: Tipo de contenido y Familia, con cantidades), 2 destacados Featured sin filtros, grilla 3 · 2 · 1 de a 9 con «Ver más», «Explorar por familia» (section/heading y card/family md Leading) sobre `bg/subtle`. Título `role/heading-2`. Por debajo de 1024, botón Filtros con filter/drawer. Estado en `?tipo=`, `?familia=`, `?q=` |
-| `<chint-article-page>` | slots de encabezado (`title` h1, `category`, `type`, `meta`, autor), `media`, `duration`, `caption`, `body`, `products-label`, `products`, `cta`, `related-*`; `video-href` | Detalle de artículo (08 Blog): encabezado `role/heading-1` con Compartir (copiar, correo, WhatsApp), media 1360:640 (16:9 en Mobile) `radius/xl`, cuerpo `role/body-lg` con h2 `role/heading-3`, sidebar con índice (article/toc-item, scroll spy), product/mini-card y cta/advisor; relacionados (section/heading con «Ver todo el blog») sobre `bg/subtle` |
+| `<chint-article-page>` | slots de encabezado (`title` h1, `category`, `type`, `meta`, autor), `media`, `duration`, `caption`, `body`, `products-label`, `products`, `cta`, `related-*`; `video-href` | Detalle de artículo (08 Blog): banda oscura `bg/inverse` con brillo de marca (2026-12-22), encabezado `role/heading-1` con Compartir (copiar, correo, WhatsApp), media 1360:640 (16:9 en Mobile) `radius/xl`, cuerpo `role/body-lg` con h2 `role/heading-3`, sidebar con índice (article/toc-item, scroll spy), product/mini-card y cta/advisor; relacionados (section/heading con «Ver todo el blog») sobre `bg/subtle` |
 
 ### Accesorios
 
@@ -684,7 +688,7 @@ Sets de la página **00 Componentes** (`414:899`). Link: `https://www.figma.com/
 | card/family · card/family-tile | `625:3121` · `1302:4156` | 6 · Cards y bloques | card/family: Title, Detail, Size (sm · md), State (Default · Hover), Layout (Trailing · Leading), Show image, Show arrow · **construido** (`<chint-card-family>`) · card/family-tile: Size (Small · Large), State (Default · Hover) |
 | card/post | `573:1129` | 6 · Cards y bloques | |
 | card/download | `951:736` | 6 · Cards y bloques | Media (Image · Icon), Icon (swap), Title, Description, button (instancia expuesta) · **construido** (`<chint-card-download>`, en Accesos rápidos de 07 Nosotros y Descargas de 01 Home) |
-| card/blog-post · card/blog-article | `861:338` · `1246:3622` | 6 · Cards y bloques | card/blog-article: Type (Video · Article), Size (Default · Featured), Category, Type label, Title, Meta, Products label, Product 1–3, Show products · **construido** (`<chint-card-blog-article>`) |
+| card/blog-post · card/blog-article | `861:338` · `1246:3622` | 6 · Cards y bloques | card/blog-article: Type (Video · Article), Size (Default · Featured), Category, Type label, Title, Meta · **construido** (`<chint-card-blog-article>`) |
 | carousel/arrow · carousel/dot | `761:170` · `1315:18480` | 7 · Media | Direction (Previous · Next) · State (Active · Inactive) · **construidos** (`<chint-carousel-arrow>`, `<chint-carousel-dot>`) |
 | tooltip | `520:119` | 8 · Overlays | Position (Top · Bottom), Title, Text · **construido** (`<chint-tooltip>`, con el disparador icon/info) |
 | modal/product-downloads · download/row (unificado en document/row) | `1279:5586` · `1543:16297` | 8 · Overlays | modal/product-downloads: Product name, Description, Show image, Downloads (slot), Size (Desktop · Mobile) · download/row: Title, Format, Icon, Breakpoint (Desktop · Mobile) · **construidos** (`<chint-modal-product-downloads>`, `<chint-download-row>`) |

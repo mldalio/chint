@@ -7,7 +7,7 @@ export class ChintTagFeature extends ChintElement {
 
   render() {
     const tag = document.createElement('span');
-    tag.className = 'tag role-label';
+    tag.className = 'tag role-label-strong';
     tag.setAttribute('part', 'tag');
     tag.append(document.createElement('slot'));
     this.shadowRoot.append(tag);

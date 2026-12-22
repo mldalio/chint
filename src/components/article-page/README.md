@@ -23,10 +23,11 @@ Figma: [Blog - Viewports · 1234:32179](https://www.figma.com/design/nXF3np2alZS
 
 - Las partes vacías no se muestran (sin texto de respaldo).
 - Compartir: copiar enlace (aviso «Enlace copiado» en una región `aria-live`), correo y WhatsApp con el h1 y la URL.
-- Media: con `video-href`, play y «Reproducir video» llevan al video (no hay reproductor embebido).
+- Banda oscura (2026-12-22): encabezado y media principal van sobre `color/bg/inverse` con el brillo de marca de las portadas (`color/bg/brand` y `color/bg/accent` difusos) y una trama de líneas suave; texto en `text/inverse`, categoría en píldora con velo claro (`opacity/overlay-*`). Las migas quedan arriba, sobre fondo claro.
+- Media: la portada va a 1360:640 (`demo/assets/blog/portadas/<id>-wide.png`). Con `video-href` de YouTube (`watch?v=`, `youtu.be/` o `/embed/`), el clic reproduce el video en el lugar (iframe `youtube-nocookie`, autoplay, `title` «Reproductor de video»). Con otra URL, el link abre el video aparte.
 - Índice «En este artículo»: «Introducción» + un article/toc-item por cada h2 del cuerpo (ids `chint-<slug>` si faltan); scroll spy marca la sección visible. Con menos de 2 ítems no se muestra.
 - Por debajo de 1024 la sidebar va debajo del contenido; relacionados 3 · 2 · 1.
 
 ## Pendientes (TODO)
 
-- Fuente de datos. Frames en hex sin variables; título de 1000, contenido de 880, play de 90 y categoría/tipo de 11 px sin token ni rol. Reproductor del video y sidebar fija al desplazar sin definir. «Ver todo el blog» dibujado a mano (en código button Secondary).
+- Fuente de datos. Frames en hex sin variables; título de 1000, contenido de 880, play de 90 y categoría/tipo de 11 px sin token ni rol. Sidebar fija al desplazar sin definir. Banda oscura del detalle sin diseño en Figma. «Ver todo el blog» dibujado a mano (en código button Secondary).

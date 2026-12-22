@@ -189,6 +189,7 @@
   --chint-color-text-primary: var(--chint-color-neutral-900); /** Títulos y texto principal (CHINT Black). */
   --chint-color-text-secondary: var(--chint-color-neutral-800); /** Texto de apoyo y descripciones. */
   --chint-color-text-tertiary: var(--chint-color-neutral-700); /** Metadatos y placeholders. No para información importante. */
+  --chint-color-text-muted: var(--chint-color-neutral-500); /** Texto muy tenue entre text/tertiary y text/disabled (neutral/500, 3,2:1 sobre blanco): solo para etiquetas decorativas que no llevan información crítica. No cumple AA para texto normal. */
   --chint-color-text-disabled: var(--chint-color-neutral-400); /** Elementos inactivos. No para texto que se tenga que leer. */
   --chint-color-text-inverse: var(--chint-color-white); /** Texto sobre bg/inverse. */
   --chint-color-text-brand: var(--chint-color-brand-600); /** Texto destacado en azul de marca. */
@@ -197,6 +198,7 @@
   --chint-color-text-highlight: var(--chint-color-indigo-600); /** Texto del ítem activo (con bg/highlight). */
   --chint-color-text-on-brand: var(--chint-color-white); /** Texto sobre bg/brand. */
   --chint-color-text-on-accent: var(--chint-color-neutral-900); /** Texto sobre bg/accent (el blanco no da contraste). */
+  --chint-color-text-accent: var(--chint-color-light-blue-900); /** Texto en celeste de acento (CHINT Light Blue, tono 900 por contraste): chips y etiquetas sobre bg/accent-subtle (≥4,5:1). No para texto sobre bg/accent: ahí va text/on-accent. */
   --chint-color-text-success: var(--chint-color-success-700); /** Mensajes de éxito. */
   --chint-color-text-warning: var(--chint-color-warning-700); /** Mensajes de advertencia. */
   --chint-color-text-error: var(--chint-color-error-700); /** Mensajes de error. */
@@ -209,6 +211,7 @@
   --chint-color-border-error: var(--chint-color-error-500); /** Inputs con error, siempre con mensaje en text/error. */
   --chint-color-border-control: var(--chint-color-neutral-500); /** Borde de controles de formulario (desplegables, chips, inputs). ≥3:1 sobre blanco (WCAG 1.4.11). */
   --chint-color-border-brand-soft: var(--chint-color-brand-100); /** Anillo suave de marca: hover y foco con mouse de campos de búsqueda (search/bar). El foco de teclado sigue siendo color/border/focus. */
+  --chint-color-border-accent: var(--chint-color-light-blue-300); /** Borde celeste suave (CHINT Light Blue 300): etiquetas de acento sobre bg/accent-subtle (tag de familia del blog). Decorativo: no es el único indicador de estado. */
   --chint-color-icon-default: var(--chint-color-neutral-700); /** Íconos generales. */
   --chint-color-icon-muted: var(--chint-color-neutral-600); /** Íconos secundarios y decorativos. */
   --chint-color-icon-brand: var(--chint-color-brand-600); /** Íconos en azul de marca. */
@@ -293,6 +296,7 @@
   --chint-type-body-lg-size: clamp(var(--chint-font-size-16), 0.9536rem + 0.1905vw, var(--chint-font-size-18)); /** Tamaño del estilo role/body-lg. */
   --chint-type-body-lg-leading: clamp(var(--chint-font-leading-24), 1.4071rem + 0.381vw, var(--chint-font-leading-28)); /** Interlineado del estilo role/body-lg. */
   --chint-type-body-lg-weight-strong: var(--chint-font-weight-bold);
+  --chint-type-body-lg-tight-leading: var(--chint-font-leading-24); /** Interlineado del estilo role/body-lg-strong-tight: 24 px en todos los modos. Títulos de card de hasta 3 líneas. */
   --chint-icon-sm: var(--chint-space-16); /** 16 · trazo 1.5px. Chevrons de listas y menús, links, íconos junto a texto de 14–16px, botones sm. */
   --chint-icon-md: var(--chint-space-20); /** 20 · trazo 1.75px. Íconos de button lg, ítems con texto de 20px, redes sociales. */
   --chint-icon-lg: var(--chint-space-24); /** 24 · trazo 2px. button/icon md y lg (buscar, cerrar, menú). */

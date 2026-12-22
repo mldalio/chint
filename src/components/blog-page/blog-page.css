@@ -55,11 +55,11 @@
   overflow-wrap: anywhere;
 }
 
-/* Destacados (Size=Featured, 2 por fila) y grilla (3 por fila), gap space/gap/xl. Cards del mismo alto por fila. */
+/* Destacados (Size=Featured, 2 por fila) y grilla (3 por fila). Gap space/gap/lg (24) en laptop; space/gap/xl (32) desde 1920, donde las cards son más anchas. Cards del mismo alto por fila. */
 .featured,
 .grid {
   display: grid;
-  gap: var(--chint-space-gap-xl);
+  gap: var(--chint-space-gap-lg);
   align-items: stretch;
 }
 .featured { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-start: var(--chint-space-gap-xl-2xl); }
@@ -69,6 +69,10 @@
 .grid ::slotted(*) { min-inline-size: 0; }
 /* Sin destacados (con filtros), la grilla va pegada a los títulos con el mismo aire. */
 .featured[hidden] + .grid { margin-block-start: var(--chint-space-gap-xl-2xl); }
+@media (min-width: 1920px) {
+  .featured,
+  .grid { gap: var(--chint-space-gap-xl); }
+}
 
 .status { margin: var(--chint-space-gap-xl-2xl) 0 0; color: var(--chint-color-text-tertiary); }
 

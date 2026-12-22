@@ -16,7 +16,7 @@
   background: var(--chint-color-bg-soft);
   /* Borde interno muy sutil (inside stroke de Figma): no suma alto, la píldora sigue en 24. */
   box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-subtle);
-  color: var(--chint-color-text-primary);
+  color: var(--chint-color-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

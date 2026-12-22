@@ -202,6 +202,15 @@
       }
     },
     {
+      "name": "type/body-lg-tight/leading",
+      "type": "FLOAT",
+      "alias": "font/leading/24",
+      "description": "Interlineado del estilo role/body-lg-strong-tight: 24 px en todos los modos. Títulos de card de hasta 3 líneas.",
+      "codeSyntax": {
+        "WEB": "var(--chint-type-body-lg-tight-leading)"
+      }
+    },
+    {
       "name": "type/body-xl/weight-strong",
       "type": "STRING",
       "alias": "font/weight/bold",

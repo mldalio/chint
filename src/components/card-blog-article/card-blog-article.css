@@ -15,6 +15,10 @@
   border-radius: var(--chint-radius-xl);
   overflow: hidden;
 }
+/* Hover: el borde pasa a color/border/brand (solo con mouse). El grosor no cambia. */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { border-color: var(--chint-color-border-brand); }
+}
 /* Foco: el anillo rodea toda la card (el link del título la cubre entera). */
 .card:has(.link:focus-visible) {
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
@@ -40,6 +44,7 @@
 }
 /* Play: size/play, círculo color/bg/page y triángulo color/icon/default. Decorativo. */
 .play {
+  z-index: 2;
   position: relative;
   inline-size: var(--chint-size-play);
   block-size: var(--chint-size-play);
@@ -56,10 +61,8 @@
   padding: var(--chint-space-padding-xl) var(--chint-space-padding-lg);
 }
 [data-size="featured"] .content { gap: var(--chint-space-gap-xl); }
-/* Default: los productos van al pie (Spacer de Figma). */
-[data-size="default"] .products { margin-block-start: auto; }
 
-.header { display: flex; flex-direction: column; gap: var(--chint-space-gap-md); }
+.header { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--chint-space-gap-md); }
 .meta-row {
   display: flex;
   align-items: center;
@@ -68,46 +71,34 @@
 }
 .tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
 
-/* Categoría: chip color/bg/subtle, radius/sm, padding space/padding/xs · sm. Mayúsculas por estilo. */
+/* Categoría (familia): píldora como tag/feature (radius/full): relleno color/bg/soft y borde interno color/border/subtle,
+   texto text/secondary. */
 .category {
-  padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm);
-  border-radius: var(--chint-radius-sm);
-  background: var(--chint-color-bg-subtle);
-  color: var(--chint-color-text-primary);
+  padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-bg-soft);
+  /* Borde interno de 1 px (inside stroke): no suma alto. */
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-subtle);
+  color: var(--chint-color-text-secondary);
   text-transform: uppercase;
 }
-.type { color: var(--chint-color-text-tertiary); text-transform: uppercase; }
-.meta { color: var(--chint-color-text-tertiary); }
-[data-size="featured"] .meta { flex: none; }
+.type { color: var(--chint-color-text-muted); text-transform: uppercase; }
+/* La fecha se pega al pie: en una fila de cards queda alineada aunque los títulos tengan 2 o 3 líneas. */
+.meta { margin-block-start: auto; color: var(--chint-color-text-tertiary); }
 
-.text { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); }
+/* Título y fecha: gap space/gap/md (16). */
+.text { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--chint-space-gap-md); }
 .title { color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
-::slotted([slot="title"]) { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+/* Título: máximo 3 líneas (ideal 2); lo que sobra se corta con «…». */
+::slotted([slot="title"]) {
+  margin: 0; font: inherit; color: inherit; letter-spacing: inherit;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
 .link { color: inherit; text-decoration: none; outline: none; }
 /* El link del título cubre toda la card. */
 .link::after { content: ""; position: absolute; inset: 0; z-index: 0; }
 
-/* Productos relacionados: por encima del link de la card. Gap space/gap/sm-md; links con gap space/gap/sm y
-   separador border/default en color/border/subtle. */
-.products {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--chint-space-gap-sm-md);
-}
-.products-label { color: var(--chint-color-text-tertiary); text-transform: uppercase; }
-.product-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm); }
-::slotted([slot="products"]) {
-  color: var(--chint-color-text-primary);
-  text-decoration: underline;
-  border-radius: var(--chint-radius-xs);
-}
-::slotted([slot="products"]:not(:last-child)) {
-  padding-inline-end: var(--chint-space-padding-sm);
-  border-inline-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
-}
-::slotted([slot="products"]:focus-visible) {
-  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
-  outline-offset: 2px;
-}
