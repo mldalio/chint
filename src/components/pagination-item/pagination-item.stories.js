@@ -6,7 +6,7 @@ import readme from './README.md?raw';
 const item = ({ label = '', ...props }) => `<chint-pagination-item ${attrs(props)}>${label}</chint-pagination-item>`;
 
 export default {
-  title: '2 · Navegación/pagination-item',
+  title: 'Navegación/pagination-item',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { type: 'page', label: '2', current: false, 'show-label': false, disabled: false, href: '#' },

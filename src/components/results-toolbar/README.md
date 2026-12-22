@@ -55,5 +55,5 @@ El orden lo maneja el `<chint-field-dropdown>` del slot (`change`, `.value`).
 - Fila de arriba: la cantidad a la izquierda y «Ordenar por» al extremo derecho, en texto (`<chint-field-dropdown type="text" label-inside>`: «Ordenar por: valor ⌄»). Lo pone la barra: la página solo entrega el dropdown en el slot `sort`.
 - Desde 1024 px, debajo: buscador (todo el ancho que queda) y selector de vista, los dos blancos con borde. Ya no se alinea con la grilla (se quitó `--chint-results-toolbar-trailing`).
 - Por debajo de 1024 px: buscador a todo el ancho; Filtros (izquierda) y vista (derecha, solo Tablet); chips.
-- Sin buscador (05 Descargas): solo la fila de la cantidad y el orden.
+- Sin buscador (05 Descargas), desde 1024: la cantidad y «Ordenar por» (y la vista, si está) comparten una sola fila, con el orden en la última columna de la grilla (`data-inline`).
 - Desde 2026-12-21 el orden y la vista ya no llevan relleno gris (`fill`); son blancos con borde, como la barra de búsqueda.

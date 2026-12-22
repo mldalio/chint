@@ -8,7 +8,7 @@ const header = ({ title, count, open, 'show-count': showCount }) =>
   `<chint-product-group-header ${open ? 'open' : ''} ${showCount ? 'show-count' : ''}>${title}${count ? `<span slot="count">${count}</span>` : ''}</chint-product-group-header>`;
 
 export default {
-  title: '5 · Contenido y datos/product-group-header',
+  title: 'Contenido y datos/product-group-header',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Bobinas', count: '6', open: true, 'show-count': true },

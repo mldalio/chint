@@ -28,7 +28,7 @@ const withTrigger = (args) => {
 };
 
 export default {
-  title: '8 · Overlays/modal-product-downloads',
+  title: 'Overlays/modal-product-downloads',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } }, layout: 'padded' },
   args: { 'show-image': true, image: IMG, name: 'NXC-25 110V 50/60Hz', description: 'Contactor 3 polos + Aux. 1NA', rows: ROWS },

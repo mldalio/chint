@@ -11,7 +11,7 @@ const stat = ({ value, label, description, ...props }) => `
   </chint-stat-item>`;
 
 export default {
-  title: '5 · Contenido y datos/stat-item',
+  title: 'Contenido y datos/stat-item',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { type: 'card', value: '+1.300', label: 'productos disponibles', description: 'Descripción breve del dato.', 'show-description': false },

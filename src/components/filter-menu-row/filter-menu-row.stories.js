@@ -7,7 +7,7 @@ const row = ({ label = 'Subfamilia', value = 'Disyuntor', ...props } = {}) =>
   `<chint-filter-menu-row ${attrs(props)}>${label}${value ? `<span slot="value">${value}</span>` : ''}</chint-filter-menu-row>`;
 
 export default {
-  title: '4 · Controles y formularios/filter-menu-row',
+  title: 'Controles y formularios/filter-menu-row',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Subfamilia', value: 'Disyuntor', 'show-value': true },

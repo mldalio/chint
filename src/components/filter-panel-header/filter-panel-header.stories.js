@@ -8,7 +8,7 @@ const header = ({ title = 'Filtrar', clear = 'Limpiar filtros', ...props } = {})
   `<chint-filter-panel-header ${attrs(props)}>${title}${clear ? `<span slot="clear-label">${clear}</span>` : ''}</chint-filter-panel-header>`;
 
 export default {
-  title: '4 · Controles y formularios/filter-panel-header',
+  title: 'Controles y formularios/filter-panel-header',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Filtrar', clear: 'Limpiar filtros', 'show-clear': true },

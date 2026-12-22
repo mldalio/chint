@@ -4,7 +4,7 @@ import './search.js';
 import readme from './README.md?raw';
 
 export default {
-  title: '3 · Acciones/search',
+  title: 'Acciones/search',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Ver todos los resultados para “contactor”', href: '#' },

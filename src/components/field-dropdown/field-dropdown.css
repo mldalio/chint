@@ -73,11 +73,11 @@
 
 /* ---------- Fill: relleno gris plano (decisión 2026-12-18) ----------
    Sin borde visible ni sombra; hover y foco con mouse pasan a blanco con el anillo suave de search/bar (border/brand-soft);
-   abierto o con foco, además, la línea color/border/brand. Lo usan results/toolbar («Ordenar por») y el formulario de
-   09 Contacto. Gris color/bg/soft, el mismo de la caja de filtros (filter/group Box). Un formulario puede pedir otro gris con
-   --chint-field-fill (09 Contacto lo define para sus campos). TODO (diseño): agregar la propiedad a Figma. */
+   abierto o con foco, además, la línea color/border/brand. Hoy lo usa solo el formulario de 09 Contacto (results/toolbar ya no:
+   su orden es Type=text). Gris color/bg/subtle; un formulario puede pedir otro con --chint-field-fill (09 Contacto lo define
+   para sus campos). TODO (diseño): agregar la propiedad a Figma. */
 :host([fill]) .control {
-  background: var(--chint-field-fill, var(--chint-color-bg-soft));
+  background: var(--chint-field-fill, var(--chint-color-bg-subtle));
   border-color: transparent;
   box-shadow: none;
   transition: background 120ms ease, box-shadow 120ms ease;

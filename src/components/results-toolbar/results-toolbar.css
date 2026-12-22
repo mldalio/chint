@@ -44,6 +44,8 @@
   column-gap: var(--chint-space-gap-md);
 }
 .toolbar:not([data-compact]) .count { grid-column: 1 / -1; }
+/* Sin buscador: la cantidad ocupa todas las columnas menos la última y comparte fila con «Ordenar por» · vista. */
+.toolbar[data-inline] .count { grid-column: 1 / -2; }
 .toolbar:not([data-compact]) .search { grid-column: 1 / -2; }
 .toolbar:not([data-compact]) .actions {
   grid-column: -2 / -1;

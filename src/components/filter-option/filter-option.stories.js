@@ -8,7 +8,7 @@ const option = ({ label = '2 polos', count = '8', ...props }) =>
   `<chint-filter-option ${attrs(props)}>${label}${count !== '' ? ` <span slot="count">${count}</span>` : ''}</chint-filter-option>`;
 
 export default {
-  title: '4 · Controles y formularios/filter-option',
+  title: 'Controles y formularios/filter-option',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: '2 polos', count: '8', control: 'checkbox', 'show-count': true, 'show-icon': false, icon: 'file-text', selected: false, disabled: false, name: 'polos', value: '2' },

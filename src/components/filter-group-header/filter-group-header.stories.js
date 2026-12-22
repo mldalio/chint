@@ -7,7 +7,7 @@ import readme from './README.md?raw';
 const header = ({ title = 'Cantidad de polos', ...props } = {}) => `<chint-filter-group-header ${attrs(props)}>${title}</chint-filter-group-header>`;
 
 export default {
-  title: '4 · Controles y formularios/filter-group-header',
+  title: 'Controles y formularios/filter-group-header',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Cantidad de polos', open: false },

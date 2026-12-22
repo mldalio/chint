@@ -5,7 +5,7 @@ import './product-see-more.js';
 import readme from './README.md?raw';
 
 export default {
-  title: '5 · Contenido y datos/product-see-more',
+  title: 'Contenido y datos/product-see-more',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { text: 'Ver las 6 bobinas ↓', open: false },

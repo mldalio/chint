@@ -7,7 +7,7 @@ const row = ({ code, desc, href, last }) =>
   `<chint-product-accessory-row ${href ? `href="${href}"` : ''} ${last ? 'last' : ''}><span slot="code">${code}</span>${desc}</chint-product-accessory-row>`;
 
 export default {
-  title: '5 · Contenido y datos/product-accessory-row',
+  title: 'Contenido y datos/product-accessory-row',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { code: 'AX-3X/02', desc: 'Contacto auxiliar de montaje superior p/NXC series · 2NC', href: '#', last: false },

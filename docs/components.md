@@ -270,7 +270,7 @@
 > Label: "Show Label" lo muestra arriba del control; "Label inside" lo muestra dentro, antes del valor ("Label: Valor"). Usar uno u otro. El menú abierto queda anclado 8 px debajo del control con o sin label.
 
 - Props: Label, Show Label, Label inside, State (Closed · Open). 2 variantes; el texto del valor está enlazado a la variable string `dropdown/value`. En código: slot `label`, `show-label`, `label-inside`, `open`, slot `options`; form-associated (`name`, `value`), emite `input` y `change`.
-- 2026-12-18: propiedad `fill` (gris plano, sin borde ni sombra) solo en código; la usan results/toolbar y 09 Contacto. Pendiente en Figma.
+- 2026-12-18: propiedad `fill` (gris plano, sin borde ni sombra) solo en código. 2026-12-22: la usa solo 09 Contacto y su único gris es `bg/subtle` (se quitó el gris `bg/soft` de results/toolbar, que ya no se usaba). Pendiente en Figma.
 
 ## variant/option
 

@@ -13,7 +13,7 @@ const link = ({ title, detail, image, action, href }) => `
   </chint-product-compatibility-link>`;
 
 export default {
-  title: '5 · Contenido y datos/product-compatibility-link',
+  title: 'Contenido y datos/product-compatibility-link',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Encaja en 2 contactores', detail: 'NXC-25 y NXC-32, del rango 25-38A.', image: IMG, action: '', href: '#compatibilidad' },

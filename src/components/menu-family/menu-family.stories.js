@@ -8,7 +8,7 @@ const item = ({ label, ...props }) => `<chint-menu-family ${attrs(props)}>${labe
 const FAMILIES = ['Riel DIN', 'Comando y señalización', 'Automatización', 'Energía solar'];
 
 export default {
-  title: '2 · Navegación/menu-family',
+  title: 'Navegación/menu-family',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Riel DIN', device: 'desktop', selected: false, href: '#' },

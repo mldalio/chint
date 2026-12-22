@@ -4,7 +4,7 @@ import './product-table-header.js';
 import readme from './README.md?raw';
 
 export default {
-  title: '5 · Contenido y datos/product-table-header',
+  title: 'Contenido y datos/product-table-header',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { title: 'Eléctricas' },

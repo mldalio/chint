@@ -9,7 +9,7 @@ Herramienta de desarrollo para documentar y probar cada componente real en aisla
 - **Qué se actualiza solo:** cualquier cambio en el `.js` o `.css` del componente, o en los tokens (`npm run tokens`), se ve en Storybook al guardar (recarga en vivo), en todas las stories que lo usan. Las páginas de Fundamentos (color, tipografía, espaciado, forma) leen `tokens/tokens.json` y también se actualizan solas.
 - **Qué NO se actualiza solo:** la story misma. Si un componente gana una prop, una variante o un estado nuevo, hay que sumarlo a su story (`args`/`argTypes` y la grilla de variantes) y al README. Si no se suma, el componente funciona pero Storybook no lo muestra ni lo documenta.
 - **Reiniciar el servidor** (`Ctrl+C` y `npm run storybook`) cuando cambia `.storybook/main.js` o `preview.js`, o cuando se agregan archivos nuevos de stories que el servidor no detecta. Si algo que existe en el repo no aparece en el menú, casi siempre es un servidor viejo.
-- Dónde mirar: menú de la izquierda. Fundamentos (tokens) está arriba de todo, después las secciones del Anexo A (2 · Navegación, 3 · Acciones…). Cada componente tiene `Docs` (README + props + todas las stories) y sus stories sueltas.
+- Dónde mirar: menú de la izquierda. Fundamentos (tokens) está arriba de todo, después las secciones del Anexo A (Navegación, Acciones…). Cada componente tiene `Docs` (README + props + todas las stories) y sus stories sueltas.
 
 ## Proceso de trabajo (dos personas + IA)
 
@@ -45,26 +45,37 @@ npm run storybook      # http://localhost:6006
 src/components/<nombre>/<nombre>.stories.js
 ```
 
-El menú sigue las secciones del Anexo A de DESIGN.md: `title: '3 · Acciones/button'`.
+El menú sigue las secciones del Anexo A de DESIGN.md: `title: 'Acciones/button'` (sin números: el orden lo define `storySort` en `.storybook/preview.js`).
 
 ## Plantilla de una story
 
 Partir de `tag-feature.stories.js` (el caso más simple) o de `button.stories.js` y `field-dropdown.stories.js` (con interacción):
 
 1. `title` con la sección del Anexo A, `tags: ['autodocs']` y el README del componente como descripción (`import readme from './README.md?raw'`).
-2. `args` y `argTypes` **idénticos a Figma** (Type, Size, Show …, en kebab-case), con la descripción de cada prop. Los booleanos son atributos de presencia.
-3. Una story `Playground` con todos los controles.
-4. Una story por eje de variantes de Figma (tipo, tamaño, estado), en grilla (`grid`).
-5. Casos de contenido: texto largo, vacío, sin imagen; y de ancho (`box`).
-6. Estados de interacción (Hover, Focus, Pressed) no son props: se ven con el mouse o el teclado. Los de datos (`selected`, `open`, `disabled`, `error`) sí tienen story.
-7. Interacción con `play` solo donde hay comportamiento (abrir, elegir, teclado). `userEvent.tab()` no atraviesa el Shadow DOM: usar `focusInside` y `press` de `helpers.js`. El orden real de Tab se verifica a mano.
+2. `args` y `argTypes` **iguales a las props del código** (en kebab-case, booleanos como atributos de presencia), cada uno con su descripción. Storybook sigue el código, no Figma: si una prop existe en el componente, está en la story.
+3. Los mismos nombres de story en todos los componentes, en este orden. Se usan los que el componente necesita:
+
+| Story | Qué lleva | Cuándo |
+| --- | --- | --- |
+| `Playground` | Una instancia con todos los controles | Siempre |
+| `Variants` | **Todos los ejes de diseño** del componente (type, size, tone, layout, fill…), en una grilla con una celda por opción | Siempre que haya más de una opción de diseño |
+| `States` | Lo que depende de datos o de la app: `selected`, `open`, `disabled`, `error`, `loading` | Si el componente tiene estados |
+| `Content` | Texto largo, vacío, sin imagen, pocas o muchas opciones | Si el contenido puede romperlo |
+| `Constraints` | Ancho de contenedor chico (el ancho del contenedor no es el de la pantalla) | Si el componente se adapta a su ancho |
+| `Interaction` | Secuencia con `play` (abrir, elegir, teclado) | Solo con comportamiento |
+
+   - **Cada variante nueva va en `Variants`**, en la misma tarea que la agrega. No se crean stories sueltas por variante (`Fill`, `Layouts`, `Sizes`…): una celda con su rótulo alcanza, y si necesita explicación, va en el comentario de la story (aparece en la página Docs).
+   - Después de estas, pueden ir stories propias solo si muestran algo que no cabe en la grilla (el componente dentro de su contexto real, por ejemplo).
+4. Estados de interacción (Hover, Focus, Pressed) no son props: se ven con el mouse o el teclado.
+5. `play` solo donde hay comportamiento. `userEvent.tab()` no atraviesa el Shadow DOM: usar `focusInside` y `press` de `helpers.js`. El orden real de Tab se verifica a mano.
 
 Reglas del proyecto que siguen valiendo: solo tokens `--chint-*` (los `#hex` de `helpers.js` son de andamiaje de la grilla, no de componentes), nada que Figma no tenga, y la descripción del componente se copia de Figma, no se inventa.
 
 ## Qué entra y qué no
 
 - Entran los componentes reales y sus variantes definitivas.
-- **No entran** las exploraciones de diseño (`demo/exploracion-*.html`) ni variantes sin decidir. Esas viven en una rama `explore/...` local, sin subir; cuando una variante se define, pasa a una rama `feat/` con su story.
+- **No entran** las exploraciones de diseño (`demo/exploracion-*.html`) ni variantes sin decidir. Las pruebas («probemos cómo se vería…») se hacen en una rama `explore/<tema>`, sin mergear a `main` ni subir; así una prueba nunca queda como story. Cuando la persona decide quedarse con una variante, se pasa a una rama `feat/` y recién ahí se suma a `Variants`, con su README y docs.
+- Los controles del panel de Storybook solo cambian el componente en el navegador. Si aparece «You modified this story», **no guardar** (Reset controls): guardar escribe esos valores en el archivo `.stories.js`.
 - Una story nueva o cambiada se hace en una rama `feat/` o `docs/`, como el resto.
 
 ## Pendientes

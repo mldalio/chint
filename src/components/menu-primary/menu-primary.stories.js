@@ -7,7 +7,7 @@ import readme from './README.md?raw';
 const item = ({ label, ...props }) => `<chint-menu-primary ${attrs(props)}>${label}</chint-menu-primary>`;
 
 export default {
-  title: '2 · Navegación/menu-primary',
+  title: 'Navegación/menu-primary',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Productos', device: 'desktop', submenu: true, open: false, current: false, href: '', disabled: undefined },

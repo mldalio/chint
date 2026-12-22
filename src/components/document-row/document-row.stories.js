@@ -3,7 +3,7 @@ import './document-row.js';
 import readme from './README.md?raw';
 
 export default {
-  title: '5 · Contenido y datos/document-row',
+  title: 'Contenido y datos/document-row',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { icon: 'datasheet', title: 'Ficha técnica', meta: 'PDF · 1,2 MB', href: '#' },

@@ -1007,3 +1007,10 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Tokens nuevos de color: `color/text/muted` (neutral/500, 3,2:1: no cumple AA, solo etiquetas decorativas), `color/text/accent` y `color/border/accent` (hoy sin uso).
 - Portadas provisorias de las cards: fondo gris `bg/subtle`, trama de circuito con transparencias de azul de marca, celeste de acento y gris, producto y título en gris al 45 %; sin logo, sin nombre de familia y sin sombras. Las cards de video llevan el play directo sobre la portada. Se generan con `scripts/portadas-blog.mjs`; las definitivas las diseña el equipo.
 - article-page: banda oscura `bg/inverse` con brillo de marca, portada 1360:640 y reproductor de YouTube en el lugar (iframe `youtube-nocookie`) cuando `video-href` es un enlace de YouTube.
+
+## 2026-12-22 — Orden de Storybook y exploraciones
+
+- Los títulos de las stories ya no llevan número ("Acciones/button", no "3 · Acciones/button"): el orden del menú lo define `storySort` en `.storybook/preview.js`.
+- Storybook sigue el código, no Figma: toda prop de diseño que existe en el componente (type, size, fill, layout…) va en la story **Variants**; los estados de datos o interacción en **States**; el resto con los nombres fijos Playground, Variants, States, Content, Constraints, Interaction.
+- Las pruebas visuales no se vuelven stories: viven en una rama `explore/<tema>` sin mergear (AGENTS.md · Storybook). Una variante pasa a Variants solo cuando se decide quedarse con ella.
+- field/dropdown: `fill` tiene un solo gris (`bg/subtle`, el de Contacto). Se quitó `bg/soft` como valor por defecto porque ninguna pantalla lo usaba desde que results/toolbar pasó a Type=text.

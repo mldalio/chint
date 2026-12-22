@@ -120,7 +120,10 @@ export class ChintResultsToolbar extends ChintElement {
     // Desktop: filas explícitas (cantidad · buscador y orden/vista · chips), sin depender del autoplacement.
     let r = 1;
     const place = (node, shown, same) => { node.style.gridRow = !compact && shown ? String(same ? r : r++) : ''; };
-    place(this._count, count);
+    // Sin buscador (05 Descargas): la cantidad y el orden · vista comparten fila.
+    const inline = !compact && !search && count && !this._actions.hidden;
+    this._toolbar.toggleAttribute('data-inline', inline);
+    place(this._count, count, inline);
     place(this._search, search, true);
     place(this._actions, !this._actions.hidden, true);
     if (search || !this._actions.hidden) r++;

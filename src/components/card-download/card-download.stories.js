@@ -14,7 +14,7 @@ const card = ({ title, description, image, action, ...props }) => `
   </chint-card-download>`;
 
 export default {
-  title: '6 · Cards y bloques/card-download',
+  title: 'Cards y bloques/card-download',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { media: 'image', icon: 'file-text', title: 'Catálogo general 2026', description: 'PDF · 12 MB', image: img, action: 'Descargar' },
@@ -33,7 +33,7 @@ export default {
 export const Playground = {};
 
 /** Media = Image · Icon. */
-export const MediaTypes = {
+export const Variants = {
   render: (args) => grid([
     ['image', box(360, card({ ...args, media: 'image' }))],
     ['icon', box(360, card({ ...args, media: 'icon', title: 'Documentación técnica', description: 'Fichas técnicas, manuales, catálogos y certificados listos para descargar.', action: 'Ir a Descargas' }))],

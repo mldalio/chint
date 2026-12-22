@@ -10,7 +10,7 @@ const group = (name, checked, extra = {}) => `<div role="radiogroup" aria-label=
   ${['B', 'C', 'D'].map((v) => radio({ name, value: v, label: `Curva ${v}`, checked: v === checked, ...extra })).join('')}</div>`;
 
 export default {
-  title: '4 · Controles y formularios/control-radio',
+  title: 'Controles y formularios/control-radio',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Curva C', checked: false, disabled: false, name: 'curva', value: 'C' },

@@ -19,7 +19,7 @@ const DATA = [
 const rows = (extra, { selected = 1, name = 'variante' } = {}) => DATA.map(([code, a], i) => row({ type: 'row', name, value: code, code, a, selected: i === selected, ...extra })).join('');
 
 export default {
-  title: '4 · Controles y formularios/variant-table-row',
+  title: 'Controles y formularios/variant-table-row',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { type: 'row', code: 'NXB-63 2P C20 6kA', 'attr-1': '20 A', 'attr-2': '2P', 'attr-3': 'C', 'attr-4': '6 kA', 'show-attr-3': true, 'show-attr-4': true, selected: false, name: 'variante', value: 'NXB-63-2P-C20' },

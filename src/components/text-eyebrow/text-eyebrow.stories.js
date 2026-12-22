@@ -4,7 +4,7 @@ import './text-eyebrow.js';
 import readme from './README.md?raw';
 
 export default {
-  title: '5 · Contenido y datos/text-eyebrow',
+  title: 'Contenido y datos/text-eyebrow',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Nosotros' },

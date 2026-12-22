@@ -8,7 +8,7 @@ const cb = ({ label = 'Opción', ...props }) =>
   `<label style="display:inline-flex;align-items:center;gap:var(--chint-space-gap-sm)"><chint-control-checkbox ${attrs(props)}></chint-control-checkbox> ${label}</label>`;
 
 export default {
-  title: '4 · Controles y formularios/control-checkbox',
+  title: 'Controles y formularios/control-checkbox',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: '2 polos', checked: false, disabled: false, name: 'polos', value: '2' },

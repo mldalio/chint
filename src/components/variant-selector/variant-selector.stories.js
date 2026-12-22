@@ -18,7 +18,7 @@ const dropdown = (name, values, selected) =>
 const wrap = (html, w = 420) => `<div style="width:${w}px;min-height:0">${html}</div>`;
 
 export default {
-  title: '4 · Controles y formularios/variant-selector',
+  title: 'Controles y formularios/variant-selector',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { attribute: 'Tensión de bobina:', hint: '', 'show-value': true, 'show-control': true, 'show-hint': false },

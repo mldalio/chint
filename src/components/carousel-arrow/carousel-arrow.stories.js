@@ -4,7 +4,7 @@ import './carousel-arrow.js';
 import readme from './README.md?raw';
 
 export default {
-  title: '7 · Media/carousel-arrow',
+  title: 'Media/carousel-arrow',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { direction: 'previous', disabled: false },
@@ -20,7 +20,7 @@ export default {
 export const Playground = {};
 
 /** Direction: previous · next. */
-export const Directions = {
+export const Variants = {
   render: () => grid([
     ['previous', '<chint-carousel-arrow direction="previous"></chint-carousel-arrow>'],
     ['next', '<chint-carousel-arrow direction="next"></chint-carousel-arrow>'],

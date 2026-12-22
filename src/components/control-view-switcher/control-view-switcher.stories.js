@@ -7,7 +7,7 @@ import readme from './README.md?raw';
 const sw = (props) => `<chint-control-view-switcher ${attrs(props)}></chint-control-view-switcher>`;
 
 export default {
-  title: '4 · Controles y formularios/control-view-switcher',
+  title: 'Controles y formularios/control-view-switcher',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { 'active-view': 'list' },

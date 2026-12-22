@@ -45,7 +45,7 @@ const opener = (Story, { args }) => {
 };
 
 export default {
-  title: '4 · Controles y formularios/filter-drawer',
+  title: 'Controles y formularios/filter-drawer',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   decorators: [opener],

@@ -3,7 +3,7 @@ import './tag-feature.js';
 import readme from './README.md?raw';
 
 export default {
-  title: '5 · Contenido y datos/tag-feature',
+  title: 'Contenido y datos/tag-feature',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: '220 VCA' },
