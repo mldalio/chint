@@ -52,6 +52,7 @@ const T = {
   filtersCount: (n) => `Filtros (${n})`,
   clear: 'Borrar filtros',
   apply: (n) => `Ver ${fmt.format(n)} resultados`,
+  chip: (label, v) => `${label}: ${v}`,
   removeChip: (label, v) => `Quitar filtro ${label}: ${v}`,
   skip: 'Ir a los resultados',
   retry: 'Reintentar',
@@ -69,6 +70,7 @@ const T = {
   loading: 'Cargando productos…',
   error: 'No se pudieron cargar los productos.',
   notFound: 'No encontramos esta categoría.',
+  allProducts: 'Ver todos los productos',
 };
 
 const el = (tag, attrs = {}, ...children) => {
@@ -180,7 +182,8 @@ export class ChintProductsPage extends ChintElement {
     this.removeAttribute('aria-busy');
     setLoading(this._skeleton, this._status, false);
     if (!listing) {
-      this._status.textContent = T.notFound;
+      // Con un link de vuelta al listado completo (audit 2026-12-23).
+      this._status.replaceChildren(T.notFound, ' ', el('a', { href: '/productos' }, T.allProducts));
       return;
     }
     this._status.textContent = '';
@@ -439,7 +442,8 @@ export class ChintProductsPage extends ChintElement {
    * solo se agregan, se quitan o se reordenan los que cambian.
    */
   _renderFilters() {
-    const { groups } = applyFilters(this._listing, this._selection);
+    // Mismos argumentos que _syncFilters y _renderResults: applyFilters devuelve el resultado ya calculado.
+    const { groups } = applyFilters(this._listing, this._selection, this._opts());
     this._signature = groups.map((g) => `${g.key}:${g.options.map((o) => o.value).join('|')}`).join('||');
     this._groupCache ??= new Map();
     const shown = groups.map((g, i) => {
@@ -532,10 +536,10 @@ export class ChintProductsPage extends ChintElement {
 
     // Chips de lo aplicado, con × (el único lugar donde se usan chips); «Borrar filtros» lo pone results/toolbar.
     for (const c of this._toolbar.querySelectorAll('[slot="applied"]')) c.remove();
-    // El aria-label nombra el filtro («Quitar filtro Corriente: 10A»): el valor solo puede ser ambiguo.
+    // El chip dice qué filtro aplica («Corriente: 10A», audit 2026-12-23): el valor solo puede ser ambiguo.
     const labelOf = (key) => this._listing.filters.find((f) => f.key === key)?.label ?? key;
     this._toolbar.append(...applied.map(({ key, value }) => {
-      const chip = el('chint-chip-filter', { slot: 'applied', selected: true, 'show-close': true, 'aria-label': T.removeChip(labelOf(key), value) }, value);
+      const chip = el('chint-chip-filter', { slot: 'applied', selected: true, 'show-close': true, 'aria-label': T.removeChip(labelOf(key), value) }, T.chip(labelOf(key), value));
       chip.addEventListener('change', () => this._toggle(key, value, false));
       return chip;
     }));

@@ -169,6 +169,22 @@ export async function getListing({ category = null, family = null, query = '' } 
   };
 }
 
+// Memo por listado (audit 2026-12-23): la página pide lo mismo varias veces por clic (filtros, chips, grilla) y
+// filterKeys corre dentro de cleanSelection y de applyFilters. Cada listado guarda sus últimos resultados; quien los
+// recibe no los modifica.
+const memo = new WeakMap();
+const MEMO_SIZE = 32;
+const cached = (listing, key, compute) => {
+  let m = memo.get(listing);
+  if (!m) memo.set(listing, (m = new Map()));
+  if (!m.has(key)) {
+    if (m.size >= MEMO_SIZE) m.delete(m.keys().next().value);
+    m.set(key, compute());
+  }
+  return m.get(key);
+};
+const selectionKey = (selection) => JSON.stringify(Object.keys(selection).sort().map((k) => [k, selection[k]]));
+
 const valueOf = (p, key) => (key === TYPE_FILTER ? p.type : key === SUBFAMILY_FILTER ? p.subfamily : p.attrs?.[key]) ?? null;
 
 /**
@@ -194,6 +210,10 @@ function scopeProducts(listing, selection) {
  */
 export function filterKeys(listing, selection = {}) {
   if (!listing.scope) return listing.filters.map((f) => f.key);
+  return cached(listing, `keys:${selectionKey(selection)}`, () => computeFilterKeys(listing, selection));
+}
+
+function computeFilterKeys(listing, selection) {
   const pool = scopeProducts(listing, selection);
   const typeKey = listing.scope.types ? [TYPE_FILTER] : [];
   const attrs = visibleFilters(pool);
@@ -276,6 +296,10 @@ const relevance = (p, q) => {
  *   groups son solo los filtros que se muestran con esa selección (filterKeys); selection es la selección sin lo que ya no aplica.
  */
 export function applyFilters(listing, selection = {}, { query = '', sort = 'recomendados' } = {}) {
+  return cached(listing, `apply:${selectionKey(selection)}|${query}|${sort}`, () => computeFilters(listing, selection, query, sort));
+}
+
+function computeFilters(listing, selection, query, sort) {
   selection = cleanSelection(listing, selection);
   const terms = words(query);
   const base = terms.length ? listing.products.filter((p) => matchesQuery(p, terms)) : listing.products;
@@ -294,9 +318,15 @@ export function applyFilters(listing, selection = {}, { query = '', sort = 'reco
     const values = optionValues(listing, selection, f.key);
     // Los tipos se cuentan sin los otros filtros: cambiar de tipo no se bloquea por lo elegido en el tipo anterior.
     const pool = f.key === TYPE_FILTER ? base : base.filter((p) => match(p, f.key));
+    // Una sola pasada por los productos para contar todas las opciones (antes, una pasada por opción).
+    const counts = new Map();
+    for (const p of pool) {
+      const v = valueOf(p, f.key);
+      if (v !== null) counts.set(v, (counts.get(v) ?? 0) + 1);
+    }
     const options = [...values].sort(collator.compare).map((value) => ({
       value,
-      count: pool.filter((p) => valueOf(p, f.key) === value).length,
+      count: counts.get(value) ?? 0,
       selected: Boolean(selection[f.key]?.includes(value)),
     }));
     return { key: f.key, label: f.label, options };

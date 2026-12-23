@@ -51,7 +51,7 @@ Filtros, texto buscado, orden y página quedan en la URL (`history.replaceState`
 
 - Cargando: `aria-busy="true"` y «Cargando productos…» (`role="status"`). El catálogo queda guardado en la sesión
   (`src/data/catalogo.js`, 30 min): las páginas siguientes de la visita no lo vuelven a pedir.
-- Error de datos: «No se pudieron cargar los productos.» con «Reintentar» (button Secondary) · Slug inexistente: «No encontramos esta categoría.»
+- Error de datos: «No se pudieron cargar los productos.» con «Reintentar» (button Secondary) · Slug inexistente: «No encontramos esta categoría.» con el link «Ver todos los productos» (`/productos`).
 - Sin resultados con los filtros: «No hay productos con estos filtros.» (las opciones en 0 quedan deshabilitadas, así que solo pasa con una URL armada a mano). Sin resultados para el texto buscado: «No encontramos productos para “…”. Probá con otro código o modelo.» (como el buscador del navbar).
 - Imagen de la base que no carga: se quita y se ve placeholder/image.
 
@@ -61,11 +61,16 @@ Filtros, texto buscado, orden y página quedan en la URL (`history.replaceState`
 - «Ir a los resultados» (≥ 1024): link de salto oculto hasta recibir el foco, antes de la columna de filtros; lleva el foco a la grilla.
 - «Cargar más productos» pasa el foco a la primera card nueva.
 - La cantidad de productos se anuncia (`aria-live="polite"`) al filtrar.
-- Chips con nombre «Quitar filtro <filtro>: <valor>» (el texto visible sigue siendo solo el valor).
+- Chips «<filtro>: <valor>» («Corriente: 10A», 2026-12-23), con nombre accesible «Quitar filtro <filtro>: <valor>».
 
 ## Rendimiento
 
 - El panel de filtros de Tablet y Mobile arma las opciones de cada filtro la primera vez que se abre su Detalle (antes se creaban todas al cargar, también en Desktop).
+- `applyFilters` y `filterKeys` (`src/data/listado.js`) guardan sus últimos resultados por listado: la página los pide varias veces por clic (filtros, chips, grilla) y solo el primero calcula. Los conteos se hacen en una sola pasada por filtro.
+
+## Storybook
+
+`Páginas/products-page`: Playground (Productos), Nivel: categoría, Nivel: familia, States (categoría que no existe) y Mobile. Usa los datos reales de Typesense, como la demo: la primera carga baja el catálogo y puede tardar. El error de datos se prueba en la demo (`/demo/productos.html?error`).
 
 ## Pendientes (TODO)
 

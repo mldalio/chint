@@ -9,6 +9,15 @@
   color: var(--chint-color-text-tertiary);
 }
 .status[hidden] { display: none; }
+/* «Ver todos los productos» cuando la categoría no existe. */
+.status a { color: var(--chint-color-text-link); }
+@media (hover: hover) and (pointer: fine) {
+  .status a:hover { color: var(--chint-color-text-link-hover); }
+}
+.status a:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
 /* «Reintentar» después de un error de carga (chint-button: [hidden] lo oculta la base). */
 .retry { margin-inline: var(--chint-layout-gutter); }
 

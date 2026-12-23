@@ -29,7 +29,7 @@ export default {
     options: {
       storySort: {
         order: ['Bienvenida', 'Fundamentos', 'Navegación', 'Acciones', 'Controles y formularios',
-          'Contenido y datos', 'Cards y bloques', 'Media', 'Overlays', 'Ficha de producto', 'Componentes — Blog', 'Exploraciones'],
+          'Contenido y datos', 'Cards y bloques', 'Media', 'Overlays', 'Ficha de producto', 'Componentes — Blog', 'Páginas', 'Exploraciones'],
       },
     },
   },

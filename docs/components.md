@@ -84,7 +84,7 @@
 
 > Etiqueta solo visual (no interactiva) para características técnicas. Unifica chip/característica y chip/característica interactiva.
 
-- 2026-12-22: en código va en `role/label-strong` (bold) y `text/muted`, sobre `bg/soft` con borde interno `border/subtle`.
+- 2026-12-22: en código va en `role/label-strong` (bold) sobre `bg/soft` con borde interno `border/subtle`. 2026-12-23: texto en `text/secondary` (antes `text/muted`, 3,2:1, no llegaba a AA).
 
 ## text/eyebrow
 

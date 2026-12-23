@@ -80,6 +80,6 @@ Reglas del proyecto que siguen valiendo: solo tokens `--chint-*` (los `#hex` de 
 
 ## Pendientes
 
-- Stories de las páginas completas (home, productos, ficha, nosotros, descargas, contacto, blog y artículo): dependen de datos de ejemplo y todavía no se decidió cómo mostrarlas. Los componentes sueltos ya tienen story (72 de 84 carpetas; quedan afuera accent, icon-glass, pattern-circuit y bento-categories, que son piezas internas o una exploración). Las stories se revisaron renderizando cada una, pero los `play` (interacciones) no se corrieron: mirar el panel Interactions al abrir cada story.
+- Stories de las páginas completas: `Páginas/products-page` ya existe (2026-12-23) y usa los datos reales de Typesense, como la demo; faltan home, ficha, nosotros, descargas, contacto, blog y artículo. Los componentes sueltos ya tienen story (72 de 84 carpetas; quedan afuera accent, icon-glass, pattern-circuit y bento-categories, que son piezas internas o una exploración). Las stories se revisaron renderizando cada una, pero los `play` (interacciones) no se corrieron: mirar el panel Interactions al abrir cada story.
 - Dónde se publica para que el equipo lo vea sin instalarlo.
 - Opcional: `typescript@^6` como devDependency (Storybook lo avisa).
