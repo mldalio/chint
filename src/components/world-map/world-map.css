@@ -81,7 +81,7 @@
   transition: fill 0.4s var(--ease);
 }
 .hub[data-active] .pin { fill: var(--chint-color-bg-brand); }
-.home .pin { fill: var(--chint-color-bg-brand); }
+.home .pin { fill: var(--chint-color-bg-brand); stroke: var(--chint-color-bg-page); stroke-width: 4; }
 .pulse {
   fill: var(--chint-color-bg-brand);
   opacity: 0.35;
@@ -89,8 +89,9 @@
   transform-origin: center;
   animation: chint-world-map-pulse 2s var(--ease) infinite;
 }
+.pulse-late { animation-delay: 1s; }
 
-/* Nombres: solo en la región elegida (el resto muestra el punto). Desde Tablet; en Mobile quedan en la lista. */
+/* Nombres: solo en la región elegida (el resto muestra el punto). En Mobile no se muestran (quedan chicos). */
 .label {
   font-family: var(--chint-font-family-sans);
   /* Tamaño en el atributo font-size (unidades del mapa, viewBox de 1440): ≈ 12 px en pantalla con el mapa al costado del texto. */
@@ -106,59 +107,52 @@
 .hub[data-active] .label { opacity: 1; }
 .home .label { fill: var(--chint-color-text-brand); }
 
-/* ── Leyenda: un botón por región ── */
-.legend {
+/* ── Argentina · Coresa Group: globo fijo a la izquierda del punto, siempre a la vista ── */
+.frame { position: relative; }
+.badge {
+  position: absolute;
+  inset-inline-start: calc(var(--x) * 100%);
+  inset-block-start: calc(var(--y) * 100%);
+  translate: calc(-100% - var(--chint-space-gap-md)) -50%;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--chint-space-gap-sm);
-}
-.region {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--chint-space-gap-sm);
+  flex-direction: column;
   padding: var(--chint-space-padding-sm) var(--chint-space-padding-md);
-  border: var(--chint-border-default) solid var(--chint-color-border-default);
-  border-radius: var(--chint-radius-full);
-  background: var(--chint-color-bg-page);
-  color: var(--chint-color-text-primary);
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+  border-radius: var(--chint-radius-md);
+  background: var(--chint-color-bg-brand);
+  color: var(--chint-color-text-on-brand);
+  box-shadow: var(--chint-elevation-overlay);
+  white-space: nowrap;
+  pointer-events: none;
 }
-.region .count { color: var(--chint-color-text-tertiary); }
-.region[aria-pressed="true"] {
-  background: var(--chint-color-bg-brand-subtle);
-  border-color: var(--chint-color-border-brand);
-  color: var(--chint-color-text-brand);
-}
-.region[aria-pressed="true"] .count { color: var(--chint-color-text-brand); }
-.region:focus-visible {
-  outline: var(--chint-border-focus) solid var(--chint-color-border-focus);
-  outline-offset: 2px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .region:hover { border-color: var(--chint-color-border-brand); }
-}
-
-/* ── Países de la región elegida ── */
-.countries {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--chint-space-gap-xs) var(--chint-space-gap-md);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--chint-color-text-secondary);
-}
-.countries li { display: flex; align-items: center; gap: var(--chint-space-gap-sm); }
-.countries li + li::before {
+/* Punta del globo, hacia el punto. */
+.badge::after {
   content: "";
-  inline-size: var(--chint-space-gap-xs);
-  block-size: var(--chint-space-gap-xs);
-  border-radius: var(--chint-radius-full);
-  background: var(--chint-color-border-strong);
+  position: absolute;
+  inset-inline-end: calc(var(--chint-space-gap-xs) * -1);
+  inset-block-start: 50%;
+  inline-size: var(--chint-space-gap-sm);
+  block-size: var(--chint-space-gap-sm);
+  translate: 0 -50%;
+  rotate: 45deg;
+  background: var(--chint-color-bg-brand);
 }
-.countries .home { color: var(--chint-color-text-brand); font-weight: var(--chint-font-weight-bold); }
+.badge-country {
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-font-weight-bold);
+}
+.badge-partner {
+  font-size: var(--chint-type-label-size);
+  line-height: var(--chint-type-label-leading);
+}
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 @keyframes chint-world-map-flow { to { stroke-dashoffset: -36; } }
 @keyframes chint-world-map-spin { to { transform: rotate(360deg); } }
@@ -170,10 +164,14 @@
 @media (max-width: 767px) {
   .stage { padding: var(--chint-space-padding-sm); }
   .label { display: none; }
-  .countries { gap: var(--chint-space-gap-xs) var(--chint-space-gap-sm); }
+  /* En Mobile, una sola línea: «Argentina · Coresa Group». */
+  .badge { flex-direction: row; gap: var(--chint-space-gap-xs); padding: var(--chint-space-padding-2xs) var(--chint-space-padding-sm); }
+  .badge-country, .badge-partner { font-size: var(--chint-type-label-size); line-height: var(--chint-type-label-leading); }
+  .badge-partner::before { content: "· "; }
+  .badge-role { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .spin, .pulse, .link[data-active] { animation: none; }
-  .link, .label, .pin, .region, .hub > * { transition: none; }
+  .link, .label, .pin, .hub > * { transition: none; }
 }

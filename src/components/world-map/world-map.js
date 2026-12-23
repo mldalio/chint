@@ -1,9 +1,9 @@
 // <chint-world-map> · Prueba 2026-12-23, sin nodo en Figma (TODO diseño). Ver README.md.
 // Presencia de CHINT en el mundo para «Sobre CHINT» de 01 Home: mapa de puntos (centrado en el Pacífico, Europa a
 // la izquierda y América a la derecha) con cinco regiones. Cada región es un círculo con anillos y sus países;
-// unas curvas las conectan. Pasar el mouse por una región, tocarla o elegirla en la leyenda la destaca: sus países
-// muestran el nombre y sus conexiones se animan. Sin interacción, las regiones se recorren solas cada 4 s.
-// El mapa es decorativo (aria-hidden); la leyenda (botones) y la lista de países son el contenido accesible.
+// unas curvas las conectan. Pasar el mouse por una región (o tocarla) la destaca: sus países muestran el nombre y sus
+// conexiones se animan. Sin interacción, las regiones se recorren solas cada 4 s. Argentina · Coresa Group lleva un
+// globo fijo. El mapa es decorativo (aria-hidden); un párrafo oculto resume regiones y países para lectores de pantalla.
 import { ChintElement } from '../../base/chint-element.js';
 import css from './world-map.css?inline';
 
@@ -35,10 +35,12 @@ const REGIONS = [
     ['Perú', -75, -10, 'l'], ['Brasil', -50, -11, 'r'], ['Argentina', -64, -35, 'l', true]] },
 ];
 const LINKS = [['eu', 'as', -1], ['eu', 'na', -1], ['af', 'as', 1], ['as', 'na', -1], ['as', 'sa', 1], ['af', 'sa', 1], ['eu', 'af', -1]];
+// Textos provisorios de la prueba. TODO (equipo): revisar.
 const T = {
-  legend: 'Regiones',
-  argentina: 'Argentina · Coresa Group',
-  count: (n) => `${n} ${n === 1 ? 'país' : 'países'}`,
+  country: 'Argentina',
+  partner: 'Coresa Group',
+  role: ' · Representante exclusivo',
+  summary: 'Presencia de CHINT en el mundo.',
 };
 const AUTO_MS = 4000;
 
@@ -72,9 +74,9 @@ function hubSvg(region) {
     const ly = side === 'b' ? y + 32 : side === 't' ? y - 16 : y + 7;
     const anchor = side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle';
     return `<g class="country${home ? ' home' : ''}">
-      ${home ? `<circle class="pulse" cx="${x}" cy="${y}" r="9"/>` : ''}
-      <circle class="pin" cx="${x}" cy="${y}" r="${home ? 9 : 7}"/>
-      <text class="label" font-size="22" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(home ? T.argentina : name)}</text>
+      ${home ? `<circle class="pulse" cx="${x}" cy="${y}" r="11"/><circle class="pulse pulse-late" cx="${x}" cy="${y}" r="11"/>` : ''}
+      <circle class="pin" cx="${x}" cy="${y}" r="${home ? 11 : 7}"/>
+      ${home ? '' : `<text class="label" font-size="22" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(name)}</text>`}
     </g>`;
   }).join('');
   return `<g class="hub" data-region="${region.id}">
@@ -116,53 +118,58 @@ export class ChintWorldMap extends ChintElement {
     </svg>`;
     const stage = document.createElement('div');
     stage.className = 'stage';
-    stage.innerHTML = svg;
+    const frame = document.createElement('div');
+    frame.className = 'frame';
+    frame.innerHTML = svg;
 
-    this._legend = document.createElement('div');
-    this._legend.className = 'legend';
-    this._legend.setAttribute('role', 'group');
-    this._legend.setAttribute('aria-label', T.legend);
-    this._buttons = REGIONS.map((region) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'region role-body-strong';
-      b.dataset.region = region.id;
-      const name = document.createElement('span');
-      name.textContent = region.name;
-      const count = document.createElement('span');
-      count.className = 'count role-label';
-      count.textContent = T.count(region.countries.length);
-      b.append(name, count);
-      b.addEventListener('click', () => { this._stop(); this._select(region.id); });
-      return b;
-    });
-    this._legend.append(...this._buttons);
+    // Argentina · Coresa Group: globo fijo junto al punto de Argentina, siempre a la vista.
+    const [ax, ay] = px(-64, -35);
+    const badge = document.createElement('div');
+    badge.className = 'badge';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.style.setProperty('--x', String(ax / W));
+    badge.style.setProperty('--y', String(ay / H));
+    const country = document.createElement('span');
+    country.className = 'badge-country';
+    country.textContent = T.country;
+    const partner = document.createElement('span');
+    partner.className = 'badge-partner';
+    partner.textContent = T.partner;
+    const role = document.createElement('span');
+    role.className = 'badge-role';
+    role.textContent = T.role;
+    partner.append(role);
+    badge.append(country, partner);
+    frame.append(badge);
+    stage.append(frame);
 
-    this._list = document.createElement('ul');
-    this._list.className = 'countries role-body';
-    this._list.setAttribute('role', 'list');
+    // Para lectores de pantalla: el mapa es decorativo; esto resume lo que muestra.
+    const summary = document.createElement('p');
+    summary.className = 'sr-only';
+    summary.textContent = [T.summary, ...REGIONS.map((reg) => `${reg.name}: ${reg.countries.map(([n]) => n).join(', ')}.`), `${T.country}: ${T.partner}${T.role}.`].join(' ');
 
-    this.shadowRoot.append(stage, this._legend, this._list);
+    this.shadowRoot.append(stage, summary);
 
-    // Mouse sobre una región del mapa: se destaca y se corta el recorrido automático.
+    // Mouse sobre una región: se destaca y el recorrido automático se pausa hasta que el mouse sale del mapa.
     stage.querySelectorAll('.hub').forEach((hub) => {
-      hub.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { this._stop(); this._select(hub.dataset.region); } });
-      hub.addEventListener('click', () => { this._stop(); this._select(hub.dataset.region); });
+      hub.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { this._paused = true; this._select(hub.dataset.region); } });
+      hub.addEventListener('click', () => { this._paused = true; this._select(hub.dataset.region); });
     });
-    this.addEventListener('focusin', () => this._stop());
-    this._svg = stage.querySelector('svg');
+    stage.addEventListener('pointerleave', () => { this._paused = false; });
+    this._svg = frame.querySelector('svg');
     this._select('sa');
   }
 
   connectedCallback() {
     super.connectedCallback?.();
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || this._stopped) return;
+    if (reduced) return;
     // Recorrido automático solo mientras el mapa está a la vista.
     this._io = new IntersectionObserver(([entry]) => {
       clearInterval(this._timer);
-      if (entry.isIntersecting && !this._stopped) {
+      if (entry.isIntersecting) {
         this._timer = setInterval(() => {
+          if (this._paused) return;
           const i = REGIONS.findIndex((r) => r.id === this._active);
           this._select(REGIONS[(i + 1) % REGIONS.length].id);
         }, AUTO_MS);
@@ -177,24 +184,10 @@ export class ChintWorldMap extends ChintElement {
     this._io?.disconnect();
   }
 
-  _stop() {
-    this._stopped = true;
-    clearInterval(this._timer);
-    this._io?.disconnect();
-  }
-
   _select(id) {
     this._active = id;
     this._svg.querySelectorAll('.hub').forEach((h) => h.toggleAttribute('data-active', h.dataset.region === id));
     this._svg.querySelectorAll('.link').forEach((l) => l.toggleAttribute('data-active', l.dataset.a === id || l.dataset.b === id));
-    this._buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.region === id)));
-    const region = REGIONS.find((r) => r.id === id);
-    this._list.replaceChildren(...region.countries.map(([name, , , , home]) => {
-      const li = document.createElement('li');
-      li.textContent = home ? T.argentina : name;
-      if (home) li.className = 'home';
-      return li;
-    }));
   }
 }
 
