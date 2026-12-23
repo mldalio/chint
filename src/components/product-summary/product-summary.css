@@ -73,11 +73,14 @@
   font-size: var(--chint-type-heading-1-size);
   line-height: var(--chint-type-heading-1-leading);
   font-weight: var(--chint-font-weight-bold);
+  text-wrap: balance;
 }
 .summary { color: var(--chint-color-text-secondary); }
 
 /* Copiar código: junto al nombre, alineado con su primera línea; ícono icon/sm en icon/muted, área táctil de 24. */
-.title { display: flex; align-items: flex-start; flex-wrap: wrap; column-gap: var(--chint-space-gap-sm); }
+/* Sin wrap: con el nombre en dos líneas, Copiar queda junto a la primera y no baja solo a otra fila. */
+.title { display: flex; align-items: flex-start; column-gap: var(--chint-space-gap-sm); }
+.title ::slotted([slot="title"]) { min-inline-size: 0; }
 .copy {
   display: inline-grid;
   place-items: center;
@@ -101,6 +104,44 @@
 .copy:not(:focus-visible) { outline: none; }
 @media (hover: hover) and (pointer: fine) { .copy:hover { color: var(--chint-color-icon-brand); } }
 .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* «Cómo leer el código»: botón con aspecto de link (role/body-sm en text/link, ícono icon/sm), debajo del nombre.
+   EXPLORACIÓN (2026-12-23). */
+.code-info {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--chint-space-gap-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--chint-radius-xs);
+  background: none;
+  color: var(--chint-color-text-link);
+  font-family: var(--chint-font-family-sans);
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+.code-info[hidden] { display: none; }
+.code-info:focus-visible { outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .code-info:hover { color: var(--chint-color-text-link-hover); text-decoration: underline; }
+}
+
+/* Datos destacados: <chint-stat-item> Type=Card por slot, en una fila que se parte si no entran (ancho mínimo
+   2 × size/thumbnail-lg; crecen solo con su texto, no ocupan toda la columna).
+   EXPLORACIÓN (2026-12-23). */
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--chint-space-gap-sm);
+}
+.highlights ::slotted(*) { flex: 0 0 auto; min-inline-size: calc(var(--chint-size-thumbnail-lg) * 2); }
+/* Bloque debajo de las variantes: título (h2 por slot, role/body-strong como el «Atributo:» de variant/selector) y datos. */
+.highlights-block { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
+.highlights-block[hidden], .highlights-title[hidden] { display: none; }
+.highlights-title { color: var(--chint-color-text-primary); }
+.highlights-title ::slotted(*) { margin: 0; font: inherit; color: inherit; }
 
 .divider {
   margin: 0;

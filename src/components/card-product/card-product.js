@@ -6,6 +6,7 @@
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import '../button/button.js';
+import '../tag-feature/tag-feature.js';
 import css from './card-product.css?inline';
 
 const LAYOUTS = ['desktop', 'mobile-1-column', 'mobile-2-columns'];
@@ -24,7 +25,7 @@ const slot = (name, fallback) => {
 
 export class ChintCardProduct extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['href', 'layout', 'show-downloads', 'show-copy-code'];
+  static observedAttributes = ['href', 'layout', 'show-downloads', 'show-copy-code', 'reserve-pills'];
 
   render() {
     // La imagen también lleva a la ficha (2026-12-18): es lo que el usuario espera al tocar una card, y la card entera no
@@ -38,7 +39,10 @@ export class ChintCardProduct extends ChintElement {
     this._media = media;
 
     this._pillsSlot = slot('pills');
-    const pills = (this._pills = el('div', { class: 'pills' }, this._pillsSlot));
+    // reserve-pills: sin pills, la fila queda reservada (una pill invisible) para que los nombres de una misma fila
+    // de la grilla queden a la misma altura (EXPLORACIÓN, 2026-12-23).
+    this._ghost = el('chint-tag-feature', { class: 'ghost', 'aria-hidden': 'true' }, '0');
+    const pills = (this._pills = el('div', { class: 'pills' }, this._pillsSlot, this._ghost));
 
     // Nombre (Código): el texto del HTML. El botón copia ese texto (descripción de icon/copy en Figma).
     this._nameSlot = slot();
@@ -99,7 +103,9 @@ export class ChintCardProduct extends ChintElement {
 
     const has = (s) => s.assignedNodes({ flatten: true }).some((n) => n.nodeType === 1 || n.textContent.trim());
     this._placeholder.style.display = has(this._imageSlot) ? 'none' : '';
-    this._pills.hidden = !has(this._pillsSlot);
+    const pills = has(this._pillsSlot);
+    this._ghost.hidden = pills;
+    this._pills.hidden = !pills && !this.hasAttribute('reserve-pills');
     this._desc.hidden = !has(this._descSlot);
   }
 

@@ -52,7 +52,7 @@
 .icon-wrap { color: var(--chint-color-icon-default); }
 
 .label { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
-.count { flex: none; color: var(--chint-color-text-secondary); white-space: nowrap; }
+.count { flex: none; color: var(--chint-color-text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* Hover: Checkbox y Radio pasan la etiqueta a color/text/link; None pinta el fondo. */
 @media (hover: hover) and (pointer: fine) {

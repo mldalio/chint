@@ -32,6 +32,7 @@ export default {
     'show-copy-code': { control: 'boolean', description: 'En Figma viene activado; en código arranca apagado' },
     'show-downloads': { control: 'boolean', description: 'En Figma viene activado; en código arranca apagado' },
     href: { control: 'text', description: '«Ver producto» es el link a la ficha' },
+    'reserve-pills': { control: 'boolean', description: 'EXPLORACIÓN: sin pills, reserva su fila (nombres alineados en la grilla)' },
   },
   render: (args) => box(args.layout === 'desktop' ? 280 : 390, card(args)),
 };

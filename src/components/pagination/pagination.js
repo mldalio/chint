@@ -11,9 +11,10 @@ import css from './pagination.css?inline';
 
 const MOBILE = '(max-width: 767px)';
 
-/** Páginas visibles: la primera, la última y la actual con sus vecinas; null = «…». */
-export function pageList(current, total) {
-  const keep = new Set([1, total, current - 1, current, current + 1]);
+/** Páginas visibles: la primera, la última y la actual con sus vecinas (siblings a cada lado); null = «…». */
+export function pageList(current, total, siblings = 1) {
+  const keep = new Set([1, total, current]);
+  for (let i = 1; i <= siblings; i++) keep.add(current - i).add(current + i);
   const pages = [];
   for (let p = 1; p <= total; p++) {
     if (keep.has(p)) pages.push(p);
@@ -36,7 +37,8 @@ export class ChintPagination extends ChintElement {
     this._nav.append(this._list);
     this.shadowRoot.append(this._nav);
     this._mq = window.matchMedia(MOBILE);
-    this._onMq = () => this._syncLabels();
+    // Al cruzar el breakpoint cambian las vecinas y el texto de Prev/Next: se vuelve a armar.
+    this._onMq = () => this.update();
     this._list.addEventListener('click', (e) => this._onClick(e));
   }
 
@@ -85,7 +87,8 @@ export class ChintPagination extends ChintElement {
       const prev = item('prev', current - 1);
       prev.toggleAttribute('disabled', current <= 1);
       items.push(prev);
-      for (const p of pageList(current, total)) {
+      // Mobile (EXPLORACIÓN 2026-12-23): sin vecinas, para que la fila de ítems de 40 entre en 390.
+      for (const p of pageList(current, total, this._mq.matches ? 0 : 1)) {
         if (p === null) items.push(item('ellipsis'));
         else {
           const el = item('page', p, String(p));

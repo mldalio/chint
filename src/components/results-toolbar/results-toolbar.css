@@ -19,7 +19,7 @@
 .chips { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-sm); }
 
 /* Cantidad: role/body en color/text/secondary, en su propia fila arriba, alineada con el borde. */
-.count { margin: 0; color: var(--chint-color-text-secondary); }
+.count { margin: 0; color: var(--chint-color-text-secondary); font-variant-numeric: tabular-nums; }
 
 /* «Ordenar por»: texto con chevron (field/dropdown Type=text) al extremo derecho de la fila de la cantidad. */
 ::slotted([slot="search"]) { display: block; inline-size: 100%; }
@@ -35,36 +35,21 @@
   .view { display: none !important; }
 }
 
-/* Desktop (2026-12-22): la barra usa las mismas columnas que la grilla de cards de 04 Productos (como máximo 4, con
-   layout/card-min de mínimo, gap space/gap/md). El buscador ocupa todas menos la última y «Ordenar por» · vista quedan
-   en la última, así el borde derecho coincide con el de las cards. TODO: si cambia la grilla de las cards, cambiar acá. */
+/* Desktop (EXPLORACIÓN 2026-12-23): dos columnas. Buscador (1fr) y «Ordenar por» · vista (auto) en la misma fila,
+   chips debajo. Filas y columnas las pone el JS. Antes (2026-12-22) la barra copiaba las columnas de la grilla de cards
+   y dejaba un hueco entre el buscador y el orden. */
 .actions { display: contents; }
 .toolbar:not([data-compact]) {
-  grid-template-columns: repeat(auto-fill, minmax(max(var(--chint-layout-card-min), (100% - 3 * var(--chint-space-gap-md)) / 4), 1fr));
-  column-gap: var(--chint-space-gap-md);
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--chint-space-gap-sm);
 }
-.toolbar:not([data-compact]) .count { grid-column: 1 / -1; }
-/* Sin buscador: la cantidad ocupa todas las columnas menos la última y comparte fila con «Ordenar por» · vista. */
-.toolbar[data-inline] .count { grid-column: 1 / -2; }
-.toolbar:not([data-compact]) .search { grid-column: 1 / -2; }
 .toolbar:not([data-compact]) .actions {
-  grid-column: -2 / -1;
   display: flex;
   align-items: center;
   justify-content: flex-end;
 }
 .toolbar:not([data-compact]) .first { grid-column: 1 / -1; }
-/* «Ordenar por» · línea corta · vista: 16 a cada lado de la línea. */
-.toolbar:not([data-compact]) .actions > .sort:not([hidden]) + .view:not([hidden]) {
-  position: relative;
-  margin-inline-start: calc(var(--chint-space-gap-xl) + var(--chint-space-gap-sm));
-}
-.toolbar:not([data-compact]) .actions > .sort:not([hidden]) + .view:not([hidden])::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: calc(var(--chint-space-gap-md) * -1);
-  inset-block-start: 50%;
-  block-size: var(--chint-icon-lg);
-  transform: translateY(-50%);
-  border-inline-start: var(--chint-border-default) solid var(--chint-color-border-default);
-}
+/* «Ordenar por» y vista con caja (EXPLORACIÓN 2026-12-23): sin la línea corta, el gap de la fila los separa. */
+.toolbar:not([data-compact]) .actions { gap: var(--chint-space-gap-sm); }
+/* Ancho mínimo del orden: layout/card-min (280 en Desktop). TODO (diseño): Figma pedía 300 · 216, sin token. */
+.toolbar:not([data-compact]) .sort { min-inline-size: var(--chint-layout-card-min); }

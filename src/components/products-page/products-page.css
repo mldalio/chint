@@ -45,6 +45,10 @@
 }
 .title-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--chint-space-gap-md); }
 .title { min-inline-size: 0; }
+/* Título y, debajo, «Mostrando N de T productos» (role/body en text/secondary). EXPLORACIÓN 2026-12-23. */
+.heading { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
+.count { margin: 0; color: var(--chint-color-text-secondary); }
+.count:empty { display: none; }
 
 /* «Ir a los resultados»: link de salto, oculto hasta que recibe el foco con el teclado. Solo desde 1024, donde la
    columna de filtros va antes de la grilla. */
@@ -76,6 +80,7 @@
   line-height: var(--chint-type-heading-2-leading);
   font-weight: var(--chint-font-weight-bold);
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 /* Columna lateral + listado. TODO (token): Figma usa una columna de 250 sin variable; se usa size/menu-column (280),
@@ -88,8 +93,16 @@
   padding-block-end: var(--chint-space-section-sm);
 }
 .aside { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); min-inline-size: 0; }
-/* Navegación: sin caja, con el aire de la caja de los filtros (Figma: 16 arriba y abajo). */
-.nav > chint-filter-group { padding-block: var(--chint-space-padding-md); }
+/* Navegación (Familia): filter/group Type=Box (mismo padding y radio que las cajas de los filtros) pero sin fondo, para
+   que se lea como navegación y no como un filtro más (EXPLORACIÓN 2026-12-23). */
+.nav > chint-filter-group {
+  background: transparent;
+  /* Borde interior (no suma tamaño): las proporciones quedan iguales a las de las cajas de filtros. */
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-subtle);
+}
+/* Las opciones (Control=None, con padding propio de space/padding/md) salen hacia el borde de la caja: así el texto
+   alinea con el título «Familia» y el fondo de hover queda a space/padding/lg − md del borde. */
+.nav chint-filter-option { margin-inline: calc(var(--chint-space-padding-md) * -1); }
 .filters,
 .drawer-groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
 .filters:empty { display: none; }
@@ -99,6 +112,11 @@
 .sheet-title { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); }
 .sheet-list,
 .sheet-pane { display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); }
+/* Buscador del Detalle (filtros con muchas opciones, EXPLORACIÓN 2026-12-23): como filter-group show-search. */
+.sheet-search { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
+.sheet-pane > [data-chint-search-hidden] { display: none !important; }
+.sheet-empty { margin: 0; color: var(--chint-color-text-tertiary); overflow-wrap: anywhere; }
+.sheet-empty:empty { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 .sheet-list[hidden],
 .sheet-detail[hidden],
 .sheet-back[hidden] { display: none; }
@@ -106,7 +124,6 @@
 .main { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); min-inline-size: 0; }
 
 /* La barra de resultados es <chint-results-toolbar> (chips, cantidad, Ordenar por, vista, Filtros). */
-.more[hidden],
 .pagination[hidden],
 .paging[hidden] { display: none; }
 
@@ -119,14 +136,12 @@
   gap: var(--chint-space-gap-md);
 }
 .results:focus { outline: none; }
-/* Primera card nueva después de «Cargar más»: recibe el foco por código (tabindex -1), no es un control. */
-.results > [tabindex="-1"]:focus { outline: none; }
 /* Vista lista PROVISORIA: filas de product/related-row (Figma no tiene la vista Lista). */
 .results[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-sm); }
 .empty { grid-column: 1 / -1; margin: 0; color: var(--chint-color-text-tertiary); }
 
-/* Paginación híbrida: «Cargar más» y números, sin «Mostrando N de T» (pedido del equipo,
-   2026-12-01). Aire space/gap/xl y space/padding/xl (24 → 32), con 16 quedaba muy junto. TODO (diseño): llevarlo a Figma. */
+/* Paginación: solo los números, también en Mobile (EXPLORACIÓN 2026-12-23: sin «Cargar más»; la cantidad,
+   «Mostrando N de T», va debajo del título). Aire space/padding/xl (24 → 32). TODO (diseño): llevarlo a Figma. */
 .paging {
   display: flex;
   flex-direction: column;

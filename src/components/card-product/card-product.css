@@ -49,9 +49,11 @@ a.media[href] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 1;
-  padding: 30%;
+  /* EXPLORACIÓN (2026-12-23): neutro (icon/muted) y más chico, para que la falta de foto no llame más la atención que
+     las fotos reales. Antes: icon/brand con padding de 30 %. */
+  padding: 38%;
   box-sizing: border-box;
-  color: var(--chint-color-icon-brand);
+  color: var(--chint-color-icon-muted);
   opacity: var(--chint-opacity-placeholder);
 }
 
@@ -59,11 +61,15 @@ a.media[href] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* Pills: <chint-tag-feature> por slot. TODO: gap de 4 en el primitivo space/4 (sin semántico): se usa space/gap/xs (4). */
 .pills { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-xs); }
 .pills[hidden], .description[hidden] { display: none; }
+/* reserve-pills: pill invisible que guarda el alto de la fila. */
+.ghost { visibility: hidden; }
+.ghost[hidden] { display: none; }
 
 .texts { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); }
 /* Nombre y «Copiar código» en el mismo renglón: el ícono sigue al texto (space/gap/sm), no se va al borde. */
 .name {
   min-inline-size: 0;
+  text-wrap: balance;
   overflow-wrap: anywhere;
   color: var(--chint-color-text-primary);
 }
@@ -112,15 +118,23 @@ a.media[href] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
 }
-/* Hover de la card: solo el borde pasa a border/brand (2026-12-22). */
+/* Hover de la card (EXPLORACIÓN 2026-12-23): el borde sube un escalón (border/subtle → border/default) y aparece
+   elevation/card, la sombra muy suave de cards. Antes: borde border/brand (2026-12-22). */
+:host { transition: border-color 150ms ease, box-shadow 150ms ease; }
 @media (hover: hover) and (pointer: fine) {
   .code-text[href]:hover { color: var(--chint-color-text-brand); }
-  :host(:hover) { border-color: var(--chint-color-border-brand); }
+  :host(:hover) { border-color: var(--chint-color-border-default); box-shadow: var(--chint-elevation-card); }
 }
 
 .actions { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); margin-block-start: auto; }
 .actions chint-button { flex: 1 1 0; min-inline-size: 0; }
 .actions chint-button[hidden] { display: none; }
+
+/* Mobile · 2 columns: el ícono de copiar queda arriba a la derecha del nombre, en vez de bajar solo a una línea cuando
+   el código llena el renglón (EXPLORACIÓN, 2026-12-23). */
+:host([layout="mobile-2-columns" i]) .name { display: flex; align-items: flex-start; gap: var(--chint-space-gap-xs); }
+:host([layout="mobile-2-columns" i]) .code-text { flex: 1 1 auto; min-inline-size: 0; }
+:host([layout="mobile-2-columns" i]) .copy { margin-inline: 0 calc(var(--chint-space-padding-xs) / -2); }
 
 .visually-hidden {
   position: absolute;
