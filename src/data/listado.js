@@ -44,7 +44,7 @@ const countBy = (list, key) => {
 };
 
 // Lo que necesita card/product (y la fila de la vista lista) más lo que usan los filtros.
-// pills: PROVISORIO (decisión 2026-12-01), valores de los filtros de la subfamilia, hasta 4.
+// pills: PROVISORIO (decisión 2026-12-01), valores de los filtros de la subfamilia, hasta 3.
 const item = (p) => ({
   sku: p.sku,
   slug: p.slug,

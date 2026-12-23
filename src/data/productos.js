@@ -199,7 +199,7 @@ function toSeries(list) {
     : r));
 }
 
-// pills: chips de la card (decisión 2026-12-01): valores de los filtros de su familia, hasta 4 (catalogo.js).
+// pills: chips de la card (decisión 2026-12-01): valores de los filtros de su familia, hasta 3 (catalogo.js).
 const card = (p) => ({ sku: p.sku, slug: p.slug, description: p.description, image: p.image, subfamily: p.subfamily, pills: p.pills ?? [] });
 
 /**

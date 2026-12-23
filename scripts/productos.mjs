@@ -8,7 +8,7 @@
  * Además infiere los grupos de variantes:
  *   - Grupo = Familia + Sub_Familia, solo si chint-filtros.csv marca la subfamilia como «Variante» y tiene más de un SKU.
  *   - Ejes = columnas de filtro de esa subfamilia (chint-filtros.csv) cuyo valor cambia dentro del grupo.
- * Y los chips de la card (pills): los valores de las columnas de filtro de su subfamilia, hasta 4 (decisión 2026-12-01).
+ * Y los chips de la card (pills): los valores de las columnas de filtro de su subfamilia, hasta 3 (decisión 2026-12-01; tope de 3 desde 2026-12-23).
  *
  * Uso: node scripts/productos.mjs
  * Salida: demo/fixtures/productos.json
@@ -111,7 +111,7 @@ for (const r of frows) {
 // Chips de la card: valores de las columnas de filtro de la subfamilia, en el orden de chint-filtros.csv, hasta 4.
 for (const p of products) {
   const cols = subfamilyFilters.get(subKey(p.family, p.subfamily)) ?? [];
-  const pills = [...new Set(cols.map((c) => p.specs[c]).filter(Boolean))].slice(0, 4);
+  const pills = [...new Set(cols.map((c) => p.specs[c]).filter(Boolean))].slice(0, 3);
   if (pills.length) p.pills = pills;
 }
 

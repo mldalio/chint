@@ -28,7 +28,7 @@ export default {
     layout: { control: 'inline-radio', options: ['desktop', 'mobile-1-column', 'mobile-2-columns'], description: 'Layout (no es un breakpoint: lo elige el listado)' },
     name: { control: 'text', description: 'Name (contenido, slot por defecto)' },
     description: { control: 'text', description: 'Slot description' },
-    pills: { control: 'object', description: 'Slot pills: hasta 4 <chint-tag-feature>' },
+    pills: { control: 'object', description: 'Slot pills: hasta 3 <chint-tag-feature> (atributos)' },
     image: { control: 'text', description: 'Slot image (URL). Vacío: placeholder/image' },
     badge: { control: 'text', description: 'Slot badge: chip arriba a la izquierda de la imagen, por ejemplo «Nuevo»' },
     'show-copy-code': { control: 'boolean', description: 'En Figma viene activado; en código arranca apagado' },
@@ -51,13 +51,13 @@ export const Variants = {
   ], { min: 200, gap: 40 }),
 };
 
-/** Texto largo, sin imagen, sin pills ni descripción, y con 4 pills (el máximo de Figma). */
+/** Texto largo, sin imagen, sin pills ni descripción, y con 3 pills (el máximo, 2026-12-23; Figma tiene 4). */
 export const Content = {
   render: (args) => grid([
     ['nombre largo', box(280, card({ ...args, name: 'NXMS-1000H/3300 1000A CAJA MOLDEADA CON REGULACIÓN TERMOMAGNÉTICA', description: DESC + ' - ' + DESC }))],
     ['sin imagen', box(280, card({ ...args, image: '' }))],
     ['sin pills ni descripción', box(280, card({ ...args, pills: [], description: '' }))],
-    ['4 pills', box(280, card({ ...args, pills: ['3P', '25 A', '220 VCA', '50/60 Hz'] }))],
+    ['3 pills', box(280, card({ ...args, pills: ['3P', '25 A', '220 VCA'] }))],
     ['sin acciones', box(280, card({ ...args, 'show-copy-code': false, 'show-downloads': false }))],
   ], { min: 300, gap: 40 }),
 };

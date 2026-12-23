@@ -620,7 +620,7 @@ export class ChintProductsPage extends ChintElement {
     // reserve-pills: en la grilla, los nombres de una misma fila quedan a la misma altura aunque una card no tenga pills.
     return el('chint-card-product', { href: this._href(p.slug), 'data-slug': p.slug, layout: this._mobile.matches ? 'mobile-2-columns' : 'desktop', 'show-copy-code': true, 'show-downloads': true, 'reserve-pills': true, 'data-sku': p.sku },
       p.image ? img({ slot: 'image', src: p.image, alt: '', loading: eager ? 'eager' : 'lazy', decoding: 'async' }) : null,
-      p.pills.slice(0, 4).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
+      p.pills.slice(0, 3).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
       p.sku,
       p.description ? el('span', { slot: 'description' }, p.description) : null);
   }

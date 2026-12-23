@@ -1,5 +1,5 @@
 // <chint-card-product> · Figma: card/product (1291:14651). Ver README.md.
-// Card de producto: imagen, pills (hasta 4 <chint-tag-feature>), nombre/código (link a la ficha, como la imagen) con
+// Card de producto: imagen, pills (hasta 3 <chint-tag-feature>), nombre/código (link a la ficha, como la imagen) con
 // botón «Copiar código», descripción y
 // acciones «Descargas» (button Secondary, opcional) y «Ver producto» (button Primary, link a la ficha).
 // Layout (desktop · mobile-1-column · mobile-2-columns) es una prop de Figma, no un breakpoint: lo elige el listado.

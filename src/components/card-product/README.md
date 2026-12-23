@@ -22,7 +22,7 @@ Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd
 | Layout | `layout` | `desktop` · `mobile-1-column` · `mobile-2-columns` | `desktop` | Lo elige el listado (no es un breakpoint). En los carruseles se usa Desktop en todos los anchos. |
 | Name | contenido (slot por defecto) | texto | — | Código del producto (`role/body-lg-strong`; `role/body-strong` en 2 columns). |
 | Description · Show description | slot `description` | texto | — | Sin contenido, no se muestra. |
-| Pill 1–4 · Show pills | slot `pills` | `<chint-tag-feature>` | — | Máximo 4 (Figma). Sin pills, no se muestra la fila. |
+| Pill 1–4 · Show pills | slot `pills` | `<chint-tag-feature>` | — | Máximo 3, de atributos (2026-12-23; Figma tiene 4). Sin pills, no se muestra la fila. |
 | Show copy code | `show-copy-code` | booleano | **apagado** | En Figma viene activado. Botón «Copiar código» (`aria-label`), copia el nombre y avisa «Copiado» por `role="status"`. |
 | Show downloads button | `show-downloads` | booleano | **apagado** | En Figma viene activado. button Secondary «Descargas» (slot `downloads-label`). Emite `chint:downloads`. |
 | — | `href` | URL | — | Ficha del producto. «Ver producto» (button Primary, slot `action-label`) es el link; la imagen también lleva a la ficha (2026-12-18), como link redundante fuera del tabulado y oculto a lectores de pantalla. Hover: la foto crece apenas. |

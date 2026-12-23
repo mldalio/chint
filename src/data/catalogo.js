@@ -28,8 +28,8 @@ export const ATTRIBUTE_FILTERS = TS.facets.filter((f) => !NAVIGATION_FIELDS.incl
 /** Regla de filtros: se muestra si tiene al menos 2 valores distintos y está cargado en al menos la mitad. */
 const MIN_VALUES = 2;
 const MIN_COVERAGE = 0.5;
-/** Chips de una card: valores de los filtros de su familia, hasta 4 (decisión 2026-12-01). */
-const MAX_PILLS = 4;
+/** Chips de una card: valores de los filtros (atributos) de su familia, hasta 3 (decisión 2026-12-01; tope de 3 desde 2026-12-23). */
+const MAX_PILLS = 3;
 
 /** Lo que se baja de cada documento para el catálogo (las especificaciones se piden solo en la ficha). */
 const LIGHT_FIELDS = [
