@@ -8,11 +8,11 @@
 - **Interacción:** mouse sobre una región (o toque): la región se destaca (puntos llenos, nombres de los países sobre el mapa, conexiones en `border/brand` con flujo animado). Sin interacción, recorre las regiones cada 4 s mientras está a la vista; se pausa mientras el mouse está sobre el mapa. Empieza en Sudamérica.
 - **Argentina · Coresa Group:** punto más grande con doble pulso y un globo fijo `bg/brand` con `text/on-brand` y `elevation/overlay` a la izquierda del punto («Argentina» y «Coresa Group · Representante exclusivo»; en Mobile, una línea «Argentina · Coresa Group»). Siempre a la vista.
 - **Accesibilidad:** el mapa es decorativo (`aria-hidden`); un párrafo oculto a la vista resume regiones, países y Coresa Group para lectores de pantalla. Con `prefers-reduced-motion`, sin giro, pulso, flujo ni recorrido automático.
-- En 01 Home va al costado del texto (3 de 5 columnas desde 1200 px; abajo por debajo de ese ancho).
+- En 01 Home va al costado del texto (mitad del ancho desde 1200 px; abajo por debajo de ese ancho).
 - **Mobile:** el mapa se achica y los nombres de los países no se muestran (quedan ilegibles); queda el globo de Argentina.
 - Europa va en posiciones esquemáticas: en escala real sus países quedan encimados.
 
-Sin atributos ni slots: regiones y países están en el componente. `TODO` (equipo): confirmar la lista de regiones y países (hoy la de la referencia) y pasarla a datos.
+Sin atributos ni slots: tierra, regiones y países están en `world-data.js`. `TODO` (equipo): confirmar la lista de regiones y países (hoy la de la referencia) y pasarla a datos.
 
 ```html
 <chint-world-map slot="about-map"></chint-world-map>

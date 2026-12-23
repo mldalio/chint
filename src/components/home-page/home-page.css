@@ -255,11 +255,11 @@
 
 /* ── Sobre CHINT (prueba 2026-12-22, sin nodo en Figma; mapa 2026-12-23) ──
    Más aire que el resto (space/section/md, 56 → 96). Texto, botón y los tres datos a la izquierda; a la derecha el
-   mapa de presencia (<chint-world-map>), con más ancho para que se lean los países (2:3, TODO: sin token). */
+   mapa de presencia (<chint-world-map>), mitad y mitad (pedido 2026-12-23: el mapa más angosto). */
 .about .inner { padding-block: var(--chint-space-section-md); }
 .about-row {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: var(--chint-space-gap-3xl);
 }
