@@ -292,7 +292,7 @@ export async function getProductPage(slug) {
     // 2026-12-23: los 3 primeros atributos de la familia (los mismos que las pills de la card y los
     // filtros), sin los ejes de variantes, que ya se ven en el selector. Los valores van como vienen de la base.
     highlights: (families.get(p.family)?.filters ?? [])
-      .filter((k) => p.attrs[k] && !(group?.axes ?? []).includes(k))
+      .filter((k) => p.attrs[k] && !(variants?.axes ?? []).includes(k))
       .slice(0, 3)
       .map((k) => ({ label: labels[k] ?? k, value: p.attrs[k] })),
     sheet: productSheet(p, specs),
