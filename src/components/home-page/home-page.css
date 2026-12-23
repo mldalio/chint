@@ -1,6 +1,15 @@
 /* <chint-home-page> · Figma: 01 Home (20:2), «Home — Desktop 2561» (577:1679). Solo tokens semánticos.
    Bandas a sangre (color/bg/page y color/bg/subtle); contenido con layout/gutter y layout/max-width. */
-:host { display: block; min-inline-size: 0; background: var(--chint-color-bg-page); }
+/* Un solo ritmo para todas las secciones (pedido 2026-12-23): borde de la sección → título space/section/sm
+   (40 → 64) arriba y abajo, y título → contenido space/gap/2xl (32 → 48). Antes: space/section/padding-* (24 → 48)
+   y space/gap/xl (24 → 32), con Destacados aparte. */
+:host {
+  --section-pad: var(--chint-space-section-sm);
+  --heading-gap: var(--chint-space-gap-2xl);
+  display: block;
+  min-inline-size: 0;
+  background: var(--chint-color-bg-page);
+}
 [hidden] { display: none !important; }
 
 .inner {
@@ -9,10 +18,10 @@
   max-inline-size: calc(var(--chint-layout-max-width) + 2 * var(--chint-layout-gutter));
   margin-inline: auto;
   padding-inline: var(--chint-layout-gutter);
-  padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom);
+  padding-block: var(--section-pad);
 }
-/* Encabezado (section/heading) y contenido: gap space/gap/xl (Figma 32). */
-.stack { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); }
+/* Encabezado (section/heading) y contenido. */
+.stack { display: flex; flex-direction: column; gap: var(--heading-gap); }
 .band { background: var(--chint-color-bg-subtle); }
 .status { margin: 0; color: var(--chint-color-text-tertiary); }
 
@@ -68,7 +77,12 @@
 
 /* ── Destacados ─────────────────────────────────── */
 /* Banda gris suave color/bg/soft (pedido 2026-12-23; Figma la tiene blanca). Las cards siguen en bg/page. */
-.featured-band { position: relative; isolation: isolate; background: var(--chint-color-bg-soft); padding-block-start: var(--chint-space-padding-xl); }
+.featured-band { position: relative; isolation: isolate; background: var(--chint-color-bg-soft); }
+/* Mismo ritmo que el resto de la Home: pisa el padding de section/related-products y su gap título → cards. */
+.featured {
+  padding-block: var(--section-pad);
+  --chint-section-related-products-gap: var(--heading-gap);
+}
 /* El h2 llega por slots anidados: section/heading no lo estiliza. Mismo tamaño que las líneas (size=lg). */
 ::slotted([slot="featured-heading"]) {
   margin: 0;
@@ -90,7 +104,7 @@
    Cerrado: foto a sangre de la pantalla, título y bajada en blanco abajo (como la referencia).
    Abierto: el panel se ensancha al costado, tapa la foto y muestra título, bajada y macrofamilias.
    Alto: 7 × size/thumbnail-lg (TODO: sin token). El título queda en el gutter; las fotos llegan al borde. */
-.sectors-head { padding-block-end: var(--chint-space-gap-xl); }
+.sectors-head { padding-block-end: var(--heading-gap); }
 .sectors-row {
   display: flex;
   inline-size: 100%;
@@ -242,7 +256,6 @@
 /* ── Sobre CHINT (prueba 2026-12-22, sin nodo en Figma) ──
    Imagen a la izquierda y texto a la derecha, como Coresa Group en 07 Nosotros.
    Proporción de columnas 560:736 e imagen 560:480: las mismas de esa sección (TODO: sin token). */
-.about .inner { padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom); }
 .about-row {
   display: grid;
   grid-template-columns: minmax(0, 560fr) minmax(0, 736fr);
@@ -408,7 +421,7 @@ chint-button { flex: none; }
 @media (max-width: 1023px) {
   .articles,
   .downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-xl); }
+  .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--heading-gap); }
   .newsletter-row { flex-direction: column; align-items: stretch; }
   .about-row {
     grid-template-columns: minmax(0, 1fr);
