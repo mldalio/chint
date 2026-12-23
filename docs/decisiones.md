@@ -1044,3 +1044,12 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Problema: en NVF2G-S-45/TS4 el selector mostraba solo 90 A y 45 kW. Una opción se ofrecía si todos los demás atributos quedaban iguales, y en los variadores cada corriente tiene su propia potencia: se bloqueaban entre sí.
 - Regla nueva (`variantAxes`, `src/data/productos.js`): los atributos que dependen del que se elige no cuentan. Elegir 75 A lleva al variador de 75 A y la potencia pasa sola a 37 kW. Entre varios SKU posibles se elige el que coincide en más atributos. Sigue vigente la decisión 2026-12-16: un atributo sin dato en el producto no se muestra.
 - Líneas mezcladas (`src/data/lineas.js`): siete familias juntan en el mismo tipo líneas que no son versiones entre sí (NVF2G-S, NVF2G y NVF2L; NJYB3 y NJB1; NXCC y CJ19…). Se separan por el comienzo del SKU. Como son pocas, no se carga la columna `Serie` de la planilla; si un producto la trae, manda la serie.
+
+## 2026-12-23 — Ficha: variantes con cualquier dato que cambie dentro de la Serie (PROVISORIO)
+
+- Problema: AX/AL-M2 R y AX/AL-M2 L comparten Serie y la ficha no mostraba variantes. Los selectores salían solo de los filtros de la familia, y lo que las diferencia es el tipo de montaje. Pasaba en 63 series.
+- Regla nueva (`src/data/variantes.js`), solo en productos con `Serie`: si con los filtros quedan productos iguales entre sí, la ficha suma los datos que cambian entre ellos, en este orden: rango de corriente, polos, tensión, potencia y contactos auxiliares tal como están en la planilla (si nadie de la serie tiene el dato normalizado), tipo de montaje, activación, modo de conexión y el color del código del SKU.
+- Si aun así quedan iguales, o si a algún producto de la serie no se llega con los demás selectores porque le falta un dato, aparece un selector «Modelo» con los SKU. Así ningún producto de una serie queda sin acceso desde los demás.
+- No se usan: `U_Tipo_proteccion` como dato extra (trae colores, curvas y montajes corridos en varias familias), medidas, peso, certificados, vida útil ni condiciones de uso.
+- Compatibilidad no cambia: sigue agrupando solo las series que tienen selectores de los filtros.
+- PENDIENTE: cuando SAP traiga att1 a att4, mandan esas columnas y `variantes.js` queda para las series que no las traigan. Falta definir el formato.

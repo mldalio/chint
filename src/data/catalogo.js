@@ -6,6 +6,7 @@
 //                            página y se guarda en sessionStorage (CACHE_TTL) para las páginas siguientes.
 //   loadAccessories()      → accesorios y compatibilidad (PROVISORIO): solo los pide la ficha, no el catálogo.
 //   getDocument(sku)       → el documento completo de un SKU (con especificaciones), para la ficha.
+//   getSpecs(skus)         → especificaciones de varios SKU (variantes de una serie, solo la ficha).
 //   getLabels()            → nombre visible de cada campo de filtro (sale de especificaciones.nombre).
 //   searchSkus(query, …)   → SKU que coinciden con el texto, en orden de relevancia.
 //
@@ -284,7 +285,9 @@ function familyInfo(members) {
 /**
  * Grupos de variantes (PROVISORIO, decisión 2026-12-01): SKU de la misma familia, el mismo tipo de producto y la misma
  * línea (lineas.js, solo en las familias que mezclan líneas). Si el producto trae serie, el grupo es la serie.
- * Ejes: los filtros de la familia que cambian dentro del grupo.
+ * Ejes: los filtros de la familia que cambian dentro del grupo. Una serie sin ejes también queda como grupo (p.group): la
+ * ficha busca otros datos que la diferencien (variantes.js). p.variantGroup, el que agrupa Compatibilidad, solo existe
+ * si hay ejes.
  */
 function variantGroups(products, families) {
   const groups = new Map();
@@ -298,10 +301,14 @@ function variantGroups(products, families) {
     if (members.length < 2) continue;
     const filters = families.get(members[0].family)?.filters ?? [];
     const axes = filters.filter((k) => new Set(members.map((p) => p.attrs[k] ?? '')).size > 1);
-    if (!axes.length) continue;
+    const series = members[0].series;
+    if (!axes.length && !series) continue;
     const id = skuToSlug(key);
-    groups.set(id, { id, axes, skus: members.map((p) => p.sku) });
-    for (const p of members) p.variantGroup = id;
+    groups.set(id, { id, axes, series, skus: members.map((p) => p.sku) });
+    for (const p of members) {
+      p.group = id;
+      if (axes.length) p.variantGroup = id;
+    }
   }
   return groups;
 }
@@ -341,7 +348,7 @@ let catalog = null;
  * @returns {Promise<{
  *   products: object[], bySku: Map<string, object>, bySlug: Map<string, object>,
  *   families: Map<string, { navigation: 'category' | 'filters', types: boolean, filters: string[] }>,
- *   groups: Map<string, { id: string, axes: string[], skus: string[] }>,
+ *   groups: Map<string, { id: string, axes: string[], series: string | null, skus: string[] }>,
  * }>}
  */
 export function loadCatalog() {
@@ -382,6 +389,20 @@ export function getDocument(sku) {
     p.catch(() => documents.delete(sku));
   }
   return documents.get(sku);
+}
+
+/** SKU por pedido: el filtro viaja en la URL y Typesense la limita a 4000 caracteres. */
+const SPECS_CHUNK = 50;
+/**
+ * Especificaciones de varios SKU, para diferenciar a los productos de una serie (variantes.js).
+ * @param {string[]} skus
+ * @returns {Promise<Map<string, { campo: string, nombre: string, valor: string }[]>>}
+ */
+export async function getSpecs(skus) {
+  const chunks = [];
+  for (let i = 0; i < skus.length; i += SPECS_CHUNK) chunks.push(skus.slice(i, i + SPECS_CHUNK));
+  const docs = (await Promise.all(chunks.map((c) => src.documentsBySku(c)))).flat();
+  return new Map(docs.map((d) => [d.id, d.especificaciones ?? []]));
 }
 
 let labels = null;
