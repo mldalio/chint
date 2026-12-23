@@ -960,3 +960,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Pedido del equipo: escenario más alto (4:3 en vez de 16:10, hojas más grandes) y sin el texto de la acción a la vista: queda solo la flecha o la descarga junto a la bajada. El texto sigue en el HTML para lectores de pantalla.
 - Pedido del equipo: vuelve el texto de la acción a la vista (con divisor y flecha); el escenario queda en 4:3.
 - Catálogo general con su portada real en la hoja de adelante (`catalogo_portada.jpg`); las dos de atrás siguen dibujadas.
+
+## 2026-12-23 · Home: Sobre CHINT con mapa interactivo
+
+- Pedido del equipo: más aire arriba y abajo en Sobre CHINT (`space/section/md`, 56 → 96, en vez de `space/section/sm`) y, en lugar de la imagen, algo interactivo como el mapa de regiones de CHINT. Nuevo componente de prueba `<chint-world-map>`: mapa de puntos con cinco regiones, sus países y conexiones; se destaca la región con el mouse, el toque o la leyenda, y sin interacción las recorre solo. La sección queda con texto y botón a la izquierda, los tres datos a la derecha y el mapa debajo, a todo el ancho.
+- **Pendiente (diseño):** sin nodo en Figma. **Pendiente (equipo):** confirmar regiones y países (hoy los de la referencia) y pasarlos a datos.

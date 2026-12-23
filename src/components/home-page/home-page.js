@@ -18,6 +18,7 @@ import '../bento-categories/bento-categories.js';
 import '../tag-feature/tag-feature.js';
 import '../button/button.js';
 import '../stat-item/stat-item.js';
+import '../world-map/world-map.js';
 import css from './home-page.css?inline';
 
 // Textos de interfaz. Los del newsletter que no están en Figma (mensajes de validación y envío) son provisorios:
@@ -138,15 +139,15 @@ export class ChintHomePage extends ChintElement {
     // y collage de productos.
     const categories = el('section', { class: 'categories' }, inner('stack', slot('categories-heading'), el('chint-bento-categories')));
 
-    // ── Sobre CHINT: prueba 2026-12-22, sin nodo en Figma. Imagen al costado, texto y tres datos (stat/item).
+    // ── Sobre CHINT: prueba 2026-12-22, sin nodo en Figma. Texto y tres datos (stat/item); debajo, el mapa de presencia (2026-12-23).
     const about = optional(el('section', { class: 'about' }, inner('',
       el('div', { class: 'about-row' },
-        el('div', { class: 'about-image' }, slot('about-image')),
-        el('div', { class: 'about-content' },
-          el('div', { class: 'about-intro' },
-            slot('about-eyebrow'), slot('about-title'), slot('about-body'),
-            el('div', { class: 'about-action' }, slot('about-action'))),
-          el('div', { class: 'about-stats' }, slot('about-stats')))))),
+        el('div', { class: 'about-intro' },
+          slot('about-eyebrow'), slot('about-title'), slot('about-body'),
+          el('div', { class: 'about-action' }, slot('about-action'))),
+        el('div', { class: 'about-stats' }, slot('about-stats')),
+        // Prueba 2026-12-23: mapa interactivo de presencia (<chint-world-map>) en lugar de la imagen.
+        el('div', { class: 'about-map' }, slot('about-map'))))),
       'about-title');
 
     // ── Blog: section/heading + card/blog-article.

@@ -1,0 +1,179 @@
+/* <chint-world-map> · Prueba 2026-12-23, sin nodo en Figma (TODO diseño). */
+:host {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-lg);
+  min-inline-size: 0;
+}
+
+/* ── Mapa ── */
+.stage {
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-subtle);
+  padding: var(--chint-space-padding-lg);
+  overflow: hidden;
+}
+.map {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+/* Tierra: un solo trazo punteado (cada tramo de la grilla es una línea con puntos redondos cada 10 unidades). */
+.land {
+  fill: none;
+  stroke: var(--chint-color-border-strong);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 10;
+}
+
+/* Conexiones entre regiones: celeste suave; las de la región elegida, en azul y con un flujo animado. */
+.link {
+  fill: none;
+  stroke: var(--chint-color-bg-accent);
+  stroke-width: 2;
+  opacity: 0.45;
+  transition: opacity 0.4s var(--ease), stroke 0.4s var(--ease);
+}
+.link[data-active] {
+  stroke: var(--chint-color-border-brand);
+  opacity: 1;
+  stroke-dasharray: 8 10;
+  animation: chint-world-map-flow 1.2s linear infinite;
+}
+
+/* Región: halo, anillo con dos tramos que giran, anillo punteado exterior y países. */
+.hub { cursor: pointer; }
+.hub > :not(.country):not(.hit) { transition: opacity 0.4s var(--ease); }
+.glow-a { stop-color: var(--chint-color-bg-accent); stop-opacity: 0.32; }
+.glow-b { stop-color: var(--chint-color-bg-accent); stop-opacity: 0; }
+.glow { fill: url(#glow); }
+.core { fill: var(--chint-color-bg-accent); opacity: 0.22; }
+.ring {
+  fill: none;
+  stroke: var(--chint-color-border-brand);
+  stroke-width: 2;
+}
+.ring-outer {
+  fill: none;
+  stroke: var(--chint-color-border-brand);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  opacity: 0.6;
+}
+.segment {
+  fill: none;
+  stroke: var(--chint-color-bg-brand);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.spin { animation: chint-world-map-spin 24s linear infinite; }
+.hit { fill: transparent; }
+.hub:not([data-active]) > :not(.country):not(.hit) { opacity: 0.45; }
+.hub[data-active] .spin { animation-duration: 8s; }
+
+.pin {
+  fill: var(--chint-color-bg-page);
+  stroke: var(--chint-color-border-brand);
+  stroke-width: 3;
+  transition: fill 0.4s var(--ease);
+}
+.hub[data-active] .pin { fill: var(--chint-color-bg-brand); }
+.home .pin { fill: var(--chint-color-bg-brand); }
+.pulse {
+  fill: var(--chint-color-bg-brand);
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chint-world-map-pulse 2s var(--ease) infinite;
+}
+
+/* Nombres: solo en la región elegida (el resto muestra el punto). Desde Tablet; en Mobile quedan en la lista. */
+.label {
+  font-family: var(--chint-font-family-sans);
+  /* Tamaño en el atributo font-size (unidades del mapa, viewBox de 1440): ≈ 14 px en pantalla a 1440. */
+  font-weight: var(--chint-font-weight-bold);
+  fill: var(--chint-color-text-primary);
+  paint-order: stroke;
+  stroke: var(--chint-color-bg-subtle);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.hub[data-active] .label { opacity: 1; }
+.home .label { fill: var(--chint-color-text-brand); }
+
+/* ── Leyenda: un botón por región ── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--chint-space-gap-sm);
+}
+.region {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--chint-space-gap-sm);
+  padding: var(--chint-space-padding-sm) var(--chint-space-padding-md);
+  border: var(--chint-border-default) solid var(--chint-color-border-default);
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.region .count { color: var(--chint-color-text-tertiary); }
+.region[aria-pressed="true"] {
+  background: var(--chint-color-bg-brand-subtle);
+  border-color: var(--chint-color-border-brand);
+  color: var(--chint-color-text-brand);
+}
+.region[aria-pressed="true"] .count { color: var(--chint-color-text-brand); }
+.region:focus-visible {
+  outline: var(--chint-border-focus) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .region:hover { border-color: var(--chint-color-border-brand); }
+}
+
+/* ── Países de la región elegida ── */
+.countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--chint-space-gap-xs) var(--chint-space-gap-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--chint-color-text-secondary);
+}
+.countries li { display: flex; align-items: center; gap: var(--chint-space-gap-sm); }
+.countries li + li::before {
+  content: "";
+  inline-size: var(--chint-space-gap-xs);
+  block-size: var(--chint-space-gap-xs);
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-border-strong);
+}
+.countries .home { color: var(--chint-color-text-brand); font-weight: var(--chint-font-weight-bold); }
+
+@keyframes chint-world-map-flow { to { stroke-dashoffset: -36; } }
+@keyframes chint-world-map-spin { to { transform: rotate(360deg); } }
+@keyframes chint-world-map-pulse {
+  from { transform: scale(1); opacity: 0.4; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .stage { padding: var(--chint-space-padding-sm); }
+  .label { display: none; }
+  .countries { gap: var(--chint-space-gap-xs) var(--chint-space-gap-sm); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin, .pulse, .link[data-active] { animation: none; }
+  .link, .label, .pin, .region, .hub > * { transition: none; }
+}
