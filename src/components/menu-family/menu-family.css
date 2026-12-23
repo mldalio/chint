@@ -41,12 +41,21 @@
 .accent { display: none; }
 .chevron { display: none; color: var(--chint-color-icon-default); }
 
-/* ── Device=Desktop ─────────────────────────────── */
+/* ── Device=Desktop ───────────────────────────────
+   Más aire y más contraste (pedido 2026-12-21): padding sm-md · md, Selected con fondo brand-subtle. */
 .button[data-device="desktop"] {
-  padding: var(--chint-space-padding-sm);
+  padding-block: var(--chint-space-padding-sm-md);
+  padding-inline: var(--chint-space-padding-md);
   border-radius: var(--chint-radius-md);
 }
-.button[data-device="desktop"][data-selected] { color: var(--chint-color-text-brand); }
+@media (hover: hover) and (pointer: fine) {
+  .button[data-device="desktop"]:hover { background: var(--chint-color-bg-subtle); }
+}
+.button[data-device="desktop"][data-selected],
+.button[data-device="desktop"][data-selected]:hover {
+  background: var(--chint-color-bg-brand-subtle);
+  color: var(--chint-color-text-brand);
+}
 .button[data-device="desktop"][data-selected] .accent { display: block; }
 
 /* ── Device=Mobile ──────────────────────────────── */

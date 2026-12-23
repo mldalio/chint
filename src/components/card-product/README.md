@@ -26,6 +26,7 @@ Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd
 | Show copy code | `show-copy-code` | booleano | **apagado** | En Figma viene activado. Botón «Copiar código» (`aria-label`), copia el nombre y avisa «Copiado» por `role="status"`. |
 | Show downloads button | `show-downloads` | booleano | **apagado** | En Figma viene activado. button Secondary «Descargas» (slot `downloads-label`). Emite `chint:downloads`. |
 | — | `href` | URL | — | Ficha del producto. «Ver producto» (button Primary, slot `action-label`) es el link; la imagen también lleva a la ficha (2026-12-18), como link redundante fuera del tabulado y oculto a lectores de pantalla. Hover: la foto crece apenas. |
+| — | `hide-view` | booleano | **apagado** | Sin «Ver producto» (2026-12-21, Destacados de 01 Home). La imagen queda como link a la ficha, en el tabulado y con el nombre del producto. Si tampoco hay Descargas, no se muestra la fila de acciones. |
 | Image | slot `image` | `<img alt="">` | — | Sin imagen se dibuja placeholder/image. |
 
 ## Comportamiento
@@ -36,7 +37,7 @@ Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd
 
 ## Tokens
 
-- Card: `color/bg/page`, borde `border/default` `color/border/subtle`, `radius/xl`, «Cómo leer el código» opcional (`show-code-info`: el código mismo, con subrayado punteado `border/strong` en `color/border/brand` y hover `text/brand`, es un botón que emite `chint:code-info` y abre `<chint-code-guide>`; con la guía abierta, la card lleva borde `border/brand`; sin nodo en Figma, decisión 2026-12-17), sin sombra (estilo de línea, decisión 2026-12-15; **TODO** diseño: quitar `elevation/card` del set en Figma), padding `space/padding/xl` · `md`, gap `space/gap/xl-2xl`.
+- Card: `color/bg/page`, borde `border/default` `color/border/subtle`, `radius/xl`, `elevation/card` (sombra muy suave, 2026-12-21; en 2 columns no se usa), «Cómo leer el código» opcional (`show-code-info`: el código mismo, con subrayado punteado `border/strong` en `color/border/brand` y hover `text/brand`, es un botón que emite `chint:code-info` y abre `<chint-code-guide>`; con la guía abierta, la card lleva borde `border/brand`; sin nodo en Figma, decisión 2026-12-17), padding `space/padding/xl` · `md`, gap `space/gap/xl-2xl`.
 - Imagen cuadrada con `space/padding/xl-2xl` a los lados, `radius/xs`. Pills con `space/gap/xs`. Descripción `role/label-lg` (2 columns `role/label`) en `color/text/secondary`.
 - Copiar: `icon/sm` en `color/icon/default`, área de `icon/lg`, pegado al nombre a `space/gap/sm` (en línea: sigue a la última palabra; Figma: Nombre HUG); hecho: `check` en `color/text/success`.
 - 2 columns: sin radio, bordes derecho e inferior, padding `space/padding/xl` · `sm-md`, botones apilados con `space/gap/sm`.

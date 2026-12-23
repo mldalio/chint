@@ -7,6 +7,15 @@
   z-index: 4;
   display: block;
   block-size: var(--chint-layout-navbar-height);
+  /* TODO (diseño): duración sin token. */
+  transition: block-size 180ms ease;
+}
+/* Prueba 2026-12-22, sin Figma: al desplazar, la barra baja a 64
+   (padding sm × 2 + button/icon md: icon/lg + padding sm-md × 2). */
+:host([data-compact]) {
+  --chint-layout-navbar-height: calc(2 * var(--chint-space-padding-sm) + var(--chint-icon-lg) + 2 * var(--chint-space-padding-sm-md));
+  --chint-navbar-menu-size: var(--chint-type-body-size);
+  --chint-navbar-menu-leading: var(--chint-type-body-leading);
 }
 [hidden] { display: none !important; }
 ul { margin: 0; padding: 0; list-style: none; }
@@ -21,9 +30,11 @@ p { margin: 0; }
   box-sizing: border-box;
   block-size: var(--chint-layout-navbar-height);
   background: var(--chint-color-bg-page);
-  border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
-  /* Sombra leve elevation/card, combinada con el borde border/subtle como pide el token (set navbar, 2026-12-04). */
+  /* Línea más presente entre la barra y el mega menú (pedido 2026-12-21; antes border/subtle). */
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
+  /* Sombra leve elevation/card, combinada con el borde inferior (set navbar, 2026-12-04). */
   box-shadow: var(--chint-elevation-card);
+  transition: block-size 180ms ease;
 }
 .container {
   display: flex;
@@ -34,6 +45,10 @@ p { margin: 0; }
   margin-inline: auto;
   padding-block: var(--chint-space-padding-md) calc(var(--chint-space-padding-md) - var(--chint-border-default));
   padding-inline: var(--chint-layout-gutter);
+  transition: padding 180ms ease;
+}
+:host([data-compact]) .container {
+  padding-block: var(--chint-space-padding-sm) calc(var(--chint-space-padding-sm) - var(--chint-border-default));
 }
 .home {
   display: inline-flex;
@@ -78,6 +93,7 @@ p { margin: 0; }
    hasta el borde derecho de la pantalla.
    El alto lo marca la lista de categorías (Riel DIN, Interruptor…): esa columna no scrollea.
    El tope es la pantalla menos la barra. Las cards de la derecha scrollean adentro de ese alto. */
+
 .mega {
   position: absolute;
   inset-inline: 0;
@@ -131,15 +147,22 @@ p { margin: 0; }
   display: grid;
   align-content: start;
   gap: var(--chint-space-gap-sm);
-  /* Padding vertical space/padding/2xl (48), un escalón más que Figma (40): pedido del equipo, 2026-12-04. */
-  padding-block: var(--chint-space-padding-2xl);
+  /* Un escalón menos que 2xl: el panel queda más bajo y las 11 familias entran sin scroll (2026-12-21). */
+  padding-block: var(--chint-space-padding-xl-2xl);
   padding-inline-end: var(--chint-space-padding-md);
+}
+/* Pantallas bajas: menos aire para que las 11 familias sigan enteras, sin scroll. */
+@media (max-height: 800px) {
+  .families {
+    gap: var(--chint-space-gap-xs);
+    padding-block: var(--chint-space-padding-xl);
+  }
 }
 .area {
   position: relative;
   min-block-size: 0;
-  /* Fondo del área de productos: color/bg/soft (antes bg/subtle; más suave, pedido del equipo 2026-12-18). */
-  background: var(--chint-color-bg-soft);
+  /* Fondo del área de productos: color/bg/subtle (Figma 02 Mega menu). Vuelve desde bg/soft, pedido 2026-12-21. */
+  background: var(--chint-color-bg-subtle);
 }
 /* Fuera de flujo: el alto del panel lo marca .families. El scroll de las cards no estira la columna izquierda. */
 .area-body {
@@ -178,7 +201,7 @@ p { margin: 0; }
   inset-block: 0;
   inset-inline-start: 100%;
   inline-size: 100vw;
-  background: var(--chint-color-bg-soft);
+  background: var(--chint-color-bg-subtle);
 }
 .area-head {
   display: flex;
@@ -239,6 +262,10 @@ p { margin: 0; }
 }
 
 /* ── Mobile y Tablet (< 1024): logo md, buscar y hamburguesa; sin mega menú. ── */
+@media (min-width: 1024px) {
+  :host([data-compact]) .logo-lg { display: none; }
+  :host([data-compact]) .logo-md { display: inline-flex; }
+}
 @media (max-width: 1023px) {
   .logo-lg { display: none; }
   .logo-md { display: inline-flex; }
@@ -248,6 +275,11 @@ p { margin: 0; }
 }
 @media (max-width: 767px) {
   .container { padding-inline: var(--chint-space-padding-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :host,
+  .bar,
+  .container { transition: none; }
 }
 
 /* ── Drawer ────────────────────────────────────── */

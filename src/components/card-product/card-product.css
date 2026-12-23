@@ -9,8 +9,8 @@
   background: var(--chint-color-bg-page);
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
   border-radius: var(--chint-radius-xl);
-  /* Estilo de línea: solo borde border/subtle, sin sombra (decisión 2026-12-15). */
-  overflow: hidden;
+  /* Sombra muy suave (elevation/card, pedido 2026-12-21). Sin overflow:hidden: recortaría la sombra. */
+  box-shadow: var(--chint-elevation-card);
   min-inline-size: 0;
   box-sizing: border-box;
 }
@@ -125,6 +125,7 @@ a.media[href] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :host([data-code-open]) { border-color: var(--chint-color-border-brand); }
 
 .actions { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); margin-block-start: auto; }
+.actions[hidden] { display: none; }
 .actions chint-button { flex: 1 1 0; min-inline-size: 0; }
 .actions chint-button[hidden] { display: none; }
 

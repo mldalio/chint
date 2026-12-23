@@ -889,3 +889,39 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Se cargan todas las hojas con `Compatible_N`: NXM, NXMS, NXMLE, NXHM, NS2, NXC, NXC-M, NXR, NXB-63, NXB-125, NF2, RT36, NHR17, NHR40, NHRT40, RT28, NXJ, NP8, BAGB y NXA. NXQ no tiene esas columnas: es la tabla de referencia casetina ↔ contactor, y el vínculo ya está en NXC (`Compatible_7`, Casetina).
 - La clave de `COMPATIBLE_GROUPS` sigue siendo el código de Familia, salvo tres familias donde la planilla usa el mismo número con otro significado: minicontactores dentro de `CONTACTORES` (subfamilia Mini), bases RT28 dentro de `BASE FUSIBLE` (SKU RT28) y NXB-125 dentro de `RIEL DIN-TERMICAS 10` (SKU NXB-125).
 - Un SKU de la planilla que no está en el catálogo no se muestra. Sigue siendo provisorio: cuando la base traiga `Compatible_N`, se borran los CSV.
+
+## 2026-12-21 · Home: el slider de la portada es un poco más alto
+
+- Pedido del equipo. El hero pasa de la proporción 1440:471 (frame Home — Desktop 2561, `577:1681`) a 1440:547, la del frame Home — Desktop 2562 (`1686:2836`). Sigue sin token: se usa la proporción, también en Mobile.
+
+## 2026-12-21 · Home: Destacados va después de la portada
+
+- Pedido del equipo. Productos destacados queda justo después del hero y antes de «Nuestras líneas destacadas». El frame Home — Desktop 2562 (`1686:2834`) los tiene al revés; el orden pedido coincide con Home — Desktop 2561 (`577:1679`).
+- Categorías deja el padding extra de arriba (`space/section/md`): ese aire separaba las líneas del hero. Ahora Destacados queda en el medio y Categorías usa el padding de sección (`space/section/padding-top`).
+
+## 2026-12-21 · Home: Destacados automático, mismo título que las líneas y cards sin «Ver producto»
+
+- Pedido del equipo. El carrusel de Productos destacados avanza solo cada 5 s y da la vuelta. El slider de la portada también: antes solo se movía con flechas, puntos o el dedo. Los dos se pausan con hover, foco o pestaña oculta, y no avanzan con `prefers-reduced-motion`. El intervalo no está en Figma.
+- «Productos destacados» usa el mismo tamaño que «Nuestras líneas destacadas» (`section/heading` `size="lg"`).
+- Las cards de Destacados no llevan «Ver producto». La imagen es el link a la ficha. El listado de Productos y los relacionados de la ficha siguen con el botón.
+- Destacados suma un poco de aire arriba (`space/padding/xl`) para separarlo de la portada.
+
+## 2026-12-21 · card/product: sombra muy suave
+
+- Pedido del equipo. La card de producto vuelve a `elevation/card`, la sombra muy suave del token, junto al borde `border/subtle`. Reemplaza el estilo de línea sin sombra del 2026-12-15. En Mobile · 2 columns sigue sin sombra: ahí la grilla usa divisores, no cards sueltas.
+
+## 2026-12-21 · Mega menú: más contraste, aire y línea bajo la barra
+
+- Pedido del equipo, con el mega menú del sitio global como referencia de espacio, color y línea. El área de subfamilias vuelve a `color/bg/subtle` (como 02 Mega menu; el 2026-12-18 había pasado a `bg/soft` y se veía demasiado tenue). La barra lleva borde inferior `color/border/default` para separar el menú del panel. Las familias Desktop suman padding `space/padding/sm-md` · `md`, hover `bg/subtle` y Selected con fondo `bg/brand-subtle`. El panel queda más bajo: gap `space/gap/sm` y padding vertical `space/padding/xl-2xl`. La columna izquierda no scrollea. En pantallas de hasta 800 de alto el aire baja otro escalón para que las 11 familias sigan enteras. El drawer de Mobile y Tablet no cambia. **Pendiente (diseño):** reflejar padding, Selected y el borde de la barra en Figma.
+
+## 2026-12-22 · Navbar: prueba de barra compacta al desplazar
+
+- Pedido del equipo, para ver cómo queda aunque no esté en Figma. Al desplazar la página, la barra pasa de 80 a 64, el logo Desktop de `lg` a `md` y los ítems del menú de `role/body-lg` a `role/body`. Arriba del todo vuelve al tamaño de Figma. **Pendiente (diseño):** no está en Figma; alto compacto, umbral y movimiento son provisorios.
+
+## 2026-12-22 · Home: prueba de Soluciones en tres paneles
+
+- Pedido del equipo, con la sección de soluciones del sitio global como referencia. Tres paneles: Hogar, Industria y Automatización. Cerrado: foto con título y bajada. En hover o foco el panel se ensancha al costado, tapa la foto y muestra las macrofamilias. Va después de Destacados y antes de las líneas. Las fotos llegan a los bordes de la pantalla, sin padding ni margen lateral (2026-12-22). **Pendiente (equipo):** cuáles macrofamilias van en cada panel. **Pendiente (diseño):** no está en Figma; imágenes, textos de bajada, alto y movimiento son provisorios.
+
+## 2026-12-22 · Home: prueba de Sobre CHINT con imagen al costado
+
+- Pedido del equipo, para ver cómo queda aunque no esté en Figma. El banner pasa a una sección en dos columnas, como Coresa Group en Nosotros: foto a la izquierda, eyebrow, título, bajada, botón «Conocé más» y tres `stat/item` (1984, +140 países, Coresa Group). En Tablet y Mobile la foto va arriba. **Pendiente (diseño):** no está en Figma; la foto del depósito es provisoria.

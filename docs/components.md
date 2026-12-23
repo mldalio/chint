@@ -398,6 +398,7 @@
 > Ítem de la columna de familias del mega menú. Device: Desktop (columna del mega menú) o Mobile (drawer, Nivel 1). State: Default, Selected (familia cuyas subfamilias se están mostrando; acento + role/body-strong en color/text/brand) y Pressed (Mobile, clic o tap). Texto vía propiedad Label.
 
 - Props: Label, Device (Desktop · Mobile), State (Default · Selected · Pressed). En código: contenido, `device`, `selected`, `href`. Desde 2026-11-30 (antes State=Hover).
+- 2026-12-21: Desktop con más padding, hover `bg/subtle` y Selected con fondo `bg/brand-subtle`.
 
 ## card/family
 
@@ -407,9 +408,11 @@
 
 ## navbar
 
-> Barra de navegación principal del sitio. Size define el breakpoint: Desktop 1440, Desktop XL 1920, Wide 2560, Tablet 768 y Mobile 390 (en tablet/mobile, button/icon para buscar y menú hamburguesa). En código: <header> con <nav aria-label="Principal">. Fijo arriba: queda visible al desplazar la página (en código, position: fixed; el componente reserva layout/navbar-height en la página).
+> Barra de navegación principal del sitio. Size define el breakpoint: Desktop 1440, Desktop XL 1920, Wide 2560, Tablet 768 y Mobile 390 (en tablet/mobile, button/icon para buscar y menú hamburguesa). En código: <header> con <nav aria-label="Principal">. Fijo arriba: queda visible al desplazar la página (en código, position: fixed; el componente reserva layout/navbar-height en la página). Prueba 2026-12-22, sin Figma: al desplazar, la barra se compacta (logo md y texto body) y al volver arriba recupera el tamaño del set.
 >
 > Sombra: elevation/card en la barra, junto al borde inferior color/border/subtle (pedido del equipo, 2026-12-04).
+
+- 2026-12-21: mega menú con más contraste. Área `bg/subtle`, borde de la barra `border/default`, familias con más aire y Selected con fondo `bg/brand-subtle`.
 
 - Incluye el mega menú (Desktop) y el drawer de tres niveles (Mobile y Tablet) de la página 02 Mega menu (`648:374`). Links por `<a slot="links">`; familias desde `src/data/familias.js`.
 
@@ -431,6 +434,7 @@
 
 - Props: Layout (Desktop · Mobile · 1 column · Mobile · 2 columns), Pill 1–4, Show pills, Show description, Show copy code, Show downloads button. En código: `layout`, slots `pills`, `description`, `image`, `show-copy-code`, `show-downloads`, `href`; evento `chint:downloads`.
 - Sin nodo en Figma: `show-code-info` («Cómo leer el código»). El código va subrayado punteado en azul de marca y al tocarlo emite `chint:code-info`; la página abre `<chint-code-guide>` (decisión 2026-12-17).
+- 2026-12-21: sombra muy suave `elevation/card`, junto al borde `border/subtle`. En Mobile · 2 columns no se usa.
 
 ## product/related-group
 
@@ -514,7 +518,7 @@
 
 > Página 01 Home (`20:2`), frame «Home — Desktop 2561» (`577:1679`). No es un componente de la página 00 Componentes: es la composición de la página.
 
-- `<chint-home-page>`: hero (carrusel de imágenes con carousel/arrow y carousel/dot), Destacados (section/related-products sobre blanco con card/product), Categorías (card/category), Sobre CHINT (banner), Blog (card/blog-article), Descargas (card/download), Preguntas frecuentes (faq/item) y Newsletter (formulario con destino `TODO`). Datos: `getProductCards` de `src/data/productos.js` y `getMenuFamilies` de `src/data/familias.js`. Demo: `demo/home.html` (`/`).
+- `<chint-home-page>`: hero (carrusel de imágenes con carousel/arrow y carousel/dot, avance automático), Destacados (section/related-products sobre blanco con card/product sin «Ver producto», título `size="lg"`, carrusel automático), Soluciones (prueba 2026-12-22: tres paneles Hogar · Industria · Automatización a sangre, sin gutter; hover ensancha el panel al costado y muestra macrofamilias, lista pendiente), Categorías (card/category), Sobre CHINT (prueba 2026-12-22: imagen al costado, texto y tres stat/item), Blog (card/blog-article), Descargas (card/download), Preguntas frecuentes (faq/item) y Newsletter (formulario con destino `TODO`). Datos: `getProductCards` de `src/data/productos.js` y `getMenuFamilies` de `src/data/familias.js`. Demo: `demo/home.html` (`/`).
 
 ## Contacto (página)
 

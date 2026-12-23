@@ -1,10 +1,12 @@
 // <chint-home-page> · Figma: página 01 Home (20:2), frame «Home — Desktop 2561» (577:1679). Ver README.md.
-// Orden: hero (carrusel de imágenes) → Categorías → Sobre CHINT → Destacados → Blog → Descargas → Preguntas frecuentes →
-// Newsletter. navbar y footer no son parte de este componente: van en la página.
+// Orden: hero (carrusel de imágenes) → Destacados → Soluciones (prueba 2026-12-22: Hogar, Industria, Automatización)
+// → Categorías → Sobre CHINT → Blog → Descargas → Preguntas frecuentes → Newsletter.
+// navbar y footer no son parte de este componente: van en la página.
 // Todo el texto llega por slot desde el HTML de la página (indexable). Lo que arma el componente: los destacados
 // (card/product, desde los slugs de `featured`), las categorías (card/category, desde src/data/familias.js) y el
 // formulario del newsletter.
 import { ChintElement } from '../../base/chint-element.js';
+import { icon, iconStyles } from '../../base/icons.js';
 import { pageCss } from '../../base/page.js';
 import { getProductCards } from '../../data/productos.js';
 import { config } from '../../config.js';
@@ -15,6 +17,7 @@ import '../card-product/card-product.js';
 import '../bento-categories/bento-categories.js';
 import '../tag-feature/tag-feature.js';
 import '../button/button.js';
+import '../stat-item/stat-item.js';
 import css from './home-page.css?inline';
 
 // Textos de interfaz. Los del newsletter que no están en Figma (mensajes de validación y envío) son provisorios:
@@ -45,7 +48,7 @@ const slot = (name) => el('slot', { name });
 const img = (attrs) => el('img', attrs);
 
 export class ChintHomePage extends ChintElement {
-  static styles = `${pageCss}\n${css}`;
+  static styles = `${pageCss}\n${iconStyles}\n${css}`;
   static observedAttributes = ['featured', 'href-template'];
 
   render() {
@@ -76,27 +79,75 @@ export class ChintHomePage extends ChintElement {
     }, { passive: true });
     this._slides.addEventListener('slotchange', () => this._layoutSlides());
     this._slide = 0;
+    hero.addEventListener('pointerenter', () => { this._heroPaused = true; });
+    hero.addEventListener('pointerleave', () => { this._heroPaused = false; });
+    hero.addEventListener('focusin', () => { this._heroPaused = true; });
+    hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget)) this._heroPaused = false; });
 
-    // ── Destacados: section/related-products sobre fondo blanco, con card/product (datos). Como en la ficha, la card
-    // solo lleva «Ver producto»: con 5 por página no entran «Descargas» y «Producto» de Figma (TODO diseño).
+    // ── Destacados: section/related-products sobre fondo blanco, con card/product (datos). Sin «Ver producto»
+    // (2026-12-21): la imagen lleva a la ficha. Título del mismo tamaño que «Nuestras líneas destacadas» (size=lg).
     // Sin «Ver todos» (2026-12-18: llevaba a todo el catálogo); en su lugar, las flechas del carrusel arriba a la derecha.
-    this._featured = el('chint-section-related-products', { class: 'featured', bleed: '', controls: 'top', hidden: true },
+    // El carrusel avanza solo (autoplay).
+    this._featured = el('chint-section-related-products', { class: 'featured', bleed: '', controls: 'top', size: 'lg', autoplay: true, hidden: true },
       el('slot', { name: 'featured-heading', slot: 'title' }));
 
     // Banda de Destacados, sin patrón detrás.
     this._featuredBand = el('div', { class: 'featured-band', hidden: true }, this._featured);
 
+    // ── Soluciones: prueba 2026-12-22. Tres paneles (Hogar, Industria, Automatización). En hover o foco
+    // el panel se ensancha al costado, tapa la foto y muestra las macrofamilias. TODO (equipo): cuáles van en cada panel.
+    const sector = (id) => {
+      const links = slot(`sector-${id}-links`);
+      const panel = el('article', { class: 'sector', tabindex: '0' },
+        el('div', { class: 'sector-media' }, slot(`sector-${id}-image`)),
+        el('div', { class: 'sector-copy' },
+          slot(`sector-${id}-title`),
+          slot(`sector-${id}-body`),
+          el('div', { class: 'sector-links' }, links)));
+      const syncLinks = () => {
+        for (const a of links.assignedElements()) {
+          if (a.querySelector('svg')) continue;
+          const arrow = icon('arrow-right');
+          arrow.style.inlineSize = 'var(--chint-icon-sm)';
+          arrow.style.blockSize = 'var(--chint-icon-sm)';
+          a.append(arrow);
+        }
+        panel.toggleAttribute('data-links', links.assignedElements().length > 0);
+      };
+      links.addEventListener('slotchange', syncLinks);
+      syncLinks();
+      panel.addEventListener('pointerenter', () => {
+        if (!matchMedia('(hover: hover)').matches) return;
+        this._sectors.forEach((s) => s.removeAttribute('data-open'));
+      });
+      panel.addEventListener('click', (e) => {
+        if (e.target.closest?.('a') || e.composedPath().some((n) => n.localName === 'a')) return;
+        const open = panel.hasAttribute('data-open');
+        this._sectors.forEach((s) => s.removeAttribute('data-open'));
+        if (!open) panel.setAttribute('data-open', '');
+      });
+      return panel;
+    };
+    this._sectors = ['hogar', 'industria', 'automatizacion'].map(sector);
+    const sectors = optional(el('section', { class: 'sectors' },
+      inner('sectors-head', slot('sectors-heading')),
+      el('div', { class: 'sectors-row' }, this._sectors)),
+      'sectors-heading', 'sector-hogar-title');
+
     // ── Categorías: bento de categorías (datos propios, src/data/familias.js). Sobre blanco: cards grises con toque azul
     // y collage de productos.
     const categories = el('section', { class: 'categories' }, inner('stack', slot('categories-heading'), el('chint-bento-categories')));
 
-    // ── Sobre CHINT: banner con imagen, velo y texto (eyebrow, h2, bajada, botón).
+    // ── Sobre CHINT: prueba 2026-12-22, sin nodo en Figma. Imagen al costado, texto y tres datos (stat/item).
     const about = optional(el('section', { class: 'about' }, inner('',
-      el('div', { class: 'banner' },
-        el('div', { class: 'banner-image' }, slot('about-image')),
-        el('div', { class: 'banner-text' },
-          slot('about-eyebrow'), slot('about-title'), slot('about-body'),
-          el('div', { class: 'banner-action' }, slot('about-action')))))), 'about-title');
+      el('div', { class: 'about-row' },
+        el('div', { class: 'about-image' }, slot('about-image')),
+        el('div', { class: 'about-content' },
+          el('div', { class: 'about-intro' },
+            slot('about-eyebrow'), slot('about-title'), slot('about-body'),
+            el('div', { class: 'about-action' }, slot('about-action'))),
+          el('div', { class: 'about-stats' }, slot('about-stats')))))),
+      'about-title');
 
     // ── Blog: section/heading + card/blog-article.
     const articles = optional(el('section', {}, inner('stack', slot('articles-heading'),
@@ -127,7 +178,16 @@ export class ChintHomePage extends ChintElement {
         el('div', { class: 'newsletter-text' }, slot('newsletter-title'), slot('newsletter-text')),
         el('div', { class: 'newsletter-control' }, this._form, this._message))), 'newsletter-title');
 
-    this.shadowRoot.append(hero, categories, about, this._featuredBand, articles, downloads, faq, newsletter);
+    this.shadowRoot.append(hero, this._featuredBand, sectors, categories, about, articles, downloads, faq, newsletter);
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    if (this._slides) this._layoutSlides();
+  }
+
+  disconnectedCallback() {
+    this._stopHeroAutoplay();
   }
 
   update(name) {
@@ -155,6 +215,7 @@ export class ChintHomePage extends ChintElement {
     this._heroPrev.hidden = single;
     this._heroNext.hidden = single;
     this._syncSlide();
+    this._syncHeroAutoplay();
   }
 
   _goSlide(i) {
@@ -169,6 +230,22 @@ export class ChintHomePage extends ChintElement {
     const w = this._heroTrack.clientWidth || 1;
     this._slide = Math.round(this._heroTrack.scrollLeft / w);
     [...this._heroDots.children].forEach((d, i) => d.toggleAttribute('active', i === this._slide));
+  }
+
+  // TODO: intervalo sin diseño; 5 s.
+  _syncHeroAutoplay() {
+    this._stopHeroAutoplay();
+    if (this._slideEls.length < 2) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this._heroAutoplay = setInterval(() => {
+      if (document.hidden || this._heroPaused) return;
+      this._goSlide(this._slide + 1);
+    }, 5000);
+  }
+
+  _stopHeroAutoplay() {
+    clearInterval(this._heroAutoplay);
+    this._heroAutoplay = 0;
   }
 
   // ── Destacados ──────────────────────────────────
@@ -189,7 +266,7 @@ export class ChintHomePage extends ChintElement {
   }
 
   _card(p) {
-    return el('chint-card-product', { href: this._href(p.slug), 'show-copy-code': true },
+    return el('chint-card-product', { href: this._href(p.slug), 'show-copy-code': true, 'hide-view': true },
       p.image ? img({ slot: 'image', src: p.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
       p.pills.slice(0, 3).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
       p.sku,

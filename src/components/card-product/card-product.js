@@ -24,7 +24,7 @@ const slot = (name, fallback) => {
 
 export class ChintCardProduct extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['href', 'layout', 'show-downloads', 'show-copy-code', 'show-code-info'];
+  static observedAttributes = ['href', 'layout', 'show-downloads', 'show-copy-code', 'show-code-info', 'hide-view'];
 
   render() {
     // La imagen también lleva a la ficha (2026-12-18): es lo que el usuario espera al tocar una card, y la card entera no
@@ -76,7 +76,7 @@ export class ChintCardProduct extends ChintElement {
       this.dispatchEvent(new CustomEvent('chint:downloads', { bubbles: true, composed: true }));
     });
     this._view = el('chint-button', { type: 'primary', class: 'view' }, slot('action-label', 'Ver producto'));
-    const actions = el('div', { class: 'actions' }, this._downloads, this._view);
+    const actions = (this._actions = el('div', { class: 'actions' }, this._downloads, this._view));
 
     // Aviso «Copiado» para lectores de pantalla: región siempre presente y vacía (DESIGN.md §9).
     this._status = el('span', { class: 'visually-hidden', role: 'status' });
@@ -102,6 +102,20 @@ export class ChintCardProduct extends ChintElement {
     }
     this._downloads.hidden = !this.hasAttribute('show-downloads');
     this._copy.hidden = !this.hasAttribute('show-copy-code');
+    // hide-view (pedido 2026-12-21, Destacados de 01 Home): sin «Ver producto». La imagen pasa a ser el link a la ficha.
+    const hideView = this.hasAttribute('hide-view');
+    this._view.hidden = hideView;
+    this._actions.hidden = hideView && this._downloads.hidden;
+    const name = this._nameSlot.assignedNodes({ flatten: true }).map((n) => n.textContent).join('').trim();
+    if (hideView && href) {
+      this._media.removeAttribute('tabindex');
+      this._media.removeAttribute('aria-hidden');
+      this._media.setAttribute('aria-label', name || 'Ver producto');
+    } else {
+      this._media.setAttribute('tabindex', '-1');
+      this._media.setAttribute('aria-hidden', 'true');
+      this._media.removeAttribute('aria-label');
+    }
     this._updateGuide();
 
     const has = (s) => s.assignedNodes({ flatten: true }).some((n) => n.nodeType === 1 || n.textContent.trim());

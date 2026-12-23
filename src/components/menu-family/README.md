@@ -25,7 +25,7 @@ Figma: [menu/family · 682:628](https://www.figma.com/design/nXF3np2alZS19qd64wv
 
 ## Tokens
 
-- Desktop: padding `space/padding/sm`, gap `space/gap/sm-md`, `radius/md`, texto `role/body`. Selected: acento (accent Menu=Default) de `size/accent-sm-width` × `size/accent-sm-height` en `gradient/brand-vertical` con `radius/xs`, y texto `role/body-strong` en `color/text/brand`.
+- Desktop: padding `space/padding/sm-md` · `md` (2026-12-21; antes `sm`), gap `space/gap/sm-md`, `radius/md`, texto `role/body`. Hover: fondo `color/bg/subtle`. Selected: fondo `color/bg/brand-subtle`, acento (accent Menu=Default) de `size/accent-sm-width` × `size/accent-sm-height` en `gradient/brand-vertical` con `radius/xs`, y texto `role/body-strong` en `color/text/brand`.
 - Mobile: padding `space/padding/md` · `space/padding/sm-md`, `radius/lg`, fondo `color/bg/page`, texto `role/body-strong`, chevron `icon/sm`. Pressed: `color/bg/brand-subtle` y `color/text/brand`.
 
 ## Pendientes (TODO)

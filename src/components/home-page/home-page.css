@@ -14,8 +14,6 @@
 /* Encabezado (section/heading) y contenido: gap space/gap/xl (Figma 32). */
 .stack { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); }
 .band { background: var(--chint-color-bg-subtle); }
-/* Categorías: más aire arriba (space/section/md) para separarlas del hero; título grande (section/heading size=lg). */
-.categories .inner { padding-block-start: var(--chint-space-section-md); }
 .status { margin: 0; color: var(--chint-color-text-tertiary); }
 
 /* Columnas: 4 · 2 · 1 (categorías) y 3 · 2 · 1 (blog y descargas). Figma: gap 24 (space/gap/lg). */
@@ -25,8 +23,9 @@
 .grid:empty { display: none; }
 
 /* ── Hero ───────────────────────────────────────── */
-/* Imagen a sangre de 471 de alto en 1440 (TODO: alto sin token; se usa la proporción del frame, 1440:471), sobre
-   color/bg/subtle. Flechas (carousel/arrow) a los lados con layout/gutter y puntos (carousel/dot) abajo, encima. */
+/* Imagen a sangre de 547 de alto en 1440 (TODO: alto sin token; se usa la proporción del frame
+   Home — Desktop 2562, 1440:547), sobre color/bg/subtle. Flechas (carousel/arrow) a los lados con
+   layout/gutter y puntos (carousel/dot) abajo, encima. */
 .hero { position: relative; isolation: isolate; background: var(--chint-color-bg-subtle); }
 .title {
   position: absolute;
@@ -42,7 +41,7 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  aspect-ratio: 1440 / 471;
+  aspect-ratio: 1440 / 547;
 }
 .hero-track::-webkit-scrollbar { display: none; }
 .hero-track:focus-visible { outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(-2 * var(--chint-border-strong)); }
@@ -69,27 +68,193 @@
 
 /* ── Destacados ─────────────────────────────────── */
 /* Figma: banda blanca (section/related-products va sobre color/bg/subtle en la ficha). */
-.featured-band { position: relative; isolation: isolate; background: var(--chint-color-bg-page); }
+.featured-band { position: relative; isolation: isolate; background: var(--chint-color-bg-page); padding-block-start: var(--chint-space-padding-xl); }
+/* El h2 llega por slots anidados: section/heading no lo estiliza. Mismo tamaño que las líneas (size=lg). */
+::slotted([slot="featured-heading"]) {
+  margin: 0;
+  min-inline-size: 0;
+  font-family: var(--chint-font-family-sans);
+  font-weight: var(--chint-font-weight-bold);
+  font-size: var(--chint-type-heading-1-size);
+  line-height: var(--chint-type-heading-1-leading);
+  letter-spacing: var(--chint-type-heading-1-tracking);
+  color: var(--chint-color-text-primary);
+  overflow-wrap: anywhere;
+}
 /* Sin degradé ni fondo propio: lo único que hay detrás de las cards es el patrón. */
 .featured { background: transparent; }
 /* Cards blancas y opacas: las fotos de producto traen fondo blanco o gris, así que el juego queda detrás (sin tocar card/product). */
 .featured chint-card-product { background: var(--chint-color-bg-page); }
 
-/* ── Sobre CHINT ────────────────────────────────── */
-/* Banner de 400 (TODO: alto sin token, se usa como mínimo), radius/md, imagen con velo y bloque de texto de 560
-   (TODO: sin token, se usa layout/measure-wide + space/padding/xl) a 64 del borde (space/padding/3xl). */
-.about .inner { padding-block: var(--chint-space-padding-3xl); }
-.banner {
-  position: relative;
-  isolation: isolate;
+/* ── Soluciones (prueba 2026-12-22, sin nodo en Figma) ──
+   Cerrado: foto a sangre de la pantalla, título y bajada en blanco abajo (como la referencia).
+   Abierto: el panel se ensancha al costado, tapa la foto y muestra título, bajada y macrofamilias.
+   Alto: 7 × size/thumbnail-lg (TODO: sin token). El título queda en el gutter; las fotos llegan al borde. */
+.sectors-head { padding-block-end: var(--chint-space-gap-xl); }
+.sectors-row {
   display: flex;
-  align-items: center;
-  min-block-size: calc(5 * var(--chint-size-thumbnail-lg));
-  border-radius: var(--chint-radius-md);
+  inline-size: 100%;
+  min-block-size: calc(7 * var(--chint-size-thumbnail-lg));
   overflow: hidden;
   background: var(--chint-color-bg-inverse);
 }
-.banner-image { position: absolute; inset: 0; z-index: -1; }
+.sector {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1 1 0;
+  min-inline-size: min-content;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: var(--chint-color-text-inverse);
+  cursor: pointer;
+  background: var(--chint-color-bg-page);
+  border-block: var(--chint-border-default) solid transparent;
+  /* TODO (diseño): duración y curva sin token. */
+  transition: flex-grow 480ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease;
+}
+.sector:focus-visible {
+  outline: var(--chint-border-focus) solid var(--chint-color-border-focus);
+  outline-offset: -2px;
+  z-index: 1;
+}
+.sector-media {
+  position: absolute;
+  inset: 0;
+  background: var(--chint-color-bg-brand);
+  transition: opacity 320ms ease;
+}
+.sector-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-pressed) * 100%), transparent),
+    color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-scrim) * 100%), transparent) 55%,
+    color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-overlay-pressed) * 100%), transparent));
+}
+::slotted([slot^="sector-"][slot$="-image"]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.sector-copy {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--chint-space-gap-sm);
+  box-sizing: border-box;
+  padding: var(--chint-space-padding-xl);
+  transition: inset 480ms cubic-bezier(0.22, 1, 0.36, 1), color 320ms ease, padding 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+::slotted([slot^="sector-"][slot$="-title"]) {
+  margin: 0;
+  color: inherit;
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-heading-1-size);
+  line-height: var(--chint-type-heading-1-leading);
+  letter-spacing: var(--chint-type-heading-1-tracking);
+  font-weight: var(--chint-font-weight-bold);
+}
+::slotted([slot^="sector-"][slot$="-body"]) {
+  margin: 0;
+  color: inherit;
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
+  font-weight: var(--chint-font-weight-regular);
+}
+.sector-links { display: none; }
+::slotted([slot^="sector-"][slot$="-links"]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--chint-space-gap-sm);
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-font-weight-bold);
+  text-decoration: none;
+}
+::slotted([slot^="sector-"][slot$="-links"]:hover) { color: var(--chint-color-text-link); }
+
+.sectors-row:has(.sector:hover) .sector:hover,
+.sectors-row:has(.sector:focus-within) .sector:focus-within,
+.sectors-row:has(.sector[data-open]) .sector[data-open] {
+  flex-grow: 1.8;
+  min-inline-size: 0;
+}
+/* Si hay hover, manda el panel bajo el mouse aunque otro haya quedado abierto. */
+.sectors-row:has(.sector:hover) .sector[data-open]:not(:hover) {
+  flex-grow: 1;
+  min-inline-size: min-content;
+  border-block-color: transparent;
+}
+.sector:hover,
+.sector:focus-within,
+.sector[data-open] {
+  border-block-color: var(--chint-color-border-strong);
+}
+.sectors-row:has(.sector:hover) .sector[data-open]:not(:hover) .sector-media { opacity: 1; }
+.sectors-row:has(.sector:hover) .sector[data-open]:not(:hover) .sector-copy {
+  inset-block: auto 0;
+  justify-content: flex-end;
+  color: var(--chint-color-text-inverse);
+  padding: var(--chint-space-padding-xl);
+  cursor: pointer;
+}
+.sectors-row:has(.sector:hover) .sector[data-links][data-open]:not(:hover) .sector-links { display: none; }
+.sector:hover .sector-media,
+.sector:focus-within .sector-media,
+.sector[data-open] .sector-media { opacity: 0; }
+.sector:hover .sector-copy,
+.sector:focus-within .sector-copy,
+.sector[data-open] .sector-copy {
+  inset-block: 0;
+  justify-content: flex-start;
+  color: var(--chint-color-text-primary);
+  padding: var(--chint-space-padding-xl-2xl);
+  cursor: default;
+}
+.sector[data-links]:hover .sector-links,
+.sector[data-links]:focus-within .sector-links,
+.sector[data-links][data-open] .sector-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--chint-space-gap-lg) var(--chint-space-gap-xl);
+  margin-block-start: var(--chint-space-gap-lg);
+  padding-block-start: var(--chint-space-padding-lg);
+  border-block-start: var(--chint-border-default) solid var(--chint-color-border-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sector,
+  .sector-media,
+  .sector-copy { transition: none; }
+}
+
+/* ── Sobre CHINT (prueba 2026-12-22, sin nodo en Figma) ──
+   Imagen a la izquierda y texto a la derecha, como Coresa Group en 07 Nosotros.
+   Proporción de columnas 560:736 e imagen 560:480: las mismas de esa sección (TODO: sin token). */
+.about .inner { padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom); }
+.about-row {
+  display: grid;
+  grid-template-columns: minmax(0, 560fr) minmax(0, 736fr);
+  align-items: center;
+  gap: var(--chint-space-gap-3xl);
+}
+.about-image {
+  aspect-ratio: 560 / 480;
+  border-radius: var(--chint-radius-lg);
+  overflow: hidden;
+  background: var(--chint-color-bg-brand-subtle);
+}
 ::slotted([slot="about-image"]),
 ::slotted([slot="newsletter-image"]) {
   display: block;
@@ -97,28 +262,19 @@
   block-size: 100%;
   object-fit: cover;
 }
-/* Velo de legibilidad: Figma negro 72 % → 35 % → 0 de izquierda a derecha. TODO (token): sin variable; se usa
-   color/bg/inverse a opacity/pressed → opacity/scrim·½ → transparente. */
-.banner-image::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right,
-    color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-pressed) * 100%), transparent),
-    color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 50%), transparent) 55%,
-    transparent);
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-2xl);
+  min-inline-size: 0;
 }
-.banner-text {
-  box-sizing: border-box;
+.about-intro {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--chint-space-gap-md);
-  max-inline-size: calc(var(--chint-layout-measure-wide) + var(--chint-space-padding-xl) + 2 * var(--chint-space-padding-3xl));
-  padding: var(--chint-space-padding-xl) var(--chint-space-padding-3xl);
-  color: var(--chint-color-text-inverse);
+  gap: var(--chint-space-gap-lg);
 }
-/* Eyebrow «SOBRE CHINT»: role/label-lg-strong en mayúsculas (el dato va en caja normal). */
+/* Eyebrow «SOBRE CHINT»: role/label-lg-strong en mayúsculas y color/text/brand. */
 ::slotted([slot="about-eyebrow"]) {
   margin: 0;
   font-family: var(--chint-font-family-sans);
@@ -126,8 +282,8 @@
   line-height: var(--chint-type-label-lg-leading);
   font-weight: var(--chint-font-weight-bold);
   text-transform: uppercase;
+  color: var(--chint-color-text-brand);
 }
-/* Título 40/48 Bold: role/heading-1. */
 ::slotted([slot="about-title"]) {
   margin: 0;
   font-family: var(--chint-font-family-sans);
@@ -135,18 +291,25 @@
   line-height: var(--chint-type-heading-1-leading);
   letter-spacing: var(--chint-type-heading-1-tracking);
   font-weight: var(--chint-font-weight-bold);
+  color: var(--chint-color-text-primary);
   overflow-wrap: anywhere;
 }
-/* Bajada 18/28: role/body-lg. */
 ::slotted([slot="about-body"]) {
   margin: 0;
   font-family: var(--chint-font-family-sans);
   font-size: var(--chint-type-body-lg-size);
   line-height: var(--chint-type-body-lg-leading);
   font-weight: var(--chint-font-weight-regular);
+  color: var(--chint-color-text-secondary);
   overflow-wrap: anywhere;
 }
-.banner-action { display: flex; }
+.about-action { display: flex; }
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--chint-space-gap-lg);
+}
+.about-stats ::slotted(*) { min-inline-size: 0; }
 
 /* ── Preguntas frecuentes (como 05 Descargas) ───── */
 .faq-grid {
@@ -247,6 +410,11 @@ chint-button { flex: none; }
   .downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-xl); }
   .newsletter-row { flex-direction: column; align-items: stretch; }
+  .about-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .about-image { aspect-ratio: 720 / 496; }
 }
 
 /* ---------- Mobile (≤ 767) ---------- */
@@ -255,8 +423,33 @@ chint-button { flex: none; }
   .downloads { grid-template-columns: minmax(0, 1fr); }
   /* TODO (diseño): sin frame Mobile de la Home. El hero conserva la proporción de la imagen (sin flechas: se desliza). */
   .hero-arrow { display: none; }
-  .about .inner { padding-block: var(--chint-space-section-padding-top) var(--chint-space-section-padding-bottom); }
-  .banner-text { padding: var(--chint-space-padding-xl) var(--chint-space-padding-lg); }
+  ::slotted([slot="featured-heading"]) {
+    font-size: var(--chint-type-heading-2-size);
+    line-height: var(--chint-type-heading-2-leading);
+    letter-spacing: var(--chint-type-heading-2-tracking);
+  }
+  .about-image { aspect-ratio: 350 / 228; }
+  .about-stats { grid-template-columns: minmax(0, 1fr); }
   .newsletter-form { flex-direction: column; align-items: stretch; }
   .field { inline-size: 100%; }
+  /* Sin hover: los tres paneles se apilan. El toque abre el panel blanco. */
+  .sectors-row {
+    flex-direction: column;
+    min-block-size: 0;
+  }
+  .sector,
+  .sectors-row:has(.sector:hover) .sector,
+  .sectors-row:has(.sector:focus-within) .sector,
+  .sectors-row:has(.sector[data-open]) .sector,
+  .sectors-row:has(.sector:hover) .sector:hover,
+  .sectors-row:has(.sector:focus-within) .sector:focus-within,
+  .sectors-row:has(.sector[data-open]) .sector[data-open],
+  .sectors-row:has(.sector:hover) .sector[data-open]:not(:hover) {
+    flex-grow: 1;
+    min-inline-size: 0;
+    min-block-size: calc(5 * var(--chint-size-thumbnail-lg));
+  }
+  .sector[data-links]:hover .sector-links,
+  .sector[data-links]:focus-within .sector-links,
+  .sector[data-links][data-open] .sector-links { grid-template-columns: minmax(0, 1fr); }
 }

@@ -4,7 +4,7 @@ Figma: [01 Home · 20:2](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wir
 
 Página de inicio. No es un componente de 00 Componentes: arma las secciones con componentes ya construidos. navbar y footer van en la página.
 
-Orden: hero → Destacados → Categorías → Sobre CHINT → Blog → Descargas → Preguntas frecuentes → Newsletter.
+Orden: hero → Destacados → Soluciones (prueba) → Categorías → Sobre CHINT → Blog → Descargas → Preguntas frecuentes → Newsletter.
 
 ```html
 <chint-home-page featured="nxc-09-24v-50hz nxb-63-1p-c1-6ka …" href-template="/productos/{slug}">
@@ -14,8 +14,9 @@ Orden: hero → Destacados → Categorías → Sobre CHINT → Blog → Descarga
   <img slot="about-image" src="…" alt="">
   <p slot="about-eyebrow">Sobre CHINT</p>
   <h2 slot="about-title">CHINT en Argentina, de la mano de Coresa Group</h2>
-  <p slot="about-body">Representante exclusivo de la marca en el país. Conocé toda la línea de productos.</p>
+  <p slot="about-body">Fundada en 1984, CHINT tiene presencia en más de 140 países. En Argentina, Coresa Group es el representante exclusivo de la marca.</p>
   <chint-button slot="about-action" size="lg" href="/nosotros">Conocé más</chint-button>
+  <chint-stat-item slot="about-stats"><span slot="value">1984</span><span slot="label">Fundación</span></chint-stat-item>
   <chint-section-heading slot="articles-heading" show-link href="/blog"><h2 slot="title">Blog</h2></chint-section-heading>
   <chint-card-blog-article slot="articles" …>…</chint-card-blog-article>
   <chint-section-heading slot="downloads-heading" show-link href="/descargas"><h2 slot="title">Descargas</h2><span slot="link">Ver todas las descargas</span></chint-section-heading>
@@ -42,9 +43,10 @@ Orden: hero → Destacados → Categorías → Sobre CHINT → Blog → Descarga
 | Slot | Contenido | Notas |
 | --- | --- | --- |
 | `title` | `<h1>` | El hero no muestra título: el h1 queda oculto a la vista (como 07 Nosotros). |
-| `slides` | `<img alt="…">` (una por diapositiva) | Carrusel a sangre con carousel/arrow (Desktop y Tablet) y carousel/dot encima. Se desliza con el dedo; las flechas dan la vuelta. |
-| `featured-heading` | `<h2>` | Título de section/related-products (banda blanca). |
-| `about-image` · `about-eyebrow` · `about-title` · `about-body` · `about-action` | `<img>` · `<p>` · `<h2>` · `<p>` · `<chint-button size="lg">` | Banner con velo oscuro y texto en `color/text/inverse`. |
+| `slides` | `<img alt="…">` (una por diapositiva) | Carrusel a sangre con carousel/arrow (Desktop y Tablet) y carousel/dot encima. Se desliza con el dedo; las flechas dan la vuelta. Avanza solo cada 5 s (se pausa con hover, foco o pestaña oculta; con `prefers-reduced-motion` no avanza). |
+| `featured-heading` | `<h2>` | Título de section/related-products (banda blanca), mismo tamaño que «Nuestras líneas destacadas» (`size="lg"`). |
+| `sectors-heading` · `sector-*-image` · `sector-*-title` · `sector-*-body` · `sector-*-links` | section/heading · `<img>` · `<h3>` · `<p>` · `<a>` | Prueba 2026-12-22, sin nodo en Figma. Tres paneles: Hogar, Industria, Automatización. Las fotos llegan a los bordes de la pantalla, sin gutter. Cerrado: foto con título y bajada. Hover o foco: el panel se ensancha al costado, tapa la foto, marca los bordes de arriba y abajo y muestra las macrofamilias. TODO (equipo): cuáles van en cada panel. Imágenes, bajadas y links provisorios. |
+| `about-image` · `about-eyebrow` · `about-title` · `about-body` · `about-action` · `about-stats` | `<img>` · `<p>` · `<h2>` · `<p>` · `<chint-button size="lg">` · `<chint-stat-item>` | Prueba 2026-12-22, sin nodo en Figma. Imagen a la izquierda, texto y tres datos a la derecha. En Tablet y Mobile la imagen pasa arriba. TODO (diseño): foto definitiva. |
 | `articles-heading` · `articles` | section/heading · card/blog-article | 3 · 2 · 1 columnas. |
 | `downloads-heading` · `downloads` | section/heading · card/download | Banda `color/bg/subtle`, 3 · 2 · 1 columnas. |
 | `faq-heading` · `faq-body` · `faq-link` · `faq` | como 05 Descargas | Intro + faq/item; apilado por debajo de 1024. |
@@ -66,17 +68,17 @@ Las secciones opcionales (hero, Sobre CHINT, Blog, Descargas, Preguntas frecuent
 
 ## Responsive
 
-- Desktop: categorías en 4 columnas; blog y descargas en 3; Destacados 5 por página.
+- Desktop: categorías en 4 columnas; blog y descargas en 3; Destacados 5 por página. El carrusel de Destacados avanza solo cada 5 s.
 - Tablet (< 1024): categorías, blog y descargas en 2; preguntas frecuentes y newsletter apilados.
 - Mobile (≤ 767): blog y descargas en 1 (categorías siguen en 2); hero sin flechas; formulario a todo el ancho.
 
 ## Pendientes (TODO)
 
 - Figma: el hero usa hero/slide, hero/flecha y hero/punto, que no están en 00 Componentes; en código, carousel/arrow y carousel/dot. Sin frame Mobile ni Tablet de la Home.
-- Figma: las cards de Destacados están dibujadas a mano con «Descargas» y «Producto»; en código card/product como en la ficha (solo «Ver producto»: a 5 por página no entran dos botones).
-- Figma: el botón «Conocé más» es un stand-in (en código button Primary lg) y el banner usa la fuente CHINTinno Sans; velo negro 72 % → 35 % → 0 sin token (se usa `color/bg/inverse` a `opacity/pressed` y `opacity/scrim`).
+- Figma: las cards de Destacados están dibujadas a mano con «Descargas» y «Producto»; en código card/product sin botones (2026-12-21): la imagen lleva a la ficha.
+- Figma: el botón «Conocé más» del banner era un stand-in (en código button Primary lg). La prueba 2026-12-22 reemplaza el banner por una sección con imagen al costado; no está en Figma.
 - Figma: newsletter dibujado a mano: velo azul al 88 % (se usa `color/bg/brand` a `opacity/pressed`), filete superior de 7 en #50c8ff (se usa `color/bg/accent` de `size/accent-width`), campo de 380 × 46 con radio 6 sin componente de campo de texto. Mensajes de validación, enviado y error sin diseño (textos provisorios).
 - Figma: las cards de Descargas muestran imagen placeholder; en código card/download Media=Icon (`book-open`, `file-text`). La tercera card repite la segunda: no se usa.
-- Tokens: alto del hero (471, se usa la proporción 1440:471), alto del banner (400) y ancho del texto (560).
+- Tokens: alto del hero (547 en Home — Desktop 2562, se usa la proporción 1440:547). La imagen de Sobre CHINT usa la proporción 560:480 de Coresa Group en Nosotros (TODO: sin token).
 - Datos: lista de destacados, imagen de cada categoría, nombres visibles de Automatismo y Cargador de auto eléctrico (llegan en mayúsculas de la base), URL del catálogo general, respuestas de las preguntas frecuentes, destino del newsletter.
 - Imagen del hero de la demo pesada (2,6 MB): comprimir antes de subirla a Webflow.
