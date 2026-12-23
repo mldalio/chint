@@ -926,6 +926,6 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - Pedido del equipo, para ver cómo queda aunque no esté en Figma. El banner pasa a una sección en dos columnas, como Coresa Group en Nosotros: foto a la izquierda, eyebrow, título, bajada, botón «Conocé más» y tres `stat/item` (1984, +140 países, Coresa Group). En Tablet y Mobile la foto va arriba. **Pendiente (diseño):** no está en Figma; la foto del depósito es provisoria.
 
-## 2026-12-23 · Home: las líneas destacadas van debajo de la portada
+## 2026-12-23 · Home: Destacados y después las líneas, debajo de la portada
 
-- Pedido del equipo. «Nuestras líneas destacadas» (Categorías) pasa a ir justo después del hero, antes de Productos destacados y Soluciones. Reemplaza el orden del 2026-12-21 (Destacados después de la portada). **Pendiente (diseño):** reflejar el orden en Figma.
+- Pedido del equipo. Productos destacados va justo debajo del hero y «Nuestras líneas destacadas» (Categorías) lo sigue, antes de Soluciones (el 2026-12-22 Soluciones iba entre Destacados y Categorías). **Pendiente (diseño):** reflejar el orden en Figma.
