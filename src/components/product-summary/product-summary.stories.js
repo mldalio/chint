@@ -28,7 +28,7 @@ const summary = ({ media, image, category, title, text, variants, highlights, ac
         <chint-variant-option name="v" value="220" selected>220 V</chint-variant-option>
         <chint-variant-option name="v" value="380" unavailable>380 V</chint-variant-option>
       </div></chint-variant-selector>` : ''}
-    ${highlights ? `<h2 slot="highlights-title">Especificaciones</h2>${HIGHLIGHTS.map(([v, l]) => `<chint-stat-item slot="highlights"><span slot="value">${v}</span><span slot="label">${l}</span></chint-stat-item>`).join('')}` : ''}
+    ${highlights ? `<h2 slot="highlights-title">Especificaciones</h2>${HIGHLIGHTS.map(([v, l]) => `<chint-stat-item slot="highlights" regular-label><span slot="value">${v}</span><span slot="label">${l}</span></chint-stat-item>`).join('')}` : ''}
     ${actions ? `<chint-button slot="actions" type="primary" size="lg" href="#" show-right-icon right-icon="download">Ficha técnica</chint-button>
       ${actions > 1 ? '<chint-button slot="actions" type="secondary" size="lg" href="#">Ver accesorios</chint-button>' : ''}` : ''}
   </chint-product-summary>`;

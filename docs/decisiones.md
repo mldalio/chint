@@ -619,7 +619,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 ## 2026-12-09 · Filtros: 8 opciones visibles y «Ver más (n)»
 
-- Figma (frame «Filtros técnicos · más de 8 opciones», `1220:5111`): un grupo muestra 8 opciones y, si hay más, un botón «Ver más (n)» (n = las que faltan) que despliega el resto en el mismo lugar, sin modal. Valores de menor a mayor; lo elegido sube arriba de la lista.
+- Figma (frame «Filtros técnicos · más de 8 opciones», `1220:5111`): un grupo muestra 8 opciones y, si hay más, un botón «Ver más (n)» (n = las que faltan) que despliega el resto en el mismo lugar, sin modal. Valores de menor a mayor; lo elegido sube arriba de la lista. **Cambio 2026-12-23:** lo elegido ya no sube: cada opción queda en su lugar y, con la lista plegada, las elegidas de más abajo se siguen viendo en su posición.
 - En código vive en `<chint-filter-group>` con `max-options` (04 Productos usa 8). Ya desplegado el botón dice «Ver menos». Lo elegido se reordena con `order` (sin mover nodos, para conservar el foco) y siempre queda visible.
 - En Figma «Ver más» es un texto suelto (Inter Bold, azul a mano), sin componente: en código usa button Tertiary (decisión del equipo). **Pendiente (diseño):** cambiarlo en Figma por un button Tertiary. El detalle de filtro del panel de Tablet y Mobile sigue mostrando todas las opciones (es una pantalla propia por filtro).
 

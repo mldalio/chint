@@ -18,13 +18,23 @@ const part = (name, cls) => {
 
 export class ChintStatItem extends ChintElement {
   static styles = css;
+  static observedAttributes = ['regular-label'];
 
   render() {
+    this._label = part('label', 'label');
     this.shadowRoot.append(
       part('value', 'value role-body-xl-strong'),
-      part('label', 'label role-body-strong'),
+      this._label,
       part('description', 'description role-body-sm'),
     );
+  }
+
+  // regular-label (2026-12-23): la etiqueta en role/body en vez de role/body-strong (datos destacados de la ficha,
+  // donde el nombre de la característica acompaña al valor y no compite con él).
+  update() {
+    const regular = this.hasAttribute('regular-label');
+    this._label.classList.toggle('role-body', regular);
+    this._label.classList.toggle('role-body-strong', !regular);
   }
 }
 

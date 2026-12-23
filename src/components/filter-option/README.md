@@ -42,7 +42,7 @@ Figma: [filter/option · 1174:3436](https://www.figma.com/design/nXF3np2alZS19qd
 
 - Checkbox y Radio: alto 34 (5 + 24 + 5), sin padding lateral. None: alto 40, padding `space/padding/sm` · `space/padding/md` y radio `radius/md` (2026-12-18, pedido del equipo: más redonda y aireada, como los demás controles de 40–50 px). Gap `space/gap/sm`.
 - Etiqueta `role/body-sm` en `color/text/primary`; cantidad `role/label` en `color/text/secondary`.
-- Hover: Checkbox y Radio pasan la etiqueta a `color/text/link`; None pinta `color/bg/subtle`.
+- Hover: Checkbox y Radio pintan `color/bg/subtle` (desde 2026-12-23, como None: la fila se ensancha `space/padding/sm` a cada lado con margen negativo, así el texto queda alineado con el título del grupo, `radius/sm`) y pasan la etiqueta a `color/text/link`; None pinta `color/bg/subtle` y cambia el color de la etiqueta (`text/brand` con `href`, `text/primary` sin él), nunca el peso (2026-12-23).
 - Selected: el control se tilda. None: `color/bg/brand-subtle` y etiqueta `role/body-sm-strong` en `color/text/brand` (2026-12-09, para que llame la atención); el ícono pasa a `color/icon/brand` (2026-12-15). `TODO` (diseño): dibujarlo en Figma (hoy el ícono de None Selected está en `icon/default`).
 - Disabled: etiqueta y cantidad en `color/text/disabled`; control deshabilitado.
 

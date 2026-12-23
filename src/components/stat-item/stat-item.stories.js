@@ -14,13 +14,14 @@ export default {
   title: 'Contenido y datos/stat-item',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
-  args: { type: 'card', value: '+1.300', label: 'productos disponibles', description: 'Descripción breve del dato.', 'show-description': false },
+  args: { type: 'card', value: '+1.300', label: 'productos disponibles', description: 'Descripción breve del dato.', 'show-description': false, 'regular-label': false },
   argTypes: {
     type: { control: 'inline-radio', options: ['card', 'divider'], description: 'Type' },
     value: { control: 'text', description: 'Slot value' },
     label: { control: 'text', description: 'Slot label' },
     description: { control: 'text', description: 'Slot description (se ve con show-description)' },
     'show-description': { control: 'boolean', description: 'Apagado por defecto' },
+    'regular-label': { control: 'boolean', description: 'Label en role/body en vez de role/body-strong (datos destacados de la ficha)' },
   },
   render: (args) => box(320, stat(args)),
 };
@@ -32,6 +33,7 @@ export const Variants = {
   render: () => grid([
     ['card', box(260, stat({ value: '+1.300', label: 'productos disponibles' }))],
     ['card · show-description', box(260, stat({ value: '+1.300', label: 'productos disponibles', description: 'Entre interruptores, contactores y relés.', 'show-description': true }))],
+    ['card · regular-label', box(260, stat({ value: '25 A', label: 'Corriente nominal', 'regular-label': true }))],
     ['divider', box(260, stat({ type: 'divider', value: '1984', label: 'Fundación' }))],
     ['divider · show-description', box(260, stat({ type: 'divider', value: '1984', label: 'Fundación', description: 'Descripción breve del dato.', 'show-description': true }))],
   ], { min: 300 }),

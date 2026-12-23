@@ -77,7 +77,7 @@ export class ChintFilterGroup extends ChintElement {
     divider.className = 'divider';
     this.shadowRoot.append(header, panel, divider);
     this._expanded = false;
-    // Lo elegido sube arriba de la lista: se vuelve a calcular cuando cambia `selected` de una opción.
+    // Lo elegido sigue a la vista con la lista plegada: se vuelve a calcular cuando cambia `selected` de una opción.
     this._observer = new MutationObserver(() => this._limit());
     this._observer.observe(this, { attributes: true, attributeFilter: ['selected', 'hidden'], subtree: true });
 
@@ -120,9 +120,9 @@ export class ChintFilterGroup extends ChintElement {
 
   /**
    * Máximo de opciones visibles (Figma 1220:5111: 8 + «Ver más (n)»). Sin `max-options`, o con menos opciones que el
-   * máximo, se ven todas y no se reordena nada. Con más: lo elegido sube arriba (con `order`, sin mover nodos, para no
-   * perder el foco), se ven las primeras `max-options` (o todas las elegidas, si son más) y el botón despliega el resto
-   * en el mismo lugar. Las opciones ya vienen ordenadas de menor a mayor desde `src/data/`.
+   * máximo, se ven todas. Con más: se ven las primeras `max-options` más las elegidas que quedan debajo (sin
+   * reordenar: cada opción mantiene su lugar) y el botón despliega el resto en el mismo lugar. Las opciones ya vienen
+   * ordenadas de menor a mayor desde `src/data/`.
    */
   _limit() {
     // Las opciones ocultas (sin resultados, `hidden`) no cuentan para el máximo ni para «Ver más (n)».
@@ -157,14 +157,15 @@ export class ChintFilterGroup extends ChintElement {
       this._more.hidden = true;
       return;
     }
-    const picked = opts.filter((o) => o.hasAttribute('selected'));
-    const rest = opts.filter((o) => !o.hasAttribute('selected'));
-    const visible = Math.max(max, picked.length);
-    [...picked, ...rest].forEach((o, i) => {
-      o.style.order = String(i);
-      hide(o, !this._expanded && i >= visible);
+    // Cada opción queda en su lugar (2026-12-23: que la elegida subiera desorientaba). Se ven las primeras
+    // `max-options` y, además, las elegidas que están más abajo, en su posición.
+    let hidden = 0;
+    opts.forEach((o, i) => {
+      o.style.removeProperty('order');
+      const folded = i >= max && !o.hasAttribute('selected');
+      if (folded) hidden += 1;
+      hide(o, !this._expanded && folded);
     });
-    const hidden = opts.length - visible;
     this._more.hidden = !this.open || hidden <= 0;
     this._more.setAttribute('aria-expanded', String(this._expanded));
     this._moreLabel.hidden = this._expanded;

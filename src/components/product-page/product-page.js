@@ -251,7 +251,7 @@ export class ChintProductPage extends ChintElement {
       // Datos destacados (2026-12-23), debajo de las variantes: título y los 3 primeros atributos de la
       // familia, valor arriba y nombre abajo.
       page.highlights?.length ? el('h2', { slot: 'highlights-title' }, T.highlights) : null,
-      ...(page.highlights ?? []).map((h) => el('chint-stat-item', { slot: 'highlights' },
+      ...(page.highlights ?? []).map((h) => el('chint-stat-item', { slot: 'highlights', 'regular-label': '' },
         el('span', { slot: 'value' }, h.value), el('span', { slot: 'label' }, h.label))),
       ...page.variants.map((axis, i) => this._variantSelector(axis, i)),
       this._datasheetButton(),

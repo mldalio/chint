@@ -27,12 +27,13 @@ Figma: [stat/item · 860:309](https://www.figma.com/design/nXF3np2alZS19qd64wv1L
 | Label | slot `label` | texto | |
 | Description | slot `description` | texto | Solo se ve con `show-description`. |
 | Show description | `show-description` | booleano | En Figma viene apagado: igual que en código. |
+| — | `regular-label` | booleano | Solo código (2026-12-23): Label en `role/body` en vez de `role/body-strong`. Lo usan los datos destacados de la ficha (product/summary). |
 
 - Ancho: toma el de su columna (Fill). La fila o grilla la arma la página.
 
 ## Tokens
 
-- Value `role/body-xl-strong` en `color/text/brand`; Label `role/body-strong` en `color/text/primary`; Description `role/body-sm` en `color/text/secondary`.
+- Value `role/body-xl-strong` en `color/text/brand`; Label `role/body-strong` (`role/body` con `regular-label`) en `color/text/primary`; Description `role/body-sm` en `color/text/secondary`.
 - Card: `color/bg/subtle`, `radius/md`, padding `space/padding/md` · `space/padding/lg`.
 - Divider: borde izquierdo `border/strong` en `color/border/subtle`, gap `space/gap/sm`, padding `space/padding/md` · `space/padding/lg`.
 

@@ -53,7 +53,7 @@ export const States = {
   ], { min: 320 }),
 };
 
-/** `max-options`: se ven las primeras N y «Ver más (n)» despliega el resto en el lugar; lo elegido sube arriba. */
+/** `max-options`: se ven las primeras N y «Ver más (n)» despliega el resto en el lugar; lo elegido de más abajo queda a la vista en su lugar. */
 export const MaxOptions = {
   render: () => {
     const many = Array.from({ length: 12 }, (_, i) => [String(i + 1), `${(i + 1) * 5} A`, 40 - i * 3]);

@@ -46,6 +46,14 @@
   padding-block: var(--chint-space-padding-sm);
   padding-inline: var(--chint-space-padding-md);
 }
+/* Checkbox y Radio (2026-12-23): el mismo fondo de hover que None. La fila se ensancha space/padding/sm hacia cada lado
+   con margen negativo, así el control y la etiqueta quedan alineados con el título del grupo y el fondo no los toca.
+   radius/sm: elementos de ~32 px. */
+:host(:not([data-chint-control="none"])) .row {
+  margin-inline: calc(var(--chint-space-padding-sm) * -1);
+  padding-inline: var(--chint-space-padding-sm);
+  border-radius: var(--chint-radius-sm);
+}
 
 .control, .icon-wrap { display: inline-flex; flex: none; }
 .control[hidden], .icon-wrap[hidden], .count[hidden] { display: none; }
@@ -54,16 +62,14 @@
 .label { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
 .count { flex: none; color: var(--chint-color-text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-/* Hover: Checkbox y Radio pasan la etiqueta a color/text/link; None pinta el fondo. */
+/* Hover: Checkbox y Radio pintan el fondo (como None, 2026-12-23) y pasan la etiqueta a color/text/link; None pinta el fondo. */
 @media (hover: hover) and (pointer: fine) {
+  :host(:not([disabled]):not([data-chint-control="none"]):hover) .row { --_bg: var(--chint-color-bg-subtle); }
   :host(:not([disabled]):not([data-chint-control="none"]):hover) .label { color: var(--chint-color-text-link); }
   :host([data-chint-control="none"]:not([disabled]):not([selected]):hover) .row { --_bg: var(--chint-color-bg-subtle); }
-  /* None (navegación: subfamilias, Blog, Descargas): en hover la etiqueta pasa a strong y a color/text/brand (pedido del
-     equipo, 2026-12-18).
-     Excepción a «no cambiar el peso en hover» (DESIGN.md §6): la etiqueta ocupa todo el ancho y la cantidad queda fija a
-     la derecha, así que no empuja nada; a lo sumo un nombre muy largo baja a dos líneas. */
+  /* None (navegación: subfamilias, Blog, Descargas): en hover la etiqueta cambia de color, no de peso (2026-12-23: el
+     bold hacía que un nombre largo bajara a dos líneas y moviera la columna; DESIGN.md §6). */
   :host([data-chint-control="none"]:not([disabled]):not([selected]):hover) .label {
-    font-weight: var(--chint-type-body-weight-strong);
     color: var(--chint-color-text-primary);
   }
   /* Selección en el lugar (Blog, Descargas: hay una opción elegida en azul): hover en negro, texto e ícono en
