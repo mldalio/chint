@@ -29,6 +29,7 @@ La search key está escrita en el código a propósito. Solo permite `documents:
 | `buscar.js` | Autocompletado del navbar (`searchProducts`) y 03 Resultados (`searchResults`, `RESULT_SORTS`) |
 | `descargas.js` | 05 Descargas: `getDownloadFamilies`, `searchDownloads`, `DOWNLOAD_SORTS` |
 | `familias.js` | Árbol del mega menú (`getMenuFamilies`, nunca falla: sin datos devuelve `[]`) y `familyHref`. Con Typesense lee `menu-familias.json` (no espera el catálogo) |
+| `lineas.js` | Líneas que comparten familia y tipo pero no son versiones del mismo producto, por comienzo de SKU (`productLine`) |
 | `slug.js` | `skuToSlug`: única regla de slug del sitio |
 | `nombres-familias.json` | PROVISORIO: nombre visible y orden de categorías y familias |
 | `menu-familias.json` | Árbol del menú generado con `node scripts/familias.mjs` después de sincronizar Typesense. Cantidad y foto de cada familia; los nombres salen de `nombres-familias.json` |
@@ -55,7 +56,7 @@ La search key está escrita en el código a propósito. Solo permite `documents:
   - «Tipo de producto» es de **elección única** y siempre hay uno elegido: `cleanSelection` pone el primero de la lista si no hay o ya no existe (decisión 2026-12-09), así los filtros nunca mezclan tipos. Los filtros de abajo son los de ese tipo (la regla de ≥ 2 valores y ≥ 50 % se calcula sobre los productos del tipo). `products-page` rearma los grupos cuando cambia el tipo (`filterKeys`, `cleanSelection` en `listado.js`).
   - **Subfamilia como filtro** (`sub_familia`, «Subfamilia»): en `Categoría` (dentro del tipo) y en `Filtros`, cuando distingue productos que ningún atributo distingue (`subfamilyIsFilter`). Es el caso del tamaño de los fusibles o el calibre de las termomagnéticas, que no son columna de SAP.
 - **Chips de las cards:** valores de los filtros de su familia, hasta 4.
-- **Variantes** (PROVISORIO): SKU de la misma familia y el mismo tipo de producto. Los ejes son los filtros de la familia que cambian dentro del grupo. `TODO`: cuando `serie` esté cargado, el grupo es la serie (el código ya lo usa si viene).
+- **Variantes** (PROVISORIO): SKU de la misma familia, el mismo tipo de producto y la misma línea (`lineas.js`: solo las familias que mezclan líneas, por ejemplo NVF2G y NVF2L). Si un producto trae `serie`, el grupo es la serie. Los ejes son los filtros de la familia que cambian dentro del grupo. Al elegir un valor, los atributos que dependen de él cambian solos (cada corriente de un variador tiene una sola potencia).
 - **Ficha técnica:** `especificaciones` (`{ campo, nombre, valor }`). La etiqueta es `nombre`. El grupo sale de `grupos-especificaciones.js`, y un campo que no está ahí va al final de «Generales». Alto, ancho, largo y peso se muestran juntos en «Dimensiones» y «Peso».
 - **Imagen:** `url_imagen` (codificada si trae espacios). Sin imagen, la card y la ficha usan placeholder/image.
 - **Descargas:** la ficha técnica se arma en el navegador con los datos de la ficha (`src/data/ficha-tecnica.js`). La foto es `url_imagen` y se lee por el CloudFront con CORS (el mismo que Macroarq); en la demo, si eso falla, Vite la reenvía por `/chint-img/<host>`. `url_datasheet` queda en la base y se ofrece como link «Catálogo», no como el archivo del botón.

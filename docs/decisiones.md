@@ -1038,3 +1038,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Categoría que no existe: el aviso suma «Ver todos los productos».
 - `src/data/listado.js`: `applyFilters` y `filterKeys` guardan sus últimos resultados por listado y cuentan las opciones en una pasada.
 - Storybook: sección **Páginas** con la primera story de página, `products-page`, con datos reales de Typesense (como la demo). El mismo criterio sirve para las demás páginas.
+
+## 2026-12-23 — Ficha: atributos que cambian juntos en el selector de variantes
+
+- Problema: en NVF2G-S-45/TS4 el selector mostraba solo 90 A y 45 kW. Una opción se ofrecía si todos los demás atributos quedaban iguales, y en los variadores cada corriente tiene su propia potencia: se bloqueaban entre sí.
+- Regla nueva (`variantAxes`, `src/data/productos.js`): los atributos que dependen del que se elige no cuentan. Elegir 75 A lleva al variador de 75 A y la potencia pasa sola a 37 kW. Entre varios SKU posibles se elige el que coincide en más atributos. Sigue vigente la decisión 2026-12-16: un atributo sin dato en el producto no se muestra.
+- Líneas mezcladas (`src/data/lineas.js`): siete familias juntan en el mismo tipo líneas que no son versiones entre sí (NVF2G-S, NVF2G y NVF2L; NJYB3 y NJB1; NXCC y CJ19…). Se separan por el comienzo del SKU. Como son pocas, no se carga la columna `Serie` de la planilla; si un producto la trae, manda la serie.

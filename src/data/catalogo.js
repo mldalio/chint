@@ -17,6 +17,7 @@ import { search, searchAll, quote, MAX_PER_PAGE } from './typesense.js';
 import { skuToSlug } from './slug.js';
 import { sentenceCase } from './texto.js';
 import { typeName } from './nombres.js';
+import { productLine } from './lineas.js';
 
 /** Campos de navegación: categoría (macro_familia), familia, subfamilia y tipo de producto (agrupar_como). */
 const NAVIGATION_FIELDS = ['macro_familia', 'familia', 'sub_familia', 'agrupar_como'];
@@ -281,13 +282,19 @@ function familyInfo(members) {
 }
 
 /**
- * Grupos de variantes (PROVISORIO, decisión 2026-12-01): SKU de la misma familia y el mismo tipo de producto.
+ * Grupos de variantes (PROVISORIO, decisión 2026-12-01): SKU de la misma familia, el mismo tipo de producto y la misma
+ * línea (lineas.js, solo en las familias que mezclan líneas). Si el producto trae serie, el grupo es la serie.
  * Ejes: los filtros de la familia que cambian dentro del grupo.
- * TODO (datos): cuando el campo serie esté cargado, el grupo es la serie (ya se usa si viene).
  */
 function variantGroups(products, families) {
   const groups = new Map();
-  for (const [key, members] of groupBy(products, (p) => (p.series ? `serie:${p.series}` : p.family && `${p.family}|${p.type ?? ''}`))) {
+  const groupKey = (p) => {
+    if (p.series) return `serie:${p.series}`;
+    if (!p.family) return null;
+    const line = productLine(p.sku, p.family);
+    return `${p.family}|${p.type ?? ''}${line && `|${line}`}`;
+  };
+  for (const [key, members] of groupBy(products, groupKey)) {
     if (members.length < 2) continue;
     const filters = families.get(members[0].family)?.filters ?? [];
     const axes = filters.filter((k) => new Set(members.map((p) => p.attrs[k] ?? '')).size > 1);

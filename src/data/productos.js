@@ -65,24 +65,43 @@ function productSheet(p, groups) {
   };
 }
 
-/**
- * Selectores de variante: un eje por atributo que cambia dentro del grupo. Cada opción apunta al SKU que mejor
- * coincide con la variante actual; si esa combinación no existe, la opción queda «unavailable» (Figma variant/option)
- * y lleva al primer SKU que tiene ese valor.
- */
 const collator = new Intl.Collator('es', { numeric: true });
 
+/** ¿El valor de `key` define el de `axis`? Sí, si en el grupo ningún valor de `key` aparece con dos valores de `axis`. */
+function definesAxis(members, key, axis) {
+  const seen = new Map();
+  for (const { attrs } of members) {
+    const from = attrs[key];
+    const to = attrs[axis];
+    if (!from || !to) continue;
+    if (seen.has(from) && seen.get(from) !== to) return false;
+    seen.set(from, to);
+  }
+  return true;
+}
+
+/**
+ * Selectores de variante: un eje por atributo que cambia dentro del grupo. Una opción se puede elegir si existe un SKU
+ * con ese valor y los mismos valores de la variante actual en los demás ejes. No cuentan los ejes que dependen del que
+ * se elige (decisión 2026-12-23): si cada corriente tiene una sola potencia, elegir 75 A lleva al SKU de 75 A y la
+ * potencia cambia sola. Si la combinación no existe, la opción queda «unavailable» (Figma variant/option).
+ * Si la variante actual no tiene dato en un eje, esa excepción no se aplica (decisión 2026-12-16).
+ */
 function variantAxes(p, group, bySku, labels) {
   if (!group) return [];
   const members = group.skus.map((s) => bySku.get(s)).filter(Boolean);
+  // Entre varios SKU posibles se elige el que coincide con la variante actual en más ejes.
+  const likeness = (m) => group.axes.filter((a) => m.attrs[a] === p.attrs[a]).length;
+  const closest = (list) => list.reduce((best, m) => (likeness(m) > likeness(best) ? m : best));
   return group.axes.map((key) => {
     const values = [...new Set(members.map((m) => m.attrs[key]).filter(Boolean))].sort(collator.compare);
-    const others = group.axes.filter((a) => a !== key);
+    const others = group.axes.filter((a) => a !== key && !(p.attrs[key] && definesAxis(members, key, a)));
     const options = values.map((v) => {
+      const selected = p.attrs[key] === v;
       const withValue = members.filter((m) => m.attrs[key] === v);
-      const exact = withValue.find((m) => others.every((a) => m.attrs[a] === p.attrs[a]));
-      const target = exact ?? withValue[0];
-      return { label: v, slug: target.slug, selected: p.attrs[key] === v, unavailable: !exact };
+      const valid = withValue.filter((m) => others.every((a) => m.attrs[a] === p.attrs[a]));
+      const target = selected ? p : closest(valid.length ? valid : withValue);
+      return { label: v, slug: target.slug, selected, unavailable: !valid.length };
     });
     return { label: labels[key] ?? key, value: p.attrs[key] ?? null, options };
   });
