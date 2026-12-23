@@ -971,3 +971,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Se probó el mismo mapa como globo terráqueo que gira y se descartó: queda el mapa plano. Pedido del equipo: el mapa más angosto, mitad del ancho de la sección (antes 3 de 5 columnas), con los nombres de los países un poco más grandes.
 - Pedido del equipo: la etiqueta de Argentina · Coresa Group más sutil: blanca con borde suave y `elevation/card` en vez del globo azul.
 - Pedido del equipo: «Coresa Group» es un link a https://coresagroup.com/ y la etiqueta de Argentina ya no está siempre visible: se despliega hacia abajo desde el punto cuando Sudamérica está destacada.
+- Pedido del equipo: sin recorrido automático. Argentina (Sudamérica) queda siempre activa, con su etiqueta abierta, salvo mientras el mouse está sobre otra región; al salir del mapa vuelve a Argentina.

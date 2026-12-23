@@ -2,8 +2,8 @@
 // Presencia de CHINT en el mundo para «Sobre CHINT» de 01 Home: mapa de puntos (centrado en el Pacífico, Europa a
 // la izquierda y América a la derecha) con cinco regiones. Cada región es un círculo con anillos y sus países;
 // unas curvas las conectan. Pasar el mouse por una región (o tocarla) la destaca: sus países muestran el nombre y sus
-// conexiones se animan. Sin interacción, las regiones se recorren solas cada 4 s. Argentina · Coresa Group se
-// despliega al destacarse Sudamérica, con link al sitio de Coresa Group. El mapa es decorativo (aria-hidden); un párrafo oculto resume regiones y países para lectores de pantalla.
+// conexiones se animan. Sin interacción queda destacada Sudamérica, con la etiqueta de Argentina · Coresa Group
+// abierta (link a su sitio). El mapa es decorativo (aria-hidden); un párrafo oculto resume regiones y países.
 import { ChintElement } from '../../base/chint-element.js';
 import { landRuns, REGIONS, LINKS, ARGENTINA, CORESA_URL, T, summaryText } from './world-data.js';
 import css from './world-map.css?inline';
@@ -14,7 +14,6 @@ const H = 52 * CELL;
 // Longitud y latitud → coordenadas del mapa (equirrectangular, igual que la grilla).
 const px = (lon, lat) => [((((lon + 25) % 360) + 360) % 360) * 4, (75 - lat) * 4];
 
-const AUTO_MS = 4000;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -86,7 +85,7 @@ export class ChintWorldMap extends ChintElement {
     frame.innerHTML = svg;
 
     // Argentina · Coresa Group: etiqueta que se despliega hacia abajo desde el punto de Argentina cuando Sudamérica
-    // está destacada (recorrido o mouse). «Coresa Group» es un link a su sitio. Con el teclado, el link se puede
+    // está destacada (siempre, salvo con el mouse sobre otra región). «Coresa Group» es un link a su sitio. Con el teclado, el link se puede
     // enfocar siempre y la etiqueta se abre al recibir el foco.
     const [ax, ay] = px(...ARGENTINA);
     const badge = document.createElement('div');
@@ -111,11 +110,9 @@ export class ChintWorldMap extends ChintElement {
     badge.append(country, partner);
     frame.append(badge);
     this._badge = badge;
-    // Sobre la etiqueta (o con foco en el link): Sudamérica queda destacada y el recorrido se pausa.
-    const hold = () => { this._paused = true; this._select('sa'); };
-    badge.addEventListener('pointerenter', hold);
-    badge.addEventListener('focusin', hold);
-    badge.addEventListener('focusout', () => { this._paused = false; });
+    // Sobre la etiqueta (o con foco en el link), Sudamérica queda destacada.
+    badge.addEventListener('pointerenter', () => this._select('sa'));
+    badge.addEventListener('focusin', () => this._select('sa'));
     stage.append(frame);
 
     // Para lectores de pantalla: el mapa es decorativo; esto resume lo que muestra.
@@ -125,38 +122,15 @@ export class ChintWorldMap extends ChintElement {
 
     this.shadowRoot.append(stage, summary);
 
-    // Mouse sobre una región: se destaca y el recorrido automático se pausa hasta que el mouse sale del mapa.
+    // Mouse sobre una región (o toque): se destaca esa región.
     stage.querySelectorAll('.hub').forEach((hub) => {
-      hub.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { this._paused = true; this._select(hub.dataset.region); } });
-      hub.addEventListener('click', () => { this._paused = true; this._select(hub.dataset.region); });
+      hub.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') this._select(hub.dataset.region); });
+      hub.addEventListener('click', () => this._select(hub.dataset.region));
     });
-    stage.addEventListener('pointerleave', () => { this._paused = false; });
+    // Al salir del mapa vuelve a Sudamérica (Argentina · Coresa Group).
+    stage.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') this._select('sa'); });
     this._svg = frame.querySelector('svg');
     this._select('sa');
-  }
-
-  connectedCallback() {
-    super.connectedCallback?.();
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-    // Recorrido automático solo mientras el mapa está a la vista.
-    this._io = new IntersectionObserver(([entry]) => {
-      clearInterval(this._timer);
-      if (entry.isIntersecting) {
-        this._timer = setInterval(() => {
-          if (this._paused) return;
-          const i = REGIONS.findIndex((r) => r.id === this._active);
-          this._select(REGIONS[(i + 1) % REGIONS.length].id);
-        }, AUTO_MS);
-      }
-    });
-    this._io.observe(this);
-  }
-
-  disconnectedCallback() {
-    super.disconnectedCallback?.();
-    clearInterval(this._timer);
-    this._io?.disconnect();
   }
 
   _select(id) {
