@@ -4,7 +4,7 @@
 
 - **Figma:** sin nodo. Prueba del 2026-12-23, pedido del equipo («algo más original» que card/download). `TODO` (diseño): dibujar el set.
 - Card `bg/page`, borde `border/subtle`, `radius/xl`; toda la card es un solo `<a>` (`href`).
-- Arriba, un escenario `bg/brand-subtle` con trama de puntos (`bg/brand` al 16 %) y tres hojas dibujadas en CSS (`bg/page`, `radius/sm`, `elevation/card`; la de adelante con `elevation/overlay`) que asoman desde abajo. Decorativo (`aria-hidden`). El contenido de las hojas depende de `kind`:
+- Arriba, un escenario con el degradé `gradient/brand` (celeste → azul) y tres hojas dibujadas en CSS (`bg/page`, `radius/sm`, `elevation/card`; la de adelante con `elevation/overlay`) que asoman desde abajo. Decorativo (`aria-hidden`). El contenido de las hojas depende de `kind`:
   - `catalog`: tapa con `gradient/indigo` y título en blanco.
   - `list`: hoja con encabezado `bg/brand` y filas de código y descripción.
   - `library`: un archivo por hoja con su ícono en `icon/brand` (`file-pdf` adelante, `drafting-compass` y `badge-check` atrás).

@@ -27,18 +27,14 @@
   outline-offset: 2px;
 }
 
-/* ── Escenario: trama de puntos y hojas que asoman desde abajo ── */
+/* ── Escenario: degradé de marca y hojas que asoman desde abajo ── */
 .stage {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   margin: var(--chint-space-padding-sm);
   border-radius: var(--chint-radius-lg);
-  background:
-    radial-gradient(circle, color-mix(in srgb, var(--chint-color-bg-brand) 16%, transparent) var(--chint-border-default), transparent calc(var(--chint-border-default) * 1.5))
-      0 0 / var(--chint-space-gap-md) var(--chint-space-gap-md),
-    var(--chint-color-bg-brand-subtle);
-  transition: background-color 0.3s var(--ease);
+  background: var(--chint-gradient-brand);
 }
 .sheets {
   position: absolute;
