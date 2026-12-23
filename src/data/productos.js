@@ -3,13 +3,14 @@
 // La interfaz (getProductPage, getProductDownloads, getProductCards) no cambia.
 // Lo provisorio (decisiones 2026-11-30 y 2026-12-01): accesorios inferidos, grupos de especificaciones, variantes y
 // productos relacionados.
-import { loadCatalog, loadAccessories, getDocument, getLabels } from './catalogo.js';
+import { loadCatalog, loadAccessories, getDocument, getLabels, getSpecs } from './catalogo.js';
 import { skuToSlug } from './slug.js';
 import { familyHref } from './familias.js';
 import { familyName, macroName } from './nombres.js';
 import { SPEC_GROUPS, SPEC_LABELS } from './grupos-especificaciones.js';
 import { SPEC_HELP } from './ayudas-especificaciones.js';
 import { compatibleGroup } from './compatibilidad.js';
+import { addVariantAxes, tiedMembers } from './variantes.js';
 
 
 /** Medidas: se muestran juntas en «Dimensiones» y «Peso» (filas de Figma), no una por campo. */
@@ -86,16 +87,48 @@ function definesAxis(members, key, axis) {
  * se elige (decisión 2026-12-23): si cada corriente tiene una sola potencia, elegir 75 A lleva al SKU de 75 A y la
  * potencia cambia sola. Si la combinación no existe, la opción queda «unavailable» (Figma variant/option).
  * Si la variante actual no tiene dato en un eje, esa excepción no se aplica (decisión 2026-12-16).
+ * En una serie se puede llegar a todos sus productos: los que siguen iguales en todos los ejes, o a los que no se llega
+ * con los demás selectores (les falta un dato en la base), se eligen por su SKU en un selector «Modelo».
+ * @param {string} sku la variante actual
+ * @param {null | { members: object[], axes: string[], labels: object, series: string | null }} group ver variantsOf
  */
-function variantAxes(p, group, bySku, labels) {
+function variantAxes(sku, group) {
   if (!group) return [];
-  const members = group.skus.map((s) => bySku.get(s)).filter(Boolean);
-  // Entre varios SKU posibles se elige el que coincide con la variante actual en más ejes.
-  const likeness = (m) => group.axes.filter((a) => m.attrs[a] === p.attrs[a]).length;
-  const closest = (list) => list.reduce((best, m) => (likeness(m) > likeness(best) ? m : best));
-  return group.axes.map((key) => {
+  const { members } = group;
+  const p = members.find((m) => m.sku === sku);
+  const selectors = axisSelectors(p, group);
+  if (!group.series) return selectors;
+
+  const tied = tiedMembers(members, group.axes);
+  const sameAs = (m) => tied.find((s) => s.includes(m)) ?? [];
+  const bySlug = new Map(members.map((m) => [m.slug, m]));
+  const reached = new Set([p]);
+  // El Set crece mientras se recorre: cada producto alcanzado suma los suyos.
+  for (const m of reached) {
+    for (const { options } of m === p ? selectors : axisSelectors(m, group)) {
+      for (const o of options) if (!o.unavailable) reached.add(bySlug.get(o.slug));
+    }
+    for (const other of sameAs(m)) reached.add(other);
+  }
+  const models = members.filter((m) => m === p || sameAs(p).includes(m) || !reached.has(m));
+  if (models.length > 1) {
+    const options = models.sort((a, b) => collator.compare(a.sku, b.sku))
+      .map((m) => ({ label: m.sku, slug: m.slug, selected: m === p, unavailable: false }));
+    selectors.push({ label: 'Modelo', value: sku, options });
+  }
+  return selectors;
+}
+
+/** Un selector por eje, para la variante `p` (reglas en variantAxes). */
+function axisSelectors(p, { members, axes, labels }) {
+  // Entre varios SKU posibles se elige el que coincide con la variante actual en más ejes y, si empatan, el de código
+  // más parecido.
+  const likeness = (m) => axes.filter((a) => m.attrs[a] === p.attrs[a]).length;
+  const sameCode = (m) => { let i = 0; while (i < p.sku.length && m.sku[i] === p.sku[i]) i++; return i; };
+  const closest = (list) => list.reduce((best, m) => ((likeness(m) - likeness(best) || sameCode(m) - sameCode(best)) > 0 ? m : best));
+  return axes.map((key) => {
     const values = [...new Set(members.map((m) => m.attrs[key]).filter(Boolean))].sort(collator.compare);
-    const others = group.axes.filter((a) => a !== key && !(p.attrs[key] && definesAxis(members, key, a)));
+    const others = axes.filter((a) => a !== key && !(p.attrs[key] && definesAxis(members, key, a)));
     const options = values.map((v) => {
       const selected = p.attrs[key] === v;
       const withValue = members.filter((m) => m.attrs[key] === v);
@@ -105,6 +138,21 @@ function variantAxes(p, group, bySku, labels) {
     });
     return { label: labels[key] ?? key, value: p.attrs[key] ?? null, options };
   });
+}
+
+/**
+ * Grupo de variantes de un producto, listo para variantAxes. En una serie donde los filtros de la familia no alcanzan
+ * para distinguir a todos, suma los datos que cambian (variantes.js): es un pedido más, solo en esas fichas.
+ */
+async function variantsOf(p, groups, bySku, labels) {
+  const group = groups.get(p.group);
+  if (!group) return null;
+  const base = { series: group.series, members: group.skus.map((s) => bySku.get(s)), axes: group.axes, labels };
+  if (!group.series || !tiedMembers(base.members, base.axes).length) return base;
+  // Si el pedido falla, la ficha se muestra igual: el color y «Modelo» no lo necesitan.
+  const specs = await getSpecs(group.skus).catch(() => new Map());
+  const added = addVariantAxes(base.members, base.axes, specs);
+  return { ...base, ...added, labels: { ...labels, ...added.labels } };
 }
 
 /** Máximo de chips por fila de accesorio o de producto compatible (decisión 2026-12-01). */
@@ -206,8 +254,8 @@ export async function getProductPage(slug) {
   const p = bySlug.get(slug);
   if (!p) return null;
   const [doc, labels] = await Promise.all([getDocument(p.sku), getLabels()]);
-  const group = p.variantGroup ? groups.get(p.variantGroup) : null;
-  const siblings = new Set(group?.skus ?? [p.sku]);
+  const variants = await variantsOf(p, groups, bySku, labels);
+  const siblings = new Set(variants?.members.map((m) => m.sku) ?? [p.sku]);
 
   // PROVISORIO (accesorios-inferidos.json). Las familias con planilla salen de ahí (catalogo.js ·
   // loadAccessories). El grupo es el nombre de esa columna Compatible_N para la familia del producto
@@ -242,7 +290,7 @@ export async function getProductPage(slug) {
     familyHref: p.family ? familyHref(macroSlug, famSlug) : null,
     specGroups: specs,
     sheet: productSheet(p, specs),
-    variants: variantAxes(p, group, bySku, labels),
+    variants: variantAxes(p.sku, variants),
     // PROVISORIO (decisión 2026-12-01): accesorios por «Grupo_accesorio» con sus «Etiquetas_accesorio»
     // (acc.grupos, scripts/accesorios-grupos.mjs); compatibles por Familia, con la subfamilia como etiqueta.
     accessories: accessoryBlocks(groupRows(
