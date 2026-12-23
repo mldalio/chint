@@ -938,3 +938,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - Pedido del equipo: más aire en los títulos y el mismo en todas las secciones. Borde de la sección → título (y último contenido → borde): `space/section/sm` (40 → 64; antes `space/section/padding-*`, 24 → 48). Título → contenido: `space/gap/2xl` (32 → 48; antes `space/gap/xl`, 24 → 32). Vale para Destacados, Líneas, Soluciones, Sobre CHINT, Blog, Descargas, Preguntas frecuentes y Newsletter.
 - Destacados deja su padding propio: la Home pisa el de section/related-products y su gap título → cards con `--chint-section-related-products-gap` (en la ficha no cambia). **Pendiente (diseño):** reflejarlo en Figma.
+
+## 2026-12-23 · Home: Riel DIN destacada en «Nuestras líneas destacadas»
+
+- Pedido del equipo. En `<chint-bento-categories>`, Riel DIN es la card que resalta: desde 1300 px, alta a la izquierda en dos filas, y las otras 6 líneas en 3 columnas × 2 filas (antes 5 o 6 cards en bento con una ancha). Entre 900 y 1299 Riel DIN va arriba a todo el ancho con las 6 en 3 columnas, porque al costado las cards chicas no entran; en Tablet, arriba con 2 columnas; en Mobile, 4 apiladas.
+- Pasan a ser 7 líneas: la séptima (Fusible y base, la de más productos después de las 6 de la lista) no tiene collage y usa su imagen. **Pendiente (datos):** su collage. **Pendiente (diseño):** sin nodo en Figma.

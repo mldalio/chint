@@ -54,39 +54,26 @@
 
 /* Cards altas: producto grande y levantado, por encima de la flecha. */
 .card[data-i="0"] { --s: min(84cqi, 62cqb); --b: 13cqb; --r: calc((100cqi - var(--s)) / 2); --pos: 50% 50%; }
-/* Card ancha: producto a la derecha a todo el alto, separado del borde (aire a la derecha, como la grande). */
-.card[data-i="1"] { --s: min(calc(100cqb - var(--pad) * 1.5), 52cqi); --r: 7cqi; --b: var(--pad); --pos: 50% 100%; }
-
-/* ───────── Cantidad y layout por ancho ───────── */
+/* ───────── Cantidad y layout por ancho (pedido 2026-12-23) ─────────
+   Riel DIN (la primera) resalta: alta a la izquierda en dos filas; las otras 6 en 3 columnas × 2 filas. */
 /* Celular: 4 apiladas. */
 .card:nth-child(n+5) { display: none; }
-/* Tablet: grande arriba y 2 × 2 (5). */
+/* Tablet: Riel DIN arriba a todo el ancho y las 6 en 2 columnas. */
 @container cards (min-width: 560px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "b c" "d e"; }
-  .card:nth-child(5) { display: block; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card:nth-child(n+5) { display: block; }
+  .card[data-i="0"] { grid-column: 1 / -1; --s: min(calc(100cqb - var(--pad) * 1.5), 52cqi); --r: 7cqi; --b: var(--pad); --pos: 50% 100%; }
 }
-/* Laptop: 4. */
+/* Laptop: Riel DIN sigue arriba a todo el ancho y las 6 pasan a 3 columnas (las chicas no entran al costado). */
 @container cards (min-width: 900px) {
-  .grid { grid-template-columns: 1.4fr 1fr 1fr; grid-template-areas: "a b b" "a c d"; grid-auto-rows: calc(var(--u) * 3.3); }
-  .card:nth-child(5) { display: none; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: calc(var(--u) * 3.3); }
 }
-/* Desktop: 5 (una más, alta a la derecha). */
+/* Desktop y más: Riel DIN alta a la izquierda (dos filas) + 3 columnas. */
 @container cards (min-width: 1300px) {
-  .grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; grid-template-areas: "a b b e" "a c d e"; grid-auto-rows: calc(var(--u) * 3.6); }
-  .card:nth-child(5) { display: block; }
-  .card[data-i="4"] { --s: min(80cqi, 56cqb); --b: 13cqb; --r: calc(var(--pad) * .75); --pos: 100% 50%; }
+  .grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; grid-auto-rows: calc(var(--u) * 3.6); }
+  .card[data-i="0"] { grid-column: 1; grid-row: span 2; --s: min(84cqi, 62cqb); --b: 13cqb; --r: calc((100cqi - var(--s)) / 2); --pos: 50% 50%; }
 }
-/* Wide: 6. */
-@container cards (min-width: 1600px) {
-  .grid { grid-template-areas: "a b b e" "a c d f"; grid-auto-rows: calc(var(--u) * 4); }
-  .card:nth-child(6) { display: block; }
-  /* En wide Seccionador vuelve a ser una card chica: alineada como las demás. */
-  .card[data-i="4"] { --s: min(62cqb, 64cqi); --r: var(--pad); --b: var(--pad); --pos: 100% 100%; }
-}
-@container cards (min-width: 560px) {
-  .card[data-i="0"] { grid-area: a; } .card[data-i="1"] { grid-area: b; } .card[data-i="2"] { grid-area: c; }
-  .card[data-i="3"] { grid-area: d; } .card[data-i="4"] { grid-area: e; } .card[data-i="5"] { grid-area: f; }
-}
+@container cards (min-width: 1600px) { .grid { grid-auto-rows: calc(var(--u) * 4); } }
 
 /* ───────── Movimiento: el producto queda quieto; solo el patrón, con hover o foco ───────── */
 /* Hover: la card se pone bg/brand como las cards de familia de Descargas; texto, circuito y pads en blanco. */
