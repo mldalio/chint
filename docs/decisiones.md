@@ -972,3 +972,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Pedido del equipo: la etiqueta de Argentina · Coresa Group más sutil: blanca con borde suave y `elevation/card` en vez del globo azul.
 - Pedido del equipo: «Coresa Group» es un link a https://coresagroup.com/ y la etiqueta de Argentina ya no está siempre visible: se despliega hacia abajo desde el punto cuando Sudamérica está destacada.
 - Pedido del equipo: sin recorrido automático. Argentina (Sudamérica) queda siempre activa, con su etiqueta abierta, salvo mientras el mouse está sobre otra región; al salir del mapa vuelve a Argentina.
+- Pedido del equipo: todavía más aire arriba y abajo en Sobre CHINT: `space/section/lg` (96 → 128) en vez de `space/section/md`.
