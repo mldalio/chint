@@ -67,8 +67,8 @@
 }
 
 /* ── Destacados ─────────────────────────────────── */
-/* Figma: banda blanca (section/related-products va sobre color/bg/subtle en la ficha). */
-.featured-band { position: relative; isolation: isolate; background: var(--chint-color-bg-page); padding-block-start: var(--chint-space-padding-xl); }
+/* Banda gris suave color/bg/soft (pedido 2026-12-23; Figma la tiene blanca). Las cards siguen en bg/page. */
+.featured-band { position: relative; isolation: isolate; background: var(--chint-color-bg-soft); padding-block-start: var(--chint-space-padding-xl); }
 /* El h2 llega por slots anidados: section/heading no lo estiliza. Mismo tamaño que las líneas (size=lg). */
 ::slotted([slot="featured-heading"]) {
   margin: 0;

@@ -929,3 +929,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-23 · Home: Destacados y después las líneas, debajo de la portada
 
 - Pedido del equipo. Productos destacados va justo debajo del hero y «Nuestras líneas destacadas» (Categorías) lo sigue, antes de Soluciones (el 2026-12-22 Soluciones iba entre Destacados y Categorías). **Pendiente (diseño):** reflejar el orden en Figma.
+
+## 2026-12-23 · Home: Destacados sobre gris suave
+
+- Pedido del equipo. La banda de Productos destacados pasa de `color/bg/page` a `color/bg/soft` (#f9f9f9, el gris más suave de la paleta; el mismo de section/related-products en la ficha). Las cards siguen blancas (`bg/page`). **Pendiente (diseño):** reflejarlo en Figma.
