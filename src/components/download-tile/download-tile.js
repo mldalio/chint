@@ -61,8 +61,17 @@ export class ChintDownloadTile extends ChintElement {
     const kind = this.enumAttr('kind', KINDS, 'catalog');
     if (!name || name === 'kind') {
       this._link.dataset.kind = kind;
+      // Cada hoja tiene un slot (`sheet-left`, `sheet-right`, `sheet-front`): una imagen ahí reemplaza el dibujo.
       this._stage.replaceChildren(el('div', 'sheets', {},
-        sheets(kind).map((content, i) => el('div', `sheet sheet-${['left', 'right', 'front'][i]}`, {}, content))));
+        sheets(kind).map((content, i) => {
+          const pos = ['left', 'right', 'front'][i];
+          const s = slot(`sheet-${pos}`);
+          const sheet = el('div', `sheet sheet-${pos}`, {}, content, s);
+          const sync = () => { sheet.toggleAttribute('data-image', s.assignedElements().length > 0); };
+          s.addEventListener('slotchange', sync);
+          queueMicrotask(sync);
+          return sheet;
+        })));
     }
     const href = this.getAttribute('href');
     if (href) this._link.setAttribute('href', href);

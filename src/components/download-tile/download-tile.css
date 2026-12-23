@@ -69,6 +69,19 @@
 .sheet-right { transform: translate(22%, 6%) rotate(8deg); }
 .sheet-front { transform: rotate(-1deg); box-shadow: var(--chint-elevation-overlay); }
 
+/* Imagen propia de la hoja (slot sheet-*): reemplaza el dibujo, a sangre y recortada al formato A4. */
+.sheet slot { display: none; }
+.sheet[data-image] { padding: 0; }
+.sheet[data-image] > :not(slot) { display: none; }
+.sheet[data-image] slot { display: block; inline-size: 100%; block-size: 100%; }
+::slotted(img) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
 .sheet span { display: block; }
 .sheet .row { display: flex; }
 .sheet .file { display: grid; }

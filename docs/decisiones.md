@@ -952,3 +952,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - Pedido del equipo: algo más original que las card/download. La sección Descargas de 01 Home pasa a tres accesos: Catálogo general, Lista de productos y Material descargable, con un componente de prueba nuevo, `<chint-download-tile>`: arriba un escenario azul suave con hojas dibujadas en CSS según el tipo (tapa del catálogo, hoja con filas de códigos, archivos PDF · CAD · certificado) que se abren en abanico con hover o foco; abajo título, bajada y acción con flecha o descarga. Tres columnas hasta Tablet, una en Mobile. Toda la card es un link.
 - card/download sigue en 07 Nosotros. **Pendiente (diseño):** sin nodo en Figma. **Pendiente (equipo):** URL del catálogo y de la lista de productos (hoy `#catalogo` y `#lista-de-productos`) y textos de las bajadas.
+
+## 2026-12-23 · download/tile: imágenes en las hojas
+
+- Cada hoja del abanico de `<chint-download-tile>` acepta una imagen propia por slot (`sheet-front`, `sheet-left`, `sheet-right`) que reemplaza el dibujo; sin imagen queda el dibujo. En 01 Home, Lista de productos usa la portada y dos páginas interiores de la lista (`s3.coresagroup.com/CHINT/WEB/lista-productos_*.jpg`). **Pendiente (equipo):** imágenes del Catálogo general y de Material descargable.

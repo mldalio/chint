@@ -23,6 +23,7 @@
 | `title` | `<h3>` con el nombre |
 | `description` | bajada |
 | `action-label` | texto de la acción |
+| `sheet-front` · `sheet-left` · `sheet-right` | `<img>` opcional de la hoja de adelante y de las dos de atrás: reemplaza el dibujo de esa hoja, a sangre y recortada al formato A4 (`object-fit: cover`, desde arriba). Imágenes verticales en proporción A4, por ejemplo 840 × 1188 px, con `alt=""` (son decorativas) |
 
 ```html
 <chint-download-tile kind="list" href="/lista-de-productos.pdf" action-icon="download">
