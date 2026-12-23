@@ -959,3 +959,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Pedido del equipo: el escenario de las hojas pasa de `bg/brand-subtle` con trama de puntos al degradé `gradient/brand`.
 - Pedido del equipo: escenario más alto (4:3 en vez de 16:10, hojas más grandes) y sin el texto de la acción a la vista: queda solo la flecha o la descarga junto a la bajada. El texto sigue en el HTML para lectores de pantalla.
 - Pedido del equipo: vuelve el texto de la acción a la vista (con divisor y flecha); el escenario queda en 4:3.
+- Catálogo general con su portada real en la hoja de adelante (`catalogo_portada.jpg`); las dos de atrás siguen dibujadas.
