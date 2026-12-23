@@ -316,13 +316,23 @@
   overflow-wrap: anywhere;
 }
 .about-action { display: flex; }
-/* Los dos primeros datos miden lo que su texto; el tercero (Coresa Group · Representante exclusivo) toma el resto. */
+/* Datos en fila, sin caja (stat/item Type=Divider, size="lg"; prueba 2026-12-23): una línea border/default entre
+   cada uno (la del primero no se dibuja; en Mobile, apilados con la línea arriba). Los dos primeros miden lo que su texto; el tercero toma el resto. */
 .about-stats {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr);
-  gap: var(--chint-space-gap-lg);
+  gap: var(--chint-space-gap-xl);
 }
-.about-stats ::slotted(*) { min-inline-size: 0; }
+.about-stats ::slotted(*) {
+  min-inline-size: 0;
+  padding-block: 0;
+  padding-inline: var(--chint-space-gap-xl) 0;
+  border-inline-start-color: var(--chint-color-border-default);
+}
+.about-stats ::slotted(chint-stat-item:first-of-type) {
+  padding-inline-start: 0;
+  border-inline-start: none;
+}
 
 /* ── Preguntas frecuentes (como 05 Descargas) ───── */
 .faq-grid {
@@ -441,6 +451,8 @@ chint-button { flex: none; }
     letter-spacing: var(--chint-type-heading-2-tracking);
   }
   .about-stats { grid-template-columns: minmax(0, 1fr); }
+  .about-stats ::slotted(*) { padding: var(--chint-space-gap-lg) 0 0; border-inline-start: none; border-block-start: var(--chint-border-default) solid var(--chint-color-border-default); }
+  .about-stats ::slotted(chint-stat-item:first-of-type) { padding-block-start: 0; border-block-start: none; }
   .newsletter-form { flex-direction: column; align-items: stretch; }
   .field { inline-size: 100%; }
   /* Sin hover: los tres paneles se apilan. El toque abre el panel blanco. */
