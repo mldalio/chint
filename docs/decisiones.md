@@ -1029,4 +1029,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - `layout/max-width` pasa de 1792 a 1440 px, como macroled.com.ar. Es el ancho del contenido; `layout/gutter` va por fuera.
 - Los bloques a pantalla completa no cambian: fondos de banda (`bg/subtle`, `bg/soft`, `bg/inverse`), hero de 01 Home, encabezados con foto de 05 Descargas y 09 Contacto, navbar, mega menú y footer siguen a sangre; solo su contenido se centra en 1440.
-- Hasta que se cambie en Figma, es un override en `tokens/overrides.json` (pendiente en DESIGN.md §12).
+- Cambiado en Figma (variable `layout/max-width`, todos los modos) y reexportado; sin override.

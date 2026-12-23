@@ -11,11 +11,6 @@
       "figma": "Regular",
       "reason": "Figma guarda el nombre del estilo. En Futura BT, Regular corresponde a Book (400)."
     },
-    "layout/max-width": {
-      "value": "90rem",
-      "figma": "1792",
-      "reason": "Decisión 2026-12-23: el contenido no pasa de 1440 px (como macroled.com.ar); las bandas a sangre siguen a todo el ancho. Override en rem porque se salta la conversión px → rem del import. TODO (diseño): pasar layout/max-width a 1440 en Figma y borrar este override."
-    },
     "font/weight/bold": {
       "value": 700,
       "figma": "Bold",

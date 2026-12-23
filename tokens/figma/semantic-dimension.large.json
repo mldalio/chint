@@ -384,7 +384,7 @@
     {
       "name": "layout/max-width",
       "type": "FLOAT",
-      "value": 1792,
+      "value": 1440,
       "description": "Ancho máximo del contenido.",
       "codeSyntax": {
         "WEB": "var(--chint-layout-max-width)"

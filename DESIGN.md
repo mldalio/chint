@@ -127,7 +127,7 @@ La configuración está en `tokens/modes.json`. Desktop es la base (`:root` sin 
 | Wide | 2560 | `min-width: 2560px` |
 
 - Primitivos de breakpoint: sm 480 · md 768 · lg 1024 · xl 1440 · 2xl 1920 · 3xl 2560.
-- **Ancho máximo del contenido:** `layout/max-width` = 1440 px (decisión 2026-12-23, como macroled.com.ar; Figma dice 1792 y el código lo pisa en `tokens/overrides.json`). El contenido se centra con `layout/gutter` a los lados; los fondos de banda, el hero, el navbar y el footer siguen a todo el ancho.
+- **Ancho máximo del contenido:** `layout/max-width` = 1440 px (decisión 2026-12-23, como macroled.com.ar). El contenido se centra con `layout/gutter` a los lados; los fondos de banda, el hero, el navbar y el footer siguen a todo el ancho.
 - **Grilla de cards:** ancho mínimo `layout/card-min` (160 px en Mobile → 280 px en Desktop) y `layout/card-min-wide` (340 px). Columnas con `repeat(auto-fill, minmax(var(--chint-layout-card-min), 1fr))`.
 - Ancho de lectura: `layout/measure` (400 px, texto corto) y `layout/measure-wide` (520 px, párrafos).
 
@@ -263,7 +263,7 @@ Valores en px por modo (Mobile · Tablet · Desktop · Large · Wide). Cuando el
 | Token | Mobile | Tablet | Desktop | Large | Wide | Uso |
 | --- | --- | --- | --- | --- | --- | --- |
 | `layout/gutter` | 20 | 32 | 40 | 64 | 64 | Margen lateral de la página. Lo aplica la sección, no cada componente |
-| `layout/max-width` | 1440 (Figma 1792, override 2026-12-23) | | | | | Ancho máximo del contenido |
+| `layout/max-width` | 1440 | | | | | Ancho máximo del contenido |
 | `layout/modal-width` | 560 | | | | | Ancho máximo de un modal centrado (modal/product-downloads). Desde 2026-12-01 |
 | `layout/measure` · `measure-wide` | 400 · 520 | | | | | Ancho máximo de texto corto · de párrafos |
 | `layout/card-min` | 160 | 280 | 280 | 280 | 280 | Ancho mínimo de card en grillas |
@@ -592,7 +592,6 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 
 - Figma: cambiar `font/family/sans` de Inter a Futura BT, pasar los estilos `role/*` a Futura y definir el fallback (§6).
 - Figma: roles de la página 00 Tokens que no existen como estilos (§6).
-- Figma: pasar `layout/max-width` de 1792 a 1440 y borrar su override de `tokens/overrides.json` (§2, 2026-12-23).
 - Figma: poner letterSpacing 0 en los estilos role/* y borrar el override `textStyles.letterSpacing` de `tokens/overrides.json` (§6, 2026-12-21).
 - Trazo de `icon/xl` y `icon/2xl`.
 - Tokens de movimiento.

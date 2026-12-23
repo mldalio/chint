@@ -17,7 +17,7 @@ Figma: [section/related-products · 1311:14102](https://www.figma.com/design/nXF
 
 | Figma | En código | Valores | Notas |
 | --- | --- | --- | --- |
-| Size (Desktop · Desktop XL · Tablet · Mobile) | — | — | Media queries: 5 cards por página (Desktop), 3 (768–1023), 1 (≤ 767). Desde 1920 el contenido se centra con `layout/max-width`. |
+| Size (Desktop · Desktop XL · Tablet · Mobile) | — | — | Media queries: 5 cards por página (Desktop), 3 (768–1023), 1 (≤ 767). Cuando la pantalla supera `layout/max-width` (1440) más los dos `layout/gutter`, el contenido se centra. |
 | section/heading · Title | slot `title` | `<h2>` de la página | Se pasa a `<chint-section-heading>`. |
 | section/heading · Link · Show link | slot `link`, `show-link`, `href`, `target` | | Por defecto «Ver todos». |
 | — | `controls` | `bottom` · `top` | Dónde van las flechas (2026-12-18). `bottom` (por defecto): esquina inferior derecha, en la fila de los puntos (la ficha, que tiene «Ver todos» arriba). `top`: arriba a la derecha, junto al título (Destacados de 01 Home, sin link). |

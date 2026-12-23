@@ -28,7 +28,7 @@ Figma: [product/summary · 1315:4993](https://www.figma.com/design/nXF3np2alZS19
 | Summary | slot `summary` | `role/body-lg` en `color/text/secondary`. Sin dato, no se muestra. |
 | Variants | slot `variants` | Un `<chint-variant-selector>` por atributo. |
 | Actions | slot `actions` | Hasta 2 `<chint-button size="lg">`. En Mobile ocupan todo el ancho. |
-| Size | — | Media queries: dos columnas desde 1024; foto arriba por debajo. Desde 1920 el contenido se centra con `layout/max-width`. |
+| Size | — | Media queries: dos columnas desde 1024; foto arriba por debajo. Cuando la pantalla supera `layout/max-width` (1440) más los dos `layout/gutter`, el contenido se centra. |
 
 ## Comportamiento
 
