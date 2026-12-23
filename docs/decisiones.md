@@ -943,3 +943,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - Pedido del equipo. En `<chint-bento-categories>`, Riel DIN es la card que resalta: desde 1300 px, alta a la izquierda en dos filas, y las otras 6 líneas en 3 columnas × 2 filas (antes 5 o 6 cards en bento con una ancha). Entre 900 y 1299 Riel DIN va arriba a todo el ancho con las 6 en 3 columnas, porque al costado las cards chicas no entran; en Tablet, arriba con 2 columnas; en Mobile, 4 apiladas.
 - Pasan a ser 7 líneas: la séptima (Fusible y base, la de más productos después de las 6 de la lista) no tiene collage y usa su imagen. **Pendiente (datos):** su collage. **Pendiente (diseño):** sin nodo en Figma.
+
+## 2026-12-23 · Home: Descargas antes que Blog
+
+- Pedido del equipo. La sección Descargas (card/download sobre `bg/subtle`) pasa a ir antes del Blog: … → Sobre CHINT → Descargas → Blog → Preguntas frecuentes → Newsletter. **Pendiente (diseño):** reflejar el orden en Figma.
