@@ -153,7 +153,7 @@ export class ChintHomePage extends ChintElement {
     const articles = optional(el('section', {}, inner('stack', slot('articles-heading'),
       el('div', { class: 'grid articles' }, slot('articles')))), 'articles');
 
-    // ── Descargas: section/heading + card/download.
+    // ── Descargas: section/heading + tres download-tile (catálogo, lista de productos, material; prueba 2026-12-23).
     const downloads = optional(el('section', { class: 'band' }, inner('stack', slot('downloads-heading'),
       el('div', { class: 'grid downloads' }, slot('downloads')))), 'downloads');
 

@@ -947,3 +947,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-23 · Home: Descargas antes que Blog
 
 - Pedido del equipo. La sección Descargas (card/download sobre `bg/subtle`) pasa a ir antes del Blog: … → Sobre CHINT → Descargas → Blog → Preguntas frecuentes → Newsletter. **Pendiente (diseño):** reflejar el orden en Figma.
+
+## 2026-12-23 · Home: Descargas con tres accesos ilustrados
+
+- Pedido del equipo: algo más original que las card/download. La sección Descargas de 01 Home pasa a tres accesos: Catálogo general, Lista de productos y Material descargable, con un componente de prueba nuevo, `<chint-download-tile>`: arriba un escenario azul suave con hojas dibujadas en CSS según el tipo (tapa del catálogo, hoja con filas de códigos, archivos PDF · CAD · certificado) que se abren en abanico con hover o foco; abajo título, bajada y acción con flecha o descarga. Tres columnas hasta Tablet, una en Mobile. Toda la card es un link.
+- card/download sigue en 07 Nosotros. **Pendiente (diseño):** sin nodo en Figma. **Pendiente (equipo):** URL del catálogo y de la lista de productos (hoy `#catalogo` y `#lista-de-productos`) y textos de las bajadas.

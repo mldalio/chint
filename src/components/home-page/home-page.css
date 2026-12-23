@@ -419,8 +419,8 @@ chint-button { flex: none; }
 
 /* ---------- Tablet (< 1024) ---------- */
 @media (max-width: 1023px) {
-  .articles,
-  .downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Descargas: los tres accesos (download-tile) siguen en 3 columnas hasta Mobile. */
   .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--heading-gap); }
   .newsletter-row { flex-direction: column; align-items: stretch; }
   .about-row {

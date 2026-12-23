@@ -118,16 +118,21 @@
         <h2 slot="title">Descargas</h2>
         <span slot="link">Ver todas las descargas</span>
       </chint-section-heading>
-      <chint-card-download slot="downloads" media="icon" icon="book-open">
-        <h3 slot="title">Catálogo general CHINT</h3>
-        <span slot="description">PDF · Todas las familias de producto</span>
-        <chint-button slot="action" type="secondary" href="#catalogo" show-right-icon right-icon="download">Descargar catálogo</chint-button>
-      </chint-card-download>
-      <chint-card-download slot="downloads" media="icon" icon="file-text">
-        <h3 slot="title">Accesorios y manuales</h3>
-        <span slot="description">Buscá por código o modelo de producto</span>
-        <chint-button slot="action" type="secondary" href="/descargas" show-right-icon>Ir a accesorios</chint-button>
-      </chint-card-download>
+      <chint-download-tile slot="downloads" kind="catalog" href="#catalogo" action-icon="download">
+        <h3 slot="title">Catálogo general</h3>
+        <span slot="description">Todas las líneas CHINT en un solo documento, para consultar o imprimir.</span>
+        <span slot="action-label">Descargar catálogo</span>
+      </chint-download-tile>
+      <chint-download-tile slot="downloads" kind="list" href="#lista-de-productos" action-icon="download">
+        <h3 slot="title">Lista de productos</h3>
+        <span slot="description">Códigos y descripciones de todo el catálogo, ordenados por línea.</span>
+        <span slot="action-label">Descargar lista</span>
+      </chint-download-tile>
+      <chint-download-tile slot="downloads" kind="library" href="/descargas">
+        <h3 slot="title">Material descargable</h3>
+        <span slot="description">Fichas técnicas, manuales, certificados y planos de cada producto.</span>
+        <span slot="action-label">Ir a Descargas</span>
+      </chint-download-tile>
 
       <h2 slot="faq-heading">Preguntas frecuentes</h2>
       <p slot="faq-body">¿No encontrás lo que buscás? Escribinos y te ayudamos.</p>

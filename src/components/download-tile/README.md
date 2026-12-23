@@ -1,0 +1,33 @@
+# download-tile
+
+`<chint-download-tile>` — acceso destacado a una descarga en 01 Home (sección Descargas).
+
+- **Figma:** sin nodo. Prueba del 2026-12-23, pedido del equipo («algo más original» que card/download). `TODO` (diseño): dibujar el set.
+- Card `bg/page`, borde `border/subtle`, `radius/xl`; toda la card es un solo `<a>` (`href`).
+- Arriba, un escenario `bg/brand-subtle` con trama de puntos (`bg/brand` al 16 %) y tres hojas dibujadas en CSS (`bg/page`, `radius/sm`, `elevation/card`; la de adelante con `elevation/overlay`) que asoman desde abajo. Decorativo (`aria-hidden`). El contenido de las hojas depende de `kind`:
+  - `catalog`: tapa con `gradient/indigo` y título en blanco.
+  - `list`: hoja con encabezado `bg/brand` y filas de código y descripción.
+  - `library`: un archivo por hoja con su ícono en `icon/brand` (`file-pdf` adelante, `drafting-compass` y `badge-check` atrás).
+- Hover (o foco de teclado): las hojas de atrás se abren en abanico y la de adelante sube; borde `border/brand`; la flecha pasa a `bg/brand` con ícono `icon/inverse`. Con `prefers-reduced-motion`, sin transición.
+- Abajo: título `role/heading-3` (h3 de la página por slot), bajada `role/body` en `text/secondary` y acción `role/body-strong` en `text/link` con flecha en círculo `bg/brand-subtle` de `size/thumbnail-sm`, separada por un divisor `border/subtle`.
+- `TODO` (diseño): proporción del escenario (16:10), tamaño y giros de las hojas y movimiento sin token.
+
+| Atributo | Valores |
+| --- | --- |
+| `kind` | `catalog` (por defecto) · `list` · `library` |
+| `href` | destino del link |
+| `action-icon` | `arrow-right` (por defecto, lleva a otra página) · `download` (baja un archivo) |
+
+| Slot | Contenido |
+| --- | --- |
+| `title` | `<h3>` con el nombre |
+| `description` | bajada |
+| `action-label` | texto de la acción |
+
+```html
+<chint-download-tile kind="list" href="/lista-de-productos.pdf" action-icon="download">
+  <h3 slot="title">Lista de productos</h3>
+  <span slot="description">Códigos y descripciones de todo el catálogo, ordenados por línea.</span>
+  <span slot="action-label">Descargar lista</span>
+</chint-download-tile>
+```
