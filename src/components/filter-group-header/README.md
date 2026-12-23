@@ -25,7 +25,8 @@ Normalmente no se escribe a mano: `<chint-filter-group>` lo arma en su Shadow DO
 ## Tokens
 
 - Título `role/body-lg-strong` en `color/text/primary`; flecha `icon/sm` (16) en `color/icon/default`. Gap `space/gap/sm`. Alto 28 (interlineado de body-lg).
+- Hover (2026-12-23): título en `color/text/brand` y flecha en `color/icon/brand`, con un fundido de color de 120 ms. No cambia el peso.
 
 ## Pendientes (TODO)
 
-- Figma no tiene Hover ni Focus: el foco usa el anillo estándar.
+- Figma no tiene Hover ni Focus: el Hover está solo en código (2026-12-23) y el foco usa el anillo estándar.

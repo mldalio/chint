@@ -42,9 +42,11 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  padding: var(--_stroke-w, 0);
-  background: var(--_stroke, transparent);
-  mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  /* El grosor es un border real (no padding + máscara): el navegador lo ajusta a píxeles enteros y queda parejo
+     en pantallas con escala de 125 o 150 % (2026-12-23). */
+  border: var(--_stroke-w, 0) solid transparent;
+  background: var(--_stroke, transparent) border-box;
+  mask: linear-gradient(black 0 0) padding-box, linear-gradient(black 0 0) border-box;
   mask-composite: exclude;
   pointer-events: none;
 }
@@ -215,4 +217,20 @@
   .button[data-tone="on-dark"][data-type="secondary"]:not(:disabled, [aria-disabled="true"], :active):hover {
     --_bg: color-mix(in srgb, var(--chint-color-bg-page) calc(var(--chint-opacity-overlay-hover) * 100%), transparent);
   }
+}
+
+/* ---------- Movimiento (audit 2026-12-23) ----------
+   El color cambia con un fundido corto (ease, 120 ms) y Primary y Secondary se achican apenas al apretar
+   (scale 0.97, ease-out fuerte): la respuesta llega en el momento del clic. Tertiary es un link de texto: sin escala.
+   TODO (diseño): tokens de movimiento (DESIGN.md §6); hoy la curva y las duraciones van escritas acá. */
+.button {
+  transition: background-color 120ms ease, color 120ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.button:is([data-type="primary"], [data-type="secondary"]):not(:disabled, [aria-disabled="true"]):active {
+  transform: scale(0.97);
+  transition-duration: 120ms, 120ms, 100ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: background-color 120ms ease, color 120ms ease; }
+  .button:active { transform: none !important; }
 }

@@ -32,7 +32,7 @@ function specGroups(p, doc) {
     if (key === 'WEIGHT') return p.size.weight ? `${p.size.weight} kg` : null;
     return specs.get(key)?.valor ?? null;
   };
-  const row = (key) => ({ label: SPEC_LABELS[key] ?? specs.get(key)?.nombre ?? key, value: value(key), help: SPEC_HELP[key] ?? null });
+  const row = (key) => ({ key, label: SPEC_LABELS[key] ?? specs.get(key)?.nombre ?? key, value: value(key), help: SPEC_HELP[key] ?? null });
   const known = new Set([...SPEC_GROUPS.flatMap((g) => g.keys), ...MEASURE_FIELDS]);
   const extra = [...specs.keys()].filter((k) => !known.has(k));
   return SPEC_GROUPS.map((g, i) => ({
@@ -250,7 +250,7 @@ function accessoryBlocks(groups) {
  */
 export async function getProductPage(slug) {
   // Los accesorios (PROVISORIO) se piden solo acá, en paralelo con el catálogo: el resto de las páginas no los usa.
-  const [{ products, bySku, bySlug, groups }, acc] = await Promise.all([loadCatalog(), loadAccessories()]);
+  const [{ products, bySku, bySlug, groups, families }, acc] = await Promise.all([loadCatalog(), loadAccessories()]);
   const p = bySlug.get(slug);
   if (!p) return null;
   const [doc, labels] = await Promise.all([getDocument(p.sku), getLabels()]);
@@ -289,6 +289,12 @@ export async function getProductPage(slug) {
     ],
     familyHref: p.family ? familyHref(macroSlug, famSlug) : null,
     specGroups: specs,
+    // 2026-12-23: los 3 primeros atributos de la familia (los mismos que las pills de la card y los
+    // filtros), sin los ejes de variantes, que ya se ven en el selector. Los valores van como vienen de la base.
+    highlights: (families.get(p.family)?.filters ?? [])
+      .filter((k) => p.attrs[k] && !(group?.axes ?? []).includes(k))
+      .slice(0, 3)
+      .map((k) => ({ label: labels[k] ?? k, value: p.attrs[k] })),
     sheet: productSheet(p, specs),
     variants: variantAxes(p.sku, variants),
     // PROVISORIO (decisión 2026-12-01): accesorios por «Grupo_accesorio» con sus «Etiquetas_accesorio»

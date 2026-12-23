@@ -27,13 +27,17 @@ Figma: [product/summary · 1315:4993](https://www.figma.com/design/nXF3np2alZS19
 | Name | slot `title` | El `<h1>` que imprime el template del CMS (`role/heading-1`). |
 | Summary | slot `summary` | `role/body-lg` en `color/text/secondary`. Sin dato, no se muestra. |
 | Variants | slot `variants` | Un `<chint-variant-selector>` por atributo. |
+| — | slots `highlights-title` y `highlights` | Datos destacados debajo de las variantes (2026-12-23): un `<h2>` (en la ficha, «Especificaciones», `role/body-strong`) y un `<chint-stat-item>` por dato (los 3 primeros atributos de la familia). Sin datos, no se muestra el bloque. Sin nodo en Figma. |
 | Actions | slot `actions` | Hasta 2 `<chint-button size="lg">`. En Mobile ocupan todo el ancho. |
+| Show copy code | `show-copy-code` | Botón «Copiar código» junto al nombre. |
+| — | `show-code-info` | Link de texto «Cómo leer el código» debajo del nombre (`role/body-sm` en `text/link`, con ícono `icon/sm`); emite `chint:code-info` y la página abre `<chint-code-guide>`. Desde 2026-12-23 reemplaza al ícono ⓘ junto al h1. |
 | Size | — | Media queries: dos columnas desde 1024; foto arriba por debajo. Cuando la pantalla supera `layout/max-width` (1440) más los dos `layout/gutter`, el contenido se centra. |
 
 ## Comportamiento
 
 - Foto: product/media. No se estira con los datos: un producto con pocos datos no achica la foto. En Desktop queda fija (`position: sticky`) a `layout/navbar-height` + `space/gap/xl` del borde, debajo del navbar fijo, mientras se desplazan datos largos (decisiones 2026-12-01). Capa 1, para que el zoom pase sobre la columna de datos.
-- Divisores: el primero aparece si hay variantes o acciones; el segundo, solo si hay las dos cosas (un accesorio sin variantes no deja un divisor de más).
+- Divisores: el primero aparece si hay variantes, datos destacados o acciones; el segundo, solo si hay variantes o datos destacados y también acciones (un accesorio sin variantes no deja un divisor de más).
+- Datos destacados: en una fila que se parte si no entran; cada dato mide lo que pide su texto, con un mínimo de 2 × `size/thumbnail-lg` (no ocupan toda la columna). stat/item Type=Card en su `color/bg/subtle`. Gap `space/gap/sm` entre datos y `space/gap/sm-md` con el título.
 
 ## Tokens
 
@@ -45,3 +49,4 @@ Figma: [product/summary · 1315:4993](https://www.figma.com/design/nXF3np2alZS19
 - Padding vertical: Figma usa 48 (Desktop), 24 (Tablet) y 24/32 (Mobile) sin variable.
 - Gap entre migas y contenido y entre foto y datos en Mobile: 32 fijo; los tokens dan 24 y 48.
 - La raíz del componente en Figma tiene radio de 16 sobre fondo blanco: no se ve, no se aplica.
+- Datos destacados y el link «Cómo leer el código»: sin reflejar en Figma (2026-12-23).

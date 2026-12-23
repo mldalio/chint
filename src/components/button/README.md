@@ -49,7 +49,7 @@ Figma: [button · 414:908](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/W
 
 ## Comportamiento
 
-- El borde se dibuja en `::before` con máscara, así puede ser un gradiente y cambiar de grosor en Pressed sin mover el contenido (en Figma el trazo es interior).
+- El borde se dibuja en `::before`, así puede ser un gradiente y cambiar de grosor en Pressed sin mover el contenido (en Figma el trazo es interior). El grosor es un `border` real transparente con el gradiente de fondo y una máscara que deja solo el borde: el navegador lo ajusta a píxeles enteros y queda parejo en pantallas con escala de 125 o 150 % (2026-12-23; antes era padding + máscara y un lado salía más grueso).
 - El texto no se corta en dos líneas: si no entra, se trunca con «…».
 - Hover solo con mouse (`@media (hover: hover) and (pointer: fine)`).
 - Envío de formularios: el `<button>` interno está en el Shadow DOM y no envía un `<form>` de la página. `TODO`: resolverlo cuando se construya `chint-contact-form` (estado `loading` incluido, que hoy no está en Figma).

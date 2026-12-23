@@ -26,3 +26,11 @@
 
 .title { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
 .chevron { color: var(--chint-color-icon-default); }
+
+/* Hover (2026-12-23): título en text/brand y flecha en icon/brand, como el título de card/family en hover.
+   Sin cambio de peso ni de tamaño. Fundido corto de color. TODO (diseño): tokens de movimiento. */
+.header, .chevron { transition: color 120ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .header:hover { color: var(--chint-color-text-brand); }
+  .header:hover .chevron { color: var(--chint-color-icon-brand); }
+}

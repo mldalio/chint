@@ -23,6 +23,7 @@ Figma: [filter/group · 1541:16520](https://www.figma.com/design/nXF3np2alZS19qd
 | Type | `type` | `divider` · `box` | `divider` | Box: cada grupo en su caja; no lleva divisor. |
 | Show divider | `show-divider` | booleano | apagado | Solo Type=Divider. Apagarlo en el último grupo del panel. |
 | Ver más (n) (frame `1220:5111`) | `max-options` + slots `more` y `less` | número | sin tope | Con más opciones que el tope (8 en 04 Productos) se ven las primeras N y un botón «Ver más (n)» (n = las que faltan) despliega el resto en el mismo lugar; ya desplegado dice «Ver menos». Slots `more` y `less`: textos del botón (por defecto «Ver más» y «Ver menos»). No está en 00 Componentes: en Figma es un texto suelto. |
+| — | `show-search` | booleano | apagado | Buscador arriba de las opciones (search/bar Size=sm Compact, placeholder «Buscar en {título}»), solo si hay 9 opciones visibles o más (`SEARCH_MIN_OPTIONS`, más que las que entran antes de «Ver más»). Filtra en el lugar: con texto se ven todas las coincidencias, sin el tope de `max-options`. Desde 2026-12-23; sin nodo en Figma. |
 
 ## Comportamiento
 
@@ -30,7 +31,8 @@ Figma: [filter/group · 1541:16520](https://www.figma.com/design/nXF3np2alZS19qd
 - Al abrir o cerrar con el encabezado emite `toggle` (`event.detail.open`). Cambiar `open` desde JS no emite el evento.
 - Las opciones van en un contenedor con `role="group"`, o `radiogroup` si todas son de selección única (Radio o None), con el título como nombre.
 - Con `max-options`, lo elegido sube arriba de la lista (con `order`, sin mover nodos, para no perder el foco) y se ve aunque haya más elegidas que el tope. Las opciones ya vienen de menor a mayor desde `src/data/`. Si hay menos opciones que el tope, no hay botón ni se reordena.
-- Sin animación de apertura: no hay tokens de movimiento (DESIGN.md §6).
+- Búsqueda (`show-search`, `src/base/option-search.js`): compara sin mayúsculas, tildes ni espacios, y con coma decimal igual a punto («10a» encuentra «10 A», «tension» encuentra «Tensión»). Las opciones que no coinciden quedan con `data-chint-search-hidden` (no se toca `hidden`, que la página usa para las opciones sin resultados). Sin coincidencias, el aviso «No hay opciones con «…».» va en una región `role="status"` que siempre está. Enter no envía nada.
+- Al abrir, el panel entra con un fundido de 180 ms que baja `space/gap/xs` (`src/base/disclosure.js`, solo `opacity` y `transform`); cerrar es instantáneo. Con `prefers-reduced-motion`, solo el fundido (2026-12-23).
 
 ## Tokens
 
@@ -42,3 +44,5 @@ Figma: [filter/group · 1541:16520](https://www.figma.com/design/nXF3np2alZS19qd
 
 - «Ver más (n)»: en Figma es un texto suelto en Inter Bold 14 con un azul a mano; en código button Tertiary (`<chint-button type="tertiary">`). Falta cambiarlo en Figma por un button Tertiary.
 - El gap entre opciones está enlazado al primitivo `space/6`, sin semántico: se usa `space/gap/xs` (4).
+- Buscador del grupo (`show-search`) sin nodo en Figma.
+- Movimiento de apertura: duración y curva escritas a mano hasta que existan tokens de movimiento.

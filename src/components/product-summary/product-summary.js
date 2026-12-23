@@ -19,7 +19,7 @@ export class ChintProductSummary extends ChintElement {
 
   render() {
     const s = (this._slots = {});
-    for (const name of ['breadcrumbs', 'image', 'category', 'title', 'summary', 'variants', 'actions']) {
+    for (const name of ['breadcrumbs', 'image', 'category', 'title', 'summary', 'highlights-title', 'highlights', 'variants', 'actions']) {
       s[name] = el('slot', { name });
       s[name].addEventListener('slotchange', () => this.update());
     }
@@ -37,19 +37,23 @@ export class ChintProductSummary extends ChintElement {
     copyIcon.setAttribute('class', 'icon icon-sm');
     copy.append(copyIcon, done);
     copy.addEventListener('click', () => this._copyCode());
-    // «Cómo leer este SKU» (show-code-info): botón de información al lado de Copiar; emite chint:code-info y la página abre
-    // <chint-code-guide> (2026-12-22).
-    const infoBtn = (this._info = el('button', { type: 'button', class: 'copy', 'aria-label': 'Cómo leer este SKU', 'aria-haspopup': 'dialog' }));
+    // «Cómo leer el código» (show-code-info): emite chint:code-info y la página abre <chint-code-guide> (2026-12-22).
+    // 2026-12-23: link de texto debajo del nombre en vez del ícono ⓘ junto al h1, que no se entendía.
+    const infoBtn = (this._info = el('button', { type: 'button', class: 'code-info role-body-sm', 'aria-haspopup': 'dialog' }));
     const infoIcon = icon('info');
     infoIcon.setAttribute('class', 'icon icon-sm');
-    infoBtn.append(infoIcon);
+    infoBtn.append(infoIcon, 'Cómo leer el código');
     infoBtn.addEventListener('click', () => this.dispatchEvent(new CustomEvent('chint:code-info', { bubbles: true, composed: true, detail: { button: infoBtn } })));
     this._status = el('span', { class: 'sr-only', role: 'status' });
-    const heading = el('div', { class: 'heading' }, this._category, el('div', { class: 'title' }, s.title, copy, infoBtn, this._status), this._summary);
+    const heading = el('div', { class: 'heading' }, this._category, el('div', { class: 'title' }, s.title, copy, this._status), infoBtn, this._summary);
+    // Datos destacados (2026-12-23), debajo de las variantes: título (slot highlights-title, el h2 de la
+    // página) y <chint-stat-item> con los 3 primeros atributos (slot highlights).
+    this._highlightsTitle = el('div', { class: 'highlights-title role-body-strong' }, s['highlights-title']);
+    this._highlights = el('div', { class: 'highlights-block' }, this._highlightsTitle, el('div', { class: 'highlights' }, s.highlights));
     this._variants = el('div', { class: 'variants' }, s.variants);
     this._actions = el('div', { class: 'actions' }, s.actions);
     this._dividers = [el('hr', { class: 'divider' }), el('hr', { class: 'divider' })];
-    const info = el('div', { class: 'info' }, heading, this._dividers[0], this._variants, this._dividers[1], this._actions);
+    const info = el('div', { class: 'info' }, heading, this._dividers[0], this._variants, this._highlights, this._dividers[1], this._actions);
 
     this._crumbs = el('div', { class: 'crumbs' }, s.breadcrumbs);
     const content = el('div', { class: 'content' }, media, info);
@@ -63,15 +67,19 @@ export class ChintProductSummary extends ChintElement {
     this._crumbs.hidden = !has('breadcrumbs');
     this._category.hidden = !has('category');
     this._summary.hidden = !has('summary');
+    const highlights = has('highlights');
+    this._highlights.hidden = !highlights;
+    this._highlightsTitle.hidden = !has('highlights-title');
     this._copy.hidden = !this.hasAttribute('show-copy-code') || !has('title');
     this._info.hidden = !this.hasAttribute('show-code-info') || !has('title');
-    // Sin variantes (producto sin variantes o accesorio) no queda un divisor de más.
+    // Sin variantes ni datos destacados (producto sin variantes o accesorio) no queda un divisor de más.
     const variants = has('variants');
     const actions = has('actions');
+    const middle = variants || highlights;
     this._variants.hidden = !variants;
     this._actions.hidden = !actions;
-    this._dividers[0].hidden = !(variants || actions);
-    this._dividers[1].hidden = !(variants && actions);
+    this._dividers[0].hidden = !(middle || actions);
+    this._dividers[1].hidden = !(middle && actions);
   }
 }
 

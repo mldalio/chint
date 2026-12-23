@@ -19,13 +19,14 @@ export default {
   title: 'Controles y formularios/filter-group',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
-  args: { title: 'Cantidad de polos', type: 'divider', open: true, 'show-divider': false, 'max-options': '' },
+  args: { title: 'Cantidad de polos', type: 'divider', open: true, 'show-divider': false, 'max-options': '', 'show-search': false },
   argTypes: {
     title: { control: 'text', description: 'Slot title (nombre accesible del grupo)' },
     type: { control: 'inline-radio', options: ['divider', 'box'], description: 'Box: cada grupo en su caja, sin divisor' },
     open: { control: 'boolean', description: 'Show options + State del header. En Figma viene abierto; en código arranca cerrado' },
     'show-divider': { control: 'boolean', description: 'Solo Type=Divider. Apagarlo en el último grupo' },
     'max-options': { control: 'number', description: 'Tope de opciones visibles; el resto sale con «Ver más (n)»' },
+    'show-search': { control: 'boolean', description: 'Buscador arriba de las opciones (solo con 9 o más)' },
   },
   render: ({ title, ...props }) => wrap(group({ title, ...props })),
 };
@@ -61,6 +62,17 @@ export const MaxOptions = {
       ['max-options=5 con una elegida más abajo', wrap(group({ title: 'Corriente', open: true, 'max-options': 5, options: opts(many, { name: 'b', selected: ['9'] }) }))],
       ['textos propios (slots more y less)', wrap(group({ title: 'Corriente', open: true, 'max-options': 3, options: opts(many, { name: 'c' }) + '<span slot="more">Mostrar todas</span><span slot="less">Mostrar menos</span>' }))],
       ['menos opciones que el tope: sin botón', wrap(group({ title: 'Polos', open: true, 'max-options': 8 }))],
+    ], { min: 320 });
+  },
+};
+
+/** `show-search`: con 9 opciones o más, buscador arriba de las opciones; filtra en el lugar y, con texto, muestra todas las coincidencias. */
+export const Search = {
+  render: () => {
+    const many = Array.from({ length: 14 }, (_, i) => [String(i + 1), `${(i + 1) * 2.5} A`.replace('.', ','), 40 - i * 2]);
+    return grid([
+      ['14 opciones con max-options=8', wrap(group({ title: 'Corriente', type: 'box', open: true, 'max-options': 8, 'show-search': true, options: opts(many, { name: 's1' }) }))],
+      ['menos de 9 opciones: sin buscador', wrap(group({ title: 'Polos', type: 'box', open: true, 'show-search': true }))],
     ], { min: 320 });
   },
 };

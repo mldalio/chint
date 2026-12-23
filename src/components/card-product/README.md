@@ -26,7 +26,9 @@ Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd
 | Show copy code | `show-copy-code` | booleano | **apagado** | En Figma viene activado. Botón «Copiar código» (`aria-label`), copia el nombre y avisa «Copiado» por `role="status"`. |
 | Show downloads button | `show-downloads` | booleano | **apagado** | En Figma viene activado. button Secondary «Descargas» (slot `downloads-label`). Emite `chint:downloads`. |
 | — | `href` | URL | — | Ficha del producto. «Ver producto» (button Primary, slot `action-label`) es el link; la imagen también lleva a la ficha (2026-12-18), como link redundante fuera del tabulado y oculto a lectores de pantalla. Hover: la foto crece apenas. |
+| — | `reserve-pills` | booleano | apagado | Sin pills, la fila queda reservada (una pill invisible) para que los nombres de una misma fila de la grilla queden a la misma altura (2026-12-23). La usa 04 Productos. |
 | Image | slot `image` | `<img alt="">` | — | Sin imagen se dibuja placeholder/image. |
+| — | slot `badge` | texto | — | Chip arriba a la izquierda de la imagen, por ejemplo «Nuevo» (2026-12-23). Va fuera del link de la imagen, así lo leen los lectores de pantalla. Sin contenido, no se muestra. Sin nodo en Figma. |
 
 ## Comportamiento
 
@@ -36,10 +38,11 @@ Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd
 
 ## Tokens
 
-- Card: `color/bg/page`, borde `border/default` `color/border/subtle`, `radius/xl`, el nombre (código) es un link a la ficha, como la imagen, con hover en `text/brand`; hover de la card: solo el borde pasa a `border/brand` (2026-12-22; «Cómo leer este SKU» pasó a la ficha), sin sombra (estilo de línea, decisión 2026-12-15; **TODO** diseño: quitar `elevation/card` del set en Figma), padding `space/padding/xl` · `md`, gap `space/gap/xl-2xl`.
-- Imagen cuadrada con `space/padding/xl-2xl` a los lados, `radius/xs`. Pills con `space/gap/xs`. Descripción `role/label-lg` (2 columns `role/label`) en `color/text/secondary`.
+- Card: `color/bg/page`, borde `border/default` `color/border/subtle`, `radius/xl`, el nombre (código) es un link a la ficha, como la imagen, con hover en `text/brand`; hover de la card: el borde pasa a `color/border/default` y aparece `elevation/card`, con una transición de 150 ms (2026-12-23; antes, el 2026-12-22, el borde pasaba a `border/brand`; «Cómo leer este SKU» pasó a la ficha), sin sombra (estilo de línea, decisión 2026-12-15; **TODO** diseño: quitar `elevation/card` del set en Figma). Espaciado parejo (2026-12-23): padding `space/padding/md` en los cuatro lados y gap `space/gap/md` entre imagen, datos y acciones; pills → nombre `space/gap/sm-md`, nombre → descripción `space/gap/sm` (antes padding `xl` · `md` y gap `xl-2xl`).
+- Imagen cuadrada sobre un panel `color/bg/soft` (como product/media de la ficha, un tono más claro), padding `space/padding/lg`, `radius/lg` (un escalón menos que la card), foto en `multiply` para fundir su fondo blanco (2026-12-23; antes sin panel, `space/padding/xl-2xl` a los lados y `radius/xs`).
+- Chip `badge`: pastilla `color/bg/accent-subtle` con borde interno `color/border/accent` y `role/label-strong` en `color/text/accent`, `radius/full`, padding `space/padding/xs` · `sm-md`, a `space/padding/sm-md` de la esquina del panel (2 columns: `sm`). Se probaron `bg/brand` (se confundía con «Ver producto»), `text/attention` (el rojo resaltaba demasiado) e índigo `bg/highlight`. Pills con `space/gap/xs`. Descripción `role/label-lg` (2 columns `role/label`) en `color/text/secondary`.
 - Copiar: `icon/sm` en `color/icon/default`, área de `icon/lg`, pegado al nombre a `space/gap/sm` (en línea: sigue a la última palabra; Figma: Nombre HUG); hecho: `check` en `color/text/success`.
-- 2 columns: sin radio, bordes derecho e inferior, padding `space/padding/xl` · `sm-md`, botones apilados con `space/gap/sm`.
+- 2 columns: sin radio, bordes derecho e inferior, padding y gap entre bloques `space/padding/sm-md`, gap interno `space/gap/sm`, panel de imagen con padding `space/padding/sm-md`, botones apilados con `space/gap/sm`.
 
 ## Pendientes (TODO)
 
@@ -48,4 +51,5 @@ Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd
 - 2 columns: imagen de 140 sin token, que en Figma desborda el padding de la card; en código toma el ancho disponible.
 - La descripción de Figma dice que Layout=Mobile va sin borde ni radio, pero la variante Mobile · 1 column tiene borde y radio. Se siguió la variante.
 - Borde del button Secondary en Figma: hex #50C8FF (es el inicio de `gradient/brand-vertical`); se usa el button Secondary tal cual.
-- Hover de la card: no está en Figma.
+- Hover de la card (borde `border/default` + `elevation/card`): no está en Figma. 2 columns no lo lleva (grilla con divisores).
+- Panel `bg/soft` de la imagen, espaciado parejo y chip `badge` (2026-12-23): no están en Figma. Falta el dato de la base que diga qué producto es nuevo; hoy ninguna página lo usa.

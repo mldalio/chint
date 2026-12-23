@@ -1,5 +1,7 @@
 /* <chint-pagination-item> · Figma: pagination/item (1119:3502). Solo tokens semánticos.
-   Padding, gap, radio y borde enlazados en Figma a space/padding/sm, sm-md, space/gap/xs, radius/xs y border/default. */
+   Padding, gap, radio y borde enlazados en Figma a space/padding/sm, sm-md, space/gap/xs, radius/xs y border/default.
+   Desde 2026-12-23: mismos colores, borde, hover y pressed que <chint-button>.
+   Page, Prev y Next como button Secondary (borde gradient/brand-vertical, text/brand); Current como button Primary. */
 :host { display: inline-flex; vertical-align: middle; }
 
 .item {
@@ -11,45 +13,83 @@
   box-sizing: border-box;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--chint-space-gap-xs);
-  /* Page y Ellipsis: 40 × 40 (padding 8 + interlineado 24 + padding 8) */
-  min-inline-size: calc(var(--chint-space-padding-sm) * 2 + var(--chint-type-body-leading));
-  padding: var(--chint-space-padding-sm);
+  /* Como button md (2026-12-23): padding space/padding/sm-md + interlineado de role/body-sm (24) = 48.
+     Page y Ellipsis: cuadrados de 48. Figma (pagination/item) pide 40 con padding space/padding/sm. */
+  --_py: var(--chint-space-padding-sm-md);
+  min-inline-size: calc(var(--_py) * 2 + var(--chint-type-body-sm-leading));
+  padding: var(--_py);
   border-radius: var(--chint-radius-md);
   background: var(--_bg, var(--chint-color-bg-page));
-  box-shadow: inset 0 0 0 var(--chint-border-default) var(--_border, var(--chint-color-border-default)); /* stroke INSIDE */
-  color: var(--_fg, var(--chint-color-text-primary));
+  color: var(--_fg, var(--chint-color-text-brand));
   white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* Borde como el de button Secondary: en ::before con máscara para poder usar el gradiente (stroke INSIDE). */
+.item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  /* El grosor es un border real (no padding + máscara): el navegador lo ajusta a píxeles enteros y queda parejo
+     en pantallas con escala de 125 o 150 % (2026-12-23). */
+  border: var(--_stroke-w, var(--chint-border-default)) solid transparent;
+  background: var(--_stroke, var(--chint-gradient-brand-vertical)) border-box;
+  mask: linear-gradient(black 0 0) padding-box, linear-gradient(black 0 0) border-box;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 .item[data-type="prev"],
-.item[data-type="next"] { padding-inline: var(--chint-space-padding-sm-md); }
+.item[data-type="next"] { padding-inline: var(--chint-space-padding-lg); }
+/* Prev/Next sin texto (Mobile): cuadrados como los números. */
+.item:is([data-type="prev"], [data-type="next"]):has(.label[hidden]) { padding-inline: var(--_py); }
+/* Mobile: 40 (padding space/padding/sm), como button sm, para que la fila entre en 390. */
+@media (max-width: 767px) {
+  .item { --_py: var(--chint-space-padding-sm); }
+}
 
 .label[hidden] { display: none; }
 .icon-wrap { display: contents; }
-.icon { color: var(--_icon, var(--chint-color-icon-default)); }
+.icon { color: var(--_icon, var(--chint-color-icon-brand)); }
 
-/* Current: página actual */
-.item[aria-current="page"] {
+/* Pressed (button Secondary): bg/brand-subtle, borde de 2 y escala 0.97 */
+.item:not([data-type="ellipsis"], :disabled, [aria-disabled="true"]):active {
+  --_bg: var(--chint-color-bg-brand-subtle);
+  --_stroke-w: var(--chint-border-strong);
+  transform: scale(0.97);
+  transition-duration: 120ms, 120ms, 100ms;
+}
+
+/* Current: página actual, como button Primary */
+.item[aria-current="page"],
+.item[aria-current="page"]:active {
   --_bg: var(--chint-color-bg-brand);
-  --_border: transparent;
-  --_fg: var(--chint-color-text-inverse);
+  --_stroke: transparent;
+  --_fg: var(--chint-color-text-on-brand);
+  cursor: default;
+  transform: none;
 }
 
 /* Ellipsis: separador, sin fondo ni borde */
 .item[data-type="ellipsis"] {
   cursor: default;
   --_bg: transparent;
-  --_border: transparent;
+  --_stroke: transparent;
+  --_fg: var(--chint-color-text-tertiary);
 }
 
-/* Disabled (Prev/Next en la primera o última página) */
+/* Disabled (Prev/Next en la primera o última página): como button Secondary Disabled */
 .item:is(:disabled, [aria-disabled="true"]) {
   cursor: not-allowed;
   --_fg: var(--chint-color-text-disabled);
   --_icon: var(--chint-color-text-disabled);
+  --_stroke: var(--chint-color-border-subtle);
 }
 
 /* Focus: la descripción de Figma pide borde de 2 px color/border/focus; se usa el anillo estándar (AGENTS.md). */
@@ -59,7 +99,11 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .item:not([data-type="ellipsis"], [aria-current="page"], :disabled, [aria-disabled="true"]):hover {
-    --_bg: var(--chint-color-bg-subtle);
+  .item:not([data-type="ellipsis"], [aria-current="page"], :disabled, [aria-disabled="true"], :active):hover {
+    --_bg: var(--chint-color-bg-brand-subtle);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item { transition: background-color 120ms ease, color 120ms ease; }
+  .item:active { transform: none !important; }
 }

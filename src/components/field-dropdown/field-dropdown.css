@@ -71,6 +71,21 @@
   }
 }
 
+/* Size=sm: hover y foco como search/bar (2026-12-23), para que el orden y el buscador de results/toolbar
+   se comporten igual: hover con la línea en border/brand; abierto o con foco, esa línea + el anillo border/brand-soft. */
+:host([size="sm"]:not([fill])) .control {
+  /* Mismo borde en reposo que search/bar sm: border/subtle (2026-12-23). */
+  border-color: var(--chint-color-border-subtle);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+:host([size="sm"][open]:not([fill])) .control {
+  border-color: var(--chint-color-border-brand);
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  :host([size="sm"]:not([fill]):not([open])) .control:hover { border-color: var(--chint-color-border-brand); }
+}
+
 /* ---------- Fill: relleno gris plano (decisión 2026-12-18) ----------
    Sin borde visible ni sombra; hover y foco con mouse pasan a blanco con el anillo suave de search/bar (border/brand-soft);
    abierto o con foco, además, la línea color/border/brand. Hoy lo usa solo el formulario de 09 Contacto (results/toolbar ya no:

@@ -10,6 +10,7 @@ import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
 import { getListing, applyFilters, cleanSelection, SORTS, TYPE_FILTER } from '../../data/listado.js';
 import { getProductDownloads } from '../../data/productos.js';
 import { bindFichaDownload } from '../../data/ficha-tecnica.js';
+import { filterOptions, SEARCH_MIN_OPTIONS } from '../../base/option-search.js';
 import '../breadcrumbs/breadcrumbs.js';
 import '../button/button.js';
 import '../document-row/document-row.js';
@@ -33,6 +34,8 @@ import '../accent/accent.js';
 
 /** Productos por página (nota de Figma: 24, cierra en grillas de 3 y 4). */
 const PAGE_SIZE = 24;
+/** Cards con la foto sin loading="lazy": la primera fila (hasta 4 columnas), que se ve al cargar. */
+const EAGER_CARDS = 4;
 /**
  * Filtros abiertos al cargar: todos (pedido del equipo, 2026-12-09; Figma dice los 3 primeros).
  * TODO (diseño): definir cómo se agrupan o se muestran cuando son muchos.
@@ -56,8 +59,8 @@ const T = {
   removeChip: (label, v) => `Quitar filtro ${label}: ${v}`,
   skip: 'Ir a los resultados',
   retry: 'Reintentar',
-  count: (shown, total) => (shown === total ? `${fmt.format(total)} productos` : `${fmt.format(shown)} de ${fmt.format(total)} productos`),
-  loadMore: 'Cargar más productos',
+  // «Mostrando N de T productos» debajo del título (2026-12-23); N = las cards de la página actual.
+  count: (shown, total) => (shown === total ? `${fmt.format(total)} ${total === 1 ? 'producto' : 'productos'}` : `Mostrando ${fmt.format(shown)} de ${fmt.format(total)} productos`),
   results: 'Productos',
   empty: 'No hay productos con estos filtros.',
   didYouMean: '¿Quisiste decir',
@@ -300,19 +303,20 @@ export class ChintProductsPage extends ChintElement {
       e.preventDefault();
       this._list.focus();
     });
-    const header = el('div', { class: 'header' }, titleRow, skip);
+    // Cantidad debajo del título (2026-12-23: ; antes en la barra). role=status: se anuncia al filtrar.
+    this._countText = el('p', { class: 'count role-body', role: 'status' });
+    const header = el('div', { class: 'header' }, el('div', { class: 'heading' }, titleRow, this._countText), skip);
     this._layoutSearch();
 
     // Columna lateral (≥ 1024): navegación (Productos, categoría) en un <nav> y, debajo, los filtros técnicos
     // (categoría, familia).
     const aside = el('aside', { class: 'aside', 'aria-label': T.filters });
-    if (L.nav) aside.append(el('nav', { class: 'nav', 'aria-label': L.nav.title }, el('chint-filter-group', { open: true }, el('span', { slot: 'title' }, L.nav.title), this._navOptions(L.nav))));
+    if (L.nav) aside.append(el('nav', { class: 'nav', 'aria-label': L.nav.title }, el('chint-filter-group', { type: 'box', open: true }, el('span', { slot: 'title' }, L.nav.title), this._navOptions(L.nav))));
     this._asideFilters = el('div', { class: 'filters' });
     aside.append(this._asideFilters);
 
     // Barra de resultados: results/toolbar (cantidad; buscador, Ordenar por, vista; chips debajo). En Tablet y Mobile,
     // Filtros · Ordenar por · vista en una fila; Filtros abre el bottom sheet con la navegación y los filtros.
-    this._countText = el('span', { slot: 'count' });
     this._sortField = el('chint-field-dropdown', { slot: 'sort', name: 'orden' }, el('span', { slot: 'label' }, T.sort));
     this._sortField.addEventListener('change', () => {
       this._sort = this._sortField.value;
@@ -320,8 +324,8 @@ export class ChintProductsPage extends ChintElement {
       this._writeState();
       this._renderResults();
     });
-    const toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-search': true, 'show-count': true, 'show-sort': true, 'show-view': true, 'show-filters': L.nav || L.filters.length ? true : null, 'active-view': this._view },
-      this._search, this._countText, this._sortField);
+    const toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-search': true, 'show-sort': true, 'show-view': true, 'show-filters': L.nav || L.filters.length ? true : null, 'active-view': this._view },
+      this._search, this._sortField);
     toolbar.addEventListener('chint:filters', () => { this._showSheetList(); this._drawer.show(); });
     toolbar.addEventListener('chint:clear', () => this._setSelection({}));
     toolbar.addEventListener('chint:view', (e) => {
@@ -357,19 +361,6 @@ export class ChintProductsPage extends ChintElement {
     this._drawer.addEventListener('chint:clear', () => this._setSelection({}));
 
     this._list = el('div', { class: 'results', role: 'region', 'aria-label': T.results, tabindex: '-1' });
-    this._more = el('chint-button', { type: 'secondary', class: 'more', 'show-right-icon': true }, T.loadMore);
-    // «Cargar más»: el foco pasa a la primera card nueva, para seguir desde ahí con el teclado o el lector.
-    this._more.addEventListener('click', () => {
-      const before = this._list.children.length;
-      this._to += 1;
-      this._writeState();
-      this._renderResults();
-      const first = this._list.children[before];
-      if (first) {
-        first.tabIndex = -1;
-        first.focus();
-      }
-    });
     this._pagination = el('chint-pagination', { class: 'pagination' });
     this._pagination.addEventListener('chint:page', (e) => {
       this._from = this._to = e.detail.page;
@@ -380,7 +371,7 @@ export class ChintProductsPage extends ChintElement {
       this._list.focus({ preventScroll: true });
     });
 
-    const main = el('div', { class: 'main' }, toolbar, this._list, this._paging = el('div', { class: 'paging' }, this._more, this._pagination));
+    const main = el('div', { class: 'main' }, toolbar, this._list, this._paging = el('div', { class: 'paging' }, this._pagination));
     this._root.replaceChildren(
       el('div', { class: 'crumbs' }, crumbs),
       header,
@@ -458,14 +449,15 @@ export class ChintProductsPage extends ChintElement {
           options.push({ key: g.key, value: o.value, el: opt });
           return opt;
         });
-        const aside = el('chint-filter-group', { type: 'box', open: i < OPEN_FILTERS, 'max-options': MAX_FILTER_OPTIONS }, el('span', { slot: 'title' }, g.label), make('aside', 'options'));
+        // show-search: buscador dentro del filtro cuando tiene muchas opciones (2026-12-23).
+        const aside = el('chint-filter-group', { type: 'box', open: i < OPEN_FILTERS, 'max-options': MAX_FILTER_OPTIONS, 'show-search': g.key !== TYPE_FILTER }, el('span', { slot: 'title' }, g.label), make('aside', 'options'));
         // Panel de Tablet y Mobile: una fila por filtro en la Lista y sus opciones (checkbox) en el Detalle, que se
         // arma al abrirlo (buildPane, desde _showSheetDetail).
         const valueEl = el('span', { slot: 'value' }, '');
         const row = el('chint-filter-menu-row', { 'data-key': g.key }, g.label, valueEl);
         row.addEventListener('click', () => this._showSheetDetail(g.key, g.label));
         entry = { aside, pane: null, row, valueEl, options };
-        entry.buildPane = () => (entry.pane ??= el('div', { class: 'sheet-pane', role: 'group', 'aria-label': g.label }, make('drawer', null)));
+        entry.buildPane = () => (entry.pane ??= this._searchablePane(g.label, make('drawer', null)));
         this._groupCache.set(id, entry);
       }
       return { g, entry };
@@ -486,6 +478,26 @@ export class ChintProductsPage extends ChintElement {
       this._sheetPanes.set(g.key, entry);
     }
     this._syncFilters();
+  }
+
+  /**
+   * Detalle de un filtro en el panel de Tablet y Mobile: sus opciones y, con muchas, el mismo buscador que
+   * filter-group show-search (2026-12-23). Las opciones que no coinciden quedan con
+   * data-chint-search-hidden (src/base/option-search.js).
+   */
+  _searchablePane(label, options) {
+    const group = el('div', { class: 'sheet-pane', role: 'group', 'aria-label': label }, options);
+    if (options.length < SEARCH_MIN_OPTIONS) return group;
+    const text = `Buscar en ${label}`;
+    const search = el('chint-search-bar', { size: 'sm', layout: 'compact', placeholder: text, 'aria-label': text });
+    const empty = el('p', { class: 'sheet-empty role-body-sm', role: 'status' });
+    search.addEventListener('input', () => {
+      const q = search.value.trim();
+      const matches = filterOptions(options, q);
+      empty.textContent = q && !matches ? `No hay opciones con «${q}».` : '';
+    });
+    search.addEventListener('chint:search-submit', (e) => { e.preventDefault(); e.stopPropagation(); });
+    return el('div', { class: 'sheet-search' }, search, empty, group);
   }
 
   _toggle(key, value, on) {
@@ -582,14 +594,11 @@ export class ChintProductsPage extends ChintElement {
     this._to = Math.min(this._to, pages);
     this._from = Math.min(this._from, this._to);
     const shown = products.slice((this._from - 1) * PAGE_SIZE, this._to * PAGE_SIZE);
-    const upTo = Math.min(this._to * PAGE_SIZE, total);
 
-    this._countText.textContent = T.count(upTo, total);
-    // Sin «Mostrando N de T» abajo (pedido del equipo, 2026-12-01): la cantidad ya está en la barra.
-    this._more.hidden = this._to >= pages;
-    // En celular, solo «Cargar más» (nota de Figma).
-    this._pagination.hidden = pages <= 1 || this._mobile.matches;
-    this._paging.hidden = this._more.hidden && this._pagination.hidden;
+    this._countText.textContent = T.count(shown.length, total);
+    // Solo paginación, también en celular (2026-12-23: sin «Cargar más»).
+    this._pagination.hidden = pages <= 1;
+    this._paging.hidden = this._pagination.hidden;
     this._pagination.setAttribute('total', pages);
     this._pagination.setAttribute('current', this._to);
     this._toolbar.setAttribute('active-view', this._view);
@@ -603,12 +612,14 @@ export class ChintProductsPage extends ChintElement {
         suggestion ? [' ', T.didYouMean, ' ', el('a', { href: this._resultsHref(suggestion) }, `${suggestion}`), '?'] : null));
       return;
     }
-    this._list.replaceChildren(...shown.map((p) => (list ? this._row(p) : this._card(p))));
+    // Las primeras cards (la primera fila, a la vista al cargar) bajan su foto sin esperar: loading lazy solo después.
+    this._list.replaceChildren(...shown.map((p, i) => (list ? this._row(p) : this._card(p, i < EAGER_CARDS))));
   }
 
-  _card(p) {
-    return el('chint-card-product', { href: this._href(p.slug), 'data-slug': p.slug, layout: this._mobile.matches ? 'mobile-2-columns' : 'desktop', 'show-copy-code': true, 'show-downloads': true, 'data-sku': p.sku },
-      p.image ? img({ slot: 'image', src: p.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
+  _card(p, eager = false) {
+    // reserve-pills: en la grilla, los nombres de una misma fila quedan a la misma altura aunque una card no tenga pills.
+    return el('chint-card-product', { href: this._href(p.slug), 'data-slug': p.slug, layout: this._mobile.matches ? 'mobile-2-columns' : 'desktop', 'show-copy-code': true, 'show-downloads': true, 'reserve-pills': true, 'data-sku': p.sku },
+      p.image ? img({ slot: 'image', src: p.image, alt: '', loading: eager ? 'eager' : 'lazy', decoding: 'async' }) : null,
       p.pills.slice(0, 4).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
       p.sku,
       p.description ? el('span', { slot: 'description' }, p.description) : null);

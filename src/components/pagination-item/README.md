@@ -29,11 +29,18 @@ Figma: [pagination/item · 1119:3502](https://www.figma.com/design/nXF3np2alZS19
 
 ## Tokens
 
-- Alto 40: `space/padding/sm` + interlineado 24; Prev/Next con padding horizontal `space/padding/sm-md`; Page y Ellipsis 40 × 40.
-- Fondo `color/bg/page`, borde interior `color/border/default`, radio `radius/xs`, gap `space/gap/xs`. Texto `role/body-strong` (en Figma, tamaño e interlineado de `type/body` con `type/body/weight-strong`); chevron `icon/md` en `color/icon/default`.
-- Hover `color/bg/subtle`. Current `color/bg/brand` con `color/text/inverse`. Disabled `color/text/disabled`.
+Desde 2026-12-23 el ítem tiene el aspecto y la medida de [button](../button/README.md) md, para que la paginación se lea como el resto de los botones (en Figma sigue con su set propio de 40).
+
+- Alto 48: `space/padding/sm-md` + interlineado de `role/body-sm` (24). Page y Ellipsis 48 × 48; Prev/Next con padding horizontal `space/padding/lg` (sin texto, cuadrados). En Mobile 40 (`space/padding/sm`), como button sm.
+- Texto `role/body-sm-strong`, flecha `icon/sm`, radio `radius/md`, gap `space/gap/xs`.
+- Page, Prev y Next como button Secondary: `color/bg/page`, borde `gradient/brand-vertical` de `border/default` (dibujado con un border real en `::before`, parejo en pantallas al 125 o 150 %), `color/text/brand` e `color/icon/brand`. Hover `color/bg/brand-subtle`. Pressed `color/bg/brand-subtle`, borde `border/strong` y escala 0.97 (sin escala con `prefers-reduced-motion`).
+- Current como button Primary: `color/bg/brand` con `color/text/on-brand`, sin borde.
+- Ellipsis: sin fondo ni borde, `color/text/tertiary`.
+- Disabled: `color/text/disabled` con borde `color/border/subtle`.
 
 ## Pendientes (TODO)
 
+- Figma (pagination/item) sigue en 40 de alto, padding `space/padding/sm`, `radius/xs`, `role/body-strong` e `icon/md`, con Hover `bg/subtle`: reflejar el cambio a button md (2026-12-23).
+- Movimiento: duraciones y curva escritas a mano (120 · 160 ms) hasta que existan tokens de movimiento.
 - Focus: la descripción pide borde de 2 px; se usa el anillo estándar (AGENTS.md).
 - Page sin `aria-label` («Página 2»): no hay texto en Figma.

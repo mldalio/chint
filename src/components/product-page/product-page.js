@@ -29,12 +29,23 @@ import '../card-product/card-product.js';
 import '../code-guide/code-guide.js';
 import { explainCode } from '../../data/nomenclatura.js';
 import '../tag-feature/tag-feature.js';
+import '../stat-item/stat-item.js';
 import css from './product-page.css?inline';
+
+/**
+ * Pestaña en la URL (?pestana=accesorios): se puede compartir o volver a una pestaña (2026-12-23).
+ * La de por defecto no se escribe.
+ */
+const TAB_PARAM = 'pestana';
+const TAB_SLUGS = { specs: 'especificaciones', accessories: 'accesorios', compatibility: 'compatibilidad', documents: 'documentos' };
+/** Documentos: la pestaña se muestra con 2 archivos o más; con uno solo, ese archivo es «Generar ficha técnica» del resumen. */
+const MIN_DOCUMENTS = 2;
 
 // Textos de interfaz: los de Figma (ficha 06).
 const T = {
   tabs: 'Ficha del producto',
   specs: 'Especificaciones',
+  highlights: 'Especificaciones',
   accessories: 'Accesorios',
   compatibility: 'Compatibilidad',
   documents: 'Documentos',
@@ -183,8 +194,10 @@ export class ChintProductPage extends ChintElement {
     const tabs = [{ id: 'specs', label: T.specs, panel: this._specsPanel(page) }];
     if (page.accessoriesCount) tabs.push({ id: 'accessories', label: T.accessories, count: page.accessoriesCount, panel: this._accessoriesPanel(page.accessories) });
     if (page.compatibleCount) tabs.push({ id: 'compatibility', label: T.compatibility, count: page.compatibleCount, panel: this._groupsPanel(page.compatible) });
-    if (page.documents.length) tabs.push({ id: 'documents', label: T.documents, count: page.documents.length, panel: this._documentsPanel(page.documents) });
-    const initial = page.compatibleCount && !page.accessoriesCount ? 'compatibility' : 'specs';
+    if (page.documents.length >= MIN_DOCUMENTS) tabs.push({ id: 'documents', label: T.documents, count: page.documents.length, panel: this._documentsPanel(page.documents) });
+    const byDefault = page.compatibleCount && !page.accessoriesCount ? 'compatibility' : 'specs';
+    const asked = Object.keys(TAB_SLUGS).find((id) => TAB_SLUGS[id] === new URLSearchParams(location.search).get(TAB_PARAM));
+    const initial = tabs.some((t) => t.id === asked) ? asked : byDefault;
 
     const list = el('chint-tab-list', { 'aria-label': T.tabs });
     const panels = el('div', { class: 'panels' });
@@ -199,6 +212,12 @@ export class ChintProductPage extends ChintElement {
     });
     list.addEventListener('change', () => {
       for (const { tab, panel } of this._tabs) panel.hidden = tab !== list.selected;
+      const id = tabs[this._tabs.findIndex((t) => t.tab === list.selected)]?.id;
+      const q = new URLSearchParams(location.search);
+      if (id && id !== byDefault) q.set(TAB_PARAM, TAB_SLUGS[id]);
+      else q.delete(TAB_PARAM);
+      const s = q.toString();
+      history.replaceState(history.state, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
     });
     this._sizeTabs();
     this._root.append(el('div', { class: 'tabs' }, list), panels);
@@ -223,11 +242,17 @@ export class ChintProductPage extends ChintElement {
     const summary = el('chint-product-summary', { 'show-copy-code': true, 'show-code-info': explainCode(p.sku) ? true : null },
       crumbs,
       // Foto del producto (siempre una, URL_Imagen): zoom, Ampliar y Compartir. Sin foto, placeholder del resumen.
-      p.image ? el('chint-product-media', { slot: 'image', 'share-title': p.sku }, img({ src: p.image, alt: p.sku, decoding: 'async' })) : null,
+      // La foto es lo más grande de la primera pantalla: se pide con prioridad alta.
+      p.image ? el('chint-product-media', { slot: 'image', 'share-title': p.sku }, img({ src: p.image, alt: p.sku, decoding: 'async', fetchpriority: 'high' })) : null,
       p.category ? el('span', { slot: 'category' }, p.category) : null,
       // El <h1> del CMS pasa al resumen; sin él (demo), se muestra el SKU.
       el('slot', { name: 'title', slot: 'title' }, el('span', {}, p.sku)),
       p.description ? el('span', { slot: 'summary' }, p.description) : null,
+      // Datos destacados (2026-12-23), debajo de las variantes: título y los 3 primeros atributos de la
+      // familia, valor arriba y nombre abajo.
+      page.highlights?.length ? el('h2', { slot: 'highlights-title' }, T.highlights) : null,
+      ...(page.highlights ?? []).map((h) => el('chint-stat-item', { slot: 'highlights' },
+        el('span', { slot: 'value' }, h.value), el('span', { slot: 'label' }, h.label))),
       ...page.variants.map((axis, i) => this._variantSelector(axis, i)),
       this._datasheetButton(),
     );
@@ -245,7 +270,14 @@ export class ChintProductPage extends ChintElement {
     // (decisión 2026-12-16). Una sola elegible: tampoco se muestran las tachadas.
     // Con más de una elegible y hasta 6 en total, las inexistentes siguen en Unavailable.
     if (!valid.length) return null;
-    const shown = valid.length === 1 ? valid : (axis.options.length <= MAX_OPTIONS ? axis.options : valid);
+    // Una sola elegible (2026-12-23): no hay nada que elegir, así que va como texto, «Atributo: Valor»,
+    // sin variant/option.
+    if (valid.length === 1) {
+      return el('chint-variant-selector', { slot: 'variants', 'show-value': true },
+        el('span', { slot: 'attribute' }, `${axis.label}:`),
+        el('span', { slot: 'value' }, valid[0].label));
+    }
+    const shown = axis.options.length <= MAX_OPTIONS ? axis.options : valid;
     let control;
     if (shown.length <= MAX_OPTIONS) {
       control = shown.map((o) => {
@@ -265,11 +297,14 @@ export class ChintProductPage extends ChintElement {
   }
 
   _specsPanel(page) {
+    // Sin la fila SKU (2026-12-23): repetía el nombre (h1). Sigue en el PDF de la ficha técnica.
     const wrap = el('div', { class: 'groups' });
     for (const g of page.specGroups) {
+      const rows = g.rows.filter((r) => r.key !== 'SKU');
+      if (!rows.length) continue;
       wrap.append(el('chint-product-spec-group', { open: true },
         el('h2', { slot: 'title' }, g.title),
-        ...g.rows.map((r) => el('chint-product-spec-row', { slot: 'rows' },
+        ...rows.map((r) => el('chint-product-spec-row', { slot: 'rows' },
           el('span', { slot: 'label' }, r.label),
           r.help ? el('chint-tooltip', { slot: 'info' }, el('span', { slot: 'title' }, r.label), r.help) : null,
           el('span', { slot: 'value' }, r.value)))));

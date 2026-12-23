@@ -6,13 +6,15 @@
 // de 04 Productos y el panel de filtros en Mobile).
 import { ChintElement } from '../../base/chint-element.js';
 import { disclosure } from '../../base/disclosure.js';
+import { filterOptions, SEARCH_MIN_OPTIONS } from '../../base/option-search.js';
 import '../filter-group-header/filter-group-header.js';
 import '../button/button.js';
+import '../search-bar/search-bar.js';
 import css from './filter-group.css?inline';
 
 export class ChintFilterGroup extends ChintElement {
   static styles = css;
-  static observedAttributes = ['open', 'show-divider', 'type', 'max-options'];
+  static observedAttributes = ['open', 'show-divider', 'type', 'max-options', 'show-search'];
 
   render() {
     const header = (this._header = document.createElement('chint-filter-group-header'));
@@ -46,16 +48,41 @@ export class ChintFilterGroup extends ChintElement {
       this.update();
     });
 
+    // show-search (2026-12-23): buscador arriba de las opciones cuando hay más de las que entran antes de
+    // «Ver más» (SEARCH_MIN_OPTIONS). search/bar Size=sm Compact; filtra en el lugar y, con texto, muestra todas las
+    // coincidencias (sin el tope de max-options).
+    this._query = '';
+    const search = (this._search = document.createElement('chint-search-bar'));
+    search.setAttribute('size', 'sm');
+    search.setAttribute('layout', 'compact');
+    search.className = 'search';
+    search.hidden = true;
+    search.addEventListener('input', () => {
+      this._query = search.value;
+      this._limit();
+    });
+    // Enter no envía nada: el filtro ya se aplicó al escribir.
+    search.addEventListener('chint:search-submit', (e) => { e.preventDefault(); e.stopPropagation(); });
+    // Sin coincidencias: aviso en una región que siempre está (DESIGN.md §9) y solo cambia su texto.
+    const empty = (this._empty = document.createElement('p'));
+    empty.className = 'empty role-body-sm';
+    empty.setAttribute('role', 'status');
+
+    // Panel del disclosure: buscador, aviso, opciones y «Ver más». Cerrado, se oculta todo junto.
+    const panel = (this._panel = document.createElement('div'));
+    panel.className = 'panel';
+    panel.append(search, empty, options, more);
+
     const divider = (this._divider = document.createElement('span'));
     divider.className = 'divider';
-    this.shadowRoot.append(header, options, more, divider);
+    this.shadowRoot.append(header, panel, divider);
     this._expanded = false;
     // Lo elegido sube arriba de la lista: se vuelve a calcular cuando cambia `selected` de una opción.
     this._observer = new MutationObserver(() => this._limit());
     this._observer.observe(this, { attributes: true, attributeFilter: ['selected', 'hidden'], subtree: true });
 
     // El header arma su <button> al conectarse: se conecta acá mismo, al agregarlo al Shadow DOM.
-    this._disclosure = disclosure(header.trigger, options, (open) => {
+    this._disclosure = disclosure(header.trigger, panel, (open) => {
       this.open = open;
       this.dispatchEvent(new CustomEvent('toggle', { detail: { open } }));
     });
@@ -84,6 +111,10 @@ export class ChintFilterGroup extends ChintElement {
     this._options.setAttribute('role', links ? 'list' : single ? 'radiogroup' : 'group');
     if (title) this._options.setAttribute('aria-label', title);
     else this._options.removeAttribute('aria-label');
+    // Buscador: «Buscar en Corriente».
+    const searchLabel = title ? `Buscar en ${title}` : 'Buscar opciones';
+    this._search.setAttribute('placeholder', searchLabel);
+    this._search.setAttribute('aria-label', searchLabel);
     this._limit();
   }
 
@@ -98,9 +129,26 @@ export class ChintFilterGroup extends ChintElement {
     const all = this._optionsSlot.assignedElements({ flatten: true });
     for (const o of all) if (o.hidden) o.toggleAttribute('data-chint-more-hidden', false);
     const opts = all.filter((o) => !o.hidden);
+    const hide = (o, on) => o.toggleAttribute('data-chint-more-hidden', on);
+
+    // Buscador: solo con show-search y muchas opciones. Con texto, se ven todas las que coinciden (y las elegidas).
+    const searchable = this.hasAttribute('show-search') && opts.length >= SEARCH_MIN_OPTIONS;
+    this._search.hidden = !searchable;
+    const query = searchable ? this._query.trim() : '';
+    const matches = filterOptions(all, query);
+    const emptyText = query && !matches ? `No hay opciones con «${query}».` : '';
+    if (this._empty.textContent !== emptyText) this._empty.textContent = emptyText;
+    if (query) {
+      for (const o of opts) {
+        o.style.removeProperty('order');
+        hide(o, false);
+      }
+      this._more.hidden = true;
+      return;
+    }
+
     const max = Number.parseInt(this.getAttribute('max-options'), 10);
     const limited = max > 0 && opts.length > max;
-    const hide = (o, on) => o.toggleAttribute('data-chint-more-hidden', on);
     if (!limited) {
       for (const o of opts) {
         o.style.removeProperty('order');

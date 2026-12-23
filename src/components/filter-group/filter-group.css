@@ -21,6 +21,21 @@
 }
 .options[hidden], .divider[hidden] { display: none; }
 
+/* Panel del disclosure: buscador (show-search), aviso, opciones y «Ver más», con el mismo gap que el grupo. */
+.panel { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); min-inline-size: 0; }
+.panel[hidden], .search[hidden] { display: none; }
+/* Aviso sin coincidencias: role/body-sm en text/tertiary. Vacío, sigue en la página (región aria-live) sin ocupar lugar. */
+.empty { margin: 0; color: var(--chint-color-text-tertiary); overflow-wrap: anywhere; }
+.empty:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* Opciones que no coinciden con lo buscado. */
+::slotted([data-chint-search-hidden]) { display: none !important; }
+
 /* «Ver más (n)»: button Tertiary (instancia de <chint-button>), alineado al inicio. */
 .more { align-self: flex-start; }
 .more[hidden], .more [hidden] { display: none !important; }

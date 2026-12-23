@@ -24,7 +24,6 @@ export class ChintControlViewSwitcher extends ChintElement {
     this._buttons = {};
     for (const view of VIEWS) {
       const b = document.createElement('chint-button-icon');
-      b.setAttribute('size', 'sm');
       b.setAttribute('icon', BUTTONS[view].icon);
       b.setAttribute('aria-label', BUTTONS[view].label);
       b.addEventListener('click', () => this.select(view));
@@ -32,6 +31,12 @@ export class ChintControlViewSwitcher extends ChintElement {
       this._group.append(b);
     }
     this.shadowRoot.append(this._group);
+    // 2026-12-23: a la altura del buscador de results/toolbar: md (48) por debajo de 1024 y lg (56) desde 1024.
+    // Figma (y main): sm (32).
+    this._mq = matchMedia('(min-width: 1024px)');
+    const size = () => { for (const b of Object.values(this._buttons)) b.setAttribute('size', this._mq.matches ? 'lg' : 'md'); };
+    this._mq.addEventListener('change', size);
+    size();
   }
 
   get activeView() { return this.enumAttr('active-view', VIEWS, 'list'); }
