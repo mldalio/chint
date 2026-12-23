@@ -43,6 +43,7 @@ export const REGIONS = [
 ];
 export const LINKS = [['eu', 'as', -1], ['eu', 'na', -1], ['af', 'as', 1], ['as', 'na', -1], ['as', 'sa', 1], ['af', 'sa', 1], ['eu', 'af', -1]];
 export const ARGENTINA = [-64, -35];
+export const CORESA_URL = 'https://coresagroup.com/';
 
 // Textos provisorios de la prueba. TODO (equipo): revisar.
 export const T = {

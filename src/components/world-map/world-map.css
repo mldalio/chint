@@ -103,15 +103,16 @@
 .hub[data-active] .label { opacity: 1; }
 .home .label { fill: var(--chint-color-text-brand); }
 
-/* ── Argentina · Coresa Group: etiqueta fija a la izquierda del punto, siempre a la vista ──
-   Sutil (pedido 2026-12-23): blanca con borde suave y elevation/card; «Argentina» en text/primary y «Coresa Group» en
-   text/brand. */
+/* ── Argentina · Coresa Group: etiqueta debajo del punto ──
+   Sutil (pedido 2026-12-23): blanca con borde suave y elevation/card. Cerrada no se ve; se despliega hacia abajo
+   cuando Sudamérica está destacada ([data-open]) o cuando el link recibe el foco. El borde derecho queda alineado
+   con el punto (Argentina está cerca del borde derecho del mapa). */
 .frame { position: relative; }
 .badge {
   position: absolute;
   inset-inline-start: calc(var(--x) * 100%);
   inset-block-start: calc(var(--y) * 100%);
-  translate: calc(-100% - var(--chint-space-gap-sm-md)) -50%;
+  translate: calc(-100% + var(--chint-space-gap-md)) var(--chint-space-gap-sm-md);
   display: flex;
   flex-direction: column;
   padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm-md);
@@ -121,7 +122,17 @@
   color: var(--chint-color-text-primary);
   box-shadow: var(--chint-elevation-card);
   white-space: nowrap;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
   pointer-events: none;
+  transition: opacity 0.35s var(--ease), clip-path 0.45s var(--ease);
+}
+.badge[data-open],
+.badge:focus-within {
+  opacity: 1;
+  /* Abierta, el recorte se corre afuera para no cortar la sombra. */
+  clip-path: inset(calc(var(--chint-space-gap-sm) * -1) round var(--chint-radius-sm));
+  pointer-events: auto;
 }
 .badge-country {
   font-size: var(--chint-type-label-lg-size);
@@ -131,7 +142,19 @@
 .badge-partner {
   font-size: var(--chint-type-label-size);
   line-height: var(--chint-type-label-leading);
-  color: var(--chint-color-text-brand);
+}
+.badge a {
+  color: var(--chint-color-text-link);
+  font-weight: var(--chint-font-weight-bold);
+  text-decoration: none;
+  border-radius: var(--chint-radius-2xs);
+}
+.badge a:focus-visible {
+  outline: var(--chint-border-focus) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .badge a:hover { color: var(--chint-color-text-link-hover); text-decoration: underline; }
 }
 .badge-role { color: var(--chint-color-text-tertiary); }
 .sr-only {
@@ -161,5 +184,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .spin, .pulse, .link[data-active] { animation: none; }
+  .badge { transition: none; }
   .link, .label, .pin, .hub > * { transition: none; }
 }

@@ -2,10 +2,10 @@
 // Presencia de CHINT en el mundo para «Sobre CHINT» de 01 Home: mapa de puntos (centrado en el Pacífico, Europa a
 // la izquierda y América a la derecha) con cinco regiones. Cada región es un círculo con anillos y sus países;
 // unas curvas las conectan. Pasar el mouse por una región (o tocarla) la destaca: sus países muestran el nombre y sus
-// conexiones se animan. Sin interacción, las regiones se recorren solas cada 4 s. Argentina · Coresa Group lleva un
-// globo fijo. El mapa es decorativo (aria-hidden); un párrafo oculto resume regiones y países para lectores de pantalla.
+// conexiones se animan. Sin interacción, las regiones se recorren solas cada 4 s. Argentina · Coresa Group se
+// despliega al destacarse Sudamérica, con link al sitio de Coresa Group. El mapa es decorativo (aria-hidden); un párrafo oculto resume regiones y países para lectores de pantalla.
 import { ChintElement } from '../../base/chint-element.js';
-import { landRuns, REGIONS, LINKS, T, summaryText } from './world-data.js';
+import { landRuns, REGIONS, LINKS, ARGENTINA, CORESA_URL, T, summaryText } from './world-data.js';
 import css from './world-map.css?inline';
 
 const CELL = 10;
@@ -85,11 +85,12 @@ export class ChintWorldMap extends ChintElement {
     frame.className = 'frame';
     frame.innerHTML = svg;
 
-    // Argentina · Coresa Group: globo fijo junto al punto de Argentina, siempre a la vista.
-    const [ax, ay] = px(-64, -35);
+    // Argentina · Coresa Group: etiqueta que se despliega hacia abajo desde el punto de Argentina cuando Sudamérica
+    // está destacada (recorrido o mouse). «Coresa Group» es un link a su sitio. Con el teclado, el link se puede
+    // enfocar siempre y la etiqueta se abre al recibir el foco.
+    const [ax, ay] = px(...ARGENTINA);
     const badge = document.createElement('div');
     badge.className = 'badge';
-    badge.setAttribute('aria-hidden', 'true');
     badge.style.setProperty('--x', String(ax / W));
     badge.style.setProperty('--y', String(ay / H));
     const country = document.createElement('span');
@@ -97,13 +98,24 @@ export class ChintWorldMap extends ChintElement {
     country.textContent = T.country;
     const partner = document.createElement('span');
     partner.className = 'badge-partner';
-    partner.textContent = T.partner;
+    const link = document.createElement('a');
+    link.href = CORESA_URL;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = T.partner;
+    partner.append(link);
     const role = document.createElement('span');
     role.className = 'badge-role';
     role.textContent = T.role;
     partner.append(role);
     badge.append(country, partner);
     frame.append(badge);
+    this._badge = badge;
+    // Sobre la etiqueta (o con foco en el link): Sudamérica queda destacada y el recorrido se pausa.
+    const hold = () => { this._paused = true; this._select('sa'); };
+    badge.addEventListener('pointerenter', hold);
+    badge.addEventListener('focusin', hold);
+    badge.addEventListener('focusout', () => { this._paused = false; });
     stage.append(frame);
 
     // Para lectores de pantalla: el mapa es decorativo; esto resume lo que muestra.
@@ -151,6 +163,7 @@ export class ChintWorldMap extends ChintElement {
     this._active = id;
     this._svg.querySelectorAll('.hub').forEach((h) => h.toggleAttribute('data-active', h.dataset.region === id));
     this._svg.querySelectorAll('.link').forEach((l) => l.toggleAttribute('data-active', l.dataset.a === id || l.dataset.b === id));
+    this._badge.toggleAttribute('data-open', id === 'sa');
   }
 }
 
