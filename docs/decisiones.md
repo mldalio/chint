@@ -957,3 +957,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 - Cada hoja del abanico de `<chint-download-tile>` acepta una imagen propia por slot (`sheet-front`, `sheet-left`, `sheet-right`) que reemplaza el dibujo; sin imagen queda el dibujo. En 01 Home, Lista de productos usa la portada y dos páginas interiores de la lista (`s3.coresagroup.com/CHINT/WEB/lista-productos_*.jpg`). **Pendiente (equipo):** imágenes del Catálogo general y de Material descargable.
 - Pedido del equipo: el escenario de las hojas pasa de `bg/brand-subtle` con trama de puntos al degradé `gradient/brand`.
+- Pedido del equipo: escenario más alto (4:3 en vez de 16:10, hojas más grandes) y sin el texto de la acción a la vista: queda solo la flecha o la descarga junto a la bajada. El texto sigue en el HTML para lectores de pantalla.

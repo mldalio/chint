@@ -30,7 +30,7 @@
 /* ── Escenario: degradé de marca y hojas que asoman desde abajo ── */
 .stage {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   margin: var(--chint-space-padding-sm);
   border-radius: var(--chint-radius-lg);
@@ -40,7 +40,7 @@
   position: absolute;
   inset-inline-start: 50%;
   inset-block-start: 16%;
-  inline-size: 42%;
+  inline-size: 48%;
   aspect-ratio: 210 / 297;
   translate: -50% 0;
   /* Las medidas internas de las hojas (cqi) son proporcionales al ancho de la hoja. */
@@ -159,9 +159,9 @@
 .body {
   flex: 1 1 auto;
   display: flex;
-  flex-direction: column;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: var(--chint-space-gap-xl);
+  gap: var(--chint-space-gap-md);
   padding: var(--chint-space-padding-md) var(--chint-space-padding-xl) var(--chint-space-padding-xl);
 }
 .text { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); overflow-wrap: anywhere; }
@@ -175,14 +175,14 @@
   color: var(--chint-color-text-primary);
 }
 .description { color: var(--chint-color-text-secondary); }
-.action {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--chint-space-gap-md);
-  padding-block-start: var(--chint-space-padding-md);
-  border-block-start: var(--chint-border-default) solid var(--chint-color-border-subtle);
-  color: var(--chint-color-text-link);
+/* La acción se dice solo para lectores de pantalla; a la vista queda la flecha. */
+.action-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .arrow {
   flex: none;
