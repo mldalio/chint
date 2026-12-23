@@ -93,7 +93,7 @@
 /* Nombres: solo en la región elegida (el resto muestra el punto). Desde Tablet; en Mobile quedan en la lista. */
 .label {
   font-family: var(--chint-font-family-sans);
-  /* Tamaño en el atributo font-size (unidades del mapa, viewBox de 1440): ≈ 14 px en pantalla a 1440. */
+  /* Tamaño en el atributo font-size (unidades del mapa, viewBox de 1440): ≈ 12 px en pantalla con el mapa al costado del texto. */
   font-weight: var(--chint-font-weight-bold);
   fill: var(--chint-color-text-primary);
   paint-order: stroke;

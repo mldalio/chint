@@ -20,11 +20,11 @@ const px = (lon, lat) => [((((lon + 25) % 360) + 360) % 360) * 4, (75 - lat) * 4
 // side: de qué lado del punto va el nombre (r · l · t · b). Europa va en posiciones esquemáticas ({ x, y } en
 // unidades del mapa): en escala real sus países quedan encimados.
 const REGIONS = [
-  { id: 'eu', name: 'Europa', at: [15, 51], r: 76, countries: [
-    ['Reino Unido', { x: 98, y: 70 }, 0, 'l'], ['Países Bajos', { x: 132, y: 56 }, 0, 't'], ['Polonia', { x: 198, y: 64 }, 0, 'r'],
-    ['República Checa', { x: 166, y: 98 }, 0, 'r'], ['Francia', { x: 108, y: 106 }, 0, 'l'], ['Rumania', { x: 214, y: 122 }, 0, 'r'],
-    ['Italia', { x: 160, y: 146 }, 0, 'r'], ['España', { x: 84, y: 140 }, 0, 'l'], ['Turquía', { x: 252, y: 156 }, 0, 'r']] },
-  { id: 'af', name: 'África y Medio Oriente', at: [25, 10], r: 84, countries: [
+  { id: 'eu', name: 'Europa', at: [24, 51], r: 70, countries: [
+    ['Reino Unido', { x: 150, y: 52 }, 0, 'l'], ['Países Bajos', { x: 196, y: 40 }, 0, 't'], ['Polonia', { x: 250, y: 58 }, 0, 'r'],
+    ['Francia', { x: 150, y: 100 }, 0, 'l'], ['República Checa', { x: 214, y: 90 }, 0, 'r'], ['Rumania', { x: 262, y: 124 }, 0, 'r'],
+    ['España', { x: 140, y: 146 }, 0, 'l'], ['Italia', { x: 206, y: 150 }, 0, 'r'], ['Turquía', { x: 300, y: 168 }, 0, 'r']] },
+  { id: 'af', name: 'África y Medio Oriente', at: [27.5, 6], r: 80, countries: [
     ['Egipto', 30, 27, 'l'], ['Arabia Saudita', 45, 23, 'b'], ['Emiratos Árabes', 54, 25, 'r'], ['Nigeria', 8, 9, 'l'], ['Kenia', 38, 0, 'r']] },
   { id: 'as', name: 'Asia Pacífico', at: [104, 18], r: 108, countries: [
     ['Kazajistán', 67, 48, 'r'], ['India', 78, 22, 'l'], ['Corea del Sur', 127, 37, 'r'], ['Shanghái', 121, 31, 'r'], ['Hong Kong', 114, 22, 'r'],
@@ -68,13 +68,13 @@ function hubSvg(region) {
   };
   const countries = region.countries.map(([name, lon, lat, side, home]) => {
     const [x, y] = typeof lon === 'object' ? [lon.x, lon.y] : px(lon, lat);
-    const lx = side === 'l' ? x - 14 : side === 'r' ? x + 14 : x;
-    const ly = side === 'b' ? y + 26 : side === 't' ? y - 14 : y + 5;
+    const lx = side === 'l' ? x - 16 : side === 'r' ? x + 16 : x;
+    const ly = side === 'b' ? y + 32 : side === 't' ? y - 16 : y + 7;
     const anchor = side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle';
     return `<g class="country${home ? ' home' : ''}">
-      ${home ? `<circle class="pulse" cx="${x}" cy="${y}" r="8"/>` : ''}
-      <circle class="pin" cx="${x}" cy="${y}" r="${home ? 8 : 6}"/>
-      <text class="label" font-size="15" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(home ? T.argentina : name)}</text>
+      ${home ? `<circle class="pulse" cx="${x}" cy="${y}" r="9"/>` : ''}
+      <circle class="pin" cx="${x}" cy="${y}" r="${home ? 9 : 7}"/>
+      <text class="label" font-size="22" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(home ? T.argentina : name)}</text>
     </g>`;
   }).join('');
   return `<g class="hub" data-region="${region.id}">
