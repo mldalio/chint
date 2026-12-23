@@ -969,3 +969,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Pedido del equipo: sin leyenda ni lista de países debajo del mapa; queda solo el mapa con la animación y los nombres de los países sobre él. Argentina · Coresa Group más destacada: punto más grande con doble pulso y globo azul fijo.
 - Pedido del equipo: el mapa sin el fondo gris (`bg/subtle`); va directo sobre el blanco de la sección.
 - Se probó el mismo mapa como globo terráqueo que gira y se descartó: queda el mapa plano. Pedido del equipo: el mapa más angosto, mitad del ancho de la sección (antes 3 de 5 columnas), con los nombres de los países un poco más grandes.
+- Pedido del equipo: la etiqueta de Argentina · Coresa Group más sutil: blanca con borde suave y `elevation/card` en vez del globo azul.

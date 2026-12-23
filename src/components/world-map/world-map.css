@@ -103,44 +103,37 @@
 .hub[data-active] .label { opacity: 1; }
 .home .label { fill: var(--chint-color-text-brand); }
 
-/* ── Argentina · Coresa Group: globo fijo a la izquierda del punto, siempre a la vista ── */
+/* ── Argentina · Coresa Group: etiqueta fija a la izquierda del punto, siempre a la vista ──
+   Sutil (pedido 2026-12-23): blanca con borde suave y elevation/card; «Argentina» en text/primary y «Coresa Group» en
+   text/brand. */
 .frame { position: relative; }
 .badge {
   position: absolute;
   inset-inline-start: calc(var(--x) * 100%);
   inset-block-start: calc(var(--y) * 100%);
-  translate: calc(-100% - var(--chint-space-gap-md)) -50%;
+  translate: calc(-100% - var(--chint-space-gap-sm-md)) -50%;
   display: flex;
   flex-direction: column;
-  padding: var(--chint-space-padding-sm) var(--chint-space-padding-md);
-  border-radius: var(--chint-radius-md);
-  background: var(--chint-color-bg-brand);
-  color: var(--chint-color-text-on-brand);
-  box-shadow: var(--chint-elevation-overlay);
+  padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm-md);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-sm);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+  box-shadow: var(--chint-elevation-card);
   white-space: nowrap;
   pointer-events: none;
 }
-/* Punta del globo, hacia el punto. */
-.badge::after {
-  content: "";
-  position: absolute;
-  inset-inline-end: calc(var(--chint-space-gap-xs) * -1);
-  inset-block-start: 50%;
-  inline-size: var(--chint-space-gap-sm);
-  block-size: var(--chint-space-gap-sm);
-  translate: 0 -50%;
-  rotate: 45deg;
-  background: var(--chint-color-bg-brand);
-}
 .badge-country {
-  font-size: var(--chint-type-body-size);
-  line-height: var(--chint-type-body-leading);
+  font-size: var(--chint-type-label-lg-size);
+  line-height: var(--chint-type-label-lg-leading);
   font-weight: var(--chint-font-weight-bold);
 }
 .badge-partner {
   font-size: var(--chint-type-label-size);
   line-height: var(--chint-type-label-leading);
+  color: var(--chint-color-text-brand);
 }
+.badge-role { color: var(--chint-color-text-tertiary); }
 .sr-only {
   position: absolute;
   inline-size: 1px;
