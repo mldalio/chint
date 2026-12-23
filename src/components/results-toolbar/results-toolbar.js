@@ -1,6 +1,6 @@
 // <chint-results-toolbar> · Figma: results/toolbar (1558:9689). Ver README.md.
 // Barra de un listado de resultados (03 Resultados y 04 Productos), justo arriba de la grilla.
-// Cantidad (slot count): 04 Productos la muestra debajo del título (EXPLORACIÓN 2026-12-23); 05 Descargas, acá.
+// Cantidad (slot count): 04 Productos la muestra debajo del título (2026-12-23); 05 Descargas, acá.
 // En Tablet y Mobile, la cantidad y «Ordenar por» van en la fila de arriba; sin cantidad, el orden baja a la de Filtros.
 // Desktop (≥ 1024): buscador (slot search, todo el ancho que queda) · orden · vista; debajo, solo con filtros aplicados, los
 // chips (slot applied) y «Borrar filtros».
@@ -47,7 +47,7 @@ export class ChintResultsToolbar extends ChintElement {
     this._count = el('p', { class: 'count role-body', 'aria-live': 'polite' }, slot('count'));
 
     // Ordenar por: field/dropdown Size=sm con caja y «Ordenar por:» adentro, como el buscador y la vista
-    // (EXPLORACIÓN 2026-12-23; antes Type=text, decisión 2026-12-21).
+    // (2026-12-23: ; antes Type=text, decisión 2026-12-21).
     const sortSlot = slot('sort');
     this._sort = el('div', { class: 'sort' }, sortSlot);
     const syncSort = () => {
@@ -123,7 +123,7 @@ export class ChintResultsToolbar extends ChintElement {
         rows.push(row3(filters ? 'filters' : '.', b, view ? 'view' : b));
       }
     }
-    // Desktop (EXPLORACIÓN 2026-12-23): una fila con el buscador (todo el ancho que queda) y «Ordenar por» · vista al
+    // Desktop (2026-12-23): una fila con el buscador (todo el ancho que queda) y «Ordenar por» · vista al
     // extremo derecho; sin buscador (05 Descargas), la cantidad en su lugar. La cantidad, si hay buscador, va arriba.
     // Los chips, en la fila de abajo.
     const desktop = !compact;

@@ -1,6 +1,6 @@
 /* <chint-pagination-item> · Figma: pagination/item (1119:3502). Solo tokens semánticos.
    Padding, gap, radio y borde enlazados en Figma a space/padding/sm, sm-md, space/gap/xs, radius/xs y border/default.
-   EXPLORACIÓN (explore/cards-y-ficha, 2026-12-23): mismos colores, borde, hover y pressed que <chint-button>.
+   Desde 2026-12-23: mismos colores, borde, hover y pressed que <chint-button>.
    Page, Prev y Next como button Secondary (borde gradient/brand-vertical, text/brand); Current como button Primary. */
 :host { display: inline-flex; vertical-align: middle; }
 
@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--chint-space-gap-xs);
-  /* Como button md (EXPLORACIÓN 2026-12-23): padding space/padding/sm-md + interlineado de role/body-sm (24) = 48.
+  /* Como button md (2026-12-23): padding space/padding/sm-md + interlineado de role/body-sm (24) = 48.
      Page y Ellipsis: cuadrados de 48. Figma (pagination/item) pide 40 con padding space/padding/sm. */
   --_py: var(--chint-space-padding-sm-md);
   min-inline-size: calc(var(--_py) * 2 + var(--chint-type-body-sm-leading));

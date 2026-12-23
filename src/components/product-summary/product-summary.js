@@ -38,7 +38,7 @@ export class ChintProductSummary extends ChintElement {
     copy.append(copyIcon, done);
     copy.addEventListener('click', () => this._copyCode());
     // «Cómo leer el código» (show-code-info): emite chint:code-info y la página abre <chint-code-guide> (2026-12-22).
-    // EXPLORACIÓN (2026-12-23): link de texto debajo del nombre en vez del ícono ⓘ junto al h1, que no se entendía.
+    // 2026-12-23: link de texto debajo del nombre en vez del ícono ⓘ junto al h1, que no se entendía.
     const infoBtn = (this._info = el('button', { type: 'button', class: 'code-info role-body-sm', 'aria-haspopup': 'dialog' }));
     const infoIcon = icon('info');
     infoIcon.setAttribute('class', 'icon icon-sm');
@@ -46,7 +46,7 @@ export class ChintProductSummary extends ChintElement {
     infoBtn.addEventListener('click', () => this.dispatchEvent(new CustomEvent('chint:code-info', { bubbles: true, composed: true, detail: { button: infoBtn } })));
     this._status = el('span', { class: 'sr-only', role: 'status' });
     const heading = el('div', { class: 'heading' }, this._category, el('div', { class: 'title' }, s.title, copy, this._status), infoBtn, this._summary);
-    // Datos destacados (EXPLORACIÓN 2026-12-23), debajo de las variantes: título (slot highlights-title, el h2 de la
+    // Datos destacados (2026-12-23), debajo de las variantes: título (slot highlights-title, el h2 de la
     // página) y <chint-stat-item> con los 3 primeros atributos (slot highlights).
     this._highlightsTitle = el('div', { class: 'highlights-title role-body-strong' }, s['highlights-title']);
     this._highlights = el('div', { class: 'highlights-block' }, this._highlightsTitle, el('div', { class: 'highlights' }, s.highlights));

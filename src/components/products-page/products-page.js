@@ -59,7 +59,7 @@ const T = {
   removeChip: (label, v) => `Quitar filtro ${label}: ${v}`,
   skip: 'Ir a los resultados',
   retry: 'Reintentar',
-  // «Mostrando N de T productos» debajo del título (EXPLORACIÓN 2026-12-23); N = las cards de la página actual.
+  // «Mostrando N de T productos» debajo del título (2026-12-23); N = las cards de la página actual.
   count: (shown, total) => (shown === total ? `${fmt.format(total)} ${total === 1 ? 'producto' : 'productos'}` : `Mostrando ${fmt.format(shown)} de ${fmt.format(total)} productos`),
   results: 'Productos',
   empty: 'No hay productos con estos filtros.',
@@ -303,7 +303,7 @@ export class ChintProductsPage extends ChintElement {
       e.preventDefault();
       this._list.focus();
     });
-    // Cantidad debajo del título (EXPLORACIÓN 2026-12-23; antes en la barra). role=status: se anuncia al filtrar.
+    // Cantidad debajo del título (2026-12-23: ; antes en la barra). role=status: se anuncia al filtrar.
     this._countText = el('p', { class: 'count role-body', role: 'status' });
     const header = el('div', { class: 'header' }, el('div', { class: 'heading' }, titleRow, this._countText), skip);
     this._layoutSearch();
@@ -449,7 +449,7 @@ export class ChintProductsPage extends ChintElement {
           options.push({ key: g.key, value: o.value, el: opt });
           return opt;
         });
-        // show-search: buscador dentro del filtro cuando tiene muchas opciones (EXPLORACIÓN, 2026-12-23).
+        // show-search: buscador dentro del filtro cuando tiene muchas opciones (2026-12-23).
         const aside = el('chint-filter-group', { type: 'box', open: i < OPEN_FILTERS, 'max-options': MAX_FILTER_OPTIONS, 'show-search': g.key !== TYPE_FILTER }, el('span', { slot: 'title' }, g.label), make('aside', 'options'));
         // Panel de Tablet y Mobile: una fila por filtro en la Lista y sus opciones (checkbox) en el Detalle, que se
         // arma al abrirlo (buildPane, desde _showSheetDetail).
@@ -482,7 +482,7 @@ export class ChintProductsPage extends ChintElement {
 
   /**
    * Detalle de un filtro en el panel de Tablet y Mobile: sus opciones y, con muchas, el mismo buscador que
-   * filter-group show-search (EXPLORACIÓN, 2026-12-23). Las opciones que no coinciden quedan con
+   * filter-group show-search (2026-12-23). Las opciones que no coinciden quedan con
    * data-chint-search-hidden (src/base/option-search.js).
    */
   _searchablePane(label, options) {
@@ -596,7 +596,7 @@ export class ChintProductsPage extends ChintElement {
     const shown = products.slice((this._from - 1) * PAGE_SIZE, this._to * PAGE_SIZE);
 
     this._countText.textContent = T.count(shown.length, total);
-    // Solo paginación, también en celular (EXPLORACIÓN 2026-12-23: sin «Cargar más»).
+    // Solo paginación, también en celular (2026-12-23: sin «Cargar más»).
     this._pagination.hidden = pages <= 1;
     this._paging.hidden = this._pagination.hidden;
     this._pagination.setAttribute('total', pages);

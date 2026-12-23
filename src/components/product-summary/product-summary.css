@@ -106,7 +106,7 @@
 .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* «Cómo leer el código»: botón con aspecto de link (role/body-sm en text/link, ícono icon/sm), debajo del nombre.
-   EXPLORACIÓN (2026-12-23). */
+   Desde 2026-12-23. */
 .code-info {
   display: inline-flex;
   align-items: center;
@@ -130,7 +130,7 @@
 
 /* Datos destacados: <chint-stat-item> Type=Card por slot, en una fila que se parte si no entran (ancho mínimo
    2 × size/thumbnail-lg; crecen solo con su texto, no ocupan toda la columna).
-   EXPLORACIÓN (2026-12-23). */
+   Desde 2026-12-23. */
 .highlights {
   display: flex;
   flex-wrap: wrap;

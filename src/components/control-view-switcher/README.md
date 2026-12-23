@@ -18,14 +18,14 @@ Figma: [control/view-switcher · 446:2644](https://www.figma.com/design/nXF3np2a
 
 ## Comportamiento
 
-- Dos `<chint-button-icon>` sm: la vista activa en Type=Primary y la otra en Tertiary (así está en Figma). Íconos `list` (icon/view-list) y `layout-grid` (icon/view-grid).
+- Dos `<chint-button-icon>`: la vista activa en Type=Primary y la otra en Tertiary (así está en Figma). Tamaño a la altura del buscador de results/toolbar: md (48) por debajo de 1024 y lg (56) desde 1024 (2026-12-23; en Figma, sm). Íconos `list` (icon/view-list) y `layout-grid` (icon/view-grid).
 - Cada botón lleva `aria-pressed` y nombre accesible «Lista» o «Grilla»; el grupo se llama «Vista».
 
 ## Tokens
 
-- `color/bg/page`, borde `border/default` en `color/border/default`, radio `radius/md`, padding `space/padding/sm` menos el borde: alto 48, como search/bar sm y field/dropdown sm (2026-12-01), gap `space/gap/xs`.
-- Botones: los de button/icon sm (`bg/brand-subtle` e `icon/brand` en Primary; `icon/default` en Tertiary).
+- Sin caja (prueba del 2026-12-22): solo los dos botones, gap `space/gap/xs`.
+- Botones: los de button/icon md y lg (`bg/brand-subtle` e `icon/brand` en Primary; `icon/default` en Tertiary).
 
 ## Pendientes (TODO)
 
-- Ninguno. Los nombres accesibles «Lista», «Grilla» y «Vista» están en la descripción del set en Figma.
+- Figma muestra una caja con borde y botones sm: reflejar la versión sin caja y a la altura del buscador. Los nombres accesibles «Lista», «Grilla» y «Vista» están en la descripción del set en Figma.

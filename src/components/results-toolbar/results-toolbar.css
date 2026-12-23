@@ -35,7 +35,7 @@
   .view { display: none !important; }
 }
 
-/* Desktop (EXPLORACIÓN 2026-12-23): dos columnas. Buscador (1fr) y «Ordenar por» · vista (auto) en la misma fila,
+/* Desktop (2026-12-23): dos columnas. Buscador (1fr) y «Ordenar por» · vista (auto) en la misma fila,
    chips debajo. Filas y columnas las pone el JS. Antes (2026-12-22) la barra copiaba las columnas de la grilla de cards
    y dejaba un hueco entre el buscador y el orden. */
 .actions { display: contents; }
@@ -49,7 +49,7 @@
   justify-content: flex-end;
 }
 .toolbar:not([data-compact]) .first { grid-column: 1 / -1; }
-/* «Ordenar por» y vista con caja (EXPLORACIÓN 2026-12-23): sin la línea corta, el gap de la fila los separa. */
+/* «Ordenar por» y vista con caja (2026-12-23): sin la línea corta, el gap de la fila los separa. */
 .toolbar:not([data-compact]) .actions { gap: var(--chint-space-gap-sm); }
 /* Ancho mínimo del orden: layout/card-min (280 en Desktop). TODO (diseño): Figma pedía 300 · 216, sin token. */
 .toolbar:not([data-compact]) .sort { min-inline-size: var(--chint-layout-card-min); }

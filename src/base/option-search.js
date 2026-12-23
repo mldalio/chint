@@ -1,4 +1,4 @@
-// Buscar dentro de las opciones de un filtro (EXPLORACIÓN explore/cards-y-ficha, 2026-12-23).
+// Buscar dentro de las opciones de un filtro (2026-12-23).
 // Lo usan <chint-filter-group> (columna de filtros, Desktop) y el Detalle del panel de filtros de 04 Productos
 // (Tablet y Mobile). Las opciones que no coinciden quedan con el atributo data-chint-search-hidden: quien las
 // muestra las oculta con CSS (no se toca `hidden`, que la página usa para las opciones sin resultados).

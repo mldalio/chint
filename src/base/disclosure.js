@@ -4,7 +4,7 @@
 // - El panel cerrado queda con hidden: fuera del árbol de accesibilidad y del orden de tabulación.
 // - Al abrir (no al cargar ni al cerrar), el contenido entra con un fundido corto y baja space/gap/xs (WAAPI: solo
 //   opacity y transform; el alto no se anima). Cerrar es instantáneo: la respuesta del sistema no hace esperar.
-//   Con prefers-reduced-motion queda solo el fundido (explore/cards-y-ficha, audit 2026-12-23).
+//   Con prefers-reduced-motion queda solo el fundido (audit 2026-12-23).
 //   TODO (diseño): tokens de movimiento (DESIGN.md §6); la curva y la duración van escritas acá.
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');

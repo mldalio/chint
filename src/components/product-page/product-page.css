@@ -52,7 +52,7 @@
   max-inline-size: var(--chint-layout-max-width);
   margin-inline: auto;
 }
-/* Variantes con desplegable (más de 6 opciones): ancho de lectura, no toda la columna (EXPLORACIÓN 2026-12-23). */
+/* Variantes con desplegable (más de 6 opciones): ancho de lectura, no toda la columna (2026-12-23). */
 chint-field-dropdown[slot="control"] { inline-size: 100%; max-inline-size: var(--chint-layout-measure); }
 
 /* Documentos: filas separadas por space/gap/sm-md (Figma: 12). */

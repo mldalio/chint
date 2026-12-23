@@ -73,6 +73,7 @@
 - Props: Type (Primary · Secondary · Tertiary), Tone (Default · On dark), Size (sm · md · lg), State (Default · Hover · Pressed · Focus · Disabled), Label, Show text, Show left icon, Left icon, Show right icon, Right icon, Show counter, Counter. 80 variantes.
 - 2026-12-01: Show counter + Counter (solo Size=sm): pastilla con la cantidad de filtros aplicados (botón Filtros de 04 Productos en Mobile y Tablet). En código: `show-counter` y slot `counter`.
 - Íconos del set: Right icon `icon/arrow-right` (Lucide `arrow-right`; también `download`), Left icon `icon/filters` (Lucide `funnel`).
+- 2026-12-23: el borde de Secondary (en `::before`) es un `border` real con el gradiente de fondo, en vez de padding + máscara: queda parejo en pantallas con escala de 125 o 150 %.
 
 ## button/icon
 
@@ -119,12 +120,15 @@
 
 > Ítem de paginación. Type=Page (número, con estado Current para la página actual), Prev/Next (anterior/siguiente; en mobile apagar “Show label” para dejar solo la flecha), Ellipsis (separador “…”, no interactivo). Estados alineados con el resto del sistema: Hover = color/bg/subtle, Focus = borde 2 px color/border/focus, Current = color/bg/brand. Disabled solo aplica a Prev/Next (primera o última página).
 
+- 2026-12-23: aspecto y medida de button md (48; 40 en Mobile), `role/body-sm-strong` e `icon/sm`. Page, Prev y Next como button Secondary (borde `gradient/brand-vertical`, hover y pressed); Current como Primary. Pendiente en Figma (el set sigue en 40).
+
 ## pagination
 
 > Paginación de resultados. Las instancias de pagination/item están expuestas: cambiá números, estados (Current/Disabled) y apagá “Show label” en Prev/Next para la versión mobile (solo flechas). En una página contenedora, poner la instancia en Fill para que quede centrada.
 
 - En código arma los ítems con `current` y `total` (o recibe los ítems como hijos). Prev/Next sin texto en Mobile por media query. Evento `chint:page`.
 - 2026-12-01: pagination/item pasó a texto en peso strong (`role/body-strong`).
+- 2026-12-23: en Mobile sin páginas vecinas (1 · … · 13 · … · 25), para que entre en 390.
 
 ## search/bar
 
@@ -133,6 +137,7 @@
 - Props: Layout (Horizontal · Compact), Placeholder, Value, Show scope, Scope, State (Empty · Focus · Filled · Typing). En código State sale del valor y del foco; Show scope y Scope no se construyeron.
 - Flujo de uso: Buscador general (406:1261, página 03 Buscador y resultados): la lupa del navbar abre un panel con la barra, sugerencias en vivo (search/suggestion), esqueleto de carga y «Ver todos los resultados».
 - 2026-12-18: todas las barras (md y sm, en navbar, Descargas, results/toolbar y Blog) son blancas y elevadas (`elevation/card`); se quita el relleno gris y el atributo `fill`. El gris queda solo para los campos de formulario (09 Contacto). Pendiente reflejarlo en Figma.
+- 2026-12-23: Size=sm (results/toolbar) con borde `border/subtle` en reposo. Pendiente en Figma.
 
 ## search/suggestion
 
@@ -214,16 +219,21 @@
 - Props: Breakpoint (Desktop · Mobile), Count, Show count, Show sort, Show filters, Applied (slot), Show applied, Show view. En código: `show-filters`, `filters-count`, `show-applied` + slot `applied`, `show-count` + slot `count`, `show-sort` + slot `sort`, `show-view` + `active-view`; eventos `chint:filters`, `chint:clear`, `chint:view`.
 - 2026-12-01 (segunda versión): suma Show search y el buscador en la fila; search/bar y field/dropdown suman Size=sm (48, radius/md, border/default sin sombra) y control/view-switcher pasa a 48 con border/default.
 - 2026-12-01: pasó de componente local de 03 Buscador y resultados a 00 Componentes (4 · Controles y formularios), como set con Breakpoint; suma el slot Applied y el selector de vista. Lo usan 03 Resultados y las 20 pantallas de 04 Productos.
+- 2026-12-23: desde 1024, buscador · «Ordenar por» (field/dropdown Size=sm con caja, ancho mínimo `layout/card-min`) · vista en una sola fila, de 56; la cantidad, si está, en su fila arriba. Se dejó el orden `type="text"` del 2026-12-21. Buscador y orden con borde `border/subtle` y hover y foco iguales. 04 Productos ya no pone la cantidad en la barra (va debajo del título). Pendiente en Figma.
 
 ## filter/group-header
 
 > Encabezado de un grupo de filtros: título y flecha para abrir/cerrar. Se usa dentro de filter/group.
+
+- 2026-12-23: Hover solo en código: título en `text/brand` y flecha en `icon/brand` (sin cambio de peso).
 
 ## filter/group
 
 > Grupo de filtros: encabezado (filter/group-header, con su estado expuesto) y un slot "Options" donde se agregan instancias de filter/option. Para cerrarlo, poner el encabezado en Collapsed y apagar "Show options". Show divider: línea debajo del grupo para separarlo del siguiente dentro de filter/panel (apagarla en el último grupo). Type=Divider: grupos separados por línea dentro de filter/panel. Type=Box: cada grupo en su caja (color/bg/soft, radius/lg, padding space/padding/md), como la columna de filtros de 04 Productos y el panel de filtros en Mobile; sin divisor.
 
 - 2026-12-01: el componente pasó a set (1541:16520) con Type=Divider (el de antes) y Type=Box.
+- 2026-12-23: `show-search` (buscador arriba de las opciones con 9 o más, `src/base/option-search.js`) y fundido corto al abrir (`src/base/disclosure.js`). Sin nodo en Figma.
+
 ## filter/panel-header
 
 > Encabezado del panel de filtros: título y acción para limpiar todos los filtros aplicados.
@@ -271,6 +281,7 @@
 
 - Props: Label, Show Label, Label inside, State (Closed · Open). 2 variantes; el texto del valor está enlazado a la variable string `dropdown/value`. En código: slot `label`, `show-label`, `label-inside`, `open`, slot `options`; form-associated (`name`, `value`), emite `input` y `change`.
 - 2026-12-18: propiedad `fill` (gris plano, sin borde ni sombra) solo en código. 2026-12-22: la usa solo 09 Contacto y su único gris es `bg/subtle` (se quitó el gris `bg/soft` de results/toolbar, que ya no se usaba). Pendiente en Figma.
+- 2026-12-23: Size=sm vuelve a usarse en results/toolbar («Ordenar por»), con borde `border/subtle` y hover y foco como search/bar (56 con `radius/lg` desde 1024). Pendiente en Figma.
 
 ## variant/option
 
@@ -296,6 +307,7 @@
 
 - Props: Active view (List · Grid). 2 variantes, con dos instancias de button/icon sm (Primary la activa, Tertiary la otra). En código: `active-view` y evento `change` (`detail.view`).
 - 2026-12-18: propiedad `fill` (gris plano, sin borde ni sombra) solo en código; la usan results/toolbar y 09 Contacto. Pendiente en Figma.
+- 2026-12-22: sin caja (solo los dos button/icon). 2026-12-23: los botones miden md (48) por debajo de 1024 y lg (56) desde 1024, a la altura del buscador. Pendiente en Figma.
 
 ## product/spec-row
 
@@ -432,6 +444,7 @@
 
 - Props: Layout (Desktop · Mobile · 1 column · Mobile · 2 columns), Pill 1–4, Show pills, Show description, Show copy code, Show downloads button. En código: `layout`, slots `pills`, `description`, `image`, `show-copy-code`, `show-downloads`, `href`; evento `chint:downloads`.
 - Sin nodo en Figma: `show-code-info` («Cómo leer el código»). El código va subrayado punteado en azul de marca y al tocarlo emite `chint:code-info`; la página abre `<chint-code-guide>` (decisión 2026-12-17).
+- 2026-12-23: hover con borde `border/default` y `elevation/card` (antes `border/brand`); `reserve-pills` reserva la fila de pills para alinear los nombres de la grilla. Sin nodo en Figma.
 
 ## product/related-group
 
@@ -462,18 +475,19 @@
 > Encabezado de la ficha de producto: migas de pan, foto y datos principales. Category, Name y Summary son editables desde las propiedades. La foto se cambia reemplazando el relleno de Photo. Media lleva una instancia de product/media (foto en panel color/bg/subtle, Ampliar y Compartir): no se estira con los datos; en Desktop queda alineada arriba y en código es sticky debajo del navbar fijo mientras se desplazan datos largos. Variants: slot para variant/selector (uno por atributo). Actions: slot para los botones (máximo 2). Size=Desktop 1440, Desktop XL 1920/2560 (ancho máximo 1792), Tablet 768 y Mobile 390 (foto arriba, datos abajo). breadcrumbs está expuesta para editar la ruta.
 
 - Size es media query. En código: slots `breadcrumbs`, `image`, `category`, `title` (h1), `summary`, `variants`, `actions`.
+- 2026-12-23: slots `highlights-title` y `highlights` (datos destacados con stat/item debajo de las variantes) y «Cómo leer el código» como link de texto debajo del nombre. Sin reflejar en Figma.
 
 ## Ficha de producto (página)
 
 > Página 06 Ficha, sección «Ficha principal - Breakpoints» (`513:2429`). No es un componente de la página 00 Componentes: es la composición de la ficha.
 
-- `<chint-product-page data-product="<slug>">` con el `<h1 slot="title">` del CMS. Usa product/summary, tab/list, product/spec-group, product/related-group, document/row y section/related-products. Datos: `src/data/productos.js`.
+- `<chint-product-page data-product="<slug>">` con el `<h1 slot="title">` del CMS. Usa product/summary, stat/item (datos destacados «Especificaciones»), tab/list, product/spec-group, product/related-group, document/row y section/related-products. Datos: `src/data/productos.js`. 2026-12-23: pestaña en la URL (`?pestana=`), Documentos solo con 2 archivos o más, sin la fila SKU en especificaciones y variante con una sola opción como texto.
 
 ## Listado de productos (página)
 
 > Página 04 Productos (`8:2`): secciones Desktop · 1440 (`1321:44155`), Desktop · 1920 (`1360:7784`), Wide · 2560 (`1360:10328`), Tablet · 768 (`1420:12659`) y Mobile · 390 (`1362:11743`). No es un componente de la página 00 Componentes: es la composición del listado.
 
-- `<chint-products-page data-category="<slug>" data-family="<slug>">` con el `<h1 slot="title">` de la página y la banda de videos por los slots `articles-title` y `articles`. Usa breadcrumbs, search/bar (buscador del nivel), results/toolbar (chips, cantidad, Ordenar por, vista), filter/group, filter/option, filter/drawer, chip/filter, card/product, product/related-row (vista lista provisoria), pagination, button y modal/product-downloads. Datos: `src/data/listado.js` (catálogo guardado en la sesión, decisión 2026-12-23). Accesibilidad: «Ir a los resultados», navegación en `<nav>`, foco en la primera card nueva con «Cargar más» y «Reintentar» si falla la carga.
+- `<chint-products-page data-category="<slug>" data-family="<slug>">` con el `<h1 slot="title">` de la página y la banda de videos por los slots `articles-title` y `articles`. Usa breadcrumbs, search/bar (buscador del nivel), results/toolbar (buscador, Ordenar por, vista y chips), filter/group, filter/option, filter/drawer, chip/filter, card/product, product/related-row (vista lista provisoria), pagination, button y modal/product-downloads. Datos: `src/data/listado.js` (catálogo guardado en la sesión, decisión 2026-12-23). Accesibilidad: «Ir a los resultados», navegación en `<nav>` y «Reintentar» si falla la carga. 2026-12-23: «Mostrando N de T productos» debajo del título, solo paginación (sin «Cargar más»), Familia sin fondo con borde `border/subtle` y buscador dentro de los filtros con muchas opciones.
 
 ## Nosotros (página)
 

@@ -33,7 +33,7 @@ import '../stat-item/stat-item.js';
 import css from './product-page.css?inline';
 
 /**
- * Pestaña en la URL (?pestana=accesorios): se puede compartir o volver a una pestaña (EXPLORACIÓN, 2026-12-23).
+ * Pestaña en la URL (?pestana=accesorios): se puede compartir o volver a una pestaña (2026-12-23).
  * La de por defecto no se escribe.
  */
 const TAB_PARAM = 'pestana';
@@ -248,7 +248,7 @@ export class ChintProductPage extends ChintElement {
       // El <h1> del CMS pasa al resumen; sin él (demo), se muestra el SKU.
       el('slot', { name: 'title', slot: 'title' }, el('span', {}, p.sku)),
       p.description ? el('span', { slot: 'summary' }, p.description) : null,
-      // Datos destacados (EXPLORACIÓN, 2026-12-23), debajo de las variantes: título y los 3 primeros atributos de la
+      // Datos destacados (2026-12-23), debajo de las variantes: título y los 3 primeros atributos de la
       // familia, valor arriba y nombre abajo.
       page.highlights?.length ? el('h2', { slot: 'highlights-title' }, T.highlights) : null,
       ...(page.highlights ?? []).map((h) => el('chint-stat-item', { slot: 'highlights' },
@@ -270,7 +270,7 @@ export class ChintProductPage extends ChintElement {
     // (decisión 2026-12-16). Una sola elegible: tampoco se muestran las tachadas.
     // Con más de una elegible y hasta 6 en total, las inexistentes siguen en Unavailable.
     if (!valid.length) return null;
-    // Una sola elegible (EXPLORACIÓN, 2026-12-23): no hay nada que elegir, así que va como texto, «Atributo: Valor»,
+    // Una sola elegible (2026-12-23): no hay nada que elegir, así que va como texto, «Atributo: Valor»,
     // sin variant/option.
     if (valid.length === 1) {
       return el('chint-variant-selector', { slot: 'variants', 'show-value': true },
@@ -297,7 +297,7 @@ export class ChintProductPage extends ChintElement {
   }
 
   _specsPanel(page) {
-    // Sin la fila SKU (EXPLORACIÓN, 2026-12-23): repetía el nombre (h1). Sigue en el PDF de la ficha técnica.
+    // Sin la fila SKU (2026-12-23): repetía el nombre (h1). Sigue en el PDF de la ficha técnica.
     const wrap = el('div', { class: 'groups' });
     for (const g of page.specGroups) {
       const rows = g.rows.filter((r) => r.key !== 'SKU');

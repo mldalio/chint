@@ -28,8 +28,8 @@ Figma: [results/toolbar · 1558:9689](https://www.figma.com/design/nXF3np2alZS19
 | Filters · Counter | `filters-count` | número | — | Con filtros aplicados: ícono + contador, sin texto, `aria-label` «Filtros (n)». Texto del botón: slot `filters-label` (por defecto «Filtros»). |
 | Show search · Search | `show-search` · slot `search` | booleano · `<chint-search-bar size="sm">` | apagado | En Figma viene activado. Buscador del nivel: ocupa el espacio libre de la fila (Desktop) o una fila propia (Mobile). |
 | Show applied · Applied (slot) | `show-applied` · slot `applied` | booleano · `<chint-chip-filter>` | apagado | Chips de lo aplicado. «Borrar filtros» (button Tertiary, slot `clear-label`) emite `chint:clear`; por debajo de 1024 no se muestra (va en el pie del panel de filtros). |
-| Show count · Count | `show-count` · slot `count` | booleano · texto | apagado | En Figma viene activado. Fila propia arriba de la barra. Se anuncia al cambiar (`aria-live`). |
-| Show sort | `show-sort` · slot `sort` | booleano · `<chint-field-dropdown label-inside>` | apagado | En Figma viene activado. Las opciones las pone la página. |
+| Show count · Count | `show-count` · slot `count` | booleano · texto | apagado | En Figma viene activado. Fila propia arriba de la barra. Se anuncia al cambiar (`aria-live`). 04 Productos ya no la usa: muestra «Mostrando N de T productos» debajo del título (2026-12-23). |
+| Show sort | `show-sort` · slot `sort` | booleano · `<chint-field-dropdown label-inside>` | apagado | En Figma viene activado. Las opciones las pone la página; la barra le pone `size="sm"` y `label-inside`. |
 | Show view | `show-view` · `active-view` | booleano · `list` · `grid` | apagado · `grid` | control/view-switcher. Emite `chint:view` (`detail.view`). No se muestra en Mobile (≤ 767). |
 
 Los booleanos de Figma que vienen activados (Show count, Show sort) arrancan apagados en código: son atributos de presencia.
@@ -46,14 +46,15 @@ El orden lo maneja el `<chint-field-dropdown>` del slot (`change`, `.value`).
 
 ## Tokens
 
-- Grilla: entre controles de una fila `space/gap/sm`, entre filas `space/gap/md`. Buscador, orden y vista miden 48 (Size=sm). La barra pone `size="sm"` al dropdown del slot `sort`.
+- Grilla: entre controles de una fila `space/gap/sm`, entre filas `space/gap/md`. Buscador, orden y vista miden 48 por debajo de 1024 y 56 desde 1024. La barra pone `size="sm"` al dropdown del slot `sort`.
+- Buscador y orden con borde en reposo `color/border/subtle`; hover con la línea en `color/border/brand`; abiertos o con foco, esa línea + el anillo `color/border/brand-soft` (2026-12-23).
 - Cantidad `role/body` en `color/text/secondary`.
-- `TODO` (token): ancho de «Ordenar por» en Desktop (Figma 300) sin variable; se usa `layout/card-min` (280). En la variante Mobile ocupa su fila.
+- `TODO` (token): ancho mínimo de «Ordenar por» desde 1024 (Figma 300 · 216) sin variable; se usa `layout/card-min` (280). Por debajo ocupa lo que queda de su fila.
 
-## Distribución (2026-12-21)
+## Distribución (2026-12-23)
 
-- Fila de arriba: la cantidad a la izquierda y «Ordenar por» al extremo derecho, en texto (`<chint-field-dropdown type="text" label-inside>`: «Ordenar por: valor ⌄»). Lo pone la barra: la página solo entrega el dropdown en el slot `sort`.
-- Desde 1024 px, debajo: buscador (todo el ancho que queda) y selector de vista, los dos blancos con borde. Ya no se alinea con la grilla (se quitó `--chint-results-toolbar-trailing`).
-- Por debajo de 1024 px: buscador a todo el ancho; Filtros (izquierda) y vista (derecha, solo Tablet); chips.
-- Sin buscador (05 Descargas), desde 1024: la cantidad y «Ordenar por» (y la vista, si está) comparten una sola fila, con el orden en la última columna de la grilla (`data-inline`).
-- Desde 2026-12-21 el orden y la vista ya no llevan relleno gris (`fill`); son blancos con borde, como la barra de búsqueda.
+- Desde 1024 px: una sola fila con el buscador (todo el ancho que queda), «Ordenar por» (field/dropdown Size=sm con caja y «Ordenar por:» adentro) y la vista. Con cantidad, la cantidad va en su propia fila arriba. Debajo, los chips.
+- Sin buscador (05 Descargas), desde 1024: la cantidad a la izquierda y el orden y la vista a la derecha, en la misma fila.
+- Por debajo de 1024 px: buscador a todo el ancho; Filtros (izquierda), orden y vista (derecha, solo Tablet); chips. Sin cantidad, el orden va en la fila de Filtros.
+- Historial: del 2026-12-21 al 2026-12-23 el orden fue `type="text"` («Ordenar por: valor ⌄» sin caja) en la fila de la cantidad. Volvió a tener caja para quedar en la fila del buscador.
+- `TODO` (diseño): reflejar en Figma la fila única, la caja del orden, el borde `border/subtle` y los 56 desde 1024.

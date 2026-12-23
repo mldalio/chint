@@ -45,7 +45,7 @@
 }
 .title-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--chint-space-gap-md); }
 .title { min-inline-size: 0; }
-/* Título y, debajo, «Mostrando N de T productos» (role/body en text/secondary). EXPLORACIÓN 2026-12-23. */
+/* Título y, debajo, «Mostrando N de T productos» (role/body en text/secondary). Desde 2026-12-23. */
 .heading { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
 .count { margin: 0; color: var(--chint-color-text-secondary); }
 .count:empty { display: none; }
@@ -94,7 +94,7 @@
 }
 .aside { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); min-inline-size: 0; }
 /* Navegación (Familia): filter/group Type=Box (mismo padding y radio que las cajas de los filtros) pero sin fondo, para
-   que se lea como navegación y no como un filtro más (EXPLORACIÓN 2026-12-23). */
+   que se lea como navegación y no como un filtro más (2026-12-23). */
 .nav > chint-filter-group {
   background: transparent;
   /* Borde interior (no suma tamaño): las proporciones quedan iguales a las de las cajas de filtros. */
@@ -112,7 +112,7 @@
 .sheet-title { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); }
 .sheet-list,
 .sheet-pane { display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); }
-/* Buscador del Detalle (filtros con muchas opciones, EXPLORACIÓN 2026-12-23): como filter-group show-search. */
+/* Buscador del Detalle (filtros con muchas opciones, 2026-12-23): como filter-group show-search. */
 .sheet-search { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
 .sheet-pane > [data-chint-search-hidden] { display: none !important; }
 .sheet-empty { margin: 0; color: var(--chint-color-text-tertiary); overflow-wrap: anywhere; }
@@ -140,7 +140,7 @@
 .results[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-sm); }
 .empty { grid-column: 1 / -1; margin: 0; color: var(--chint-color-text-tertiary); }
 
-/* Paginación: solo los números, también en Mobile (EXPLORACIÓN 2026-12-23: sin «Cargar más»; la cantidad,
+/* Paginación: solo los números, también en Mobile (2026-12-23: sin «Cargar más»; la cantidad,
    «Mostrando N de T», va debajo del título). Aire space/padding/xl (24 → 32). TODO (diseño): llevarlo a Figma. */
 .paging {
   display: flex;

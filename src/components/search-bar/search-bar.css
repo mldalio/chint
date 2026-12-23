@@ -94,7 +94,7 @@
    sin sombra (decisión 2026-12-21; antes elevada, 2026-12-18); el gris plano queda solo
    para los campos de formulario, como los de 09 Contacto). */
 .bar[data-size="sm"] { padding-block: var(--chint-space-padding-none); border-radius: var(--chint-radius-md); }
-/* EXPLORACIÓN 2026-12-23: en results/toolbar el borde en reposo es border/subtle (antes border/default). */
+/* 2026-12-23: en results/toolbar el borde en reposo es border/subtle (antes border/default). */
 .bar[data-size="sm"] { --_bc: var(--chint-color-border-subtle); }
 .bar[data-size="sm"][data-layout="compact"] { padding-block: var(--chint-space-padding-none); }
 

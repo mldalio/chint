@@ -48,7 +48,7 @@ export class ChintFilterGroup extends ChintElement {
       this.update();
     });
 
-    // show-search (EXPLORACIÓN, 2026-12-23): buscador arriba de las opciones cuando hay más de las que entran antes de
+    // show-search (2026-12-23): buscador arriba de las opciones cuando hay más de las que entran antes de
     // «Ver más» (SEARCH_MIN_OPTIONS). search/bar Size=sm Compact; filtra en el lugar y, con texto, muestra todas las
     // coincidencias (sin el tope de max-options).
     this._query = '';

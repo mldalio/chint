@@ -71,10 +71,10 @@
   }
 }
 
-/* Size=sm: hover y foco como search/bar (EXPLORACIÓN 2026-12-23), para que el orden y el buscador de results/toolbar
+/* Size=sm: hover y foco como search/bar (2026-12-23), para que el orden y el buscador de results/toolbar
    se comporten igual: hover con la línea en border/brand; abierto o con foco, esa línea + el anillo border/brand-soft. */
 :host([size="sm"]:not([fill])) .control {
-  /* Mismo borde en reposo que search/bar sm: border/subtle (EXPLORACIÓN 2026-12-23). */
+  /* Mismo borde en reposo que search/bar sm: border/subtle (2026-12-23). */
   border-color: var(--chint-color-border-subtle);
   transition: border-color 120ms ease, box-shadow 120ms ease;
 }

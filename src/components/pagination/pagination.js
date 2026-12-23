@@ -87,7 +87,7 @@ export class ChintPagination extends ChintElement {
       const prev = item('prev', current - 1);
       prev.toggleAttribute('disabled', current <= 1);
       items.push(prev);
-      // Mobile (EXPLORACIÓN 2026-12-23): sin vecinas, para que la fila de ítems de 40 entre en 390.
+      // Mobile (2026-12-23): sin vecinas, para que la fila de ítems de 40 entre en 390.
       for (const p of pageList(current, total, this._mq.matches ? 0 : 1)) {
         if (p === null) items.push(item('ellipsis'));
         else {

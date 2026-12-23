@@ -219,7 +219,7 @@
   }
 }
 
-/* ---------- Movimiento (explore/cards-y-ficha, audit 2026-12-23) ----------
+/* ---------- Movimiento (audit 2026-12-23) ----------
    El color cambia con un fundido corto (ease, 120 ms) y Primary y Secondary se achican apenas al apretar
    (scale 0.97, ease-out fuerte): la respuesta llega en el momento del clic. Tertiary es un link de texto: sin escala.
    TODO (diseño): tokens de movimiento (DESIGN.md §6); hoy la curva y las duraciones van escritas acá. */

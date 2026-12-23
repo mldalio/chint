@@ -39,6 +39,8 @@ Fila de [`<chint-pagination-item>`](../pagination-item/README.md) dentro de `<na
 
 Páginas visibles: la primera, la última, la actual y sus vecinas; los huecos se marcan con «…» (Ellipsis). Si el hueco es de una sola página, se muestra el número. Ejemplo de Figma: 1 de 25 → Anterior · **1** · 2 · … · 25 · Siguiente.
 
+En Mobile (`max-width: 767px`) no hay vecinas: primera, actual y última (1 · … · **13** · … · 25), para que la fila de ítems de 40 entre en 390 (2026-12-23).
+
 Anterior queda `disabled` en la primera página y Siguiente en la última.
 
 ## Eventos
@@ -54,4 +56,4 @@ Anterior queda `disabled` en la primera página y Siguiente en la última.
 
 ## Pendientes (TODO)
 
-- Con muchas páginas, en Mobile la fila pasa a dos líneas (Figma no muestra ese caso).
+- Mobile sin páginas vecinas (2026-12-23): Figma no muestra ese caso.

@@ -40,7 +40,7 @@ export class ChintCardProduct extends ChintElement {
 
     this._pillsSlot = slot('pills');
     // reserve-pills: sin pills, la fila queda reservada (una pill invisible) para que los nombres de una misma fila
-    // de la grilla queden a la misma altura (EXPLORACIÓN, 2026-12-23).
+    // de la grilla queden a la misma altura (2026-12-23).
     this._ghost = el('chint-tag-feature', { class: 'ghost', 'aria-hidden': 'true' }, '0');
     const pills = (this._pills = el('div', { class: 'pills' }, this._pillsSlot, this._ghost));
 
