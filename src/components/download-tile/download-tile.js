@@ -52,9 +52,8 @@ export class ChintDownloadTile extends ChintElement {
     this._link = el('a', 'tile', {},
       this._stage,
       el('div', 'body', {},
-        el('div', 'text', {}, slot('title'), el('div', 'description role-body', {}, slot('description')),
-          el('span', 'action-label', {}, slot('action-label'))),
-        this._arrow));
+        el('div', 'text', {}, slot('title'), el('div', 'description role-body', {}, slot('description'))),
+        el('div', 'action', {}, el('span', 'action-label role-body-strong', {}, slot('action-label')), this._arrow)));
     this.shadowRoot.append(this._link);
   }
 

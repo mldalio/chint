@@ -9,7 +9,7 @@
   - `list`: hoja con encabezado `bg/brand` y filas de código y descripción.
   - `library`: un archivo por hoja con su ícono en `icon/brand` (`file-pdf` adelante, `drafting-compass` y `badge-check` atrás).
 - Hover (o foco de teclado): las hojas de atrás se abren en abanico y la de adelante sube; borde `border/brand`; la flecha pasa a `bg/brand` con ícono `icon/inverse`. Con `prefers-reduced-motion`, sin transición.
-- Abajo: título `role/heading-3` (h3 de la página por slot), bajada `role/body` en `text/secondary` y, a la derecha, solo la flecha (o la descarga) en círculo `bg/brand-subtle` de `size/thumbnail-sm`. Escenario en proporción 4:3.
+- Abajo: título `role/heading-3` (h3 de la página por slot), bajada `role/body` en `text/secondary` y acción `role/body-strong` en `text/link` con flecha en círculo `bg/brand-subtle` de `size/thumbnail-sm`, separada por un divisor `border/subtle`. Escenario en proporción 4:3.
 - `TODO` (diseño): proporción del escenario (16:10), tamaño y giros de las hojas y movimiento sin token.
 
 | Atributo | Valores |
@@ -22,7 +22,7 @@
 | --- | --- |
 | `title` | `<h3>` con el nombre |
 | `description` | bajada |
-| `action-label` | texto de la acción: no se ve, lo leen los lectores de pantalla junto con el link |
+| `action-label` | texto de la acción |
 | `sheet-front` · `sheet-left` · `sheet-right` | `<img>` opcional de la hoja de adelante y de las dos de atrás: reemplaza el dibujo de esa hoja, a sangre y recortada al formato A4 (`object-fit: cover`, desde arriba). Imágenes verticales en proporción A4, por ejemplo 840 × 1188 px, con `alt=""` (son decorativas) |
 
 ```html
