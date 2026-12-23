@@ -473,7 +473,7 @@
 
 > Página 04 Productos (`8:2`): secciones Desktop · 1440 (`1321:44155`), Desktop · 1920 (`1360:7784`), Wide · 2560 (`1360:10328`), Tablet · 768 (`1420:12659`) y Mobile · 390 (`1362:11743`). No es un componente de la página 00 Componentes: es la composición del listado.
 
-- `<chint-products-page data-category="<slug>" data-family="<slug>">` con el `<h1 slot="title">` de la página y la banda de videos por los slots `articles-title` y `articles`. Usa breadcrumbs, search/bar (buscador del nivel), results/toolbar (chips, cantidad, Ordenar por, vista), filter/group, filter/option, filter/drawer, chip/filter, card/product, product/related-row (vista lista provisoria), pagination, button y modal/product-downloads. Datos: `src/data/listado.js`.
+- `<chint-products-page data-category="<slug>" data-family="<slug>">` con el `<h1 slot="title">` de la página y la banda de videos por los slots `articles-title` y `articles`. Usa breadcrumbs, search/bar (buscador del nivel), results/toolbar (chips, cantidad, Ordenar por, vista), filter/group, filter/option, filter/drawer, chip/filter, card/product, product/related-row (vista lista provisoria), pagination, button y modal/product-downloads. Datos: `src/data/listado.js` (catálogo guardado en la sesión, decisión 2026-12-23). Accesibilidad: «Ir a los resultados», navegación en `<nav>`, foco en la primera card nueva con «Cargar más» y «Reintentar» si falla la carga.
 
 ## Nosotros (página)
 

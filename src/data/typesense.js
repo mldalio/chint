@@ -21,14 +21,20 @@ export async function search(params) {
 }
 
 /**
- * Todos los documentos de una búsqueda: la primera página dice cuántos hay y el resto se pide en paralelo.
+ * Todos los documentos de una búsqueda, en páginas de MAX_PER_PAGE.
+ * Con `expected` (cuántos había la vez anterior) se piden todas las páginas a la vez, sin esperar a la primera para
+ * saber cuántas son; si ahora hay más, se piden las que faltan. Sin `expected`, la primera página dice cuántas pedir.
+ * @param {object} params
+ * @param {{ expected?: number }} [options]
  * @returns {Promise<{ found: number, documents: object[] }>} documentos en el orden de Typesense
  */
-export async function searchAll(params) {
-  const first = await search({ ...params, per_page: MAX_PER_PAGE, page: 1 });
-  const pages = Math.ceil(first.found / MAX_PER_PAGE);
-  const rest = await Promise.all(Array.from({ length: Math.max(0, pages - 1) }, (_, i) => search({ ...params, per_page: MAX_PER_PAGE, page: i + 2 })));
-  return { found: first.found, documents: [first, ...rest].flatMap((r) => r.hits.map((h) => h.document)) };
+export async function searchAll(params, { expected = 0 } = {}) {
+  const page = (n) => search({ ...params, per_page: MAX_PER_PAGE, page: n });
+  const guessed = Math.max(1, Math.ceil(expected / MAX_PER_PAGE));
+  const results = await Promise.all(Array.from({ length: guessed }, (_, i) => page(i + 1)));
+  const pages = Math.ceil(results[0].found / MAX_PER_PAGE);
+  if (pages > guessed) results.push(...await Promise.all(Array.from({ length: pages - guessed }, (_, i) => page(guessed + i + 1))));
+  return { found: results[0].found, documents: results.slice(0, Math.max(1, pages)).flatMap((r) => r.hits.map((h) => h.document)) };
 }
 
 /** Valor para filter_by entre comillas invertidas (los SKU llevan espacios, `/` y paréntesis). */

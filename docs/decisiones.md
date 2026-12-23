@@ -1014,3 +1014,19 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Storybook sigue el código, no Figma: toda prop de diseño que existe en el componente (type, size, fill, layout…) va en la story **Variants**; los estados de datos o interacción en **States**; el resto con los nombres fijos Playground, Variants, States, Content, Constraints, Interaction.
 - Las pruebas visuales no se vuelven stories: viven en una rama `explore/<tema>` sin mergear (AGENTS.md · Storybook). Una variante pasa a Variants solo cuando se decide quedarse con ella.
 - field/dropdown: `fill` tiene un solo gris (`bg/subtle`, el de Contacto). Se quitó `bg/soft` como valor por defecto porque ninguna pantalla lo usaba desde que results/toolbar pasó a Type=text.
+
+## 2026-12-23 — Carga más rápida del catálogo y del listado
+
+- Diagnóstico: cada página bajaba el catálogo entero de Typesense (1216 documentos, ~750 KB sin comprimir: el nginx de Typesense no usa gzip), esperaba los accesorios inferidos y las 20 planillas de compatibilidad (~480 KB; en Webflow, 21 pedidos con 404) y después pedía los nombres de los filtros. Todo en cadena y en cada página.
+- `loadCatalog()` ya no espera los accesorios: `loadAccessories()` es aparte y solo lo pide la ficha.
+- Con Typesense, el catálogo y los nombres de los filtros se guardan en `sessionStorage` por 30 minutos (`chint:catalogo`, `chint:catalogo-filtros`): las páginas siguientes de la visita no los vuelven a pedir. Un cambio en Typesense tarda como mucho 30 minutos en verse en una pestaña abierta.
+- Las páginas del catálogo se piden todas a la vez con la cantidad de la visita anterior (`localStorage`, `chint:catalogo-total`); si ahora hay más, se piden las que faltan.
+- `<chint-products-page>`: el panel de filtros de Mobile arma cada filtro al abrirlo; «Ir a los resultados»; navegación en `<nav>`; chips con el nombre del filtro en su `aria-label`; foco en la primera card nueva con «Cargar más»; «Reintentar» si falla la carga.
+- Modal de descargas (04 Productos y 05 Descargas): se abre sin esperar el documento completo del producto; los datos de la ficha técnica llegan en segundo plano y el PDF los espera al descargar.
+- Pendiente (equipo): activar gzip en el nginx de Typesense; a mediano plazo, pedir a Typesense solo la página visible y los conteos (`filter_by`, `facet_by`) en lugar del catálogo entero.
+
+## 2026-12-23 — Ancho máximo del contenido: 1440 px
+
+- `layout/max-width` pasa de 1792 a 1440 px, como macroled.com.ar. Es el ancho del contenido; `layout/gutter` va por fuera.
+- Los bloques a pantalla completa no cambian: fondos de banda (`bg/subtle`, `bg/soft`, `bg/inverse`), hero de 01 Home, encabezados con foto de 05 Descargas y 09 Contacto, navbar, mega menú y footer siguen a sangre; solo su contenido se centra en 1440.
+- Hasta que se cambie en Figma, es un override en `tokens/overrides.json` (pendiente en DESIGN.md §12).

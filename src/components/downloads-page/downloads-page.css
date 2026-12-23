@@ -85,7 +85,7 @@
 
 .status {
   margin: 0;
-  padding: var(--chint-space-section-padding-top) var(--chint-layout-gutter);
+  padding: var(--chint-space-section-padding-top) max(var(--chint-layout-gutter), (100% - var(--chint-layout-max-width)) / 2);
   color: var(--chint-color-text-tertiary);
 }
 

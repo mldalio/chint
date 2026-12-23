@@ -49,16 +49,23 @@ Filtros, texto buscado, orden y página quedan en la URL (`history.replaceState`
 
 ## Estados
 
-- Cargando: `aria-busy="true"` y «Cargando productos…» (`role="status"`).
-- Error de datos: «No se pudieron cargar los productos.» · Slug inexistente: «No encontramos esta categoría.»
+- Cargando: `aria-busy="true"` y «Cargando productos…» (`role="status"`). El catálogo queda guardado en la sesión
+  (`src/data/catalogo.js`, 30 min): las páginas siguientes de la visita no lo vuelven a pedir.
+- Error de datos: «No se pudieron cargar los productos.» con «Reintentar» (button Secondary) · Slug inexistente: «No encontramos esta categoría.»
 - Sin resultados con los filtros: «No hay productos con estos filtros.» (las opciones en 0 quedan deshabilitadas, así que solo pasa con una URL armada a mano). Sin resultados para el texto buscado: «No encontramos productos para “…”. Probá con otro código o modelo.» (como el buscador del navbar).
 - Imagen de la base que no carga: se quita y se ve placeholder/image.
 
 ## Accesibilidad
 
-- Columna lateral como `<aside>` con nombre (Familia · Subfamilia · Filtros). Grilla como región «Productos»; al cambiar de página recibe el foco.
+- Columna lateral como `<aside aria-label="Filtros">`; la navegación al nivel siguiente va adentro en un `<nav>` con nombre (Familia · Subfamilia). Grilla como región «Productos»; al cambiar de página recibe el foco.
+- «Ir a los resultados» (≥ 1024): link de salto oculto hasta recibir el foco, antes de la columna de filtros; lleva el foco a la grilla.
+- «Cargar más productos» pasa el foco a la primera card nueva.
 - La cantidad de productos se anuncia (`aria-live="polite"`) al filtrar.
-- Chips con nombre «Quitar filtro: <valor>».
+- Chips con nombre «Quitar filtro <filtro>: <valor>» (el texto visible sigue siendo solo el valor).
+
+## Rendimiento
+
+- El panel de filtros de Tablet y Mobile arma las opciones de cada filtro la primera vez que se abre su Detalle (antes se creaban todas al cargar, también en Desktop).
 
 ## Pendientes (TODO)
 

@@ -52,7 +52,9 @@ const T = {
   filtersCount: (n) => `Filtros (${n})`,
   clear: 'Borrar filtros',
   apply: (n) => `Ver ${fmt.format(n)} resultados`,
-  removeChip: (v) => `Quitar filtro: ${v}`,
+  removeChip: (label, v) => `Quitar filtro ${label}: ${v}`,
+  skip: 'Ir a los resultados',
+  retry: 'Reintentar',
   count: (shown, total) => (shown === total ? `${fmt.format(total)} productos` : `${fmt.format(shown)} de ${fmt.format(total)} productos`),
   loadMore: 'Cargar más productos',
   results: 'Productos',
@@ -95,11 +97,12 @@ export class ChintProductsPage extends ChintElement {
 
   render() {
     this._mobile = matchMedia('(max-width: 767px)');
-    // Columna lateral desde 1024; por debajo, «Ver subfamilias» y «Filtros» abren el drawer (nota de Figma).
-    this._compact = matchMedia('(max-width: 1023px)');
-    this._mobile.addEventListener('change', () => { this._layoutSearch(); this._renderResults(); });
+    this._onMedia = () => { this._layoutSearch(); this._renderResults(); };
 
     this._status = el('p', { class: 'status role-body', role: 'status' });
+    // Error de carga: «Reintentar» vuelve a pedir los datos (el catálogo no queda guardado si falló).
+    this._retry = el('chint-button', { type: 'secondary', class: 'retry', hidden: true }, T.retry);
+    this._retry.addEventListener('click', () => this._load());
     this._root = el('div', { class: 'page' });
     // Banda «Videos y notas» (contenido del CMS de Webflow): solo se muestra si llegan artículos.
     this._articlesSlot = el('slot', { name: 'articles' });
@@ -117,8 +120,17 @@ export class ChintProductsPage extends ChintElement {
       el('div', { class: 'body' },
         el('div', { class: 'aside' }, sk.filters(3)),
         el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar()), sk.cards(6, { bleed: true }))));
-    this.shadowRoot.append(this._status, this._skeleton, this._root, this._articles, this._modal);
+    this.shadowRoot.append(this._status, this._retry, this._skeleton, this._root, this._articles, this._modal);
     this._root.addEventListener('chint:downloads', (e) => this._openDownloads(e.target.closest('[data-slug]')?.dataset.slug));
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this._mobile.addEventListener('change', this._onMedia);
+  }
+
+  disconnectedCallback() {
+    this._mobile?.removeEventListener('change', this._onMedia);
   }
 
   update(name) {
@@ -137,6 +149,7 @@ export class ChintProductsPage extends ChintElement {
    */
   async _load({ live = false } = {}) {
     const ticket = (this._ticket = Symbol());
+    this._retry.hidden = true;
     if (!live) {
       this.setAttribute('aria-busy', 'true');
       this._status.textContent = T.loading;
@@ -157,8 +170,10 @@ export class ChintProductsPage extends ChintElement {
       if (ticket !== this._ticket) return;
       console.error(e);
       this._status.textContent = T.error;
+      this._status.hidden = false;
+      this._retry.hidden = false;
       this.removeAttribute('aria-busy');
-    setLoading(this._skeleton, this._status, false);
+      setLoading(this._skeleton, this._status, false);
       return;
     }
     if (ticket !== this._ticket) return;
@@ -276,12 +291,19 @@ export class ChintProductsPage extends ChintElement {
     };
     this._search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 300); });
     this._search.addEventListener('chint:search-submit', (e) => { e.preventDefault(); run(); });
-    const header = el('div', { class: 'header' }, titleRow);
+    // Salto a los resultados (≥ 1024): la columna de filtros va antes de la grilla. Oculto hasta recibir el foco.
+    const skip = el('a', { class: 'skip role-body-strong', href: '#' }, T.skip);
+    skip.addEventListener('click', (e) => {
+      e.preventDefault();
+      this._list.focus();
+    });
+    const header = el('div', { class: 'header' }, titleRow, skip);
     this._layoutSearch();
 
-    // Columna lateral (≥ 1024): navegación (Productos, categoría) y, debajo, los filtros técnicos (categoría, familia).
-    const aside = el('aside', { class: 'aside', 'aria-label': L.nav ? L.nav.title : T.filters });
-    if (L.nav) aside.append(el('chint-filter-group', { open: true }, el('span', { slot: 'title' }, L.nav.title), this._navOptions(L.nav)));
+    // Columna lateral (≥ 1024): navegación (Productos, categoría) en un <nav> y, debajo, los filtros técnicos
+    // (categoría, familia).
+    const aside = el('aside', { class: 'aside', 'aria-label': T.filters });
+    if (L.nav) aside.append(el('nav', { class: 'nav', 'aria-label': L.nav.title }, el('chint-filter-group', { open: true }, el('span', { slot: 'title' }, L.nav.title), this._navOptions(L.nav))));
     this._asideFilters = el('div', { class: 'filters' });
     aside.append(this._asideFilters);
 
@@ -333,7 +355,18 @@ export class ChintProductsPage extends ChintElement {
 
     this._list = el('div', { class: 'results', role: 'region', 'aria-label': T.results, tabindex: '-1' });
     this._more = el('chint-button', { type: 'secondary', class: 'more', 'show-right-icon': true }, T.loadMore);
-    this._more.addEventListener('click', () => { this._to += 1; this._writeState(); this._renderResults(); });
+    // «Cargar más»: el foco pasa a la primera card nueva, para seguir desde ahí con el teclado o el lector.
+    this._more.addEventListener('click', () => {
+      const before = this._list.children.length;
+      this._to += 1;
+      this._writeState();
+      this._renderResults();
+      const first = this._list.children[before];
+      if (first) {
+        first.tabIndex = -1;
+        first.focus();
+      }
+    });
     this._pagination = el('chint-pagination', { class: 'pagination' });
     this._pagination.addEventListener('chint:page', (e) => {
       this._from = this._to = e.detail.page;
@@ -378,7 +411,13 @@ export class ChintProductsPage extends ChintElement {
 
   _showSheetDetail(key, label) {
     this._sheetKey = key;
-    this._sheetDetail.replaceChildren(this._sheetPanes.get(key));
+    // Las opciones de un filtro en el panel se arman la primera vez que se abre su Detalle (antes se creaban todas
+    // al cargar, aunque el panel no se abriera nunca en Desktop).
+    let pane = this._sheetPanes.get(key);
+    const fresh = !(pane instanceof Element) && !pane.pane;
+    if (!(pane instanceof Element)) pane = pane.buildPane();
+    this._sheetDetail.replaceChildren(pane);
+    if (fresh) this._syncFilters();
     this._sheetList.hidden = true;
     this._sheetDetail.hidden = false;
     this._sheetBack.hidden = false;
@@ -416,12 +455,13 @@ export class ChintProductsPage extends ChintElement {
           return opt;
         });
         const aside = el('chint-filter-group', { type: 'box', open: i < OPEN_FILTERS, 'max-options': MAX_FILTER_OPTIONS }, el('span', { slot: 'title' }, g.label), make('aside', 'options'));
-        // Panel de Tablet y Mobile: una fila por filtro en la Lista y sus opciones (checkbox) en el Detalle.
-        const pane = el('div', { class: 'sheet-pane', role: 'group', 'aria-label': g.label }, make('drawer', null));
+        // Panel de Tablet y Mobile: una fila por filtro en la Lista y sus opciones (checkbox) en el Detalle, que se
+        // arma al abrirlo (buildPane, desde _showSheetDetail).
         const valueEl = el('span', { slot: 'value' }, '');
         const row = el('chint-filter-menu-row', { 'data-key': g.key }, g.label, valueEl);
         row.addEventListener('click', () => this._showSheetDetail(g.key, g.label));
-        entry = { aside, pane, row, valueEl, options };
+        entry = { aside, pane: null, row, valueEl, options };
+        entry.buildPane = () => (entry.pane ??= el('div', { class: 'sheet-pane', role: 'group', 'aria-label': g.label }, make('drawer', null)));
         this._groupCache.set(id, entry);
       }
       return { g, entry };
@@ -433,13 +473,13 @@ export class ChintProductsPage extends ChintElement {
     };
     place(this._asideFilters, shown.map(({ entry }) => entry.aside));
     place(this._sheetList, [...this._hierarchyRows, ...shown.map(({ entry }) => entry.row)]);
-    this._options = shown.flatMap(({ entry }) => entry.options);
+    this._shownEntries = shown.map(({ entry }) => entry);
     // Lo que ya no se muestra sale de los mapas del panel; lo mostrado entra (la fila y el detalle por clave).
     for (const key of [...this._sheetRows.keys()]) if (!this._hierarchyRows.some((r) => r.dataset.key === key)) this._sheetRows.delete(key);
     for (const key of [...this._sheetPanes.keys()]) if (!this._hierarchyRows.some((r) => r.dataset.key === key)) this._sheetPanes.delete(key);
     for (const { g, entry } of shown) {
       this._sheetRows.set(g.key, { row: entry.row, valueEl: entry.valueEl });
-      this._sheetPanes.set(g.key, entry.pane);
+      this._sheetPanes.set(g.key, entry);
     }
     this._syncFilters();
   }
@@ -479,7 +519,8 @@ export class ChintProductsPage extends ChintElement {
       return;
     }
     const byKey = new Map(groups.map((g) => [g.key, new Map(g.options.map((o) => [o.value, o]))]));
-    for (const { key, value, el: opt } of this._options ?? []) {
+    // Las opciones del panel entran en entry.options cuando se arma su Detalle: se leen cada vez.
+    for (const { key, value, el: opt } of (this._shownEntries ?? []).flatMap((e) => e.options)) {
       const o = byKey.get(key)?.get(value);
       if (!o) continue;
       opt.querySelector('[slot="count"]').textContent = fmt.format(o.count);
@@ -491,8 +532,10 @@ export class ChintProductsPage extends ChintElement {
 
     // Chips de lo aplicado, con × (el único lugar donde se usan chips); «Borrar filtros» lo pone results/toolbar.
     for (const c of this._toolbar.querySelectorAll('[slot="applied"]')) c.remove();
+    // El aria-label nombra el filtro («Quitar filtro Corriente: 10A»): el valor solo puede ser ambiguo.
+    const labelOf = (key) => this._listing.filters.find((f) => f.key === key)?.label ?? key;
     this._toolbar.append(...applied.map(({ key, value }) => {
-      const chip = el('chint-chip-filter', { slot: 'applied', selected: true, 'show-close': true, 'aria-label': T.removeChip(value) }, value);
+      const chip = el('chint-chip-filter', { slot: 'applied', selected: true, 'show-close': true, 'aria-label': T.removeChip(labelOf(key), value) }, value);
       chip.addEventListener('change', () => this._toggle(key, value, false));
       return chip;
     }));

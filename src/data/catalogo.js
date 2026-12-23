@@ -2,7 +2,9 @@
 // Los demás archivos de src/data/ trabajan con el modelo normalizado de acá y no saben de dónde salen los datos.
 //
 //   loadCatalog()          → todos los productos (campos livianos, sin especificaciones) y lo que se deriva de ellos:
-//                            filtros de cada familia, chips de las cards y grupos de variantes. Se carga una vez.
+//                            filtros de cada familia, chips de las cards y grupos de variantes. Se carga una vez por
+//                            página y se guarda en sessionStorage (CACHE_TTL) para las páginas siguientes.
+//   loadAccessories()      → accesorios y compatibilidad (PROVISORIO): solo los pide la ficha, no el catálogo.
 //   getDocument(sku)       → el documento completo de un SKU (con especificaciones), para la ficha.
 //   getLabels()            → nombre visible de cada campo de filtro (sale de especificaciones.nombre).
 //   searchSkus(query, …)   → SKU que coinciden con el texto, en orden de relevancia.
@@ -83,11 +85,39 @@ function toProduct(d) {
   };
 }
 
+// ---------- Caché de la sesión ----------
+
+// El sitio es multipágina: sin caché, cada página bajaba el catálogo entero otra vez. Se guarda en sessionStorage
+// (se borra al cerrar la pestaña) durante CACHE_TTL; un cambio en Typesense tarda como mucho eso en verse.
+// La versión incluye la fuente, la colección y los campos: si cambian, lo guardado no se usa. Se calcula al leer
+// (la demo de error cambia la colección en tiempo de ejecución).
+const CACHE_TTL = 30 * 60 * 1000;
+const cacheVersion = () => [source, TS.host, TS.collection, FX.productsUrl, LIGHT_FIELDS.join(',')].join('|');
+const session = {
+  read(key) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key));
+      return saved && saved.version === cacheVersion() && Date.now() - saved.time < CACHE_TTL ? saved.value : null;
+    } catch { return null; }
+  },
+  write(key, value) {
+    // Sin espacio o sin almacenamiento (modo privado): se sigue sin caché.
+    try { sessionStorage.setItem(key, JSON.stringify({ version: cacheVersion(), time: Date.now(), value })); } catch { /* sin caché */ }
+  },
+};
+const CATALOG_KEY = 'chint:catalogo';
+const LABELS_KEY = 'chint:catalogo-filtros';
+/** Cuántos documentos había la última vez (localStorage): permite pedir todas las páginas a la vez. */
+const TOTAL_KEY = 'chint:catalogo-total';
+
 // ---------- Fuentes ----------
 
 const typesenseSource = {
   async documents() {
-    const { documents } = await searchAll({ q: '*', include_fields: LIGHT_FIELDS.join(',') });
+    let expected = 0;
+    try { expected = Number(localStorage.getItem(TOTAL_KEY)) || 0; } catch { /* sin almacenamiento */ }
+    const { found, documents } = await searchAll({ q: '*', include_fields: LIGHT_FIELDS.join(',') }, { expected });
+    try { localStorage.setItem(TOTAL_KEY, String(found)); } catch { /* sin almacenamiento */ }
     return documents;
   },
   async document(sku) {
@@ -271,7 +301,18 @@ function variantGroups(products, families) {
 
 // ---------- Carga ----------
 
-async function loadAccessories() {
+let accessories = null;
+/**
+ * Accesorios y compatibilidad de la ficha. Antes los esperaba loadCatalog() y los pagaban todas las páginas (~480 KB y,
+ * en Webflow, 21 pedidos que terminan en 404); ahora solo los pide la ficha.
+ * @returns {Promise<object | null>}
+ */
+export function loadAccessories() {
+  accessories ??= fetchAccessories();
+  return accessories;
+}
+
+async function fetchAccessories() {
   // PROVISORIO: accesorios inferidos (typesense.config.js · accessoriesUrl). Nunca en producción.
   // REEMPLAZO: cuando grupo_accesorio y compatible_con estén cargados en Typesense, los accesorios de un producto
   // salen de compatible_con (filter_by) y su grupo de grupo_accesorio; este JSON y esta función se borran.
@@ -294,11 +335,17 @@ let catalog = null;
  *   products: object[], bySku: Map<string, object>, bySlug: Map<string, object>,
  *   families: Map<string, { navigation: 'category' | 'filters', types: boolean, filters: string[] }>,
  *   groups: Map<string, { id: string, axes: string[], skus: string[] }>,
- *   acc: object | null,
  * }>}
  */
 export function loadCatalog() {
-  catalog ??= Promise.all([src.documents(), loadAccessories()]).then(([docs, acc]) => {
+  catalog ??= (async () => {
+    // Fixture: es un archivo local y no entra en sessionStorage (lleva las especificaciones); sin caché.
+    const cached = source === 'typesense';
+    let docs = cached ? session.read(CATALOG_KEY) : null;
+    if (!docs) {
+      docs = await src.documents();
+      if (cached) session.write(CATALOG_KEY, docs);
+    }
     const products = docs.map(toProduct);
     const families = new Map([...groupBy(products, (p) => p.family)].map(([code, members]) => [code, familyInfo(members)]));
     for (const p of products) {
@@ -312,9 +359,8 @@ export function loadCatalog() {
       bySlug: new Map(products.map((p) => [p.slug, p])),
       families,
       groups,
-      acc,
     };
-  });
+  })();
   // Si falla (sin conexión), el próximo pedido vuelve a intentar.
   catalog.catch(() => { catalog = null; });
   return catalog;
@@ -339,6 +385,10 @@ let labels = null;
  * @returns {Promise<Record<string, string>>}
  */
 export function getLabels() {
+  // Guardados en la sesión con el catálogo: solo la primera página de la visita los pide (un pedido más, después
+  // del catálogo, porque se necesita un SKU con cada dato).
+  const saved = labels ? null : session.read(LABELS_KEY);
+  if (saved) labels = Promise.resolve(saved);
   labels ??= loadCatalog().then(async ({ products }) => {
     const skus = new Set();
     for (const key of ATTRIBUTE_FILTERS) {
@@ -348,6 +398,7 @@ export function getLabels() {
     const docs = await src.documentsBySku([...skus]);
     const out = {};
     for (const d of docs) for (const e of d.especificaciones ?? []) if (ATTRIBUTE_FILTERS.includes(e.campo)) out[e.campo] ??= e.nombre;
+    session.write(LABELS_KEY, out);
     return out;
   });
   labels.catch(() => { labels = null; });

@@ -3,7 +3,7 @@
 // La interfaz (getProductPage, getProductDownloads, getProductCards) no cambia.
 // Lo provisorio (decisiones 2026-11-30 y 2026-12-01): accesorios inferidos, grupos de especificaciones, variantes y
 // productos relacionados.
-import { loadCatalog, getDocument, getLabels } from './catalogo.js';
+import { loadCatalog, loadAccessories, getDocument, getLabels } from './catalogo.js';
 import { skuToSlug } from './slug.js';
 import { familyHref } from './familias.js';
 import { familyName, macroName } from './nombres.js';
@@ -182,7 +182,8 @@ function accessoryBlocks(groups) {
  * @returns {Promise<null | { product, breadcrumbs, specGroups, variants, accessories, compatible, documents, related, familyHref }>}
  */
 export async function getProductPage(slug) {
-  const { products, acc, bySku, bySlug, groups } = await loadCatalog();
+  // Los accesorios (PROVISORIO) se piden solo acá, en paralelo con el catálogo: el resto de las páginas no los usa.
+  const [{ products, bySku, bySlug, groups }, acc] = await Promise.all([loadCatalog(), loadAccessories()]);
   const p = bySlug.get(slug);
   if (!p) return null;
   const [doc, labels] = await Promise.all([getDocument(p.sku), getLabels()]);
@@ -242,17 +243,19 @@ export async function getProductPage(slug) {
  * La ficha técnica no es un archivo de la base: se genera al descargar (`sheet`). Faltan los demás tipos
  * (catálogo, manual, certificados, CAD). El ícono sale del tipo: datasheet · catalog · manual · certificate · cad.
  * @param {string} slug slug del SKU (skuToSlug)
- * @returns {Promise<null | { product: { sku, description, image }, files: Array<{ title, format, icon, href }> }>}
+ * @returns {Promise<null | { product: { sku, description, image }, files: Array<{ title, format, icon, href?, sheet?: Promise<object> }> }>}
+ *   sheet: datos de la ficha técnica, que llegan después (se pasan tal cual a openFichaTecnica o bindFichaDownload).
  */
 export async function getProductDownloads(slug) {
   const { bySlug } = await loadCatalog();
   const p = bySlug.get(slug);
   if (!p) return null;
-  let doc = null;
-  try { doc = await getDocument(p.sku); } catch { doc = null; }
+  // La ficha técnica necesita el documento completo (especificaciones), un pedido más a Typesense. Va en segundo
+  // plano: `sheet` es una promesa y el modal se abre sin esperarla (openFichaTecnica la espera al descargar).
+  const sheet = getDocument(p.sku).catch(() => null).then((doc) => productSheet(p, specGroups(p, doc)));
   return {
     product: { sku: p.sku, description: p.description, image: p.image },
-    files: [{ title: 'Ficha técnica', format: 'PDF', icon: 'datasheet', sheet: productSheet(p, specGroups(p, doc)) }],
+    files: [{ title: 'Ficha técnica', format: 'PDF', icon: 'datasheet', sheet }],
   };
 }
 

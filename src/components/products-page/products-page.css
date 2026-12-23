@@ -5,10 +5,12 @@
 /* Cargando · error · no encontrado (estados de datos de la demo). */
 .status {
   margin: 0;
-  padding: var(--chint-space-section-padding-top) var(--chint-layout-gutter);
+  padding: var(--chint-space-section-padding-top) max(var(--chint-layout-gutter), (100% - var(--chint-layout-max-width)) / 2);
   color: var(--chint-color-text-tertiary);
 }
 .status[hidden] { display: none; }
+/* «Reintentar» después de un error de carga (chint-button: [hidden] lo oculta la base). */
+.retry { margin-inline: var(--chint-layout-gutter); }
 
 /* Contenido alineado: gutter a los lados y ancho máximo layout/max-width. */
 .crumbs,
@@ -35,6 +37,25 @@
 .title-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--chint-space-gap-md); }
 .title { min-inline-size: 0; }
 
+/* «Ir a los resultados»: link de salto, oculto hasta que recibe el foco con el teclado. Solo desde 1024, donde la
+   columna de filtros va antes de la grilla. */
+.skip {
+  align-self: flex-start;
+  color: var(--chint-color-text-link);
+  text-decoration: underline;
+  border-radius: var(--chint-radius-xs);
+}
+.skip:not(:focus) {
+  position: absolute;
+  inline-size: 1px; block-size: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+
 /* Título del nivel (h1 del CMS por slot): role/heading-2. */
 ::slotted([slot="title"]),
 .fallback-title {
@@ -59,7 +80,7 @@
 }
 .aside { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); min-inline-size: 0; }
 /* Navegación: sin caja, con el aire de la caja de los filtros (Figma: 16 arriba y abajo). */
-.aside > chint-filter-group { padding-block: var(--chint-space-padding-md); }
+.nav > chint-filter-group { padding-block: var(--chint-space-padding-md); }
 .filters,
 .drawer-groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
 .filters:empty { display: none; }
@@ -89,6 +110,8 @@
   gap: var(--chint-space-gap-md);
 }
 .results:focus { outline: none; }
+/* Primera card nueva después de «Cargar más»: recibe el foco por código (tabindex -1), no es un control. */
+.results > [tabindex="-1"]:focus { outline: none; }
 /* Vista lista PROVISORIA: filas de product/related-row (Figma no tiene la vista Lista). */
 .results[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-sm); }
 .empty { grid-column: 1 / -1; margin: 0; color: var(--chint-color-text-tertiary); }
@@ -122,7 +145,8 @@
 /* ---------- Tablet y Mobile (< 1024): sin columna; navegación y filtros en el drawer ---------- */
 @media (max-width: 1023px) {
   .body { grid-template-columns: minmax(0, 1fr); }
-  .aside { display: none; }
+  .aside,
+  .skip { display: none; }
   .main { gap: var(--chint-space-gap-md); }
 }
 
