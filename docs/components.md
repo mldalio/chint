@@ -448,6 +448,7 @@
 
 ## product/related-group
 
+- 2026-12-23: imagen sobre un panel `bg/soft` (`radius/lg`, padding `space/padding/lg`, foto en `multiply`), como product/media de la ficha; espaciado parejo (padding `space/padding/md` en los cuatro lados y gap `space/gap/md` entre bloques; 2 columns `sm-md`); slot `badge`: chip «Nuevo» arriba a la izquierda de la imagen en `bg/accent-subtle`, `border/accent` y `text/accent`. Sin nodo en Figma; falta el dato de qué producto es nuevo.
 > Grupo de productos relacionados (repuestos, accesorios) con encabezado, filas en un slot y pie "Ver todo" opcional. Items: slot para product/related-row; el espaciado y los radios ya están resueltos, solo hay que soltar filas. Header y See more están expuestos para editar título, categoría, contador, descripción y texto del pie desde la instancia. Regla: Items muestra hasta 3 filas. Show see more = true solo si el total del grupo (Count) es mayor a 3; con 3 o menos se muestran todas las filas y no hay pie.
 
 - En código: slots `title` y `see-more`, filas hijas, `open` (acordeón), `expanded` (lista completa). La cantidad es la cantidad de filas.

@@ -66,7 +66,13 @@ export class ChintCardProduct extends ChintElement {
     const desc = (this._desc = el('div', { class: 'description' }, this._descSlot));
     const texts = el('div', { class: 'texts' }, code, desc);
     const info = el('div', { class: 'info' }, pills, texts);
-    const content = el('div', { class: 'content' }, media, info);
+    // Chip «Nuevo» (slot badge, 2026-12-23) arriba a la izquierda de la imagen. Va fuera del link de la imagen
+    // (que está oculto a lectores de pantalla) para que el texto se lea.
+    this._badgeSlot = slot('badge');
+    this._badge = el('span', { class: 'badge role-label-strong', hidden: '' }, this._badgeSlot);
+
+    const figure = el('div', { class: 'figure' }, media, this._badge);
+    const content = el('div', { class: 'content' }, figure, info);
 
     this._downloads = el('chint-button', { type: 'secondary', class: 'downloads' }, slot('downloads-label', 'Descargas'));
     this._downloads.addEventListener('click', () => {
@@ -80,7 +86,7 @@ export class ChintCardProduct extends ChintElement {
     this._status = el('span', { class: 'visually-hidden', role: 'status' });
 
     this.shadowRoot.append(content, actions, this._status);
-    for (const s of [this._imageSlot, this._pillsSlot, this._descSlot, this._nameSlot]) s.addEventListener('slotchange', () => this.update());
+    for (const s of [this._imageSlot, this._pillsSlot, this._descSlot, this._nameSlot, this._badgeSlot]) s.addEventListener('slotchange', () => this.update());
   }
 
   update() {
@@ -102,6 +108,7 @@ export class ChintCardProduct extends ChintElement {
     this._copy.hidden = !this.hasAttribute('show-copy-code');
 
     const has = (s) => s.assignedNodes({ flatten: true }).some((n) => n.nodeType === 1 || n.textContent.trim());
+    this._badge.hidden = !has(this._badgeSlot);
     this._placeholder.style.display = has(this._imageSlot) ? 'none' : '';
     const pills = has(this._pillsSlot);
     this._ghost.hidden = pills;

@@ -1,11 +1,12 @@
 /* <chint-card-product> · Figma: card/product (1291:14651). Solo tokens semánticos.
-   Desktop: borde border/subtle, radius/xl, padding space/padding/xl · md, gap xl-2xl entre contenido y acciones. */
+   Desktop: borde border/subtle, radius/xl. Espaciado parejo (2026-12-23): padding space/padding/md en los
+   cuatro lados y gap space/gap/md entre bloques (imagen, datos, acciones); antes padding xl · md y gap xl-2xl. */
 :host {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--chint-space-gap-xl-2xl);
-  padding: var(--chint-space-padding-xl) var(--chint-space-padding-md);
+  gap: var(--chint-space-gap-md);
+  padding: var(--chint-space-padding-md);
   background: var(--chint-color-bg-page);
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
   border-radius: var(--chint-radius-xl);
@@ -15,15 +16,43 @@
   box-sizing: border-box;
 }
 
-.content { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); }
+.content { display: flex; flex-direction: column; gap: var(--chint-space-gap-md); }
 
-/* Imagen: cuadrada, con aire lateral space/padding/xl-2xl. */
+/* Imagen: cuadrada, sobre un panel bg/soft (como product/media de la ficha, un tono más claro; 2026-12-23).
+   Radio radius/lg: un escalón menos que la card (con radius/xl desentonaba). */
 .media {
   display: grid;
   place-items: center;
-  padding-inline: var(--chint-space-padding-xl-2xl);
-  border-radius: var(--chint-radius-xs);
+  padding: var(--chint-space-padding-lg);
+  background: var(--chint-color-bg-soft);
+  border-radius: var(--chint-radius-lg);
   overflow: hidden;
+}
+
+/* Chip «Nuevo» (2026-12-23): slot badge, arriba a la izquierda del panel de la imagen.
+   Etiqueta, no botón: pastilla celeste de marca (CHINT Light Blue): bg/accent-subtle, borde interno border/accent y
+   role/label-strong en text/accent (≥ 4,5:1), como las etiquetas de acento. Probados antes: bg/brand (se confundía
+   con el botón Primary «Ver producto») y text/attention (el rojo resaltaba demasiado). */
+.figure { position: relative; isolation: isolate; }
+.badge {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--chint-space-padding-sm-md);
+  inset-inline-start: var(--chint-space-padding-sm-md);
+  padding-block: var(--chint-space-padding-xs);
+  padding-inline: var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-bg-accent-subtle);
+  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-accent);
+  color: var(--chint-color-text-accent);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.badge[hidden] { display: none; }
+:host([layout="mobile-2-columns" i]) .badge {
+  inset-block-start: var(--chint-space-padding-sm);
+  inset-inline-start: var(--chint-space-padding-sm);
+  padding-inline: var(--chint-space-padding-sm);
 }
 .media > * { grid-area: 1 / 1; }
 /* Con href, la imagen es un link a la ficha (2026-12-18). Hover: la foto crece apenas (solo transform). */
@@ -43,6 +72,8 @@ a.media[href] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   inline-size: 100%;
   aspect-ratio: 1;
   object-fit: contain;
+  /* Como product/media: funde el fondo blanco de las fotos con el panel. */
+  mix-blend-mode: multiply;
 }
 /* Sin imagen: placeholder/image en un cuadro del mismo tamaño. */
 .placeholder {
@@ -57,7 +88,7 @@ a.media[href] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   opacity: var(--chint-opacity-placeholder);
 }
 
-.info { display: flex; flex-direction: column; gap: var(--chint-space-gap-md); }
+.info { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
 /* Pills: <chint-tag-feature> por slot. TODO: gap de 4 en el primitivo space/4 (sin semántico): se usa space/gap/xs (4). */
 .pills { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-xs); }
 .pills[hidden], .description[hidden] { display: none; }
@@ -157,15 +188,17 @@ a.media[href] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* Layout=Mobile · 2 columns: sin radio, solo bordes inferior y derecho (grilla de dos columnas), padding sm-md,
    nombre role/body-strong, descripción role/label, botones apilados a todo el ancho. */
 :host([layout="mobile-2-columns" i]) {
-  gap: var(--chint-space-gap-md);
-  padding-inline: var(--chint-space-padding-sm-md);
+  /* Espaciado parejo un escalón más chico (2026-12-23): padding y gap entre bloques sm-md, gap interno sm. */
+  gap: var(--chint-space-gap-sm-md);
+  padding: var(--chint-space-padding-sm-md);
   border-width: 0 var(--chint-border-default) var(--chint-border-default) 0;
   border-radius: var(--chint-radius-none);
   box-shadow: none; /* grilla con divisores, no cards sueltas */
 }
-:host([layout="mobile-2-columns" i]) .info { gap: var(--chint-space-gap-sm-md); }
+:host([layout="mobile-2-columns" i]) .content { gap: var(--chint-space-gap-sm-md); }
+:host([layout="mobile-2-columns" i]) .info { gap: var(--chint-space-gap-sm); }
 :host([layout="mobile-2-columns" i]) .code { align-items: flex-start; }
 /* TODO: imagen de 140 × 140 sin token (en Figma desborda el padding de 32 de la card de 195); se usa el ancho disponible. */
-:host([layout="mobile-2-columns" i]) .media { padding-inline: var(--chint-space-padding-none); }
+:host([layout="mobile-2-columns" i]) .media { padding: var(--chint-space-padding-sm-md); }
 :host([layout="mobile-2-columns" i]) .actions { flex-direction: column; align-items: stretch; gap: var(--chint-space-gap-sm); }
 :host([layout="mobile-2-columns" i]) .actions chint-button { flex: none; }
