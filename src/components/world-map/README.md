@@ -3,7 +3,7 @@
 `<chint-world-map>` — mapa interactivo de la presencia de CHINT en el mundo, en «Sobre CHINT» de 01 Home.
 
 - **Figma:** sin nodo. Prueba del 2026-12-23, pedido del equipo (referencia: mapa de regiones de CHINT con anillos y conexiones). `TODO` (diseño): dibujar el set.
-- Mapa de puntos centrado en el Pacífico (Europa a la izquierda, América a la derecha): grilla de 2,5° generada desde Natural Earth 110m land (dominio público), dibujada como un solo trazo punteado en `border/strong` sobre `bg/subtle`, `radius/xl`.
+- Mapa de puntos centrado en el Pacífico (Europa a la izquierda, América a la derecha): grilla de 2,5° generada desde Natural Earth 110m land (dominio público), dibujada como un solo trazo punteado en `border/strong`, sin fondo propio (va sobre el fondo de la sección).
 - Cinco regiones (Europa · África y Medio Oriente · Asia Pacífico · Norteamérica · Sudamérica), cada una con halo `bg/accent`, anillo `border/brand` con dos tramos `bg/brand` que giran, anillo punteado exterior y un punto por país. Curvas `bg/accent` conectan las regiones.
 - **Interacción:** mouse sobre una región (o toque): la región se destaca (puntos llenos, nombres de los países sobre el mapa, conexiones en `border/brand` con flujo animado). Sin interacción, recorre las regiones cada 4 s mientras está a la vista; se pausa mientras el mouse está sobre el mapa. Empieza en Sudamérica.
 - **Argentina · Coresa Group:** punto más grande con doble pulso y un globo fijo `bg/brand` con `text/on-brand` y `elevation/overlay` a la izquierda del punto («Argentina» y «Coresa Group · Representante exclusivo»; en Mobile, una línea «Argentina · Coresa Group»). Siempre a la vista.

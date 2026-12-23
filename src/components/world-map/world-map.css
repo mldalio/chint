@@ -8,12 +8,8 @@
 }
 
 /* ── Mapa ── */
-.stage {
-  border-radius: var(--chint-radius-xl);
-  background: var(--chint-color-bg-subtle);
-  padding: var(--chint-space-padding-lg);
-  overflow: hidden;
-}
+/* Sin fondo propio (2026-12-23): el mapa va directo sobre el fondo de la sección (bg/page). */
+.stage { min-inline-size: 0; }
 .map {
   display: block;
   inline-size: 100%;
@@ -98,7 +94,7 @@
   font-weight: var(--chint-font-weight-bold);
   fill: var(--chint-color-text-primary);
   paint-order: stroke;
-  stroke: var(--chint-color-bg-subtle);
+  stroke: var(--chint-color-bg-page);
   stroke-width: 4;
   stroke-linejoin: round;
   opacity: 0;
@@ -162,7 +158,6 @@
 }
 
 @media (max-width: 767px) {
-  .stage { padding: var(--chint-space-padding-sm); }
   .label { display: none; }
   /* En Mobile, una sola línea: «Argentina · Coresa Group». */
   .badge { flex-direction: row; gap: var(--chint-space-gap-xs); padding: var(--chint-space-padding-2xs) var(--chint-space-padding-sm); }

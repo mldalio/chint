@@ -967,3 +967,4 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - **Pendiente (diseño):** sin nodo en Figma. **Pendiente (equipo):** confirmar regiones y países (hoy los de la referencia) y pasarlos a datos.
 - Pedido del equipo: el mapa va al costado, como estaba la imagen. Texto, botón y datos a la izquierda (2 de 5 columnas) y mapa a la derecha (3 de 5); por debajo de 1200 px el mapa pasa abajo. Nombres de países más grandes y Europa y África reacomodadas para que se lean con el mapa más angosto.
 - Pedido del equipo: sin leyenda ni lista de países debajo del mapa; queda solo el mapa con la animación y los nombres de los países sobre él. Argentina · Coresa Group más destacada: punto más grande con doble pulso y globo azul fijo.
+- Pedido del equipo: el mapa sin el fondo gris (`bg/subtle`); va directo sobre el blanco de la sección.
