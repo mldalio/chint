@@ -20,6 +20,13 @@ export const typesense = {
   /** Campos donde busca el texto, en orden de peso. */
   queryBy: 'descripcion,sku,sub_familia,familia,serie',
   /**
+   * Cantidad aproximada de documentos de la colección (1227 SKU el 2026-12-28). En la primera visita, sin el total
+   * guardado de la vez anterior, permite pedir todas las páginas del catálogo a la vez en lugar de esperar a la
+   * primera para saber cuántas son (auditoría AP-01). Si queda corta, searchAll pide las que faltan; si sobra, una
+   * página vacía de más.
+   */
+  catalogSizeHint: 1227,
+  /**
    * Campos que pueden ser filtros. Los cuatro primeros arman la navegación (categoría, familia, tipo de producto);
    * el resto son filtros de atributos. Los demás campos de la colección no son filtros.
    */

@@ -63,6 +63,8 @@ export const WithIcon = {
 
 /** Con `href` y control none: la fila es un link de navegación (subfamilias de 04 Productos); `selected` = página actual. */
 export const AsLink = {
+  // Andamiaje: opciones de navegación sueltas, sin la lista de la página.
+  parameters: { a11y: { config: { rules: [{ id: 'aria-required-children', enabled: false }] } } },
   render: () => `<div style="width:280px" role="list">
     <chint-filter-option control="none" href="#disyuntores" show-count>Disyuntores <span slot="count">120</span></chint-filter-option>
     <chint-filter-option control="none" href="#guardamotores" show-count selected>Guardamotores <span slot="count">34</span></chint-filter-option>

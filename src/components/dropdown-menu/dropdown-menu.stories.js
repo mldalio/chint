@@ -39,6 +39,8 @@ export const States = {
 
 /** Una opción, vacío y más de 6 opciones (scroll interno, alto máximo 6). */
 export const Content = {
+  // Falso positivo: axe no ve el rol que el host recibe por ElementInternals (auditoría 05 §4.1).
+  parameters: { a11y: { config: { rules: [{ id: 'aria-prohibited-attr', enabled: false }] } } },
   render: () => {
     const many = Array.from({ length: 14 }, (_, i) => opt([`op${i}`, `Opción número ${i + 1}`], i === 2 ? 'selected' : '')).join('');
     return grid([

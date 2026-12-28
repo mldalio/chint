@@ -65,7 +65,8 @@
 .track::-webkit-scrollbar { display: none; }
 ::slotted(*) { scroll-snap-align: start; min-inline-size: 0; }
 
-.dots { display: flex; align-items: center; justify-content: center; gap: var(--chint-space-gap-sm); }
+/* Puntos a 24 de centro a centro (8 + space/gap/md): el área táctil de 24 de cada uno no pisa la del vecino (AP-06, WCAG 2.5.8). */
+.dots { display: flex; align-items: center; justify-content: center; gap: var(--chint-space-gap-md); }
 
 /* Tablet (768–1023): 3 cards. */
 @media (max-width: 1023px) {
@@ -74,6 +75,10 @@
 /* Mobile: 1 card. */
 @media (max-width: 767px) {
   .track { --per-page: 1; }
+  /* Una card por página = muchos puntos: el pie pasa a flex y los puntos bajan de fila si no entran junto a las
+     flechas, para no generar scroll horizontal a 320 px (AP-07, WCAG 1.4.10). */
+  .footer { display: flex; align-items: center; justify-content: space-between; }
+  .footer .dots { flex: 1 1 0; min-inline-size: 0; flex-wrap: wrap; }
 }
 
 /* ── bleed (exploración 2026-12-16, TODO diseño: sin nodo en Figma) ───────────────────────────────

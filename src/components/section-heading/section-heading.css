@@ -42,6 +42,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--chint-space-gap-sm);
+  /* Área táctil mínima de 24 (WCAG 2.5.8, AP-06): el texto de 16 de alto no alcanza en Mobile.
+     TODO (token): sin medida semántica de área táctil; se usa icon/lg (24). */
+  min-block-size: var(--chint-icon-lg);
   color: var(--chint-color-text-link);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;

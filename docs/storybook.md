@@ -45,6 +45,7 @@ npm run test:run                  # una pasada por todas las stories
 npm test                          # modo observador: vuelve a correr lo que cambia
 ```
 
+- axe corre en modo `error` con las reglas WCAG 2.2 A y AA, sin best-practice (`.storybook/preview.js`, desde la auditoría del 2026-12-28; antes era `todo` y solo avisaba). Si una story no puede pasar una regla por andamiaje (un caso sin texto a propósito, piezas sueltas sin su contenedor) o por un falso positivo conocido (roles de `ElementInternals`), se apaga **solo esa regla en esa story**, con un comentario que diga por qué: `parameters: { a11y: { config: { rules: [{ id: 'button-name', enabled: false }] } } }`. Nunca `test: 'todo'` para toda una story.
 - También se corren desde Storybook, en el panel de pruebas de la barra lateral.
 - Correr `npm run test:run` antes de mergear a `main`, junto con `npm run build`.
 - `focusInside` (`helpers.js`) enfoca el host cuando el componente es enfocable en el host (filter/option, variant/option, variant/table-row) y si no, el primer elemento enfocable de su Shadow DOM.

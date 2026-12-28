@@ -33,7 +33,8 @@
   outline-offset: 2px;
 }
 
-.inline-label { flex: none; color: var(--chint-color-text-secondary); white-space: nowrap; }
+/* Puede achicarse (con «…») si el control queda angosto, por ejemplo con la fuente del navegador agrandada (AP-08). */
+.inline-label { flex: 0 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; color: var(--chint-color-text-secondary); white-space: nowrap; }
 .value {
   flex: 1 1 0;
   min-inline-size: 0;

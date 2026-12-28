@@ -26,6 +26,10 @@ export default {
     layout: 'padded',
     viewport: { options: VIEWPORTS },
     controls: { expanded: true },
+    // axe hace fallar la prueba (auditoría ST-01). Antes era 'todo' (solo aviso). Las stories de andamiaje que no
+    // pueden pasar (contenido vacío a propósito, piezas sueltas sin su contenedor) lo bajan a 'todo' con un comentario.
+    // Solo reglas WCAG 2.2 A y AA (sin best-practice), como la auditoría del 2026-12-28.
+    a11y: { test: 'error', options: { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } } },
     options: {
       storySort: {
         order: ['Bienvenida', 'Fundamentos', 'Navegación', 'Acciones', 'Controles y formularios',

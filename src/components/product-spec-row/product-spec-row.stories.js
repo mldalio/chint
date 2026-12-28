@@ -14,7 +14,8 @@ const row = ({ label, value, info }) => `
 export default {
   title: 'Contenido y datos/product-spec-row',
   tags: ['autodocs'],
-  parameters: { docs: { description: { component: readme } } },
+  // Andamiaje: las filas van sueltas, sin la tabla de product/spec-group (role="row" pide un role="table").
+  parameters: { docs: { description: { component: readme } }, a11y: { config: { rules: [{ id: 'aria-required-parent', enabled: false }] } } },
   args: { label: 'Tensión de bobina', value: '220 VCA', info: 'Tensión de alimentación de la bobina.' },
   argTypes: {
     label: { control: 'text', description: 'Slot label (característica)' },

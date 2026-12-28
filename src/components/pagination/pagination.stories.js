@@ -55,8 +55,8 @@ export const Interaction = {
     const host = canvasElement.querySelector('chint-pagination');
     const onPage = fn();
     host.addEventListener('chint:page', (e) => onPage(e.detail.page));
-    const items = [...host.shadowRoot.querySelectorAll('chint-pagination-item')];
-    const four = items.find((i) => i.textContent.trim() === '4');
+    // data-page="4": la página 4 en Desktop, o «Siguiente» en Mobile (sin páginas vecinas).
+    const four = host.shadowRoot.querySelector('chint-pagination-item[data-page="4"]');
     four.shadowRoot.querySelector('button').click();
     await expect(onPage).toHaveBeenCalledWith(4);
   },

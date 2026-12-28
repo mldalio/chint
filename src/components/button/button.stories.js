@@ -58,6 +58,8 @@ export const States = {
 
 /** Íconos presentes y ausentes, y etiquetas de largo distinto. */
 export const Content = {
+  // Andamiaje: incluye un caso sin texto a propósito (sin nombre accesible).
+  parameters: { a11y: { config: { rules: [{ id: 'button-name', enabled: false }] } } },
   render: () => grid([
     ['sin íconos', button({ label: 'Ver productos' })],
     ['ícono izquierdo', button({ label: 'Filtros', type: 'secondary', 'show-left-icon': true })],

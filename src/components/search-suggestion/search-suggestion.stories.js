@@ -46,6 +46,8 @@ export const States = {
 
 /** Nombre largo, sin meta y sin imagen (placeholder). */
 export const Content = {
+  // Andamiaje: incluye un caso sin texto a propósito (sin nombre accesible).
+  parameters: { a11y: { config: { rules: [{ id: 'link-name', enabled: false }] } } },
   render: () => grid([
     ['nombre y meta largos', list(item({ name: 'Interruptor automático termomagnético NXB-63 3P 25A curva C 6kA riel DIN', meta: 'Protección y maniobra · Interruptores termomagnéticos · Corriente nominal 25 A · 3 polos', 'show-thumbnail': true, href: '#' }))],
     ['sin meta', list(item({ name: 'NXC-25', 'show-thumbnail': true, href: '#' }))],
@@ -55,5 +57,7 @@ export const Content = {
 
 /** El ancho del contenedor no es el de la pantalla. */
 export const Constraints = {
+  // Andamiaje: sugerencias sueltas, sin la lista de search/results.
+  parameters: { a11y: { config: { rules: [{ id: 'aria-required-parent', enabled: false }] } } },
   render: () => [240, 320].map((w) => box(w, item({ name: 'Interruptor automático termomagnético NXB-63 3P 25A', meta: 'Protección y maniobra · Interruptores', 'show-thumbnail': true, href: '#', size: 'sm' }))).join(''),
 };

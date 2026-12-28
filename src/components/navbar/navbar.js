@@ -96,8 +96,6 @@ export class ChintNavbar extends ChintElement {
     this._areaBody = el('div', { class: 'area-body' }, el('div', { class: 'area-head' }, this._areaTitle, this._areaSeeAll), this._cards);
     this._areaBody.addEventListener('scroll', () => this._syncAreaScroll(), { passive: true });
     this._areaObserver = new ResizeObserver(() => this._syncAreaScroll());
-    this._areaObserver.observe(this._areaBody);
-    this._areaObserver.observe(this._cards);
     const area = el('div', { class: 'area' }, this._areaBody);
     this._mega = el('div', { class: 'mega', id: this._ids.mega, part: 'mega', hidden: true },
       el('div', { class: 'mega-inner' }, this._families, area));
@@ -177,39 +175,45 @@ export class ChintNavbar extends ChintElement {
       if (!this._mega.hidden && e.relatedTarget && !e.composedPath().includes(e.relatedTarget) && !this.contains(e.relatedTarget) && !this.shadowRoot.contains(e.relatedTarget)) this.closeMega();
     });
     // Al pasar a Desktop se cierra el drawer; al pasar a Mobile, el mega menú.
-    this._mq = window.matchMedia('(min-width: 1024px)');
-    this._mq.addEventListener('change', () => { this.closeDrawer(); this.closeMega(); this._syncSearchLayout(); });
+    this._mq = window.matchMedia('(min-width: 64em)');
+    this.listenWhileConnected(this._mq, 'change', () => { this.closeDrawer(); this.closeMega(); this._syncSearchLayout(); });
     // search/bar Horizontal desde 768 (Tablet y Desktop), Compact en Mobile; sugerencias md solo en Desktop.
-    this._mqMobile = window.matchMedia('(max-width: 767px)');
-    this._mqMobile.addEventListener('change', () => this._syncSearchLayout());
+    this._mqMobile = window.matchMedia('(max-width: 47.99em)');
+    this.listenWhileConnected(this._mqMobile, 'change', () => this._syncSearchLayout());
     this._syncSearchLayout();
 
     this._build();
     getMenuFamilies().then((families) => {
       this._data = families;
       this._buildFamilies();
+    }).catch((e) => {
+      // Sin datos: el mega menú y el drawer quedan sin familias, sin promesa rechazada sin manejar (SD-14).
+      console.error(e);
+      this._data = [];
+      this._buildFamilies();
     });
+    // Listeners de documento y ventana: se sueltan al desconectar y vuelven al reconectar (base).
+    this.listenWhileConnected(document, 'pointerdown', this._onDocPointer);
+    this.listenWhileConnected(document, 'keydown', this._onKey);
+    this.listenWhileConnected(window, 'scroll', () => this._syncCompact(), { passive: true });
   }
 
   connectedCallback() {
     super.connectedCallback();
-    document.addEventListener('pointerdown', this._onDocPointer);
-    document.addEventListener('keydown', this._onKey);
-    this._onScroll = () => this._syncCompact();
-    window.addEventListener('scroll', this._onScroll, { passive: true });
+    // El ResizeObserver se suelta al desconectar: vuelve a observar al reconectar (SD-14).
+    this._areaObserver.observe(this._areaBody);
+    this._areaObserver.observe(this._cards);
     this._syncCompact();
   }
 
   disconnectedCallback() {
-    document.removeEventListener('pointerdown', this._onDocPointer);
-    document.removeEventListener('keydown', this._onKey);
-    window.removeEventListener('scroll', this._onScroll);
+    super.disconnectedCallback();
     this._areaObserver?.disconnect();
   }
 
   // Prueba 2026-12-22: al salir del tope, la barra se compacta. Vuelve al tamaño de Figma arriba del todo.
   _syncCompact() {
-    this.toggleAttribute('data-compact', window.scrollY > 0);
+    this.toggleAttribute('data-chint-compact', window.scrollY > 0);
   }
 
   update() {
@@ -240,6 +244,8 @@ export class ChintNavbar extends ChintElement {
   openMega() {
     if (!this._productsItem) return;
     this.closeSearch();
+    // Las cards de la primera familia se arman la primera vez que se abre el mega menú, no en cada página (AP-12).
+    if (this._data?.length && this._selected === undefined) this._selectFamily(0);
     this._mega.hidden = false;
     this._productsItem.setAttribute('open', '');
     this._syncScrim();
@@ -428,7 +434,8 @@ export class ChintNavbar extends ChintElement {
       });
       return el('li', {}, item);
     }));
-    if (data.length) this._selectFamily(0);
+    this._selected = undefined;
+    if (data.length && !this._mega.hidden) this._selectFamily(0);
   }
 
   _card(f, layout) {
