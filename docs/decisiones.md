@@ -1151,3 +1151,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - filter-group: «Ver más» despliega con scroll propio, al alto de la lista plegada más media opción.
 - results-toolbar: por debajo de 1024, Filtros conserva su ancho y el orden se corta con puntos suspensivos.
 - Movimiento: button-icon, chip-filter y variant-option con fundido de color y escala 0,97 al apretar (como button); filter-drawer entra y sale desde su borde. Todo respeta `prefers-reduced-motion`. **Pendiente (diseño):** tokens de duración y curva; hoy los valores están escritos en el CSS de cada componente.
+
+## 2026-12-28 — 01 Home: líneas destacadas debajo de Soluciones
+
+- Pedido del equipo: se intercambian las dos secciones. Orden: Destacados → Soluciones → Líneas destacadas → Sobre CHINT. Reemplaza el orden del 2026-12-23. **Pendiente (diseño):** reflejarlo en Figma.
