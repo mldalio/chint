@@ -159,6 +159,11 @@
   gap: var(--chint-space-gap-2xl);
   padding-block-start: var(--chint-space-section-md);
 }
+/* Más aire entre las cards de tipo de documento y el carrusel de familias (2026-12-28); en Mobile queda como
+   las demás (space/section/lg ahí vale 96). */
+@media (min-width: 768px) {
+  .families:not([data-empty]) { padding-block-start: var(--chint-space-section-lg); }
+}
 /* Tipo de descarga va primero; sin resultados, familias va sola y lleva el aire de arriba. */
 .families[data-empty] { padding-block-start: var(--chint-space-padding-3xl); }
 .types .inner {
