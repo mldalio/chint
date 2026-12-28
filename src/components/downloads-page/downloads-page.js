@@ -203,7 +203,7 @@ export class ChintDownloadsPage extends ChintElement {
     // ── Explorá por familia (estado inicial) / O explorá por familia (sin resultados).
     // Carrusel de familias (section/related-products sin su encabezado, que es el de la página). PROVISORIO: cards
     // propias sin nodo en Figma (fondo gris y forma suave detrás de la foto). TODO (diseño).
-    this._familyGrid = el('chint-section-related-products', { class: 'family-carousel', bleed: true });
+    this._familyGrid = el('chint-section-related-products', { class: 'family-carousel', bleed: true, 'per-page': '3' });
     // El carrusel va fuera de .inner para ocupar todo el ancho de la pantalla (bleed): la siguiente card asoma y se corta.
     this._families = el('section', { class: 'families', hidden: true },
       inner('',
