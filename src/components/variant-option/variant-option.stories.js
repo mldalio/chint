@@ -1,6 +1,6 @@
 // Stories de <chint-variant-option>. Plantilla: docs/storybook.md.
 import { expect, waitFor } from 'storybook/test';
-import { attrs, grid, box, focusInside, press } from '../../../.storybook/helpers.js';
+import { attrs, grid, box, press } from '../../../.storybook/helpers.js';
 import './variant-option.js';
 import readme from './README.md?raw';
 
@@ -62,7 +62,7 @@ export const Interaction = {
     opt({ label: `${v} VCA`, name: 'tension', value: v, selected: v === '24', unavailable: v === '110' })).join(''))}</form>`,
   play: async ({ canvasElement }) => {
     const [a, , c] = canvasElement.querySelectorAll('chint-variant-option');
-    focusInside(a);
+    a.focus(); // el host es el radio (tabindex en el host, src/base/radio-control.js)
     press('ArrowRight');
     await waitFor(() => expect(c.hasAttribute('selected')).toBe(true));
     await expect(new FormData(canvasElement.querySelector('form')).get('tension')).toBe('220');

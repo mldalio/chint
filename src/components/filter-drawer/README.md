@@ -41,7 +41,7 @@ Figma: [filter/drawer · 1295:4108](https://www.figma.com/design/nXF3np2alZS19qd
 - Mobile (≤ 767): bottom sheet anclado abajo con handle, alto según el contenido hasta el 88 % de la pantalla. Desde 768: panel lateral derecho a todo el alto. Detrás, scrim. En Desktop la página usa `<chint-filter-panel>` en la columna lateral, no el drawer.
 - Body con desplazamiento propio; encabezado y footer quedan fijos.
 - No bloquea el desplazamiento de la página de atrás: haría falta estilar `html`/`body`, que está prohibido (AGENTS.md). El body del drawer usa `overscroll-behavior: contain`.
-- Sin animación de entrada: no hay tokens de movimiento.
+- Movimiento (audit 2026-12-23): el panel entra desde su borde (derecha desde 768, abajo en Mobile) en 320 ms y sale por el mismo lado en 240 ms; el scrim aparece con un fundido. Con `@starting-style` y `allow-discrete`; donde no hay soporte, abre y cierra sin animación. Con `prefers-reduced-motion`, solo un fundido. TODO (diseño): tokens de movimiento (DESIGN.md §6); duraciones y curvas escritas en el CSS.
 
 ## Tokens
 

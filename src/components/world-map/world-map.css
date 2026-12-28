@@ -1,0 +1,189 @@
+/* <chint-world-map> · Prueba 2026-12-23, sin nodo en Figma (TODO diseño). */
+:host {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-lg);
+  min-inline-size: 0;
+}
+
+/* ── Mapa ── */
+/* Sin fondo propio (2026-12-23): el mapa va directo sobre el fondo de la sección (bg/page). */
+.stage { min-inline-size: 0; }
+.map {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+/* Tierra: un solo trazo punteado (cada tramo de la grilla es una línea con puntos redondos cada 10 unidades). */
+.land {
+  fill: none;
+  stroke: var(--chint-color-border-strong);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 10;
+}
+
+/* Conexiones entre regiones: celeste suave; las de la región elegida, en azul y con un flujo animado. */
+.link {
+  fill: none;
+  stroke: var(--chint-color-bg-accent);
+  stroke-width: 2;
+  opacity: 0.45;
+  transition: opacity 0.4s var(--ease), stroke 0.4s var(--ease);
+}
+.link[data-active] {
+  stroke: var(--chint-color-border-brand);
+  opacity: 1;
+  stroke-dasharray: 8 10;
+  animation: chint-world-map-flow 1.2s linear infinite;
+}
+
+/* Región: halo, anillo con dos tramos que giran, anillo punteado exterior y países. */
+.hub { cursor: pointer; }
+.hub > :not(.country):not(.hit) { transition: opacity 0.4s var(--ease); }
+.glow-a { stop-color: var(--chint-color-bg-accent); stop-opacity: 0.32; }
+.glow-b { stop-color: var(--chint-color-bg-accent); stop-opacity: 0; }
+.glow { fill: url(#glow); }
+.core { fill: var(--chint-color-bg-accent); opacity: 0.22; }
+.ring {
+  fill: none;
+  stroke: var(--chint-color-border-brand);
+  stroke-width: 2;
+}
+.ring-outer {
+  fill: none;
+  stroke: var(--chint-color-border-brand);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  opacity: 0.6;
+}
+.segment {
+  fill: none;
+  stroke: var(--chint-color-bg-brand);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.spin { animation: chint-world-map-spin 24s linear infinite; }
+.hit { fill: transparent; }
+.hub:not([data-active]) > :not(.country):not(.hit) { opacity: 0.45; }
+.hub[data-active] .spin { animation-duration: 8s; }
+
+.pin {
+  fill: var(--chint-color-bg-page);
+  stroke: var(--chint-color-border-brand);
+  stroke-width: 3;
+  transition: fill 0.4s var(--ease);
+}
+.hub[data-active] .pin { fill: var(--chint-color-bg-brand); }
+.home .pin { fill: var(--chint-color-bg-brand); stroke: var(--chint-color-bg-page); stroke-width: 4; }
+.pulse {
+  fill: var(--chint-color-bg-brand);
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chint-world-map-pulse 2s var(--ease) infinite;
+}
+.pulse-late { animation-delay: 1s; }
+
+/* Nombres: solo en la región elegida (el resto muestra el punto). En Mobile no se muestran (quedan chicos). */
+.label {
+  font-family: var(--chint-font-family-sans);
+  /* Tamaño en el atributo font-size (unidades del mapa, viewBox de 1440): ≈ 12 px en pantalla con el mapa al costado del texto. */
+  font-weight: var(--chint-font-weight-bold);
+  fill: var(--chint-color-text-primary);
+  paint-order: stroke;
+  stroke: var(--chint-color-bg-page);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.hub[data-active] .label { opacity: 1; }
+.home .label { fill: var(--chint-color-text-brand); }
+
+/* ── Argentina · Coresa Group: etiqueta debajo del punto ──
+   Sutil (pedido 2026-12-23): blanca con borde suave y elevation/card. Cerrada no se ve; se despliega hacia abajo
+   cuando Sudamérica está destacada ([data-open]) o cuando el link recibe el foco. El borde derecho queda alineado
+   con el punto (Argentina está cerca del borde derecho del mapa). */
+.frame { position: relative; }
+.badge {
+  position: absolute;
+  inset-inline-start: calc(var(--x) * 100%);
+  inset-block-start: calc(var(--y) * 100%);
+  translate: calc(-100% + var(--chint-space-gap-md)) var(--chint-space-gap-sm-md);
+  display: flex;
+  flex-direction: column;
+  padding: var(--chint-space-padding-xs) var(--chint-space-padding-sm-md);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-sm);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+  box-shadow: var(--chint-elevation-card);
+  white-space: nowrap;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease), clip-path 0.45s var(--ease);
+}
+.badge[data-open],
+.badge:focus-within {
+  opacity: 1;
+  /* Abierta, el recorte se corre afuera para no cortar la sombra. */
+  clip-path: inset(calc(var(--chint-space-gap-sm) * -1) round var(--chint-radius-sm));
+  pointer-events: auto;
+}
+.badge-country {
+  font-size: var(--chint-type-label-lg-size);
+  line-height: var(--chint-type-label-lg-leading);
+  font-weight: var(--chint-font-weight-bold);
+}
+.badge-partner {
+  font-size: var(--chint-type-label-size);
+  line-height: var(--chint-type-label-leading);
+}
+.badge a {
+  color: var(--chint-color-text-link);
+  font-weight: var(--chint-font-weight-bold);
+  text-decoration: none;
+  border-radius: var(--chint-radius-2xs);
+}
+.badge a:focus-visible {
+  outline: var(--chint-border-focus) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .badge a:hover { color: var(--chint-color-text-link-hover); text-decoration: underline; }
+}
+.badge-role { color: var(--chint-color-text-tertiary); }
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes chint-world-map-flow { to { stroke-dashoffset: -36; } }
+@keyframes chint-world-map-spin { to { transform: rotate(360deg); } }
+@keyframes chint-world-map-pulse {
+  from { transform: scale(1); opacity: 0.4; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .label { display: none; }
+  /* En Mobile, una sola línea: «Argentina · Coresa Group». */
+  .badge { flex-direction: row; gap: var(--chint-space-gap-xs); padding: var(--chint-space-padding-2xs) var(--chint-space-padding-sm); }
+  .badge-country, .badge-partner { font-size: var(--chint-type-label-size); line-height: var(--chint-type-label-leading); }
+  .badge-partner::before { content: "· "; }
+  .badge-role { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin, .pulse, .link[data-active] { animation: none; }
+  .badge { transition: none; }
+  .link, .label, .pin, .hub > * { transition: none; }
+}

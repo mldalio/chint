@@ -43,6 +43,7 @@ Figma: [field/dropdown · 1154:3601](https://www.figma.com/design/nXF3np2alZS19q
 - Esc cierra y devuelve el foco. Clic afuera o Tab fuera del campo cierran sin elegir.
 - Como un `<select>`: si ninguna opción tiene `selected`, vale la primera que se puede elegir.
 - Sin etiqueta propia (por ejemplo dentro de `<chint-variant-selector>`), toma como nombre accesible la propiedad `fallbackLabel`, que pone el contenedor.
+- `focus()` lleva el foco al control (el host no es enfocable). Lo usa la ficha para devolver el foco al cambiar de variante (2026-12-23).
 - El menú se abre 8 px debajo del control, con su mismo ancho, en la capa 2 (DESIGN.md §2 · Capas).
 
 ## Tokens

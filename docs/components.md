@@ -22,6 +22,8 @@
 | search/results | [`1108:3345`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1108-3345) | [`doc/search-results · 1531:6826`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1531-6826) | [`<chint-search-results>`](../src/components/search-results/README.md) | Construido · 2026-12-01 |
 | card/blog-article | [`1246:3622`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1246-3622) | [`doc/card-blog-article · 1548:6714`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6714) | [`<chint-card-blog-article>`](../src/components/card-blog-article/README.md) | Construido · 2026-12-01 |
 | card/download | [`951:736`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=951-736) | [`doc/card-download · 1594:7145`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1594-7145) | [`<chint-card-download>`](../src/components/card-download/README.md) | Construido · 2026-12-02 |
+| download/tile (prueba) | sin nodo (`TODO` diseño) | — | [`<chint-download-tile>`](../src/components/download-tile/README.md) | Prueba · 2026-12-23 (Descargas de 01 Home) |
+| world/map (prueba) | sin nodo (`TODO` diseño) | — | [<chint-world-map>](../src/components/world-map/README.md) | Prueba · 2026-12-23 (Sobre CHINT de 01 Home) |
 | search/results-heading | [`1178:15256`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1178-15256) | [`doc/search-results-heading · 1602:7195`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1602-7195) | [`<chint-search-results-heading>`](../src/components/search-results-heading/README.md) | Construido · 2026-12-02 |
 | cta/contact | [`1243:8919`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1243-8919) (propuesta, página 03) | [`doc/cta-contact · 1602:7289`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1602-7289) | [`<chint-cta-contact>`](../src/components/cta-contact/README.md) | Construido · 2026-12-02 |
 | modal/product-downloads | [`1279:5586`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1279-5586) | [`doc/modal-product-downloads · 1548:6983`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1548-6983) | [`<chint-modal-product-downloads>`](../src/components/modal-product-downloads/README.md) | Construido · 2026-12-01 |
@@ -411,6 +413,7 @@
 > Ítem de la columna de familias del mega menú. Device: Desktop (columna del mega menú) o Mobile (drawer, Nivel 1). State: Default, Selected (familia cuyas subfamilias se están mostrando; acento + role/body-strong en color/text/brand) y Pressed (Mobile, clic o tap). Texto vía propiedad Label.
 
 - Props: Label, Device (Desktop · Mobile), State (Default · Selected · Pressed). En código: contenido, `device`, `selected`, `href`. Desde 2026-11-30 (antes State=Hover).
+- 2026-12-21: Desktop con más padding, hover `bg/subtle` y Selected con fondo `bg/brand-subtle`.
 
 ## card/family
 
@@ -420,9 +423,11 @@
 
 ## navbar
 
-> Barra de navegación principal del sitio. Size define el breakpoint: Desktop 1440, Desktop XL 1920, Wide 2560, Tablet 768 y Mobile 390 (en tablet/mobile, button/icon para buscar y menú hamburguesa). En código: <header> con <nav aria-label="Principal">. Fijo arriba: queda visible al desplazar la página (en código, position: fixed; el componente reserva layout/navbar-height en la página).
+> Barra de navegación principal del sitio. Size define el breakpoint: Desktop 1440, Desktop XL 1920, Wide 2560, Tablet 768 y Mobile 390 (en tablet/mobile, button/icon para buscar y menú hamburguesa). En código: <header> con <nav aria-label="Principal">. Fijo arriba: queda visible al desplazar la página (en código, position: fixed; el componente reserva layout/navbar-height en la página). Prueba 2026-12-22, sin Figma: al desplazar, la barra se compacta (logo md y texto body) y al volver arriba recupera el tamaño del set.
 >
 > Sombra: elevation/card en la barra, junto al borde inferior color/border/subtle (pedido del equipo, 2026-12-04).
+
+- 2026-12-21: mega menú con más contraste. Área `bg/subtle`, borde de la barra `border/default`, familias con más aire y Selected con fondo `bg/brand-subtle`.
 
 - Incluye el mega menú (Desktop) y el drawer de tres niveles (Mobile y Tablet) de la página 02 Mega menu (`648:374`). Links por `<a slot="links">`; familias desde `src/data/familias.js`.
 
@@ -445,6 +450,8 @@
 - Props: Layout (Desktop · Mobile · 1 column · Mobile · 2 columns), Pill 1–4, Show pills, Show description, Show copy code, Show downloads button. En código: `layout`, slots `pills`, `description`, `image`, `show-copy-code`, `show-downloads`, `href`; evento `chint:downloads`.
 - Sin nodo en Figma: `show-code-info` («Cómo leer el código»). El código va subrayado punteado en azul de marca y al tocarlo emite `chint:code-info`; la página abre `<chint-code-guide>` (decisión 2026-12-17).
 - 2026-12-23: hover con borde `border/default` y `elevation/card` (antes `border/brand`); `reserve-pills` reserva la fila de pills para alinear los nombres de la grilla. Sin nodo en Figma.
+- 2026-12-21: sombra muy suave `elevation/card`, junto al borde `border/subtle`. En Mobile · 2 columns no se usa.
+- 2026-12-28: al integrar la rama de 01 Home, queda la sombra en reposo; el hover del 2026-12-23 solo sube el borde a `border/default`. Suma `hide-view` (sin «Ver producto», la imagen es el link).
 
 ## product/related-group
 
@@ -530,7 +537,7 @@
 
 > Página 01 Home (`20:2`), frame «Home — Desktop 2561» (`577:1679`). No es un componente de la página 00 Componentes: es la composición de la página.
 
-- `<chint-home-page>`: hero (carrusel de imágenes con carousel/arrow y carousel/dot), Destacados (section/related-products sobre blanco con card/product), Categorías (card/category), Sobre CHINT (banner), Blog (card/blog-article), Descargas (card/download), Preguntas frecuentes (faq/item) y Newsletter (formulario con destino `TODO`). Datos: `getProductCards` de `src/data/productos.js` y `getMenuFamilies` de `src/data/familias.js`. Demo: `demo/home.html` (`/`).
+- `<chint-home-page>`: hero (carrusel de imágenes con carousel/arrow y carousel/dot, avance automático), Destacados (section/related-products sobre blanco con card/product sin «Ver producto», título `size="lg"`, carrusel automático), Soluciones (prueba 2026-12-22: tres paneles Hogar · Industria · Automatización a sangre, sin gutter; hover ensancha el panel al costado y muestra macrofamilias, lista pendiente), Categorías (card/category), Sobre CHINT (prueba 2026-12-22: imagen al costado, texto y tres stat/item), Blog (card/blog-article), Descargas (card/download), Preguntas frecuentes (faq/item) y Newsletter (formulario con destino `TODO`). Datos: `getProductCards` de `src/data/productos.js` y `getMenuFamilies` de `src/data/familias.js`. Demo: `demo/home.html` (`/`).
 
 ## Contacto (página)
 

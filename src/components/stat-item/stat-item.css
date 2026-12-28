@@ -24,3 +24,11 @@
   padding: var(--chint-space-padding-md) var(--chint-space-padding-lg);
   border-inline-start: var(--chint-border-strong) solid var(--chint-color-border-subtle);
 }
+
+/* size="lg" · prueba 2026-12-23, sin variante en Figma (TODO diseño): cifra más grande, con el tamaño de
+   role/heading-2 (24 → 32). La usa «Sobre CHINT» de 01 Home con Type=Divider. */
+:host([size="lg"]) .value {
+  font-size: var(--chint-type-heading-2-size);
+  line-height: var(--chint-type-heading-2-leading);
+  letter-spacing: var(--chint-type-heading-2-tracking);
+}

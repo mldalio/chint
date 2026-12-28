@@ -53,6 +53,15 @@
   border-radius: var(--chint-radius-md);
   color: var(--chint-color-text-primary);
 }
+/* El navbar puede bajar el texto un escalón al compactarse (prueba 2026-12-22). */
+.button[data-device="desktop"] .label {
+  font-size: var(--chint-navbar-menu-size, var(--chint-type-body-lg-size));
+  line-height: var(--chint-navbar-menu-leading, var(--chint-type-body-lg-leading));
+  transition: font-size 180ms ease, line-height 180ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .button[data-device="desktop"] .label { transition: none; }
+}
 .button[data-device="desktop"] .icon { color: var(--chint-color-icon-default); }
 
 /* Current page: texto en color/text/brand y un indicador sólido en color/border/brand del ancho del texto

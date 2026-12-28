@@ -24,11 +24,52 @@
     </chint-section-heading>
     <h2 slot="featured-heading">Productos destacados</h2>
 
-    <img slot="about-image" src="TODO-asset/home/sobre-chint.jpg" alt="">
+    <!-- Prueba 2026-12-22: tres paneles. Hover o foco ensancha el panel al costado. Bajadas y macrofamilias provisorias (TODO equipo). -->
+    <chint-section-heading slot="sectors-heading" size="lg">
+      <h2 slot="title">Soluciones industriales CHINT</h2>
+    </chint-section-heading>
+    <img slot="sector-hogar-image" src="TODO-asset/home/sector-hogar.jpg" alt="">
+    <h3 slot="sector-hogar-title">Hogar</h3>
+    <p slot="sector-hogar-body">Protección y maniobra para tableros e instalaciones residenciales.</p>
+    <a slot="sector-hogar-links" href="/productos/riel-din">Riel DIN</a>
+    <a slot="sector-hogar-links" href="/productos/senalizacion">Señalización</a>
+    <a slot="sector-hogar-links" href="/productos/fusible-y-base">Fusible y base</a>
+    <a slot="sector-hogar-links" href="/productos/cargador-de-auto-electrico">Cargador de auto eléctrico</a>
+    <img slot="sector-industria-image" src="TODO-asset/home/sector-industria.jpg" alt="">
+    <h3 slot="sector-industria-title">Industria</h3>
+    <p slot="sector-industria-body">Equipos de protección y control para plantas, edificios e infraestructura.</p>
+    <a slot="sector-industria-links" href="/productos/interruptor-caja-moldeada">Interruptor caja moldeada</a>
+    <a slot="sector-industria-links" href="/productos/interruptor-abierto-en-aire">Interruptor abierto en aire</a>
+    <a slot="sector-industria-links" href="/productos/medicion">Medición</a>
+    <a slot="sector-industria-links" href="/productos/factor-de-potencia">Factor de potencia</a>
+    <a slot="sector-industria-links" href="/productos/seccionador-y-conmutador">Seccionador y conmutador</a>
+    <a slot="sector-industria-links" href="/productos/fusible-y-base">Fusible y base</a>
+    <img slot="sector-automatizacion-image" src="TODO-asset/home/sector-automatizacion.jpg" alt="">
+    <h3 slot="sector-automatizacion-title">Automatización</h3>
+    <p slot="sector-automatizacion-body">Componentes para comando, maniobra y automatización de procesos.</p>
+    <a slot="sector-automatizacion-links" href="/productos/comando-motor">Comando motor</a>
+    <a slot="sector-automatizacion-links" href="/productos/automatismo">Automatismo</a>
+    <a slot="sector-automatizacion-links" href="/productos/senalizacion">Señalización</a>
+    <a slot="sector-automatizacion-links" href="/productos/seccionador-y-conmutador">Seccionador y conmutador</a>
+
+    <!-- Prueba 2026-12-22 (mapa 2026-12-23): sin nodo en Figma. Mapa interactivo de presencia en lugar de la imagen. -->
+    <chint-world-map slot="about-map"></chint-world-map>
     <p slot="about-eyebrow">Sobre CHINT</p>
     <h2 slot="about-title">CHINT en Argentina, de la mano de Coresa Group</h2>
-    <p slot="about-body">Representante exclusivo de la marca en el país. Conocé toda la línea de productos.</p>
+    <p slot="about-body">Desde 1984, CHINT desarrolla soluciones inteligentes de energía y hoy está presente en más de 140 países. En Argentina, Coresa Group, su representante exclusivo, te acompaña con respaldo técnico y comercial en todo el país.</p>
     <chint-button slot="about-action" size="lg" href="/nosotros">Conocé más</chint-button>
+    <chint-stat-item slot="about-stats" type="divider" size="lg">
+      <span slot="value">1984</span>
+      <span slot="label">Fundación</span>
+    </chint-stat-item>
+    <chint-stat-item slot="about-stats" type="divider" size="lg">
+      <span slot="value">+140</span>
+      <span slot="label">Países</span>
+    </chint-stat-item>
+    <chint-stat-item slot="about-stats" type="divider" size="lg">
+      <span slot="value">Coresa Group</span>
+      <span slot="label">Representante exclusivo</span>
+    </chint-stat-item>
 
     <chint-section-heading slot="articles-heading" show-link href="/blog">
       <h2 slot="title">Blog</h2>
@@ -58,21 +99,25 @@
     <chint-section-heading slot="downloads-heading">
       <h2 slot="title">Accesos rápidos</h2>
     </chint-section-heading>
-    <chint-card-download slot="downloads" media="icon" icon="book-open">
-      <h3 slot="title">Catálogo general CHINT</h3>
-      <span slot="description">PDF · Todas las familias de producto</span>
-      <chint-button slot="action" type="secondary" href="#catalogo" target="_blank" show-right-icon right-icon="arrow-up-right">Ver catálogo</chint-button>
-    </chint-card-download>
-    <chint-card-download slot="downloads" media="icon" icon="file-text">
-      <h3 slot="title">Lista de precios</h3>
-      <span slot="description">PDF · Lista vigente</span>
-      <chint-button slot="action" type="secondary" href="#lista-de-precios" target="_blank" show-right-icon right-icon="arrow-up-right">Ver lista</chint-button>
-    </chint-card-download>
-    <chint-card-download slot="downloads" media="icon" icon="download">
-      <h3 slot="title">Centro de descargas</h3>
-      <span slot="description">Fichas técnicas, manuales, planos y certificados por producto</span>
-      <chint-button slot="action" type="secondary" href="/descargas" show-right-icon>Ir al centro de descargas</chint-button>
-    </chint-card-download>
+    <chint-download-tile slot="downloads" kind="catalog" href="#catalogo" action-icon="download">
+      <h3 slot="title">Catálogo general</h3>
+      <span slot="description">Todas las líneas CHINT en un solo documento, para consultar o imprimir.</span>
+      <span slot="action-label">Descargar catálogo</span>
+      <img slot="sheet-front" src="https://s3.coresagroup.com/CHINT/WEB/catalogo_portada.jpg" alt="" loading="lazy">
+    </chint-download-tile>
+    <chint-download-tile slot="downloads" kind="list" href="#lista-de-productos" action-icon="download">
+      <h3 slot="title">Lista de productos</h3>
+      <span slot="description">Códigos y descripciones de todo el catálogo, ordenados por línea.</span>
+      <span slot="action-label">Descargar lista</span>
+      <img slot="sheet-front" src="https://s3.coresagroup.com/CHINT/WEB/lista-productos_portada.jpg" alt="" loading="lazy">
+      <img slot="sheet-left" src="https://s3.coresagroup.com/CHINT/WEB/lista-productos_1.jpg" alt="" loading="lazy">
+      <img slot="sheet-right" src="https://s3.coresagroup.com/CHINT/WEB/lista-productos_2.jpg" alt="" loading="lazy">
+    </chint-download-tile>
+    <chint-download-tile slot="downloads" kind="library" href="/descargas">
+      <h3 slot="title">Material descargable</h3>
+      <span slot="description">Fichas técnicas, manuales, certificados y planos de cada producto.</span>
+      <span slot="action-label">Ir a Descargas</span>
+    </chint-download-tile>
 
     <h2 slot="faq-heading">Preguntas frecuentes</h2>
     <p slot="faq-body">¿No encontrás lo que buscás? Escribinos y te ayudamos.</p>

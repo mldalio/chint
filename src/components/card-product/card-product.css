@@ -10,8 +10,8 @@
   background: var(--chint-color-bg-page);
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
   border-radius: var(--chint-radius-xl);
-  /* Estilo de línea: solo borde border/subtle, sin sombra (decisión 2026-12-15). */
-  overflow: hidden;
+  /* Sombra muy suave (elevation/card, pedido 2026-12-21). Sin overflow:hidden: recortaría la sombra. */
+  box-shadow: var(--chint-elevation-card);
   min-inline-size: 0;
   box-sizing: border-box;
 }
@@ -149,8 +149,9 @@ a.media[href] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
 }
-/* Hover de la card (2026-12-23): el borde sube un escalón (border/subtle → border/default) y aparece
-   elevation/card, la sombra muy suave de cards. Antes: borde border/brand (2026-12-22). */
+/* Hover de la card (2026-12-23): el borde sube un escalón (border/subtle → border/default). La sombra
+   elevation/card ya está en reposo (pedido 2026-12-21 de 01 Home, se mantiene al integrar 2026-12-28).
+   Antes: borde border/brand (2026-12-22). */
 :host { transition: border-color 150ms ease, box-shadow 150ms ease; }
 @media (hover: hover) and (pointer: fine) {
   .code-text[href]:hover { color: var(--chint-color-text-brand); }
@@ -158,6 +159,7 @@ a.media[href] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 }
 
 .actions { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); margin-block-start: auto; }
+.actions[hidden] { display: none; }
 .actions chint-button { flex: 1 1 0; min-inline-size: 0; }
 .actions chint-button[hidden] { display: none; }
 

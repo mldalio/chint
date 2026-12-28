@@ -22,6 +22,10 @@ Figma: [chip/filter · 453:117](https://www.figma.com/design/nXF3np2alZS19qd64wv
 | Size | `size` | `md` · `sm` | `md` | En Figma son idénticos. |
 | State (Hover, Pressed, Focus, Selected hover) | — | — | — | Pseudoclases. |
 
+## Movimiento
+
+- Movimiento (audit 2026-12-23): fondo, borde y color con un fundido de 120 ms; al apretar, escala 0,97 (como button). Sin escala con `prefers-reduced-motion`. TODO (diseño): tokens de movimiento (DESIGN.md §6); duraciones y curvas escritas en el CSS.
+
 ## Tokens
 
 - Padding `space/padding/xs` + `space/padding/md`, gap `space/gap/xs`, radio `radius/full`, borde `border/default`. Alto 34.

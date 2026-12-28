@@ -137,12 +137,29 @@ export class ChintProductPage extends ChintElement {
     return match ? decodeURIComponent(match[1]) : null;
   }
 
-  /** Cambia de variante en la misma página: actualiza la ficha y la URL, sin recargar. */
-  _go(slug) {
+  /**
+   * Cambia de variante en la misma página: actualiza la ficha y la URL, sin recargar.
+   * replaceState (audit 2026-12-23): con teclado, cada flecha del grupo elige una variante; con pushState cada
+   * flecha sumaba una entrada al historial. `axis` es el índice del atributo que se cambió: al rearmar la ficha,
+   * el foco vuelve a su control (si no, quedaba en el <body> después de cada flecha).
+   */
+  _go(slug, axis) {
     if (!slug || slug === this.dataset.product) return;
     const url = this._href(slug);
-    if (new URL(url, location.href).href !== location.href) history.pushState({ chintProduct: slug }, '', url);
+    if (new URL(url, location.href).href !== location.href) history.replaceState({ chintProduct: slug }, '', url);
+    this._refocus = axis;
     this.dataset.product = slug;
+  }
+
+  /** Devuelve el foco al control del atributo de variante que se acaba de cambiar. */
+  _restoreFocus() {
+    const axis = this._refocus;
+    this._refocus = undefined;
+    if (axis === undefined) return;
+    const name = `chint-variant-${axis}`;
+    const target = this._root.querySelector(`chint-variant-option[name="${name}"][selected]`)
+      ?? this._root.querySelector(`chint-field-dropdown[name="${name}"]`);
+    target?.focus({ preventScroll: true });
   }
 
   async _load() {
@@ -180,6 +197,7 @@ export class ChintProductPage extends ChintElement {
     this._status.hidden = true;
     this._root.replaceChildren();
     this._build(page);
+    this._restoreFocus();
   }
 
   _build(page) {
@@ -261,7 +279,7 @@ export class ChintProductPage extends ChintElement {
 
   _variantSelector(axis, i) {
     const name = `chint-variant-${i}`;
-    const go = (slug) => this._go(slug);
+    const go = (slug) => this._go(slug, i);
     // Hasta 6 opciones: todas como variant/option, las combinaciones inexistentes en Unavailable (tachadas).
     // Con más de 6 se cuentan solo las válidas (decisión 2026-12-01): las no disponibles eran la mayoría y tapaban
     // las válidas. 6 válidas o menos: variant/option solo con las válidas; más: field/dropdown solo con las válidas.

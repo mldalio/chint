@@ -64,9 +64,11 @@ export const Interaction = {
     const c = canvasElement.querySelector('chint-chip-filter');
     let changes = 0;
     c.addEventListener('change', () => changes++);
-    await userEvent.click(c);
+    // Clic en el botón interno: el host no recibe el clic en el centro de su caja.
+    const b = c.shadowRoot.querySelector('button');
+    await userEvent.click(b);
     await expect(c.hasAttribute('selected')).toBe(true);
-    await userEvent.click(c);
+    await userEvent.click(b);
     await expect(c.hasAttribute('selected')).toBe(false);
     await expect(changes).toBe(2);
   },

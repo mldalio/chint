@@ -20,7 +20,7 @@ const el = (tag, attrs = {}, ...children) => {
 
 export class ChintSectionRelatedProducts extends ChintElement {
   static styles = css;
-  static observedAttributes = ['href', 'target', 'show-link', 'bleed', 'controls'];
+  static observedAttributes = ['href', 'target', 'show-link', 'bleed', 'controls', 'size', 'autoplay'];
 
   render() {
     const titleSlot = el('slot', { name: 'title', slot: 'title' });
@@ -49,18 +49,34 @@ export class ChintSectionRelatedProducts extends ChintElement {
     this._cardsSlot.addEventListener('slotchange', () => this._layout());
     new ResizeObserver(() => this._layout()).observe(this._track);
     this._page = 0;
+    // Autoplay (pedido 2026-12-21, Destacados de 01 Home): se pausa con hover, foco o pestaña oculta.
+    this.addEventListener('pointerenter', () => { this._autoplayPaused = true; });
+    this.addEventListener('pointerleave', () => { this._autoplayPaused = false; });
+    this.addEventListener('focusin', () => { this._autoplayPaused = true; });
+    this.addEventListener('focusout', (e) => { if (!this.contains(e.relatedTarget)) this._autoplayPaused = false; });
   }
 
-  update() {
+  disconnectedCallback() {
+    this._stopAutoplay();
+  }
+
+  update(name) {
     for (const a of ['href', 'target']) {
       const v = this.getAttribute(a);
       if (v) this._heading.setAttribute(a, v);
       else this._heading.removeAttribute(a);
     }
     this._heading.toggleAttribute('show-link', this.hasAttribute('show-link'));
+    const size = this.getAttribute('size');
+    if (size) this._heading.setAttribute('size', size);
+    else this._heading.removeAttribute('size');
     // controls: top (junto al título) · bottom (por defecto, a la derecha de los puntos).
     const top = this.getAttribute('controls') === 'top';
     (top ? this._header : this._footer).append(this._controls);
+    if (!name || name === 'autoplay') {
+      this._stopAutoplay();
+      this._syncAutoplay();
+    }
   }
 
   get _cards() {
@@ -88,6 +104,7 @@ export class ChintSectionRelatedProducts extends ChintElement {
     this._controls.hidden = single;
     this._footer.hidden = single;
     this._sync();
+    this._syncAutoplay();
   }
 
   _go(page) {
@@ -117,6 +134,29 @@ export class ChintSectionRelatedProducts extends ChintElement {
     [...this._dots.children].forEach((d, i) => d.toggleAttribute('active', i === this._page));
     this._prev.toggleAttribute('disabled', this._page === 0);
     this._next.toggleAttribute('disabled', this._page === pages - 1);
+  }
+
+  // TODO: intervalo sin diseño; 5 s, como un carrusel de portada.
+  _syncAutoplay() {
+    if (!this.hasAttribute('autoplay') || this._dots.childElementCount < 2) {
+      this._stopAutoplay();
+      return;
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this._stopAutoplay();
+      return;
+    }
+    if (this._autoplayTimer) return;
+    this._autoplayTimer = setInterval(() => {
+      if (document.hidden || this._autoplayPaused) return;
+      const pages = this._dots.childElementCount;
+      this._go(this._page + 1 >= pages ? 0 : this._page + 1);
+    }, 5000);
+  }
+
+  _stopAutoplay() {
+    clearInterval(this._autoplayTimer);
+    this._autoplayTimer = 0;
   }
 }
 

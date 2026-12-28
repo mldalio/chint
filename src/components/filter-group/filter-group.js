@@ -44,7 +44,16 @@ export class ChintFilterGroup extends ChintElement {
     const moreCount = (this._moreCount = document.createElement('span'));
     more.append(moreLabel, lessLabel, moreCount);
     more.addEventListener('click', () => {
+      // Scroll al desplegar (2026-12-23): con muchas opciones (por ejemplo, 150 corrientes) la columna crecía sin
+      // fin. Desplegada, la lista mide lo mismo que plegada más media opción (para que se note que sigue) y se
+      // desplaza adentro. El alto se mide antes de abrir: sale del layout, no de un valor escrito a mano.
+      if (!this._expanded) {
+        const first = this._optionsSlot.assignedElements({ flatten: true }).find((o) => !o.hidden && !o.hasAttribute('data-chint-more-hidden'));
+        const extra = first ? first.getBoundingClientRect().height / 2 : 0;
+        this._options.style.setProperty('--_scroll-max', `${this._options.getBoundingClientRect().height + extra}px`);
+      }
       this._expanded = !this._expanded;
+      this._options.scrollTop = 0;
       this.update();
     });
 
@@ -138,6 +147,7 @@ export class ChintFilterGroup extends ChintElement {
     const matches = filterOptions(all, query);
     const emptyText = query && !matches ? `No hay opciones con «${query}».` : '';
     if (this._empty.textContent !== emptyText) this._empty.textContent = emptyText;
+    this._options.removeAttribute('data-scroll');
     if (query) {
       for (const o of opts) {
         o.style.removeProperty('order');
@@ -167,6 +177,7 @@ export class ChintFilterGroup extends ChintElement {
       hide(o, !this._expanded && folded);
     });
     this._more.hidden = !this.open || hidden <= 0;
+    this._options.toggleAttribute('data-scroll', this._expanded && hidden > 0);
     this._more.setAttribute('aria-expanded', String(this._expanded));
     this._moreLabel.hidden = this._expanded;
     this._lessLabel.hidden = !this._expanded;

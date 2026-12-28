@@ -36,6 +36,18 @@
 /* Opciones que no coinciden con lo buscado. */
 ::slotted([data-chint-search-hidden]) { display: none !important; }
 
+/* Desplegada con «Ver más» (2026-12-23): alto de la lista plegada más media opción (--_scroll-max, lo mide el JS) y
+   scroll adentro. El relleno con margen negativo deja lugar al hover ensanchado de filter/option (space/padding/sm) y
+   al anillo de foco, que si no quedarían recortados por el overflow. */
+.options[data-scroll] {
+  max-block-size: var(--_scroll-max, none);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: var(--chint-space-padding-2xs) var(--chint-space-padding-sm);
+  margin: calc(var(--chint-space-padding-2xs) * -1) calc(var(--chint-space-padding-sm) * -1);
+}
+
 /* «Ver más (n)»: button Tertiary (instancia de <chint-button>), alineado al inicio. */
 .more { align-self: flex-start; }
 .more[hidden], .more [hidden] { display: none !important; }

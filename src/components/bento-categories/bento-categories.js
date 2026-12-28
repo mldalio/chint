@@ -11,6 +11,8 @@ import { icon, iconStyles } from '../../base/icons.js';
 import css from './bento-categories.css?inline';
 
 // Orden de las categorías. `featured` (slugs separados por espacio) lo reemplaza.
+// Riel DIN destacada (alta, a la izquierda) y 6 más en 3 columnas × 2 filas (pedido 2026-12-23).
+const COUNT = 7;
 const MAIN = ['riel-din', 'interruptor-caja-moldeada', 'comando-motor', 'medicion', 'seccionador-y-conmutador', 'factor-de-potencia'];
 
 const T = {
@@ -116,14 +118,14 @@ export class ChintBentoCategories extends ChintElement {
     }
   }
 
-  /** Las 6 de MAIN (o de `featured`), completadas con las de más productos si falta alguna. */
+  /** Las 7 de la grilla: MAIN (o `featured`), completadas con las de más productos. La primera (Riel DIN) es la destacada. */
   _pick() {
     const bySlug = new Map(this._data.map((m) => [m.slug, m]));
     const asked = (this.getAttribute('featured') || '').split(/[\s,]+/).filter(Boolean);
     const list = (asked.length ? asked : MAIN).map((s) => bySlug.get(s)).filter(Boolean);
     const taken = new Set(list.map((m) => m.slug));
     const rest = this._data.filter((m) => (m.collage || m.image) && !taken.has(m.slug)).sort((a, b) => b.count - a.count);
-    return [...list, ...rest].slice(0, 6);
+    return [...list, ...rest].slice(0, COUNT);
   }
 
   _build() {

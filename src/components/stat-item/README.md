@@ -28,6 +28,7 @@ Figma: [stat/item · 860:309](https://www.figma.com/design/nXF3np2alZS19qd64wv1L
 | Description | slot `description` | texto | Solo se ve con `show-description`. |
 | Show description | `show-description` | booleano | En Figma viene apagado: igual que en código. |
 | — | `regular-label` | booleano | Solo código (2026-12-23): Label en `role/body` en vez de `role/body-strong`. Lo usan los datos destacados de la ficha (product/summary). |
+| — | `size` | `lg` | **Prueba 2026-12-23, sin variante en Figma:** cifra con el tamaño de `role/heading-2` (24 → 32). La usa «Sobre CHINT» de 01 Home. |
 
 - Ancho: toma el de su columna (Fill). La fila o grilla la arma la página.
 

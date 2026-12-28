@@ -40,6 +40,7 @@ Ficha de producto completa. Es el componente que se pega en el template del CMS 
 ## Accesibilidad
 
 - Paneles con `role="tabpanel"`, enlazados a su pestaña (`ariaControlsElements` / `ariaLabelledByElements`); el panel oculto lleva `hidden`.
+- Cambiar de variante reemplaza la URL (`history.replaceState`) en lugar de sumar una entrada: con teclado, cada flecha del grupo elige una variante y llenaba el historial. Al rearmar la ficha, el foco vuelve al control del atributo que se cambió (antes quedaba en el `<body>`). Audit 2026-12-23.
 - Títulos de sección y de grupo de especificaciones como `<h2>` (hijos de las secciones, por slot).
 
 ## Pendientes (TODO)

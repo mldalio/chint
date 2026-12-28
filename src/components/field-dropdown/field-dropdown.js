@@ -88,6 +88,9 @@ export class ChintFieldDropdown extends ChintElement {
     });
   }
 
+  /** Lleva el foco al control (el host no es enfocable): lo usa la ficha al cambiar de variante. */
+  focus(options) { this._control?.focus(options); }
+
   get open() { return this.hasAttribute('open'); }
   set open(v) { this.toggleAttribute('open', Boolean(v)); }
   get name() { return this.getAttribute('name') ?? ''; }
