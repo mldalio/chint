@@ -80,14 +80,35 @@ export class ChintBlogPage extends ChintElement {
     this._search.addEventListener('input', () => this._set({ query: this._search.value ?? '' }));
     this._search.addEventListener('chint:search-submit', (e) => this._set({ query: e.detail.query }));
     const filtersButton = el('chint-button', { type: 'secondary', size: 'lg', class: 'filters-button', 'show-left-icon': true }, T.filters);
-    filtersButton.addEventListener('click', () => this._drawer.show());
+    filtersButton.addEventListener('click', () => {
+      this._draft = { type: this._state.type, family: this._state.family };
+      this._renderFilters();
+      this._drawer.show();
+    });
 
     // Columna de filtros (Desktop) y el mismo contenido en filter/drawer (Tablet y Mobile).
     this._asideGroups = el('div', { class: 'groups' });
     this._drawerApply = el('span', { slot: 'apply-label' });
     this._drawer = el('chint-filter-drawer', { 'show-footer': true },
       el('span', { slot: 'title' }, T.filters), el('span', { slot: 'clear-label' }, T.clear), this._drawerApply);
-    this._drawer.addEventListener('chint:clear', () => this._set({ type: '', family: '' }));
+    // En el drawer nada se aplica al tocar una opción (2026-12-28, como 04 Productos): las opciones cambian un
+    // borrador (this._draft) y «Ver N resultados» lo aplica; cerrar con ×, Esc o el velo lo descarta.
+    this._draft = null;
+    this._drawer.addEventListener('chint:clear', () => {
+      this._draft = { type: '', family: '' };
+      this._renderFilters();
+    });
+    this._drawer.addEventListener('chint:apply', () => {
+      const draft = this._draft;
+      this._draft = null;
+      if (draft) this._set(draft);
+      this._renderFilters();
+    });
+    this._drawer.addEventListener('toggle', (e) => {
+      if (e.detail.open || !this._draft) return;
+      this._draft = null;
+      this._renderFilters();
+    });
     const aside = el('aside', { class: 'aside', 'aria-label': T.filters },
       el('div', { class: 'toolbar' }, this._search, filtersButton), this._asideGroups);
 
@@ -229,7 +250,6 @@ export class ChintBlogPage extends ChintElement {
     const results = this._posts.filter((p) => this._matches(p)).length;
     this._status.textContent = results ? '' : T.empty;
     this._status.hidden = Boolean(results);
-    this._drawerApply.textContent = T.apply(results);
     this._renderFilters();
   }
 
@@ -254,8 +274,14 @@ export class ChintBlogPage extends ChintElement {
           slot: 'options', control: 'none', name: `${prefix}-${key}`, value: o.value || 'all', 'show-count': true,
           'show-icon': o.icon ? true : null, icon: o.icon ?? null,
         }, o.label, count);
-        opt.addEventListener('change', () => { if (opt.checked) this._set({ [key]: o.value }); });
-        this._optionRefs.push({ opt, count, key, value: o.value });
+        opt.addEventListener('change', () => {
+          if (!opt.checked) return;
+          if (prefix === 'drawer' && this._draft) {
+            this._draft = { ...this._draft, [key]: o.value };
+            this._renderFilters();
+          } else this._set({ [key]: o.value });
+        });
+        this._optionRefs.push({ opt, count, key, value: o.value, where: prefix });
         return opt;
       }));
     this._asideGroups.replaceChildren(
@@ -269,15 +295,22 @@ export class ChintBlogPage extends ChintElement {
 
   /** Cantidad, selección y deshabilitado de cada opción (cantidades facetadas: cada grupo cuenta con los otros filtros). */
   _renderFilters() {
+    if (!this._posts) return;
     this._buildFilters();
-    for (const { opt, count, key, value } of this._optionRefs) {
-      const n = this._posts.filter((p) => this._matches(p, { [key]: value })).length;
-      const selected = this._state[key] === value;
+    // El drawer muestra el borrador mientras está abierto; la columna, lo aplicado.
+    const sheet = this._draft ?? this._state;
+    const pick = (sel) => ({ type: sel.type, family: sel.family });
+    for (const { opt, count, key, value, where } of this._optionRefs) {
+      const sel = where === 'drawer' ? sheet : this._state;
+      const n = this._posts.filter((p) => this._matches(p, { ...pick(sel), [key]: value })).length;
+      const selected = sel[key] === value;
       count.textContent = fmt.format(n);
       opt.toggleAttribute('selected', selected);
       // Sin resultados: oculta, no deshabilitada (2026-12-18, como 04 Productos y 05 Descargas).
       opt.toggleAttribute('hidden', !n && !selected);
     }
+    // «Ver N resultados»: lo que mostraría el borrador.
+    this._drawerApply.textContent = T.apply(this._posts.filter((p) => this._matches(p, pick(sheet))).length);
   }
 
   _renderFamilyCards() {

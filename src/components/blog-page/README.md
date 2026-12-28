@@ -26,7 +26,7 @@ Listado del blog. Las publicaciones llegan como `<chint-card-blog-article>` en e
 
 - Filtros de selección única (filter/option Control=None): Tipo de contenido y Familia, con cantidades según los demás filtros; las opciones sin resultados quedan deshabilitadas. El buscador filtra por el texto de las cards.
 - Estado en la URL: `?tipo=`, `?familia=`, `?q=`. De a 9 publicaciones con «Ver más».
-- Por debajo de 1024: buscador + botón Filtros que abre `<chint-filter-drawer>`; grilla de 2 columnas (1 en Mobile).
+- Por debajo de 1024: buscador + botón Filtros que abre `<chint-filter-drawer>`; grilla de 2 columnas (1 en Mobile). En el drawer nada se aplica al tocar una opción (2026-12-28, como 04 Productos): «Ver N resultados» aplica el borrador; cerrar con ×, Esc o el velo lo descarta y «Borrar filtros» lo vacía sin aplicarlo.
 
 ## Pendientes (TODO)
 

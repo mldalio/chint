@@ -104,8 +104,10 @@
   background: var(--chint-color-bg-page);
 }
 .footer[hidden] { display: none; }
+/* «Borrar filtros» a la izquierda y «Ver N resultados» a la derecha, del ancho de su texto (2026-12-28). */
+.footer { justify-content: space-between; }
 .clear { flex: none; }
-.apply { flex: 1 1 0; min-inline-size: 0; }
+.apply { flex: none; }
 
 /* Mobile: bottom sheet anclado abajo, a todo el ancho, esquinas superiores radius/xl, alto según el contenido hasta
    el 88 % de la pantalla (descripción de filter/drawer). */
