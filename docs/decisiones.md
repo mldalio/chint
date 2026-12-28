@@ -1189,8 +1189,8 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-28 — Cards y portadas del blog
 
 - Card de blog sin línea: `bg/soft` sobre blanco y `bg/page` sobre bandas grises (artículo, Nosotros, 04 Productos).
-- Portadas por tipo: video = foto real; artículo = fondo claro con grilla de líneas (azul y celeste); guía = degradé azul oscuro con la misma grilla. Producto centrado y del mismo tamaño.
-- Video: filtro de marca sobre la miniatura y play translúcido. Filtro «Videos» del blog con ícono `play` (antes `eye`).
+- Portadas por tipo: video = foto real; artículo = fondo celeste claro (`bg/accent-subtle`; `bg/brand-subtle` se reserva para indicar acción) con grilla de líneas; guía = degradé azul oscuro con la misma grilla. Producto centrado y del mismo tamaño.
+- Video: play translúcido, sin filtro sobre la miniatura (se probó y se quitó: la foto tiene que venir en la paleta de la marca; las de ejemplo se generaron con IA). Filtro «Videos» del blog con ícono `play` (antes `eye`).
 - La banda de abajo de 04 Productos se llama «Artículos relacionados». La ficha no la lleva.
 - TODO (equipo): un cuadro de cada video. Las fotos de `demo/assets/blog/fotos/` son de ejemplo y no se publican en el sitio.
-- TODO (tokens): intensidad del filtro (se usa `opacity/disabled`) y desenfoque del play (`space/gap/sm`).
+- TODO (tokens): desenfoque del play (`space/gap/sm`).

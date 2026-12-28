@@ -31,8 +31,8 @@ Figma: [card/blog-article · 1246:3622](https://www.figma.com/design/nXF3np2alZS
 ## Comportamiento
 
 - Título: máximo 3 líneas (ideal 2), con «…» si se pasa (`line-clamp`). La fecha va pegada al pie de la card, así que en una fila de cards queda alineada aunque los títulos tengan 2 o 3 líneas.
-- Video: play translúcido con desenfoque sobre la portada y, encima de la foto, un filtro de marca (celeste y azul, `mix-blend-mode: color` al 40 %) que la lleva a la paleta sin modificar la imagen (2026-12-28). El detalle del artículo usa el mismo.
-- Portadas (provisorias, `demo/assets/blog/portadas/`, generadas con `scripts/portadas-blog.mjs`), según el tipo de publicación: **video**, foto real (hoy de ejemplo, `demo/assets/blog/fotos/`); **artículo**, fondo claro (`bg/brand-subtle` o `bg/accent-subtle`) con grilla de líneas y halo; **guía**, degradé azul oscuro con la misma grilla. En artículos y guías el producto va centrado y todos ocupan la misma superficie. Proporción 323:190.
+- Video: play translúcido con desenfoque sobre la portada, sin filtro encima: la foto ya viene en la paleta de la marca (2026-12-28). El detalle del artículo hace lo mismo.
+- Portadas (provisorias, `demo/assets/blog/portadas/`, generadas con `scripts/portadas-blog.mjs`), según el tipo de publicación: **video**, foto en la paleta de la marca (hoy de ejemplo, generadas con IA, `demo/assets/blog/fotos/`); **artículo**, fondo claro `bg/accent-subtle` (`bg/brand-subtle` queda para indicar acción) con grilla de líneas y halo; **guía**, degradé azul oscuro con la misma grilla. En artículos y guías el producto va centrado y todos ocupan la misma superficie. Proporción 323:190.
 - Toda la card es clickeable: el link del título se estira sobre la card (`::after`). Los productos relacionados no van en la card: se muestran dentro del artículo (2026-12-22).
 - Foco: el anillo estándar rodea toda la card cuando el foco está en el título.
 

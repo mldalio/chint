@@ -183,18 +183,6 @@
   display: none;
 }
 .media-box[data-video] .play { display: block; z-index: 1; }
-/* El mismo filtro de marca que card/blog-article sobre la miniatura del video. */
-.media-box[data-video]::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: linear-gradient(160deg, color-mix(in srgb, var(--chint-color-bg-accent), var(--chint-color-bg-brand)) 35%, var(--chint-color-bg-brand));
-  mix-blend-mode: color;
-  /* TODO token: intensidad del filtro (40 %). */
-  opacity: var(--chint-opacity-disabled);
-  pointer-events: none;
-}
-.media-box[data-playing]::after { display: none; }
 /* Mismo play que card/blog-article: círculo color/bg/page y triángulo color/icon/default. */
 /* Vidrio: círculo translúcido con desenfoque, para que la portada se vea detrás. TODO (token): desenfoque (se usa space/gap/sm). */
 .play { border-radius: var(--chint-radius-full); -webkit-backdrop-filter: blur(var(--chint-space-gap-sm)); backdrop-filter: blur(var(--chint-space-gap-sm)); }

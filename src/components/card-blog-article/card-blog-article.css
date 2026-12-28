@@ -44,21 +44,6 @@
   block-size: 100%;
   object-fit: cover;
 }
-/* Filtro de marca sobre la miniatura de un video (2026-12-28): degradé celeste → azul que cambia el color de la foto, no la
-   luminosidad (mix-blend-mode: color), para que cualquier foto quede en la paleta. La imagen no se modifica. */
-.media { isolation: isolate; }
-.card[data-type="video"][data-image] .media::after {
-  grid-area: 1 / 1;
-  place-self: stretch;
-  z-index: 1;
-  content: "";
-  background: linear-gradient(160deg, color-mix(in srgb, var(--chint-color-bg-accent), var(--chint-color-bg-brand)) 35%, var(--chint-color-bg-brand));
-  mix-blend-mode: color;
-  /* TODO token: intensidad del filtro (40 %). */
-  opacity: var(--chint-opacity-disabled);
-  pointer-events: none;
-}
-
 /* Play: size/play, círculo color/bg/page y triángulo color/icon/default. Decorativo. */
 .play {
   z-index: 2;
