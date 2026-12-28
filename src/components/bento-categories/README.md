@@ -1,16 +1,17 @@
 # bento-categories
 
-`<chint-bento-categories>` — categorías de la home en formato bento, dirección «gris con toque azul».
+`<chint-bento-categories>` — «Nuestras líneas destacadas» de 01 Home en formato bento.
 
-- **Figma:** sin nodo (exploración del 2026-12-16 en `demo/explorar/home-cards.html`, `TODO` diseño: dibujar el set).
-- Card en `bg/subtle` plano (mismo gris que las cards de familia de Descargas), sin borde. Toque azul «nodos» (elegido el 2026-12-17, en lugar del degradé).
-- Circuito fino en tres tonos: azul intenso (`bg/brand` al 40 %: las pistas que llegan a un pad en la zona vacía y una de cada tres, para llenar los espacios), azul suave (al 12 %) y gris (`border/default`). Esquiva el título. La cantidad de pistas depende del área de la card: 9 en las grandes, 7 en la ancha y 4 o 5 en las chicas (con un solo pad y menos azul intenso), para que las chicas no pesen. Cada pista entra por un borde y sale por otro; hasta 3 por card terminan en un pad: punto chico en `bg/brand` al 50 %, solo en la zona libre.
-- Hover: la card pasa a `bg/brand` (como Descargas); título `text/on-brand`, cantidad y circuito en blanco transparente, pulsos blancos (con `prefers-reduced-motion`, no). Con foco de teclado corren los pulsos en `bg/indigo`.
-- Imagen: collage fijo de 3 productos de la base por categoría: es la imagen definitiva (`collage` de `src/data/familias.js`, hoy en `demo/fixtures/collages-categorias.json`; se arma con `demo/explorar/collage-tool`). Sin collage usa `image`. El producto va entero, nunca cortado, y no se mueve.
-- Título `role/heading-3` en todos los anchos (24 en Desktop y Wide, 20 en Mobile; antes 20 hasta Desktop), cantidad `role/body` en `text/tertiary` (como Descargas). Título como `<p>` (los encabezados los escribe la página).
-- Flecha solo en Mobile (`max-width: 767px`): cuadrado `bg/page` de `size/thumbnail-sm`, `radius/md`, con `arrow-up-right` `icon/md` en `icon/brand`, abajo a la izquierda. Ahí no hay hover, así que indica que la card se toca. En Desktop no va (2026-12-17). Toda la card es el link del título.
-- Layout (container query, pedido 2026-12-23): Riel DIN, la primera, es la destacada. Desde 1300: alta a la izquierda en dos filas y las otras 6 en 3 columnas × 2 filas (7 en total). De 900 a 1299: Riel DIN arriba a todo el ancho y las 6 en 3 columnas. De 560 a 899: Riel DIN arriba y las 6 en 2 columnas. Celular: 4 apiladas. La séptima (Fusible y base) no tiene collage y usa su imagen: `TODO` (datos) armar su collage.
-- Orden por defecto: Riel DIN, Interruptor caja moldeada, Comando motor, Medición, Seccionador y conmutador, Factor de potencia. `TODO` (equipo): confirmar.
+- **Figma:** sin nodo (`TODO` diseño: dibujar el set).
+- Card `bg/soft` sin borde, `radius/xl`. Nombre `role/heading-3` y cantidad `role/body` en `text/tertiary`, arriba a la izquierda (2026-12-28). Título como `<p>` (los encabezados los escribe la página).
+- Dos productos por línea, superpuestos abajo a la derecha; el de atrás va un poco más arriba (más en Riel DIN) y cada uno tiene su reflejo. El alto se compensa según la forma del conjunto, para que las cards chicas pesen parecido.
+- Patrón: el punteado del mapa de presencia, muy suave. En las chicas nace en la esquina de abajo a la izquierda con distinto alto y ancho en cada una; en Riel DIN, arriba a la derecha. Sigue al mouse (no con `prefers-reduced-motion`).
+- Hover: la card pasa a `bg/brand`; texto y puntos en blanco.
+- Imágenes: `pair` de `src/data/familias.js` (hoy `demo/fixtures/pares-categorias.json`, PNG sin fondo en `demo/assets/home/pares/`, se arman con `node demo/explorar/collage-tool/pares.mjs`). Sin `pair` usa `collage` o `image`, sin escalonado. `TODO` (datos): URL definitiva de las fotos.
+- Flecha solo en Mobile (`max-width: 767px`), abajo a la izquierda. Toda la card es el link del título.
+- Layout (container query): desde 1300, Riel DIN alta a la izquierda y 6 en 3 columnas. De 680 a 1299, Riel DIN alta a la izquierda y 4 en 2 columnas (no se ven las dos últimas). De 560 a 679, Riel DIN arriba y 6 en 2 columnas. Celular: 4 apiladas.
+- Orden por defecto: Riel DIN, Interruptor caja moldeada, Comando motor, Medición, Seccionador y conmutador, Factor de potencia y la de más productos. `TODO` (equipo): confirmar.
+- `TODO` (diseño): tamaño del título y layout en desktop común, pendiente de revisar.
 
 | Atributo | Valores |
 | --- | --- |

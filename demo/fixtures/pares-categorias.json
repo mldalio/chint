@@ -1,0 +1,30 @@
+{
+  "riel-din": [
+    "/demo/assets/home/pares/riel-din-0.png",
+    "/demo/assets/home/pares/riel-din-1.png"
+  ],
+  "interruptor-caja-moldeada": [
+    "/demo/assets/home/pares/interruptor-caja-moldeada-0.png",
+    "/demo/assets/home/pares/interruptor-caja-moldeada-1.png"
+  ],
+  "comando-motor": [
+    "/demo/assets/home/pares/comando-motor-0.png",
+    "/demo/assets/home/pares/comando-motor-1.png"
+  ],
+  "medicion": [
+    "/demo/assets/home/pares/medicion-0.png",
+    "/demo/assets/home/pares/medicion-1.png"
+  ],
+  "seccionador-y-conmutador": [
+    "/demo/assets/home/pares/seccionador-y-conmutador-0.png",
+    "/demo/assets/home/pares/seccionador-y-conmutador-1.png"
+  ],
+  "factor-de-potencia": [
+    "/demo/assets/home/pares/factor-de-potencia-0.png",
+    "/demo/assets/home/pares/factor-de-potencia-1.png"
+  ],
+  "fusible-y-base": [
+    "/demo/assets/home/pares/fusible-y-base-0.png",
+    "/demo/assets/home/pares/fusible-y-base-1.png"
+  ]
+}

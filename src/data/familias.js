@@ -15,6 +15,10 @@ import categoryImages from '../../demo/fixtures/imagenes-categorias.json';
 // Imagen de cada categoría en el bento de 01 Home: collage de 3 productos de la base (decisión 2026-12-16). TODO (datos): URL definitiva de los PNG.
 import categoryCollages from '../../demo/fixtures/collages-categorias.json';
 
+// PROVISORIO: dos fotos sueltas por línea para el bento de 01 Home (2026-12-28; demo/explorar/collage-tool/pares.mjs).
+// TODO (datos): URL definitiva de los PNG.
+import categoryPairs from '../../demo/fixtures/pares-categorias.json';
+
 /** URL de la página de una familia o subfamilia: /productos/<familia>/<subfamilia> (docs/urls.md). */
 export const familyHref = (...slugs) => ['/productos', ...slugs].join('/');
 
@@ -62,6 +66,7 @@ function present(rows) {
       href: familyHref(slug),
       image: categoryImages[slug] ?? null,
       collage: categoryCollages[slug] ?? null,
+      pair: categoryPairs[slug] ?? null,
       count: m.count,
       families: ordered(m.families, names.familia).map((f) => ({
         code: f.code,

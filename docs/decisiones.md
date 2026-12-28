@@ -1159,3 +1159,9 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-28 — 01 Home: más aire arriba de las líneas destacadas
 
 - Pedido del equipo: el padding superior de «Nuestras líneas destacadas» pasa de `space/section/sm` (40 → 64) a `space/section/md` (56 → 96), porque quedaba pegada a las fotos de Soluciones. **Pendiente (diseño):** reflejarlo en Figma.
+
+## 2026-12-28 — 01 Home: cards de líneas destacadas con dos productos, reflejo y puntos
+
+- Pedido del equipo. Reemplaza al circuito de líneas y al collage de 3 productos (2026-12-16 y 2026-12-17): cards `bg/soft`, nombre y cantidad arriba a la izquierda, dos productos superpuestos y escalonados abajo a la derecha con reflejo, punteado del mapa de presencia en el lado vacío y hover `bg/brand`.
+- El mismo diseño en todos los anchos desde 680: Riel DIN alta a la izquierda; por debajo de 1300 se ven 4 cards chicas en vez de 6.
+- **Pendiente (diseño):** sin nodo en Figma; tamaño del título y layout en desktop común. **Pendiente (datos):** fotos por línea en la base.
