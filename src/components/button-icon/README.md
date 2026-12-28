@@ -28,6 +28,10 @@ Figma: [button/icon · 841:333](https://www.figma.com/design/nXF3np2alZS19qd64wv
 
 El componente no abre ni cierra nada: quien lo usa escucha el `click` y alterna `open` y el panel.
 
+## Movimiento
+
+- Movimiento (audit 2026-12-23): fondo y color con un fundido de 120 ms; al apretar, escala 0,97 (como button). Sin escala con `prefers-reduced-motion`. TODO (diseño): tokens de movimiento (DESIGN.md §6); duraciones y curvas escritas en el CSS.
+
 ## Tokens
 
 - sm: padding `space/padding/sm`, radio `radius/sm`, ícono `icon/sm` (16, trazo 1.5).

@@ -56,5 +56,6 @@ El orden lo maneja el `<chint-field-dropdown>` del slot (`change`, `.value`).
 - Desde 1024 px: una sola fila con el buscador (todo el ancho que queda), «Ordenar por» (field/dropdown Size=sm con caja y «Ordenar por:» adentro) y la vista. Con cantidad, la cantidad va en su propia fila arriba. Debajo, los chips.
 - Sin buscador (05 Descargas), desde 1024: la cantidad a la izquierda y el orden y la vista a la derecha, en la misma fila.
 - Por debajo de 1024 px: buscador a todo el ancho; Filtros (izquierda), orden y vista (derecha, solo Tablet); chips. Sin cantidad, el orden va en la fila de Filtros.
+- Con Filtros (por debajo de 1024), su columna toma el ancho del botón y el orden se achica con puntos suspensivos (`max-inline-size: 100%`). Antes «Ordenar por: Recomendados» se montaba sobre Filtros en Mobile (audit 2026-12-23).
 - Historial: del 2026-12-21 al 2026-12-23 el orden fue `type="text"` («Ordenar por: valor ⌄» sin caja) en la fila de la cantidad. Volvió a tener caja para quedar en la fila del buscador.
 - `TODO` (diseño): reflejar en Figma la fila única, la caja del orden, el borde `border/subtle` y los 56 desde 1024.

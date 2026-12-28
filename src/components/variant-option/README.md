@@ -27,6 +27,10 @@ Va en el slot `control` de `<chint-variant-selector>`. Todas las opciones de un 
 - Rol `radio` (base `src/base/radio-control.js`). Tab entra por la opción elegida; las flechas mueven y eligen; Espacio y clic eligen. La tachada queda afuera: no recibe el clic ni entra en ese recorrido.
 - `<chint-variant-selector>` agrupa las opciones en un `radiogroup` con el nombre del atributo.
 
+## Movimiento
+
+- Movimiento (audit 2026-12-23): fondo y borde con un fundido de 120 ms; al apretar, escala 0,97. La elegida y las tachadas no responden. Sin escala con `prefers-reduced-motion`. TODO (diseño): tokens de movimiento (DESIGN.md §6); duraciones y curvas escritas en el CSS.
+
 ## Tokens
 
 - Alto 58 (igual que field/dropdown): padding `space/padding/md` y `space/padding/md-lg`, `role/body`, borde `border/default` en `color/border/default`, radio `radius/lg`, sin sombra (2026-12-21).

@@ -30,7 +30,10 @@ p { margin: 0; }
   box-sizing: border-box;
   block-size: var(--chint-layout-navbar-height);
   background: var(--chint-color-bg-page);
-  border-block-end: var(--chint-border-default) solid var(--chint-color-border-default); /* solo línea inferior, sin sombra (2026-12-21) */
+  /* Línea más presente entre la barra y el mega menú (pedido 2026-12-21; antes border/subtle). */
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
+  /* Sombra leve elevation/card, combinada con el borde inferior (set navbar, 2026-12-04). */
+  box-shadow: var(--chint-elevation-card);
   transition: block-size 180ms ease;
 }
 .container {

@@ -139,7 +139,10 @@ export class ChintResultsToolbar extends ChintElement {
     if (search || count || !this._actions.hidden) r++;
     put(this._first, first && r, '1 / -1');
     if (first) rows.push(row3('first', 'first', 'first'));
-    this._toolbar.style.gridTemplateColumns = compact ? 'minmax(0, 1fr) auto auto' : '';
+    // Con Filtros, su columna toma el ancho del botón y el orden se achica (tiene puntos suspensivos). Antes la
+    // primera columna era minmax(0, 1fr) y «Ordenar por: Recomendados» dejaba a Filtros sin texto (audit 2026-12-23).
+    const columns = filters ? 'auto minmax(0, 1fr) auto' : 'minmax(0, 1fr) auto auto';
+    this._toolbar.style.gridTemplateColumns = compact ? columns : '';
     this._toolbar.style.gridTemplateAreas = compact ? rows.join(' ') : '';
   }
 }

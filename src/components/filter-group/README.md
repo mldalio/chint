@@ -32,6 +32,7 @@ Figma: [filter/group · 1541:16520](https://www.figma.com/design/nXF3np2alZS19qd
 - Las opciones van en un contenedor con `role="group"`, o `radiogroup` si todas son de selección única (Radio o None), con el título como nombre.
 - Con `max-options`, las opciones no se reordenan (2026-12-23; antes lo elegido subía arriba): con la lista plegada se ven las primeras N y, además, las elegidas que quedan más abajo, cada una en su lugar. Las opciones ya vienen de menor a mayor desde `src/data/`. Si hay menos opciones que el tope, no hay botón ni se reordena.
 - Búsqueda (`show-search`, `src/base/option-search.js`): compara sin mayúsculas, tildes ni espacios, y con coma decimal igual a punto («10a» encuentra «10 A», «tension» encuentra «Tensión»). Las opciones que no coinciden quedan con `data-chint-search-hidden` (no se toca `hidden`, que la página usa para las opciones sin resultados). Sin coincidencias, el aviso «No hay opciones con «…».» va en una región `role="status"` que siempre está. Enter no envía nada.
+- «Ver más» (2026-12-23): desplegada, la lista mide lo mismo que plegada más media opción (el alto se mide antes de abrir, no es un valor fijo) y se desplaza adentro, con `overscroll-behavior: contain`. Antes la columna crecía sin fin (Corriente, con 150 valores). Al buscar no hay scroll.
 - Al abrir, el panel entra con un fundido de 180 ms que baja `space/gap/xs` (`src/base/disclosure.js`, solo `opacity` y `transform`); cerrar es instantáneo. Con `prefers-reduced-motion`, solo el fundido (2026-12-23).
 
 ## Tokens

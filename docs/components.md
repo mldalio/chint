@@ -451,6 +451,7 @@
 - Sin nodo en Figma: `show-code-info` («Cómo leer el código»). El código va subrayado punteado en azul de marca y al tocarlo emite `chint:code-info`; la página abre `<chint-code-guide>` (decisión 2026-12-17).
 - 2026-12-23: hover con borde `border/default` y `elevation/card` (antes `border/brand`); `reserve-pills` reserva la fila de pills para alinear los nombres de la grilla. Sin nodo en Figma.
 - 2026-12-21: sombra muy suave `elevation/card`, junto al borde `border/subtle`. En Mobile · 2 columns no se usa.
+- 2026-12-28: al integrar la rama de 01 Home, queda la sombra en reposo; el hover del 2026-12-23 solo sube el borde a `border/default`. Suma `hide-view` (sin «Ver producto», la imagen es el link).
 
 ## product/related-group
 

@@ -1053,7 +1053,6 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - No se usan: `U_Tipo_proteccion` como dato extra (trae colores, curvas y montajes corridos en varias familias), medidas, peso, certificados, vida útil ni condiciones de uso.
 - Compatibilidad no cambia: sigue agrupando solo las series que tienen selectores de los filtros.
 - PENDIENTE: cuando SAP traiga att1 a att4, mandan esas columnas y `variantes.js` queda para las series que no las traigan. Falta definir el formato.
-
 ## 2026-12-21 · Home: el slider de la portada es un poco más alto
 
 - Pedido del equipo. El hero pasa de la proporción 1440:471 (frame Home — Desktop 2561, `577:1681`) a 1440:547, la del frame Home — Desktop 2562 (`1686:2836`). Sigue sin token: se usa la proporción, también en Mobile.
@@ -1138,3 +1137,17 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Pedido del equipo: sin recorrido automático. Argentina (Sudamérica) queda siempre activa, con su etiqueta abierta, salvo mientras el mouse está sobre otra región; al salir del mapa vuelve a Argentina.
 - Pedido del equipo: todavía más aire arriba y abajo en Sobre CHINT: `space/section/lg` (96 → 128) en vez de `space/section/md`.
 - Pedido del equipo: los tres datos de Sobre CHINT sin caja gris: en una fila, separados por una línea `border/default` (stat/item Type=Divider), con la cifra más grande (`size="lg"` de stat/item, tamaño de `role/heading-2`; prueba sin variante en Figma). En Mobile, apilados con la línea arriba. Se probó una versión 2 × 2 con cifras de `role/heading-1` en negro y se descartó.
+
+## 2026-12-28 — Integración de las pruebas de 01 Home con 04 Productos y 06 Ficha
+
+- La rama `feat/chint-home-pruebas` entra junto con el audit de Productos y Ficha. Cuando las dos partes no coincidían, **manda Home** (pedido de Laura):
+  - card/product vuelve a llevar `elevation/card` en reposo (pedido del 2026-12-21), también en 04 Productos y en la ficha. El hover del 2026-12-23 queda solo en el borde (`border/subtle` → `border/default`). Se conservan el panel `bg/soft`, el espaciado parejo, el chip «Nuevo» y `reserve-pills`. `hide-view` se suma a la card; «Cómo leer el código» sigue fuera de la card (está en la ficha).
+  - navbar: borde inferior `border/default` con `elevation/card`; mega menú sobre `bg/subtle` y más bajo; barra compacta al desplazar (prueba del 2026-12-22). Reemplaza «sin sombra» y `bg/soft` del 2026-12-18 y 2026-12-21.
+  - 01 Home: el orden y las secciones de la rama de Home (Destacados → Líneas → Soluciones → Sobre CHINT → Descargas → Blog). Se dejan de lado los «Accesos rápidos» con card/download de `main`.
+
+## 2026-12-28 — 04 Productos y 06 Ficha: audit (cierre)
+
+- Ficha: al cambiar de variante se reemplaza la URL (`replaceState`) en lugar de sumar entradas al historial (con flechas, una por variante), y el foco vuelve al control del atributo que se cambió (`field-dropdown` suma `focus()`).
+- filter-group: «Ver más» despliega con scroll propio, al alto de la lista plegada más media opción.
+- results-toolbar: por debajo de 1024, Filtros conserva su ancho y el orden se corta con puntos suspensivos.
+- Movimiento: button-icon, chip-filter y variant-option con fundido de color y escala 0,97 al apretar (como button); filter-drawer entra y sale desde su borde. Todo respeta `prefers-reduced-motion`. **Pendiente (diseño):** tokens de duración y curva; hoy los valores están escritos en el CSS de cada componente.

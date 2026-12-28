@@ -12,7 +12,9 @@
 .filters { grid-area: filters; justify-self: start; }
 .first { grid-area: first; display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
 .count { grid-area: count; }
-.sort { grid-area: sort; justify-self: end; min-inline-size: 0; }
+/* max-inline-size: el ancho mínimo intrínseco de «Ordenar por: Recomendados» (275) era mayor que su área en Mobile
+   y, alineado al final, se montaba sobre Filtros. Con el tope, el valor se corta con puntos suspensivos (audit 2026-12-23). */
+.sort { grid-area: sort; justify-self: end; min-inline-size: 0; max-inline-size: 100%; }
 .view { grid-area: view; justify-self: end; }
 
 .applied { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm) var(--chint-space-gap-md); min-inline-size: 0; }
