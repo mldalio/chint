@@ -1,4 +1,4 @@
-/* <chint-bento-categories> · gris plano con circuito y pads azules; hover bg/brand (como Descargas). Solo tokens semánticos.
+/* <chint-bento-categories> · cards bg/soft con dos productos, reflejo y puntos; hover bg/brand. Solo tokens semánticos.
    Anchos del contenedor (con layout/gutter): laptop 1024 → ~950, laptop 1280 → ~1200, desktop 1440 → 1360, wide 1920 → 1664. */
 :host { display: block; container: cards / inline-size; --ease: cubic-bezier(.2, .7, .2, 1); --u: var(--chint-size-thumbnail-lg); }
 
@@ -6,36 +6,36 @@
 
 /* ───────── Card: sin borde, relleno plano ───────── */
 .card { position: relative; isolation: isolate; overflow: hidden; container-type: size; border-radius: var(--chint-radius-xl);
-  --pad: var(--chint-space-padding-xl-2xl); --clear-x: 30%; --clear-y: calc(var(--pad) + var(--u) * .9);
-  --s: min(62cqb, 64cqi); --r: var(--pad); --b: var(--pad); --pos: 100% 100%;
-  background: var(--chint-color-bg-subtle); transition: background-color .3s var(--ease); }
-/* Patrón de circuito: fino y quieto, con pads (puntos) sutiles donde termina alguna pista. Con hover corren los pulsos. */
-.circuit { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 0; opacity: .75; transition: opacity .5s var(--ease);
-  /* El circuito esquiva el bloque del título (arriba a la izquierda) y la flecha: se borra ahí con una máscara. */
-  -webkit-mask-image: linear-gradient(to right, transparent var(--clear-x), black calc(var(--clear-x) + 8%)), linear-gradient(to bottom, transparent var(--clear-y), black calc(var(--clear-y) + var(--u) * .5));
-  -webkit-mask-composite: source-over;
-  mask-image: linear-gradient(to right, transparent var(--clear-x), black calc(var(--clear-x) + 8%)), linear-gradient(to bottom, transparent var(--clear-y), black calc(var(--clear-y) + var(--u) * .5));
-  mask-composite: add; }
-.circuit path { vector-effect: non-scaling-stroke; }
-/* Pad: punto chico al final de una pista intensa (bg/brand al 50 %), sin protagonismo. */
-.circuit .node { fill: color-mix(in srgb, var(--chint-color-bg-brand) 50%, transparent); transition: fill .3s var(--ease); }
-/* Pistas en tres tonos: azul intenso (bg/brand al 40 %: las que llegan a un pad en la zona vacía y una de cada tres), azul suave (al 12 %) y
-   gris (border/default). */
-.circuit .trace { fill: none; stroke: color-mix(in srgb, var(--chint-color-bg-brand) 12%, transparent); stroke-width: var(--chint-border-default); transition: stroke .3s var(--ease); }
-.circuit .trace-muted { stroke: var(--chint-color-border-default); }
-.circuit .trace-strong { stroke: color-mix(in srgb, var(--chint-color-bg-brand) 40%, transparent); }
-.circuit .pulse { fill: none; stroke: var(--chint-color-bg-indigo); stroke-width: var(--chint-border-strong); stroke-linecap: round;
-  opacity: 0; animation: chint-bento-pulse linear infinite paused; transition: opacity .4s var(--ease); }
-@keyframes chint-bento-pulse { to { stroke-dashoffset: 0; } }
+  --pad: var(--chint-space-padding-xl-2xl);
+  /* Patrón: nace en la esquina de abajo a la izquierda (el lado vacío); cada card cambia cuánto sube y cuánto avanza. */
+  --x: 0%; --y: 100%; --shape: ellipse 80% 70%;
+  background: var(--chint-color-bg-soft); transition: background-color .3s var(--ease); }
+/* Riel DIN: el lado vacío es arriba a la derecha. */
+.card[data-i="0"] { --x: 92%; --y: 16%; --shape: ellipse 90% 60%; }
+.card[data-i="1"] { --shape: ellipse 70% 75%; }
+.card[data-i="2"] { --shape: ellipse 95% 45%; }
+.card[data-i="3"] { --shape: ellipse 60% 55%; }
+.card[data-i="4"] { --shape: ellipse 80% 90%; }
+.card[data-i="5"] { --shape: ellipse 100% 62%; }
+.card[data-i="6"] { --shape: ellipse 55% 40%; }
+/* El mismo punteado del mapa de presencia (world-map), muy suave. */
+.card::before { content: ''; position: absolute; inset: 0; z-index: 0; opacity: .7;
+  background-image: radial-gradient(circle, var(--chint-color-border-strong) var(--chint-border-default), transparent var(--chint-border-strong));
+  background-size: calc(var(--chint-space-gap-sm) + var(--chint-border-strong)) calc(var(--chint-space-gap-sm) + var(--chint-border-strong));
+  -webkit-mask-image: radial-gradient(var(--shape) at var(--x) var(--y), black, transparent);
+  mask-image: radial-gradient(var(--shape) at var(--x) var(--y), black, transparent); }
 
-/* Producto entero dentro de la card, abajo a la derecha (nunca cortado; los collages vienen recortados al contenido, así que el aire lo da --r y --b).
-   --s: lado del cuadro del producto · --r y --b: distancia al borde derecho y al de abajo. */
-.stage { position: absolute; z-index: 1; aspect-ratio: 1; inline-size: var(--s); inset-inline-end: var(--r); inset-block-end: var(--b); }
-.prod { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; object-position: var(--pos); }
-/* Por defecto el producto apoya abajo a la derecha, con su base alineada a la base de la flecha (mismo --pad). */
+/* ───────── Productos: abajo a la derecha, superpuestos, el de atrás más arriba, con reflejo ───────── */
+.pair { position: absolute; z-index: 1; inset-inline-end: var(--pad); inset-block-end: 12cqb; block-size: min(var(--h, 36cqb), 42cqi); }
+.layer { position: relative; block-size: 100%; }
+.layer + .layer { position: absolute; inset: 0; }
+.layer:first-child:not(:last-child) { translate: 0 -12%; }
+.layer img { display: block; block-size: 100%; inline-size: auto; max-inline-size: none; }
+.layer .mirror { position: absolute; inset-block-start: 100%; inset-inline-start: 0; scale: 1 -1;
+  -webkit-mask-image: linear-gradient(to top, rgb(0 0 0 / .32), transparent 30%); mask-image: linear-gradient(to top, rgb(0 0 0 / .32), transparent 30%); }
 
 .body { position: relative; z-index: 2; display: flex; flex-direction: column; gap: var(--chint-space-gap-xs);
-  padding: var(--pad); max-inline-size: max(52%, calc(var(--u) * 2.8)); pointer-events: none; }
+  padding: var(--pad); max-inline-size: 84%; pointer-events: none; }
 /* Flecha (solo Mobile): cuadrado blanco (bg/page, size/thumbnail-sm, radius/md, como button/icon) con arrow-up-right
    icon/md en icon/brand, abajo a la izquierda. */
 .go { position: absolute; z-index: 2; inset-inline-start: var(--pad); inset-block-end: var(--pad);
@@ -51,53 +51,47 @@
 .cover:focus-visible { outline: none; }
 .cover:focus-visible::after { border-radius: var(--chint-radius-xl); outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(var(--chint-border-focus) * -3); }
 
-
-/* Cards altas: producto grande y levantado, por encima de la flecha. */
-.card[data-i="0"] { --s: min(84cqi, 62cqb); --b: 13cqb; --r: calc((100cqi - var(--s)) / 2); --pos: 50% 50%; }
-/* ───────── Cantidad y layout por ancho (pedido 2026-12-23) ─────────
-   Riel DIN (la primera) resalta: alta a la izquierda en dos filas; las otras 6 en 3 columnas × 2 filas. */
+/* ───────── Cantidad y layout por ancho ─────────
+   Riel DIN (la primera) resalta: alta a la izquierda en dos filas. */
 /* Celular: 4 apiladas. */
 .card:nth-child(n+5) { display: none; }
-/* Tablet: Riel DIN arriba a todo el ancho y las 6 en 2 columnas. */
+/* Tablet chica: Riel DIN arriba a todo el ancho y las 6 en 2 columnas. */
 @container cards (min-width: 560px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card:nth-child(n+5) { display: block; }
-  .card[data-i="0"] { grid-column: 1 / -1; --s: min(calc(100cqb - var(--pad) * 1.5), 52cqi); --r: 7cqi; --b: var(--pad); --pos: 50% 100%; }
+  .card[data-i="0"] { grid-column: 1 / -1; }
 }
-/* Laptop: Riel DIN sigue arriba a todo el ancho y las 6 pasan a 3 columnas (las chicas no entran al costado). */
-@container cards (min-width: 900px) {
-  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: calc(var(--u) * 3.3); }
+/* El mismo diseño en todos los anchos (2026-12-28): Riel DIN al costado y las chicas en 2 columnas; no entran las dos
+   últimas. */
+@container cards (min-width: 680px) {
+  .grid { grid-template-columns: 1.4fr 1fr 1fr; grid-auto-rows: calc(var(--u) * 3.6); }
+  .card[data-i="0"] { grid-column: 1; grid-row: span 2; }
+  .card:nth-child(n+6) { display: none; }
 }
-/* Desktop y más: Riel DIN alta a la izquierda (dos filas) + 3 columnas. */
+/* Ancho completo: Riel DIN + 3 columnas, las 7. */
 @container cards (min-width: 1300px) {
-  .grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; grid-auto-rows: calc(var(--u) * 3.6); }
-  .card[data-i="0"] { grid-column: 1; grid-row: span 2; --s: min(84cqi, 62cqb); --b: 13cqb; --r: calc((100cqi - var(--s)) / 2); --pos: 50% 50%; }
+  .grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+  .card:nth-child(n+6) { display: block; }
 }
 @container cards (min-width: 1600px) { .grid { grid-auto-rows: calc(var(--u) * 4); } }
+/* Fotos de la card grande: por ancho, centradas hacia la derecha. */
+@container cards (min-width: 560px) {
+  .card[data-i="0"] .pair { block-size: auto; inline-size: min(66cqi, 50cqb); inset-inline-end: 12cqi; inset-block-end: 24cqb; }
+  .card[data-i="0"] .layer { block-size: auto; }
+  .card[data-i="0"] .layer img { inline-size: 100%; block-size: auto; }
+  .card[data-i="0"] .layer:first-child:not(:last-child) { translate: 0 -22%; }
+}
 
-/* ───────── Movimiento: el producto queda quieto; solo el patrón, con hover o foco ───────── */
-/* Hover: la card se pone bg/brand como las cards de familia de Descargas; texto, circuito y pads en blanco. */
+/* Hover: la card se pone bg/brand como las cards de familia de Descargas; texto y puntos en blanco. */
 @media (hover: hover) and (pointer: fine) {
   .card:hover { background: var(--chint-color-bg-brand); }
   .card:hover .title { color: var(--chint-color-text-on-brand); }
   .card:hover .meta { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
-  .card:hover .circuit { opacity: .9; }
-  /* Los tres tonos siguen separados sobre el azul: intenso 55 %, suave 22 %, gris 8 %. */
-  .card:hover .trace-strong { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 55%, transparent); }
-  .card:hover .trace-soft { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 22%, transparent); }
-  .card:hover .trace-muted { stroke: color-mix(in srgb, var(--chint-color-text-on-brand) 8%, transparent); }
-  /* Pulsos: fuertes en las pistas intensas, tenues en las suaves y ninguno en las grises. */
-  .card:hover .pulse { stroke: var(--chint-color-text-on-brand); animation-play-state: running; }
-  .card:hover .pulse-strong { opacity: 1; }
-  .card:hover .pulse-soft { opacity: .5; }
-  .card:hover .node { fill: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
+  .card:hover::before { background-image: radial-gradient(circle, color-mix(in srgb, var(--chint-color-text-on-brand) 45%, transparent) var(--chint-border-default), transparent var(--chint-border-strong)); }
 }
-.card:focus-within .pulse-strong { opacity: .6; animation-play-state: running; }
-.card:focus-within .pulse-soft { opacity: .3; animation-play-state: running; }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse { animation: none !important; opacity: 0 !important; }
-  .card, .title, .meta, .circuit .trace, .circuit .node { transition: none; }
+  .card, .title, .meta { transition: none; }
 }
 
 .status { margin: 0; color: var(--chint-color-text-secondary); }
