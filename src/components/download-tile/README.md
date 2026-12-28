@@ -39,4 +39,4 @@
 
 `vertical` (por defecto, 01 Home) u `horizontal` (05 Descargas, 2026-12-28): la ilustración va al costado del texto, para un acceso más bajo.
 
-En Mobile, `horizontal` es una fila compacta: miniatura, título (`role/body-lg`), bajada (`summary`, o `description` si no hay; `role/body-sm`) y el botón del ícono; la etiqueta de la acción queda solo para lectores de pantalla.
+En Mobile, `horizontal` mantiene la imagen al costado, a todo el alto, con título (`role/heading-3`), bajada (`summary`, o `description` si no hay; `role/body-sm`) y la acción debajo, sin divisor.
