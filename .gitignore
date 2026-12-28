@@ -14,3 +14,8 @@ storybook-static/
 # Configuración local del editor
 .vscode/
 .taste-skill/
+
+# Storybook y pruebas (Vitest)
+.storybook/storybook.lock
+coverage/
+__screenshots__/

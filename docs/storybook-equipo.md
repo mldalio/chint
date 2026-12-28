@@ -23,6 +23,8 @@ Hace falta tener el repo clonado y Node instalado. Una sola vez:
 1. `git pull` y `npm install`. Para ver lo último hay que estar en `main` (o en la rama que se quiera revisar).
 2. Copiar los archivos de la fuente Futura BT (Light, Book y Bold, `.TTF`) en la carpeta `fonts/`. Tienen licencia: no están en el repo. Sin ellos se ve una barra roja de aviso y una fuente de respaldo.
 
+3. Solo si vas a correr las pruebas automáticas: `npx playwright install chromium`. Descarga un navegador de prueba de unos 150 MB y tarda unos minutos. Storybook funciona igual sin este paso.
+
 Cada vez:
 
 1. `npm run storybook`.

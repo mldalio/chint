@@ -9,16 +9,23 @@
     "tokens": "node scripts/tokens-build.mjs",
     "dev": "vite",
     "build": "vite build",
-    "storybook": "storybook dev -p 6006"
+    "storybook": "storybook dev -p 6006",
+    "test": "vitest --project=storybook",
+    "test:run": "vitest run --project=storybook"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^11.0.5",
     "@storybook/addon-docs": "^11.0.5",
+    "@storybook/addon-vitest": "^11.1.1",
     "@storybook/web-components-vite": "^11.0.5",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.10.3",
     "lucide": "^1.84.0",
+    "playwright": "^1.66.1",
     "storybook": "^11.0.5",
     "style-dictionary": "^5.8.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }
