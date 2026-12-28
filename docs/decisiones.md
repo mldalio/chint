@@ -1155,3 +1155,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-28 — 01 Home: líneas destacadas debajo de Soluciones
 
 - Pedido del equipo: se intercambian las dos secciones. Orden: Destacados → Soluciones → Líneas destacadas → Sobre CHINT. Reemplaza el orden del 2026-12-23. **Pendiente (diseño):** reflejarlo en Figma.
+
+## 2026-12-28 — 01 Home: más aire arriba de las líneas destacadas
+
+- Pedido del equipo: el padding superior de «Nuestras líneas destacadas» pasa de `space/section/sm` (40 → 64) a `space/section/md` (56 → 96), porque quedaba pegada a las fotos de Soluciones. **Pendiente (diseño):** reflejarlo en Figma.
