@@ -52,9 +52,16 @@ export class ChintDownloadTile extends ChintElement {
     this._link = el('a', 'tile', {},
       this._stage,
       el('div', 'body', {},
-        el('div', 'text', {}, slot('title'), el('div', 'description role-body', {}, slot('description'))),
+        el('div', 'text', {}, slot('title'), el('div', 'description role-body', {}, slot('description')), this._summary()),
         el('div', 'action', {}, el('span', 'action-label role-body-strong', {}, slot('action-label')), this._arrow)));
     this.shadowRoot.append(this._link);
+  }
+
+  /** Bajada corta opcional (slot summary): en Mobile con layout horizontal reemplaza a la descripción. */
+  _summary() {
+    const s = slot('summary');
+    s.addEventListener('slotchange', () => this._link.toggleAttribute('data-summary', s.assignedElements().length > 0));
+    return el('div', 'summary role-body-sm', {}, s);
   }
 
   update(name) {

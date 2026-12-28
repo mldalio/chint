@@ -22,7 +22,8 @@
 | Slot | Contenido |
 | --- | --- |
 | `title` | `<h3>` con el nombre |
-| `description` | bajada |
+| `description` | bajada: qué se encuentra en el archivo |
+| `summary` | opcional: bajada corta que en Mobile (`horizontal`) reemplaza a `description` |
 | `action-label` | texto de la acción |
 | `sheet-front` · `sheet-left` · `sheet-right` | `<img>` opcional de la hoja de adelante y de las dos de atrás: reemplaza el dibujo de esa hoja, a sangre y recortada al formato A4 (`object-fit: cover`, desde arriba). Imágenes verticales en proporción A4, por ejemplo 840 × 1188 px, con `alt=""` (son decorativas) |
 
@@ -38,4 +39,4 @@
 
 `vertical` (por defecto, 01 Home) u `horizontal` (05 Descargas, 2026-12-28): la ilustración va al costado del texto, para un acceso más bajo.
 
-En Mobile, `horizontal` es una fila compacta: miniatura, título (`role/body-lg`), bajada corta (`role/body-sm`) y el botón del ícono; la etiqueta de la acción queda solo para lectores de pantalla. La bajada tiene que ser de pocas palabras.
+En Mobile, `horizontal` es una fila compacta: miniatura, título (`role/body-lg`), bajada (`summary`, o `description` si no hay; `role/body-sm`) y el botón del ícono; la etiqueta de la acción queda solo para lectores de pantalla.

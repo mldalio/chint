@@ -176,7 +176,8 @@
   font-weight: var(--chint-font-weight-bold);
   color: var(--chint-color-text-primary);
 }
-.description { color: var(--chint-color-text-secondary); }
+.description, .summary { color: var(--chint-color-text-secondary); }
+.summary { display: none; }
 .action {
   display: flex;
   align-items: center;
@@ -243,6 +244,8 @@
     font-size: var(--chint-type-body-sm-size);
     line-height: var(--chint-type-body-sm-leading);
   }
+  .tile[data-layout="horizontal"][data-summary] .description { display: none; }
+  .tile[data-layout="horizontal"] .summary { display: block; }
   .tile[data-layout="horizontal"] .action { flex: none; padding: 0; border: 0; }
   .tile[data-layout="horizontal"] .action-label {
     position: absolute;
