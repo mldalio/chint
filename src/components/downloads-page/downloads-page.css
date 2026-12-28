@@ -162,7 +162,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--chint-space-gap-2xl); /* título y contenido: como las secciones de 01 Home */
-  padding-block: var(--chint-space-section-md);
+  padding-block: var(--chint-space-section-md) var(--chint-space-section-xs);
 }
 /* Accesos a catálogo y lista de productos: dos columnas, apenas debajo del buscador. */
 .downloads { padding-block-start: var(--chint-space-section-md); }
