@@ -32,7 +32,7 @@ const IMG = {
 };
 
 // Criterio (2026-12-28): el estilo lo da el tipo de publicación, para distinguirlas de un vistazo.
-//   video     foto a sangre, sin filtro (el play va encima); la foto ya viene en la paleta de la marca
+//   video     foto a sangre, sin filtro (el play va encima); foto en grises y neutros, con el azul solo como detalle
 //   artículo  fondo celeste claro (accent) con grilla de líneas y halo. Sin bg/brand-subtle: ese indica acción
 //   guía      degradé azul oscuro con la misma grilla de líneas, siempre el mismo
 // En artículos y guías el producto va centrado y todos ocupan lo mismo (FIT). Sin título adentro: ya está en la card.
