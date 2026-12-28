@@ -16,6 +16,7 @@
 | --- | --- |
 | `kind` | `catalog` (por defecto) · `list` · `library` |
 | `href` | destino del link |
+| `target` | opcional, se pasa al link (`_blank` abre en otra pestaña, con `rel="noopener"`) |
 | `action-icon` | `arrow-right` (por defecto, lleva a otra página) · `download` (baja un archivo) |
 
 | Slot | Contenido |
@@ -28,7 +29,7 @@
 ```html
 <chint-download-tile kind="list" href="/lista-de-productos.pdf" action-icon="download">
   <h3 slot="title">Lista de productos</h3>
-  <span slot="description">Códigos y descripciones de todo el catálogo, ordenados por línea.</span>
+  <span slot="description">Códigos para armar tu pedido.</span>
   <span slot="action-label">Descargar lista</span>
 </chint-download-tile>
 ```
@@ -36,3 +37,5 @@
 ## `layout`
 
 `vertical` (por defecto, 01 Home) u `horizontal` (05 Descargas, 2026-12-28): la ilustración va al costado del texto, para un acceso más bajo.
+
+En Mobile, `horizontal` es una fila compacta: miniatura, título (`role/body-lg`), bajada corta (`role/body-sm`) y el botón del ícono; la etiqueta de la acción queda solo para lectores de pantalla. La bajada tiene que ser de pocas palabras.

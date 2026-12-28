@@ -44,7 +44,7 @@ function sheets(kind) {
 
 export class ChintDownloadTile extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['kind', 'href', 'action-icon', 'layout'];
+  static observedAttributes = ['kind', 'href', 'action-icon', 'layout', 'target'];
 
   render() {
     this._stage = el('div', 'stage', { 'aria-hidden': 'true' });
@@ -77,6 +77,14 @@ export class ChintDownloadTile extends ChintElement {
     const href = this.getAttribute('href');
     if (href) this._link.setAttribute('href', href);
     else this._link.removeAttribute('href');
+    const target = this.getAttribute('target');
+    if (target) {
+      this._link.setAttribute('target', target);
+      this._link.setAttribute('rel', 'noopener');
+    } else {
+      this._link.removeAttribute('target');
+      this._link.removeAttribute('rel');
+    }
     const a = icon(this.enumAttr('action-icon', ACTION_ICONS, 'arrow-right'));
     a?.classList.add('icon-md');
     this._arrow.replaceChildren(a ?? '');
