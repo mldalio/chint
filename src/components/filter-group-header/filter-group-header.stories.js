@@ -31,6 +31,8 @@ export const States = {
 
 /** Título largo y vacío. */
 export const Content = {
+  // Andamiaje: incluye un caso sin texto a propósito (sin nombre accesible).
+  parameters: { a11y: { config: { rules: [{ id: 'button-name', enabled: false }] } } },
   render: () => grid([
     ['título largo', `<div style="width:240px">${header({ title: 'Corriente nominal asignada de empleo en categoría AC-3 a 400 V' })}</div>`],
     ['título vacío', `<div style="width:240px">${header({ title: '' })}</div>`],

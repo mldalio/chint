@@ -13,6 +13,10 @@
     @font-face { font-family: "Futura BT"; src: url("/fonts/FuturaBT-Bold.TTF") format("truetype"); font-weight: 700; font-display: swap; }
   </style>
   <link rel="stylesheet" href="./demo.css">
+  <!-- CSS en el head, como en Webflow (dist/chint.css es un <link> que bloquea el dibujo): si llega por el JS, la página
+       se ve sin estilos hasta que carga el módulo. -->
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/undefined.css">
   <script type="module" src="/src/index.js"></script>
   <script type="module" src="./demo.js"></script>
 </head>

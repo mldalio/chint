@@ -39,7 +39,7 @@ El texto queda en el HTML (indexable) y el componente lo dibuja con sus estilos.
 
 | Figma | En código | Valores | Notas |
 | --- | --- | --- | --- |
-| Size | — | Desktop · Tablet · Mobile | Media query: Desktop desde 1024 (marca y columnas en fila), Tablet de 768 a 1023 (marca arriba, columnas en fila), Mobile (todo apilado). |
+| Size | — | Desktop · Tablet · Mobile | Media query: Desktop desde 1024 (marca y columnas en fila), Tablet de 768 a 1023 (marca arriba, columnas en fila), Mobile (todo apilado). Desde 2026-12-28 en `em` (48em · 64em): con la fuente del navegador agrandada pasa antes a Tablet o Mobile. |
 | — | `home-href` | URL | Destino del logo. Por defecto `/`. |
 | — | `nav-label` | texto | Nombre del `<nav>` de las columnas. Por defecto «Pie de página». |
 

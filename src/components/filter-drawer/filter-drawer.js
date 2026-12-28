@@ -75,9 +75,13 @@ export class ChintFilterDrawer extends ChintElement {
       this.removeAttribute('open');
       this.dispatchEvent(new CustomEvent('toggle', { detail: { open: false } }));
     });
-    // Clic en el fondo (fuera del panel): el único punto donde el target es el propio <dialog>.
+    // Clic en el fondo (fuera del panel): el target es el propio <dialog>. También lo es la franja junto al handle,
+    // que es parte del panel: se decide por las coordenadas, para no descartar el borrador al tocar ahí (SD-16).
     dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) this.close();
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) this.close();
     });
   }
 

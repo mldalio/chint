@@ -1,6 +1,7 @@
 // Elemento interno de los componentes que ejecutan una acción o navegan (button, button/icon).
 // Con href en el host es un <a>; sin href, un <button type="button">. Pasa disabled, target y aria-label
 // del host al elemento interno.
+import { safeUrl } from './safe-url.js';
 
 /**
  * Devuelve el elemento interno correcto para el host, creándolo (o reemplazándolo) si hace falta.
@@ -28,8 +29,8 @@ export function syncActionAttributes(host, el) {
     el.disabled = disabled;
   } else {
     // Un link deshabilitado no navega: sin href y con aria-disabled.
-    const href = host.getAttribute('href');
-    if (disabled) el.removeAttribute('href');
+    const href = safeUrl(host.getAttribute('href'));
+    if (disabled || href === null) el.removeAttribute('href');
     else el.setAttribute('href', href);
     if (disabled) el.setAttribute('aria-disabled', 'true');
     else el.removeAttribute('aria-disabled');
@@ -39,9 +40,11 @@ export function syncActionAttributes(host, el) {
     if (target === '_blank') el.setAttribute('rel', 'noopener');
     else el.removeAttribute('rel');
   }
-  // aria-expanded: solo se copia si el host lo trae (button/icon lo arma por su cuenta con `open`).
+  // aria-expanded: se copia si el host lo trae y se quita si el host lo pierde, para no anunciar un estado viejo
+  // (SD-18). button/icon lo vuelve a armar después por su cuenta con `open`.
   const expanded = host.getAttribute('aria-expanded');
   if (expanded !== null) el.setAttribute('aria-expanded', expanded);
+  else el.removeAttribute('aria-expanded');
   const label = host.getAttribute('aria-label');
   if (label) el.setAttribute('aria-label', label);
   else el.removeAttribute('aria-label');

@@ -41,6 +41,8 @@ Páginas visibles: la primera, la última, la actual y sus vecinas; los huecos s
 
 En Mobile (`max-width: 767px`) no hay vecinas: primera, actual y última (1 · … · **13** · … · 25), para que la fila de ítems de 40 entre en 390 (2026-12-23).
 
+Con botones (sin `href-template`), después de `chint:page` el foco queda en el ítem actual solo si sigue dentro de la paginación: si quien escucha el evento lo llevó a otro lugar (por ejemplo, la grilla de 04 Productos), no se lo quita (2026-12-28).
+
 Anterior queda `disabled` en la primera página y Siguiente en la última.
 
 ## Eventos

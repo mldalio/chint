@@ -66,11 +66,11 @@ export class ChintResultsToolbar extends ChintElement {
       this.dispatchEvent(new CustomEvent('chint:view', { bubbles: true, composed: true, detail: { view: e.detail.view } }));
     });
 
-    this._compact = matchMedia('(max-width: 1023px)');
-    this._mobile = matchMedia('(max-width: 767px)');
+    this._compact = matchMedia('(max-width: 63.99em)');
+    this._mobile = matchMedia('(max-width: 47.99em)');
     const relayout = () => { syncSort(); this._layout(); };
-    this._compact.addEventListener('change', relayout);
-    this._mobile.addEventListener('change', relayout);
+    this.listenWhileConnected(this._compact, 'change', relayout);
+    this.listenWhileConnected(this._mobile, 'change', relayout);
 
     this._actions = el('div', { class: 'actions' }, this._sort, this._view);
     this._toolbar = el('div', { class: 'toolbar', part: 'toolbar' }, this._search, this._filters, this._first, this._count, this._actions);

@@ -41,7 +41,7 @@ export const WithTabChoice = {
   render: () => `<chint-tab-list aria-label="Tipo de consulta">
     <chint-tab-choice slot="tabs" icon="wrench" active>Consultas Técnicas</chint-tab-choice>
     <chint-tab-choice slot="tabs" icon="briefcase">Consultas Comerciales</chint-tab-choice>
-    <chint-tab-choice slot="tabs" icon="shield">Garantía</chint-tab-choice>
+    <chint-tab-choice slot="tabs" icon="shield-check">Garantía</chint-tab-choice>
   </chint-tab-list>`,
 };
 
