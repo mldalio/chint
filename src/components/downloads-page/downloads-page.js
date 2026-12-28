@@ -23,6 +23,8 @@ import '../button/button.js';
 import '../document-row/document-row.js';
 import '../search-bar/search-bar.js';
 import '../card-family/card-family.js';
+import '../breadcrumbs/breadcrumbs.js';
+import '../download-tile/download-tile.js';
 import '../icon-glass/icon-glass.js';
 import '../section-related-products/section-related-products.js';
 import '../results-toolbar/results-toolbar.js';
@@ -76,6 +78,10 @@ const T = {
     'Probá solo con el modelo, sin tensión ni variante (ej.: NXC-25).',
     'Usá menos palabras o elegí una familia más abajo.',
   ],
+  home: 'Inicio',
+  downloads: 'Descargas',
+  resultsFor: (q) => `Resultados para «${q}»`,
+  allProducts: 'Todos los productos',
   searchSuggestion: (s) => `Buscar «${s}»`,
   advisor: 'Consultar a un asesor',
   siteSearch: (q) => `¿Buscabas un producto? Buscar «${q}» en todo el sitio`,
@@ -176,9 +182,17 @@ export class ChintDownloadsPage extends ChintElement {
         el('div', { class: 'empty-actions' }, this._suggestAction, this._advisor),
         this._siteSearch)));
 
-    // ── Tipos de documento (estado inicial): card/family md con el ícono glass de cada tipo, sin título: las cards
-    // van apenas debajo del encabezado (2026-12-18).
+    // ── Accesos a catálogo general y lista de productos (estado inicial): download-tile horizontal, apenas debajo
+    // del buscador (2026-12-28). Llegan de la página (slot downloads).
+    this._downloads = el('section', { class: 'downloads', hidden: true }, inner('', el('div', { class: 'downloads-grid' }, slot('downloads'))));
+
+    // ── Migas (con resultados y sin resultados): para volver a la página principal de Descargas.
+    this._breadcrumbs = el('chint-breadcrumbs');
+    this._crumbs = el('div', { class: 'crumbs', hidden: true }, inner('', this._breadcrumbs));
+
+    // ── Tipos de documento (estado inicial): título y card/family md con el ícono glass de cada tipo.
     this._types = el('section', { class: 'types', hidden: true }, inner('',
+      slot('types-heading'),
       el('div', { class: 'family-grid' }, DOC_TYPES.map((t) => {
         const card = el('chint-card-family', { size: 'md', layout: 'leading', 'show-image': true, ...(t.href ? { 'show-arrow': true, href: t.href } : {}) },
           el('chint-icon-glass', { slot: 'image', icon: t.icon, size: 'lg' }), t.name, el('span', { slot: 'detail' }, t.detail));
@@ -269,7 +283,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._skeleton = skeleton('section', 'results', inner('results-body',
       el('div', { class: 'aside' }, sk.filters(1, { nav: false })),
       el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar({ search: false })), el('div', { class: 'sk-rows' }, sk.specGroup(6)))));
-        this.shadowRoot.append(hero, this._status, this._skeleton, this._empty, this._results, this._types, this._families, this._faq, cta, this._modal);
+        this.shadowRoot.append(hero, this._status, this._crumbs, this._skeleton, this._empty, this._results, this._downloads, this._types, this._families, this._faq, cta, this._modal);
     this._readState();
     this._search.value = this._query;
     this._layoutSearch();
@@ -434,9 +448,23 @@ export class ChintDownloadsPage extends ChintElement {
     this._results.hidden = state !== 'results';
     this._empty.hidden = state !== 'empty';
     this._types.hidden = state !== 'initial';
+    this._downloads.hidden = state !== 'initial';
+    this._crumbs.hidden = !(state === 'results' || state === 'empty');
+    if (!this._crumbs.hidden) this._renderCrumbs();
     this._families.hidden = !(state === 'initial' || state === 'empty');
     this._families.toggleAttribute('data-empty', state === 'empty');
     this._faq.hidden = state !== 'initial';
+  }
+
+  /** Inicio / Descargas / lo elegido. «Descargas» vuelve a la página sin búsqueda ni filtros. */
+  _renderCrumbs() {
+    const q = this._query.trim();
+    const type = this._docType();
+    const family = this._data?.family;
+    const current = q ? T.resultsFor(q) : family?.label ?? type?.name ?? T.allProducts;
+    const levels = [el('a', { href: '/' }, T.home), el('a', { href: location.pathname }, T.downloads)];
+    if (!q && type && family) levels.push(el('a', { href: `${location.pathname}?tipo=${type.slug}` }, type.name));
+    this._breadcrumbs.replaceChildren(...levels, el('span', {}, current));
   }
 
   _syncEmpty() {

@@ -212,3 +212,11 @@
 @media (prefers-reduced-motion: reduce) {
   .sheet, .arrow, .tile { transition: none; }
 }
+
+/* ── layout="horizontal" (05 Descargas, 2026-12-28): acceso compacto, ilustración al costado del texto. ── */
+.tile[data-layout="horizontal"] { flex-direction: row; align-items: stretch; }
+.tile[data-layout="horizontal"] .stage { flex: 0 0 38%; aspect-ratio: auto; min-block-size: calc(var(--chint-size-thumbnail-lg) * 2); }
+.tile[data-layout="horizontal"] .body { flex: 1 1 0; min-inline-size: 0; justify-content: center; }
+@media (max-width: 767px) {
+  .tile[data-layout="horizontal"] .stage { flex-basis: 28%; }
+}

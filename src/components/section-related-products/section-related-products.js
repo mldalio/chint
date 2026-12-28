@@ -36,7 +36,7 @@ export class ChintSectionRelatedProducts extends ChintElement {
     const carousel = el('div', { class: 'carousel' }, this._track);
     this._dots = el('div', { class: 'dots' });
     // slot header: la página puede traer su propio section/heading (con su enlace); si no, se arma acá con title y link.
-    this._header = el('div', { class: 'header' }, el('slot', { name: 'header' }, this._heading));
+    this._header = el('div', { class: 'header', part: 'header' }, el('slot', { name: 'header' }, this._heading));
     this._footer = el('div', { class: 'footer' }, this._dots);
     const inner = el('div', { class: 'inner' }, this._header, carousel, this._footer);
     this.shadowRoot.append(inner);
