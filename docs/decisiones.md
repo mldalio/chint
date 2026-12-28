@@ -1174,3 +1174,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Lo mismo en el panel de filtros de 05 Descargas (Tipo de documento y Familia) y de 08 Blog (Tipo de contenido y Familia).
 - La columna de filtros de Desktop sigue aplicando al instante.
 - Modal de descargas (04 Productos y 05 Descargas): sin imagen o sin descripción aparecía el texto «null» (`replaceChildren` escribe `null` como texto); se filtran las partes vacías.
+
+## 2026-12-28 · 01 Home: «Nuestras líneas destacadas» oculta
+
+- La sección de categorías (`<chint-bento-categories>`) deja de mostrarse en 01 Home, a pedido del equipo. El componente y el slot `categories-heading` quedan; se vuelve a mostrar con `MOSTRAR_CATEGORIAS = true` en `home-page.js`. Después de Soluciones sigue Sobre CHINT (el rediseño del equipo del 2026-12-28 queda en el código).
