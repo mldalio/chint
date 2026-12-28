@@ -23,6 +23,66 @@
   background: color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent);
 }
 
+/* Movimiento (2026-12-28, como filter/drawer): Desktop entra centrado desde scale(0.96) con un fundido (un modal no sale
+   de su disparador: origen al centro); Mobile, como bottom sheet, sube desde abajo y sale por el mismo borde. Entrada
+   más larga que la salida: cerrar no hace esperar. @starting-style da la entrada; display y overlay con allow-discrete
+   dejan ver la salida (sin soporte, cierra sin animación). Solo transform y opacity.
+   TODO (diseño): tokens de movimiento (DESIGN.md §6); duraciones y curvas escritas acá. */
+.modal {
+  --_from: scale(0.96);
+  opacity: 0;
+  transform: var(--_from);
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out,
+    display 150ms allow-discrete,
+    overlay 150ms allow-discrete;
+}
+.modal[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+@starting-style {
+  .modal[open] { opacity: 0; transform: var(--_from); }
+}
+.modal::backdrop {
+  opacity: 0;
+  transition: opacity 200ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete;
+}
+.modal[open]::backdrop { opacity: 1; }
+@starting-style {
+  .modal[open]::backdrop { opacity: 0; }
+}
+@media (max-width: 767px) {
+  .modal {
+    --_from: translateY(100%);
+    opacity: 1;
+    transition:
+      transform 240ms cubic-bezier(0.32, 0.72, 0, 1),
+      display 240ms allow-discrete,
+      overlay 240ms allow-discrete;
+  }
+  .modal[open] { transition-duration: 320ms; transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+  @starting-style {
+    .modal[open] { opacity: 1; }
+  }
+}
+/* Movimiento reducido: sin escala ni desplazamiento, queda un fundido corto. */
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .modal[open] {
+    --_from: none;
+    transition: opacity 200ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete;
+  }
+  .modal { opacity: 0; }
+  .modal[open] { opacity: 1; }
+  @starting-style {
+    .modal[open] { opacity: 0; }
+  }
+}
+
 .body {
   display: flex;
   flex-direction: column;

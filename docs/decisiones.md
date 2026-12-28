@@ -1209,3 +1209,19 @@ Solo lo que se puede resolver en el repo; lo que depende de Webflow, de infraest
 - La banda de abajo de 04 Productos se llama «Artículos relacionados». La ficha no la lleva.
 - TODO (equipo): un cuadro de cada video. Las fotos de `demo/assets/blog/fotos/` son de ejemplo y no se publican en el sitio.
 - TODO (tokens): desenfoque del play (`space/gap/sm`).
+
+## 2026-12-28 — Movimiento de entrada en Productos y Ficha
+
+Pasada con las skills improve-animations y find-animation-opportunities (criterio de Emil Kowalski) sobre 04 Productos y 06 Ficha. El movimiento que ya existía (press de botones, disclosure, filter/drawer, hover de card/product) estaba bien y no se tocó. Se suma movimiento solo a lo que se abre encima y aparecía de golpe:
+
+- **modal/product-downloads:** Desktop entra desde `scale(0.96)` con fundido (200 ms, `cubic-bezier(0.23, 1, 0.32, 1)`) y sale en 150 ms; Mobile, como bottom sheet, sube desde abajo y sale por el mismo borde (320 · 240 ms, curva de drawer `cubic-bezier(0.32, 0.72, 0, 1)`), igual que filter/drawer. Velo con fundido.
+- **code-guide:** igual en la entrada (popover `scale(0.97)` + fundido, hoja inferior en Mobile); cierra al instante porque se cierra al desplazar.
+- **Menú de field/dropdown («Ordenar por») y menú Compartir de product/media:** crecen desde su disparador (`transform-origin` arriba; arriba a la derecha en Compartir y en Type=text), `scale(0.97)` + fundido, 150 ms. Cerrar es instantáneo.
+- **tooltip:** solo fundido de 125 ms, sin desplazamiento.
+- **Visor de product/media:** fundido de 200 ms (sale en 150), sin escala porque ocupa toda la pantalla.
+- **«Ver los N…» de product/related-group:** las filas nuevas entran con el mismo fundido del disclosure (`reveal`, ahora exportado desde `src/base/disclosure.js`).
+- Todo con `@starting-style` (sin JS salvo «Ver los N…»), solo `opacity` y `transform`; con `prefers-reduced-motion` queda solo el fundido.
+
+Descartado a propósito: animar la grilla al filtrar, ordenar o paginar y el cambio de pestaña de la ficha (se usan muchas veces por visita y son datos que se leen); escalonar la entrada de las cards; fundido de las fotos al cargar; girar los chevrons de los acordeones (cambian de ícono y alcanza).
+
+Valores escritos a mano hasta que haya tokens de movimiento (DESIGN.md §6 y §12).

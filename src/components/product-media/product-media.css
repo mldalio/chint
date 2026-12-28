@@ -138,6 +138,20 @@
   background: var(--chint-color-bg-page);
   box-shadow: var(--chint-elevation-overlay);
 }
+/* Movimiento (2026-12-28): el menú crece desde el botón Compartir (arriba a la derecha) con un fundido, 150 ms; cerrar
+   es instantáneo. TODO (diseño): tokens de movimiento (DESIGN.md §6). */
+.share-menu {
+  transform-origin: top right;
+  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@starting-style {
+  .share-menu:not([hidden]) { opacity: 0; transform: scale(0.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  @starting-style {
+    .share-menu:not([hidden]) { transform: none; }
+  }
+}
 .share-item {
   display: flex;
   align-items: center;
@@ -199,6 +213,16 @@
 .viewer[open] {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
+}
+/* Movimiento (2026-12-28): el visor a pantalla completa entra con un fundido de 200 ms y sale en 150 ms (sin escala:
+   ocupa toda la pantalla). TODO (diseño): tokens de movimiento (DESIGN.md §6). */
+.viewer {
+  opacity: 0;
+  transition: opacity 150ms ease-out, display 150ms allow-discrete, overlay 150ms allow-discrete;
+}
+.viewer[open] { opacity: 1; transition-duration: 200ms; }
+@starting-style {
+  .viewer[open] { opacity: 0; }
 }
 .viewer-bar {
   display: flex;
