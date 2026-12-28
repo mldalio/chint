@@ -714,6 +714,7 @@ export class ChintProductsPage extends ChintElement {
     return el('chint-card-product', { href: this._href(p.slug), 'data-slug': p.slug, layout: this._mobile.matches ? 'mobile-2-columns' : 'desktop', 'show-copy-code': true, 'show-downloads': true, 'reserve-pills': true, 'data-sku': p.sku },
       p.image ? img({ slot: 'image', src: p.image, alt: '', loading: eager ? 'eager' : 'lazy', decoding: 'async' }) : null,
       p.pills.slice(0, 3).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)),
+      p.isNew ? el('chint-tag-feature', { slot: 'badge', tone: 'accent' }, 'Nuevo') : null,
       p.sku,
       p.description ? el('span', { slot: 'description' }, p.description) : null);
   }
@@ -724,7 +725,9 @@ export class ChintProductsPage extends ChintElement {
       p.image ? img({ slot: 'image', src: p.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
       p.sku,
       p.description ? el('span', { slot: 'detail' }, p.description) : null,
-      p.pills.slice(0, 2).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)));
+      // «Nuevo» ocupa uno de los 2 chips de la fila.
+      p.isNew ? el('chint-tag-feature', { slot: 'pills', tone: 'accent' }, 'Nuevo') : null,
+      p.pills.slice(0, p.isNew ? 1 : 2).map((t) => el('chint-tag-feature', { slot: 'pills' }, t)));
   }
 
   async _openDownloads(slug) {

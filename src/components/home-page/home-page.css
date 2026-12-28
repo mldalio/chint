@@ -25,10 +25,11 @@
 .band { background: var(--chint-color-bg-subtle); }
 .status { margin: 0; color: var(--chint-color-text-tertiary); }
 
-/* Columnas: 4 · 2 · 1 (categorías) y 3 · 2 · 1 (blog y descargas). Figma: gap 24 (space/gap/lg). */
+/* Columnas: 4 · 2 · 1 (categorías) y 3 · 2 · 1 (descargas). Figma: gap 24 (space/gap/lg). */
 .grid { display: grid; gap: var(--chint-space-gap-lg); }
-.articles,
 .downloads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Blog: carrusel con el mismo ritmo que el resto de la Home, sobre blanco; flechas abajo a la derecha. */
+.articles { background: var(--chint-color-bg-page); padding-block: var(--chint-space-section-md); --chint-section-related-products-gap: var(--heading-gap); }
 .grid:empty { display: none; }
 
 /* ── Hero ───────────────────────────────────────── */
@@ -80,7 +81,7 @@
 .featured-band { position: relative; isolation: isolate; background: var(--chint-color-bg-soft); }
 /* Mismo ritmo que el resto de la Home: pisa el padding de section/related-products y su gap título → cards. */
 .featured {
-  padding-block: var(--section-pad);
+  padding-block: var(--chint-space-section-md) var(--section-pad); /* más aire arriba, debajo del hero (2026-12-28) */
   --chint-section-related-products-gap: var(--heading-gap);
 }
 /* El h2 llega por slots anidados: section/heading no lo estiliza. Mismo tamaño que las líneas (size=lg). */
@@ -105,7 +106,7 @@
    Cerrado: foto a sangre de la pantalla, título y bajada en blanco abajo (como la referencia).
    Abierto: el panel se ensancha al costado, tapa la foto y muestra título, bajada y macrofamilias.
    Alto: 7 × size/thumbnail-lg (TODO: sin token). El título queda en el gutter; las fotos llegan al borde. */
-.sectors-head { padding-block-end: var(--heading-gap); }
+.sectors-head { padding-block: var(--chint-space-section-md) var(--heading-gap); } /* mismo aire arriba que Destacados (2026-12-28) */
 .sectors-row {
   display: flex;
   inline-size: 100%;
@@ -260,6 +261,9 @@
 /* Más aire arriba de las líneas: vienen pegadas a las fotos a sangre de Soluciones (2026-12-28). */
 .categories .inner { padding-block-start: var(--chint-space-section-md); }
 .about .inner { padding-block: var(--chint-space-section-lg); }
+/* Descargas y Preguntas frecuentes: 96 en Desktop, arriba y abajo (2026-12-28). Blog, en .articles. */
+.band .inner,
+.faq .inner { padding-block: var(--chint-space-section-md); }
 .about-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -345,13 +349,10 @@
 }
 .faq-intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-sm-md); }
 .faq-list { display: flex; flex-direction: column; min-inline-size: 0; }
-::slotted([slot="faq-heading"]) {
-  margin: 0;
-  color: var(--chint-color-text-primary);
-  font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-heading-2-size);
-  line-height: var(--chint-type-heading-2-leading);
-  font-weight: var(--chint-font-weight-bold);
+/* El título va en una sola fila: la columna de la intro nunca es más angosta que él. */
+@media (min-width: 1024px) {
+  .faq-grid { grid-template-columns: minmax(min-content, 1fr) minmax(0, 2fr); }
+  ::slotted([slot="faq-heading"]) { white-space: nowrap; }
 }
 ::slotted([slot="faq-body"]) {
   margin: 0;
@@ -360,14 +361,6 @@
   font-size: var(--chint-type-body-size);
   line-height: var(--chint-type-body-leading);
   font-weight: var(--chint-font-weight-regular);
-}
-::slotted([slot="faq-link"]) {
-  color: var(--chint-color-text-link);
-  font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-label-lg-size);
-  line-height: var(--chint-type-label-lg-leading);
-  font-weight: var(--chint-font-weight-bold);
-  text-decoration: none;
 }
 
 /* ── Newsletter ─────────────────────────────────── */
@@ -429,7 +422,6 @@ chint-button { flex: none; }
 
 /* ---------- Tablet (< 1024) ---------- */
 @media (max-width: 1023px) {
-  .articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Descargas: los tres accesos (download-tile) siguen en 3 columnas hasta Mobile. */
   .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--heading-gap); }
   .newsletter-row { flex-direction: column; align-items: stretch; }
@@ -441,7 +433,6 @@ chint-button { flex: none; }
 
 /* ---------- Mobile (≤ 767) ---------- */
 @media (max-width: 767px) {
-  .articles,
   .downloads { grid-template-columns: minmax(0, 1fr); }
   /* TODO (diseño): sin frame Mobile de la Home. El hero conserva la proporción de la imagen (sin flechas: se desliza). */
   .hero-arrow { display: none; }

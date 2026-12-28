@@ -1,6 +1,6 @@
 // Datos de la ficha de producto. Único acceso a los productos (AGENTS.md · Datos).
 // El catálogo y el documento completo salen de catalogo.js (Typesense o fixture, typesense.config.js · source).
-// La interfaz (getProductPage, getProductDownloads, getProductCards) no cambia.
+// La interfaz (getProductPage, getProductDownloads, getProductCards, getFeaturedCards) no cambia.
 // Lo provisorio (decisiones 2026-11-30 y 2026-12-01): accesorios inferidos, grupos de especificaciones, variantes y
 // productos relacionados.
 import { loadCatalog, loadAccessories, getDocument, getLabels, getSpecs } from './catalogo.js';
@@ -200,7 +200,7 @@ function toSeries(list) {
 }
 
 // pills: chips de la card (decisión 2026-12-01): valores de los filtros de su familia, hasta 3 (catalogo.js).
-const card = (p) => ({ sku: p.sku, slug: p.slug, description: p.description, image: p.image, subfamily: p.subfamily, pills: p.pills ?? [] });
+const card = (p) => ({ sku: p.sku, slug: p.slug, description: p.description, image: p.image, subfamily: p.subfamily, pills: p.pills ?? [], isNew: p.isNew });
 
 /**
  * Accesorios: dentro de cada grupo, los SKU de la misma subfamilia son un solo accesorio con variantes (decisión 2026-12-21):
@@ -279,7 +279,7 @@ export async function getProductPage(slug) {
   const macroSlug = p.macro ? skuToSlug(p.macro) : null;
   const famSlug = p.family ? skuToSlug(p.family) : null;
   return {
-    product: { sku: p.sku, slug: p.slug, description: p.description, category: p.family ? familyName(p.family, p.macro) : null, image: p.image, datasheet: p.datasheet },
+    product: { sku: p.sku, slug: p.slug, description: p.description, category: p.family ? familyName(p.family, p.macro) : null, image: p.image, datasheet: p.datasheet, isNew: p.isNew },
     breadcrumbs: [
       { label: 'Inicio', href: '/' },
       { label: 'Productos', href: '/productos' },
@@ -333,8 +333,16 @@ export async function getProductDownloads(slug) {
 }
 
 /**
- * Cards de una lista de productos elegidos (Destacados de 01 Home), en el orden pedido. Los slugs que no existen se
- * omiten. TODO (equipo): de dónde sale la lista de destacados (hoy la escribe la página en un atributo).
+ * Cards de Destacados de 01 Home: los productos con `destacado` en Typesense, de menor a mayor
+ * (equivale a filter_by destacado:>0 y sort_by destacado:asc, sobre el catálogo ya cargado).
+ */
+export async function getFeaturedCards() {
+  const { products } = await loadCatalog();
+  return products.filter((p) => p.featured).sort((a, b) => a.featured - b.featured).map(card);
+}
+
+/**
+ * Cards de productos elegidos por slug, en el orden pedido; los que no existen se omiten (demo/ficha.js).
  * @param {string[]} slugs
  */
 export async function getProductCards(slugs) {

@@ -69,7 +69,7 @@ export class ChintCardProduct extends ChintElement {
     // Chip «Nuevo» (slot badge, 2026-12-23) arriba a la izquierda de la imagen. Va fuera del link de la imagen
     // (que está oculto a lectores de pantalla) para que el texto se lea.
     this._badgeSlot = slot('badge');
-    this._badge = el('span', { class: 'badge role-label-strong', hidden: '' }, this._badgeSlot);
+    this._badge = el('span', { class: 'badge', hidden: '' }, this._badgeSlot);
 
     const figure = el('div', { class: 'figure' }, media, this._badge);
     const content = el('div', { class: 'content' }, figure, info);

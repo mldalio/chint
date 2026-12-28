@@ -1189,3 +1189,23 @@ Solo lo que se puede resolver en el repo; lo que depende de Webflow, de infraest
 - **navbar:** el atributo de la barra compacta pasa a `data-chint-compact` (prefijo de AGENTS.md); si fallan los datos del mega menú, queda vacío sin error sin manejar.
 - **Seguridad:** `src/base/safe-url.js` (solo http, https, mailto, tel y rutas relativas) en los `href` de button y button/icon y en los links del PDF; se borró `fichaHtml` (sin uso).
 - **Pruebas:** axe en modo `error` con las reglas WCAG A y AA (`docs/storybook.md`); las stories de andamiaje apagan solo la regla que no pueden pasar, con su motivo.
+
+## 2026-12-28 — Destacados y «Nuevo» desde la base
+
+- `destacado` (int32, opcional) y `nuevo` (bool) se cargan por SKU en la planilla y llegan a Typesense por n8n. Son independientes; no son filtros ni especificaciones.
+- Destacados de 01 Home: los productos con `destacado`, de menor a mayor. Se quita el atributo `featured` de `<chint-home-page>` (la lista escrita en la página).
+- Etiqueta «Nuevo»: `<chint-tag-feature tone="accent">` (solo texto en mayúsculas con `gradient/brand`, con contraste menor que AA en el tramo claro, aceptado; se probaron `text/accent`, píldora celeste, celeste clara e índigo) en las cards y en la vista lista de 04 Productos.
+- «Ordenar por → Novedades» en 04 Productos: los nuevos primero, sin ocultar el resto. No se agregó a 05 Descargas.
+
+## 2026-12-28 — Blog de 01 Home
+
+- Pasa debajo de Preguntas frecuentes y es un carrusel a sangre (el de Destacados, `per-page="3"`), sobre blanco, con «Ver todos» arriba y puntos y flechas abajo (flechas a la derecha), sin avance automático.
+
+## 2026-12-28 — Cards y portadas del blog
+
+- Card de blog sin línea: `bg/soft` sobre blanco y `bg/page` sobre bandas grises (artículo, Nosotros, 04 Productos).
+- Portadas por tipo: video = foto real; artículo = fondo claro con grilla de líneas (azul y celeste); guía = degradé azul oscuro con la misma grilla. Producto centrado y del mismo tamaño.
+- Video: filtro de marca sobre la miniatura y play translúcido. Filtro «Videos» del blog con ícono `play` (antes `eye`).
+- La banda de abajo de 04 Productos se llama «Artículos relacionados». La ficha no la lleva.
+- TODO (equipo): un cuadro de cada video. Las fotos de `demo/assets/blog/fotos/` son de ejemplo y no se publican en el sitio.
+- TODO (tokens): intensidad del filtro (se usa `opacity/disabled`) y desenfoque del play (`space/gap/sm`).

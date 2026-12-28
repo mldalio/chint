@@ -30,19 +30,18 @@
     </chint-navbar>
   <main>
     <!-- Webflow: este bloque va completo en un Code Embed de la Home. Textos de Figma.
-         featured: slugs de los productos destacados (TODO equipo: de dónde sale la lista).
+         Productos destacados: campo `destacado` de la base (Typesense).
          Imágenes de categoría: provisorias en src/data/familias.js (TODO datos: imagen de cada categoría en la base).
          El blog llega del CMS del blog (slot articles). TODO (equipo): URL del catálogo general, de Contacto y del blog. -->
     <chint-home-page
-      featured="nxc-09-24v-50hz nxc-09-220v-50hz nxb-63-1p-c1-6ka nxhb-125-4p-125a nm8n-250hvs-tm-250-3p nl1-100-4p-100a-100ma-a-s-10ka nxr-100-23-32a nxz-125-4b-125a"
       href-template="/demo/ficha.html?producto={slug}">
       <h1 slot="title">CHINT Argentina</h1>
       <img slot="slides" src="/demo/assets/home/hero-nl210.jpg" alt="CHINT NL210 Tipo B: el diferencial que exige la norma para carga de vehículos eléctricos">
       <img slot="slides" src="/demo/assets/home/hero-nl210.jpg" alt="CHINT NL210 Tipo B (segunda imagen de ejemplo)">
       <img slot="slides" src="/demo/assets/home/hero-nl210.jpg" alt="CHINT NL210 Tipo B (tercera imagen de ejemplo)">
 
-      <chint-section-heading slot="categories-heading" size="lg" show-link href="/productos">
-        <h2 slot="title">Nuestras líneas destacadas</h2>
+      <chint-section-heading slot="categories-heading" size="lg">
+        <h2 slot="title">Explorá por familia</h2>
       </chint-section-heading>
       <h2 slot="featured-heading">Productos destacados</h2>
 
@@ -93,7 +92,7 @@
         <span slot="label">Representante exclusivo</span>
       </chint-stat-item>
 
-      <chint-section-heading slot="articles-heading" show-link href="/blog">
+      <chint-section-heading slot="articles-heading" size="lg" show-link href="/blog">
         <h2 slot="title">Blog</h2>
       </chint-section-heading>
       <chint-card-blog-article slot="articles" type="video" href="#post-1">
@@ -117,8 +116,29 @@
         <h3 slot="title">Reemplazo del módulo LED en pulsadores luminosos NP8</h3>
         <span slot="meta">Mayo 6, 2026 · 3:40 min</span>
       </chint-card-blog-article>
+      <chint-card-blog-article slot="articles" type="article" href="#post-4">
+        <img slot="image" src="/demo/assets/blog/portadas/manija-rotativa-erh-m1.png" alt="">
+        <span slot="category">Interruptor caja moldeada</span>
+        <span slot="type-label">Guía</span>
+        <h3 slot="title">Instalación de la manija rotativa ERH-M1 en el NXM-125S</h3>
+        <span slot="meta">Mayo 2, 2026 · 8 min de lectura</span>
+      </chint-card-blog-article>
+      <chint-card-blog-article slot="articles" type="video" href="#post-5">
+        <img slot="image" src="/demo/assets/blog/portadas/cambio-bobina-nxc.png" alt="">
+        <span slot="category">Comando motor</span>
+        <span slot="type-label">Video</span>
+        <h3 slot="title">Cambio de bobina en contactores NXC: elegí la tensión correcta</h3>
+        <span slot="meta">Abril 28, 2026 · 4:05 min</span>
+      </chint-card-blog-article>
+      <chint-card-blog-article slot="articles" type="article" href="#post-6">
+        <img slot="image" src="/demo/assets/blog/portadas/rele-disparo-remoto.png" alt="">
+        <span slot="category">Riel DIN</span>
+        <span slot="type-label">Artículo</span>
+        <h3 slot="title">Qué es un relé de disparo remoto y cuándo usarlo</h3>
+        <span slot="meta">Abril 24, 2026 · 5 min de lectura</span>
+      </chint-card-blog-article>
 
-      <chint-section-heading slot="downloads-heading" show-link href="/descargas">
+      <chint-section-heading slot="downloads-heading" size="lg" show-link href="/descargas">
         <h2 slot="title">Descargas</h2>
         <span slot="link">Ver todas las descargas</span>
       </chint-section-heading>
@@ -142,9 +162,9 @@
         <span slot="action-label">Ir a Descargas</span>
       </chint-download-tile>
 
-      <h2 slot="faq-heading">Preguntas frecuentes</h2>
+      <chint-section-heading slot="faq-heading" size="lg"><h2 slot="title">Preguntas frecuentes</h2></chint-section-heading>
       <p slot="faq-body">¿No encontrás lo que buscás? Escribinos y te ayudamos.</p>
-      <a slot="faq-link" href="/contacto">Ir a Contacto →</a>
+      <chint-button slot="faq-link" type="tertiary" href="/contacto" show-right-icon right-icon="arrow-up-right">Ir a Contacto</chint-button>
       <chint-faq-item slot="faq">¿Dónde puedo comprar productos CHINT en Argentina?<p slot="answer">Respuesta pendiente (TODO equipo).</p></chint-faq-item>
       <chint-faq-item slot="faq">¿Quién es el representante oficial de CHINT en el país?<p slot="answer">Coresa Group es el representante exclusivo de CHINT en Argentina.</p></chint-faq-item>
       <chint-faq-item slot="faq">¿Cómo descargo el catálogo general?<p slot="answer">Respuesta pendiente (TODO equipo).</p></chint-faq-item>

@@ -158,7 +158,7 @@
 }
 
 /* Banda «Videos y notas» (bg/subtle a sangre). Contenido: slots articles-title (section/heading) y articles (cards). */
-.articles { background: var(--chint-color-bg-subtle); }
+.articles { background: var(--chint-color-bg-subtle); --chint-card-blog-article-background: var(--chint-color-bg-page); --chint-card-blog-article-tag-background: var(--chint-color-bg-soft); }
 .articles[hidden] { display: none; }
 .articles-inner {
   box-sizing: border-box;

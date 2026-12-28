@@ -44,3 +44,5 @@ Se construyó primero en código a pedido del equipo (2026-12-01, a partir de la
 - Duración del fundido del zoom y del aviso (120 ms fijos): no hay tokens de movimiento.
 - Factor de zoom (250 %) y tope de alto de la foto: confirmar con diseño.
 - El visor no tiene scrim (no hay token): es a pantalla completa sobre `bg/page`.
+
+- Slot `badge` (2026-12-28): etiqueta arriba a la izquierda del panel; en la ficha, `<chint-tag-feature tone="accent">Nuevo</chint-tag-feature>` cuando el producto tiene `nuevo`. Sin nodo en Figma.

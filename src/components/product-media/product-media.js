@@ -89,7 +89,7 @@ export class ChintProductMedia extends ChintElement {
     });
 
     this.shadowRoot.append(
-      el('div', { class: 'stage-wrap' }, this._stage, this._tools, this._zoom),
+      el('div', { class: 'stage-wrap' }, this._stage, el('span', { class: 'badge' }, el('slot', { name: 'badge' })), this._tools, this._zoom),
       this._status,
       this._viewer,
     );

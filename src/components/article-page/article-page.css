@@ -182,9 +182,23 @@
   pointer-events: none;
   display: none;
 }
-.media-box[data-video] .play { display: block; }
+.media-box[data-video] .play { display: block; z-index: 1; }
+/* El mismo filtro de marca que card/blog-article sobre la miniatura del video. */
+.media-box[data-video]::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(160deg, color-mix(in srgb, var(--chint-color-bg-accent), var(--chint-color-bg-brand)) 35%, var(--chint-color-bg-brand));
+  mix-blend-mode: color;
+  /* TODO token: intensidad del filtro (40 %). */
+  opacity: var(--chint-opacity-disabled);
+  pointer-events: none;
+}
+.media-box[data-playing]::after { display: none; }
 /* Mismo play que card/blog-article: círculo color/bg/page y triángulo color/icon/default. */
-.play .play-bg { fill: var(--chint-color-bg-page); }
+/* Vidrio: círculo translúcido con desenfoque, para que la portada se vea detrás. TODO (token): desenfoque (se usa space/gap/sm). */
+.play { border-radius: var(--chint-radius-full); -webkit-backdrop-filter: blur(var(--chint-space-gap-sm)); backdrop-filter: blur(var(--chint-space-gap-sm)); }
+.play .play-bg { fill: color-mix(in srgb, var(--chint-color-bg-page) 60%, transparent); }
 .play .play-fg { fill: var(--chint-color-icon-default); }
 .duration {
   position: absolute;
@@ -310,10 +324,10 @@
 }
 
 /* ── Artículos relacionados ──
-   Banda color/bg/soft (2026-12-22, como la de section/related-products; antes bg/subtle). Figma: padding ~96 (space/section/md), encabezado → cards 48 (space/gap/2xl), cards con gap 32.
+   Banda color/bg/soft (2026-12-22, como la de section/related-products), con las cards de blog en bg/page. Figma: padding ~96 (space/section/md), encabezado → cards 48 (space/gap/2xl), cards con gap 32.
    Encabezado: <chint-section-heading> (acento, h2 y link «Ver todo el blog», como Home) y bajada role/body en
    color/text/tertiary, gap space/gap/sm. */
-.related { background: var(--chint-color-bg-soft); }
+.related { background: var(--chint-color-bg-soft); --chint-card-blog-article-background: var(--chint-color-bg-page); --chint-card-blog-article-tag-background: var(--chint-color-bg-soft); }
 .related-inner {
   display: flex;
   flex-direction: column;

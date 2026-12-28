@@ -49,6 +49,15 @@ Hay columnas duplicadas entre una versión simple y una versión `U_` (por ejemp
 
 Columnas vacías en todas las filas (se ignoran): `Material`, `Color`, `Soporte`, `Alimentacion`, `Tension_Salida`, `Potencia_Max`, `Lumenes`, `Ancho_Banda`.
 
+## Campos que no salen del CSV
+
+| Campo de Typesense | Tipo | Uso |
+| --- | --- | --- |
+| `destacado` | `int32`, opcional | Orden en Destacados de 01 Home (1 primero). Sin el campo, no es destacado |
+| `nuevo` | `bool` | Etiqueta «Nuevo» y orden «Novedades» de 04 Productos |
+
+Se cargan por SKU en la planilla (columnas `Destacado` y `Nuevo`) y llegan por n8n. No son filtros ni especificaciones.
+
 ## Lo que falta en la base
 
 - `TODO` **Grupo de cada característica** (Generales, Eléctricas, Mecánicas e instalación, Normas y certificaciones, de Figma): no hay campo. Provisorio en `src/data/grupos-especificaciones.js` (decisión 2026-12-01).

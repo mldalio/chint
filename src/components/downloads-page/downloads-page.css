@@ -279,14 +279,6 @@ a.drow-title:focus-visible { outline: var(--chint-border-focus) solid var(--chin
   line-height: var(--chint-type-body-leading);
   font-weight: var(--chint-font-weight-regular);
 }
-::slotted([slot="faq-link"]) {
-  color: var(--chint-color-text-link);
-  font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-label-lg-size);
-  line-height: var(--chint-type-label-lg-leading);
-  font-weight: var(--chint-font-weight-bold);
-  text-decoration: none;
-}
 
 /* ── cta/contact ────────────────────────────────── */
 /* Card de cta/contact (slot cta); 80 abajo (space/padding/4xl). */
