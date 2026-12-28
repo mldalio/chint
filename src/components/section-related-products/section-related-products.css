@@ -97,7 +97,7 @@
   padding-inline: var(--edge);
   scroll-padding-inline: var(--edge);
   box-sizing: border-box;
-  grid-auto-columns: calc((100% - 2 * var(--edge) - (var(--per-page) - 1) * var(--chint-section-related-products-card-gap, var(--chint-space-gap-md))) / var(--per-page));
+  grid-auto-columns: var(--chint-section-related-products-card-size, calc((100% - 2 * var(--edge) - (var(--per-page) - 1) * var(--chint-section-related-products-card-gap, var(--chint-space-gap-md))) / var(--per-page)));
 }
 
 /* bleed: en laptop las cards no bajan de ~260 px de ancho (5 solo desde 1600). */
