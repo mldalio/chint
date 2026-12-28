@@ -256,3 +256,13 @@
     white-space: nowrap;
   }
 }
+
+/* Las bajadas ocupan como máximo dos líneas. En las columnas angostas: la ilustración horizontal se achica
+   (1024–1279) y la vertical usa la bajada corta (Tablet). */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .tile[data-layout="horizontal"] .stage { flex-basis: 28%; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tile[data-layout="vertical"][data-summary] .description { display: none; }
+  .tile[data-layout="vertical"][data-summary] .summary { display: block; }
+}
