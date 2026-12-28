@@ -23,7 +23,7 @@ Figma: [results/toolbar · 1558:9689](https://www.figma.com/design/nXF3np2alZS19
 
 | Figma | En código | Valores | Por defecto | Notas |
 | --- | --- | --- | --- | --- |
-| Breakpoint | — | Desktop · Mobile | — | Media query. La cantidad siempre va en su fila arriba. Desde 1024, buscador · orden · vista en una fila; por debajo, buscador en su fila y Filtros · orden · vista en otra (Tablet usa la variante Mobile, con vista). |
+| Breakpoint | — | Desktop · Mobile | — | Media query. La cantidad siempre va en su fila arriba. Breakpoints en `em` (48em · 64em) desde 2026-12-28: con la fuente del navegador agrandada pasa antes a la variante Mobile. Desde 1024, buscador · orden · vista en una fila; por debajo, buscador en su fila y Filtros · orden · vista en otra (Tablet usa la variante Mobile, con vista). |
 | Show filters | `show-filters` | booleano | apagado | Botón Filtros (button Secondary md con `funnel`, 48 como el orden y la vista). Solo se ve por debajo de 1024. Emite `chint:filters`. |
 | Filters · Counter | `filters-count` | número | — | Con filtros aplicados: ícono + contador, sin texto, `aria-label` «Filtros (n)». Texto del botón: slot `filters-label` (por defecto «Filtros»). |
 | Show search · Search | `show-search` · slot `search` | booleano · `<chint-search-bar size="sm">` | apagado | En Figma viene activado. Buscador del nivel: ocupa el espacio libre de la fila (Desktop) o una fila propia (Mobile). |

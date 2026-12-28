@@ -119,6 +119,7 @@ export class ChintArticlePage extends ChintElement {
   }
 
   disconnectedCallback() {
+    super.disconnectedCallback();
     document.removeEventListener('pointerdown', this._onDocPointer);
     window.removeEventListener('scroll', this._onScroll);
     window.removeEventListener('resize', this._onScroll);

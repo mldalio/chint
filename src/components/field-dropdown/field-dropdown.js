@@ -149,7 +149,7 @@ export class ChintFieldDropdown extends ChintElement {
     this.internals.setFormValue(opts.length ? this.value : null);
   }
 
-  disconnectedCallback() { document.removeEventListener('pointerdown', this._onOutside, true); }
+  disconnectedCallback() { super.disconnectedCallback(); document.removeEventListener('pointerdown', this._onOutside, true); }
 
   // Formularios: reset vuelve a la opción elegida al cargar.
   formResetCallback() { if (this._defaultValue !== undefined) this.value = this._defaultValue; }

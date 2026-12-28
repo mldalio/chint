@@ -48,6 +48,7 @@ export class ChintPagination extends ChintElement {
   }
 
   disconnectedCallback() {
+    super.disconnectedCallback();
     this._mq.removeEventListener('change', this._onMq);
   }
 
@@ -121,10 +122,12 @@ export class ChintPagination extends ChintElement {
       e.preventDefault();
       return;
     }
-    // Con links la página navega sola; con botones el componente avanza y deja el foco en el ítem actual.
+    // Con links la página navega sola; con botones el componente avanza y deja el foco en el ítem actual,
+    // salvo que quien escucha chint:page ya lo haya llevado a otro lugar (p. ej. a la grilla de resultados, AP-15).
     if (!el.hasAttribute('href')) {
+      const keepFocus = this.matches(':focus-within');
       this.current = page;
-      this._list.querySelector('chint-pagination-item[current]')?.focus();
+      if (keepFocus) this._list.querySelector('chint-pagination-item[current]')?.focus();
     }
   }
 }

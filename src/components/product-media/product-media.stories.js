@@ -39,7 +39,7 @@ export const Photos = {
 /** Sin foto y con foto rota: placeholder/image, sin Ampliar ni zoom. */
 export const NoImage = {
   render: () => grid([
-    ['sin <img>', box(360, media({ src: '' }))],
+    ['sin &lt;img&gt;', box(360, media({ src: '' }))],
     ['foto rota', box(360, media({ src: 'https://example.invalid/no-existe.png' }))],
   ], { min: 380, gap: 32 }),
 };

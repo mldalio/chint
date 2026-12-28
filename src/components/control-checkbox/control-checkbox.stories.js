@@ -27,6 +27,8 @@ export const Playground = {};
 
 /** Checked × disabled. Hover, Pressed y Focus son reales: pasá el mouse, hacé clic o usá Tab. */
 export const States = {
+  // Falso positivo: axe no ve el rol que el host recibe por ElementInternals (auditoría 05 §4.1).
+  parameters: { a11y: { config: { rules: [{ id: 'aria-prohibited-attr', enabled: false }] } } },
   render: () => grid([
     ['apagado', cb({})],
     ['tildado', cb({ checked: true })],

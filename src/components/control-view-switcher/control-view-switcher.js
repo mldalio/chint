@@ -33,9 +33,9 @@ export class ChintControlViewSwitcher extends ChintElement {
     this.shadowRoot.append(this._group);
     // 2026-12-23: a la altura del buscador de results/toolbar: md (48) por debajo de 1024 y lg (56) desde 1024.
     // Figma (y main): sm (32).
-    this._mq = matchMedia('(min-width: 1024px)');
+    this._mq = matchMedia('(min-width: 64em)');
     const size = () => { for (const b of Object.values(this._buttons)) b.setAttribute('size', this._mq.matches ? 'lg' : 'md'); };
-    this._mq.addEventListener('change', size);
+    this.listenWhileConnected(this._mq, 'change', size);
     size();
   }
 

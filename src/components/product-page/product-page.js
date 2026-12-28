@@ -97,24 +97,20 @@ export class ChintProductPage extends ChintElement {
     this.shadowRoot.append(this._guide);
     this._root.addEventListener('chint:code-info', (e) => this._guide.show(this._sku, e.detail.button, null));
     this._mobile = matchMedia('(max-width: 767px)');
-    this._mobile.addEventListener('change', () => this._sizeTabs());
-  }
-
-  connectedCallback() {
-    super.connectedCallback();
-    this._onPopState = () => {
+    this.listenWhileConnected(this._mobile, 'change', () => this._sizeTabs());
+    // Atrás y adelante entre variantes: la ficha sigue a la URL.
+    this.listenWhileConnected(window, 'popstate', () => {
       const slug = this._slugFromLocation();
       if (slug && slug !== this.dataset.product) this.dataset.product = slug;
-    };
-    window.addEventListener('popstate', this._onPopState);
-  }
-
-  disconnectedCallback() {
-    window.removeEventListener('popstate', this._onPopState);
+    });
   }
 
   update(name) {
     if (name && name !== 'data-product' && name !== 'href-template') return;
+    // Al reconectarse con el mismo producto no se vuelve a armar: se conservan pestaña, foco y scroll (SD-07).
+    const key = `${this.dataset.product}|${this.getAttribute('href-template')}`;
+    if (!name && key === this._loadedKey) return;
+    this._loadedKey = key;
     this._load();
   }
 
@@ -169,7 +165,6 @@ export class ChintProductPage extends ChintElement {
     this.setAttribute('aria-busy', 'true');
     if (first) {
       this._status.textContent = T.loading;
-      this._status.hidden = false;
       this._root.replaceChildren();
       setLoading(this._skeleton, this._status, true);
     }
@@ -179,7 +174,6 @@ export class ChintProductPage extends ChintElement {
     } catch (e) {
       if (ticket !== this._ticket) return;
       console.error(e);
-      this._status.hidden = false;
       this._status.textContent = T.error;
       this.removeAttribute('aria-busy');
       setLoading(this._skeleton, this._status, false);
@@ -189,12 +183,10 @@ export class ChintProductPage extends ChintElement {
     this.removeAttribute('aria-busy');
     setLoading(this._skeleton, this._status, false);
     if (!page) {
-      this._status.hidden = false;
       this._status.textContent = T.notFound;
       return;
     }
     this._status.textContent = '';
-    this._status.hidden = true;
     this._root.replaceChildren();
     this._build(page);
     this._restoreFocus();

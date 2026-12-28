@@ -13,6 +13,10 @@
   </style>
   <!-- Primero la demo: fija el nivel (data-*) antes de que se registre el componente. -->
   <script type="module" src="/demo/productos.js"></script>
+  <!-- CSS en el head, como en Webflow (dist/chint.css es un <link> que bloquea el dibujo): si llega por el JS, la página
+       se ve sin estilos hasta que carga el módulo. -->
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/undefined.css">
   <script type="module" src="/src/index.js"></script>
 </head>
 <body>

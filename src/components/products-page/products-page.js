@@ -105,7 +105,7 @@ export class ChintProductsPage extends ChintElement {
 
   render() {
     this._mobile = matchMedia('(max-width: 767px)');
-    this._onMedia = () => { this._layoutSearch(); this._renderResults(); };
+    this.listenWhileConnected(this._mobile, 'change', () => { this._layoutSearch(); this._renderResults(); });
 
     this._status = el('p', { class: 'status role-body', role: 'status' });
     // Error de carga: «Reintentar» vuelve a pedir los datos (el catálogo no queda guardado si falló).
@@ -132,17 +132,17 @@ export class ChintProductsPage extends ChintElement {
     this._root.addEventListener('chint:downloads', (e) => this._openDownloads(e.target.closest('[data-slug]')?.dataset.slug));
   }
 
-  connectedCallback() {
-    super.connectedCallback();
-    this._mobile.addEventListener('change', this._onMedia);
-  }
-
   disconnectedCallback() {
-    this._mobile?.removeEventListener('change', this._onMedia);
+    super.disconnectedCallback();
+    clearTimeout(this._searchTimer);
   }
 
   update(name) {
     if (name && !['data-category', 'data-family', 'href-template', 'results-href'].includes(name)) return;
+    // Al reconectarse con el mismo nivel no se vuelve a armar: se conservan filtros, foco y scroll (SD-07).
+    const key = ChintProductsPage.observedAttributes.map((a) => this.getAttribute(a)).join('|');
+    if (!name && key === this._loadedKey) return;
+    this._loadedKey = key;
     this._load();
   }
 
@@ -161,7 +161,6 @@ export class ChintProductsPage extends ChintElement {
     if (!live) {
       this.setAttribute('aria-busy', 'true');
       this._status.textContent = T.loading;
-      this._status.hidden = false;
       this._root.replaceChildren();
       setLoading(this._skeleton, this._status, true);
     }
@@ -178,7 +177,6 @@ export class ChintProductsPage extends ChintElement {
       if (ticket !== this._ticket) return;
       console.error(e);
       this._status.textContent = T.error;
-      this._status.hidden = false;
       this._retry.hidden = false;
       this.removeAttribute('aria-busy');
       setLoading(this._skeleton, this._status, false);
@@ -193,7 +191,6 @@ export class ChintProductsPage extends ChintElement {
       return;
     }
     this._status.textContent = '';
-    this._status.hidden = true;
     this._listing = listing;
     // En resultados, el h1 de la página dice «Resultados para “…”» (en el HTML va «Productos»).
     const h1 = this.querySelector(':scope > [slot="title"]');
@@ -291,14 +288,14 @@ export class ChintProductsPage extends ChintElement {
     this._search = el('chint-search-bar', { slot: 'search', size: 'sm', name: 'q', value: this._query || null, 'aria-label': T.searchLabel(L) });
     // Búsqueda en vivo (decisión 2026-12-09): al escribir (con una pausa corta) o con Enter, el listado pasa a ser
     // «Resultados para …» de todo el sitio, sin recargar la página; con el texto vacío vuelve al nivel de la página.
-    let timer;
+    // El timer queda en la instancia para cancelarlo al desconectar (SD-23).
     const run = () => {
-      clearTimeout(timer);
+      clearTimeout(this._searchTimer);
       const q = this._search.value.trim();
       if ((this._liveQuery ?? (this._listing.query || '')) === q) return;
       this._liveSearch(q);
     };
-    this._search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 300); });
+    this._search.addEventListener('input', () => { clearTimeout(this._searchTimer); this._searchTimer = setTimeout(run, 300); });
     this._search.addEventListener('chint:search-submit', (e) => { e.preventDefault(); run(); });
     // Salto a los resultados (≥ 1024): la columna de filtros va antes de la grilla. Oculto hasta recibir el foco.
     const skip = el('a', { class: 'skip role-body-strong', href: '#' }, T.skip);
@@ -619,15 +616,24 @@ export class ChintProductsPage extends ChintElement {
     }
 
     // Chips de lo aplicado, con × (el único lugar donde se usan chips); «Borrar filtros» lo pone results/toolbar.
-    for (const c of this._toolbar.querySelectorAll('[slot="applied"]')) c.remove();
+    // Si el foco estaba en un chip (se acaba de quitar con el teclado), se recuerda su lugar para no perderlo (SD-06).
+    const oldChips = [...this._toolbar.querySelectorAll('[slot="applied"]')];
+    const focusedChip = oldChips.findIndex((c) => c.matches(':focus-within'));
+    for (const c of oldChips) c.remove();
     // El chip dice qué filtro aplica («Corriente: 10A», audit 2026-12-23): el valor solo puede ser ambiguo.
     const labelOf = (key) => this._listing.filters.find((f) => f.key === key)?.label ?? key;
-    this._toolbar.append(...applied.map(({ key, value }) => {
+    const chips = applied.map(({ key, value }) => {
       const chip = el('chint-chip-filter', { slot: 'applied', selected: true, 'show-close': true, 'aria-label': T.removeChip(labelOf(key), value) }, T.chip(labelOf(key), value));
       chip.addEventListener('change', () => this._toggle(key, value, false));
       return chip;
-    }));
+    });
+    this._toolbar.append(...chips);
     this._toolbar.toggleAttribute('show-applied', applied.length > 0);
+    // El foco pasa al chip que quedó en ese lugar (o al anterior); sin chips, a la grilla de resultados.
+    if (focusedChip >= 0) {
+      const target = chips[Math.min(focusedChip, chips.length - 1)] ?? this._list;
+      queueMicrotask(() => target.focus({ preventScroll: chips.length === 0 }));
+    }
     // Filas del panel: lo elegido en cada filtro (del borrador).
     for (const f of this._listing.filters) {
       const r = this._sheetRows?.get(f.key);
@@ -726,8 +732,17 @@ export class ChintProductsPage extends ChintElement {
 
   async _openDownloads(slug) {
     if (!slug) return;
-    const data = await getProductDownloads(slug);
-    if (!data) return;
+    // Ticket (SD-23): con dos clics rápidos solo abre la última card pedida. Un error no deja una promesa sin manejar.
+    // TODO (diseño): aviso de error en el modal de descargas; hoy, si falla, el modal no se abre.
+    const ticket = (this._downloadsTicket = Symbol());
+    let data;
+    try {
+      data = await getProductDownloads(slug);
+    } catch (e) {
+      console.error(e);
+      return;
+    }
+    if (ticket !== this._downloadsTicket || !data) return;
     const { product: p, files } = data;
     // replaceChildren no descarta null: lo escribiría como texto «null». Se filtran las partes vacías.
     this._modal.replaceChildren(...[
