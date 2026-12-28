@@ -44,7 +44,7 @@ function sheets(kind) {
 
 export class ChintDownloadTile extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['kind', 'href', 'action-icon'];
+  static observedAttributes = ['kind', 'href', 'action-icon', 'layout'];
 
   render() {
     this._stage = el('div', 'stage', { 'aria-hidden': 'true' });
@@ -73,6 +73,7 @@ export class ChintDownloadTile extends ChintElement {
           return sheet;
         })));
     }
+    this._link.dataset.layout = this.enumAttr('layout', ['vertical', 'horizontal'], 'vertical');
     const href = this.getAttribute('href');
     if (href) this._link.setAttribute('href', href);
     else this._link.removeAttribute('href');

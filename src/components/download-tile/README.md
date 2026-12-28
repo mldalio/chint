@@ -32,3 +32,7 @@
   <span slot="action-label">Descargar lista</span>
 </chint-download-tile>
 ```
+
+## `layout`
+
+`vertical` (por defecto, 01 Home) u `horizontal` (05 Descargas, 2026-12-28): la ilustración va al costado del texto, para un acceso más bajo.

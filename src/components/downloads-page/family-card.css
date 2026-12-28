@@ -2,7 +2,7 @@
 /* Carrusel de familias: section/related-products en modo bleed (a todo el ancho; la siguiente card asoma), sin su banda
    gris ni su encabezado (el título es el de la página). */
 .family-carousel { background: transparent; padding-block: 0; }
-.family-carousel::part(heading) { display: none; }
+.family-carousel::part(header) { display: none; }
 .family-carousel:empty { display: none; }
 
 /* Card de familia (referencia de diseño 1785:38): fondo gris, nombre y cantidad arriba, foto del producto abajo cortada
@@ -12,8 +12,11 @@
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  display: block;
-  aspect-ratio: 5 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-md);
+  aspect-ratio: 1;
+  min-block-size: fit-content;
   padding: var(--chint-space-padding-lg);
   overflow: hidden;
   border-radius: var(--chint-radius-xl);
@@ -29,17 +32,17 @@
 }
 /* Arriba, en una fila: nombre a la izquierda (role/body-xl-strong) y número a la derecha, en el mismo tamaño, Book y
    text/tertiary. Si el nombre ocupa dos líneas, el número queda alineado con la primera. */
-.fam-text { position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: var(--chint-space-gap-md);
+.fam-text { order: -1; position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: var(--chint-space-gap-md);
   overflow-wrap: anywhere; transition: color 200ms ease-out; }
 .fam-count { flex: none; font-weight: var(--chint-font-weight-regular); color: var(--chint-color-text-tertiary); transition: color 200ms ease-out; }
-/* Foto: ancha, pegada abajo y cortada por el borde de la card (de la mitad del producto hacia abajo). */
-.fam-art { position: absolute; inset: 0; z-index: 0; }
+/* Foto: ocupa el lugar que deja el texto (nunca se le monta encima) y la corta el borde de abajo de la card. */
+.fam-art { position: relative; z-index: 0; flex: 1 1 0; min-block-size: var(--chint-size-thumbnail-lg); }
 .fam-art img {
   position: absolute;
-  inset-inline: 26%;
-  inset-block-end: -38%;
+  inset-inline: 18%;
+  inset-block-start: 0;
   display: block;
-  inline-size: 48%;
+  inline-size: 64%;
   aspect-ratio: 1;
   object-fit: contain;
 }
