@@ -114,10 +114,12 @@ export class ChintResultsToolbar extends ChintElement {
     const row3 = (a, b, c) => `"${a} ${b} ${c}"`;
     if (compact) {
       // Con cantidad (05 Descargas): fila de arriba con la cantidad a la izquierda y el orden al extremo derecho.
-      if (count) rows.push(row3('count', sort ? 'sort' : 'count', sort ? 'sort' : 'count'));
+      // En Mobile la cantidad ocupa toda la fila y el orden baja junto a Filtros: en 390 px no entran lado a lado.
+      const upSort = count && sort && !this._mobile.matches;
+      if (count) rows.push(row3('count', upSort ? 'sort' : 'count', upSort ? 'sort' : 'count'));
       // Buscador a todo el ancho; Filtros (izquierda) · orden (si no subió con la cantidad) · vista (solo Tablet); chips.
       if (search) rows.push(row3('search', 'search', 'search'));
-      const lowSort = sort && !count;
+      const lowSort = sort && !upSort;
       if (filters || view || lowSort) {
         const b = lowSort ? 'sort' : (view ? 'view' : (filters ? 'filters' : '.'));
         rows.push(row3(filters ? 'filters' : '.', b, view ? 'view' : b));
