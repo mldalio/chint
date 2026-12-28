@@ -29,7 +29,7 @@ URLs: [docs/urls.md](../../docs/urls.md). Los links entre páginas ya usan esas 
 ## Qué completar
 
 - **`TODO-CMS-…`** (ficha): reemplazar por el campo del ítem con «+ Add Field» en el editor del embed. `TODO-CMS-Slug` → Slug; `TODO-CMS-Name` → Name.
-- **`TODO-asset/…`** (imágenes): subir el archivo a Assets de Webflow y reemplazar el `src` por su URL. Archivos (están en `demo/assets/`): `home/hero-nl210.jpg`, `home/sobre-chint.jpg`, `home/newsletter.png`, `descargas/hero.jpg`, `nosotros/hero.jpg`, `nosotros/coresa-deposito.jpg`, `contacto/hero.jpg`, `blog/tablero-nxm.png`, `blog/banco-capacitores.png`, `blog/riel-din.png`, `blog/pulsadores-hongo.jpg`, `blog/tablero-cableado.jpg`, `blog/diagrama-estrella-triangulo.png`. Son las imágenes de la demo: las definitivas las define el equipo.
+- **`TODO-asset/…`** (imágenes): subir el archivo a Assets de Webflow y reemplazar el `src` por su URL. Archivos (están en `demo/assets/`): `home/hero-nl210.jpg`, `home/sobre-chint.jpg`, `home/newsletter.png`, `descargas/hero.jpg`, `nosotros/hero.jpg`, `nosotros/coresa-deposito.jpg`, `contacto/hero.jpg`, `blog/tablero-nxm.png`, `blog/riel-din.png`, `blog/tablero-cableado.jpg`, `blog/diagrama-estrella-triangulo.png`. Son las imágenes de la demo: las definitivas las define el equipo.
 - **Familias y subfamilias** (`productos.html`): sumar `data-category` (y `data-family`) y cambiar el h1. Ver el comentario del archivo.
 
 ## Pendientes del equipo
