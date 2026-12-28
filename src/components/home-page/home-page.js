@@ -138,6 +138,8 @@ export class ChintHomePage extends ChintElement {
     // ── Categorías: bento de categorías (datos propios, src/data/familias.js). Sobre blanco: cards grises con toque azul
     // y collage de productos.
     const categories = el('section', { class: 'categories' }, inner('stack', slot('categories-heading'), el('chint-bento-categories')));
+    // Oculta el 2026-12-28 (pedido del equipo): poner en true para volver a mostrarla.
+    const MOSTRAR_CATEGORIAS = false;
 
     // ── Sobre CHINT: prueba 2026-12-22, sin nodo en Figma. Texto y tres datos (stat/item) a la izquierda; a la derecha, el mapa de presencia (2026-12-23).
     const about = optional(el('section', { class: 'about' }, inner('',
@@ -180,7 +182,7 @@ export class ChintHomePage extends ChintElement {
         el('div', { class: 'newsletter-text' }, slot('newsletter-title'), slot('newsletter-text')),
         el('div', { class: 'newsletter-control' }, this._form, this._message))), 'newsletter-title');
 
-    this.shadowRoot.append(hero, this._featuredBand, sectors, categories, about, downloads, articles, faq, newsletter);
+    this.shadowRoot.append(hero, this._featuredBand, sectors, ...(MOSTRAR_CATEGORIAS ? [categories] : []), about, downloads, articles, faq, newsletter);
   }
 
   connectedCallback() {
