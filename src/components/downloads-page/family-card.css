@@ -1,7 +1,7 @@
 /* Card de familia con foto (family-card.js) y su carrusel. Lo usa 05 Descargas. Solo tokens semánticos. */
 /* Carrusel de familias: section/related-products en modo bleed (a todo el ancho; la siguiente card asoma), sin su banda
    gris ni su encabezado (el título es el de la página). */
-.family-carousel { background: transparent; padding-block: 0; }
+.family-carousel { background: transparent; padding-block: 0; --chint-section-related-products-card-gap: var(--chint-space-gap-lg); }
 .family-carousel::part(header) { display: none; }
 .family-carousel:empty { display: none; }
 
@@ -15,7 +15,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--chint-space-gap-md);
-  aspect-ratio: 6 / 5;
+  aspect-ratio: 8 / 5;
   min-block-size: fit-content;
   padding: var(--chint-space-padding-lg);
   overflow: hidden;
@@ -63,6 +63,10 @@
   .fam-card:hover { background: var(--chint-color-bg-brand); }
   .fam-card:hover .fam-text { color: var(--chint-color-text-on-brand); }
   .fam-card:hover .fam-count { color: color-mix(in srgb, var(--chint-color-text-on-brand) 70%, transparent); }
+}
+/* En Mobile (una por vista) la card es angosta: con 8:5 quedaría muy baja. */
+@media (max-width: 767px) {
+  .fam-card { aspect-ratio: 4 / 3; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fam-card, .fam-text, .fam-count { transition: none; }
