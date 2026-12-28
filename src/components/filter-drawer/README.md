@@ -28,7 +28,7 @@ Figma: [filter/drawer · 1295:4108](https://www.figma.com/design/nXF3np2alZS19qd
 | Title | slot `title` | texto | — | Es el nombre accesible del diálogo. |
 | Body · Panel · Groups | slot `groups` | `<chint-filter-group>` | — | Se pasan al `<chint-filter-panel>` interno (sin encabezado). |
 | Footer · Clear · Label | slot `clear-label` | texto | — | button Tertiary md («Borrar filtros»). |
-| Footer · Apply · Label | slot `apply-label` | texto | — | button Primary md. «Ver N resultados»: la cantidad la calcula la página con los datos y actualiza este texto. |
+| Footer · Apply · Label | slot `apply-label` | texto | — | button Primary md, del ancho de su texto y alineado a la derecha (2026-12-28; antes ocupaba todo el ancho libre). «Ver N resultados»: la cantidad la calcula la página con los datos y actualiza este texto. |
 | Show footer | `show-footer` | booleano | **apagado** | En Figma viene activado. Sin pie, el drawer es de navegación: bottom sheet de subfamilias con `<chint-filter-option control="none" href>` en el slot `groups`. |
 | — | `open` | booleano | cerrado | Abierto = `<dialog>` con `showModal()`. También `show()` y `close()`. |
 

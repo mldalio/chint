@@ -35,6 +35,20 @@ npm run storybook      # http://localhost:6006
 - Tokens y roles salen de `src/styles/tokens.css`, igual que en producción. Si cambian los tokens, se regeneran con `npm run tokens`, nunca a mano.
 - No sube nada a ningún lado: es solo local hasta que se defina dónde publicarlo (`TODO`, equipo: hosting o enlace para compartirlo).
 
+## Pruebas (Vitest + Playwright)
+
+Desde 2026-12-28 las stories también son pruebas automáticas (`@storybook/addon-vitest`, configuración en `vitest.config.js`). Cada story se dibuja en Chromium sin ventana (Playwright) y falla si tira un error, si falla su `play` o si el panel A11y encuentra violaciones.
+
+```bash
+npx playwright install chromium   # una sola vez por computadora (descarga ~150 MB)
+npm run test:run                  # una pasada por todas las stories
+npm test                          # modo observador: vuelve a correr lo que cambia
+```
+
+- También se corren desde Storybook, en el panel de pruebas de la barra lateral.
+- Correr `npm run test:run` antes de mergear a `main`, junto con `npm run build`.
+- `focusInside` (`helpers.js`) enfoca el host cuando el componente es enfocable en el host (filter/option, variant/option, variant/table-row) y si no, el primer elemento enfocable de su Shadow DOM.
+
 ## Estructura
 
 ```
@@ -80,6 +94,6 @@ Reglas del proyecto que siguen valiendo: solo tokens `--chint-*` (los `#hex` de 
 
 ## Pendientes
 
-- Stories de las páginas completas: `Páginas/products-page` ya existe (2026-12-23) y usa los datos reales de Typesense, como la demo; faltan home, ficha, nosotros, descargas, contacto, blog y artículo. Los componentes sueltos ya tienen story (72 de 84 carpetas; quedan afuera accent, icon-glass, pattern-circuit y bento-categories, que son piezas internas o una exploración). Las stories se revisaron renderizando cada una, pero los `play` (interacciones) no se corrieron: mirar el panel Interactions al abrir cada story.
+- Stories de las páginas completas: `Páginas/products-page` ya existe (2026-12-23) y usa los datos reales de Typesense, como la demo; faltan home, ficha, nosotros, descargas, contacto, blog y artículo. Los componentes sueltos ya tienen story (72 de 84 carpetas; quedan afuera accent, icon-glass, pattern-circuit y bento-categories, que son piezas internas o una exploración). Desde 2026-12-28 todos los `play` se corren con `npm run test:run` (334 pruebas en 77 archivos, todas en verde).
 - Dónde se publica para que el equipo lo vea sin instalarlo.
 - Opcional: `typescript@^6` como devDependency (Storybook lo avisa).

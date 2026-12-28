@@ -36,9 +36,11 @@ export const deepActive = (root = document) => {
   return el;
 };
 
-/** Manda el foco al primer elemento enfocable dentro del Shadow DOM de un componente. */
+/** Manda el foco al primer elemento enfocable dentro del Shadow DOM de un componente.
+ *  Los controles form-associated (filter/option, variant/option, variant/table-row) son enfocables en el host
+ *  (tabindex propio) y dibujan su control interno inerte: a esos se les da el foco a ellos mismos. */
 export const focusInside = (host) => {
-  const target = host.shadowRoot.querySelector('button, a[href], [tabindex]');
+  const target = host.hasAttribute('tabindex') ? host : host.shadowRoot.querySelector('button, a[href], [tabindex]');
   target.focus();
   return target;
 };

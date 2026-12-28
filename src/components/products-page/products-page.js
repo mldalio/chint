@@ -96,6 +96,9 @@ const img = (attrs) => {
 // Clave del filtro en la URL: «U_Polos» → «polos», «subfamily» → «tipo» (estado del listado al volver de una ficha).
 const paramOf = (key) => (key === 'subfamily' ? 'tipo' : key.replace(/^U_/, '').toLowerCase());
 
+// Firma de los grupos de filtros (claves y opciones): si cambia, se vuelven a armar.
+const groupsSignature = (groups) => groups.map((g) => `${g.key}:${g.options.map((o) => o.value).join('|')}`).join('||');
+
 export class ChintProductsPage extends ChintElement {
   static styles = `${pageCss}\n${css}`;
   static observedAttributes = ['data-category', 'data-family', 'href-template', 'results-href'];
@@ -326,7 +329,7 @@ export class ChintProductsPage extends ChintElement {
     });
     const toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-search': true, 'show-sort': true, 'show-view': true, 'show-filters': L.nav || L.filters.length ? true : null, 'active-view': this._view },
       this._search, this._sortField);
-    toolbar.addEventListener('chint:filters', () => { this._showSheetList(); this._drawer.show(); });
+    toolbar.addEventListener('chint:filters', () => this._openDrawer());
     toolbar.addEventListener('chint:clear', () => this._setSelection({}));
     toolbar.addEventListener('chint:view', (e) => {
       this._view = e.detail.view;
@@ -338,7 +341,11 @@ export class ChintProductsPage extends ChintElement {
     // Drawer de filtros (Mobile y Tablet), como Macroled (Figma filter/drawer y filter/menu-row). Dos pantallas:
     //   Lista: una fila por nivel (Familia, Subfamilia: con el valor actual) y por filtro técnico (con lo elegido).
     //   Detalle: Volver + título; Familia y Subfamilia como radios que llevan a ese nivel; filtros como checkboxes.
-    // El pie («Borrar filtros» · «Ver N resultados») aplica a los filtros: solo si el nivel tiene filtros.
+    // Nada se aplica al tocar una opción (2026-12-28, pedido del equipo): el panel trabaja sobre un borrador
+    // (this._draft) y «Ver N resultados» lo aplica; cerrar con ×, Esc o el velo lo descarta. Familia y Subfamilia
+    // son radios (sin link): elegir otra queda pendiente (this._pendingNav) y se navega al aplicar.
+    this._draft = null;
+    this._pendingNav = null;
     this._drawerApply = el('span', { slot: 'apply-label' });
     this._sheetBack = el('chint-button-icon', { type: 'secondary', size: 'sm', icon: 'chevron-left', 'aria-label': T.back, class: 'sheet-back', hidden: true });
     this._sheetBack.addEventListener('click', () => this._showSheetList());
@@ -348,17 +355,50 @@ export class ChintProductsPage extends ChintElement {
     this._sheetRows = new Map();
     this._sheetPanes = new Map();
     this._hierarchyRows = [];
+    this._hierarchyOptions = [];
     for (const h of L.hierarchy) {
       this._addSheetRow(h.key, h.title, h.value);
       this._hierarchyRows.push(this._sheetRows.get(h.key).row);
-      this._sheetPanes.set(h.key, el('div', { class: 'sheet-pane', role: 'list', 'aria-label': h.title },
-        h.options.map((o) => el('chint-filter-option', { control: 'radio', role: 'listitem', href: o.href, selected: o.selected || null, 'show-count': true }, o.label, el('span', { slot: 'count' }, fmt.format(o.count))))));
+      const options = h.options.map((o) => {
+        const opt = el('chint-filter-option', { control: 'radio', name: `sheet-${h.key}`, value: o.href, selected: o.selected || null, 'show-count': true }, o.label, el('span', { slot: 'count' }, fmt.format(o.count)));
+        const item = { key: h.key, opt, ...o };
+        opt.addEventListener('change', () => {
+          if (!opt.checked) return;
+          this._pendingNav = o.selected ? null : item;
+          this._syncFilters();
+        });
+        this._hierarchyOptions.push(item);
+        return opt;
+      });
+      this._sheetPanes.set(h.key, el('div', { class: 'sheet-pane', role: 'radiogroup', 'aria-label': h.title }, options));
     }
-    this._drawer = el('chint-filter-drawer', { 'show-footer': L.filters.length ? true : null },
+    this._drawer = el('chint-filter-drawer', { 'show-footer': L.filters.length || L.hierarchy.length ? true : null },
       el('span', { slot: 'title', class: 'sheet-title' }, this._sheetBack, this._sheetTitle),
       el('div', { slot: 'groups', class: 'drawer-groups' }, this._sheetList, this._sheetDetail),
       el('span', { slot: 'clear-label' }, T.clear), this._drawerApply);
-    this._drawer.addEventListener('chint:clear', () => this._setSelection({}));
+    // «Borrar filtros» vacía el borrador (no lo aplica) y deshace una Familia o Subfamilia pendiente.
+    this._drawer.addEventListener('chint:clear', () => {
+      this._draft = {};
+      this._resetHierarchy();
+      this._syncFilters();
+    });
+    this._drawer.addEventListener('chint:apply', () => {
+      if (this._pendingNav) {
+        location.assign(this._pendingNav.href);
+        return;
+      }
+      const draft = this._draft;
+      this._draft = null;
+      if (draft) this._setSelection(draft);
+    });
+    // Al cerrarse (después de aplicar, o con ×, Esc o el velo), lo que no se aplicó se descarta.
+    this._drawer.addEventListener('toggle', (e) => {
+      if (e.detail.open) return;
+      if (!this._draft && !this._pendingNav) return;
+      this._draft = null;
+      this._resetHierarchy();
+      this._syncFilters();
+    });
 
     this._list = el('div', { class: 'results', role: 'region', 'aria-label': T.results, tabindex: '-1' });
     this._pagination = el('chint-pagination', { class: 'pagination' });
@@ -389,6 +429,21 @@ export class ChintProductsPage extends ChintElement {
     const row = el('chint-filter-menu-row', { 'show-value': value ? true : null, 'data-key': key }, label, valueEl);
     row.addEventListener('click', () => this._showSheetDetail(key, label));
     this._sheetRows.set(key, { row, valueEl });
+  }
+
+  /** Abre el panel con un borrador igual a lo aplicado. */
+  _openDrawer() {
+    this._draft = structuredClone(this._selection);
+    this._resetHierarchy();
+    this._syncFilters();
+    this._showSheetList();
+    this._drawer.show();
+  }
+
+  /** Familia y Subfamilia vuelven al nivel de la página (sin navegación pendiente). */
+  _resetHierarchy() {
+    this._pendingNav = null;
+    for (const { opt, selected } of this._hierarchyOptions ?? []) if (opt.checked !== selected) opt.checked = selected;
   }
 
   _showSheetList() {
@@ -434,23 +489,26 @@ export class ChintProductsPage extends ChintElement {
    */
   _renderFilters() {
     // Mismos argumentos que _syncFilters y _renderResults: applyFilters devuelve el resultado ya calculado.
+    // La columna sigue lo aplicado; el panel de Tablet y Mobile, el borrador (en una familia «Categoría», elegir otro
+    // tipo en el panel cambia sus grupos sin tocar la columna).
     const { groups } = applyFilters(this._listing, this._selection, this._opts());
-    this._signature = groups.map((g) => `${g.key}:${g.options.map((o) => o.value).join('|')}`).join('||');
+    const sheetGroups = this._draft ? applyFilters(this._listing, this._draft, this._opts()).groups : groups;
+    this._signature = `${groupsSignature(groups)}##${groupsSignature(sheetGroups)}`;
     this._groupCache ??= new Map();
-    const shown = groups.map((g, i) => {
+    const entryOf = (g) => {
       const id = `${g.key}:${g.options.map((o) => o.value).join('|')}`;
       let entry = this._groupCache.get(id);
       if (!entry) {
         const options = [];
-        const make = (prefix, slot) => g.options.map((o) => {
+        const make = (where, slot) => g.options.map((o) => {
           // «Tipo de producto» es de elección única (como el filtro del blog): control none, sin checkbox.
-          const opt = el('chint-filter-option', { slot, name: `${prefix}-${g.key}`, value: o.value, 'show-count': true, control: g.key === TYPE_FILTER ? 'none' : null }, o.label ?? o.value, el('span', { slot: 'count' }, ''));
-          opt.addEventListener('change', () => this._toggle(g.key, o.value, opt.checked));
-          options.push({ key: g.key, value: o.value, el: opt });
+          const opt = el('chint-filter-option', { slot, name: `${where}-${g.key}`, value: o.value, 'show-count': true, control: g.key === TYPE_FILTER ? 'none' : null }, o.label ?? o.value, el('span', { slot: 'count' }, ''));
+          opt.addEventListener('change', () => this._toggle(g.key, o.value, opt.checked, where));
+          options.push({ key: g.key, value: o.value, el: opt, where });
           return opt;
         });
         // show-search: buscador dentro del filtro cuando tiene muchas opciones (2026-12-23).
-        const aside = el('chint-filter-group', { type: 'box', open: i < OPEN_FILTERS, 'max-options': MAX_FILTER_OPTIONS, 'show-search': g.key !== TYPE_FILTER }, el('span', { slot: 'title' }, g.label), make('aside', 'options'));
+        const aside = el('chint-filter-group', { type: 'box', open: groups.indexOf(g) < OPEN_FILTERS, 'max-options': MAX_FILTER_OPTIONS, 'show-search': g.key !== TYPE_FILTER }, el('span', { slot: 'title' }, g.label), make('aside', 'options'));
         // Panel de Tablet y Mobile: una fila por filtro en la Lista y sus opciones (checkbox) en el Detalle, que se
         // arma al abrirlo (buildPane, desde _showSheetDetail).
         const valueEl = el('span', { slot: 'value' }, '');
@@ -460,16 +518,18 @@ export class ChintProductsPage extends ChintElement {
         entry.buildPane = () => (entry.pane ??= this._searchablePane(g.label, make('drawer', null)));
         this._groupCache.set(id, entry);
       }
-      return { g, entry };
-    });
+      return entry;
+    };
+    const asideShown = groups.map((g) => ({ g, entry: entryOf(g) }));
+    const shown = sheetGroups.map((g) => ({ g, entry: entryOf(g) }));
     // Solo se tocan los nodos que cambian de lugar, para no sacarle el foco al filtro que se acaba de usar.
     const place = (parent, nodes) => {
       nodes.forEach((n, i) => { if (parent.children[i] !== n) parent.insertBefore(n, parent.children[i] ?? null); });
       while (parent.children.length > nodes.length) parent.lastElementChild.remove();
     };
-    place(this._asideFilters, shown.map(({ entry }) => entry.aside));
+    place(this._asideFilters, asideShown.map(({ entry }) => entry.aside));
     place(this._sheetList, [...this._hierarchyRows, ...shown.map(({ entry }) => entry.row)]);
-    this._shownEntries = shown.map(({ entry }) => entry);
+    this._shownEntries = [...new Set([...asideShown, ...shown].map(({ entry }) => entry))];
     // Lo que ya no se muestra sale de los mapas del panel; lo mostrado entra (la fila y el detalle por clave).
     for (const key of [...this._sheetRows.keys()]) if (!this._hierarchyRows.some((r) => r.dataset.key === key)) this._sheetRows.delete(key);
     for (const key of [...this._sheetPanes.keys()]) if (!this._hierarchyRows.some((r) => r.dataset.key === key)) this._sheetPanes.delete(key);
@@ -500,22 +560,28 @@ export class ChintProductsPage extends ChintElement {
     return el('div', { class: 'sheet-search' }, search, empty, group);
   }
 
-  _toggle(key, value, on) {
-    // Elección única: elegir un tipo reemplaza al anterior; el elegido no se puede destildar.
+  /** @param {'aside' | 'drawer'} [where] drawer: cambia el borrador del panel, no lo aplicado. */
+  _toggle(key, value, on, where = 'aside') {
+    const drawer = where === 'drawer' && this._draft;
+    const base = drawer ? this._draft : this._selection;
+    const next = { ...base };
     if (key === TYPE_FILTER) {
+      // Elección única: elegir un tipo reemplaza al anterior; el elegido no se puede destildar.
       if (!on) return;
-      const next = { ...this._selection };
       next[key] = [value];
+    } else {
+      const current = new Set(base[key] ?? []);
+      if (on) current.add(value);
+      else current.delete(value);
+      if (current.size) next[key] = [...current];
+      else delete next[key];
+    }
+    if (!drawer) {
       this._setSelection(next);
       return;
     }
-    const current = new Set(this._selection[key] ?? []);
-    if (on) current.add(value);
-    else current.delete(value);
-    const next = { ...this._selection };
-    if (current.size) next[key] = [...current];
-    else delete next[key];
-    this._setSelection(next);
+    this._draft = cleanSelection(this._listing, next);
+    this._syncFilters();
   }
 
   _setSelection(selection) {
@@ -529,15 +595,21 @@ export class ChintProductsPage extends ChintElement {
   /** Conteos, deshabilitadas (sin resultados), tildadas, chips y opciones de orden. */
   _syncFilters() {
     const { groups, applied, products } = applyFilters(this._listing, this._selection, this._opts());
+    // Panel de Tablet y Mobile: conteos y tildes del borrador mientras está abierto.
+    const sheetSel = this._draft ?? this._selection;
+    const sheet = this._draft ? applyFilters(this._listing, this._draft, this._opts()) : null;
+    const sheetGroups = sheet?.groups ?? groups;
     // Cambió el tipo (o la subfamilia que se ofrece): otros grupos de filtros.
-    if (groups.map((g) => `${g.key}:${g.options.map((o) => o.value).join('|')}`).join('||') !== this._signature) {
+    if (`${groupsSignature(groups)}##${groupsSignature(sheetGroups)}` !== this._signature) {
       this._renderFilters();
       return;
     }
-    const byKey = new Map(groups.map((g) => [g.key, new Map(g.options.map((o) => [o.value, o]))]));
+    const mapOf = (list) => new Map(list.map((g) => [g.key, new Map(g.options.map((o) => [o.value, o]))]));
+    const byKey = mapOf(groups);
+    const sheetByKey = sheet ? mapOf(sheetGroups) : byKey;
     // Las opciones del panel entran en entry.options cuando se arma su Detalle: se leen cada vez.
-    for (const { key, value, el: opt } of (this._shownEntries ?? []).flatMap((e) => e.options)) {
-      const o = byKey.get(key)?.get(value);
+    for (const { key, value, el: opt, where } of (this._shownEntries ?? []).flatMap((e) => e.options)) {
+      const o = (where === 'drawer' ? sheetByKey : byKey).get(key)?.get(value);
       if (!o) continue;
       opt.querySelector('[slot="count"]').textContent = fmt.format(o.count);
       if (opt.checked !== o.selected) opt.checked = o.selected;
@@ -556,18 +628,33 @@ export class ChintProductsPage extends ChintElement {
       return chip;
     }));
     this._toolbar.toggleAttribute('show-applied', applied.length > 0);
-    // Filas del panel: lo elegido en cada filtro.
+    // Filas del panel: lo elegido en cada filtro (del borrador).
     for (const f of this._listing.filters) {
       const r = this._sheetRows?.get(f.key);
       if (!r) continue;
-      const values = this._selection[f.key] ?? [];
+      const values = sheetSel[f.key] ?? [];
       r.valueEl.textContent = values.join(', ');
       r.row.toggleAttribute('show-value', values.length > 0);
+      // Con otra Familia o Subfamilia pendiente, los filtros del nivel actual no aplican: se ocultan.
+      r.row.hidden = Boolean(this._pendingNav);
     }
+    // Familia y Subfamilia: el valor pendiente en su fila; los niveles de abajo se ocultan (son del nivel actual).
+    const pending = this._pendingNav;
+    const pendingAt = pending ? this._listing.hierarchy.findIndex((h) => h.key === pending.key) : -1;
+    this._listing.hierarchy.forEach((h, i) => {
+      const r = this._sheetRows?.get(h.key);
+      if (!r) return;
+      const value = i === pendingAt ? pending.label : h.value;
+      r.valueEl.textContent = value ?? '';
+      r.row.toggleAttribute('show-value', Boolean(value));
+      r.row.hidden = pendingAt >= 0 && i > pendingAt;
+    });
     // Botón Filtros (Tablet y Mobile): con filtros aplicados, ícono + contador (Figma).
     if (applied.length) this._toolbar.setAttribute('filters-count', applied.length);
     else this._toolbar.removeAttribute('filters-count');
-    this._drawerApply.textContent = T.apply(products.length);
+    // «Ver N resultados»: lo que mostraría el borrador (o el nivel elegido, si hay navegación pendiente).
+    const total = pending ? pending.count : (sheet?.products ?? products).length;
+    this._drawerApply.textContent = T.apply(total);
     this._syncSort();
   }
 
@@ -639,7 +726,8 @@ export class ChintProductsPage extends ChintElement {
     const data = await getProductDownloads(slug);
     if (!data) return;
     const { product: p, files } = data;
-    this._modal.replaceChildren(
+    // replaceChildren no descarta null: lo escribiría como texto «null». Se filtran las partes vacías.
+    this._modal.replaceChildren(...[
       p.image ? img({ slot: 'image', src: p.image, alt: '' }) : null,
       el('span', { slot: 'name' }, p.sku),
       p.description ? el('span', { slot: 'description' }, p.description) : null,
@@ -648,7 +736,7 @@ export class ChintProductsPage extends ChintElement {
         if (f.sheet) bindFichaDownload(row, f.sheet);
         return row;
       }),
-    );
+    ].filter(Boolean));
     this._modal.show();
   }
 }

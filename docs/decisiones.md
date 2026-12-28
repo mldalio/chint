@@ -1165,3 +1165,12 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Pedido del equipo. Reemplaza al circuito de líneas y al collage de 3 productos (2026-12-16 y 2026-12-17): cards `bg/soft`, nombre y cantidad arriba a la izquierda, dos productos superpuestos y escalonados abajo a la derecha con reflejo, punteado del mapa de presencia en el lado vacío y hover `bg/brand`.
 - El mismo diseño en todos los anchos desde 680: Riel DIN alta a la izquierda; por debajo de 1300 se ven 4 cards chicas en vez de 6.
 - **Pendiente (diseño):** sin nodo en Figma; tamaño del título y layout en desktop común. **Pendiente (datos):** fotos por línea en la base.
+
+## 2026-12-28 — Panel de filtros de Mobile: se aplica con «Ver N resultados»
+
+- Pedido del equipo: en el panel de filtros de 04 Productos (Tablet y Mobile) cada opción se aplicaba al tocarla y el botón «Ver N resultados» no servía.
+- Ahora el panel trabaja sobre un borrador: tildar opciones cambia los conteos y el número de «Ver N resultados», pero el listado, la URL y los chips no cambian hasta apretarlo. Cerrar con ×, Esc o el velo descarta el borrador. «Borrar filtros» vacía el borrador (no lo aplica).
+- Familia y Subfamilia dejan de ser links en el panel: son radios, y elegir otra queda pendiente (la fila muestra el valor elegido y se ocultan los filtros del nivel actual, que no aplican al otro). Al aplicar se navega a ese nivel.
+- Lo mismo en el panel de filtros de 05 Descargas (Tipo de documento y Familia) y de 08 Blog (Tipo de contenido y Familia).
+- La columna de filtros de Desktop sigue aplicando al instante.
+- Modal de descargas (04 Productos y 05 Descargas): sin imagen o sin descripción aparecía el texto «null» (`replaceChildren` escribe `null` como texto); se filtran las partes vacías.

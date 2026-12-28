@@ -58,9 +58,9 @@ Qué leer por el MCP de Figma: los tokens. Las pantallas, la página de componen
 
 ## Stack
 
-Web Components nativos, vanilla JS, sin framework · Vite (solo para desarrollar y generar `dist/`) · Storybook (solo desarrollo, local por ahora) · Style Dictionary · Typesense · Lucide (íconos) · jsDelivr
+Web Components nativos, vanilla JS, sin framework · Vite (solo para desarrollar y generar `dist/`) · Storybook (solo desarrollo, local por ahora) · Vitest + Playwright (pruebas de las stories, solo desarrollo) · Style Dictionary · Typesense · Lucide (íconos) · jsDelivr
 
-No se usa React ni componentes nativos de Webflow. **Storybook** (`@storybook/web-components-vite`, `npm run storybook`) es solo herramienta de desarrollo: documenta y prueba cada componente real en aislamiento, con los mismos archivos de `src/components/`; no tiene copias ni entra en `dist/`. Es la referencia viva de los componentes (variantes y estados) y de los tokens. `demo/index.html` **ya no se actualiza**: queda como página de integración hasta que todos los componentes tengan su story, y después se retira.
+No se usa React ni componentes nativos de Webflow. **Storybook** (`@storybook/web-components-vite`, `npm run storybook`) es solo herramienta de desarrollo: documenta y prueba cada componente real en aislamiento, con los mismos archivos de `src/components/`; no tiene copias ni entra en `dist/`. Es la referencia viva de los componentes (variantes y estados) y de los tokens. Las stories también son las pruebas automáticas: `@storybook/addon-vitest` las corre en Chromium sin ventana (Playwright) con `npm run test:run` (`npm test` en modo observador); detalle en `docs/storybook.md`. `demo/index.html` **ya no se actualiza**: queda como página de integración hasta que todos los componentes tengan su story, y después se retira.
 
 ## Estructura del repo
 
@@ -78,6 +78,7 @@ src/components/<nombre>/      ← <nombre>.js, <nombre>.css, README.md
 src/pages/                    ← un archivo por página con el HTML exacto de su Code Embed de Webflow (se edita acá y se pega en Webflow)
 src/components/<nombre>/<nombre>.stories.js ← story del componente (Storybook); docs/storybook.md explica la plantilla
 .storybook/                   ← configuración de Storybook (solo desarrollo)
+vitest.config.js              ← pruebas de las stories con Vitest y Playwright (solo desarrollo)
 demo/index.html               ← página de integración obsoleta (ya no se actualiza; se retira al terminar la migración a Storybook)
 demo/fixtures/                ← datos de ejemplo (JSON) para la demo
 src/data/                     ← único acceso a Typesense
@@ -182,7 +183,7 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 
 - Una rama por tarea: `feat/`, `fix/`, `tokens/`, `docs/`. Ramas cortas.
 - Hacer pull antes de empezar y antes de mergear a `main`.
-- No mergear si el build falla o Storybook tiene errores en consola.
+- No mergear si el build falla, si fallan las pruebas (`npm run test:run`) o si Storybook tiene errores en consola.
 - Antes de un release: `npm run build`, commit de `dist/` y tag de versión.
 - No modificar archivos fuera del alcance de la tarea.
 - Las decisiones se escriben: si no está en DESIGN.md, AGENTS.md o `docs/decisiones.md`, las IAs no lo saben.
@@ -190,7 +191,7 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 
 ## Storybook: cómo funciona y cómo se trabaja
 
-> **Para una IA que abre el repo en una computadora nueva o recién clonada** (por ejemplo, la persona del equipo que quiere ver los componentes): ofrecer instalar y levantar Storybook. Pasos: `git pull`; `npm install`; confirmar que existe `fonts/` con los `.TTF` de Futura BT (Light, Book y Bold; tienen licencia y no están en el repo: si faltan, pedírselos a la persona, nunca buscarlos ni subirlos); `npm run storybook` en segundo plano; avisar que se ve en <http://localhost:6006>. Guía para personas: `docs/storybook-equipo.md`. No cerrar procesos que no levantaste.
+> **Para una IA que abre el repo en una computadora nueva o recién clonada** (por ejemplo, la persona del equipo que quiere ver los componentes): ofrecer instalar y levantar Storybook. Pasos: `git pull`; `npm install`; confirmar que existe `fonts/` con los `.TTF` de Futura BT (Light, Book y Bold; tienen licencia y no están en el repo: si faltan, pedírselos a la persona, nunca buscarlos ni subirlos); `npm run storybook` en segundo plano; avisar que se ve en <http://localhost:6006>. Solo si la persona va a correr las pruebas: `npx playwright install chromium` (una vez por computadora; baja unos 150 MB y tarda unos minutos, correrlo en primer plano para que se vea el avance). Guía para personas: `docs/storybook-equipo.md`. No cerrar procesos que no levantaste.
 
 Detalle y plantilla en `docs/storybook.md`. Lo que toda IA tiene que saber:
 
@@ -214,4 +215,4 @@ Detalle y plantilla en `docs/storybook.md`. Lo que toda IA tiene que saber:
 - Tiene su story en Storybook con todas sus variantes y estados.
 - Se puede usar con teclado, tiene foco visible y pasa el panel A11y de Storybook (o Lighthouse/axe sobre la story).
 - Tiene README con sus props (y el link a Figma si tiene set).
-- `npm run build` corre sin errores y Storybook no tiene errores en consola.
+- `npm run build` corre sin errores, `npm run test:run` pasa y Storybook no tiene errores en consola.
