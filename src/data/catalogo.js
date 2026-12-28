@@ -34,7 +34,7 @@ const MAX_PILLS = 3;
 /** Lo que se baja de cada documento para el catálogo (las especificaciones se piden solo en la ficha). */
 const LIGHT_FIELDS = [
   'id', 'descripcion', 'macro_familia', 'familia', 'sub_familia', 'tipo_subfamilia', 'agrupar_como', 'serie',
-  'url_imagen', 'url_datasheet', 'alto_cm', 'ancho_cm', 'largo_cm', 'peso_kg', ...ATTRIBUTE_FILTERS,
+  'url_imagen', 'url_datasheet', 'alto_cm', 'ancho_cm', 'largo_cm', 'peso_kg', 'destacado', 'nuevo', ...ATTRIBUTE_FILTERS,
 ];
 
 // ---------- Normalización ----------
@@ -84,6 +84,10 @@ function toProduct(d) {
     datasheet: url(d.url_datasheet),
     size: { width: measure(d.ancho_cm), height: measure(d.alto_cm), depth: measure(d.largo_cm), weight: measure(d.peso_kg) },
     attrs,
+    // Curaduría por SKU (planilla → Typesense): no son especificaciones ni filtros.
+    // destacado: orden en la Home (sin el campo, no es destacado). nuevo: etiqueta «Nuevo».
+    featured: Number(d.destacado) > 0 ? Number(d.destacado) : null,
+    isNew: d.nuevo === true,
   };
 }
 

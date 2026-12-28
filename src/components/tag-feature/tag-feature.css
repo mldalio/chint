@@ -23,3 +23,19 @@
   text-overflow: ellipsis;
 }
 
+/* tone="accent" («Nuevo»): sin píldora, solo el texto en mayúsculas con gradient/brand (de izquierda a derecha, los
+   colores del borde del button Secondary). El tramo claro del degradé no llega a AA en texto de 12 px (pedido del equipo, 2026-12-28). */
+:host([tone="accent" i]) .tag {
+  padding-inline: 0;
+  border-radius: var(--chint-radius-none);
+  box-shadow: none;
+  background: var(--chint-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+}
+/* Colores forzados (alto contraste): sin degradé, texto del sistema. */
+@media (forced-colors: active) {
+  :host([tone="accent" i]) .tag { background: none; color: CanvasText; }
+}

@@ -43,3 +43,7 @@ Figma: [section/related-products · 1311:14102](https://www.figma.com/design/nXF
 - Separación entre encabezado y carrusel: 32 fijo sin variable; se usa `space/gap/xl` (24 en Mobile).
 - En Figma Desktop los puntos quedan fuera del frame (posición absoluta); en código van debajo del carrusel, como en Tablet y Mobile.
 - Flechas en button/icon Primary (antes carousel/arrow a los costados) sin reflejar en Figma.
+
+
+- `per-page="3"` (con `bleed`): 3 · 2 · 1 cards por página, para cards anchas (Blog de 01 Home, 2026-12-28).
+- Slot `header`: un `<chint-section-heading>` de la página en lugar del que arma el componente con `title` y `link`.

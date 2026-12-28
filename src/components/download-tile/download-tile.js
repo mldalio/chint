@@ -39,7 +39,7 @@ function sheets(kind) {
   }
   // library: un archivo por hoja, con su ícono.
   const file = (name) => [el('span', 'file', {}, icon(name)), ...lines(3)];
-  return [file('drafting-compass'), file('badge-check'), file('file-pdf')];
+  return [file('drafting-compass'), file('badge-check'), file('file-pdf-line')];
 }
 
 export class ChintDownloadTile extends ChintElement {

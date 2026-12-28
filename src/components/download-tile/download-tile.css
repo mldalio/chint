@@ -143,7 +143,8 @@
 .row .line { flex: 1; inline-size: auto; }
 .row:nth-child(odd) .line { flex: 0.7; }
 
-/* Material: cada hoja es un archivo con su ícono en icon/brand. */
+/* Material: cada hoja es un archivo con su ícono en icon/brand. Las dos de atrás, atenuadas. */
+.tile[data-kind="library"] :is(.sheet-left, .sheet-right) { opacity: var(--chint-opacity-scrim); }
 .file {
   flex: none;
   display: grid;
@@ -190,26 +191,24 @@
   place-items: center;
   inline-size: var(--chint-size-thumbnail-sm);
   block-size: var(--chint-size-thumbnail-sm);
-  border-radius: var(--chint-radius-full);
+  border-radius: var(--chint-radius-md);
   background: var(--chint-color-bg-brand-subtle);
   color: var(--chint-color-icon-brand);
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
-.arrow .icon { transition: transform 0.3s var(--ease); }
 
-/* ── Hover y foco: las hojas se abren, la flecha se llena de azul ── */
+/* ── Hover y foco: las hojas se abren, el botón se llena de azul (sin moverse) ── */
 @media (hover: hover) and (pointer: fine) {
   .tile:hover { border-color: var(--chint-color-border-brand); }
   .tile:hover .sheet-left { transform: translate(-46%, 2%) rotate(-14deg); }
   .tile:hover .sheet-right { transform: translate(46%, 2%) rotate(14deg); }
   .tile:hover .sheet-front { transform: translateY(-8%) rotate(0deg); }
   .tile:hover .arrow { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
-  .tile:hover .arrow .icon { transform: translateX(10%); }
 }
 .tile:focus-visible .sheet-left { transform: translate(-46%, 2%) rotate(-14deg); }
 .tile:focus-visible .sheet-right { transform: translate(46%, 2%) rotate(14deg); }
 .tile:focus-visible .sheet-front { transform: translateY(-8%) rotate(0deg); }
 
 @media (prefers-reduced-motion: reduce) {
-  .sheet, .arrow, .arrow .icon, .tile { transition: none; }
+  .sheet, .arrow, .tile { transition: none; }
 }

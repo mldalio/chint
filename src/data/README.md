@@ -24,7 +24,7 @@ La search key está escrita en el código a propósito. Solo permite `documents:
 | `typesense.config.js` | Conexión y fuente (ver arriba) |
 | `typesense.js` | Cliente mínimo: `search(params)`, `searchAll(params)` (pagina de a 250), `quote()` para `filter_by`. La key va en la URL (`x-typesense-api-key`) para que el GET no dispare un preflight CORS |
 | `catalogo.js` | Puerta única a la fuente. Normaliza cada documento al modelo de `src/data/` y aplica las reglas de filtros, chips y variantes. `loadCatalog()`, `loadAccessories()` (solo la ficha), `getDocument(sku)`, `getLabels()`, `searchSkus(query)`, `visibleFilters(products)`. Con Typesense, el catálogo y los nombres de filtros se guardan en `sessionStorage` (`chint:catalogo`, `chint:catalogo-filtros`) por 30 min, y la cantidad de documentos en `localStorage` (`chint:catalogo-total`) para pedir todas las páginas a la vez (decisión 2026-12-23) |
-| `productos.js` | Ficha (`getProductPage`), descargas de un producto (`getProductDownloads`) y cards sueltas (`getProductCards`) |
+| `productos.js` | Ficha (`getProductPage`), descargas de un producto (`getProductDownloads`) y cards de Destacados (`getFeaturedCards`) |
 | `listado.js` | 04 Productos: `getListing`, `applyFilters`, `SORTS`, `TYPE_FILTER` |
 | `buscar.js` | Autocompletado del navbar (`searchProducts`) y 03 Resultados (`searchResults`, `RESULT_SORTS`) |
 | `descargas.js` | 05 Descargas: `getDownloadFamilies`, `searchDownloads`, `DOWNLOAD_SORTS` |
@@ -91,6 +91,8 @@ Relevado el 2026-12-03, comparando los 1227 documentos (`q=*`) con `demo/fixture
 | `Certificado` | — | `certificado` | Ahora se muestra en la ficha (Normas y certificaciones) |
 | — | — | `especificaciones` | Nuevo: `{ campo, nombre, valor }` con todos los atributos |
 | — | — | `sincronizado` | Interno, se ignora |
+| — | — | `destacado` | `int32` opcional: orden en 01 Home (sin el campo, no es destacado). No es filtro ni especificación |
+| — | — | `nuevo` | `bool`: etiqueta «Nuevo» y orden «Novedades». No es filtro ni especificación |
 
 ### Características (columnas `U_`)
 
