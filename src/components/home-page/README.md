@@ -4,19 +4,17 @@ Figma: [01 Home · 20:2](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wir
 
 Página de inicio. No es un componente de 00 Componentes: arma las secciones con componentes ya construidos. navbar y footer van en la página.
 
-Orden: hero → Destacados → Soluciones (prueba) → Categorías → Sobre CHINT → Blog → Descargas → Preguntas frecuentes → Newsletter.
+Orden (2026-12-28): hero → Destacados (recuadro del ancho de la portada) → Categorías («Nuestras líneas destacadas», `<chint-bento-categories>`; slot `categories-heading`) → Soluciones (prueba) → Sobre CHINT (recuadro gris) → Descargas → Blog → Preguntas frecuentes (banda gris) → Newsletter.
 
 ```html
 <chint-home-page featured="nxc-09-24v-50hz nxb-63-1p-c1-6ka …" href-template="/productos/{slug}">
   <h1 slot="title">CHINT Argentina</h1>
   <img slot="slides" src="…" alt="…">
-  <h2 slot="featured-heading">Destacados</h2>
-  <img slot="about-image" src="…" alt="">
-  <p slot="about-eyebrow">Sobre CHINT</p>
-  <h2 slot="about-title">CHINT en Argentina, de la mano de Coresa Group</h2>
+  <chint-section-heading slot="featured-heading" size="lg"><h2 slot="title">Productos destacados</h2></chint-section-heading>
+  <chint-world-map slot="about-map"></chint-world-map>
+  <chint-section-heading slot="about-title" size="lg"><h2 slot="title">CHINT en Argentina, de la mano de Coresa Group</h2></chint-section-heading>
   <p slot="about-body">Fundada en 1984, CHINT tiene presencia en más de 140 países. En Argentina, Coresa Group es el representante exclusivo de la marca.</p>
   <chint-button slot="about-action" size="lg" href="/nosotros">Conocé más</chint-button>
-  <chint-stat-item slot="about-stats"><span slot="value">1984</span><span slot="label">Fundación</span></chint-stat-item>
   <chint-section-heading slot="articles-heading" show-link href="/blog"><h2 slot="title">Blog</h2></chint-section-heading>
   <chint-card-blog-article slot="articles" …>…</chint-card-blog-article>
   <chint-section-heading slot="downloads-heading"><h2 slot="title">Accesos rápidos</h2></chint-section-heading>
@@ -44,9 +42,10 @@ Orden: hero → Destacados → Soluciones (prueba) → Categorías → Sobre CHI
 | --- | --- | --- |
 | `title` | `<h1>` | El hero no muestra título: el h1 queda oculto a la vista (como 07 Nosotros). |
 | `slides` | `<img alt="…">` (una por diapositiva) | Carrusel a sangre con carousel/arrow (Desktop y Tablet) y carousel/dot encima. Se desliza con el dedo; las flechas dan la vuelta. Avanza solo cada 5 s (se pausa con hover, foco o pestaña oculta; con `prefers-reduced-motion` no avanza). |
-| `featured-heading` | `<h2>` | Título de section/related-products (banda blanca), mismo tamaño que «Nuestras líneas destacadas» (`size="lg"`). |
-| `sectors-heading` · `sector-*-image` · `sector-*-title` · `sector-*-body` · `sector-*-links` | section/heading · `<img>` · `<h3>` · `<p>` · `<a>` | Prueba 2026-12-22, sin nodo en Figma. Tres paneles: Hogar, Industria, Automatización. Las fotos llegan a los bordes de la pantalla, sin gutter. Cerrado: foto con título y bajada. Hover o foco: el panel se ensancha al costado, tapa la foto, marca los bordes de arriba y abajo y muestra las macrofamilias. TODO (equipo): cuáles van en cada panel. Imágenes, bajadas y links provisorios. |
-| `about-image` · `about-eyebrow` · `about-title` · `about-body` · `about-action` · `about-stats` | `<img>` · `<p>` · `<h2>` · `<p>` · `<chint-button size="lg">` · `<chint-stat-item>` | Prueba 2026-12-22, sin nodo en Figma. Imagen a la izquierda, texto y tres datos a la derecha. En Tablet y Mobile la imagen pasa arriba. TODO (diseño): foto definitiva. |
+| `featured-heading` | `<chint-section-heading size="lg">` con `<h2 slot="title">` | Título de Destacados, en la columna izquierda con la bajada y las flechas (prueba 2026-12-28). |
+| `featured-body` | `<p>` | Bajada de Destacados (TODO equipo: texto definitivo). |
+| `sectors-heading` · `sector-*-image` · `sector-*-title` · `sector-*-body` · `sector-*-links` | section/heading · `<img>` · `<h3>` · `<p>` · `<a>` | Prueba 2026-12-22, sin nodo en Figma. Tres paneles: Hogar, Industria, Automatización. Fotos a todo el ancho de la pantalla; el título queda en el margen. Cerrado: foto con título y bajada. Hover o foco: el panel se ensancha al costado, tapa la foto, marca los bordes de arriba y abajo y muestra las macrofamilias. TODO (equipo): cuáles van en cada panel. Imágenes, bajadas y links provisorios. |
+| `about-map` · `about-title` · `about-body` · `about-action` | `<chint-world-map>` · `<chint-section-heading size="lg">` con el `<h2>` · `<p>` · `<chint-button size="lg">` | Prueba, sin nodo en Figma (2026-12-28): título (section/heading size=lg, con el acento), texto y botón a la izquierda; mapa a la derecha, sin marco. Por debajo de 1200 el mapa pasa abajo. |
 | `articles-heading` · `articles` | section/heading · card/blog-article | 3 · 2 · 1 columnas. |
 | `downloads-heading` · `downloads` | section/heading · card/download | «Accesos rápidos» (2026-12-21), justo debajo de Destacados: banda `color/bg/subtle`, 3 · 2 · 1 columnas. Catálogo general y Lista de precios abren un PDF en pestaña nueva (button Secondary con `arrow-up-right`); Centro de descargas lleva a `/descargas` (`arrow-right`). URLs de los PDF y textos de las descripciones provisorios (`TODO`). |
 | `faq-heading` · `faq-body` · `faq-link` · `faq` | como 05 Descargas | Intro + faq/item; apilado por debajo de 1024. |

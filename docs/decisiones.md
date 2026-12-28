@@ -1178,3 +1178,32 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 ## 2026-12-28 · 01 Home: «Nuestras líneas destacadas» oculta
 
 - La sección de categorías (`<chint-bento-categories>`) deja de mostrarse en 01 Home, a pedido del equipo. El componente y el slot `categories-heading` quedan; se vuelve a mostrar con `MOSTRAR_CATEGORIAS = true` en `home-page.js`. Después de Soluciones sigue Sobre CHINT (el rediseño del equipo del 2026-12-28 queda en el código).
+
+## 2026-12-28 · 01 Home: líneas destacadas arriba de Destacados, preguntas frecuentes en gris y más margen lateral (prueba)
+
+- «Nuestras líneas destacadas» vuelve a mostrarse (deja sin efecto la entrada anterior del mismo día) y pasa a ir debajo de la portada, antes de Productos destacados. Se quitó `MOSTRAR_CATEGORIAS`.
+- Preguntas frecuentes en banda `color/bg/subtle`, como Descargas.
+- Prueba: margen lateral de toda la Home desde 1024 en `space/padding/4xl` (80) en lugar de `layout/gutter` (40), pisando `--chint-layout-gutter` en el host. Sin nodo en Figma. Descartado el mismo día: vuelve a `layout/gutter`.
+
+## 2026-12-28 · 01 Home: Sobre CHINT con el mapa en marco y un dato destacado (prueba)
+
+- Desde una referencia de la persona: el mapa de presencia va a la izquierda (sin marco), con el dato «+140 Países» en una tarjeta `bg/brand` sobre su esquina inferior izquierda (slots `about-badge-value` y `about-badge-label`). A la derecha, antetítulo en píldora con punto de marca (caja normal, `role/body-sm` en `text/secondary`), título, texto y botón. Se quitan los tres datos en fila (slot `about-stats`). Sin nodo en Figma.
+- Actualización del mismo día: sin marco en el mapa y, en lugar de la tarjeta «+140 Países», vuelven los tres datos en fila (1984 · +140 · Coresa Group, stat/item Divider `size="lg"`) debajo del botón. Se quitan los slots `about-badge-*`.
+
+## 2026-12-28 · 01 Home: líneas destacadas en formato lista (prueba)
+
+- Desde una referencia de la persona: `<chint-category-showcase>` reemplaza en la Home al bento (`<chint-bento-categories>` sigue en el repo; para volver, ver el comentario en `home-page.js`). Izquierda: section/heading, foto (slot `categories-image`) y card flotante con la línea activa; derecha: lista de 7 líneas (sin números) con nombre, cantidad y flecha. La fila activa cambia con el mouse o el foco. Por debajo de 1024, solo la lista. Sin nodo en Figma; foto provisoria.
+- section/heading (todo el sitio): el acento queda arriba, centrado con la primera línea del título, en vez de en el medio del bloque. Con títulos de una línea se ve igual.
+- Actualización del mismo día: sin antetítulo «Sobre CHINT», título como section/heading `size="lg"` (con el acento) y sin los tres datos (1984 · +140 · Coresa Group; slot `about-stats` fuera).
+- El texto de Sobre CHINT va justificado en bloque, con guiones automáticos (`hyphens: auto`).
+- La foto grande de «Nuestras líneas destacadas» cambia con la línea activa: imagen de producto de cada línea sobre `bg/soft` (o una foto propia por línea con `data-chint-line`). Se quita el skyline provisorio.
+- Sobre CHINT: texto a la izquierda y mapa a la derecha (más ancho, 1 a 1,5).
+- Portada: vuelve el carrusel de imágenes (se descarta la portada con texto).
+- Productos destacados (prueba): intro a la izquierda (section/heading `size="lg"`, bajada `featured-body` y las flechas del carrusel, sin botón «Ver todos») y fila de cards a la derecha (imagen sobre `bg/soft`, chips, nombre, descripción en 2 líneas y «Ver producto →»), 3 por vista con scroll-snap y avance automático cada 4 s (se pausa con el mouse encima o el foco adentro; da la vuelta al llegar al final). Bajada provisoria (TODO equipo).
+- Portada (prueba): el carrusel ocupa todo el ancho de la pantalla con un margen chico (`space/padding/md`) a los costados y arriba, y esquinas `radius/xl` (`radius/lg` en Mobile). Las flechas quedan a `space/padding/lg` del borde de la imagen.
+- Portada a 1440:600 desde 1024 (primero 1440:680, se bajó el mismo día) (más alta; la imagen se recorta a los costados; proporción sin token). Se probó el menú dentro de la portada y se descartó el mismo día: queda el navbar de siempre.
+- «Nuestras líneas destacadas» vuelve al bento (`<chint-bento-categories>`, con Riel DIN destacada); se descarta el formato lista y se borra `<chint-category-showcase>`. Sigue debajo de la portada.
+- Productos destacados vuelve a ir debajo de la portada (antes que las líneas), en un recuadro `bg/soft` del mismo ancho que la portada: margen `space/padding/md` a los costados y arriba, `radius/xl` (`radius/lg` en Mobile).
+- Productos destacados: se ven 3 cards y un pedazo de la cuarta (3,4 por vista), difuminada hacia la derecha con una máscara; al final del recorrido no hay difuminado.
+- Sobre CHINT («CHINT en Argentina…»): mismo recuadro `bg/soft` que Productos destacados (ancho de la portada, `radius/xl`).
+- Orden: portada → Destacados → líneas → Soluciones → Sobre CHINT → Descargas → Blog → Preguntas frecuentes → Newsletter.
