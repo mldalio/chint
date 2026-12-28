@@ -17,10 +17,10 @@ Figma: [accent · 421:2476](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/
 
 ## Tokens
 
-`gradient/brand-vertical`, `radius/xs`, `size/accent-width` · `size/accent-height`, `size/accent-sm-width` · `size/accent-sm-height`.
+`gradient/brand-vertical`, `radius/2xs`, `size/accent-width` · `size/accent-height`, `size/accent-sm-width` · `size/accent-sm-height`.
 
 ## Notas
 
-- Radio `radius/xs` (4), como en Figma: con 6 u 8 de ancho las puntas quedan totalmente redondeadas. Antes de 2026-12-16 section/heading lo dibujaba con `radius/2xs` (esquinas casi rectas); se volvió al valor de Figma.
+- Radio `radius/2xs` (2026-12-18): con `radius/xs`, sobre un ancho de 6 u 8, las puntas quedaban totalmente redondeadas. `TODO` (diseño): reflejarlo en Figma.
 - Dónde se usa: `<chint-section-heading>` (Menu2) y `<chint-menu-family>` Selected (Default).
 - `TODO` (diseño): la descripción de Figma dice «Menu=Default para títulos de sección; Menu=Menu2 para el menú», pero en el sitio se usa al revés (títulos de sección con Menu2, menú con Default, medidas de DESIGN.md §5).

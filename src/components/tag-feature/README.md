@@ -15,6 +15,7 @@ Figma: [tag/feature · 414:913](https://www.figma.com/design/nXF3np2alZS19qd64wv
 | --- | --- | --- | --- | --- |
 | Label | contenido (slot por defecto) | texto | — | Viene de los datos. |
 | State | — | Default | — | No es interactiva. |
+| — | `tone` | `accent` | — | Sin píldora: solo el texto, en mayúsculas y con `gradient/brand` (horizontal) (el tramo claro no llega a contraste AA): la etiqueta «Nuevo» de card/product y de la fila de lista. Sin nodo en Figma. |
 
 ## Tokens
 

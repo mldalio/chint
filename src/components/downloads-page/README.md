@@ -29,7 +29,7 @@ El estado sale de la URL (`docs/urls.md`):
 
   <chint-section-heading slot="faq-heading"><h2 slot="title">Preguntas frecuentes</h2></chint-section-heading>
   <p slot="faq-body">¿No encontrás lo que buscás? Escribinos y te ayudamos.</p>
-  <a slot="faq-link" href="/contacto">Ir a Contacto →</a>
+  <chint-button slot="faq-link" type="tertiary" href="/contacto" show-right-icon right-icon="arrow-up-right">Ir a Contacto</chint-button>
   <chint-faq-item slot="faq">¿Cómo encuentro la ficha técnica de un producto?<p slot="answer">…</p></chint-faq-item>
 
   <chint-cta-contact slot="cta">

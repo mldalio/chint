@@ -261,7 +261,10 @@ export class ChintProductPage extends ChintElement {
       crumbs,
       // Foto del producto (siempre una, URL_Imagen): zoom, Ampliar y Compartir. Sin foto, placeholder del resumen.
       // La foto es lo más grande de la primera pantalla: se pide con prioridad alta.
-      p.image ? el('chint-product-media', { slot: 'image', 'share-title': p.sku }, img({ src: p.image, alt: p.sku, decoding: 'async', fetchpriority: 'high' })) : null,
+      // Un producto nuevo sin foto también lleva product/media, para mostrar la etiqueta sobre el placeholder.
+      p.image || p.isNew ? el('chint-product-media', { slot: 'image', 'share-title': p.sku },
+        p.image ? img({ src: p.image, alt: p.sku, decoding: 'async', fetchpriority: 'high' }) : null,
+        p.isNew ? el('chint-tag-feature', { slot: 'badge', tone: 'accent' }, 'Nuevo') : null) : null,
       p.category ? el('span', { slot: 'category' }, p.category) : null,
       // El <h1> del CMS pasa al resumen; sin él (demo), se muestra el SKU.
       el('slot', { name: 'title', slot: 'title' }, el('span', {}, p.sku)),
@@ -382,6 +385,7 @@ export class ChintProductPage extends ChintElement {
     return el('chint-card-product', { href: this._href(r.slug), 'show-copy-code': true },
       r.image ? img({ slot: 'image', src: r.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
       ...r.pills.map((p) => el('chint-tag-feature', { slot: 'pills' }, p)),
+      r.isNew ? el('chint-tag-feature', { slot: 'badge', tone: 'accent' }, 'Nuevo') : null,
       r.sku,
       r.description ? el('span', { slot: 'description' }, r.description) : null);
   }

@@ -31,17 +31,17 @@ Figma: [card/blog-article · 1246:3622](https://www.figma.com/design/nXF3np2alZS
 ## Comportamiento
 
 - Título: máximo 3 líneas (ideal 2), con «…» si se pasa (`line-clamp`). La fecha va pegada al pie de la card, así que en una fila de cards queda alineada aunque los títulos tengan 2 o 3 líneas.
-- Video: el play va directo sobre la portada, sin velo ni halo.
-- Portadas (provisorias, `demo/assets/blog/portadas/`, generadas con `scripts/portadas-blog.mjs`): todas con fondo `bg/brand` y un linear de la escala de marca (`brand/900` → `brand/600` → `brand/500`) que lo aclara de izquierda a derecha; título en `text/on-brand` con opacidad, siempre a la izquierda; producto siempre a la derecha, recortado del fondo blanco y con sombra suave; trama de circuito en blanco con tres transparencias (como las cards bento de la Home, sin hover ni movimiento) detrás de la placa. Las portadas reales las diseña el equipo; la proporción es 323:190.
+- Video: play translúcido con desenfoque sobre la portada y, encima de la foto, un filtro de marca (celeste y azul, `mix-blend-mode: color` al 40 %) que la lleva a la paleta sin modificar la imagen (2026-12-28). El detalle del artículo usa el mismo.
+- Portadas (provisorias, `demo/assets/blog/portadas/`, generadas con `scripts/portadas-blog.mjs`), según el tipo de publicación: **video**, foto real (hoy de ejemplo, `demo/assets/blog/fotos/`); **artículo**, fondo claro (`bg/brand-subtle` o `bg/accent-subtle`) con grilla de líneas y halo; **guía**, degradé azul oscuro con la misma grilla. En artículos y guías el producto va centrado y todos ocupan la misma superficie. Proporción 323:190.
 - Toda la card es clickeable: el link del título se estira sobre la card (`::after`). Los productos relacionados no van en la card: se muestran dentro del artículo (2026-12-22).
 - Foco: el anillo estándar rodea toda la card cuando el foco está en el título.
 
 ## Tokens
 
-- Card: `color/bg/page`, borde `border/default` en `color/border/subtle`, `radius/xl`.
-- Media: proporción 323:190 (Default) · 502:300 (Featured); sin imagen, `color/bg/subtle`. Play `size/play` con círculo `color/bg/page` y triángulo `color/icon/default`.
+- Card (2026-12-28): sin línea, `color/bg/soft`, `radius/xl`. Sobre bandas grises la sección la pide en `color/bg/page` con `--chint-card-blog-article-background` (y la etiqueta con `--chint-card-blog-article-tag-background`).
+- Media: proporción 323:190 (Default) · 502:300 (Featured); sin imagen, `color/bg/subtle`. Play `size/play` con círculo `color/bg/page` al 60 % con desenfoque y triángulo `color/icon/default`.
 - Contenido: padding `space/padding/xl` · `space/padding/lg`; gap `space/gap/md` (Featured `space/gap/xl`). Encabezado gap `space/gap/md`; fila de meta `space/gap/lg`; etiquetas `space/gap/sm`, título y fecha `space/gap/md`.
-- Categoría (familia): píldora como tag/feature: relleno `color/bg/soft` y borde interno `color/border/subtle` de 1 px, `radius/full`, padding `space/padding/xs` · `sm-md`, `role/label-strong` (bold) en `color/text/secondary`, en mayúsculas por estilo (palabras de 12 px: en Book no se leían). Tipo `role/label-strong` (bold) en `color/text/muted` y en mayúsculas por estilo; Meta `role/label-lg` (14/16) en `color/text/tertiary`, siempre debajo del título (también en Featured). Categoría y tipo van en mayúsculas por estilo; el dato va en caja normal.
+- Categoría (familia): píldora como tag/feature: relleno `color/bg/page` (`bg/soft` sobre card blanca) y borde interno `color/border/subtle` de 1 px, `radius/full`, padding `space/padding/xs` · `sm-md`, `role/label-strong` (bold) en `color/text/secondary`, en mayúsculas por estilo (palabras de 12 px: en Book no se leían). Tipo `role/label-strong` (bold) en `color/text/muted` y en mayúsculas por estilo; Meta `role/label-lg` (14/16) en `color/text/tertiary`, siempre debajo del título (también en Featured). Categoría y tipo van en mayúsculas por estilo; el dato va en caja normal.
 - Título en bold y del mismo tamaño en Default y Featured: `role/body-lg-strong-tight` (18/24) en `color/text/primary`.
 
 ## Pendientes (TODO)

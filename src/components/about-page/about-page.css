@@ -152,6 +152,8 @@
    Blog: gap space/gap/md (escrito como 16 en Figma); Accesos rápidos: space/gap/lg. */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .articles-grid { gap: var(--chint-space-gap-md); }
+/* Banda gris: las cards de blog en bg/page. */
+.articles { --chint-card-blog-article-background: var(--chint-color-bg-page); --chint-card-blog-article-tag-background: var(--chint-color-bg-soft); }
 .quick-grid { gap: var(--chint-space-gap-lg); }
 
 /* ---------- Tablet y Mobile (< 1024): Coresa apilado (imagen arriba), familias y cards en 2 columnas ---------- */

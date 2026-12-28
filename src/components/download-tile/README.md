@@ -7,9 +7,9 @@
 - Arriba, un escenario con el degradé `gradient/brand` (celeste → azul) y tres hojas dibujadas en CSS (`bg/page`, `radius/sm`, `elevation/card`; la de adelante con `elevation/overlay`) que asoman desde abajo. Decorativo (`aria-hidden`). El contenido de las hojas depende de `kind`:
   - `catalog`: tapa con `gradient/indigo` y título en blanco.
   - `list`: hoja con encabezado `bg/brand` y filas de código y descripción.
-  - `library`: un archivo por hoja con su ícono en `icon/brand` (`file-pdf` adelante, `drafting-compass` y `badge-check` atrás).
-- Hover (o foco de teclado): las hojas de atrás se abren en abanico y la de adelante sube; borde `border/brand`; la flecha pasa a `bg/brand` con ícono `icon/inverse`. Con `prefers-reduced-motion`, sin transición.
-- Abajo: título `role/heading-3` (h3 de la página por slot), bajada `role/body` en `text/secondary` y acción `role/body-strong` en `text/link` con flecha en círculo `bg/brand-subtle` de `size/thumbnail-sm`, separada por un divisor `border/subtle`. Escenario en proporción 4:3.
+  - `library`: un archivo por hoja con su ícono en `icon/brand` (`file-pdf-line`, un ícono propio de línea con «PDF», adelante; `drafting-compass` y `badge-check` atrás). Las dos hojas de atrás van al `opacity/scrim` (55 %). 
+- Hover (o foco de teclado): las hojas de atrás se abren en abanico y la de adelante sube; borde `border/brand`; el botón pasa a `bg/brand` con ícono `icon/inverse`, sin moverse. Con `prefers-reduced-motion`, sin transición.
+- Abajo: título `role/heading-3` (h3 de la página por slot), bajada `role/body` en `text/secondary` y acción `role/body-strong` en `text/link`: con el botón del ícono (`bg/brand-subtle`, `size/thumbnail-sm`, `radius/md`) a la derecha, separada por un divisor `border/subtle`. Escenario en proporción 4:3.
 - `TODO` (diseño): proporción del escenario (16:10), tamaño y giros de las hojas y movimiento sin token.
 
 | Atributo | Valores |

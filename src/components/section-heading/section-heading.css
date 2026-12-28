@@ -9,10 +9,15 @@
 
 .title-group {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--chint-space-gap-sm);
   min-inline-size: 0;
 }
+
+/* El acento se centra con la primera línea del título, también cuando baja a dos. */
+.title-group { --leading: var(--chint-type-heading-2-leading); }
+.title-group chint-accent { margin-block-start: calc((var(--leading) - var(--chint-size-accent-height)) / 2); }
+:host([size="lg"]) .title-group { --leading: var(--chint-type-heading-1-leading); }
 
 /* Título: encabezado de la página por slot, en role/heading-2. */
 ::slotted([slot="title"]) {
@@ -54,6 +59,8 @@
 @media (max-width: 767px) {
   :host { flex-direction: column; align-items: flex-start; }
   .title-group { align-self: stretch; }
+  .title-group { --leading: var(--chint-type-heading-3-leading); }
+  :host([size="lg"]) .title-group { --leading: var(--chint-type-heading-2-leading); }
   ::slotted([slot="title"]) {
     font-size: var(--chint-type-heading-3-size);
     line-height: var(--chint-type-heading-3-leading);
