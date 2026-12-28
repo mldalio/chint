@@ -163,11 +163,8 @@ a.media[href] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .actions chint-button { flex: 1 1 0; min-inline-size: 0; }
 .actions chint-button[hidden] { display: none; }
 
-/* Mobile · 2 columns: el ícono de copiar queda arriba a la derecha del nombre, en vez de bajar solo a una línea cuando
-   el código llena el renglón (2026-12-23). */
-:host([layout="mobile-2-columns" i]) .name { display: flex; align-items: flex-start; gap: var(--chint-space-gap-xs); }
-:host([layout="mobile-2-columns" i]) .code-text { flex: 1 1 auto; min-inline-size: 0; }
-:host([layout="mobile-2-columns" i]) .copy { margin-inline: 0 calc(var(--chint-space-padding-xs) / -2); }
+/* Mobile · 2 columns: el ícono de copiar sigue al texto como en Desktop (2026-12-28). Antes (2026-12-23) el nombre era
+   flex y el ícono quedaba al borde derecho de la card. */
 
 .visually-hidden {
   position: absolute;

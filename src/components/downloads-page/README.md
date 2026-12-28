@@ -74,6 +74,7 @@ El estado sale de la URL (`docs/urls.md`):
 
 - Desktop: familias en 3 columnas; resultados con la columna de filtros (`size/menu-column`).
 - Tablet (< 1024): familias en 2 columnas; el filtro va en filter/drawer (botón Filtros de results/toolbar); preguntas frecuentes apiladas.
+- En el drawer **nada se aplica al tocar una opción** (2026-12-28, como 04 Productos): se elige sobre un borrador y «Ver N resultados» (N de la familia elegida) lo aplica; cerrar con ×, Esc o el velo lo descarta, y «Borrar filtros» vuelve el borrador a «Todos» sin aplicarlo. La columna de Desktop sigue aplicando al instante.
 - Mobile (≤ 767): una columna; search/bar Compact con el placeholder corto «Código o modelo»; grilla de card/product de 2 a sangre; solo «Cargar más»; CTA y acciones del aviso apilados.
 
 ## Pendientes (TODO)
