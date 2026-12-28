@@ -1053,3 +1053,88 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - No se usan: `U_Tipo_proteccion` como dato extra (trae colores, curvas y montajes corridos en varias familias), medidas, peso, certificados, vida útil ni condiciones de uso.
 - Compatibilidad no cambia: sigue agrupando solo las series que tienen selectores de los filtros.
 - PENDIENTE: cuando SAP traiga att1 a att4, mandan esas columnas y `variantes.js` queda para las series que no las traigan. Falta definir el formato.
+
+## 2026-12-21 · Home: el slider de la portada es un poco más alto
+
+- Pedido del equipo. El hero pasa de la proporción 1440:471 (frame Home — Desktop 2561, `577:1681`) a 1440:547, la del frame Home — Desktop 2562 (`1686:2836`). Sigue sin token: se usa la proporción, también en Mobile.
+
+## 2026-12-21 · Home: Destacados va después de la portada
+
+- Pedido del equipo. Productos destacados queda justo después del hero y antes de «Nuestras líneas destacadas». El frame Home — Desktop 2562 (`1686:2834`) los tiene al revés; el orden pedido coincide con Home — Desktop 2561 (`577:1679`).
+- Categorías deja el padding extra de arriba (`space/section/md`): ese aire separaba las líneas del hero. Ahora Destacados queda en el medio y Categorías usa el padding de sección (`space/section/padding-top`).
+
+## 2026-12-21 · Home: Destacados automático, mismo título que las líneas y cards sin «Ver producto»
+
+- Pedido del equipo. El carrusel de Productos destacados avanza solo cada 5 s y da la vuelta. El slider de la portada también: antes solo se movía con flechas, puntos o el dedo. Los dos se pausan con hover, foco o pestaña oculta, y no avanzan con `prefers-reduced-motion`. El intervalo no está en Figma.
+- «Productos destacados» usa el mismo tamaño que «Nuestras líneas destacadas» (`section/heading` `size="lg"`).
+- Las cards de Destacados no llevan «Ver producto». La imagen es el link a la ficha. El listado de Productos y los relacionados de la ficha siguen con el botón.
+- Destacados suma un poco de aire arriba (`space/padding/xl`) para separarlo de la portada.
+
+## 2026-12-21 · card/product: sombra muy suave
+
+- Pedido del equipo. La card de producto vuelve a `elevation/card`, la sombra muy suave del token, junto al borde `border/subtle`. Reemplaza el estilo de línea sin sombra del 2026-12-15. En Mobile · 2 columns sigue sin sombra: ahí la grilla usa divisores, no cards sueltas.
+
+## 2026-12-21 · Mega menú: más contraste, aire y línea bajo la barra
+
+- Pedido del equipo, con el mega menú del sitio global como referencia de espacio, color y línea. El área de subfamilias vuelve a `color/bg/subtle` (como 02 Mega menu; el 2026-12-18 había pasado a `bg/soft` y se veía demasiado tenue). La barra lleva borde inferior `color/border/default` para separar el menú del panel. Las familias Desktop suman padding `space/padding/sm-md` · `md`, hover `bg/subtle` y Selected con fondo `bg/brand-subtle`. El panel queda más bajo: gap `space/gap/sm` y padding vertical `space/padding/xl-2xl`. La columna izquierda no scrollea. En pantallas de hasta 800 de alto el aire baja otro escalón para que las 11 familias sigan enteras. El drawer de Mobile y Tablet no cambia. **Pendiente (diseño):** reflejar padding, Selected y el borde de la barra en Figma.
+
+## 2026-12-22 · Navbar: prueba de barra compacta al desplazar
+
+- Pedido del equipo, para ver cómo queda aunque no esté en Figma. Al desplazar la página, la barra pasa de 80 a 64, el logo Desktop de `lg` a `md` y los ítems del menú de `role/body-lg` a `role/body`. Arriba del todo vuelve al tamaño de Figma. **Pendiente (diseño):** no está en Figma; alto compacto, umbral y movimiento son provisorios.
+
+## 2026-12-22 · Home: prueba de Soluciones en tres paneles
+
+- Pedido del equipo, con la sección de soluciones del sitio global como referencia. Tres paneles: Hogar, Industria y Automatización. Cerrado: foto con título y bajada. En hover o foco el panel se ensancha al costado, tapa la foto y muestra las macrofamilias. Va después de Destacados y antes de las líneas. Las fotos llegan a los bordes de la pantalla, sin padding ni margen lateral (2026-12-22). **Pendiente (equipo):** cuáles macrofamilias van en cada panel. **Pendiente (diseño):** no está en Figma; imágenes, textos de bajada, alto y movimiento son provisorios.
+
+## 2026-12-22 · Home: prueba de Sobre CHINT con imagen al costado
+
+- Pedido del equipo, para ver cómo queda aunque no esté en Figma. El banner pasa a una sección en dos columnas, como Coresa Group en Nosotros: foto a la izquierda, eyebrow, título, bajada, botón «Conocé más» y tres `stat/item` (1984, +140 países, Coresa Group). En Tablet y Mobile la foto va arriba. **Pendiente (diseño):** no está en Figma; la foto del depósito es provisoria.
+
+## 2026-12-23 · Home: Destacados y después las líneas, debajo de la portada
+
+- Pedido del equipo. Productos destacados va justo debajo del hero y «Nuestras líneas destacadas» (Categorías) lo sigue, antes de Soluciones (el 2026-12-22 Soluciones iba entre Destacados y Categorías). **Pendiente (diseño):** reflejar el orden en Figma.
+
+## 2026-12-23 · Home: Destacados sobre gris suave
+
+- Pedido del equipo. La banda de Productos destacados pasa de `color/bg/page` a `color/bg/soft` (#f9f9f9, el gris más suave de la paleta; el mismo de section/related-products en la ficha). Las cards siguen blancas (`bg/page`). **Pendiente (diseño):** reflejarlo en Figma.
+
+## 2026-12-23 · Home: un solo ritmo de espacios en todas las secciones
+
+- Pedido del equipo: más aire en los títulos y el mismo en todas las secciones. Borde de la sección → título (y último contenido → borde): `space/section/sm` (40 → 64; antes `space/section/padding-*`, 24 → 48). Título → contenido: `space/gap/2xl` (32 → 48; antes `space/gap/xl`, 24 → 32). Vale para Destacados, Líneas, Soluciones, Sobre CHINT, Blog, Descargas, Preguntas frecuentes y Newsletter.
+- Destacados deja su padding propio: la Home pisa el de section/related-products y su gap título → cards con `--chint-section-related-products-gap` (en la ficha no cambia). **Pendiente (diseño):** reflejarlo en Figma.
+
+## 2026-12-23 · Home: Riel DIN destacada en «Nuestras líneas destacadas»
+
+- Pedido del equipo. En `<chint-bento-categories>`, Riel DIN es la card que resalta: desde 1300 px, alta a la izquierda en dos filas, y las otras 6 líneas en 3 columnas × 2 filas (antes 5 o 6 cards en bento con una ancha). Entre 900 y 1299 Riel DIN va arriba a todo el ancho con las 6 en 3 columnas, porque al costado las cards chicas no entran; en Tablet, arriba con 2 columnas; en Mobile, 4 apiladas.
+- Pasan a ser 7 líneas: la séptima (Fusible y base, la de más productos después de las 6 de la lista) no tiene collage y usa su imagen. **Pendiente (datos):** su collage. **Pendiente (diseño):** sin nodo en Figma.
+
+## 2026-12-23 · Home: Descargas antes que Blog
+
+- Pedido del equipo. La sección Descargas (card/download sobre `bg/subtle`) pasa a ir antes del Blog: … → Sobre CHINT → Descargas → Blog → Preguntas frecuentes → Newsletter. **Pendiente (diseño):** reflejar el orden en Figma.
+
+## 2026-12-23 · Home: Descargas con tres accesos ilustrados
+
+- Pedido del equipo: algo más original que las card/download. La sección Descargas de 01 Home pasa a tres accesos: Catálogo general, Lista de productos y Material descargable, con un componente de prueba nuevo, `<chint-download-tile>`: arriba un escenario azul suave con hojas dibujadas en CSS según el tipo (tapa del catálogo, hoja con filas de códigos, archivos PDF · CAD · certificado) que se abren en abanico con hover o foco; abajo título, bajada y acción con flecha o descarga. Tres columnas hasta Tablet, una en Mobile. Toda la card es un link.
+- card/download sigue en 07 Nosotros. **Pendiente (diseño):** sin nodo en Figma. **Pendiente (equipo):** URL del catálogo y de la lista de productos (hoy `#catalogo` y `#lista-de-productos`) y textos de las bajadas.
+
+## 2026-12-23 · download/tile: imágenes en las hojas
+
+- Cada hoja del abanico de `<chint-download-tile>` acepta una imagen propia por slot (`sheet-front`, `sheet-left`, `sheet-right`) que reemplaza el dibujo; sin imagen queda el dibujo. En 01 Home, Lista de productos usa la portada y dos páginas interiores de la lista (`s3.coresagroup.com/CHINT/WEB/lista-productos_*.jpg`). **Pendiente (equipo):** imágenes del Catálogo general y de Material descargable.
+- Pedido del equipo: el escenario de las hojas pasa de `bg/brand-subtle` con trama de puntos al degradé `gradient/brand`.
+- Pedido del equipo: escenario más alto (4:3 en vez de 16:10, hojas más grandes) y sin el texto de la acción a la vista: queda solo la flecha o la descarga junto a la bajada. El texto sigue en el HTML para lectores de pantalla.
+- Pedido del equipo: vuelve el texto de la acción a la vista (con divisor y flecha); el escenario queda en 4:3.
+- Catálogo general con su portada real en la hoja de adelante (`catalogo_portada.jpg`); las dos de atrás siguen dibujadas.
+
+## 2026-12-23 · Home: Sobre CHINT con mapa interactivo
+
+- Pedido del equipo: más aire arriba y abajo en Sobre CHINT (`space/section/md`, 56 → 96, en vez de `space/section/sm`) y, en lugar de la imagen, algo interactivo como el mapa de regiones de CHINT. Nuevo componente de prueba `<chint-world-map>`: mapa de puntos con cinco regiones, sus países y conexiones; se destaca la región con el mouse, el toque o la leyenda, y sin interacción las recorre solo. La sección queda con texto y botón a la izquierda, los tres datos a la derecha y el mapa debajo, a todo el ancho.
+- **Pendiente (diseño):** sin nodo en Figma. **Pendiente (equipo):** confirmar regiones y países (hoy los de la referencia) y pasarlos a datos.
+- Pedido del equipo: el mapa va al costado, como estaba la imagen. Texto, botón y datos a la izquierda (2 de 5 columnas) y mapa a la derecha (3 de 5); por debajo de 1200 px el mapa pasa abajo. Nombres de países más grandes y Europa y África reacomodadas para que se lean con el mapa más angosto.
+- Pedido del equipo: sin leyenda ni lista de países debajo del mapa; queda solo el mapa con la animación y los nombres de los países sobre él. Argentina · Coresa Group más destacada: punto más grande con doble pulso y globo azul fijo.
+- Pedido del equipo: el mapa sin el fondo gris (`bg/subtle`); va directo sobre el blanco de la sección.
+- Se probó el mismo mapa como globo terráqueo que gira y se descartó: queda el mapa plano. Pedido del equipo: el mapa más angosto, mitad del ancho de la sección (antes 3 de 5 columnas), con los nombres de los países un poco más grandes.
+- Pedido del equipo: la etiqueta de Argentina · Coresa Group más sutil: blanca con borde suave y `elevation/card` en vez del globo azul.
+- Pedido del equipo: «Coresa Group» es un link a https://coresagroup.com/ y la etiqueta de Argentina ya no está siempre visible: se despliega hacia abajo desde el punto cuando Sudamérica está destacada.
+- Pedido del equipo: sin recorrido automático. Argentina (Sudamérica) queda siempre activa, con su etiqueta abierta, salvo mientras el mouse está sobre otra región; al salir del mapa vuelve a Argentina.
+- Pedido del equipo: todavía más aire arriba y abajo en Sobre CHINT: `space/section/lg` (96 → 128) en vez de `space/section/md`.
+- Pedido del equipo: los tres datos de Sobre CHINT sin caja gris: en una fila, separados por una línea `border/default` (stat/item Type=Divider), con la cifra más grande (`size="lg"` de stat/item, tamaño de `role/heading-2`; prueba sin variante en Figma). En Mobile, apilados con la línea arriba. Se probó una versión 2 × 2 con cifras de `role/heading-1` en negro y se descartó.

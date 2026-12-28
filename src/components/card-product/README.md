@@ -27,6 +27,7 @@ Figma: [card/product · 1291:14651](https://www.figma.com/design/nXF3np2alZS19qd
 | Show downloads button | `show-downloads` | booleano | **apagado** | En Figma viene activado. button Secondary «Descargas» (slot `downloads-label`). Emite `chint:downloads`. |
 | — | `href` | URL | — | Ficha del producto. «Ver producto» (button Primary, slot `action-label`) es el link; la imagen también lleva a la ficha (2026-12-18), como link redundante fuera del tabulado y oculto a lectores de pantalla. Hover: la foto crece apenas. |
 | — | `reserve-pills` | booleano | apagado | Sin pills, la fila queda reservada (una pill invisible) para que los nombres de una misma fila de la grilla queden a la misma altura (2026-12-23). La usa 04 Productos. |
+| — | `hide-view` | booleano | **apagado** | Sin «Ver producto» (2026-12-21, Destacados de 01 Home). La imagen queda como link a la ficha, en el tabulado y con el nombre del producto. Si tampoco hay Descargas, no se muestra la fila de acciones. |
 | Image | slot `image` | `<img alt="">` | — | Sin imagen se dibuja placeholder/image. |
 | — | slot `badge` | texto | — | Chip arriba a la izquierda de la imagen, por ejemplo «Nuevo» (2026-12-23). Va fuera del link de la imagen, así lo leen los lectores de pantalla. Sin contenido, no se muestra. Sin nodo en Figma. |
 

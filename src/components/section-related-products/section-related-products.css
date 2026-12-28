@@ -13,8 +13,9 @@
 .inner {
   display: flex;
   flex-direction: column;
-  /* TODO: 32 fijo en todos los tamaños, sin variable; se usa space/gap/xl (24 → 32). */
-  gap: var(--chint-space-gap-xl);
+  /* TODO: 32 fijo en todos los tamaños, sin variable; se usa space/gap/xl (24 → 32).
+     --chint-section-related-products-gap: lo pisa la página que lo usa (01 Home, 2026-12-23). */
+  gap: var(--chint-section-related-products-gap, var(--chint-space-gap-xl));
   max-inline-size: var(--chint-layout-max-width);
   margin-inline: auto;
 }

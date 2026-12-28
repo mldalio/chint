@@ -21,6 +21,8 @@ Figma: [section/related-products · 1311:14102](https://www.figma.com/design/nXF
 | section/heading · Title | slot `title` | `<h2>` de la página | Se pasa a `<chint-section-heading>`. |
 | section/heading · Link · Show link | slot `link`, `show-link`, `href`, `target` | | Por defecto «Ver todos». |
 | — | `controls` | `bottom` · `top` | Dónde van las flechas (2026-12-18). `bottom` (por defecto): esquina inferior derecha, en la fila de los puntos (la ficha, que tiene «Ver todos» arriba). `top`: arriba a la derecha, junto al título (Destacados de 01 Home, sin link). |
+| — | `size` | `lg` | Pasa a section/heading. Destacados de 01 Home usa `lg` para igualar el título de las líneas (2026-12-21). |
+| — | `autoplay` | presencia | Avanza de página cada 5 s y da la vuelta (2026-12-21, Destacados de 01 Home). Se pausa con hover, foco o pestaña oculta. Con `prefers-reduced-motion` no avanza. TODO: intervalo sin diseño. |
 | — | `bleed` | presencia | Exploración (sin nodo en Figma): el carrusel llega a los bordes de la pantalla y la card siguiente asoma. Encabezado y pie conservan el ancho de contenido. |
 | Track | hijos | `<chint-card-product>` (Layout Desktop) | Cantidad libre. Cada card recibe `role="listitem"`. |
 

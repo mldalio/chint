@@ -67,6 +67,8 @@ import './components/card-product/card-product.js';
 import './components/code-guide/code-guide.js';
 import './components/card-blog-article/card-blog-article.js';
 import './components/card-download/card-download.js';
+import './components/download-tile/download-tile.js';
+import './components/world-map/world-map.js';
 import './components/product-related-group/product-related-group.js';
 import './components/section-related-products/section-related-products.js';
 import './components/product-media/product-media.js';

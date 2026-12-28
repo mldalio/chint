@@ -195,12 +195,21 @@ export class ChintNavbar extends ChintElement {
     super.connectedCallback();
     document.addEventListener('pointerdown', this._onDocPointer);
     document.addEventListener('keydown', this._onKey);
+    this._onScroll = () => this._syncCompact();
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._syncCompact();
   }
 
   disconnectedCallback() {
     document.removeEventListener('pointerdown', this._onDocPointer);
     document.removeEventListener('keydown', this._onKey);
+    window.removeEventListener('scroll', this._onScroll);
     this._areaObserver?.disconnect();
+  }
+
+  // Prueba 2026-12-22: al salir del tope, la barra se compacta. Vuelve al tamaño de Figma arriba del todo.
+  _syncCompact() {
+    this.toggleAttribute('data-compact', window.scrollY > 0);
   }
 
   update() {
