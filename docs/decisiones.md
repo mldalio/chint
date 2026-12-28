@@ -1177,7 +1177,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 ## 2026-12-28 — Arreglos de la auditoría técnica de Productos y Ficha (diseño, UX, accesibilidad y performance)
 
-Solo lo que se puede resolver en el repo; lo que depende de Webflow, de infraestructura o de una decisión del equipo sigue en `auditoria/00-informe-final.md` (etapa 1 y preguntas abiertas).
+Solo lo que se puede resolver en el repo; lo que depende de Webflow, de infraestructura o de una decisión del equipo sigue en `auditoria/2026-12-28-productos-ficha/00-informe-final.md` (etapa 1 y preguntas abiertas; local, no se sube porque el repo es público).
 
 - **Foco (WCAG 2.4.3 y 2.4.11):** quitar un chip lleva el foco al chip que queda en su lugar (sin chips, a la grilla); la paginación no se lleva el foco si la página ya lo movió a la grilla; al llegar al extremo del carrusel de relacionados el foco pasa a la otra flecha; «Cómo leer el código» lleva el foco al panel en todos los tamaños y lo devuelve al cerrar. La hoja base deja libre el alto del navbar fijo (`scroll-margin-block-start`) al enfocar o desplazar hasta algo de un componente.
 - **ARIA:** el menú Compartir de product/media pasa a ser un disclosure (sin `role="menu"`, que prometía un teclado de menú). Las regiones `status` de las dos páginas quedan siempre en el árbol (vacías, fuera de la vista). Un `aria-expanded` que el host pierde se quita también del elemento interno.

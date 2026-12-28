@@ -19,3 +19,9 @@ storybook-static/
 .storybook/storybook.lock
 coverage/
 __screenshots__/
+
+# Auditorías (skill auditoria-wc): el repo es público, los informes quedan locales
+auditoria/
+
+# Configuración local de Claude Code (la skill de .claude/skills/ sí se sube)
+.claude/settings.local.json
