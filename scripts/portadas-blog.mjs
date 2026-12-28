@@ -32,29 +32,28 @@ const IMG = {
 };
 
 // Criterio (2026-12-28): el estilo lo da el tipo de publicación, para distinguirlas de un vistazo.
-//   video     foto real a sangre (el play va encima)
-//   artículo  fondo claro con grilla de líneas y halo; alterna azul de marca (brand) y celeste (accent)
+//   video     foto a sangre, sin filtro (el play va encima); la foto ya viene en la paleta de la marca
+//   artículo  fondo celeste claro (accent) con grilla de líneas y halo. Sin bg/brand-subtle: ese indica acción
 //   guía      degradé azul oscuro con la misma grilla de líneas, siempre el mismo
 // En artículos y guías el producto va centrado y todos ocupan lo mismo (FIT). Sin título adentro: ya está en la card.
 // TODO (equipo): un cuadro de cada video; hoy hay fotos de ejemplo (demo/assets/blog/fotos/README.md).
 const A = 'demo/assets/';
 const PARES = `${A}home/pares/`;
-const TABLERO = `${A}blog/tablero-cableado.jpg`;
 const FOTOS = `${A}blog/fotos/`;
-const video = (id, img, position, zoom = 1, wide) => ({ id, style: 'foto', img, position, zoom, wide });
-const article = (id, img, tone = 'brand') => ({ id, style: 'claro', tone, img });
+const video = (id, wide) => ({ id, style: 'foto', img: `${FOTOS}${id}.jpg`, wide });
+const article = (id, img) => ({ id, style: 'claro', img });
 const guide = (id, img) => ({ id, style: 'oscuro', img });
 export const COVERS = [
-  video('arranque-estrella-triangulo', TABLERO, '40% 32%', 1, true),
-  video('rele-termico-nxr-25', `${FOTOS}tecnico-tablero.jpg`, '45% 40%'),
-  video('pulsadores-luminosos-np8', TABLERO, '48% 14%', 1.9),
-  video('cambio-bobina-nxc', `${FOTOS}dos-tecnicos.jpg`, '50% 30%'),
-  video('fusibles-nh', `${FOTOS}medicion-fusibles.jpg`, '0% 8%', 1.9),
-  video('accesorios-nxm', `${FOTOS}tecnica-gabinete.jpg`, '45% 40%'),
+  video('arranque-estrella-triangulo', true),
+  video('rele-termico-nxr-25'),
+  video('pulsadores-luminosos-np8'),
+  video('cambio-bobina-nxc'),
+  video('fusibles-nh'),
+  video('accesorios-nxm'),
   article('banco-capacitores', `${PARES}factor-de-potencia-1.png`),
-  article('termicas-6ka-10ka', `${PARES}riel-din-0.png`, 'accent'),
+  article('termicas-6ka-10ka', `${PARES}riel-din-0.png`),
   article('rele-disparo-remoto', `${PARES}riel-din-1.png`),
-  article('temporizador-f5-t2', IMG.f5, 'accent'),
+  article('temporizador-f5-t2', IMG.f5),
   article('selectividad-riel-din', IMG.mcb),
   guide('manija-rotativa-erh-m1', IMG.erh),
   guide('medidor-multifuncion', `${PARES}medicion-0.png`),
@@ -104,18 +103,11 @@ im.complete ? go() : (im.onload = go);`;
 
 // Fondo y disposición de cada estilo. Medidas en % del lienzo, así sirven para card y wide.
 const color = (name) => `var(--chint-color-${name})`;
-const LIGHT = {
-  brand: { bg: color('bg-brand-subtle'), glow: color('brand-500'), shadow: color('brand-900') },
-  accent: { bg: color('bg-accent-subtle'), glow: color('light-blue-500'), shadow: color('light-blue-900') },
-};
 const STYLES = {
-  foto: (c) => `.cover img { width: 100%; height: 100%; object-fit: cover; object-position: ${c.position}; transform: scale(${c.zoom}); transform-origin: ${c.position}; }`,
-  claro: (c) => {
-    const t = LIGHT[c.tone];
-    return `.cover { background: radial-gradient(circle at 50% 58%, color-mix(in srgb, ${t.glow} 32%, transparent), transparent 48%), ${t.bg}; }
+  foto: () => `.cover img { width: 100%; height: 100%; object-fit: cover; }`,
+  claro: () => `.cover { background: radial-gradient(circle at 50% 58%, color-mix(in srgb, ${color('light-blue-500')} 32%, transparent), transparent 48%), ${color('bg-accent-subtle')}; }
     .grid { position: absolute; inset: 0; background-image: linear-gradient(var(--chint-color-bg-page) 2px, transparent 2px), linear-gradient(90deg, var(--chint-color-bg-page) 2px, transparent 2px); background-size: 9% 15.3%; -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 68%); }
-    .cover img { position: absolute; filter: drop-shadow(0 26px 26px color-mix(in srgb, ${t.shadow} 30%, transparent)); }`;
-  },
+    .cover img { position: absolute; filter: drop-shadow(0 26px 26px color-mix(in srgb, ${color('light-blue-900')} 30%, transparent)); }`,
   oscuro: () => `.cover { background: linear-gradient(135deg, var(--chint-color-brand-950) 15%, var(--chint-color-brand-700)); }
     .grid { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--chint-color-bg-page) 28%, transparent) 2px, transparent 2px), linear-gradient(90deg, color-mix(in srgb, var(--chint-color-bg-page) 28%, transparent) 2px, transparent 2px); background-size: 9% 15.3%; -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 68%); }
     .cover img { position: absolute; filter: drop-shadow(0 28px 30px color-mix(in srgb, var(--chint-color-bg-inverse) 60%, transparent)); }`,
