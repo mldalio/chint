@@ -49,6 +49,8 @@ export const States = {
 
 /** Etiqueta larga y vacía, y columna angosta. */
 export const Content = {
+  // Andamiaje: incluye un caso sin texto a propósito (sin nombre accesible).
+  parameters: { a11y: { config: { rules: [{ id: 'button-name', enabled: false }, { id: 'target-size', enabled: false }] } } },
   render: () => grid([
     ['corta', chip({ label: '2P' })],
     ['larga', chip({ label: 'Interruptores automáticos termomagnéticos para riel DIN', 'show-count': true, count: '(1234)', 'show-close': true, selected: true })],

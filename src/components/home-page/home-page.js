@@ -189,6 +189,7 @@ export class ChintHomePage extends ChintElement {
   }
 
   disconnectedCallback() {
+    super.disconnectedCallback();
     this._stopHeroAutoplay();
   }
 

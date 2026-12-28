@@ -41,7 +41,7 @@ Figma: [navbar · 395:147](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/W
 | `openSearch()` · `closeSearch()` | | Panel de búsqueda (todas las medidas). |
 | evento `chint:search` | | Al tocar Buscar, antes de abrir el panel. Cancelable: con `preventDefault()` el panel no se abre (la página puede usar su propio buscador). |
 
-Size de Figma no es una prop: Desktop ≥ 1024 px (media query); por debajo, la variante Tablet/Mobile.
+Size de Figma no es una prop: Desktop ≥ 1024 px (media query); por debajo, la variante Tablet/Mobile. Desde 2026-12-28 los breakpoints están en `em` (48em · 64em = 768 · 1024 con fuente de 16): si la persona agranda la fuente del navegador, pasa antes a la variante Tablet/Mobile en lugar de desbordarse. Las cards del mega menú se arman la primera vez que se abre. Al desplazar, la barra compacta se marca con `data-chint-compact` en el host (antes `data-compact`, sin prefijo).
 
 ## Comportamiento
 

@@ -118,6 +118,8 @@ const typesenseSource = {
   async documents() {
     let expected = 0;
     try { expected = Number(localStorage.getItem(TOTAL_KEY)) || 0; } catch { /* sin almacenamiento */ }
+    // Primera visita: el tamaño aproximado del catálogo, para pedir todas las páginas juntas (AP-01).
+    expected ||= TS.catalogSizeHint || 0;
     const { found, documents } = await searchAll({ q: '*', include_fields: LIGHT_FIELDS.join(',') }, { expected });
     try { localStorage.setItem(TOTAL_KEY, String(found)); } catch { /* sin almacenamiento */ }
     return documents;
@@ -415,9 +417,22 @@ let labels = null;
 export function getLabels() {
   // Guardados en la sesión con el catálogo: solo la primera página de la visita los pide (un pedido más, después
   // del catálogo, porque se necesita un SKU con cada dato).
-  const saved = labels ? null : session.read(LABELS_KEY);
+  // Además quedan en localStorage (cambian muy poco): en la visita siguiente no hace falta esperar al catálogo para
+  // pedirlos, y el listado se arma sin esa vuelta más (auditoría I5). Se vuelven a pedir cuando vence la sesión.
+  let saved = labels ? null : session.read(LABELS_KEY);
+  if (!labels && !saved) {
+    try { saved = JSON.parse(localStorage.getItem(LABELS_KEY)); } catch { saved = null; }
+    if (saved && typeof saved === 'object') refreshLabels();
+    else saved = null;
+  }
   if (saved) labels = Promise.resolve(saved);
-  labels ??= loadCatalog().then(async ({ products }) => {
+  labels ??= fetchLabels();
+  labels.catch(() => { labels = null; });
+  return labels;
+}
+
+function fetchLabels() {
+  return loadCatalog().then(async ({ products }) => {
     const skus = new Set();
     for (const key of ATTRIBUTE_FILTERS) {
       const p = products.find((o) => o.attrs[key]);
@@ -427,10 +442,14 @@ export function getLabels() {
     const out = {};
     for (const d of docs) for (const e of d.especificaciones ?? []) if (ATTRIBUTE_FILTERS.includes(e.campo)) out[e.campo] ??= e.nombre;
     session.write(LABELS_KEY, out);
+    try { localStorage.setItem(LABELS_KEY, JSON.stringify(out)); } catch { /* sin almacenamiento */ }
     return out;
   });
-  labels.catch(() => { labels = null; });
-  return labels;
+}
+
+/** Con los nombres de la visita anterior en pantalla, los actualiza en segundo plano para la próxima página. */
+function refreshLabels() {
+  fetchLabels().catch(() => { /* quedan los guardados */ });
 }
 
 /**

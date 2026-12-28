@@ -66,5 +66,8 @@ export default defineConfig({
       fileName: () => 'chint.js',
       cssFileName: 'chint',
     },
+    // En modo librería Vite minifica nombres y sintaxis pero deja espacios y comentarios: minificar del todo ahorra
+    // ~68 kB crudos y ~6 kB brotli (auditoría I11).
+    rolldownOptions: { output: { minify: true } },
   },
 });

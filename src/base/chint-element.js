@@ -18,6 +18,9 @@ const baseSheet = sheet(`
      El texto usa el suavizado por defecto del sistema, como el sitio global de CHINT. */
 }
 :host([hidden]) { display: none !important; }
+/* El navbar es fijo: al llevar el foco (o desplazar con scrollIntoView) a algo de un componente, el navegador deja ese
+   alto libre arriba para que no quede tapado (WCAG 2.4.11, auditoría AP-05). */
+:host, * { scroll-margin-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-gap-md)); }
 `);
 const rolesSheet = sheet(rolesCss);
 const componentSheets = new WeakMap();
@@ -39,8 +42,45 @@ export class ChintElement extends HTMLElement {
     if (!this._rendered) {
       this.render();
       this._rendered = true;
+      this._upgradeProperties();
+    }
+    // Listeners globales (window, document, matchMedia): se agregan en cada conexión y se quitan juntos al desconectar.
+    this._connection?.abort();
+    this._connection = new AbortController();
+    for (const [target, type, handler, options] of this._globalListeners ?? []) {
+      target.addEventListener(type, handler, { ...options, signal: this._connection.signal });
     }
     this.update?.();
+  }
+
+  /** Las subclases que lo pisan llaman a super.disconnectedCallback() para soltar los listeners globales. */
+  disconnectedCallback() {
+    this._connection?.abort();
+    this._connection = null;
+  }
+
+  /**
+   * Listener sobre un objeto global (window, document, un MediaQueryList) que vive solo mientras el elemento está
+   * en el DOM: se suelta al desconectar y vuelve al reconectar (auditoría SD-04). Se registra una vez, en render().
+   */
+  listenWhileConnected(target, type, handler, options = {}) {
+    (this._globalListeners ??= []).push([target, type, handler, options]);
+    if (this._connection) target.addEventListener(type, handler, { ...options, signal: this._connection.signal });
+  }
+
+  /**
+   * Propiedades asignadas antes de que se definiera el elemento (un script que corre antes que el bundle): quedan
+   * como propiedad propia y tapan el setter de la clase. Se borran y se vuelven a asignar por el setter (SD-02).
+   */
+  _upgradeProperties() {
+    for (let proto = Object.getPrototypeOf(this); proto && proto !== ChintElement.prototype; proto = Object.getPrototypeOf(proto)) {
+      for (const [name, desc] of Object.entries(Object.getOwnPropertyDescriptors(proto))) {
+        if (!desc.set || !Object.hasOwn(this, name)) continue;
+        const value = this[name];
+        delete this[name];
+        this[name] = value;
+      }
+    }
   }
 
   attributeChangedCallback(name, oldValue, newValue) {

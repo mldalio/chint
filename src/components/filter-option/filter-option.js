@@ -120,7 +120,9 @@ export class ChintFilterOption extends ChintFormControl {
         this._link.setAttribute('part', 'link');
       }
       if (row.parentNode !== this._link) { this._link.append(row); this.shadowRoot.append(this._link); }
-      this._link.href = href;
+      // Deshabilitada: sin href, para que no navegue ni sea enfocable (SD-27, como action-element).
+      if (this.disabled) this._link.removeAttribute('href');
+      else this._link.href = href;
       if (this.checked) this._link.setAttribute('aria-current', 'page');
       else this._link.removeAttribute('aria-current');
       if (this.disabled) this._link.setAttribute('aria-disabled', 'true');

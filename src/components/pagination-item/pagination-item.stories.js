@@ -48,6 +48,8 @@ export const States = {
 
 /** Números de más de un dígito y etiqueta propia en Prev/Next. */
 export const Content = {
+  // Andamiaje: incluye un caso sin texto a propósito (sin nombre accesible).
+  parameters: { a11y: { config: { rules: [{ id: 'link-name', enabled: false }] } } },
   render: () => grid([
     ['número de 3 dígitos', item({ type: 'page', label: '128', href: '#' })],
     ['etiqueta propia', item({ type: 'next', 'show-label': true, label: 'Más resultados', href: '#' })],

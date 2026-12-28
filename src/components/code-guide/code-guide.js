@@ -52,7 +52,7 @@ export class ChintCodeGuide extends ChintElement {
     card?.setAttribute('data-code-open', '');
     const close = el('button', { class: 'close', type: 'button', 'aria-label': 'Cerrar' });
     close.append(icon('x'));
-    close.addEventListener('click', () => this.close());
+    close.addEventListener('click', () => { const a = this._anchor; this.close(); a?.focus?.(); });
     const code = el('div', { class: 'code role-body-lg-strong', 'aria-hidden': 'true' },
       ...info.segs.map((s, i) => el('span', { class: 'part', 'data-i': i }, s[0])));
     const list = el('ul', { class: 'list' },
@@ -77,7 +77,8 @@ export class ChintCodeGuide extends ChintElement {
     document.addEventListener('keydown', this._onKey);
     addEventListener('scroll', this._onScroll, { passive: true, capture: true });
     addEventListener('resize', this._onResize);
-    if (this._mobile.matches) close.focus();
+    // El foco entra al panel en todos los tamaños (AP-09), sin desplazar la página (en Desktop, desplazar lo cierra).
+    close.focus({ preventScroll: true });
     return true;
   }
 
@@ -92,7 +93,7 @@ export class ChintCodeGuide extends ChintElement {
     this._anchor = this._card = null;
   }
 
-  disconnectedCallback() { this.close(); }
+  disconnectedCallback() { super.disconnectedCallback(); this.close(); }
 
   /** Recorte del velo con la forma de la card (coordenadas de pantalla y su radio). No sube por encima del navbar fijo. */
   _hole() {

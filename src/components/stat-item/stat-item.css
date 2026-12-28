@@ -30,5 +30,4 @@
 :host([size="lg"]) .value {
   font-size: var(--chint-type-heading-2-size);
   line-height: var(--chint-type-heading-2-leading);
-  letter-spacing: var(--chint-type-heading-2-tracking);
 }

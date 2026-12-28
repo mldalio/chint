@@ -30,7 +30,12 @@ export class ChintCardBlogArticle extends ChintElement {
     const media = el('div', { class: 'media', part: 'media' }, this._imageSlot, this._play);
 
     // Categoría + tipo (Tags) y, en Featured, Meta a la derecha (Meta row).
-    this._category = el('span', { class: 'category role-label-strong' }, slot('category'));
+    const categorySlot = slot('category');
+    this._category = el('span', { class: 'category role-label-strong' }, categorySlot);
+    // Sin categoría no queda una píldora vacía (SD-15).
+    const syncCategory = () => { this._category.hidden = !categorySlot.assignedNodes().some((n) => n.textContent.trim()); };
+    categorySlot.addEventListener('slotchange', syncCategory);
+    syncCategory();
     this._typeLabel = el('span', { class: 'type role-label-strong' }, slot('type-label'));
     const tags = el('div', { class: 'tags' }, this._category, this._typeLabel);
     this._metaSlot = slot('meta');

@@ -146,6 +146,7 @@ export class ChintBlogPage extends ChintElement {
   }
 
   disconnectedCallback() {
+    super.disconnectedCallback();
     this._observer?.disconnect();
   }
 

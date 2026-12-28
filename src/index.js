@@ -1,6 +1,8 @@
 // Punto de entrada de dist/chint.js y dist/chint.css (lo que carga Webflow).
 // tokens.css define las variables --chint-* en :root; los Shadow DOM las heredan.
 import './styles/tokens.css';
+// Reglas :not(:defined) para antes de que cargue este script (sin saltos de layout ni contenido crudo).
+import './styles/undefined.css';
 
 window.Chint = window.Chint ?? {};
 
