@@ -59,3 +59,10 @@
 }
 .bubble[data-placement="top"] .caret { top: 100%; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .bubble[data-placement="bottom"] .caret { bottom: 100%; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* Movimiento (2026-12-28): la burbuja entra con un fundido de 125 ms (sin desplazamiento: aparece mientras se lee la
+   fila y no tiene que moverse); se va al instante. TODO (diseño): tokens de movimiento (DESIGN.md §6). */
+.bubble:popover-open { transition: opacity 125ms ease-out; }
+@starting-style {
+  .bubble:popover-open { opacity: 0; }
+}

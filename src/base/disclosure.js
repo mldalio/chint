@@ -9,8 +9,9 @@
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-/** Fundido de entrada del panel: 180 ms con ease-out fuerte. */
-function reveal(panel) {
+/** Fundido de entrada del panel: 180 ms con ease-out fuerte. También para contenido que se agrega en el lugar
+ * (las filas que suma «Ver los N…» de product/related-group). */
+export function reveal(panel) {
   if (!panel.animate) return;
   for (const a of panel.getAnimations()) a.cancel();
   const shift = getComputedStyle(panel).getPropertyValue('--chint-space-gap-xs').trim();

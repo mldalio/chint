@@ -5,7 +5,7 @@
 // lugar. Por eso los hijos se reparten con asignación manual de slots: las filas que no se muestran no se asignan.
 // La cantidad del encabezado es la cantidad de filas (no se escribe a mano).
 import { ChintElement } from '../../base/chint-element.js';
-import { disclosure } from '../../base/disclosure.js';
+import { disclosure, reveal } from '../../base/disclosure.js';
 import '../product-group-header/product-group-header.js';
 import '../product-see-more/product-see-more.js';
 import css from './product-related-group.css?inline';
@@ -77,6 +77,9 @@ export class ChintProductRelatedGroup extends ChintElement {
 
     this._count.textContent = this.getAttribute('count') ?? (rows.length ? String(rows.length) : '');
     this._footer.hidden = !many;
+    // Al expandir con «Ver los N…», las filas nuevas entran con el fundido del disclosure (no al cargar ni al contraer).
+    if (expanded && many && this._wasExpanded === false) for (const r of rows.slice(VISIBLE_ROWS)) reveal(r);
+    this._wasExpanded = expanded;
     this._more.open = expanded;
 
     const open = this.open;

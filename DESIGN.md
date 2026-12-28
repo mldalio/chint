@@ -594,7 +594,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 - Figma: roles de la página 00 Tokens que no existen como estilos (§6).
 - Figma: poner letterSpacing 0 en los estilos role/* y borrar el override `textStyles.letterSpacing` de `tokens/overrides.json` (§6, 2026-12-21).
 - Trazo de `icon/xl` y `icon/2xl`.
-- Tokens de movimiento. Hoy, con valores escritos a mano en el CSS (audit 2026-12-23): disclosure, pagination/item, button, button/icon, chip/filter, variant/option y el panel de filter/drawer (entrada 320 ms y salida 240 ms).
+- Tokens de movimiento. Hoy, con valores escritos a mano en el CSS (audit 2026-12-23): disclosure, pagination/item, button, button/icon, chip/filter, variant/option, el panel de filter/drawer (entrada 320 ms y salida 240 ms) y, desde 2026-12-28, la entrada de modal/product-downloads, code-guide, tooltip, el menú de field/dropdown, el menú Compartir y el visor de product/media, y las filas que agrega «Ver los N…» de product/related-group.
 - Tipografía: `role/body-sm` en 14/20 cuando los controles que lo usan (button md y sm, tab sm) tengan un rol de etiqueta o un alto fijo (§6). Token de tracking para mayúsculas (hoy +6 % solo en la capa de text/eyebrow).
 - Grosor del anillo de foco: la variante Focus del button dibuja 2 px pegado al borde; el token `border/focus` vale 1 y la regla de código lo separa 2 px.
 - button: Size=sm con padding y estilo de texto distintos según el estado; ícono de Tertiary Pressed enlazado a `bg/brand-hover`; Tertiary On dark Pressed en `text/disabled` al 80 %.
