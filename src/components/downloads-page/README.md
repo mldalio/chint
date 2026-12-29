@@ -98,3 +98,5 @@ Cards de tipo de documento (estado inicial): card/family md con un ícono glass 
 - Con resultados o sin ellos, el encabezado es solo el buscador y las migas van arriba, desde «Descargas» (sin «Inicio»).
 - Filtros: tipo de documento en lista; Familia, Subfamilia y Tipo de producto en `field/dropdown` Size=sm (borde claro, como «Ordenar por»), Familia y Subfamilia siempre visibles (elegir una subfamilia completa la familia) y Tipo de producto después de la subfamilia (`?familia=`, `?subfamilia=`, `?producto=`).
 - «Descargar todo en ZIP»: con un tipo de documento y una familia (o una búsqueda). Las fichas se generan en el navegador (`src/base/zip.js`).
+- Sin «Ordenar por». El botón dice qué baja («Descargar todas las fichas», «…los manuales»).
+- `simulate-documents` (solo demo): todos los tipos de documento tienen un archivo de ejemplo en texto. No usarlo en `src/pages/`.

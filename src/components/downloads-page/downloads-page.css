@@ -93,7 +93,10 @@
 
 /* Descargar todo (ZIP): botón y avance. */
 .bulk { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--chint-space-gap-md); }
+.bulk-count { margin: 0; margin-inline-end: auto; color: var(--chint-color-text-secondary); }
 .bulk-status { margin: 0; color: var(--chint-color-text-secondary); }
+.bulk-status:empty { display: none; }
+@media (min-width: 1024px) { .main > .toolbar { display: none; } }
 
 .status {
   margin: 0;
