@@ -39,4 +39,4 @@ Va dentro de `<chint-dropdown-menu>` o de `<chint-field-dropdown>`, con `slot="o
 
 - Focus: Figma dibuja un borde de 2 px pegado; en código, el anillo estándar separado.
 
-`show-meta` (exploración 2026-12-29, Descargas): muestra siempre el slot `meta` (por ejemplo la cantidad). Sin reflejar en Figma ni en la story.
+`show-meta` (2026-12-29, Descargas): muestra siempre el slot `meta` (por ejemplo la cantidad). Sin reflejar en Figma.

@@ -1235,3 +1235,12 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - **Categoría de product/summary:** como text/eyebrow (`role/label-strong`, mayúsculas, `text/brand`) en vez de `role/body`: separa el contexto del nombre.
 - **Sin hover en tab:** se probó una línea gris y una pastilla `bg/subtle` como menu/primary; se descartaron.
 - Pendientes (diseño): «Especificaciones» se repite como título de los datos destacados y como primera pestaña; la familia y el código se repiten en las migas, el eyebrow y el h1.
+
+## 2026-12-29 · Descargas: filtros por nivel y descarga en ZIP
+
+- Con resultados o sin ellos, el encabezado queda en migas y buscador (sin foto); las migas arrancan en «Descargas».
+- Filtros: tipo de documento en lista; Familia y Subfamilia en desplegables siempre visibles y Tipo de producto cuando existe (los tres niveles de 04 Productos).
+- Sin «Ordenar por».
+- «Descargar todas las fichas» (ZIP armado en el navegador, sin librerías): requiere tipo de documento y familia o búsqueda.
+- Tipos de documento: Fichas técnicas, Manuales de instalación, Certificados, Planos CAD, Catálogos y Folletos. Solo las fichas tienen archivos; el resto muestra «Aún no vienen estos documentos de la base». **Pendiente (equipo):** texto para visitantes y datos de los demás tipos.
+- Se probó marcar el valor de los desplegables en azul y se descartó.
