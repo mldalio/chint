@@ -59,4 +59,4 @@ Figma: [field/dropdown · 1154:3601](https://www.figma.com/design/nXF3np2alZS19q
 - Figma no tiene Hover, Focus ni Disabled del control, ni variante Mobile: el foco usa el anillo estándar. Size=sm tiene Hover y Open como search/bar solo en código (2026-12-23).
 - Size=sm en Figma usa `border/default`; en código `border/subtle` (2026-12-23).
 
-Partes CSS: `label`, `control`, `value` (2026-12-29: la usa Descargas para marcar un desplegable con algo elegido) y `menu`.
+Partes CSS: `label`, `control`, `chevron`, `value` (2026-12-29: la usa Descargas para marcar un desplegable con algo elegido) y `menu`.
