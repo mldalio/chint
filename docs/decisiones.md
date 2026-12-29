@@ -1239,3 +1239,12 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 ## 2026-12-28 · 01 Home: «Nuestras líneas destacadas» oculta
 
 - La sección de categorías (`<chint-bento-categories>`) deja de mostrarse en 01 Home, a pedido del equipo. El componente y el slot `categories-heading` quedan; se vuelve a mostrar con `MOSTRAR_CATEGORIAS = true` en `home-page.js`. Después de Soluciones sigue Sobre CHINT (el rediseño del equipo del 2026-12-28 queda en el código).
+
+## 2026-12-29 · Descargas: filtros por nivel y descarga en ZIP
+
+- Con resultados o sin ellos, el encabezado queda en migas y buscador (sin foto); las migas arrancan en «Descargas».
+- Filtros: tipo de documento en lista; Familia y Subfamilia en desplegables siempre visibles y Tipo de producto cuando existe (los tres niveles de 04 Productos).
+- Sin «Ordenar por».
+- «Descargar todas las fichas» (ZIP armado en el navegador, sin librerías): requiere tipo de documento y familia o búsqueda.
+- Tipos de documento: Fichas técnicas, Manuales de instalación, Certificados, Planos CAD, Catálogos y Folletos. Solo las fichas tienen archivos; el resto muestra «Aún no vienen estos documentos de la base». **Pendiente (equipo):** texto para visitantes y datos de los demás tipos.
+- Se probó marcar el valor de los desplegables en azul y se descartó.
