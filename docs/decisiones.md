@@ -1244,3 +1244,11 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - «Descargar todas las fichas» (ZIP armado en el navegador, sin librerías): requiere tipo de documento y familia o búsqueda.
 - Tipos de documento: Fichas técnicas, Manuales de instalación, Certificados, Planos CAD, Catálogos y Folletos. Solo las fichas tienen archivos; el resto muestra «Aún no vienen estos documentos de la base». **Pendiente (equipo):** texto para visitantes y datos de los demás tipos.
 - Se probó marcar el valor de los desplegables en azul y se descartó.
+
+## 2026-12-29 · Filtros y filas de Descargas
+
+- Los filtros (Tipo de documento, Familia, Subfamilia, Tipo de producto) son desplegables con la caja de field/dropdown: elegido se ve con línea azul de 1 px, texto azul y ×, sin relleno. Sin elegir, texto bold en gris (#6e6e6e).
+- Mobile y Tablet: los filtros van en una fila que se desliza y abren desde abajo, todos con el mismo alto. Cada elección se aplica al tocarla.
+- El buscador del menú va en Familia, Subfamilia y Tipo de producto; Tipo de documento no (son pocas opciones).
+- El título de la lista dice qué se va a descargar; el botón es «Descargar todo». Nunca «Todos los productos».
+- Filas separadas solo por una línea; la vista Lista de Productos usa la misma miniatura y estilos de texto.

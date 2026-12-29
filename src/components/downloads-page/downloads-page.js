@@ -28,14 +28,9 @@ import '../breadcrumbs/breadcrumbs.js';
 import '../download-tile/download-tile.js';
 import '../icon-glass/icon-glass.js';
 import '../section-related-products/section-related-products.js';
-import '../results-toolbar/results-toolbar.js';
 import '../field-dropdown/field-dropdown.js';
 import '../icon-glass/icon-glass.js';
 import '../dropdown-option/dropdown-option.js';
-import '../filter-group/filter-group.js';
-import '../filter-option/filter-option.js';
-import '../filter-drawer/filter-drawer.js';
-import '../tag-feature/tag-feature.js';
 import '../pagination/pagination.js';
 import '../modal-product-downloads/modal-product-downloads.js';
 import wave from './wave.svg?raw';
@@ -59,7 +54,6 @@ const T = {
   allSubfamilies: 'Todas las subfamilias',
   allProductTypes: 'Todos los tipos',
   noDocuments: 'Aún no vienen estos documentos de la base.',
-  applyNone: 'Ver resultados',
   zipProgress: (i, n) => `Preparando ${fmt.format(i)} de ${fmt.format(n)}…`,
   zipDone: (n) => `ZIP descargado: ${fmt.format(n)} archivos.`,
   zipError: 'No se pudo armar el ZIP. Probá de nuevo.',
@@ -67,11 +61,10 @@ const T = {
   allTypes: 'Todos',
   allFamilies: 'Todas las familias',
   filters: 'Filtros',
-  clear: 'Borrar filtros',
-  apply: (n) => `Ver ${fmt.format(n)} resultados`,
-  count: (n, q) => `${fmt.format(n)} ${n === 1 ? 'producto' : 'productos'} con documentos${q ? ` para «${q}»` : ''}`,
-  countDocs: (n, type, q) => `${fmt.format(n)} ${n === 1 ? type.one : type.many}${q ? ` para «${q}»` : ''}`,
+  count: (n) => `${fmt.format(n)} ${n === 1 ? 'producto' : 'productos'}`,
+  countDocs: (n, type) => `${fmt.format(n)} ${n === 1 ? type.one : type.many}`,
   viewDownloads: 'Ver descargas',
+  downloadAll: 'Descargar todo',
   // PROVISORIO (exploración): textos sin Figma. TODO (equipo).
   rowLabel: (action, sku) => `${action}: ${sku}`,
   // Cantidad de descargas de la familia. Hoy cada producto tiene un solo archivo (la ficha técnica generada), así que es
@@ -90,7 +83,8 @@ const T = {
   ],
   downloads: 'Descargas',
   resultsFor: (q) => `Resultados para «${q}»`,
-  allProducts: 'Todos los productos',
+  allDocuments: 'Todos los documentos',
+  documentsOf: (levels) => `Documentos de ${levels}`,
   searchSuggestion: (s) => `Buscar «${s}»`,
   advisor: 'Consultar a un asesor',
   siteSearch: (q) => `¿Buscabas un producto? Buscar «${q}» en todo el sitio`,
@@ -227,7 +221,7 @@ export class ChintDownloadsPage extends ChintElement {
     // ── Explorá por familia (estado inicial) / O explorá por familia (sin resultados).
     // Carrusel de familias (section/related-products sin su encabezado, que es el de la página). PROVISORIO: cards
     // propias sin nodo en Figma (fondo gris y forma suave detrás de la foto). TODO (diseño).
-    this._familyGrid = el('chint-section-related-products', { class: 'family-carousel', bleed: true });
+    this._familyGrid = el('chint-section-related-products', { class: 'family-carousel', bleed: true, 'max-dots': '3' });
     // El carrusel va fuera de .inner para ocupar todo el ancho de la pantalla (bleed): la siguiente card asoma y se corta.
     this._families = el('section', { class: 'families', hidden: true },
       inner('',
@@ -237,41 +231,16 @@ export class ChintDownloadsPage extends ChintElement {
 
     // ── Con resultados: columna con el filtro de familia (≥ 1024) + barra, grilla y paginación.
     this._asideGroup = el('div', { class: 'aside-groups' });
-    // Sin «Ordenar por» (2026-12-29): los resultados salen por código A–Z o, con texto buscado, por relevancia. La barra
-    // queda solo con el botón Filtros (Mobile y Tablet); la cantidad va en la fila del botón de descarga.
-    this._toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-filters': true });
+    // Sin «Ordenar por» (2026-12-29): los resultados salen por código A–Z o, con texto buscado, por relevancia.
     this._countText = el('p', { class: 'bulk-count role-body' });
-    this._toolbar.addEventListener('chint:filters', () => {
-      this._draft = this._currentFilters();
-      this._renderDrawerFilters();
-      this._drawer.show();
-    });
-    this._toolbar.addEventListener('chint:clear', () => this._apply({ type: null, family: null }));
-
+    // Título con lo que se ve (y se va a bajar) y los filtros: cajas en la columna (≥ 1024) o en fila sobre el listado.
+    this._scope = el('p', { class: 'scope role-heading-2' });
+    this._chips = el('div', { class: 'chips', role: 'group', 'aria-label': T.filters });
     // Descargar todo: aparece con un tipo de documento y una familia (o una búsqueda) elegidos.
     this._zipButton = el('chint-button', { type: 'primary', size: 'md', 'show-right-icon': true, 'right-icon': 'download' });
     this._zipButton.addEventListener('click', () => this._downloadZip());
     this._zipStatus = el('p', { class: 'bulk-status role-body-sm', role: 'status' });
-    this._bulk = el('div', { class: 'bulk' }, this._countText, this._zipStatus, this._zipButton);
-    this._drawerGroups = el('div', { slot: 'groups', class: 'aside-groups' });
-    this._drawerApply = el('span', { slot: 'apply-label' });
-    this._drawer = el('chint-filter-drawer', { 'show-footer': true },
-      el('span', { slot: 'title' }, T.filters), this._drawerGroups, el('span', { slot: 'clear-label' }, T.clear), this._drawerApply);
-    // En el drawer nada se aplica al tocar una opción (2026-12-28, como 04 Productos): las opciones cambian un
-    // borrador (this._draft) y «Ver N resultados» lo aplica; cerrar con ×, Esc o el velo lo descarta.
-    // «Borrar filtros» vuelve el borrador a «Todos» y «Todas las familias», sin aplicarlo.
-    this._draft = null;
-    this._drawer.addEventListener('chint:clear', () => {
-      this._draft = { type: null, family: null, subfamily: null, productType: null };
-      this._renderDrawerFilters();
-    });
-    this._drawer.addEventListener('chint:apply', () => this._applyDraft());
-    this._drawer.addEventListener('toggle', (e) => {
-      if (e.detail.open || !this._draft) return;
-      this._draft = null;
-      this._renderDrawerFilters();
-    });
-
+    this._bulk = el('div', { class: 'bulk' }, el('div', { class: 'bulk-text' }, this._scope, this._countText), this._zipStatus, this._zipButton);
     this._list = el('div', { class: 'list', role: 'region', 'aria-label': T.results, tabindex: '-1' });
     this._list.addEventListener('click', (e) => this._onRowAction(e));
     this._more = el('chint-button', { type: 'secondary', 'show-right-icon': true }, T.loadMore);
@@ -287,8 +256,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._paging = el('div', { class: 'paging' }, this._more, this._pagination);
     this._results = el('section', { class: 'results', hidden: true }, inner('results-body',
       el('aside', { class: 'aside', 'aria-label': T.filters }, this._asideGroup),
-      el('div', { class: 'main' }, this._toolbar, this._bulk, this._list, this._paging)),
-    this._drawer);
+      el('div', { class: 'main' }, this._chips, this._bulk, this._list, this._paging)));
 
     // ── Preguntas frecuentes (estado inicial): intro + faq/item.
     this._faq = el('section', { class: 'faq', hidden: true }, inner('faq-grid',
@@ -304,7 +272,7 @@ export class ChintDownloadsPage extends ChintElement {
     // Esqueleto con el layout de los resultados: filtro Familia, barra de resultados y grilla.
     this._skeleton = skeleton('section', 'results', inner('results-body',
       el('div', { class: 'aside' }, sk.filters(1, { nav: false })),
-      el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar({ search: false })), el('div', { class: 'sk-rows' }, sk.specGroup(6)))));
+      el('div', { class: 'main' }, el('div', { class: 'sk-rows' }, sk.specGroup(6)))));
         this.shadowRoot.append(this._crumbs, hero, this._status, this._skeleton, this._empty, this._results, this._downloads, this._types, this._families, this._faq, cta, this._modal);
     this._readState();
     this._search.value = this._query;
@@ -508,7 +476,7 @@ export class ChintDownloadsPage extends ChintElement {
       if (family) trail.push({ label: family.label, params: { ...base, familia: family.value } });
       if (subfamily) trail.push({ label: subfamily.label, params: { ...base, familia: family.value, subfamilia: subfamily.value } });
       if (productType) trail.push({ label: productType.label });
-      if (!trail.length) trail.push({ label: T.allProducts });
+      if (!trail.length) trail.push({ label: T.allDocuments });
     }
     const current = trail.pop();
     this._breadcrumbs.replaceChildren(
@@ -536,17 +504,11 @@ export class ChintDownloadsPage extends ChintElement {
     }
   }
 
-  // ---------- Filtros: tipo de documento (lista) y los niveles de producto (desplegables) ----------
+  // ---------- Filtros: un desplegable por nivel (tipo de documento, familia, subfamilia y tipo de producto) ----------
 
   _renderFilters() {
-    this._replaceKeepingFocus(this._asideGroup, this._filterGroups('aside', this._currentFilters()));
-    this._renderDrawerFilters();
-
-    // Sin chips ni «Borrar filtros» en la barra: se elige en la columna (2026-12-18). Lo elegido solo suma al contador del
-    // botón Filtros (Mobile y Tablet).
-    const applied = [this._docType(), this._data.family, this._data.subfamily, this._data.type].filter(Boolean).length;
-    if (applied) this._toolbar.setAttribute('filters-count', applied);
-    else this._toolbar.removeAttribute('filters-count');
+    this._replaceKeepingFocus(this._asideGroup, this._boxFilters());
+    this._replaceKeepingFocus(this._chips, this._chipFilters());
     this._syncBulk();
   }
 
@@ -564,86 +526,47 @@ export class ChintDownloadsPage extends ChintElement {
     return { type: this._type ?? null, family: d?.family?.value ?? null, subfamily: d?.subfamily?.value ?? null, productType: d?.type?.value ?? null };
   }
 
-  /**
-   * Tipo de documento (selección única, como 08 Blog) y desplegables Familia y Subfamilia, siempre visibles; Tipo de
-   * producto aparece cuando la subfamilia elegida lo tiene (2026-12-29).
-   * @param {'aside' | 'drawer'} prefix aside: elegir aplica; drawer: cambia el borrador (this._draft).
-   */
-  _filterGroups(prefix, sel) {
-    const view = this._data.view({ ...sel, sort: this._currentSort() });
-    const drawer = prefix === 'drawer';
-    const pick = (changes) => {
-      if (drawer && this._draft) this._pickDraft(changes);
-      else this._apply(changes);
-    };
+  /** Opciones de cada filtro según lo elegido. */
+  _filterSpecs() {
+    const view = this._data.view({ ...this._currentFilters(), sort: this._currentSort() });
     // Cada producto tiene su ficha técnica, así que su cantidad es la de productos; los tipos sin archivos en la base
-    // quedan en 0 y ocultos. TODO (datos): cantidades reales cuando haya catálogos, manuales, certificados y CAD.
+    // van sin cantidad. TODO (datos): cantidades reales cuando haya catálogos, manuales, certificados y CAD.
     const total = view.products.length;
-    const types = [
-      { value: '', label: T.allTypes, count: total },
-      ...DOC_TYPES.map((t) => ({ value: t.slug, label: t.name, count: t.real ? total : null })),
-    ];
-    const docType = el('chint-filter-group', { type: drawer ? 'box' : 'divider', open: true },
-      el('span', { slot: 'title' }, T.docTypes),
-      types.map((f) => {
-        const selected = f.value === (sel.type ?? '');
-        const opt = el('chint-filter-option', { slot: 'options', control: 'none', name: `${prefix}-tipo`, value: f.value || 'all', selected: selected || null, 'show-count': f.count != null || null, hidden: f.count === 0 && !selected ? true : null },
-          f.label, f.count != null ? el('span', { slot: 'count' }, fmt.format(f.count)) : null);
-        opt.addEventListener('change', () => { if (opt.checked) pick({ type: f.value || null }); });
-        return opt;
-      }));
-
-    const dropdown = (key, label, all, items, value) => {
-      if (!items.length) return null;
-      const option = (v, text, count) => el('chint-dropdown-option', { slot: 'options', value: v, selected: v === (value ?? '') || null, 'show-meta': count != null || null },
-        text, count != null ? el('span', { slot: 'meta' }, fmt.format(count)) : null);
-      const field = el('chint-field-dropdown', { name: `${prefix}-${key}`, size: 'sm', 'show-label': true },
-        el('span', { slot: 'label' }, label),
-        option('', all),
-        items.filter((f) => f.count || f.value === value).map((f) => option(f.value, f.label, f.count)));
-      field.addEventListener('change', () => {
-        const v = field.value || null;
-        const owner = key === 'subfamily' ? items.find((f) => f.value === v)?.familyValue : null;
-        pick(owner ? { family: owner, [key]: v } : { [key]: v });
-      });
-      return field;
-    };
+    const types = DOC_TYPES.map((t) => ({ value: t.slug, label: t.name, count: t.real ? total : null }));
     return [
-      docType,
-      dropdown('family', T.families, T.allFamilies, view.families, view.family?.value),
-      dropdown('subfamily', T.subfamilies, T.allSubfamilies, view.subfamilies, view.subfamily?.value),
-      dropdown('productType', T.productTypes, T.allProductTypes, view.types, view.type?.value),
-    ].filter(Boolean);
+      ['type', T.docTypes, T.allTypes, types, this._type],
+      ['family', T.families, T.allFamilies, view.families, view.family?.value],
+      ['subfamily', T.subfamilies, T.allSubfamilies, view.subfamilies, view.subfamily?.value],
+      ['productType', T.productTypes, T.allProductTypes, view.types, view.type?.value],
+    ].filter(([, , , items]) => items.length);
   }
 
-  /** Grupos del drawer: el borrador mientras está abierto; si no, lo aplicado. */
-  _renderDrawerFilters() {
-    if (!this._data) return;
-    const sel = this._draft ?? this._currentFilters();
-    this._replaceKeepingFocus(this._drawerGroups, this._filterGroups('drawer', sel));
-    this._syncApply(sel);
+  /** field/dropdown de un filtro: elegir aplica. Con buscador, salvo tipo de documento (7 opciones a la vista). */
+  _dropdown(attrs, [key, , all, items, value], label) {
+    const option = (v, text, count) => el('chint-dropdown-option', { slot: 'options', value: v, selected: v === (value ?? '') || null, 'show-meta': count != null || null },
+      text, count != null ? el('span', { slot: 'meta' }, fmt.format(count)) : null);
+    const field = el('chint-field-dropdown', { ...attrs, searchable: key === 'type' ? null : true },
+      el('span', { slot: 'label' }, label),
+      option('', all),
+      items.filter((f) => f.count !== 0 || f.value === value).map((f) => option(f.value, f.label, f.count)));
+    field.addEventListener('change', () => {
+      const v = field.value || null;
+      const owner = key === 'subfamily' ? items.find((f) => f.value === v)?.familyValue : null;
+      this._apply(owner ? { family: owner, [key]: v } : { [key]: v });
+    });
+    return field;
   }
 
-  /** Elegir en el drawer cambia el borrador, sin aplicarlo. */
-  _pickDraft(changes) {
-    this._draft = this._merge(this._draft, changes);
-    // El tipo de documento no cambia las cantidades: sin rearmar, el foco queda en la opción elegida.
-    if ('type' in changes) { this._syncApply(this._draft); return; }
-    this._renderDrawerFilters();
+  /** Columna (≥ 1024): caja con rótulo. */
+  _boxFilters() {
+    return this._filterSpecs().map((spec) => this._dropdown(
+      { name: `aside-${spec[0]}`, size: 'sm', 'show-label': true, clearable: true }, spec, spec[1]));
   }
 
-  _syncApply(sel) {
-    this._drawerApply.textContent = this._missing(sel.type) ? T.applyNone : T.apply(this._data.view(sel).products.length);
-  }
-
-  /** Aplica el borrador del drawer (como elegir en la columna). */
-  _applyDraft() {
-    const d = this._draft;
-    this._draft = null;
-    if (!d) return;
-    const cur = this._currentFilters();
-    if (Object.keys(cur).every((k) => d[k] === cur[k])) return;
-    this._apply(d);
+  /** Tablet y Mobile: las mismas cajas sin rótulo, en una fila; la lista sube desde abajo. */
+  _chipFilters() {
+    return this._filterSpecs().map((spec) => this._dropdown(
+      { name: `chip-${spec[0]}`, type: 'chip', sheet: true }, spec, spec[1]));
   }
 
   // ---------- Descargar todo (ZIP) ----------
@@ -658,7 +581,13 @@ export class ChintDownloadsPage extends ChintElement {
     this._zipJob = null;
     this._zipButton.hidden = !(type && total > 0 && bounded);
     this._zipButton.removeAttribute('disabled');
-    this._zipButton.textContent = type?.all ?? '';
+    this._zipButton.textContent = T.downloadAll;
+    const q = this._query.trim();
+    const levels = [this._data.family?.label, this._data.subfamily?.label, this._data.type?.label].filter(Boolean).join(' · ');
+    // Con texto buscado, el título lo nombra una sola vez (la cantidad de abajo no lo repite).
+    if (q) this._scope.textContent = type ? `${type.name} para «${q}»` : T.resultsFor(q);
+    else if (type) this._scope.textContent = `${type.name} de ${levels || 'todas las familias'}`;
+    else this._scope.textContent = levels ? T.documentsOf(levels) : T.allDocuments;
     this._zipStatus.textContent = '';
   }
 
@@ -715,7 +644,7 @@ export class ChintDownloadsPage extends ChintElement {
       this._list.replaceChildren(el('p', { class: 'list-empty role-body' }, T.noDocuments));
       return;
     }
-    this._countText.textContent = type ? T.countDocs(total, type, this._query.trim()) : T.count(total, this._query.trim());
+    this._countText.textContent = type ? T.countDocs(total, type) : T.count(total);
     this._more.hidden = this._page >= pages;
     // En celular, solo «Cargar más» (como 04 Productos).
     this._pagination.hidden = pages <= 1 || this._mobile.matches;
@@ -733,8 +662,8 @@ export class ChintDownloadsPage extends ChintElement {
   // Fila horizontal de resultados (exploración 2026-12-17, sin nodo en Figma: TODO diseño). Con botón (2026-12-18).
   // Misma fila para los dos modos; lo que cambia es la acción:
   //   producto  → «Ver descargas» (button Secondary md) abre modal/product-downloads
-  //   documento → «Descargar ficha» (con download) genera el PDF y lo abre, sin modal; debajo de la descripción, una
-  //               pastilla (tag/feature) con el tipo y el formato del documento
+  //   documento → «Descargar ficha» (con download) genera el PDF y lo abre, sin modal. Sin pastilla de tipo: ya lo
+  //               dicen el filtro, el título y el botón (2026-12-29).
   // Sin las pastillas de características del producto: en Descargas no hacen falta (2026-12-18).
   _row(p, type) {
     const action = type ? type.action : T.viewDownloads;
@@ -749,11 +678,11 @@ export class ChintDownloadsPage extends ChintElement {
     }
     const texts = el('div', { class: 'drow-texts' },
       el('a', { class: 'drow-title role-body-lg-strong', href: this._href(p.slug) }, p.sku),
-      p.description ? el('span', { class: 'drow-detail role-body' }, p.description) : null,
-      type ? el('span', { class: 'drow-kind' }, el('chint-tag-feature', {}, `${type.kind} · PDF`)) : null);
+      p.description ? el('span', { class: 'drow-detail role-body' }, p.description) : null);
+    const size = this._mobile.matches ? 'sm' : 'md';
     const act = el('chint-button', type
-      ? { class: 'drow-act', type: 'secondary', size: 'md', 'show-right-icon': true, 'right-icon': 'download', 'aria-label': T.rowLabel(action, p.sku) }
-      : { class: 'drow-act', type: 'secondary', size: 'md', 'aria-label': T.rowLabel(action, p.sku) }, action);
+      ? { class: 'drow-act', type: 'secondary', size, 'show-right-icon': true, 'right-icon': 'download', 'aria-label': T.rowLabel(action, p.sku) }
+      : { class: 'drow-act', type: 'secondary', size, 'aria-label': T.rowLabel(action, p.sku) }, action);
     return el('article', { class: 'drow', 'data-slug': p.slug }, thumb, texts, act);
   }
 

@@ -195,3 +195,27 @@
   .results[data-view="list"] { padding-inline: var(--chint-layout-gutter); }
   .empty { padding-inline: var(--chint-layout-gutter); }
 }
+
+/* Vista lista: la miniatura del tamaño de la fila de Descargas (1,5 × space/80 = 120; Mobile, 80).
+   TODO (token): sin semántico de 120. */
+@media (min-width: 768px) {
+  chint-product-related-row { --chint-size-thumbnail-lg: calc(var(--chint-space-80) * 1.5); }
+}
+/* Vista lista: nombre y descripción como en la fila de Descargas (role/body-lg-strong en text/primary; role/body en
+   text/secondary, hasta 2 líneas). */
+chint-product-related-row::part(title) {
+  color: var(--chint-color-text-primary);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
+  font-weight: var(--chint-type-body-lg-weight-strong);
+}
+chint-product-related-row::part(detail) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  color: var(--chint-color-text-secondary);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+}
