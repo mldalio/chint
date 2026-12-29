@@ -215,6 +215,13 @@
 /* Columna de filtros como 08 Blog: grupos Type=Divider con gap space/gap/lg (2026-12-18). */
 .aside,
 .aside-groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); min-inline-size: 0; }
+/* Familia, Subfamilia y Tipo de producto: el título de filter/group-header (role/body-lg-strong, text/primary), sin flecha. */
+.aside-groups chint-field-dropdown::part(label) {
+  color: var(--chint-color-text-primary);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
+  font-weight: var(--chint-type-body-lg-weight-strong);
+}
 .main { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); min-inline-size: 0; }
 
 /* Lista de filas (EXPLORACIÓN 2026-12-17, rama explore/descargas-fila): sin grilla. Gap space/gap/sm. */
