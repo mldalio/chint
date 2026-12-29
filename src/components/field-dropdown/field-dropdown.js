@@ -38,6 +38,7 @@ export class ChintFieldDropdown extends ChintElement {
     inline.setAttribute('aria-hidden', 'true');
     const value = (this._valueEl = document.createElement('span'));
     value.className = 'value role-body';
+    value.setAttribute('part', 'value');
     this._down = icon('chevron-down');
     this._up = icon('chevron-up');
     for (const i of [this._down, this._up]) i.setAttribute('class', 'icon icon-md chevron');
