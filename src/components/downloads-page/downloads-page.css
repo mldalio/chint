@@ -83,6 +83,18 @@
 .hero-search { inline-size: 100%; max-inline-size: calc(2 * var(--chint-layout-measure-wide)); }
 .hero-search chint-search-bar { inline-size: 100%; }
 
+/* Con resultados o sin ellos (2026-12-29): sin foto, velo ni onda, solo el buscador a todo el ancho debajo de las migas.
+   El título queda para lectores de pantalla. */
+.hero[data-compact] { overflow: visible; background: none; }
+.hero[data-compact] :is(.hero-bg, .wave) { display: none; }
+.hero[data-compact] .hero-content { gap: 0; padding-block: var(--chint-space-padding-md) 0; }
+.hero[data-compact] .hero-text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.hero[data-compact] .hero-search { max-inline-size: none; }
+
+/* Descargar todo (ZIP): botón y avance. */
+.bulk { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--chint-space-gap-md); }
+.bulk-status { margin: 0; color: var(--chint-color-text-secondary); }
+
 .status {
   margin: 0;
   padding: var(--chint-space-section-padding-top) max(var(--chint-layout-gutter), (100% - var(--chint-layout-max-width)) / 2);
@@ -315,7 +327,8 @@ a.drow-title:focus-visible { outline: var(--chint-border-focus) solid var(--chin
 @media (max-width: 767px) {
   .family-grid { grid-template-columns: minmax(0, 1fr); }
   .results-body { padding-inline: 0; }
-  .toolbar, .paging, .list-empty { padding-inline: var(--chint-layout-gutter); }
+  .toolbar, .bulk, .paging, .list-empty { padding-inline: var(--chint-layout-gutter); }
+  .bulk chint-button { inline-size: 100%; }
   .list, .sk-rows { padding-inline: var(--chint-layout-gutter); }
   /* La acción baja debajo de los textos, a todo el ancho; miniatura de size/thumbnail-lg (80). */
   .drow { flex-wrap: wrap; align-items: flex-start; gap: var(--chint-space-gap-md); padding: var(--chint-space-padding-sm-md); }

@@ -8,6 +8,7 @@
 // Sin los demás tipos (catálogo, manual, certificados, CAD) no hay filtros por tipo, formato ni idioma (los de Figma).
 import { loadCatalog, searchSkus } from './catalogo.js';
 import { macroName } from './productos.js';
+import { familyName } from './nombres.js';
 import { getMenuFamilies } from './familias.js';
 import { skuToSlug } from './slug.js';
 import names from './nombres-familias.json';
@@ -33,14 +34,16 @@ const ordered = (items) => {
 
 let index;
 async function getIndex() {
-  index ??= loadCatalog().then(({ products }) => {
+  index ??= loadCatalog().then(({ products, families }) => {
     const entries = products
       .map((p) => ({
         // Lo que usan card/product y la fila de la vista lista (como src/data/listado.js).
         item: { sku: p.sku, slug: p.slug, description: p.description, image: p.image, pills: p.pills ?? [] },
         macro: p.macro ?? null,
+        family: p.family ?? null,
+        type: p.type ?? null,
       }));
-    return { entries, bySku: new Map(entries.map((e) => [e.item.sku, e])) };
+    return { entries, families, bySku: new Map(entries.map((e) => [e.item.sku, e])) };
   });
   index.catch(() => { index = null; });
   return index;
@@ -85,38 +88,64 @@ async function suggest(index, query) {
 }
 
 /**
- * Productos con descargas para la búsqueda y la familia elegidas.
- * @param {{ query?: string, family?: string | null, sort?: string }} options family: slug de Macro_Familia
- * @returns {Promise<{
- *   products: Array<{ sku, slug, description, image, pills }>,
- *   families: Array<{ value: string, label: string, count: number, selected: boolean }>,
- *   family: null | { value: string, label: string },
- *   suggestion: string | null,
- * }>} families: conteos con el texto buscado (una familia sin resultados queda en 0, no se oculta)
+ * Niveles elegidos sobre lo encontrado: familia (Macro_Familia), subfamilia (Familia) y tipo de producto, los tres de
+ * 04 Productos. Un nivel que no corresponde al anterior se ignora. Las cantidades cuentan lo encontrado con el texto.
  */
-export async function searchDownloads({ query = '', family = null, sort = 'relevancia' } = {}) {
-  const index = await getIndex();
-  const base = await matches(index, query);
-  const macros = countByMacro(index.entries);
-  const inQuery = new Map(countByMacro(base).map((m) => [m.code, m.count]));
-  const families = macros.map((m) => ({
+function scope(index, base, { family = null, subfamily = null, productType = null, sort = 'relevancia' }) {
+  const counts = (list, key) => {
+    const map = new Map();
+    for (const e of list) if (e[key]) map.set(e[key], (map.get(e[key]) ?? 0) + 1);
+    return map;
+  };
+  const inQuery = counts(base, 'macro');
+  const families = countByMacro(index.entries).map((m) => ({
     value: skuToSlug(m.code),
     label: macroName(m.code),
     count: inQuery.get(m.code) ?? 0,
-    selected: skuToSlug(m.code) === family,
+    code: m.code,
   }));
-  const chosen = families.find((f) => f.selected) ?? null;
-  let list = chosen ? base.filter((e) => e.macro && skuToSlug(e.macro) === chosen.value) : base;
+  const macro = families.find((f) => f.value === family) ?? null;
+  let list = macro ? base.filter((e) => e.macro === macro.code) : base;
+
+  const famCounts = macro ? counts(list, 'family') : new Map();
+  const famOrder = Object.keys(names.familia ?? {});
+  const rank = (code) => (famOrder.includes(code) ? famOrder.indexOf(code) : famOrder.length);
+  const subfamilies = [...famCounts]
+    .sort((a, b) => rank(a[0]) - rank(b[0]) || b[1] - a[1])
+    .map(([code, count]) => ({ value: skuToSlug(code), label: familyName(code, macro.code), count, code }));
+  const sub = subfamilies.find((f) => f.value === subfamily) ?? null;
+  if (sub) list = list.filter((e) => e.family === sub.code);
+
+  // «Tipo de producto»: solo en las subfamilias que en 04 Productos lo tienen, y si hay más de uno.
+  let types = sub && index.families.get(sub.code)?.types
+    ? [...counts(list, 'type')].sort((a, b) => collator.compare(a[0], b[0])).map(([code, count]) => ({ value: skuToSlug(code), label: code, count, code }))
+    : [];
+  if (types.length < 2) types = [];
+  const type = types.find((f) => f.value === productType) ?? null;
+  if (type) list = list.filter((e) => e.type === type.code);
 
   // Con texto, el orden de relevancia es el de la búsqueda (searchSkus).
   if (sort === 'codigo-asc' || sort === 'codigo-desc') {
     list = [...list].sort((a, b) => collator.compare(a.item.sku, b.item.sku) * (sort === 'codigo-desc' ? -1 : 1));
   }
+  return { products: list.map((e) => e.item), families, subfamilies, types, family: macro, subfamily: sub, type };
+}
 
+/**
+ * Productos con descargas para la búsqueda y los niveles elegidos.
+ * @param {{ query?: string, family?: string | null, subfamily?: string | null, productType?: string | null, sort?: string }} options slugs
+ * @returns {Promise<{ products: object[], families: object[], subfamilies: object[], types: object[],
+ *   family: object | null, subfamily: object | null, type: object | null, suggestion: string | null,
+ *   view: (selection: object) => object }>} view: lo mismo para otra selección, sin volver a buscar (drawer).
+ */
+export async function searchDownloads({ query = '', ...selection } = {}) {
+  const index = await getIndex();
+  const base = await matches(index, query);
+  const view = (sel) => scope(index, base, sel);
+  const data = view(selection);
   return {
-    products: list.map((e) => e.item),
-    families,
-    family: chosen ? { value: chosen.value, label: chosen.label } : null,
-    suggestion: !list.length && query.trim() ? await suggest(index, query) : null,
+    ...data,
+    view,
+    suggestion: !data.products.length && query.trim() ? await suggest(index, query) : null,
   };
 }

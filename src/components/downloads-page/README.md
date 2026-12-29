@@ -92,3 +92,9 @@ El estado sale de la URL (`docs/urls.md`):
 - URL de la página de resultados del buscador general (`results-href`; provisoria `/productos`, 03 Buscador y resultados).
 
 Cards de tipo de documento (estado inicial): card/family md con un ícono glass (`<chint-icon-glass>`) por tipo, sin título, apenas debajo del encabezado (2026-12-18). **Provisorio, sin nodo en Figma**: solo Fichas técnicas lleva link; el resto queda sin link hasta que la base tenga esos archivos.
+
+## Exploración 2026-12-29 (rama `explore/descargas-filtros`, sin confirmar)
+
+- Con resultados o sin ellos, el encabezado es solo el buscador y las migas van arriba, desde «Descargas» (sin «Inicio»).
+- Filtros: tipo de documento en lista; Familia, Subfamilia y Tipo de producto en `field/dropdown`, cada uno después del anterior (`?familia=`, `?subfamilia=`, `?producto=`).
+- «Descargar todo en ZIP»: con un tipo de documento y una familia (o una búsqueda). Las fichas se generan en el navegador (`src/base/zip.js`).
