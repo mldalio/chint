@@ -25,8 +25,13 @@
 .toolbar { display: flex; align-items: center; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
 .toolbar chint-search-bar { flex: 1 1 0; min-inline-size: 0; }
 .filters-button { display: none; flex: none; }
-/* Grupos Type=Divider: Tipo de contenido (con divisor) y Familia de producto, gap space/gap/lg. */
+/* Grupos Type=Divider: Tipo de contenido y Familia de producto, con la misma separación que los filtros de Descargas
+   (línea border/default, space/gap/lg arriba y space/padding/lg abajo). */
 .groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); }
+.groups > * + * {
+  padding-block-start: var(--chint-space-padding-lg);
+  border-block-start: var(--chint-border-default) solid var(--chint-color-border-default);
+}
 
 /* Columna principal. Figma: títulos → destacados 40, destacados → grilla 56, grilla → «Ver más» 64.
    TODO (token): 56 sin semántico; se usa space/gap/3xl (64 en Desktop, 48 en Mobile). */

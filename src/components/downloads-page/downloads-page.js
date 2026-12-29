@@ -58,7 +58,6 @@ const T = {
   productTypes: 'Tipo de producto',
   allSubfamilies: 'Todas las subfamilias',
   allProductTypes: 'Todos los tipos',
-  zipNeedsFamily: (all) => `Elegí una familia para ${all.toLowerCase()}.`,
   noDocuments: 'Aún no vienen estos documentos de la base.',
   applyNone: 'Ver resultados',
   zipProgress: (i, n) => `Preparando ${fmt.format(i)} de ${fmt.format(n)}…`,
@@ -660,7 +659,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._zipButton.hidden = !(type && total > 0 && bounded);
     this._zipButton.removeAttribute('disabled');
     this._zipButton.textContent = type?.all ?? '';
-    this._zipStatus.textContent = type && total > 0 && !bounded ? T.zipNeedsFamily(type.all) : '';
+    this._zipStatus.textContent = '';
   }
 
   /** Genera las fichas de lo listado (de a 4) y las baja en un solo ZIP. */
