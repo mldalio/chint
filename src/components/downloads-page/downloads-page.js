@@ -589,7 +589,7 @@ export class ChintDownloadsPage extends ChintElement {
       if (!items.length) return null;
       const option = (v, text, count) => el('chint-dropdown-option', { slot: 'options', value: v, selected: v === (value ?? '') || null, 'show-meta': count != null || null },
         text, count != null ? el('span', { slot: 'meta' }, fmt.format(count)) : null);
-      const field = el('chint-field-dropdown', { name: `${prefix}-${key}`, 'show-label': true },
+      const field = el('chint-field-dropdown', { name: `${prefix}-${key}`, size: 'sm', 'show-label': true },
         el('span', { slot: 'label' }, label),
         option('', all),
         items.filter((f) => f.count || f.value === value).map((f) => option(f.value, f.label, f.count)));
