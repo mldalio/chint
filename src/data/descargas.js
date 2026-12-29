@@ -107,13 +107,17 @@ function scope(index, base, { family = null, subfamily = null, productType = nul
   const macro = families.find((f) => f.value === family) ?? null;
   let list = macro ? base.filter((e) => e.macro === macro.code) : base;
 
-  const famCounts = macro ? counts(list, 'family') : new Map();
+  // Sin familia elegida se listan todas las subfamilias, en el orden de sus familias: elegir una completa la familia
+  // (familyValue). Los nombres repetidos en más de una familia llevan la familia detrás.
   const famOrder = Object.keys(names.familia ?? {});
   const rank = (code) => (famOrder.includes(code) ? famOrder.indexOf(code) : famOrder.length);
-  const subfamilies = [...famCounts]
-    .sort((a, b) => rank(a[0]) - rank(b[0]) || b[1] - a[1])
-    .map(([code, count]) => ({ value: skuToSlug(code), label: familyName(code, macro.code), count, code }));
-  const sub = subfamilies.find((f) => f.value === subfamily) ?? null;
+  let subfamilies = (macro ? [macro] : families).flatMap((m) =>
+    [...counts(base.filter((e) => e.macro === m.code), 'family')]
+      .sort((a, b) => rank(a[0]) - rank(b[0]) || b[1] - a[1])
+      .map(([code, count]) => ({ value: skuToSlug(code), label: familyName(code, m.code), count, code, familyValue: m.value, familyLabel: m.label })));
+  const repeated = counts(subfamilies, 'label');
+  subfamilies = subfamilies.map((f) => (repeated.get(f.label) > 1 ? { ...f, label: `${f.label} · ${f.familyLabel}` } : f));
+  const sub = macro ? (subfamilies.find((f) => f.value === subfamily) ?? null) : null;
   if (sub) list = list.filter((e) => e.family === sub.code);
 
   // «Tipo de producto»: solo en las subfamilias que en 04 Productos lo tienen, y si hay más de uno.

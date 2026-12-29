@@ -381,7 +381,11 @@ export class ChintDownloadsPage extends ChintElement {
 
   _merge(current, changes) {
     const next = { ...current, ...changes };
-    if ('family' in changes && changes.family !== current.family) next.subfamily = next.productType = null;
+    if ('family' in changes && changes.family !== current.family) {
+      next.productType = null;
+      // Elegir una subfamilia sin familia manda las dos juntas: ahí la subfamilia no se borra.
+      if (!('subfamily' in changes)) next.subfamily = null;
+    }
     if ('subfamily' in changes && changes.subfamily !== current.subfamily) next.productType = null;
     return next;
   }
@@ -557,8 +561,8 @@ export class ChintDownloadsPage extends ChintElement {
   }
 
   /**
-   * Tipo de documento (selección única, como 08 Blog) y desplegables Familia → Subfamilia → Tipo de producto: cada uno
-   * aparece cuando se eligió el anterior (2026-12-29).
+   * Tipo de documento (selección única, como 08 Blog) y desplegables Familia y Subfamilia, siempre visibles; Tipo de
+   * producto aparece cuando la subfamilia elegida lo tiene (2026-12-29).
    * @param {'aside' | 'drawer'} prefix aside: elegir aplica; drawer: cambia el borrador (this._draft).
    */
   _filterGroups(prefix, sel) {
@@ -589,11 +593,15 @@ export class ChintDownloadsPage extends ChintElement {
       if (!items.length) return null;
       const option = (v, text, count) => el('chint-dropdown-option', { slot: 'options', value: v, selected: v === (value ?? '') || null, 'show-meta': count != null || null },
         text, count != null ? el('span', { slot: 'meta' }, fmt.format(count)) : null);
-      const field = el('chint-field-dropdown', { name: `${prefix}-${key}`, size: 'sm', 'show-label': true, 'data-selected': value ? true : null },
+      const field = el('chint-field-dropdown', { name: `${prefix}-${key}`, size: 'sm', 'show-label': true },
         el('span', { slot: 'label' }, label),
         option('', all),
         items.filter((f) => f.count || f.value === value).map((f) => option(f.value, f.label, f.count)));
-      field.addEventListener('change', () => pick({ [key]: field.value || null }));
+      field.addEventListener('change', () => {
+        const v = field.value || null;
+        const owner = key === 'subfamily' ? items.find((f) => f.value === v)?.familyValue : null;
+        pick(owner ? { family: owner, [key]: v } : { [key]: v });
+      });
       return field;
     };
     return [
