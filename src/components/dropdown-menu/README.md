@@ -20,6 +20,7 @@ Normalmente no se usa suelto: lo arma `<chint-field-dropdown>`.
 | --- | --- | --- | --- |
 | Options (slot) | slot `options` | `<chint-dropdown-option>` | Cantidad libre; con más de 6, desplazamiento interno. |
 | — | `aria-label` | texto | Nombre de la lista (el campo pone su etiqueta). |
+| — | `searchable` · `search-label` | booleano · texto | Buscador arriba de las opciones, a todo el ancho, con línea `border/default`. Filtra en el lugar (`src/base/option-search.js`), Enter elige la primera visible y sin coincidencias dice «Sin resultados». Con buscador, el rol `listbox` pasa a la lista. Sin Figma (2026-12-29). |
 
 ## Comportamiento
 
@@ -30,9 +31,11 @@ Normalmente no se usa suelto: lo arma `<chint-field-dropdown>`.
 ## Tokens
 
 - `color/bg/page`, borde `border/default` en `color/border/subtle`, radio `radius/lg`, `elevation/overlay`.
+- Barra de desplazamiento fina (4 px, `border/strong`), sin flechas.
+- `--chint-menu-pad` y `--chint-menu-max-block` permiten cambiar el padding y el alto máximo desde afuera.
 - Padding `space/padding/sm`; gap entre opciones `space/gap/xs`.
 - Alto máximo: 6 opciones + 5 gaps (308 en Desktop), calculado con los tokens de la opción.
 
 ## Pendientes (TODO)
 
-- Ninguno.
+- El buscador y la barra de desplazamiento sin Figma; el ancho de la barra (4 px) sin token.

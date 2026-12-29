@@ -60,5 +60,10 @@ export const Empty = { args: { count: 0 } };
 /** Sin imagen en las cards (placeholder). */
 export const NoImage = { render: (args) => section({ ...args, images: false }) };
 
+/** `max-dots="3"`: como mucho tres puntos, aunque haya más páginas (carrusel de familias de 05 Descargas). */
+export const MaxDots = {
+  render: (args) => section(args).replace('<chint-section-related-products ', '<chint-section-related-products max-dots="3" '),
+};
+
 /** Exploración con `bleed`: el carrusel llega a los bordes. */
 export const Bleed = { args: { bleed: true } };

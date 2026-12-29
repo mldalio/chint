@@ -11,7 +11,7 @@ El estado sale de la URL (`docs/urls.md`):
 | Estado | URL | Qué se ve |
 | --- | --- | --- |
 | Inicial | `/descargas` | Encabezado de búsqueda → catálogo general y lista de productos (download-tile horizontal) → «Explorá por tipo de documento» → «Explorá por familia» (carrusel de cards con foto) → preguntas frecuentes → CTA (2026-12-28). |
-| Con resultados | `?q=NXC-25` · `?familia=riel-din` · `&subfamilia=…` · `&producto=…` · `?ver=todos` | Migas y buscador (sin foto) → columna de filtros (en Mobile y Tablet, filter/drawer) + cantidad y lista de filas. «Ver descargas» abre modal/product-downloads. → CTA. |
+| Con resultados | `?q=NXC-25` · `?familia=riel-din` · `&subfamilia=…` · `&producto=…` · `?ver=todos` | Migas y buscador (sin foto) → filtros (columna en Desktop; fila que se desliza en Mobile y Tablet) + título, cantidad y lista de filas. «Ver descargas» abre modal/product-downloads. → CTA. |
 | Con resultados · por tipo | `?tipo=ficha-tecnica` · `manual` · `certificado` · `plano-cad` · `catalogo` · `folleto` | Fichas técnicas: una fila por documento con «Descargar ficha» y, con familia o búsqueda, «Descargar todas las fichas» (ZIP). Los demás tipos todavía no tienen archivos: «Aún no vienen estos documentos de la base». Escribir el nombre del tipo en el buscador aplica el filtro. |
 | Sin resultados | `?q=NXC-25-220X` | Aviso «No encontramos documentos para «…»» con «¿Quisiste decir …?», ideas y acciones → «O explorá por familia» → CTA. |
 
@@ -40,9 +40,11 @@ El estado sale de la URL (`docs/urls.md`):
 </chint-downloads-page>
 ```
 
-> **Fila de resultados (exploración 2026-12-17, sin nodo en Figma; con botón desde 2026-12-18).** Card de línea con miniatura de 120 (`size/thumbnail-lg` × 1,5, sin token; 80 en Mobile), código `role/body-lg-strong` (link a la ficha), descripción `role/body` en `text/secondary` (hasta 2 líneas) y button Secondary md: «Ver descargas» (modal) o «Descargar ficha» con `download`. En modo documento, debajo de la descripción, una pastilla tag/feature con el tipo y el formato («Ficha técnica · PDF»). Sin las pastillas de características del producto.
+> **Fila de resultados (exploración 2026-12-17, sin nodo en Figma; con botón desde 2026-12-18).** Fila separada solo por una línea inferior, con miniatura de 120 (`size/thumbnail-lg` × 1,5, sin token; en Mobile cuadrada, a la izquierda, con el botón Secondary sm debajo del texto), código `role/body-lg-strong` (link a la ficha), descripción `role/body` en `text/secondary` (hasta 2 líneas) y button Secondary md: «Ver descargas» (modal) o «Descargar ficha» con `download`. Sin pastillas: el título de la lista ya dice el tipo de documento (2026-12-29).
 >
-> **Filtros** (2026-12-29): «Tipo de documento» es una lista; Familia y Subfamilia son `field/dropdown` Size=sm siempre visibles (elegir una subfamilia completa la familia) y «Tipo de producto» aparece cuando la subfamilia lo tiene, como en 04 Productos. Etiquetas con el estilo del título de filter/group, una línea entre bloques con 24 px a cada lado. No son filtros aplicados: sin chips ni «Borrar filtros» en la barra.
+> **Filtros** (2026-12-29, sin Figma): Tipo de documento, Familia, Subfamilia y «Tipo de producto» (cuando la subfamilia lo tiene) son `field/dropdown` con `clearable`: elegido se ve con línea y texto azul y ×. Familia, Subfamilia y Tipo de producto tienen buscador. En Desktop van en la columna; en Mobile y Tablet, en una fila que se desliza (`type="chip"`) y abren desde abajo (`sheet`).
+>
+> **Título de la lista:** dice qué se está viendo («Fichas técnicas de Riel DIN», «Resultados para «…»»), con la cantidad debajo y, con tipo de documento y familia o búsqueda, «Descargar todo».
 >
 > **Sin «Ordenar por»** (2026-12-29): código A–Z o, con texto buscado, relevancia.
 >
@@ -75,16 +77,16 @@ El estado sale de la URL (`docs/urls.md`):
 `src/data/descargas.js`:
 
 - `getDownloadFamilies()`: las familias (Macro_Familia) con productos que tienen descargas, con su cantidad. Detalle de la card: «N productos» (Figma dice «N documentos», pero la base tiene un archivo por producto).
-- `searchDownloads({ query, family, subfamily, productType, sort })`: productos para la búsqueda y los niveles, opciones de cada nivel con sus cantidades, la búsqueda sugerida y `view(selección)` (la usa el drawer).
+- `searchDownloads({ query, family, subfamily, productType, sort })`: productos para la búsqueda y los niveles, opciones de cada nivel con sus cantidades, la búsqueda sugerida y `view(selección)`.
 - `getFichaSheets(skus)` (`productos.js`) y `fichaPdfFile(sheet)` (`ficha-tecnica.js`): los PDF del ZIP.
 - Las descargas de cada producto (modal): `getProductDownloads` de `src/data/productos.js`.
 
 ## Responsive
 
 - Desktop: familias en 3 columnas; resultados con la columna de filtros (`size/menu-column`).
-- Tablet (< 1024): familias en 2 columnas; el filtro va en filter/drawer (botón Filtros de results/toolbar); preguntas frecuentes apiladas.
-- En el drawer **nada se aplica al tocar una opción** (2026-12-28, como 04 Productos): se elige sobre un borrador y «Ver N resultados» (N de la familia elegida) lo aplica; cerrar con ×, Esc o el velo lo descarta, y «Borrar filtros» vuelve el borrador a «Todos» sin aplicarlo. La columna de Desktop sigue aplicando al instante.
-- Mobile (≤ 767): una columna; search/bar Compact con el placeholder corto «Código o modelo»; grilla de card/product de 2 a sangre; solo «Cargar más»; CTA y acciones del aviso apilados.
+- Tablet (< 1024): familias en 2 columnas; los filtros van en una fila que se desliza; preguntas frecuentes apiladas.
+- Mobile y Tablet: cada filtro se aplica al elegirlo (sin drawer ni «Ver N resultados», 2026-12-29).
+- Mobile (≤ 767): una columna; search/bar Compact con el placeholder corto «Código o modelo»; «Explorá por tipo de documento» en dos filas que se deslizan; familias en carrusel con dos cards y el asomo de la tercera; CTA y acciones del aviso apilados.
 
 ## Pendientes (TODO)
 

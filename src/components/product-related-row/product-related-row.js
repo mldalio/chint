@@ -28,11 +28,13 @@ export class ChintProductRelatedRow extends ChintElement {
     texts.className = 'texts';
     const title = document.createElement('span');
     title.className = 'title role-body-strong';
+    title.setAttribute('part', 'title');
     this._titleSlot = document.createElement('slot');
     this._titleSlot.addEventListener('slotchange', () => this.update());
     title.append(this._titleSlot);
     const detail = document.createElement('span');
     detail.className = 'detail role-body-sm';
+    detail.setAttribute('part', 'detail');
     const detailSlot = document.createElement('slot');
     detailSlot.name = 'detail';
     detail.append(detailSlot);

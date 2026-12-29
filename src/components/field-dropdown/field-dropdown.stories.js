@@ -22,10 +22,13 @@ export default {
     label: { control: 'text', description: 'Slot label (siempre es el nombre accesible)' },
     'show-label': { control: 'boolean', description: 'Etiqueta arriba. En Figma viene activado; en código arranca apagado' },
     'label-inside': { control: 'boolean', description: '«Etiqueta: Valor» dentro del control. Usar uno u otro' },
-    type: { control: 'inline-radio', options: ['field', 'text'], description: 'field: caja con borde. text: solo «valor ⌄», sin caja ni etiqueta visible (el «Ordenar por» de los listados); la etiqueta sigue siendo el nombre accesible' },
+    type: { control: 'inline-radio', options: ['field', 'text', 'chip'], description: 'field: caja con borde. text: solo «valor ⌄», sin caja ni etiqueta visible (el «Ordenar por» de los listados); la etiqueta sigue siendo el nombre accesible' },
     size: { control: 'inline-radio', options: ['md', 'sm'], description: 'md 58 (formularios) · sm 48 (barra de resultados)' },
     fill: { control: 'boolean', description: 'Relleno gris plano (bg/subtle) sin borde ni sombra, como los campos del formulario de Contacto; hover y foco pasan a blanco. Un formulario puede pedir otro gris con --chint-field-fill. Sin propiedad en Figma todavía' },
     open: { control: 'boolean' },
+    clearable: { control: 'boolean', description: 'Con valor elegido muestra × para quitarlo (vuelve a la opción de valor vacío)' },
+    searchable: { control: 'boolean', description: 'Buscador dentro del menú' },
+    sheet: { control: 'boolean', description: 'Por debajo de 1024, las opciones se abren desde abajo' },
     name: { control: 'text', description: 'Nombre del campo en un <form>' },
   },
   render: (args) => room(dropdown(args)),
@@ -50,6 +53,30 @@ export const Variants = {
     ['type text · solo «valor ⌄» (el orden de los listados)', dropdown({ label: 'Ordenar por', 'label-inside': true, type: 'text',
       options: option(['relevancia', 'Más relevantes'], 'selected') + option(['az', 'Nombre A–Z']) })],
   ], { min: 300, cellHeight: 120 }), 0),
+};
+
+/**
+ * Filtros de 05 Descargas (2026-12-29, sin Figma).
+ *
+ * - **clearable**: con un valor elegido, línea y texto azul, sin flecha, y × para quitarlo.
+ * - **type chip**: la variante de la fila que se desliza en Mobile y Tablet.
+ * - **searchable**: buscador dentro del menú.
+ * - **sheet**: por debajo de 1024 las opciones se abren desde abajo (probar con viewport Mobile).
+ */
+export const Filters = {
+  // Falso positivo: axe no ve el rol que la opción recibe por ElementInternals (auditoría 05 §4.1).
+  parameters: { a11y: { config: { rules: [{ id: 'aria-required-children', enabled: false }] } } },
+  render: () => {
+    const picked = OPTIONS.map((o, i) => option(o, i === 1 ? 'selected' : '')).join('');
+    const none = option(['', 'Familia'], 'selected') + OPTIONS.slice(1).map((o) => option(o)).join('');
+    return room(grid([
+      ['clearable · sin elegir', dropdown({ label: 'Familia', 'show-label': true, size: 'sm', clearable: true, options: none })],
+      ['clearable · elegido', dropdown({ label: 'Familia', 'show-label': true, size: 'sm', clearable: true, options: picked })],
+      ['chip · sin elegir', dropdown({ label: 'Familia', type: 'chip', sheet: true, options: none })],
+      ['chip · elegido', dropdown({ label: 'Familia', type: 'chip', sheet: true, clearable: true, options: picked })],
+      ['searchable · abierto', dropdown({ label: 'Familia', 'show-label': true, size: 'sm', searchable: true, open: true, options: picked })],
+    ], { min: 300, gap: 24, cellHeight: 340 }), 0);
+  },
 };
 
 /** Cerrado, abierto, con opciones no disponibles y deshabilitadas. */
