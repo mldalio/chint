@@ -10,6 +10,7 @@
 [hidden] { display: none !important; }
 
 .tile {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -143,7 +144,8 @@
 .row .line { flex: 1; inline-size: auto; }
 .row:nth-child(odd) .line { flex: 0.7; }
 
-/* Material: cada hoja es un archivo con su ícono en icon/brand. */
+/* Material: cada hoja es un archivo con su ícono en icon/brand. Las dos de atrás, atenuadas. */
+.tile[data-kind="library"] :is(.sheet-left, .sheet-right) { opacity: var(--chint-opacity-scrim); }
 .file {
   flex: none;
   display: grid;
@@ -174,7 +176,8 @@
   font-weight: var(--chint-font-weight-bold);
   color: var(--chint-color-text-primary);
 }
-.description { color: var(--chint-color-text-secondary); }
+.description, .summary { color: var(--chint-color-text-secondary); }
+.summary { display: none; }
 .action {
   display: flex;
   align-items: center;
@@ -190,26 +193,59 @@
   place-items: center;
   inline-size: var(--chint-size-thumbnail-sm);
   block-size: var(--chint-size-thumbnail-sm);
-  border-radius: var(--chint-radius-full);
+  border-radius: var(--chint-radius-md);
   background: var(--chint-color-bg-brand-subtle);
   color: var(--chint-color-icon-brand);
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
-.arrow .icon { transition: transform 0.3s var(--ease); }
 
-/* ── Hover y foco: las hojas se abren, la flecha se llena de azul ── */
+/* ── Hover y foco: las hojas se abren, el botón se llena de azul (sin moverse) ── */
 @media (hover: hover) and (pointer: fine) {
   .tile:hover { border-color: var(--chint-color-border-brand); }
   .tile:hover .sheet-left { transform: translate(-46%, 2%) rotate(-14deg); }
   .tile:hover .sheet-right { transform: translate(46%, 2%) rotate(14deg); }
   .tile:hover .sheet-front { transform: translateY(-8%) rotate(0deg); }
   .tile:hover .arrow { background: var(--chint-color-bg-brand); color: var(--chint-color-icon-inverse); }
-  .tile:hover .arrow .icon { transform: translateX(10%); }
 }
 .tile:focus-visible .sheet-left { transform: translate(-46%, 2%) rotate(-14deg); }
 .tile:focus-visible .sheet-right { transform: translate(46%, 2%) rotate(14deg); }
 .tile:focus-visible .sheet-front { transform: translateY(-8%) rotate(0deg); }
 
 @media (prefers-reduced-motion: reduce) {
-  .sheet, .arrow, .arrow .icon, .tile { transition: none; }
+  .sheet, .arrow, .tile { transition: none; }
+}
+
+/* ── layout="horizontal" (05 Descargas, 2026-12-28): acceso compacto, ilustración al costado del texto. ── */
+.tile[data-layout="horizontal"] { flex-direction: row; align-items: stretch; }
+.tile[data-layout="horizontal"] .stage { flex: 0 0 38%; aspect-ratio: auto; min-block-size: calc(var(--chint-size-thumbnail-lg) * 2); background: var(--chint-color-bg-subtle); }
+.tile[data-layout="horizontal"] .body { flex: 1 1 0; min-inline-size: 0; justify-content: center; }
+/* Mobile: imagen a todo el alto al costado; título (heading-3), bajada corta y la acción debajo, sin divisor. */
+@media (max-width: 767px) {
+  .tile[data-layout="horizontal"] .stage {
+    flex: 0 0 calc(var(--chint-size-thumbnail-lg) + var(--chint-size-thumbnail-xs));
+    min-block-size: calc(var(--chint-size-thumbnail-lg) + var(--chint-size-thumbnail));
+  }
+  .tile[data-layout="horizontal"] .body {
+    gap: var(--chint-space-gap-sm);
+    padding: var(--chint-space-padding-sm-md) var(--chint-space-padding-sm-md) var(--chint-space-padding-sm-md) var(--chint-space-padding-xs);
+  }
+  .tile[data-layout="horizontal"] .text { gap: var(--chint-space-gap-xs); }
+  .tile[data-layout="horizontal"] .description {
+    font-size: var(--chint-type-body-sm-size);
+    line-height: var(--chint-type-body-sm-leading);
+  }
+  .tile[data-layout="horizontal"][data-summary] .description { display: none; }
+  .tile[data-layout="horizontal"] .summary { display: block; }
+  .tile[data-layout="horizontal"] .action { justify-content: flex-start; gap: var(--chint-space-gap-sm); padding: 0; border: 0; }
+  .tile[data-layout="horizontal"] .arrow { inline-size: var(--chint-size-thumbnail-xs); block-size: var(--chint-size-thumbnail-xs); }
+}
+
+/* Las bajadas ocupan como máximo dos líneas. En las columnas angostas: la ilustración horizontal se achica
+   (1024–1279) y la vertical usa la bajada corta (Tablet). */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .tile[data-layout="horizontal"] .stage { flex-basis: 28%; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tile[data-layout="vertical"][data-summary] .description { display: none; }
+  .tile[data-layout="vertical"][data-summary] .summary { display: block; }
 }

@@ -15,7 +15,7 @@ export default {
   args: { label: 'Consultas Técnicas', icon: 'wrench', layout: 'horizontal', active: true, disabled: false },
   argTypes: {
     label: { control: 'text', description: 'Label (contenido)' },
-    icon: { control: 'select', options: ['', 'wrench', 'briefcase', 'shield', 'file-text', 'mail'], description: 'Nombre de Lucide; sin ícono, solo el nombre' },
+    icon: { control: 'select', options: ['', 'wrench', 'briefcase', 'shield-check', 'file-text', 'mail'], description: 'Nombre de Lucide; sin ícono, solo el nombre' },
     layout: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
     active: { control: 'boolean' },
     disabled: { control: 'boolean' },
@@ -28,10 +28,12 @@ export const Playground = {};
 
 /** Layout × Selected. Hover y Focus son reales. */
 export const Variants = {
+  // La variante deshabilitada está exenta de contraste (WCAG 1.4.3, componentes inactivos).
+  parameters: { a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } } },
   render: () => ['horizontal', 'vertical'].map((layout) => `<p class="role-label" style="color:var(--chint-color-text-tertiary)">${layout}</p>` + list(
     choice({ label: 'Consultas Técnicas', icon: 'wrench', layout, active: true }) +
     choice({ label: 'Consultas Comerciales', icon: 'briefcase', layout }) +
-    choice({ label: 'Garantía', icon: 'shield', layout, disabled: true }))).join('<div style="height:16px"></div>'),
+    choice({ label: 'Garantía', icon: 'shield-check', layout, disabled: true }))).join('<div style="height:16px"></div>'),
 };
 
 /** Sin ícono, nombre largo y sin texto. */
@@ -45,7 +47,7 @@ export const Content = {
 /** Grilla de 2 × 2 en Vertical, como en Mobile (el reparto del ancho lo decide la página; acá, un contenedor de 340). */
 export const Constraints = {
   render: () => box(340, list(
-    ['wrench', 'briefcase', 'shield', 'file-text'].map((icon, i) =>
+    ['wrench', 'briefcase', 'shield-check', 'file-text'].map((icon, i) =>
       choice({ label: ['Consultas Técnicas', 'Consultas Comerciales', 'Garantía', 'Trabajá con nosotros'][i], icon, layout: 'vertical', active: i === 0 })).join(''))),
 };
 

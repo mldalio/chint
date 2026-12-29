@@ -4,10 +4,10 @@ Figma: [01 Home · 20:2](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wir
 
 Página de inicio. No es un componente de 00 Componentes: arma las secciones con componentes ya construidos. navbar y footer van en la página.
 
-Orden (2026-12-28): hero → Destacados (recuadro del ancho de la portada) → Categorías («Nuestras líneas destacadas», `<chint-bento-categories>`; slot `categories-heading`) → Soluciones (prueba) → Sobre CHINT (recuadro gris) → Descargas → Blog → Preguntas frecuentes (banda gris) → Newsletter.
+Orden (2026-12-28): hero → Destacados (recuadro del ancho de la portada) → Categorías («Nuestras líneas destacadas», `<chint-bento-categories>`; slot `categories-heading`) → Soluciones (prueba) → Sobre CHINT (recuadro gris) → Descargas → Preguntas frecuentes (banda gris) → Blog → Newsletter.
 
 ```html
-<chint-home-page featured="nxc-09-24v-50hz nxb-63-1p-c1-6ka …" href-template="/productos/{slug}">
+<chint-home-page href-template="/productos/{slug}">
   <h1 slot="title">CHINT Argentina</h1>
   <img slot="slides" src="…" alt="…">
   <chint-section-heading slot="featured-heading" size="lg"><h2 slot="title">Productos destacados</h2></chint-section-heading>
@@ -15,13 +15,13 @@ Orden (2026-12-28): hero → Destacados (recuadro del ancho de la portada) → C
   <chint-section-heading slot="about-title" size="lg"><h2 slot="title">CHINT en Argentina, de la mano de Coresa Group</h2></chint-section-heading>
   <p slot="about-body">Fundada en 1984, CHINT tiene presencia en más de 140 países. En Argentina, Coresa Group es el representante exclusivo de la marca.</p>
   <chint-button slot="about-action" size="lg" href="/nosotros">Conocé más</chint-button>
-  <chint-section-heading slot="articles-heading" show-link href="/blog"><h2 slot="title">Blog</h2></chint-section-heading>
+  <chint-section-heading slot="articles-heading" size="lg" show-link href="/blog"><h2 slot="title">Blog</h2></chint-section-heading>
   <chint-card-blog-article slot="articles" …>…</chint-card-blog-article>
-  <chint-section-heading slot="downloads-heading"><h2 slot="title">Accesos rápidos</h2></chint-section-heading>
+  <chint-section-heading slot="downloads-heading" size="lg"><h2 slot="title">Accesos rápidos</h2></chint-section-heading>
   <chint-card-download slot="downloads" …>…</chint-card-download>
-  <h2 slot="faq-heading">Preguntas frecuentes</h2>
+  <chint-section-heading slot="faq-heading" size="lg"><h2 slot="title">Preguntas frecuentes</h2></chint-section-heading>
   <p slot="faq-body">¿No encontrás lo que buscás? Escribinos y te ayudamos.</p>
-  <a slot="faq-link" href="/contacto">Ir a Contacto →</a>
+  <chint-button slot="faq-link" type="tertiary" href="/contacto" show-right-icon right-icon="arrow-up-right">Ir a Contacto</chint-button>
   <chint-faq-item slot="faq">…</chint-faq-item>
   <img slot="newsletter-image" src="…" alt="">
   <h2 slot="newsletter-title">Suscribite al newsletter</h2>
@@ -33,7 +33,6 @@ Orden (2026-12-28): hero → Destacados (recuadro del ancho de la portada) → C
 
 | Atributo | Valores | Notas |
 | --- | --- | --- |
-| `featured` | slugs separados por espacio | Productos de Destacados, en ese orden. Sin productos, la sección no se muestra. TODO (equipo): de dónde sale la lista. |
 | `href-template` | URL con `{slug}` | Ficha de cada producto. Por defecto `/productos/{slug}`. |
 
 ## Slots
@@ -62,7 +61,7 @@ Las secciones opcionales (hero, Sobre CHINT, Blog, Descargas, Preguntas frecuent
 
 ## Datos
 
-- Destacados: `getProductCards(slugs)` de `src/data/productos.js`.
+- Destacados: `getFeaturedCards()` de `src/data/productos.js`: los productos con `destacado` en Typesense, de menor a mayor. Sin ninguno, la sección no se muestra. Con `nuevo`, la card lleva la etiqueta «Nuevo».
 - Categorías: `getMenuFamilies()` de `src/data/familias.js` (las categorías del mega menú) con `image` provisoria (`demo/fixtures/imagenes-categorias.json`).
 
 ## Responsive
@@ -79,5 +78,5 @@ Las secciones opcionales (hero, Sobre CHINT, Blog, Descargas, Preguntas frecuent
 - Figma: newsletter dibujado a mano: velo azul al 88 % (se usa `color/bg/brand` a `opacity/pressed`), filete superior de 7 en #50c8ff (se usa `color/bg/accent` de `size/accent-width`), campo de 380 × 46 con radio 6 sin componente de campo de texto. Mensajes de validación, enviado y error sin diseño (textos provisorios).
 - Figma: las cards de Descargas muestran imagen placeholder; en código card/download Media=Icon (`book-open`, `file-text`). La tercera card repite la segunda: no se usa.
 - Tokens: alto del hero (547 en Home — Desktop 2562, se usa la proporción 1440:547). La imagen de Sobre CHINT usa la proporción 560:480 de Coresa Group en Nosotros (TODO: sin token).
-- Datos: lista de destacados, imagen de cada categoría, nombres visibles de Automatismo y Cargador de auto eléctrico (llegan en mayúsculas de la base), URL del catálogo general, respuestas de las preguntas frecuentes, destino del newsletter.
+- Datos: imagen de cada categoría, nombres visibles de Automatismo y Cargador de auto eléctrico (llegan en mayúsculas de la base), URL del catálogo general, respuestas de las preguntas frecuentes, destino del newsletter.
 - Imagen del hero de la demo pesada (2,6 MB): comprimir antes de subirla a Webflow.

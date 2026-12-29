@@ -66,11 +66,11 @@ export class ChintResultsToolbar extends ChintElement {
       this.dispatchEvent(new CustomEvent('chint:view', { bubbles: true, composed: true, detail: { view: e.detail.view } }));
     });
 
-    this._compact = matchMedia('(max-width: 1023px)');
-    this._mobile = matchMedia('(max-width: 767px)');
+    this._compact = matchMedia('(max-width: 63.99em)');
+    this._mobile = matchMedia('(max-width: 47.99em)');
     const relayout = () => { syncSort(); this._layout(); };
-    this._compact.addEventListener('change', relayout);
-    this._mobile.addEventListener('change', relayout);
+    this.listenWhileConnected(this._compact, 'change', relayout);
+    this.listenWhileConnected(this._mobile, 'change', relayout);
 
     this._actions = el('div', { class: 'actions' }, this._sort, this._view);
     this._toolbar = el('div', { class: 'toolbar', part: 'toolbar' }, this._search, this._filters, this._first, this._count, this._actions);
@@ -114,10 +114,12 @@ export class ChintResultsToolbar extends ChintElement {
     const row3 = (a, b, c) => `"${a} ${b} ${c}"`;
     if (compact) {
       // Con cantidad (05 Descargas): fila de arriba con la cantidad a la izquierda y el orden al extremo derecho.
-      if (count) rows.push(row3('count', sort ? 'sort' : 'count', sort ? 'sort' : 'count'));
+      // En Mobile la cantidad ocupa toda la fila y el orden baja junto a Filtros: en 390 px no entran lado a lado.
+      const upSort = count && sort && !this._mobile.matches;
+      if (count) rows.push(row3('count', upSort ? 'sort' : 'count', upSort ? 'sort' : 'count'));
       // Buscador a todo el ancho; Filtros (izquierda) · orden (si no subió con la cantidad) · vista (solo Tablet); chips.
       if (search) rows.push(row3('search', 'search', 'search'));
-      const lowSort = sort && !count;
+      const lowSort = sort && !upSort;
       if (filters || view || lowSort) {
         const b = lowSort ? 'sort' : (view ? 'view' : (filters ? 'filters' : '.'));
         rows.push(row3(filters ? 'filters' : '.', b, view ? 'view' : b));

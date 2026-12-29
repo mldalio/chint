@@ -24,6 +24,11 @@ export const Content = {
     </div>`,
 };
 
+/** `tone="accent"`: la etiqueta «Nuevo», que destaca sobre las de características. */
+export const Accent = {
+  render: () => `<div style="display:flex;gap:8px"><chint-tag-feature tone="accent">Nuevo</chint-tag-feature><chint-tag-feature>3P</chint-tag-feature></div>`,
+};
+
 /** El ancho del contenedor no es el de la pantalla: el texto que no entra se corta con «…». */
 export const Constraints = {
   render: () => [80, 160, 280].map((w) => `

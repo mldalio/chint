@@ -1,14 +1,14 @@
 // <chint-home-page> · Figma: página 01 Home (20:2), frame «Home — Desktop 2561» (577:1679). Ver README.md.
-// Orden (2026-12-28): hero (carrusel de imágenes) → Categorías (líneas destacadas) → Destacados → Soluciones (prueba
-// 2026-12-22: Hogar, Industria, Automatización) → Sobre CHINT → Descargas → Blog → Preguntas frecuentes → Newsletter.
+// Orden (2026-12-28): hero (carrusel de imágenes) → Destacados → Categorías (líneas destacadas) → Soluciones (prueba
+// 2026-12-22: Hogar, Industria, Automatización) → Sobre CHINT → Descargas → Preguntas frecuentes → Blog → Newsletter.
 // navbar y footer no son parte de este componente: van en la página.
 // Todo el texto llega por slot desde el HTML de la página (indexable). Lo que arma el componente: los destacados
-// (card/product, desde los slugs de `featured`), las categorías (card/category, desde src/data/familias.js) y el
+// (card/product, con los productos `destacado` de la base), las categorías (card/category, desde src/data/familias.js) y el
 // formulario del newsletter.
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import { pageCss } from '../../base/page.js';
-import { getProductCards } from '../../data/productos.js';
+import { getFeaturedCards } from '../../data/productos.js';
 import { config } from '../../config.js';
 import '../carousel-arrow/carousel-arrow.js';
 import '../carousel-dot/carousel-dot.js';
@@ -53,7 +53,7 @@ const img = (attrs) => el('img', attrs);
 
 export class ChintHomePage extends ChintElement {
   static styles = `${pageCss}\n${iconStyles}\n${css}`;
-  static observedAttributes = ['featured', 'href-template'];
+  static observedAttributes = ['href-template'];
 
   render() {
     // Secciones que dependen de su contenido: si la página no manda nada por el slot, la sección no se muestra.
@@ -164,9 +164,11 @@ export class ChintHomePage extends ChintElement {
         el('div', { class: 'about-map' }, slot('about-map'))))),
       'about-title');
 
-    // ── Blog: section/heading + card/blog-article.
-    const articles = optional(el('section', {}, inner('stack', slot('articles-heading'),
-      el('div', { class: 'grid articles' }, slot('articles')))), 'articles');
+    // ── Blog: el carrusel de section/related-products (como Destacados) con card/blog-article, a sangre; debajo de
+    // Preguntas frecuentes (2026-12-28).
+    const articles = optional(el('section', { class: 'blog' },
+      el('chint-section-related-products', { class: 'articles', bleed: '', 'per-page': '3' },
+        el('slot', { name: 'articles-heading', slot: 'header' }), slot('articles'))), 'articles');
 
     // ── Descargas: section/heading + tres download-tile (catálogo, lista de productos, material; prueba 2026-12-23).
     const downloads = optional(el('section', { class: 'band' }, inner('stack', slot('downloads-heading'),
@@ -193,7 +195,7 @@ export class ChintHomePage extends ChintElement {
         el('div', { class: 'newsletter-text' }, slot('newsletter-title'), slot('newsletter-text')),
         el('div', { class: 'newsletter-control' }, this._form, this._message))), 'newsletter-title');
 
-    this.shadowRoot.append(hero, this._featuredBand, categories, sectors, about, downloads, articles, faq, newsletter);
+    this.shadowRoot.append(hero, this._featuredBand, categories, sectors, about, downloads, faq, articles, newsletter);
   }
 
   connectedCallback() {
@@ -202,12 +204,13 @@ export class ChintHomePage extends ChintElement {
   }
 
   disconnectedCallback() {
+    super.disconnectedCallback();
     this._stopHeroAutoplay();
     clearInterval(this._featAutoplay);
   }
 
   update(name) {
-    if (!name || name === 'featured' || name === 'href-template') this._loadFeatured();
+    if (!name || name === 'href-template') this._loadFeatured();
   }
 
   _href(slug) {
@@ -266,11 +269,10 @@ export class ChintHomePage extends ChintElement {
 
   // ── Destacados ──────────────────────────────────
   async _loadFeatured() {
-    const slugs = (this.getAttribute('featured') || '').split(/\s+/).filter(Boolean);
     const token = (this._featuredToken = {});
     let cards = [];
     try {
-      cards = slugs.length ? await getProductCards(slugs) : [];
+      cards = await getFeaturedCards();
     } catch (err) {
       console.error('[chint] home-page:', err);
     }

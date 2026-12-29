@@ -1,6 +1,6 @@
 // Genera las portadas del blog (demo/assets/blog/portadas/*.png) con Chrome headless.
 // PROVISORIO (demo): arte de ejemplo para ver las cards con portadas trabajadas. Las portadas reales las diseña el equipo.
-// Usa solo la paleta de marca (variables de src/styles/tokens.css), el logo del repo y fotos de producto de S3.
+// Usa la paleta de marca (variables de src/styles/tokens.css), fotos del repo (demo/assets) y de producto de S3.
 // Uso: node scripts/portadas-blog.mjs [id ...]   (sin ids, genera todas; las marcadas wide también en 1360 × 640)
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, rmSync, existsSync, statSync } from 'node:fs';
@@ -31,98 +31,104 @@ const IMG = {
   medidor: `${BK}DDSU666%20230V%205(80)A%202P.png`,
 };
 
-// theme: navy (bg/inverse), indigo (gradient/indigo), brand (brand 600 → 950)
+// Criterio (2026-12-28): el estilo lo da el tipo de publicación, para distinguirlas de un vistazo.
+//   video     foto a sangre, sin filtro (el play va encima); foto en grises y neutros, con el azul solo como detalle
+//   artículo  fondo celeste claro (accent) con grilla de líneas y halo. Sin bg/brand-subtle: ese indica acción
+//   guía      degradé azul oscuro con la misma grilla de líneas, siempre el mismo
+// En artículos y guías el producto va centrado y todos ocupan lo mismo (FIT). Sin título adentro: ya está en la card.
+// TODO (equipo): un cuadro de cada video; hoy hay fotos de ejemplo (demo/assets/blog/fotos/README.md).
+const A = 'demo/assets/';
+const PARES = `${A}home/pares/`;
+const FOTOS = `${A}blog/fotos/`;
+const video = (id, wide) => ({ id, style: 'foto', img: `${FOTOS}${id}.jpg`, wide });
+const article = (id, img) => ({ id, style: 'claro', img });
+const guide = (id, img) => ({ id, style: 'oscuro', img });
 export const COVERS = [
-  { id: 'arranque-estrella-triangulo', cat: 'Comando motor', lines: ['Arranque', 'estrella-', 'triángulo'], img: 'nxc', theme: 'navy', wide: true },
-  { id: 'banco-capacitores', cat: 'Factor de potencia', lines: ['Banco de', 'capacitores', 'inteligente'], img: 'cap', theme: 'indigo' },
-  { id: 'rele-termico-nxr-25', cat: 'Comando motor', lines: ['Relé térmico', 'NXR-25'], img: 'nxr', theme: 'brand' },
-  { id: 'termicas-6ka-10ka', cat: 'Riel DIN', lines: ['Térmicas', '6 kA vs 10 kA'], img: 'mcb', theme: 'navy' },
-  { id: 'pulsadores-luminosos-np8', cat: 'Señalización', lines: ['Pulsadores', 'luminosos', 'NP8'], img: 'np8', theme: 'indigo' },
-  { id: 'manija-rotativa-erh-m1', cat: 'Interruptor caja moldeada', lines: ['Manija', 'rotativa', 'ERH-M1'], img: 'erh', theme: 'navy' },
-  { id: 'cambio-bobina-nxc', cat: 'Comando motor', lines: ['Cambio de', 'bobina NXC'], img: 'nxc', theme: 'brand' },
-  { id: 'rele-disparo-remoto', cat: 'Riel DIN', lines: ['Relé de', 'disparo', 'remoto'], img: 'sht', theme: 'indigo' },
-  { id: 'medidor-multifuncion', cat: 'Medición', lines: ['Medidor', 'multifunción'], img: 'medidor', theme: 'navy' },
-  { id: 'fusibles-nh', cat: 'Fusible y base', lines: ['Fusibles NH', 'calibre', 'y base'], img: 'nh', theme: 'brand' },
-  { id: 'temporizador-f5-t2', cat: 'Comando motor', lines: ['Temporizador', 'F5-T2'], img: 'f5', theme: 'indigo' },
-  { id: 'accesorios-nxm', cat: 'Interruptor caja moldeada', lines: ['Accesorios', 'del NXM'], img: 'nxm', theme: 'navy' },
-  { id: 'pulsador-hongo', cat: 'Señalización', lines: ['Pulsador', 'de emergencia', 'tipo hongo'], img: 'np8', theme: 'brand' },
-  { id: 'selectividad-riel-din', cat: 'Riel DIN', lines: ['Selectividad', 'entre', 'térmicas'], img: 'mcb', theme: 'indigo' },
+  video('arranque-estrella-triangulo', true),
+  video('rele-termico-nxr-25'),
+  video('pulsadores-luminosos-np8'),
+  video('cambio-bobina-nxc'),
+  video('fusibles-nh'),
+  video('accesorios-nxm'),
+  article('banco-capacitores', `${PARES}factor-de-potencia-1.png`),
+  article('termicas-6ka-10ka', `${PARES}riel-din-0.png`),
+  article('rele-disparo-remoto', `${PARES}riel-din-1.png`),
+  article('temporizador-f5-t2', IMG.f5),
+  article('selectividad-riel-din', IMG.mcb),
+  guide('manija-rotativa-erh-m1', IMG.erh),
+  guide('medidor-multifuncion', `${PARES}medicion-0.png`),
+  guide('pulsador-hongo', IMG.np8),
 ];
-
-// Fondo azul de marca (bg/brand) con un linear de la escala de marca (brand 900 → 600 → 500) que lo aclara de izquierda a derecha, y la trama de circuito detrás del producto en blanco
-// con tres transparencias (intensa, suave y tenue, como las cards bento de la Home, sin hover ni movimiento). Siempre texto a la izquierda y producto a la derecha.
-const THEMES = { navy: 'right', indigo: 'right', brand: 'right' };
-
-// Trama de circuito: pistas en ángulo recto con nodos, en blanco con tres opacidades.
-const CIRCUIT = `<svg class="circuit" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs>
-<pattern id="c" width="640" height="640" patternUnits="userSpaceOnUse" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<g opacity=".55"><path d="M0 120H140L200 180H380"/><circle cx="380" cy="180" r="5" fill="#fff" stroke="none"/></g>
-<g opacity=".22"><path d="M640 460H500L440 400V320"/><path d="M0 300H90L150 360V460"/><circle cx="440" cy="320" r="5"/></g>
-<g opacity=".1"><path d="M180 640V540L240 480H320"/><path d="M640 40H540L480 100H400"/><circle cx="320" cy="480" r="5" fill="#fff" stroke="none"/></g>
-</pattern></defs><rect width="100%" height="100%" fill="url(#c)"/></svg>`;
-
-// Mismo tamaño de título en todas las portadas (proporcional al ancho del formato: 56 px a 1200, 60 px a 1280).
-const fontSize = (c, textW, W) => Math.round(W * 0.0467);
 
 const cache = new Map();
 const dataUri = async (url) => {
   if (!cache.has(url)) {
-    const r = await fetch(url);
-    if (!r.ok) throw new Error(`${r.status} ${url}`);
-    cache.set(url, `data:image/png;base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`);
+    let bytes;
+    if (/^https:/.test(url)) {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`${r.status} ${url}`);
+      bytes = Buffer.from(await r.arrayBuffer());
+    } else bytes = readFileSync(join(root, url));
+    const mime = /\.jpe?g$/i.test(url) ? 'image/jpeg' : 'image/png';
+    cache.set(url, `data:${mime};base64,${bytes.toString('base64')}`);
   }
   return cache.get(url);
 };
 
-// Recorta el fondo blanco de la foto: relleno desde los bordes con las zonas casi blancas, con borde suave.
-const CUTOUT = `const im = document.getElementById('p');
+// FIT: deja transparente el fondo blanco (relleno desde los bordes, con borde suave), recorta a la silueta y da a
+// todos los productos la misma superficie en la portada (con tope de alto y ancho), centrados.
+const FIT = (white, W, H) => `const im = document.getElementById('p');
 function go() {
+  im.onload = null;
   const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
   const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
   const d = x.getImageData(0, 0, w, h), a = d.data, T = 251, seen = new Uint8Array(w * h), st = [];
-  const white = (i) => a[i * 4 + 3] < 8 || (a[i * 4] > T && a[i * 4 + 1] > T && a[i * 4 + 2] > T);
-  const push = (i) => { if (!seen[i] && white(i)) { seen[i] = 1; st.push(i); } };
+  const isWhite = (i) => a[i * 4 + 3] < 8 || (${white} && a[i * 4] > T && a[i * 4 + 1] > T && a[i * 4 + 2] > T);
+  const push = (i) => { if (!seen[i] && isWhite(i)) { seen[i] = 1; st.push(i); } };
   for (let i = 0; i < w; i++) { push(i); push((h - 1) * w + i); }
   for (let j = 0; j < h; j++) { push(j * w); push(j * w + w - 1); }
   while (st.length) { const i = st.pop(), px = i % w; if (px > 0) push(i - 1); if (px < w - 1) push(i + 1); if (i >= w) push(i - w); if (i < w * (h - 1)) push(i + w); }
   for (let i = 0; i < w * h; i++) if (seen[i]) a[i * 4 + 3] = 0;
-  // borde suave: los píxeles que tocan el recorte pierden la mitad de opacidad
-  for (let i = 0; i < w * h; i++) if (!seen[i]) { const px = i % w; if ((px > 0 && seen[i - 1]) || (px < w - 1 && seen[i + 1]) || (i >= w && seen[i - w]) || (i < w * (h - 1) && seen[i + w])) a[i * 4 + 3] = 140; }
-  x.putImageData(d, 0, 0); im.src = c.toDataURL();
+  if (${white}) for (let i = 0; i < w * h; i++) if (!seen[i]) { const px = i % w; if ((px > 0 && seen[i - 1]) || (px < w - 1 && seen[i + 1]) || (i >= w && seen[i - w]) || (i < w * (h - 1) && seen[i + w])) a[i * 4 + 3] = 140; }
+  x.putImageData(d, 0, 0);
+  let x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (a[(j * w + i) * 4 + 3] > 40) { x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, j); y1 = Math.max(y1, j); }
+  const bw = x1 - x0 + 1, bh = y1 - y0 + 1, out = document.createElement('canvas'); out.width = bw; out.height = bh;
+  out.getContext('2d').drawImage(c, x0, y0, bw, bh, 0, 0, bw, bh);
+  const W = ${W}, H = ${H}, k = Math.min(Math.sqrt(W * H * 0.2 / (bw * bh)), H * 0.76 / bh, W * 0.52 / bw);
+  Object.assign(im.style, { width: bw * k + 'px', height: bh * k + 'px', left: (W - bw * k) / 2 + 'px', top: (H - bh * k) / 2 + 'px' });
+  im.src = out.toDataURL();
 }
 im.complete ? go() : (im.onload = go);`;
 
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const headline = (lines) => lines.map((l) => esc(l.toUpperCase())).join('<br>');
+// Fondo y disposición de cada estilo. Medidas en % del lienzo, así sirven para card y wide.
+const color = (name) => `var(--chint-color-${name})`;
+const STYLES = {
+  foto: () => `.cover img { width: 100%; height: 100%; object-fit: cover; }`,
+  claro: () => `.cover { background: radial-gradient(circle at 50% 58%, color-mix(in srgb, ${color('light-blue-500')} 32%, transparent), transparent 48%), ${color('bg-accent-subtle')}; }
+    .grid { position: absolute; inset: 0; background-image: linear-gradient(var(--chint-color-bg-page) 2px, transparent 2px), linear-gradient(90deg, var(--chint-color-bg-page) 2px, transparent 2px); background-size: 9% 15.3%; -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 68%); }
+    .cover img { position: absolute; filter: drop-shadow(0 26px 26px color-mix(in srgb, ${color('light-blue-900')} 30%, transparent)); }`,
+  oscuro: () => `.cover { background: linear-gradient(135deg, var(--chint-color-brand-950) 15%, var(--chint-color-brand-700)); }
+    .grid { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--chint-color-bg-page) 28%, transparent) 2px, transparent 2px), linear-gradient(90deg, color-mix(in srgb, var(--chint-color-bg-page) 28%, transparent) 2px, transparent 2px); background-size: 9% 15.3%; -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 68%); }
+    .cover img { position: absolute; filter: drop-shadow(0 28px 30px color-mix(in srgb, var(--chint-color-bg-inverse) 60%, transparent)); }`,
+};
+const EXTRA = {
+  claro: () => '<div class="grid"></div>',
+  oscuro: () => '<div class="grid"></div>',
+};
 
-const page = (c, imgUri, logo, { w: W, h: H }) => {
-  const D = Math.round(H * 0.82); // lado del área del producto
-  const side = THEMES[c.theme];
-  const textW = Math.round(W * 0.43);
-  const pos = side === 'right' ? 'right: 40px' : 'left: 40px';
-  const txt = side === 'right' ? 'left: 72px' : 'right: 72px; text-align: right';
-  return `<!doctype html><html lang="es"><meta charset="utf-8">
+const page = (c, imgUri, { w: W, h: H }) => `<!doctype html><html lang="es"><meta charset="utf-8">
 <link rel="stylesheet" href="${pathToFileURL(join(root, 'src/styles/tokens.css')).href}">
 <style>
 @font-face { font-family: "Futura BT"; font-weight: 700; src: url("${pathToFileURL(join(root, 'fonts/FuturaBT-Bold.TTF')).href}"); }
 * { box-sizing: border-box; }
 html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; }
-.cover { position: relative; width: ${W}px; height: ${H}px; overflow: hidden; font-family: "Futura BT", sans-serif; color: var(--chint-color-text-on-brand); background: linear-gradient(105deg, var(--chint-color-brand-900) 0%, var(--chint-color-brand-800) 22%, var(--chint-color-brand-600) 62%, var(--chint-color-brand-500) 100%); }
-.circuit { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(to right, transparent 34%, #000 58%); }
-.disc { position: absolute;  width: ${D}px; height: ${D}px; ${pos}; top: ${Math.round((H - D) / 2)}px; }
-.disc img { position: absolute; inset: ${Math.round(D * 0.112)}px; width: ${D - 2 * Math.round(D * 0.112)}px; height: ${D - 2 * Math.round(D * 0.112)}px; object-fit: contain; filter: drop-shadow(0 24px 32px rgba(8, 16, 41, .35)); }
-.txt { opacity: .85; position: absolute; ${txt}; bottom: ${Math.round(H * 0.12)}px; width: ${textW}px; }
-h1 { margin: 0; font-weight: 700; font-size: ${fontSize(c, textW, W)}px; line-height: 1.05; text-transform: uppercase; }
+.cover { position: relative; width: ${W}px; height: ${H}px; overflow: hidden; font-family: "Futura BT", sans-serif; }
+.cover img { display: block; }
+${STYLES[c.style](c)}
 </style>
-<div class="cover">
-  ${CIRCUIT}
-  <div class="disc"><img id="p" src="${imgUri}" alt=""></div>
-  <script>${CUTOUT}</script>
-  <div class="txt"><h1>${headline(c.lines)}</h1></div>
-</div></html>`;
-};
+<div class="cover">${EXTRA[c.style]?.(c) ?? ''}<img id="p" src="${imgUri}" alt="">${c.style === 'foto' ? '' : `<script>${FIT(/^https:/.test(c.img), W, H)}</script>`}</div></html>`;
 
-const logo = readFileSync(join(root, 'src/components/logo/logo-lg-on-dark.svg'), 'utf8');
 const ids = process.argv.slice(2);
 const todo = COVERS.filter((c) => !ids.length || ids.includes(c.id));
 mkdirSync(out, { recursive: true });
@@ -133,7 +139,7 @@ for (const c of todo) {
   for (const [name, fmt] of Object.entries(FORMATS)) {
     if (name === 'wide' && !c.wide) continue;
     const html = join(tmp, `${c.id}${fmt.suffix}.html`);
-    writeFileSync(html, page(c, await dataUri(IMG[c.img]), logo, fmt));
+    writeFileSync(html, page(c, await dataUri(c.img), fmt));
     const png = join(out, `${c.id}${fmt.suffix}.png`);
     execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--window-size=${fmt.w},${fmt.h}`,
       '--force-device-scale-factor=1', '--virtual-time-budget=4000', `--screenshot=${png}`, pathToFileURL(html).href], { stdio: 'ignore' });

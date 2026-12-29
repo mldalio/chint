@@ -56,6 +56,7 @@ const item = (p) => ({
   series: p.series,
   type: p.type,
   attrs: p.attrs,
+  isNew: p.isNew,
 });
 
 /**
@@ -261,6 +262,8 @@ function singleType(listing, selection) {
 export const SORTS = [
   { value: 'relevancia', label: 'Más relevantes', needsQuery: true },
   { value: 'recomendados', label: 'Recomendados' },
+  // Los nuevos primero, sin ocultar el resto (nuevo:desc); dentro de cada grupo queda el orden de Recomendados.
+  { value: 'novedades', label: 'Novedades' },
   { value: 'codigo-asc', label: 'Código A–Z' },
   { value: 'codigo-desc', label: 'Código Z–A' },
 ];
@@ -309,6 +312,8 @@ function computeFilters(listing, selection, query, sort) {
   let products = base.filter((p) => match(p));
   if (sort === 'codigo-asc' || sort === 'codigo-desc') {
     products = [...products].sort((a, b) => collator.compare(a.sku, b.sku) * (sort === 'codigo-desc' ? -1 : 1));
+  } else if (sort === 'novedades') {
+    products = [...products].sort((a, b) => Number(b.isNew) - Number(a.isNew));
   } else if (sort === 'relevancia' && terms.length) {
     products = products.map((p, i) => [p, relevance(p, query), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([p]) => p);
   }

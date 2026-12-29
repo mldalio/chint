@@ -1,6 +1,5 @@
 /* <chint-section-heading> · Figma: section/heading (642:16384). Solo tokens semánticos. */
 :host {
-  --_leading: var(--chint-type-heading-2-leading);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -15,11 +14,10 @@
   min-inline-size: 0;
 }
 
-/* Acento arriba, centrado con la primera línea del título (2026-12-28): con dos líneas no queda en el medio. */
-chint-accent {
-  flex: none;
-  margin-block-start: calc((var(--_leading) - var(--chint-size-accent-height)) / 2);
-}
+/* El acento se centra con la primera línea del título, también cuando baja a dos. */
+.title-group { --leading: var(--chint-type-heading-2-leading); }
+.title-group chint-accent { margin-block-start: calc((var(--leading) - var(--chint-size-accent-height)) / 2); }
+:host([size="lg"]) .title-group { --leading: var(--chint-type-heading-1-leading); }
 
 /* Título: encabezado de la página por slot, en role/heading-2. */
 ::slotted([slot="title"]) {
@@ -34,7 +32,6 @@ chint-accent {
 }
 
 /* size=lg (TODO Figma): título más grande para la sección principal, role/heading-1 (en Mobile, role/heading-2). */
-:host([size="lg"]) { --_leading: var(--chint-type-heading-1-leading); }
 :host([size="lg"]) ::slotted([slot="title"]) {
   font-size: var(--chint-type-heading-1-size);
   line-height: var(--chint-type-heading-1-leading);
@@ -45,6 +42,9 @@ chint-accent {
   display: inline-flex;
   align-items: center;
   gap: var(--chint-space-gap-sm);
+  /* Área táctil mínima de 24 (WCAG 2.5.8, AP-06): el texto de 16 de alto no alcanza en Mobile.
+     TODO (token): sin medida semántica de área táctil; se usa icon/lg (24). */
+  min-block-size: var(--chint-icon-lg);
   color: var(--chint-color-text-link);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -58,17 +58,10 @@ chint-accent {
   .link:hover { color: var(--chint-color-text-link-hover); }
 }
 
-/* Breakpoint=Mobile: enlace debajo del título; título en role/heading-3. */
+/* Breakpoint=Mobile: enlace debajo del título.
+   El título no cambia de estilo (2026-12-28): role/heading-2 ya es fluido (24 en 390 → 32 en 1440) y pasar a
+   role/heading-3 por media query lo hacía saltar de 21 a 27 px en 768. Figma dibuja Mobile en heading-3 (TODO diseño). */
 @media (max-width: 767px) {
-  :host { --_leading: var(--chint-type-heading-3-leading); flex-direction: column; align-items: flex-start; }
-  :host([size="lg"]) { --_leading: var(--chint-type-heading-2-leading); }
+  :host { flex-direction: column; align-items: flex-start; }
   .title-group { align-self: stretch; }
-  ::slotted([slot="title"]) {
-    font-size: var(--chint-type-heading-3-size);
-    line-height: var(--chint-type-heading-3-leading);
-  }
-  :host([size="lg"]) ::slotted([slot="title"]) {
-    font-size: var(--chint-type-heading-2-size);
-    line-height: var(--chint-type-heading-2-leading);
-  }
 }

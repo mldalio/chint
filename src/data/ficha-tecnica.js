@@ -4,6 +4,7 @@
 // la descripción en texto, la foto al costado y tablas con barra azul.
 // Los trazos del logo son los de src/components/logo/logo-lg.svg.
 // Helvetica porque el PDF no puede incrustar Futura BT (fuente con licencia).
+import { safeUrl } from '../base/safe-url.js';
 
 const PAGE_W = 595.28;
 const PAGE_H = 841.89;
@@ -386,7 +387,9 @@ function paintLinkRow(page, row, y, index, labelW, valueW) {
     minX = Math.min(minX, x);
     maxX = Math.max(maxX, x + w);
   });
-  page.annots.push({ x: minX, y: y + 2, w: maxX - minX, h: h - 4, url: row.href || row.value });
+  // Solo http(s), mailto o tel en el link del PDF (SD-22).
+  const url = safeUrl(row.href || row.value);
+  if (url) page.annots.push({ x: minX, y: y + 2, w: maxX - minX, h: h - 4, url });
   return h;
 }
 
@@ -557,57 +560,6 @@ async function loadImage(url) {
     } catch { /* la siguiente fuente */ }
   }
   return null;
-}
-
-const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-/** Misma hoja que el PDF: encabezado, recuadros, foto y tablas con barra azul. */
-export function fichaHtml(sheet) {
-  const logo = LOGO.map((part) => {
-    const fill = part.fill === RED ? '#ED1C24' : '#0066B3';
-    return `<path fill="${fill}" fill-rule="evenodd" d="${part.d}"/>`;
-  }).join('');
-  const specs = (sheet.groups ?? [])
-    .flatMap((g) => g.rows ?? [])
-    .filter((r) => String(r.value ?? '').trim() && r.label.trim().toLowerCase() !== 'sku');
-  const specRows = specs.map((r) => `<tr><td>${esc(r.label)}</td><td>${esc(r.value)}</td></tr>`).join('');
-  const links = (sheet.links ?? []).filter((l) => l?.href);
-  const linkRows = links.map((l) => `<tr><td>${esc(l.label)}</td><td><a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(linkCaption(l.label))}</a></td></tr>`).join('');
-  const photo = sheet.image ? `<div class="photo"><img src="${esc(sheet.image)}" alt=""></div>` : '';
-  const category = sheet.category || sheet.eyebrow;
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ficha Técnica — ${esc(sheet.sku)}</title>
-<style>
-  * { box-sizing: border-box; }
-  html { color-scheme: light; background: #fff; }
-  body { margin: 0; background: #fff; color: #3a3a3a; font-family: Arial, Helvetica, sans-serif; }
-  .sheet { width: 210mm; max-width: 100%; margin: 0 auto; padding: 14mm 16mm 18mm; }
-  header { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 0.6px solid #0066B3; padding-bottom: 4px; }
-  header p { margin: 0 0 1px; color: #0066B3; font-size: 13px; font-weight: 600; }
-  .cat { margin: 0; color: #0066B3; font-size: 15px; font-weight: 700; }
-  h1 { margin: 4px 0 0; color: #0066B3; font-size: 32px; font-weight: 700; line-height: 1.1; }
-  .mid { display: grid; grid-template-columns: ${photo ? '1fr 190px' : '1fr'}; gap: 22px; align-items: center; margin-top: 18px; }
-  .desc { margin: 18px 0 0; font-size: 13px; line-height: 1.4; color: #333; }
-  .photo { display: flex; align-items: center; justify-content: center; }
-  .photo img { max-width: 180px; max-height: 200px; object-fit: contain; }
-  h2 { margin: 22px 0 0; background: #3a6ea5; color: #fff; font-size: 14px; font-weight: 700; padding: 7px 12px; }
-  table { width: 100%; border-collapse: collapse; }
-  td { padding: 8px 14px; font-size: 13px; color: #333; vertical-align: middle; }
-  td:last-child { text-align: right; }
-  tr:nth-child(even) td { background: #e8eaec; }
-  a { color: #1a5cad; }
-  footer { margin-top: 36px; text-align: center; }
-  footer img { width: 63px; height: 26px; }
-</style></head><body><div class="sheet">
-<header><p>Ficha Técnica</p><svg xmlns="http://www.w3.org/2000/svg" width="92" height="22" viewBox="0 0 130.618 31" aria-label="CHINT">${logo}</svg></header>
-<div class="mid"><div>
-${category ? `<p class="cat">${esc(category)}</p>` : ''}
-<h1>${esc(sheet.sku)}</h1>
-${sheet.description ? `<p class="desc">${esc(sheet.description)}</p>` : ''}
-</div>${photo}</div>
-${specRows ? `<h2>Información Física</h2><table>${specRows}</table>` : ''}
-${linkRows ? `<h2>Links Útiles</h2><table>${linkRows}</table>` : ''}
-<footer><img src="https://cdn.prod.website-files.com/674eb5c4242fba76abefe2f3/69b9aefdcd76a4148f045172_coresa-negro.svg" alt="Coresa"></footer>
-</div></body></html>`;
 }
 
 /** Abre el PDF en otra pestaña. La ventana se abre en el clic, antes de armar el archivo, para que el navegador no la bloquee. */

@@ -19,6 +19,10 @@
     .sizes { display: flex; align-items: flex-end; gap: 12px; }
     .on-subtle { background: var(--chint-color-bg-subtle); }
   </style>
+  <!-- CSS en el head, como en Webflow (dist/chint.css es un <link> que bloquea el dibujo): si llega por el JS, la página
+       se ve sin estilos hasta que carga el módulo. -->
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/undefined.css">
   <script type="module" src="/src/index.js"></script>
   <script type="module">import '/src/components/icon-glass/icon-glass.js';</script>
 </head>

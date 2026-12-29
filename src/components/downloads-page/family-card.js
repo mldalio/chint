@@ -1,4 +1,4 @@
-// Card de familia con foto de producto (referencia de diseño 1785:38), compartida por 05 Descargas («Buscá por familia»)
+// Card de familia con foto de producto (referencia de diseño 1785:38), compartida por 05 Descargas («Explorá por familia»)
 // (antes también en 01 Home, para comparar con el bento; se quitó el 2026-12-17). Fondo bg/subtle, nombre a la izquierda y número a la derecha arriba, foto del
 // producto abajo cortada por el borde; con hover la card se pone azul de marca. Toda la card es un link.
 // PROVISORIO: sin nodo de componente en Figma. TODO (diseño): card y tamaños.

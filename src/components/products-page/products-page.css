@@ -8,7 +8,13 @@
   padding: var(--chint-space-section-padding-top) max(var(--chint-layout-gutter), (100% - var(--chint-layout-max-width)) / 2);
   color: var(--chint-color-text-tertiary);
 }
-.status[hidden] { display: none; }
+/* Vacío: fuera de la vista pero en el árbol de accesibilidad, para que el próximo aviso se anuncie (SD-09, DESIGN.md §9). */
+.status:empty {
+  position: absolute;
+  inline-size: 1px; block-size: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 /* «Ver todos los productos» cuando la categoría no existe. */
 .status a { color: var(--chint-color-text-link); }
 @media (hover: hover) and (pointer: fine) {
@@ -152,7 +158,7 @@
 }
 
 /* Banda «Videos y notas» (bg/subtle a sangre). Contenido: slots articles-title (section/heading) y articles (cards). */
-.articles { background: var(--chint-color-bg-subtle); }
+.articles { background: var(--chint-color-bg-subtle); --chint-card-blog-article-background: var(--chint-color-bg-page); --chint-card-blog-article-tag-background: var(--chint-color-bg-soft); }
 .articles[hidden] { display: none; }
 .articles-inner {
   box-sizing: border-box;

@@ -17,7 +17,7 @@ Figma: [section/related-products · 1311:14102](https://www.figma.com/design/nXF
 
 | Figma | En código | Valores | Notas |
 | --- | --- | --- | --- |
-| Size (Desktop · Desktop XL · Tablet · Mobile) | — | — | Media queries: 5 cards por página (Desktop), 3 (768–1023), 1 (≤ 767). Cuando la pantalla supera `layout/max-width` (1440) más los dos `layout/gutter`, el contenido se centra. |
+| Size (Desktop · Desktop XL · Tablet · Mobile) | — | — | Media queries: 5 cards por página (Desktop), 3 (768–1023), 1 (≤ 767). Cuando la pantalla supera `layout/max-width` (1440) más los dos `layout/gutter`, el contenido se centra. Puntos a 24 de centro a centro (`space/gap/md`, WCAG 2.5.8); en Mobile los puntos bajan de fila si no entran junto a las flechas. Al llegar a un extremo, el foco pasa a la otra flecha antes de deshabilitar la que lo tenía (2026-12-28). |
 | section/heading · Title | slot `title` | `<h2>` de la página | Se pasa a `<chint-section-heading>`. |
 | section/heading · Link · Show link | slot `link`, `show-link`, `href`, `target` | | Por defecto «Ver todos». |
 | — | `controls` | `bottom` · `top` | Dónde van las flechas (2026-12-18). `bottom` (por defecto): esquina inferior derecha, en la fila de los puntos (la ficha, que tiene «Ver todos» arriba). `top`: arriba a la derecha, junto al título (Destacados de 01 Home, sin link). |
@@ -43,3 +43,7 @@ Figma: [section/related-products · 1311:14102](https://www.figma.com/design/nXF
 - Separación entre encabezado y carrusel: 32 fijo sin variable; se usa `space/gap/xl` (24 en Mobile).
 - En Figma Desktop los puntos quedan fuera del frame (posición absoluta); en código van debajo del carrusel, como en Tablet y Mobile.
 - Flechas en button/icon Primary (antes carousel/arrow a los costados) sin reflejar en Figma.
+
+
+- `per-page="3"` (con `bleed`): 3 · 2 · 1 cards por página, para cards anchas (Blog de 01 Home, 2026-12-28).
+- Slot `header`: un `<chint-section-heading>` de la página en lugar del que arma el componente con `title` y `link`.

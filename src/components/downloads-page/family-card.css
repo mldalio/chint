@@ -1,9 +1,15 @@
 /* Card de familia con foto (family-card.js) y su carrusel. Lo usa 05 Descargas. Solo tokens semánticos. */
 /* Carrusel de familias: section/related-products en modo bleed (a todo el ancho; la siguiente card asoma), sin su banda
    gris ni su encabezado (el título es el de la página). */
-.family-carousel { background: transparent; padding-block: 0; }
-.family-carousel::part(heading) { display: none; }
+.family-carousel { background: transparent; padding-block: 0; --chint-section-related-products-card-gap: var(--chint-space-gap-lg); }
+.family-carousel::part(header) { display: none; }
 .family-carousel:empty { display: none; }
+
+/* Cuántas se ven (la última cortada): 5 en Desktop y 6 desde 1600. Desde ahí se fija el ancho, porque el cálculo
+   del modo bleed las achica demasiado en pantallas grandes. */
+@media (min-width: 1600px) {
+  .family-carousel { --chint-section-related-products-card-size: calc((100% - 4 * var(--chint-space-gap-lg)) / 5); }
+}
 
 /* Card de familia (referencia de diseño 1785:38): fondo gris, nombre y cantidad arriba, foto del producto abajo cortada
    por el borde de la card. Con hover la card se pone azul de marca. Toda la card es un link.
@@ -12,8 +18,11 @@
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  display: block;
-  aspect-ratio: 5 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-md);
+  aspect-ratio: 6 / 5;
+  min-block-size: fit-content;
   padding: var(--chint-space-padding-lg);
   overflow: hidden;
   border-radius: var(--chint-radius-xl);
@@ -29,18 +38,22 @@
 }
 /* Arriba, en una fila: nombre a la izquierda (role/body-xl-strong) y número a la derecha, en el mismo tamaño, Book y
    text/tertiary. Si el nombre ocupa dos líneas, el número queda alineado con la primera. */
-.fam-text { position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: var(--chint-space-gap-md);
+.fam-text { order: -1; min-block-size: 2lh; position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: var(--chint-space-gap-md);
   overflow-wrap: anywhere; transition: color 200ms ease-out; }
 .fam-count { flex: none; font-weight: var(--chint-font-weight-regular); color: var(--chint-color-text-tertiary); transition: color 200ms ease-out; }
-/* Foto: ancha, pegada abajo y cortada por el borde de la card (de la mitad del producto hacia abajo). */
-.fam-art { position: absolute; inset: 0; z-index: 0; }
+/* Foto: ocupa el lugar que deja el texto (nunca se le monta encima) y la corta el borde de abajo de la card. */
+.fam-art { position: relative; z-index: 0; flex: 1 1 0; min-block-size: var(--chint-size-thumbnail-lg); }
+/* La foto llega más abajo que el borde de la card (la corta apenas); el texto reserva dos líneas, así todas las
+   fotos miden lo mismo. */
 .fam-art img {
   position: absolute;
-  inset-inline: 26%;
-  inset-block-end: -38%;
+  inset-inline-start: 50%;
+  inset-block-start: 0;
   display: block;
-  inline-size: 48%;
+  block-size: calc(100% + 2 * var(--chint-space-padding-lg));
   aspect-ratio: 1;
+  max-inline-size: none;
+  translate: -50% 0;
   object-fit: contain;
 }
 .fam-placeholder {

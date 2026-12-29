@@ -10,9 +10,9 @@ El estado sale de la URL (`docs/urls.md`):
 
 | Estado | URL | Qué se ve |
 | --- | --- | --- |
-| Inicial | `/descargas` | Encabezado de búsqueda → migas → «Explorá por familia» (card/family md Leading, propuesta A) → preguntas frecuentes → CTA. |
+| Inicial | `/descargas` | Encabezado de búsqueda → catálogo general y lista de productos (download-tile horizontal) → «Explorá por tipo de documento» → «Explorá por familia» (carrusel de cards con foto) → preguntas frecuentes → CTA (2026-12-28). |
 | Con resultados | `?q=NXC-25` · `?familia=riel-din` · `?ver=todos` | Columna con los filtros Tipo de documento y Familia (filter/group Divider en la columna y Box en el drawer, con filter/option Control=None, como 08 Blog: la elegida en `bg/brand-subtle` con texto de marca; primera opción «Todos» / «Todas las familias»; 2026-12-18) + results/toolbar + lista de filas (exploración 2026-12-17: sin grilla ni selector de vista). «Ver descargas» de cada fila abre modal/product-downloads. Paginación híbrida de 24. → CTA. |
-| Con resultados · por tipo (exploración) | `?tipo=ficha-tecnica` | Lo abre la card «Fichas técnicas» de «Buscá por tipo de descarga». Una fila por documento con «Descargar ficha»: baja el PDF directo, sin modal. Filtro «Tipo de documento» (como Familia; los tipos sin archivos en 0 y deshabilitados) («Todos» vuelve al modo producto, sin salir del listado). Escribir «ficha técnica» o «fichas» en el buscador aplica el filtro. |
+| Con resultados · por tipo (exploración) | `?tipo=ficha-tecnica` | Lo abre la card «Fichas técnicas» de «Explorá por tipo de documento». Una fila por documento con «Descargar ficha»: baja el PDF directo, sin modal. Filtro «Tipo de documento» (como Familia; los tipos sin archivos en 0 y deshabilitados) («Todos» vuelve al modo producto, sin salir del listado). Escribir «ficha técnica» o «fichas» en el buscador aplica el filtro. |
 | Sin resultados | `?q=NXC-25-220X` | Aviso «No encontramos documentos para «…»» con «¿Quisiste decir …?», ideas y acciones → «O explorá por familia» → CTA. |
 
 - La búsqueda del encabezado filtra en el lugar (sin recargar) y guarda `q` en la URL. Elegir una familia (card o filtro) guarda `familia`.
@@ -29,7 +29,7 @@ El estado sale de la URL (`docs/urls.md`):
 
   <chint-section-heading slot="faq-heading"><h2 slot="title">Preguntas frecuentes</h2></chint-section-heading>
   <p slot="faq-body">¿No encontrás lo que buscás? Escribinos y te ayudamos.</p>
-  <a slot="faq-link" href="/contacto">Ir a Contacto →</a>
+  <chint-button slot="faq-link" type="tertiary" href="/contacto" show-right-icon right-icon="arrow-up-right">Ir a Contacto</chint-button>
   <chint-faq-item slot="faq">¿Cómo encuentro la ficha técnica de un producto?<p slot="answer">…</p></chint-faq-item>
 
   <chint-cta-contact slot="cta">
@@ -43,6 +43,8 @@ El estado sale de la URL (`docs/urls.md`):
 > **Fila de resultados (exploración 2026-12-17, sin nodo en Figma; con botón desde 2026-12-18).** Card de línea con miniatura de 120 (`size/thumbnail-lg` × 1,5, sin token; 80 en Mobile), código `role/body-lg-strong` (link a la ficha), descripción `role/body` en `text/secondary` (hasta 2 líneas) y button Secondary md: «Ver descargas» (modal) o «Descargar ficha» con `download`. En modo documento, debajo de la descripción, una pastilla tag/feature con el tipo y el formato («Ficha técnica · PDF»). Sin las pastillas de características del producto.
 >
 > **Tipo de documento y Familia** se eligen en la columna: no son filtros aplicados, así que la barra no muestra chips ni «Borrar filtros» (2026-12-18). Elegir «Todos» o «Todas las familias» (o «Borrar filtros» del drawer) sin texto buscado deja la lista completa (`?ver=todos`), no vuelve al estado inicial.
+
+**Migas** (con resultados y sin resultados, 2026-12-28): Inicio / Descargas / lo elegido (familia, tipo de documento o «Resultados para «…»»). «Descargas» vuelve a la página inicial.
 
 ## Atributos
 
@@ -58,6 +60,8 @@ El estado sale de la URL (`docs/urls.md`):
 | --- | --- | --- |
 | `hero-image` | `<img alt="">` | Foto de fondo del encabezado (decorativa), con velo `color/bg/brand` y la onda de marca (SVG de Figma, dentro del componente). |
 | `title` · `lead` | `<h1>` · `<p>` | `role/heading-2` y `role/body` en `color/text/inverse`, centrados. |
+| `downloads` | `<chint-download-tile layout="horizontal">` | Catálogo general y lista de productos, apenas debajo del buscador. Solo en el estado inicial. TODO (equipo): URL de los archivos. |
+| `types-heading` | section/heading | «Explorá por tipo de documento». |
 | `families-heading` · `families-empty-heading` | section/heading | El primero en el estado inicial; el segundo («O explorá por familia») en el sin resultados. |
 | `faq-heading` · `faq-body` · `faq-link` · `faq` | `<chint-section-heading>` (con `<h2 slot="title">`; también acepta un `<h2>` suelto) · `<p>` · `<a>` · `<chint-faq-item>` | Solo en el estado inicial. Intro (1 parte) + lista (2 partes); apilado por debajo de 1024. |
 | `cta` | `<chint-cta-contact>` | En los tres estados. Desde 2026-12-02, el mismo cta/contact de 03 Buscador y resultados. |

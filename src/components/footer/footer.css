@@ -77,13 +77,14 @@ a:focus-visible {
 }
 
 /* ── Tablet: marca arriba, columnas en fila; barra inferior en dos líneas ── */
-@media (max-width: 1023px) {
+/* Breakpoints en em (auditoría AP-08): con 16 px de fuente base equivalen a 768 y 1024 px; si la persona agranda la fuente del navegador, el componente pasa antes al layout de Tablet o Mobile en lugar de desbordarse. */
+@media (max-width: 63.99em) {
   .main { flex-direction: column; }
   .column { padding-inline: 0; }
   .bottom { flex-direction: column; }
 }
 
 /* ── Mobile: columnas apiladas ── */
-@media (max-width: 767px) {
+@media (max-width: 47.99em) {
   .columns { flex-direction: column; }
 }

@@ -12,7 +12,7 @@ const IMG = 'https://s3.coresagroup.com/CHINT/B2B/925735.png';
 const card = ({ name, description, pills, image, badge, ...props }) => `
   <chint-card-product ${attrs(props)}>
     ${image ? `<img slot="image" src="${image}" alt="">` : ''}
-    ${badge ? `<span slot="badge">${badge}</span>` : ''}
+    ${badge ? `<chint-tag-feature slot="badge" tone="accent">${badge}</chint-tag-feature>` : ''}
     ${(pills || []).map((p) => `<chint-tag-feature slot="pills">${p}</chint-tag-feature>`).join('')}
     ${name}
     ${description ? `<span slot="description">${description}</span>` : ''}
