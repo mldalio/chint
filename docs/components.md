@@ -377,6 +377,7 @@
 > Encabezado de sección con acento, título y enlace opcional. Title y Link son editables desde las propiedades; Show link oculta el enlace. Breakpoint=Desktop: enlace a la derecha, título role/heading-2. Breakpoint=Mobile (menos de 768): enlace debajo del título, título role/heading-3. En código el título es un h2 de la página (slot) y el cambio es por media query. Reemplaza a section/header.
 
 - Props: Title, Link, Show link, Breakpoint (Desktop · Mobile). En código: slots `title` (encabezado de la página) y `link` (por defecto «Ver todos»), `show-link`, `href` y `target`. Breakpoint es media query.
+- Diferencia con Figma (2026-12-28): en Mobile el título sigue en `role/heading-2` (y `size="lg"` en `role/heading-1`), ya fluidos; pasar a heading-3 por media query lo hacía saltar de 21 a 27 px en 768.
 
 ## faq/item
 
@@ -484,12 +485,13 @@
 
 - Size es media query. En código: slots `breadcrumbs`, `image`, `category`, `title` (h1), `summary`, `variants`, `actions`.
 - 2026-12-23: slots `highlights-title` y `highlights` (datos destacados con stat/item debajo de las variantes) y «Cómo leer el código» como link de texto debajo del nombre. Sin reflejar en Figma.
+- 2026-12-28: Category como text/eyebrow (`role/label-strong`, mayúsculas, `text/brand`) en vez de `role/body`. Sin reflejar en Figma.
 
 ## Ficha de producto (página)
 
 > Página 06 Ficha, sección «Ficha principal - Breakpoints» (`513:2429`). No es un componente de la página 00 Componentes: es la composición de la ficha.
 
-- `<chint-product-page data-product="<slug>">` con el `<h1 slot="title">` del CMS. Usa product/summary, stat/item (datos destacados «Especificaciones»), tab/list, product/spec-group, product/related-group, document/row y section/related-products. Datos: `src/data/productos.js`. 2026-12-23: pestaña en la URL (`?pestana=`), Documentos solo con 2 archivos o más, sin la fila SKU en especificaciones y variante con una sola opción como texto.
+- `<chint-product-page data-product="<slug>">` con el `<h1 slot="title">` del CMS. Usa product/summary, stat/item (datos destacados «Especificaciones»), tab/list, product/spec-group, product/related-group, document/row y section/related-products. Datos: `src/data/productos.js`. 2026-12-23: pestaña en la URL (`?pestana=`), Documentos solo con 2 archivos o más, sin la fila SKU en especificaciones y variante con una sola opción como texto. 2026-12-28: pestañas en Size md en Mobile (lg desde 768).
 
 ## Listado de productos (página)
 

@@ -58,18 +58,10 @@
   .link:hover { color: var(--chint-color-text-link-hover); }
 }
 
-/* Breakpoint=Mobile: enlace debajo del título; título en role/heading-3. */
+/* Breakpoint=Mobile: enlace debajo del título.
+   El título no cambia de estilo (2026-12-28): role/heading-2 ya es fluido (24 en 390 → 32 en 1440) y pasar a
+   role/heading-3 por media query lo hacía saltar de 21 a 27 px en 768. Figma dibuja Mobile en heading-3 (TODO diseño). */
 @media (max-width: 767px) {
   :host { flex-direction: column; align-items: flex-start; }
   .title-group { align-self: stretch; }
-  .title-group { --leading: var(--chint-type-heading-3-leading); }
-  :host([size="lg"]) .title-group { --leading: var(--chint-type-heading-2-leading); }
-  ::slotted([slot="title"]) {
-    font-size: var(--chint-type-heading-3-size);
-    line-height: var(--chint-type-heading-3-leading);
-  }
-  :host([size="lg"]) ::slotted([slot="title"]) {
-    font-size: var(--chint-type-heading-2-size);
-    line-height: var(--chint-type-heading-2-leading);
-  }
 }

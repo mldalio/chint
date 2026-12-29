@@ -194,7 +194,10 @@ export class ChintProductsPage extends ChintElement {
     this._listing = listing;
     // En resultados, el h1 de la página dice «Resultados para “…”» (en el HTML va «Productos»).
     const h1 = this.querySelector(':scope > [slot="title"]');
-    if (h1) { this._h1Text ??= h1.textContent; h1.textContent = listing.query ? listing.title : this._h1Text; }
+    // 2026-12-28: el texto buscado se corta solo en los espacios: un word joiner (U+2060) después de cada guion o barra
+    // evita que un código como «NXM-630S/3300» quede partido en dos renglones. Si una palabra no entra en el renglón, la
+    // corta igual overflow-wrap: anywhere.
+    if (h1) { this._h1Text ??= h1.textContent; h1.textContent = listing.query ? listing.title.replace(/([-/])/g, '$1⁠') : this._h1Text; }
     this._readState();
     this._build();
     if (live) this._focusSearch();

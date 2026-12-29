@@ -240,9 +240,11 @@ export class ChintProductPage extends ChintElement {
   }
 
   _sizeTabs() {
-    // tab Size lg en todas las medidas (2026-12-18): la pestaña hace de título del panel. role/heading-3 ya es
-    // tab lg: role/body-xl-strong, fluido (18 en Mobile → 20); lo que no entra se desplaza en tab/list.
-    for (const { tab } of this._tabs ?? []) tab.setAttribute('size', 'lg');
+    // tab Size lg (2026-12-18): la pestaña hace de título del panel, role/body-xl-strong (18 → 20); lo que no entra
+    // se desplaza en tab/list.
+    // 2026-12-28: md (role/body, 16) en Mobile, porque en lg dos pestañas ya no entraban en 390; lg desde 768.
+    const size = this._mobile.matches ? 'md' : 'lg';
+    for (const { tab } of this._tabs ?? []) tab.setAttribute('size', size);
   }
 
   _summary(page) {

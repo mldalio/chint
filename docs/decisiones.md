@@ -1225,3 +1225,13 @@ Pasada con las skills improve-animations y find-animation-opportunities (criteri
 Descartado a propósito: animar la grilla al filtrar, ordenar o paginar y el cambio de pestaña de la ficha (se usan muchas veces por visita y son datos que se leen); escalonar la entrada de las cards; fundido de las fotos al cargar; girar los chevrons de los acordeones (cambian de ícono y alcanza).
 
 Valores escritos a mano hasta que haya tokens de movimiento (DESIGN.md §6 y §12).
+
+## 2026-12-28 — Tamaños de texto de la ficha
+
+Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en el navegador a 390, 767, 768, 1024, 1440 y 1920).
+
+- **section/heading:** en Mobile el título ya no pasa a `role/heading-3` (ni `size="lg"` a `role/heading-2`). Los estilos ya son fluidos y el cambio por media query lo hacía saltar de 21 a 27 px en 768. Vale para todo el sitio. Figma sigue dibujando Mobile en heading-3.
+- **Pestañas de la ficha:** Size md (`role/body`, 16) en Mobile y lg desde 768. En lg, dos pestañas («Especificaciones» y «Compatibilidad (3)») sumaban 381 px y en 390 entraban 356. Con tres pestañas puede seguir haciendo falta desplazar.
+- **Categoría de product/summary:** como text/eyebrow (`role/label-strong`, mayúsculas, `text/brand`) en vez de `role/body`: separa el contexto del nombre.
+- **Sin hover en tab:** se probó una línea gris y una pastilla `bg/subtle` como menu/primary; se descartaron.
+- Pendientes (diseño): «Especificaciones» se repite como título de los datos destacados y como primera pestaña; la familia y el código se repiten en las migas, el eyebrow y el h1.

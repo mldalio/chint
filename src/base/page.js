@@ -17,7 +17,10 @@ export const pageCss = `
 
 /* Título de página con acento (como section/heading): barra accent (size/accent-width × size/accent-height) en
    gradient/brand-vertical delante del título. Va en el contenedor del slot del título (decisiones 2026-12-09). */
-.accent-title { display: flex; align-items: center; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
+/* 2026-12-28: el acento se centra con el primer renglón del título, también cuando baja a dos (como section/heading y
+   el sitio global de CHINT). Antes se centraba con todo el bloque y con dos renglones quedaba entre los dos. */
+.accent-title { display: flex; align-items: flex-start; gap: var(--chint-space-gap-sm); min-inline-size: 0; --leading: var(--chint-type-heading-2-leading); }
+.accent-title chint-accent { margin-block-start: calc((var(--leading) - var(--chint-size-accent-height)) / 2); }
 
 /* Texto solo para lectores de pantalla (el aviso «Cargando…» mientras se ve el esqueleto). */
 .visually-hidden {
