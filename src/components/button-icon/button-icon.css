@@ -103,6 +103,25 @@
 
 .button:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
 
+/* Round (prueba 2026-12-29): círculo radius/full en cualquier Type (lupa del navbar sobre la portada). */
+.button[data-round] { --_radius: var(--chint-radius-full); }
+
+/* ---------- Tone=On dark (prueba 2026-12-29, sin Figma) ----------
+   Tertiary sobre la portada: círculo blanco (color/bg/page) con ícono icon/brand, el elemento destacado de la barra.
+   Hover y abierto: color/bg/brand-subtle. TODO (diseño): reflejar en Figma. */
+.button[data-type="tertiary"][data-tone="on-dark"] {
+  --_radius: var(--chint-radius-full);
+  --_bg: var(--chint-color-bg-page);
+  --_icon: var(--chint-color-icon-brand);
+}
+.button[data-type="tertiary"][data-tone="on-dark"]:active,
+.button[data-type="tertiary"][data-tone="on-dark"][aria-expanded="true"] { --_bg: var(--chint-color-bg-brand-subtle); }
+@media (hover: hover) and (pointer: fine) {
+  .button[data-type="tertiary"][data-tone="on-dark"]:not(:disabled, [aria-disabled="true"], :active, [aria-expanded="true"]):hover {
+    --_bg: var(--chint-color-bg-brand-subtle);
+  }
+}
+
 /* ---------- Hover (solo con mouse) ---------- */
 @media (hover: hover) and (pointer: fine) {
   .button[data-type="primary"]:not(:disabled, [aria-disabled="true"], :active, [aria-expanded="true"]):hover {

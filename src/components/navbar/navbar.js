@@ -10,6 +10,7 @@
 //   «Ver todos los resultados» (search). ↑↓ recorren las sugerencias y Enter abre; Enter en la barra va a resultados.
 // Los links del menú llegan como <a slot="links"> desde el HTML (indexables); las familias salen de src/data/.
 import { ChintElement } from '../../base/chint-element.js';
+import { icon, iconStyles } from '../../base/icons.js';
 import { getMenuFamilies } from '../../data/familias.js';
 import { searchProducts } from '../../data/buscar.js';
 import '../search-bar/search-bar.js';
@@ -60,8 +61,8 @@ const PRODUCT_HREF = '/productos/{slug}';
 let uid = 0;
 
 export class ChintNavbar extends ChintElement {
-  static styles = css;
-  static observedAttributes = ['home-href', 'results-href', 'product-href'];
+  static styles = `${iconStyles}\n${css}`;
+  static observedAttributes = ['home-href', 'results-href', 'product-href', 'overlay'];
 
   render() {
     const id = `chint-navbar-${++uid}`;
@@ -176,7 +177,7 @@ export class ChintNavbar extends ChintElement {
     });
     // Al pasar a Desktop se cierra el drawer; al pasar a Mobile, el mega menú.
     this._mq = window.matchMedia('(min-width: 64em)');
-    this.listenWhileConnected(this._mq, 'change', () => { this.closeDrawer(); this.closeMega(); this._syncSearchLayout(); });
+    this.listenWhileConnected(this._mq, 'change', () => { this.closeDrawer(); this.closeMega(); this._syncSearchLayout(); this._syncTone(); });
     // search/bar Horizontal desde 768 (Tablet y Desktop), Compact en Mobile; sugerencias md solo en Desktop.
     this._mqMobile = window.matchMedia('(max-width: 47.99em)');
     this.listenWhileConnected(this._mqMobile, 'change', () => this._syncSearchLayout());
@@ -213,13 +214,41 @@ export class ChintNavbar extends ChintElement {
 
   // Prueba 2026-12-22: al salir del tope, la barra se compacta. Vuelve al tamaño de Figma arriba del todo.
   _syncCompact() {
-    this.toggleAttribute('data-chint-compact', window.scrollY > 0);
+    // overlay="light" (páginas sin portada): la cápsula arranca blanca, como si ya se hubiera desplazado.
+    const compact = window.scrollY > 0 || this.getAttribute('overlay') === 'light';
+    if (compact === this.hasAttribute('data-chint-compact')) return;
+    this.toggleAttribute('data-chint-compact', compact);
+    if (this.hasAttribute('overlay')) this._syncTone();
   }
 
   update() {
     const home = this.getAttribute('home-href') || '/';
     this._home.setAttribute('href', home);
     this._drawerHome.setAttribute('href', home);
+    this._syncCompact();
+    this._syncTone();
+  }
+
+  // Prueba 2026-12-29 (overlay): barra translúcida flotando sobre la portada; ítems y botones en Tone On dark.
+  _syncTone() {
+    // Solo desde 1024 (Desktop): por debajo, la barra de siempre.
+    // Al desplazar, la cápsula pasa a blanca y cambian solo los colores (logo azul, ítems oscuros, lupa celeste).
+    const overlay = this.hasAttribute('overlay') && !!this._mq?.matches && (!this.hasAttribute('data-chint-compact') || this.hasAttribute('data-chint-open'));
+    for (const item of this._menu.querySelectorAll('chint-menu-primary')) {
+      if (overlay) item.setAttribute('tone', 'on-dark');
+      else item.removeAttribute('tone');
+    }
+    for (const logo of this._home.querySelectorAll('chint-logo')) {
+      if (overlay) logo.setAttribute('tone', 'on-dark');
+      else logo.removeAttribute('tone');
+    }
+    // La lupa queda circular también al desplazar (solo cambia de color).
+    this._searchButton.toggleAttribute('round', this.hasAttribute('overlay') && !!this._mq?.matches);
+    for (const b of [this._searchButton, this._menuButton]) {
+      b.setAttribute('type', overlay ? 'tertiary' : 'primary');
+      if (overlay) b.setAttribute('tone', 'on-dark');
+      else b.removeAttribute('tone');
+    }
   }
 
   // ── API ──
@@ -258,6 +287,12 @@ export class ChintNavbar extends ChintElement {
   }
   _syncScrim() {
     this._scrim.hidden = this._mega.hidden && this._searchPanel.hidden;
+    // Overlay: con un panel abierto, la cápsula vuelve al aspecto de la portada aunque se haya desplazado (2026-12-29).
+    const open = !this._scrim.hidden;
+    if (open !== this.hasAttribute('data-chint-open')) {
+      this.toggleAttribute('data-chint-open', open);
+      if (this.hasAttribute('overlay')) this._syncTone();
+    }
   }
   /** Degradé en los bordes del área de cards cuando todavía hay contenido arriba o abajo. Sin barra. */
   _syncAreaScroll() {
@@ -310,7 +345,7 @@ export class ChintNavbar extends ChintElement {
     this._loadingTimer = setTimeout(() => {
       if (run !== this._searchRun) return;
       this._suggestions.replaceChildren(...Array.from({ length: SKELETON_ROWS }, () =>
-        el('chint-search-suggestion', { size: this._suggestionSize, loading: true, 'show-thumbnail': true, 'aria-hidden': 'true' })));
+        el('chint-search-suggestion', { size: this._suggestionSize, loading: true, divider: true, 'show-thumbnail': true, 'aria-hidden': 'true' })));
       this._suggestions.hidden = false;
       this._noResults.textContent = '';
       this._searchResults.hidden = false;
@@ -326,7 +361,7 @@ export class ChintNavbar extends ChintElement {
     clearTimeout(this._loadingTimer);
     const productHref = this.getAttribute('product-href') || PRODUCT_HREF;
     this._suggestions.replaceChildren(...result.items.map((item) => {
-      const s = el('chint-search-suggestion', { size: this._suggestionSize, 'show-thumbnail': true, href: productHref.replace('{slug}', encodeURIComponent(item.slug)) }, item.title);
+      const s = el('chint-search-suggestion', { size: this._suggestionSize, divider: true, 'show-thumbnail': true, href: productHref.replace('{slug}', encodeURIComponent(item.slug)) }, item.title);
       if (item.meta) s.append(el('span', { slot: 'meta' }, item.meta));
       if (item.image) {
         // Si la imagen de la base no carga, queda placeholder/image.
@@ -400,6 +435,7 @@ export class ChintNavbar extends ChintElement {
       if (isProducts) mItem.addEventListener('click', () => this._showLevel(1));
       this._level0.append(el('li', {}, mItem));
     }
+    if (this._menuButton) this._syncTone();
     if (this._productsLink) {
       this._levelBar1.title.textContent = this._productsLink.textContent.trim();
       this._levelBar1.seeAll.setAttribute('href', this._productsLink.getAttribute('href'));
@@ -452,6 +488,25 @@ export class ChintNavbar extends ChintElement {
     return card;
   }
 
+  /** Prueba 2026-12-29 (pedido del equipo, sin Figma): fila de lista del mega menú. Miniatura size/thumbnail-sm,
+   *  nombre y cantidad, flecha a la derecha; toda la fila es un link. Sin imagen: placeholder/image. */
+  _row(f) {
+    const thumb = el('span', { class: 'row-thumb', 'aria-hidden': 'true' });
+    const ph = icon('placeholder-image');
+    ph?.setAttribute('class', 'icon icon-md');
+    if (f.image) {
+      const img = el('img', { src: f.image, alt: '', loading: 'lazy', decoding: 'async' });
+      img.addEventListener('error', () => img.replaceWith(...[ph].filter(Boolean)), { once: true });
+      thumb.append(img);
+    } else if (ph) thumb.append(ph);
+    const arrow = icon('arrow-right');
+    arrow?.setAttribute('class', 'icon icon-sm row-arrow');
+    return el('a', { class: 'row', href: f.href }, thumb,
+      el('span', { class: 'row-text' }, el('span', { class: 'row-name role-body-strong' }, f.name),
+        el('span', { class: 'row-count role-body-sm' }, T.products(f.count))),
+      ...[arrow].filter(Boolean));
+  }
+
   _selectFamily(i) {
     if (this._selected === i) return;
     this._selected = i;
@@ -459,8 +514,8 @@ export class ChintNavbar extends ChintElement {
     [...this._families.children].forEach((li, j) => li.firstElementChild.toggleAttribute('selected', j === i));
     this._areaTitle.textContent = fam.name;
     this._areaSeeAll.setAttribute('href', fam.href);
-    // Mega menú: Layout Leading (Figma 02 Mega menu · Desktop).
-    this._cards.replaceChildren(...fam.families.map((f) => el('li', {}, this._card(f, 'leading'))));
+    // Mega menú: lista en vez de cards (prueba 2026-12-29).
+    this._cards.replaceChildren(...fam.families.map((f) => el('li', {}, this._row(f))));
     this._cards.parentElement.scrollTop = 0;
     this._syncAreaScroll();
   }

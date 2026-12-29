@@ -153,6 +153,8 @@ export class ChintHomePage extends ChintElement {
     // ── Categorías (debajo de la portada, arriba de Destacados: 2026-12-28): bento de categorías (datos propios, src/data/familias.js). Sobre blanco: cards grises con toque azul
     // y collage de productos.
     const categories = el('section', { class: 'categories' }, inner('stack', slot('categories-heading'), el('chint-bento-categories')));
+    // «Explorá por familia» oculta en la Home (2026-12-29). Se vuelve a mostrar con true.
+    const MOSTRAR_CATEGORIAS = false;
 
     // ── Sobre CHINT: prueba 2026-12-22, sin nodo en Figma. Desde 2026-12-28: a la izquierda título (section/heading, con el
     // acento), texto y botón; a la derecha el mapa de presencia (<chint-world-map>). Sin datos destacados.
@@ -195,7 +197,7 @@ export class ChintHomePage extends ChintElement {
         el('div', { class: 'newsletter-text' }, slot('newsletter-title'), slot('newsletter-text')),
         el('div', { class: 'newsletter-control' }, this._form, this._message))), 'newsletter-title');
 
-    this.shadowRoot.append(hero, this._featuredBand, categories, sectors, about, downloads, faq, articles, newsletter);
+    this.shadowRoot.append(hero, this._featuredBand, ...(MOSTRAR_CATEGORIAS ? [categories] : []), sectors, about, downloads, faq, articles, newsletter);
   }
 
   connectedCallback() {

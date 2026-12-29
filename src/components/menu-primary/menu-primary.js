@@ -12,7 +12,7 @@ const DEVICES = ['desktop', 'mobile'];
 export class ChintMenuPrimary extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
   static delegatesFocus = true;
-  static observedAttributes = ['device', 'submenu', 'open', 'current', 'aria-controls', ...actionAttributes];
+  static observedAttributes = ['device', 'tone', 'submenu', 'open', 'current', 'aria-controls', ...actionAttributes];
 
   render() {
     this._label = document.createElement('span');
@@ -27,6 +27,9 @@ export class ChintMenuPrimary extends ChintElement {
     const el = (this._el = actionElement(this, this._el, [this._label, this._chevron]));
     syncActionAttributes(this, el);
     el.dataset.device = device;
+    // Tone On dark (prueba 2026-12-29): ítems sobre la portada, dentro de la barra translúcida del navbar.
+    el.dataset.tone = this.enumAttr('tone', ['default', 'on-dark'], 'default');
+    el.toggleAttribute('data-submenu', this.hasAttribute('submenu'));
 
     const open = this.hasAttribute('open');
     const current = this.hasAttribute('current');

@@ -83,3 +83,38 @@
 .bar-meta { block-size: var(--chint-space-padding-sm-md); inline-size: 33%; }
 [data-size="sm"] .bar-name { block-size: var(--chint-space-padding-sm-md); inline-size: 60%; }
 [data-size="sm"] .bar-meta { block-size: var(--chint-space-padding-sm); inline-size: 40%; }
+
+/* ── Divider (prueba 2026-12-29, sin Figma) ──
+   Fila de lista con el mismo lenguaje que las subfamilias del mega menú: sin padding lateral ni radio, línea inferior
+   border/default, miniatura de 56 (size/thumbnail + space/gap/xs; TODO token) sobre color/bg/subtle radius/sm, nombre
+   role/body-strong y flecha icon/sm. Hover: nombre color/text/brand y la flecha se corre, sin fondo. */
+.item[data-divider],
+.skeleton[data-divider] {
+  gap: var(--chint-space-gap-md);
+  padding: var(--chint-space-padding-sm-md) 0;
+  border-radius: 0;
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
+}
+[data-divider] .thumb {
+  --_thumb: calc(var(--chint-size-thumbnail) + var(--chint-space-gap-xs));
+  border-radius: var(--chint-radius-sm);
+  background: var(--chint-color-bg-subtle);
+}
+.item[data-divider] .placeholder { color: var(--chint-color-icon-muted); }
+.item[data-divider] .texts { gap: 0; }
+.item[data-divider] .name { transition: color 120ms ease; }
+.item[data-divider] .arrow {
+  inline-size: var(--chint-icon-sm);
+  block-size: var(--chint-icon-sm);
+  transition: color 120ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.item[data-divider]:active { --_bg: transparent; }
+@media (hover: hover) and (pointer: fine) {
+  .item[data-divider]:hover { --_bg: transparent; }
+  .item[data-divider]:hover .name { color: var(--chint-color-text-brand); }
+  .item[data-divider]:hover .arrow { transform: translateX(var(--chint-space-gap-xs)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item[data-divider] .arrow { transition: none; }
+  .item[data-divider]:hover .arrow { transform: none; }
+}

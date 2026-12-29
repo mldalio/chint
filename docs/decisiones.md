@@ -1277,3 +1277,32 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - «Descargar todas las fichas» (ZIP armado en el navegador, sin librerías): requiere tipo de documento y familia o búsqueda.
 - Tipos de documento: Fichas técnicas, Manuales de instalación, Certificados, Planos CAD, Catálogos y Folletos. Solo las fichas tienen archivos; el resto muestra «Aún no vienen estos documentos de la base». **Pendiente (equipo):** texto para visitantes y datos de los demás tipos.
 - Se probó marcar el valor de los desplegables en azul y se descartó.
+
+## 2026-12-29 · 01 Home: «Explorá por familia» oculta (prueba)
+
+- La sección de categorías (`<chint-bento-categories>`) deja de mostrarse en la Home, a pedido de la persona. El componente y el slot `categories-heading` quedan; se vuelve a mostrar con `MOSTRAR_CATEGORIAS = true` en `home-page.js`. Orden: portada → Destacados → Soluciones → Sobre CHINT → Descargas → Preguntas frecuentes → Blog → Newsletter.
+
+## 2026-12-29 · Navbar sobre la portada de la Home (prueba)
+
+- Pedido del equipo, con referencia y sin Figma: en la Home, desde 1024, el navbar flota sobre la portada como una cápsula translúcida (radius/xl, desenfoque) a space/padding/sm-md del borde de la imagen. Logo lg blanco (On dark; azul al desplazar), sin recuadro, ítems al centro con Contacto entre ellos (no como botón aparte) y la lupa a la derecha. La lupa es un círculo blanco (el elemento destacado); Productos va como el resto y es pastilla blanca solo con el mega menú abierto. Al desplazar, la cápsula pasa a blanca (color/bg/page, borde border/subtle, elevation/card) con el logo azul, los ítems oscuros y la lupa como button/icon Primary. Mantiene el tamaño, el lugar y el logo lg: solo cambian los colores. Mega menú y buscador se abren como tarjetas debajo de la cápsula. Con el mega menú abierto, la lupa se atenúa (opacity/placeholder) para no competir con Productos abierto. Si se abre el mega menú o el buscador con la cápsula blanca, queda igual que sobre la portada: cápsula translúcida, logo y textos blancos. El velo pasa debajo del fondo de la cápsula, que desenfoca la página oscurecida. El velo cubre también el fondo de la cápsula, y en la cápsula blanca los ítems son pastillas y Productos abierto va en color/bg/subtle con texto color/text/brand, en vez del celeste fuerte.
+- Se activa con el atributo `overlay` de `<chint-navbar>` (en `demo/home.html`). Por debajo de 1024 queda la barra de siempre.
+- Para esto se sumó `tone="on-dark"` a menu/primary (Desktop) y a button/icon (Tertiary). TODO (diseño): reflejar en Figma; radio del desenfoque sin token.
+
+## 2026-12-29 · 01 Home: portada a pantalla completa (prueba)
+
+- La portada ocupa todo el ancho y todo el alto de la pantalla, sin margen ni radio (reemplaza la prueba del 2026-12-28 con margen space/padding/md y radius/xl). Alto: 90 % de la pantalla (90dvh; primero 100dvh). Desde 1024 el navbar flota encima; por debajo, se le resta layout/navbar-height.
+- La imagen se recorta con `object-fit: cover`. **Pendiente (diseño):** las portadas actuales son banners apaisados con texto a la derecha y se cortan; las definitivas tienen que tener lo importante al centro, con una versión vertical para Mobile.
+
+## 2026-12-29 · Mega menú: subfamilias en lista (prueba)
+
+- Pedido del equipo, con referencia y sin Figma: la columna de familias no cambia; a la derecha, las subfamilias dejan de ser card/family y pasan a una lista en dos columnas. Cada fila: miniatura de 56 (size/thumbnail + space/gap/xs, sin token) sobre color/bg/page con la foto en multiply (placeholder/image si no hay), nombre `role/body-strong`, cantidad `role/body-sm` en text/secondary y flecha `icon/sm`; línea inferior border/default. Hover: nombre text/brand y flecha icon/brand que se corre un poco. Toda la fila es un link.
+- La fila está armada dentro de `<chint-navbar>`, sin componente propio. Si se confirma, pasarla a un componente con su story. El drawer de Mobile y Tablet sigue con card/family. TODO (diseño): reflejar en Figma (02 Mega menu).
+
+## 2026-12-29 · Panel de búsqueda con el lenguaje del mega menú (prueba)
+
+- Las sugerencias del buscador del navbar pasan a filas de lista como las subfamilias del mega menú: línea inferior border/default, sin fondo en hover (el nombre pasa a text/brand y la flecha se corre), miniatura de 56 sobre color/bg/subtle radius/sm, nombre `role/body-strong`. Una debajo de la otra, en una sola columna. Nuevo atributo `divider` de search/suggestion.
+- Aire del panel: space/padding/xl arriba y abajo (antes xl-2xl abajo), así la barra sola queda centrada; con resultados, abajo space/padding/sm, porque «Ver todos los resultados» ya trae su padding; el enlace se alinea con el borde de la lista. TODO (diseño): reflejar en Figma (flujo 406:1261).
+
+## 2026-12-29 · 04 Productos con el navbar en cápsula (prueba)
+
+- La página de productos usa el mismo menú flotante que la Home, con `overlay="light"`: como no tiene portada, la cápsula arranca blanca (logo azul, textos oscuros, lupa celeste) y el host reserva el alto de la barra. Al abrir el mega menú o el buscador pasa al aspecto translúcido, como en la Home. Solo desde 1024; por debajo, la barra de siempre.

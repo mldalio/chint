@@ -4,7 +4,7 @@ Figma: [01 Home · 20:2](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wir
 
 Página de inicio. No es un componente de 00 Componentes: arma las secciones con componentes ya construidos. navbar y footer van en la página.
 
-Orden (2026-12-28): hero → Destacados (recuadro del ancho de la portada) → Categorías («Nuestras líneas destacadas», `<chint-bento-categories>`; slot `categories-heading`) → Soluciones (prueba) → Sobre CHINT (recuadro gris) → Descargas → Preguntas frecuentes (banda gris) → Blog → Newsletter.
+Orden (2026-12-28): hero → Destacados (recuadro del ancho de la portada) → (Categorías, «Explorá por familia», oculta desde 2026-12-29: `MOSTRAR_CATEGORIAS` en `home-page.js`) → Soluciones (prueba) → Sobre CHINT (recuadro gris) → Descargas → Preguntas frecuentes (banda gris) → Blog → Newsletter.
 
 ```html
 <chint-home-page href-template="/productos/{slug}">

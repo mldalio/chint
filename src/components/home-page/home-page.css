@@ -37,12 +37,12 @@
    Home — Desktop 2562, 1440:547), sobre color/bg/subtle. Flechas (carousel/arrow) a los lados con
    layout/gutter y puntos (carousel/dot) abajo, encima. */
 .hero { position: relative; isolation: isolate; }
-/* Prueba 2026-12-28 (referencia del equipo): a todo el ancho de la pantalla con un margen chico (space/padding/md) y radius/xl. */
-.hero-inner { padding: var(--chint-space-padding-md) var(--chint-space-padding-md) 0; }
+/* Prueba 2026-12-29: la portada ocupa todo el ancho y todo el alto de la pantalla, sin margen ni radio.
+   Alto 90 % de la pantalla (2026-12-29). Desde 1024 el navbar flota encima (overlay); por debajo, se le resta
+   layout/navbar-height. La imagen se recorta con cover: las portadas definitivas tienen que tener lo importante al centro. */
 .hero-frame {
   position: relative;
   overflow: hidden;
-  border-radius: var(--chint-radius-xl);
   background: var(--chint-color-bg-subtle);
 }
 .title {
@@ -59,11 +59,10 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  aspect-ratio: 1440 / 547;
+  block-size: calc(90dvh - var(--chint-layout-navbar-height));
 }
-/* Prueba 2026-12-28: portada más alta desde 1024 (la imagen se recorta a los costados con cover). TODO (diseño): proporción sin token. */
 @media (min-width: 1024px) {
-  .hero-track { aspect-ratio: 1440 / 600; }
+  .hero-track { block-size: 90dvh; }
 }
 .hero-track::-webkit-scrollbar { display: none; }
 .hero-track:focus-visible { outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(-2 * var(--chint-border-strong)); }
@@ -517,7 +516,6 @@ chint-button { flex: none; }
   .downloads { grid-template-columns: minmax(0, 1fr); }
   /* TODO (diseño): sin frame Mobile de la Home. El hero conserva la proporción de la imagen (sin flechas: se desliza). */
   .hero-arrow { display: none; }
-  .hero-frame { border-radius: var(--chint-radius-lg); }
   .featured-band,
   .about { border-radius: var(--chint-radius-lg); }
   .newsletter-form { flex-direction: column; align-items: stretch; }

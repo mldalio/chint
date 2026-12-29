@@ -47,3 +47,7 @@ El componente no abre ni cierra nada: quien lo usa escucha el `click` y alterna 
 - **Open:** la descripción de Figma lo nombra, pero el set no tiene variante Open (tiene Pressed). En código, Open usa el aspecto de Pressed. Confirmar o sumar la variante.
 - **Disabled:** en Secondary y Tertiary se ve igual que Default (Primary: atenuado a `opacity/disabled`, ver Tokens). Sin una diferencia visual, no se distingue de un botón activo.
 - **Anillo de foco:** igual que en button, Figma dibuja 2 px pegado; el token `border/focus` vale 1 y se usa el token.
+
+**Prueba 2026-12-29 · `tone`** (`default` · `on-dark`, solo Type Tertiary): círculo `bg/page` con ícono `icon/brand`; hover y abierto, `bg/brand-subtle`. Lo usa `<chint-navbar overlay>`. Sin Figma.
+
+**Prueba 2026-12-29 · `round`** (atributo de presencia): botón circular (`radius/full`) en cualquier Type. Lo usa la lupa de `<chint-navbar overlay>`. Sin Figma.
