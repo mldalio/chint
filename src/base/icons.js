@@ -11,7 +11,7 @@ import {
   ArrowLeft, ArrowRight, ArrowUp, ArrowDown, ArrowUpRight,
   Download, Upload, Funnel, FunnelX, Plus, Minus, Copy, Check, Share2, ZoomIn, Expand, TriangleAlert, FileText, LayoutGrid, List,
   BookOpen, Book, BadgeCheck, DraftingCompass,
-  Phone, Mail, MapPin, Info, Eye, MessageCircle,
+  Phone, Mail, MapPin, Info, Play, MessageCircle,
   Wrench, Briefcase, ShieldCheck, Users,
 } from 'lucide';
 
@@ -50,7 +50,7 @@ const ICONS = {
   'drafting-compass': DraftingCompass, // icon/cad
   'layout-grid': LayoutGrid, // icon/view-grid
   list: List, // icon/view-list
-  eye: Eye, // icon/preview: tipo «Videos» del filtro del blog
+  play: Play, // tipo «Videos» del filtro del blog (2026-12-28, antes eye)
   'message-circle': MessageCircle, // icon/chat: compartir por WhatsApp (artículo del blog)
   // Contact
   phone: Phone,
@@ -87,6 +87,16 @@ const FILLED = {
     ['path', { d: 'M24.75 15.7495V11.2495C24.754 11.1017 24.7258 10.9547 24.6676 10.8188C24.6093 10.6828 24.5223 10.5611 24.4125 10.462L16.5375 2.58704C16.4389 2.47664 16.3173 2.3892 16.1812 2.33089C16.0451 2.27258 15.898 2.24481 15.75 2.24954H4.5C3.90381 2.25132 3.33255 2.48895 2.91098 2.91052C2.48941 3.33209 2.25178 3.90335 2.25 4.49954V31.4995C2.25 32.0963 2.48705 32.6686 2.90901 33.0905C3.33097 33.5125 3.90326 33.7495 4.5 33.7495H22.5V31.4995H4.5V4.49954H13.5V11.2495C13.5018 11.8457 13.7394 12.417 14.161 12.8386C14.5825 13.2601 15.1538 13.4978 15.75 13.4995H22.5V15.7495H24.75ZM15.75 11.2495V4.94954L22.05 11.2495H15.75Z' }],
   ],
 };
+
+// Ícono «PDF» de línea, con la silueta y el trazo de Lucide (grilla de 24). No es de Lucide: allí no hay uno con la
+// palabra. Lo usa download-tile para que combine con drafting-compass y badge-check.
+ICONS['file-pdf-line'] = [
+  ['path', { d: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z' }],
+  ['path', { d: 'M14 2v4a2 2 0 0 0 2 2h4' }],
+  ['path', { d: 'M6.75 18v-6h1a1.5 1.5 0 0 1 0 3h-1' }],
+  ['path', { d: 'M10.75 12v6h.5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2Z' }],
+  ['path', { d: 'M17.75 12H15.5v6M15.5 15h1.75' }],
+];
 
 // Logos de redes (icon/social/*, Figma 830:849 · 830:866 · 830:800 · 830:820): no existen en Lucide. Trazo exportado
 // de Figma en una grilla de 20 (ver VIEWBOX), grosor 1.75 (STROKE); se dibujan con currentColor como los de Lucide.

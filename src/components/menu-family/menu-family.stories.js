@@ -42,6 +42,8 @@ export const Column = {
 
 /** Nombre largo y sin texto, en una columna de 280. */
 export const Content = {
+  // Andamiaje: incluye un caso sin texto a propósito (sin nombre accesible).
+  parameters: { a11y: { config: { rules: [{ id: 'link-name', enabled: false }] } } },
   render: () => ['desktop', 'mobile'].map((device) => box(280, `<div style="display:grid;gap:8px">
     ${item({ label: 'Dispositivos de protección contra sobretensiones y descargas atmosféricas', device, href: '#' })}
     ${item({ label: '', device, href: '#' })}

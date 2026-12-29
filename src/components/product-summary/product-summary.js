@@ -4,6 +4,7 @@
 // Size (Desktop · Desktop XL · Tablet · Mobile) no es atributo: dos columnas desde 1024, foto arriba por debajo.
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
+import '../text-eyebrow/text-eyebrow.js';
 import css from './product-summary.css?inline';
 
 const el = (tag, attrs = {}, ...children) => {
@@ -27,7 +28,8 @@ export class ChintProductSummary extends ChintElement {
     this._placeholder.setAttribute('class', 'icon placeholder');
     const media = (this._media = el('div', { class: 'media', part: 'media' }, s.image, this._placeholder));
 
-    this._category = el('div', { class: 'category role-body' }, s.category);
+    // Categoría como text/eyebrow (role/label-strong, mayúsculas por estilo, text/brand; 2026-12-28, antes role/body).
+    this._category = el('chint-text-eyebrow', { class: 'category' }, s.category);
     this._summary = el('div', { class: 'summary role-body-lg' }, s.summary);
     // Copiar código (show-copy-code): botón chico junto al nombre, que en la ficha es el código del producto.
     const copy = (this._copy = el('button', { type: 'button', class: 'copy', 'aria-label': 'Copiar código' }));

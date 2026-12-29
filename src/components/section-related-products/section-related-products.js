@@ -35,7 +35,8 @@ export class ChintSectionRelatedProducts extends ChintElement {
     this._track = el('div', { class: 'track', part: 'track', role: 'list' }, this._cardsSlot);
     const carousel = el('div', { class: 'carousel' }, this._track);
     this._dots = el('div', { class: 'dots' });
-    this._header = el('div', { class: 'header' }, this._heading);
+    // slot header: la página puede traer su propio section/heading (con su enlace); si no, se arma acá con title y link.
+    this._header = el('div', { class: 'header', part: 'header' }, el('slot', { name: 'header' }, this._heading));
     this._footer = el('div', { class: 'footer' }, this._dots);
     const inner = el('div', { class: 'inner' }, this._header, carousel, this._footer);
     this.shadowRoot.append(inner);
@@ -57,6 +58,7 @@ export class ChintSectionRelatedProducts extends ChintElement {
   }
 
   disconnectedCallback() {
+    super.disconnectedCallback();
     this._stopAutoplay();
   }
 
@@ -83,13 +85,16 @@ export class ChintSectionRelatedProducts extends ChintElement {
     return this._cardsSlot.assignedElements({ flatten: true });
   }
 
-  /** Cards por página: la cantidad de columnas que define el CSS (--per-page) según el ancho. */
+  /** Cards por página: la cantidad de columnas que define el CSS (--per-page) según el ancho. Se lee en _layout (al
+      cambiar el tamaño o las cards) y se guarda: _sync corre en cada scroll (AP-13). */
   get _perPage() {
-    return Number(getComputedStyle(this._track).getPropertyValue('--per-page')) || 1;
+    return this._perPageCache ??= Number(getComputedStyle(this._track).getPropertyValue('--per-page')) || 1;
   }
 
   _layout() {
     const cards = this._cards;
+    this._perPageCache = undefined;
+    this._step = 0;
     for (const c of cards) if (!c.hasAttribute('role')) c.setAttribute('role', 'listitem');
     const pages = Math.max(1, Math.ceil(cards.length / this._perPage));
     if (pages !== this._dots.childElementCount) {
@@ -121,19 +126,35 @@ export class ChintSectionRelatedProducts extends ChintElement {
     return card.getBoundingClientRect().left - this._track.getBoundingClientRect().left + this._track.scrollLeft;
   }
 
+  /** Distancia entre una card y la siguiente, y ancho de una card (todas iguales en la grilla del carrusel). */
+  _measure(cards) {
+    this._cardWidth = cards[0].offsetWidth;
+    // Sin dibujar todavía (ancho 0): se vuelve a medir en el próximo _sync.
+    this._step = this._cardWidth ? (cards.length > 1 ? this._pos(cards[1]) - this._pos(cards[0]) : this._cardWidth) || this._cardWidth : 0;
+  }
+
   /** Página visible según el scroll: actualiza puntos y flechas. */
   _sync() {
     const cards = this._cards;
     const pages = this._dots.childElementCount;
     if (!cards.length) return;
-    const start = this._track.scrollLeft + this._pos(cards[0]);
-    let index = cards.findIndex((c) => this._pos(c) + c.offsetWidth / 2 > start);
-    if (index < 0) index = cards.length - 1;
+    // Paso entre cards y ancho medidos en _layout: en cada scroll no se mide cada card (AP-13).
+    if (!this._step) this._measure(cards);
+    const index = !this._step ? 0 : Math.min(cards.length - 1, Math.max(0, Math.floor((this._track.scrollLeft - this._cardWidth / 2) / this._step) + 1));
     const atEnd = this._track.scrollLeft + this._track.clientWidth >= this._track.scrollWidth - 1;
     this._page = atEnd ? pages - 1 : Math.min(Math.floor(index / this._perPage), pages - 1);
     [...this._dots.children].forEach((d, i) => d.toggleAttribute('active', i === this._page));
-    this._prev.toggleAttribute('disabled', this._page === 0);
-    this._next.toggleAttribute('disabled', this._page === pages - 1);
+    const atStart = this._page === 0;
+    const atLast = this._page === pages - 1;
+    // Un botón deshabilitado pierde el foco y el foco cae en <body> (AP-04): antes se pasa a la otra flecha,
+    // que primero se habilita (con disabled no puede recibir el foco).
+    const [leaving, other, otherDisabled] = atLast ? [this._next, this._prev, atStart] : [this._prev, this._next, atLast];
+    if ((atLast || atStart) && !otherDisabled && leaving.matches(':focus-within')) {
+      other.removeAttribute('disabled');
+      other.focus();
+    }
+    this._prev.toggleAttribute('disabled', atStart);
+    this._next.toggleAttribute('disabled', atLast);
   }
 
   // TODO: intervalo sin diseño; 5 s, como un carrusel de portada.

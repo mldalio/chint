@@ -9,7 +9,7 @@ Figma: [product/summary · 1315:4993](https://www.figma.com/design/nXF3np2alZS19
 <chint-product-summary>
   <chint-breadcrumbs slot="breadcrumbs"><a href="/">Inicio</a> … <span>NXC-25 220V 50/60Hz</span></chint-breadcrumbs>
   <img slot="image" src="https://s3.coresagroup.com/CHINT/B2B/925735.png" alt="Contactor NXC-25">
-  <span slot="category">CONTACTORES</span>
+  <span slot="category">Contactores</span>
   <h1 slot="title">NXC-25</h1>
   <span slot="summary">In: 25 A · 3 polos · Aux. incorporado: 1NA + 1NC</span>
   <chint-variant-selector slot="variants" show-value show-control>…</chint-variant-selector>
@@ -23,7 +23,7 @@ Figma: [product/summary · 1315:4993](https://www.figma.com/design/nXF3np2alZS19
 | --- | --- | --- |
 | breadcrumbs | slot `breadcrumbs` | `<chint-breadcrumbs>`. |
 | Media | slot `image` | `<chint-product-media>` (en la ficha). También acepta una `<img>` suelta: el mismo panel 1:1 en `bg/subtle` con la foto entera. Sin imagen: placeholder/image sobre el panel. |
-| Category | slot `category` | `role/body` en `color/text/brand`. Sin dato, no se muestra. |
+| Category | slot `category` | Se dibuja como `<chint-text-eyebrow>`: `role/label-strong` en `color/text/brand`, en mayúsculas por estilo (2026-12-28; antes `role/body`). El dato va en caja normal. Sin dato, no se muestra. |
 | Name | slot `title` | El `<h1>` que imprime el template del CMS (`role/heading-1`). |
 | Summary | slot `summary` | `role/body-lg` en `color/text/secondary`. Sin dato, no se muestra. |
 | Variants | slot `variants` | Un `<chint-variant-selector>` por atributo. |

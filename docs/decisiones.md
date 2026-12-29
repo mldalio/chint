@@ -1118,7 +1118,7 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 
 ## 2026-12-23 · download/tile: imágenes en las hojas
 
-- Cada hoja del abanico de `<chint-download-tile>` acepta una imagen propia por slot (`sheet-front`, `sheet-left`, `sheet-right`) que reemplaza el dibujo; sin imagen queda el dibujo. En 01 Home, Lista de productos usa la portada y dos páginas interiores de la lista (`s3.coresagroup.com/CHINT/WEB/lista-productos_*.jpg`). **Pendiente (equipo):** imágenes del Catálogo general y de Material descargable.
+- Cada hoja del abanico de `<chint-download-tile>` acepta una imagen propia por slot (`sheet-front`, `sheet-left`, `sheet-right`) que reemplaza el dibujo; sin imagen queda el dibujo. En 01 Home, Lista de productos usa la portada y dos páginas interiores de la lista (`s3.coresagroup.com/CHINT/WEB/lista-productos_*.jpg`). Desde 2026-12-29 el Catálogo general hace lo mismo, en 01 Home y Descargas: portada y las páginas 124 y 58 del catálogo (contactores NXC; interruptores en caja moldeada NXM), distintas de los productos de la lista, recortadas sin marcas de corte a 724 × 1024. **Pendiente (equipo):** subir `catalogo_1.jpg` y `catalogo_2.jpg` (en `demo/assets/descargas/`) a `s3.coresagroup.com/CHINT/WEB/` antes de pegar las páginas en Webflow; imágenes de Material descargable.
 - Pedido del equipo: el escenario de las hojas pasa de `bg/brand-subtle` con trama de puntos al degradé `gradient/brand`.
 - Pedido del equipo: escenario más alto (4:3 en vez de 16:10, hojas más grandes) y sin el texto de la acción a la vista: queda solo la flecha o la descarga junto a la bajada. El texto sigue en el HTML para lectores de pantalla.
 - Pedido del equipo: vuelve el texto de la acción a la vista (con divisor y flecha); el escenario queda en 4:3.
@@ -1174,6 +1174,67 @@ Pedido del equipo, a partir de una auditoría del set menu/primary (`804:1284`) 
 - Lo mismo en el panel de filtros de 05 Descargas (Tipo de documento y Familia) y de 08 Blog (Tipo de contenido y Familia).
 - La columna de filtros de Desktop sigue aplicando al instante.
 - Modal de descargas (04 Productos y 05 Descargas): sin imagen o sin descripción aparecía el texto «null» (`replaceChildren` escribe `null` como texto); se filtran las partes vacías.
+
+## 2026-12-28 — Arreglos de la auditoría técnica de Productos y Ficha (diseño, UX, accesibilidad y performance)
+
+Solo lo que se puede resolver en el repo; lo que depende de Webflow, de infraestructura o de una decisión del equipo sigue en `auditoria/2026-12-28-productos-ficha/00-informe-final.md` (etapa 1 y preguntas abiertas; local, no se sube porque el repo es público).
+
+- **Foco (WCAG 2.4.3 y 2.4.11):** quitar un chip lleva el foco al chip que queda en su lugar (sin chips, a la grilla); la paginación no se lleva el foco si la página ya lo movió a la grilla; al llegar al extremo del carrusel de relacionados el foco pasa a la otra flecha; «Cómo leer el código» lleva el foco al panel en todos los tamaños y lo devuelve al cerrar. La hoja base deja libre el alto del navbar fijo (`scroll-margin-block-start`) al enfocar o desplazar hasta algo de un componente.
+- **ARIA:** el menú Compartir de product/media pasa a ser un disclosure (sin `role="menu"`, que prometía un teclado de menú). Las regiones `status` de las dos páginas quedan siempre en el árbol (vacías, fuera de la vista). Un `aria-expanded` que el host pierde se quita también del elemento interno.
+- **Contraste y objetivos:** segmentos de code-guide en `text/secondary` (antes `text/muted`, 2,99:1); puntos del carrusel a 24 de centro a centro (`space/gap/md`); link de section/heading con alto mínimo de 24.
+- **Reflow y texto agrandado:** el pie del carrusel deja bajar los puntos de fila en Mobile (la Ficha ya no tiene scroll horizontal a 320). navbar, results/toolbar, control/view-switcher y footer usan breakpoints en `em` (48em y 64em = 768 y 1024 con fuente de 16): si la persona agranda la fuente del navegador pasan antes al layout de Tablet o Mobile. «Ordenar por:» puede achicarse con «…».
+- **Antes del upgrade:** `src/styles/undefined.css` (en `dist/chint.css`) reserva el alto del navbar y de las páginas y oculta el contenido crudo (también el h1 del CMS) mientras el bundle carga. La demo enlaza tokens.css y undefined.css en el head, como Webflow. CLS de Productos con el bundle demorado 2 s: 0,42 → 0,013.
+- **Performance:** `texto.js` crea sus expresiones regulares una sola vez y guarda los resultados (mismo resultado en 7.824 textos del catálogo); el mega menú arma sus cards la primera vez que se abre; el carrusel mide sus cards solo al cambiar de tamaño; en la primera visita el catálogo pide sus páginas todas juntas (`catalogSizeHint` en `typesense.config.js`); los nombres de filtros quedan en `localStorage` para la visita siguiente; el bundle se minifica del todo (631 → 564 kB).
+- **Base (`ChintElement`):** `listenWhileConnected()` para listeners de `window`, `document` y `matchMedia`, que se sueltan al desconectar (las subclases que pisan `disconnectedCallback` llaman a `super`). Las propiedades asignadas antes de definir el elemento ya no se pierden. Las dos páginas no se vuelven a armar al reconectarse con el mismo producto o nivel.
+- **navbar:** el atributo de la barra compacta pasa a `data-chint-compact` (prefijo de AGENTS.md); si fallan los datos del mega menú, queda vacío sin error sin manejar.
+- **Seguridad:** `src/base/safe-url.js` (solo http, https, mailto, tel y rutas relativas) en los `href` de button y button/icon y en los links del PDF; se borró `fichaHtml` (sin uso).
+- **Pruebas:** axe en modo `error` con las reglas WCAG A y AA (`docs/storybook.md`); las stories de andamiaje apagan solo la regla que no pueden pasar, con su motivo.
+
+## 2026-12-28 — Destacados y «Nuevo» desde la base
+
+- `destacado` (int32, opcional) y `nuevo` (bool) se cargan por SKU en la planilla y llegan a Typesense por n8n. Son independientes; no son filtros ni especificaciones.
+- Destacados de 01 Home: los productos con `destacado`, de menor a mayor. Se quita el atributo `featured` de `<chint-home-page>` (la lista escrita en la página).
+- Etiqueta «Nuevo»: `<chint-tag-feature tone="accent">` (solo texto en mayúsculas con `gradient/brand`, con contraste menor que AA en el tramo claro, aceptado; se probaron `text/accent`, píldora celeste, celeste clara e índigo) en las cards y en la vista lista de 04 Productos.
+- «Ordenar por → Novedades» en 04 Productos: los nuevos primero, sin ocultar el resto. No se agregó a 05 Descargas.
+
+## 2026-12-28 — Blog de 01 Home
+
+- Pasa debajo de Preguntas frecuentes y es un carrusel a sangre (el de Destacados, `per-page="3"`), sobre blanco, con «Ver todos» arriba y puntos y flechas abajo (flechas a la derecha), sin avance automático.
+
+## 2026-12-28 — Cards y portadas del blog
+
+- Card de blog sin línea: `bg/soft` sobre blanco y `bg/page` sobre bandas grises (artículo, Nosotros, 04 Productos).
+- Portadas por tipo: video = foto real; artículo = fondo celeste claro (`bg/accent-subtle`; `bg/brand-subtle` se reserva para indicar acción) con grilla de líneas; guía = degradé azul oscuro con la misma grilla. Producto centrado y del mismo tamaño.
+- Video: play translúcido, sin filtro sobre la miniatura (se probó y se quitó: la foto es realista, en grises y neutros, con el azul de marca solo como un guiño; las de ejemplo se generaron con IA). Filtro «Videos» del blog con ícono `play` (antes `eye`).
+- La banda de abajo de 04 Productos se llama «Artículos relacionados». La ficha no la lleva.
+- TODO (equipo): un cuadro de cada video. Las fotos de `demo/assets/blog/fotos/` son de ejemplo y no se publican en el sitio.
+- TODO (tokens): desenfoque del play (`space/gap/sm`).
+
+## 2026-12-28 — Movimiento de entrada en Productos y Ficha
+
+Pasada con las skills improve-animations y find-animation-opportunities (criterio de Emil Kowalski) sobre 04 Productos y 06 Ficha. El movimiento que ya existía (press de botones, disclosure, filter/drawer, hover de card/product) estaba bien y no se tocó. Se suma movimiento solo a lo que se abre encima y aparecía de golpe:
+
+- **modal/product-downloads:** Desktop entra desde `scale(0.96)` con fundido (200 ms, `cubic-bezier(0.23, 1, 0.32, 1)`) y sale en 150 ms; Mobile, como bottom sheet, sube desde abajo y sale por el mismo borde (320 · 240 ms, curva de drawer `cubic-bezier(0.32, 0.72, 0, 1)`), igual que filter/drawer. Velo con fundido.
+- **code-guide:** igual en la entrada (popover `scale(0.97)` + fundido, hoja inferior en Mobile); cierra al instante porque se cierra al desplazar.
+- **Menú de field/dropdown («Ordenar por») y menú Compartir de product/media:** crecen desde su disparador (`transform-origin` arriba; arriba a la derecha en Compartir y en Type=text), `scale(0.97)` + fundido, 150 ms. Cerrar es instantáneo.
+- **tooltip:** solo fundido de 125 ms, sin desplazamiento.
+- **Visor de product/media:** fundido de 200 ms (sale en 150), sin escala porque ocupa toda la pantalla.
+- **«Ver los N…» de product/related-group:** las filas nuevas entran con el mismo fundido del disclosure (`reveal`, ahora exportado desde `src/base/disclosure.js`).
+- Todo con `@starting-style` (sin JS salvo «Ver los N…»), solo `opacity` y `transform`; con `prefers-reduced-motion` queda solo el fundido.
+
+Descartado a propósito: animar la grilla al filtrar, ordenar o paginar y el cambio de pestaña de la ficha (se usan muchas veces por visita y son datos que se leen); escalonar la entrada de las cards; fundido de las fotos al cargar; girar los chevrons de los acordeones (cambian de ícono y alcanza).
+
+Valores escritos a mano hasta que haya tokens de movimiento (DESIGN.md §6 y §12).
+
+## 2026-12-28 — Tamaños de texto de la ficha
+
+Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en el navegador a 390, 767, 768, 1024, 1440 y 1920).
+
+- **section/heading:** en Mobile el título ya no pasa a `role/heading-3` (ni `size="lg"` a `role/heading-2`). Los estilos ya son fluidos y el cambio por media query lo hacía saltar de 21 a 27 px en 768. Vale para todo el sitio. Figma sigue dibujando Mobile en heading-3.
+- **Pestañas de la ficha:** Size md (`role/body`, 16) en Mobile y lg desde 768. En lg, dos pestañas («Especificaciones» y «Compatibilidad (3)») sumaban 381 px y en 390 entraban 356. Con tres pestañas puede seguir haciendo falta desplazar.
+- **Categoría de product/summary:** como text/eyebrow (`role/label-strong`, mayúsculas, `text/brand`) en vez de `role/body`: separa el contexto del nombre.
+- **Sin hover en tab:** se probó una línea gris y una pastilla `bg/subtle` como menu/primary; se descartaron.
+- Pendientes (diseño): «Especificaciones» se repite como título de los datos destacados y como primera pestaña; la familia y el código se repiten en las migas, el eyebrow y el h1.
 
 ## 2026-12-28 · 01 Home: «Nuestras líneas destacadas» oculta
 

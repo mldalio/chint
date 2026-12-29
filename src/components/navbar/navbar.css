@@ -12,7 +12,7 @@
 }
 /* Prueba 2026-12-22, sin Figma: al desplazar, la barra baja a 64
    (padding sm × 2 + button/icon md: icon/lg + padding sm-md × 2). */
-:host([data-compact]) {
+:host([data-chint-compact]) {
   --chint-layout-navbar-height: calc(2 * var(--chint-space-padding-sm) + var(--chint-icon-lg) + 2 * var(--chint-space-padding-sm-md));
   --chint-navbar-menu-size: var(--chint-type-body-size);
   --chint-navbar-menu-leading: var(--chint-type-body-leading);
@@ -47,7 +47,7 @@ p { margin: 0; }
   padding-inline: var(--chint-layout-gutter);
   transition: padding 180ms ease;
 }
-:host([data-compact]) .container {
+:host([data-chint-compact]) .container {
   padding-block: var(--chint-space-padding-sm) calc(var(--chint-space-padding-sm) - var(--chint-border-default));
 }
 .home {
@@ -262,18 +262,19 @@ p { margin: 0; }
 }
 
 /* ── Mobile y Tablet (< 1024): logo md, buscar y hamburguesa; sin mega menú. ── */
-@media (min-width: 1024px) {
-  :host([data-compact]) .logo-lg { display: none; }
-  :host([data-compact]) .logo-md { display: inline-flex; }
+/* Breakpoints en em (auditoría AP-08): con 16 px de fuente base equivalen a 768 y 1024 px; si la persona agranda la fuente del navegador, el componente pasa antes al layout de Tablet o Mobile en lugar de desbordarse. */
+@media (min-width: 64em) {
+  :host([data-chint-compact]) .logo-lg { display: none; }
+  :host([data-chint-compact]) .logo-md { display: inline-flex; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 63.99em) {
   .logo-lg { display: none; }
   .logo-md { display: inline-flex; }
   .nav { display: none; }
   .menu-button { display: inline-flex; }
   .mega { display: none !important; }
 }
-@media (max-width: 767px) {
+@media (max-width: 47.99em) {
   .container { padding-inline: var(--chint-space-padding-md); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -358,7 +359,7 @@ p { margin: 0; }
 
 /* Tablet: más aire lateral y subfamilias en dos columnas.
    TODO (diseño): el padding lateral de 24 de Tablet se aproxima con space/padding/xl (fluido). */
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .view-body,
   .drawer-footer { padding-inline: var(--chint-space-padding-xl); }
   .level-cards {

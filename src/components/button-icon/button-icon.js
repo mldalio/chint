@@ -46,7 +46,11 @@ export class ChintButtonIcon extends ChintElement {
     }
     this._icon.firstElementChild?.setAttribute('class', `icon ${ICON_SIZE[size]}`);
 
-    if (!this.getAttribute('aria-label')) console.warn('[chint] <chint-button-icon> necesita aria-label', this);
+    // Un solo aviso por instancia (SD-25): update() corre en cada cambio de atributo.
+    if (!this.getAttribute('aria-label') && !this._warned) {
+      this._warned = true;
+      console.warn('[chint] <chint-button-icon> necesita aria-label', this);
+    }
   }
 }
 

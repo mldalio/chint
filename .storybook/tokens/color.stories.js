@@ -1,7 +1,8 @@
 // Fundamentos · Color. Muestras de los semánticos de color (un solo modo, Light). Clic en una muestra copia var(--chint-…).
 import { list, h, value, toHex, page } from './lib.js';
 
-export default { title: 'Fundamentos/Color', parameters: { layout: 'padded' } };
+// Muestra de tokens: incluye texto disabled y muted sobre blanco a propósito, para verlos.
+export default { title: 'Fundamentos/Color', parameters: { layout: 'padded', a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } } } };
 
 const GROUPS = [
   ['bg', 'Fondos', 'color/bg/*: fondo de página, bandas, controles y bloques de marca.'],

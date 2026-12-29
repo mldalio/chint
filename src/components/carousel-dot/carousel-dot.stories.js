@@ -30,7 +30,8 @@ export const States = {
 export const Group = {
   render: () => {
     const wrap = document.createElement('div');
-    wrap.style.cssText = 'display:flex;gap:var(--chint-space-gap-sm);align-items:center';
+    // space/gap/md: los puntos a 24 de centro a centro, como en section/related-products (WCAG 2.5.8).
+    wrap.style.cssText = 'display:flex;gap:var(--chint-space-gap-md);align-items:center';
     wrap.innerHTML = [1, 2, 3, 4, 5].map((n) => `<chint-carousel-dot aria-label="Página ${n}" ${n === 1 ? 'active' : ''}></chint-carousel-dot>`).join('');
     wrap.addEventListener('click', (e) => {
       const dot = e.target.closest('chint-carousel-dot');

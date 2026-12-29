@@ -33,6 +33,8 @@ export const Variants = {
 
 /** Título y acción largos, y sin textos. */
 export const Content = {
+  // Andamiaje: incluye un caso sin texto a propósito (sin nombre accesible).
+  parameters: { a11y: { config: { rules: [{ id: 'button-name', enabled: false }] } } },
   render: () => grid([
     ['textos largos', `<div style="width:320px">${header({ title: 'Filtrar los productos del catálogo por sus características', clear: 'Limpiar todos los filtros aplicados', 'show-clear': true })}</div>`],
     ['sin título', `<div style="width:320px">${header({ title: '', 'show-clear': true })}</div>`],

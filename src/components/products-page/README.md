@@ -11,7 +11,7 @@ Listado de productos de un nivel: Productos (todas las categorías) → categor�
 
   <!-- Banda «Videos y notas»: la imprime el CMS del blog. Sin artículos, no se muestra. -->
   <chint-section-heading slot="articles-title" show-link href="/blog">
-    <h2 slot="title">Videos sobre Disyuntores</h2>
+    <h2 slot="title">Artículos relacionados</h2>
   </chint-section-heading>
   <chint-card-blog-article slot="articles" type="video" href="/blog/…">…</chint-card-blog-article>
 </chint-products-page>

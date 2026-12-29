@@ -97,24 +97,20 @@ export class ChintProductPage extends ChintElement {
     this.shadowRoot.append(this._guide);
     this._root.addEventListener('chint:code-info', (e) => this._guide.show(this._sku, e.detail.button, null));
     this._mobile = matchMedia('(max-width: 767px)');
-    this._mobile.addEventListener('change', () => this._sizeTabs());
-  }
-
-  connectedCallback() {
-    super.connectedCallback();
-    this._onPopState = () => {
+    this.listenWhileConnected(this._mobile, 'change', () => this._sizeTabs());
+    // Atrás y adelante entre variantes: la ficha sigue a la URL.
+    this.listenWhileConnected(window, 'popstate', () => {
       const slug = this._slugFromLocation();
       if (slug && slug !== this.dataset.product) this.dataset.product = slug;
-    };
-    window.addEventListener('popstate', this._onPopState);
-  }
-
-  disconnectedCallback() {
-    window.removeEventListener('popstate', this._onPopState);
+    });
   }
 
   update(name) {
     if (name && name !== 'data-product' && name !== 'href-template') return;
+    // Al reconectarse con el mismo producto no se vuelve a armar: se conservan pestaña, foco y scroll (SD-07).
+    const key = `${this.dataset.product}|${this.getAttribute('href-template')}`;
+    if (!name && key === this._loadedKey) return;
+    this._loadedKey = key;
     this._load();
   }
 
@@ -169,7 +165,6 @@ export class ChintProductPage extends ChintElement {
     this.setAttribute('aria-busy', 'true');
     if (first) {
       this._status.textContent = T.loading;
-      this._status.hidden = false;
       this._root.replaceChildren();
       setLoading(this._skeleton, this._status, true);
     }
@@ -179,7 +174,6 @@ export class ChintProductPage extends ChintElement {
     } catch (e) {
       if (ticket !== this._ticket) return;
       console.error(e);
-      this._status.hidden = false;
       this._status.textContent = T.error;
       this.removeAttribute('aria-busy');
       setLoading(this._skeleton, this._status, false);
@@ -189,12 +183,10 @@ export class ChintProductPage extends ChintElement {
     this.removeAttribute('aria-busy');
     setLoading(this._skeleton, this._status, false);
     if (!page) {
-      this._status.hidden = false;
       this._status.textContent = T.notFound;
       return;
     }
     this._status.textContent = '';
-    this._status.hidden = true;
     this._root.replaceChildren();
     this._build(page);
     this._restoreFocus();
@@ -248,9 +240,11 @@ export class ChintProductPage extends ChintElement {
   }
 
   _sizeTabs() {
-    // tab Size lg en todas las medidas (2026-12-18): la pestaña hace de título del panel. role/heading-3 ya es
-    // tab lg: role/body-xl-strong, fluido (18 en Mobile → 20); lo que no entra se desplaza en tab/list.
-    for (const { tab } of this._tabs ?? []) tab.setAttribute('size', 'lg');
+    // tab Size lg (2026-12-18): la pestaña hace de título del panel, role/body-xl-strong (18 → 20); lo que no entra
+    // se desplaza en tab/list.
+    // 2026-12-28: md (role/body, 16) en Mobile, porque en lg dos pestañas ya no entraban en 390; lg desde 768.
+    const size = this._mobile.matches ? 'md' : 'lg';
+    for (const { tab } of this._tabs ?? []) tab.setAttribute('size', size);
   }
 
   _summary(page) {
@@ -261,7 +255,10 @@ export class ChintProductPage extends ChintElement {
       crumbs,
       // Foto del producto (siempre una, URL_Imagen): zoom, Ampliar y Compartir. Sin foto, placeholder del resumen.
       // La foto es lo más grande de la primera pantalla: se pide con prioridad alta.
-      p.image ? el('chint-product-media', { slot: 'image', 'share-title': p.sku }, img({ src: p.image, alt: p.sku, decoding: 'async', fetchpriority: 'high' })) : null,
+      // Un producto nuevo sin foto también lleva product/media, para mostrar la etiqueta sobre el placeholder.
+      p.image || p.isNew ? el('chint-product-media', { slot: 'image', 'share-title': p.sku },
+        p.image ? img({ src: p.image, alt: p.sku, decoding: 'async', fetchpriority: 'high' }) : null,
+        p.isNew ? el('chint-tag-feature', { slot: 'badge', tone: 'accent' }, 'Nuevo') : null) : null,
       p.category ? el('span', { slot: 'category' }, p.category) : null,
       // El <h1> del CMS pasa al resumen; sin él (demo), se muestra el SKU.
       el('slot', { name: 'title', slot: 'title' }, el('span', {}, p.sku)),
@@ -382,6 +379,7 @@ export class ChintProductPage extends ChintElement {
     return el('chint-card-product', { href: this._href(r.slug), 'show-copy-code': true },
       r.image ? img({ slot: 'image', src: r.image, alt: '', loading: 'lazy', decoding: 'async' }) : null,
       ...r.pills.map((p) => el('chint-tag-feature', { slot: 'pills' }, p)),
+      r.isNew ? el('chint-tag-feature', { slot: 'badge', tone: 'accent' }, 'Nuevo') : null,
       r.sku,
       r.description ? el('span', { slot: 'description' }, r.description) : null);
   }

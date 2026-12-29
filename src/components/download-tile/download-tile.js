@@ -39,12 +39,12 @@ function sheets(kind) {
   }
   // library: un archivo por hoja, con su ícono.
   const file = (name) => [el('span', 'file', {}, icon(name)), ...lines(3)];
-  return [file('drafting-compass'), file('badge-check'), file('file-pdf')];
+  return [file('drafting-compass'), file('badge-check'), file('file-pdf-line')];
 }
 
 export class ChintDownloadTile extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['kind', 'href', 'action-icon'];
+  static observedAttributes = ['kind', 'href', 'action-icon', 'layout', 'target'];
 
   render() {
     this._stage = el('div', 'stage', { 'aria-hidden': 'true' });
@@ -52,9 +52,16 @@ export class ChintDownloadTile extends ChintElement {
     this._link = el('a', 'tile', {},
       this._stage,
       el('div', 'body', {},
-        el('div', 'text', {}, slot('title'), el('div', 'description role-body', {}, slot('description'))),
+        el('div', 'text', {}, slot('title'), el('div', 'description role-body', {}, slot('description')), this._summary()),
         el('div', 'action', {}, el('span', 'action-label role-body-strong', {}, slot('action-label')), this._arrow)));
     this.shadowRoot.append(this._link);
+  }
+
+  /** Bajada corta opcional (slot summary): en Mobile con layout horizontal reemplaza a la descripción. */
+  _summary() {
+    const s = slot('summary');
+    s.addEventListener('slotchange', () => this._link.toggleAttribute('data-summary', s.assignedElements().length > 0));
+    return el('div', 'summary role-body-sm', {}, s);
   }
 
   update(name) {
@@ -73,9 +80,18 @@ export class ChintDownloadTile extends ChintElement {
           return sheet;
         })));
     }
+    this._link.dataset.layout = this.enumAttr('layout', ['vertical', 'horizontal'], 'vertical');
     const href = this.getAttribute('href');
     if (href) this._link.setAttribute('href', href);
     else this._link.removeAttribute('href');
+    const target = this.getAttribute('target');
+    if (target) {
+      this._link.setAttribute('target', target);
+      this._link.setAttribute('rel', 'noopener');
+    } else {
+      this._link.removeAttribute('target');
+      this._link.removeAttribute('rel');
+    }
     const a = icon(this.enumAttr('action-icon', ACTION_ICONS, 'arrow-right'));
     a?.classList.add('icon-md');
     this._arrow.replaceChildren(a ?? '');

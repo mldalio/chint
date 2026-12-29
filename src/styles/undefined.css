@@ -1,0 +1,34 @@
+/* Antes del upgrade (auditoría SD-03 / I7): mientras dist/chint.js no terminó de cargar, los <chint-*> son elementos
+   desconocidos y su contenido de Webflow se dibuja crudo y salta al definirse (CLS de 0,42 en Productos con el bundle
+   demorado). Estas reglas reservan el lugar y ocultan el contenido que el componente va a reubicar.
+   Solo selectores con prefijo chint- (AGENTS.md · Integración con Webflow); dejan de aplicar en cuanto se definen. */
+
+/* Navbar: el alto de la barra; sus links y botones (fuentes por slot) no se ven sueltos. */
+chint-navbar:not(:defined) {
+  display: block;
+  block-size: var(--chint-layout-navbar-height);
+  overflow: hidden;
+}
+chint-navbar:not(:defined) > * { display: none; }
+
+/* Footer: la banda oscura, sin las columnas crudas (no hay nada debajo del footer que se pueda mover). */
+chint-footer:not(:defined) {
+  display: block;
+  background: var(--chint-color-bg-inverse);
+}
+chint-footer:not(:defined) > * { display: none; }
+
+/* Páginas: el alto mínimo de src/base/page.js y todo el contenido por slot oculto (también el h1 del CMS, que sin
+   estilo se veía crudo un instante). Sigue en el HTML para buscadores; lo muestra el componente al definirse. */
+:is(chint-products-page, chint-product-page, chint-downloads-page, chint-home-page, chint-about-page,
+  chint-blog-page, chint-article-page, chint-contact-page):not(:defined) {
+  display: block;
+  min-block-size: calc(100dvh - var(--chint-layout-navbar-height));
+}
+:is(chint-products-page, chint-product-page, chint-downloads-page, chint-home-page, chint-about-page,
+  chint-blog-page, chint-article-page, chint-contact-page):not(:defined) > * {
+  display: none;
+}
+
+/* Cards de blog sueltas (fuera de una página): sin la portada a tamaño natural empujando el contenido. */
+chint-card-blog-article:not(:defined) { display: none; }

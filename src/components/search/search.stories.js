@@ -28,6 +28,8 @@ export const States = {
 
 /** Texto corto, largo y vacío; y en columnas angostas. */
 export const Content = {
+  // Andamiaje: incluye un caso sin texto a propósito (sin nombre accesible).
+  parameters: { a11y: { config: { rules: [{ id: 'link-name', enabled: false }] } } },
   render: () => `
     <chint-search href="#">Ver todos</chint-search>
     <chint-search href="#">Ver todos los resultados para “interruptor automático termomagnético 3P 25A curva C”</chint-search>

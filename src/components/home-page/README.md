@@ -7,7 +7,7 @@ Página de inicio. No es un componente de 00 Componentes: arma las secciones con
 Orden: hero → Destacados → Soluciones (prueba) → Categorías → Sobre CHINT → Blog → Descargas → Preguntas frecuentes → Newsletter.
 
 ```html
-<chint-home-page featured="nxc-09-24v-50hz nxb-63-1p-c1-6ka …" href-template="/productos/{slug}">
+<chint-home-page href-template="/productos/{slug}">
   <h1 slot="title">CHINT Argentina</h1>
   <img slot="slides" src="…" alt="…">
   <h2 slot="featured-heading">Destacados</h2>
@@ -17,13 +17,13 @@ Orden: hero → Destacados → Soluciones (prueba) → Categorías → Sobre CHI
   <p slot="about-body">Fundada en 1984, CHINT tiene presencia en más de 140 países. En Argentina, Coresa Group es el representante exclusivo de la marca.</p>
   <chint-button slot="about-action" size="lg" href="/nosotros">Conocé más</chint-button>
   <chint-stat-item slot="about-stats"><span slot="value">1984</span><span slot="label">Fundación</span></chint-stat-item>
-  <chint-section-heading slot="articles-heading" show-link href="/blog"><h2 slot="title">Blog</h2></chint-section-heading>
+  <chint-section-heading slot="articles-heading" size="lg" show-link href="/blog"><h2 slot="title">Blog</h2></chint-section-heading>
   <chint-card-blog-article slot="articles" …>…</chint-card-blog-article>
-  <chint-section-heading slot="downloads-heading"><h2 slot="title">Accesos rápidos</h2></chint-section-heading>
+  <chint-section-heading slot="downloads-heading" size="lg"><h2 slot="title">Accesos rápidos</h2></chint-section-heading>
   <chint-card-download slot="downloads" …>…</chint-card-download>
-  <h2 slot="faq-heading">Preguntas frecuentes</h2>
+  <chint-section-heading slot="faq-heading" size="lg"><h2 slot="title">Preguntas frecuentes</h2></chint-section-heading>
   <p slot="faq-body">¿No encontrás lo que buscás? Escribinos y te ayudamos.</p>
-  <a slot="faq-link" href="/contacto">Ir a Contacto →</a>
+  <chint-button slot="faq-link" type="tertiary" href="/contacto" show-right-icon right-icon="arrow-up-right">Ir a Contacto</chint-button>
   <chint-faq-item slot="faq">…</chint-faq-item>
   <img slot="newsletter-image" src="…" alt="">
   <h2 slot="newsletter-title">Suscribite al newsletter</h2>
@@ -35,7 +35,6 @@ Orden: hero → Destacados → Soluciones (prueba) → Categorías → Sobre CHI
 
 | Atributo | Valores | Notas |
 | --- | --- | --- |
-| `featured` | slugs separados por espacio | Productos de Destacados, en ese orden. Sin productos, la sección no se muestra. TODO (equipo): de dónde sale la lista. |
 | `href-template` | URL con `{slug}` | Ficha de cada producto. Por defecto `/productos/{slug}`. |
 
 ## Slots
@@ -44,7 +43,7 @@ Orden: hero → Destacados → Soluciones (prueba) → Categorías → Sobre CHI
 | --- | --- | --- |
 | `title` | `<h1>` | El hero no muestra título: el h1 queda oculto a la vista (como 07 Nosotros). |
 | `slides` | `<img alt="…">` (una por diapositiva) | Carrusel a sangre con carousel/arrow (Desktop y Tablet) y carousel/dot encima. Se desliza con el dedo; las flechas dan la vuelta. Avanza solo cada 5 s (se pausa con hover, foco o pestaña oculta; con `prefers-reduced-motion` no avanza). |
-| `featured-heading` | `<h2>` | Título de section/related-products (banda blanca), mismo tamaño que «Nuestras líneas destacadas» (`size="lg"`). |
+| `featured-heading` | `<h2>` | Título de section/related-products (banda blanca), mismo tamaño que «Explorá por familia» (`size="lg"`). |
 | `sectors-heading` · `sector-*-image` · `sector-*-title` · `sector-*-body` · `sector-*-links` | section/heading · `<img>` · `<h3>` · `<p>` · `<a>` | Prueba 2026-12-22, sin nodo en Figma. Tres paneles: Hogar, Industria, Automatización. Las fotos llegan a los bordes de la pantalla, sin gutter. Cerrado: foto con título y bajada. Hover o foco: el panel se ensancha al costado, tapa la foto, marca los bordes de arriba y abajo y muestra las macrofamilias. TODO (equipo): cuáles van en cada panel. Imágenes, bajadas y links provisorios. |
 | `about-image` · `about-eyebrow` · `about-title` · `about-body` · `about-action` · `about-stats` | `<img>` · `<p>` · `<h2>` · `<p>` · `<chint-button size="lg">` · `<chint-stat-item>` | Prueba 2026-12-22, sin nodo en Figma. Imagen a la izquierda, texto y tres datos a la derecha. En Tablet y Mobile la imagen pasa arriba. TODO (diseño): foto definitiva. |
 | `articles-heading` · `articles` | section/heading · card/blog-article | 3 · 2 · 1 columnas. |
@@ -63,7 +62,7 @@ Las secciones opcionales (hero, Sobre CHINT, Blog, Descargas, Preguntas frecuent
 
 ## Datos
 
-- Destacados: `getProductCards(slugs)` de `src/data/productos.js`.
+- Destacados: `getFeaturedCards()` de `src/data/productos.js`: los productos con `destacado` en Typesense, de menor a mayor. Sin ninguno, la sección no se muestra. Con `nuevo`, la card lleva la etiqueta «Nuevo».
 - Categorías: `getMenuFamilies()` de `src/data/familias.js` (las categorías del mega menú) con `image` provisoria (`demo/fixtures/imagenes-categorias.json`).
 
 ## Responsive
@@ -80,5 +79,5 @@ Las secciones opcionales (hero, Sobre CHINT, Blog, Descargas, Preguntas frecuent
 - Figma: newsletter dibujado a mano: velo azul al 88 % (se usa `color/bg/brand` a `opacity/pressed`), filete superior de 7 en #50c8ff (se usa `color/bg/accent` de `size/accent-width`), campo de 380 × 46 con radio 6 sin componente de campo de texto. Mensajes de validación, enviado y error sin diseño (textos provisorios).
 - Figma: las cards de Descargas muestran imagen placeholder; en código card/download Media=Icon (`book-open`, `file-text`). La tercera card repite la segunda: no se usa.
 - Tokens: alto del hero (547 en Home — Desktop 2562, se usa la proporción 1440:547). La imagen de Sobre CHINT usa la proporción 560:480 de Coresa Group en Nosotros (TODO: sin token).
-- Datos: lista de destacados, imagen de cada categoría, nombres visibles de Automatismo y Cargador de auto eléctrico (llegan en mayúsculas de la base), URL del catálogo general, respuestas de las preguntas frecuentes, destino del newsletter.
+- Datos: imagen de cada categoría, nombres visibles de Automatismo y Cargador de auto eléctrico (llegan en mayúsculas de la base), URL del catálogo general, respuestas de las preguntas frecuentes, destino del newsletter.
 - Imagen del hero de la demo pesada (2,6 MB): comprimir antes de subirla a Webflow.

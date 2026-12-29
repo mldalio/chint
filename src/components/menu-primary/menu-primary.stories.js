@@ -40,7 +40,7 @@ export const Variants = {
 /** Como lo usa el navbar: una fila de ítems en la barra. */
 export const Row = {
   render: () => `<div style="display:flex;gap:var(--chint-space-gap-lg)">
-    ${item({ label: 'Productos', submenu: true, 'aria-controls': 'x' })}
+    ${item({ label: 'Productos', submenu: true })}
     ${item({ label: 'Descargas', href: '#', current: true })}
     ${item({ label: 'Blog', href: '#' })}
     ${item({ label: 'Nosotros', href: '#' })}
@@ -50,6 +50,8 @@ export const Row = {
 
 /** Etiqueta larga y sin texto. */
 export const Content = {
+  // Andamiaje: incluye un caso sin texto a propósito (sin nombre accesible).
+  parameters: { a11y: { config: { rules: [{ id: 'link-name', enabled: false }] } } },
   render: () => grid([
     ['etiqueta larga', item({ label: 'Soluciones de protección y control eléctrico', href: '#' })],
     ['sin texto (vacío)', item({ label: '', href: '#' })],

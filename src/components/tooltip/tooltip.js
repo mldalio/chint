@@ -108,7 +108,7 @@ export class ChintTooltip extends ChintElement {
     removeEventListener('resize', this._onMove);
   }
 
-  disconnectedCallback() { this.hide(); }
+  disconnectedCallback() { super.disconnectedCallback(); this.hide(); }
 
   // Ubica la burbuja: la punta de la flecha apunta al centro del ícono; la burbuja no sale de la ventana.
   _place() {

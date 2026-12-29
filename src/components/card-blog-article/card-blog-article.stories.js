@@ -16,7 +16,8 @@ const card = ({ image, category, typeLabel, title, meta, ...props }) => `
 export default {
   title: 'Cards y bloques/card-blog-article',
   tags: ['autodocs'],
-  parameters: { docs: { description: { component: readme } } },
+  // TODO (diseño): el tag de tipo usa color/text/muted (3,2:1), a propósito según DESIGN.md §4; decisión pendiente (auditoría SD-15).
+  parameters: { docs: { description: { component: readme } }, a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } } },
   args: { type: 'video', size: 'default', href: '#', image: img, category: 'Comando motor', typeLabel: 'Video',
     title: 'Cómo montar un relé térmico NXR-25 debajo del contactor NXC-25', meta: 'Mayo 13, 2026 · 6:12 min' },
   argTypes: {

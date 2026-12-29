@@ -46,6 +46,8 @@ export const States = {
 
 /** Etiqueta larga y vacía. */
 export const Content = {
+  // Falso positivo: axe no ve el rol que el host recibe por ElementInternals (auditoría 05 §4.1).
+  parameters: { a11y: { config: { rules: [{ id: 'aria-prohibited-attr', enabled: false }] } } },
   render: () => grid([
     ['etiqueta larga', list(tab({ label: 'Especificaciones técnicas completas', active: true }))],
     ['sin texto (vacío)', list(tab({ label: '', active: true }))],

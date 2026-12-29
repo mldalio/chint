@@ -39,6 +39,8 @@ export const States = {
 
 /** Texto corto, largo y vacío; y en columna angosta. */
 export const Content = {
+  // Falso positivo: axe no ve el rol que el host recibe por ElementInternals (auditoría 05 §4.1).
+  parameters: { a11y: { config: { rules: [{ id: 'aria-prohibited-attr', enabled: false }] } } },
   render: () => grid([
     ['corto', menuOf(opt({ label: 'CAD' }))],
     ['largo', menuOf(opt({ label: 'Certificado de conformidad con la norma IEC 60947-2 para interruptores automáticos' }))],

@@ -18,7 +18,7 @@ Figma: [control/view-switcher · 446:2644](https://www.figma.com/design/nXF3np2a
 
 ## Comportamiento
 
-- Dos `<chint-button-icon>`: la vista activa en Type=Primary y la otra en Tertiary (así está en Figma). Tamaño a la altura del buscador de results/toolbar: md (48) por debajo de 1024 y lg (56) desde 1024 (2026-12-23; en Figma, sm). Íconos `list` (icon/view-list) y `layout-grid` (icon/view-grid).
+- Dos `<chint-button-icon>`: la vista activa en Type=Primary y la otra en Tertiary (así está en Figma). Tamaño a la altura del buscador de results/toolbar: md (48) por debajo de 1024 y lg (56) desde 1024 (2026-12-23; en Figma, sm). El corte es `64em`, como results/toolbar (2026-12-28). Íconos `list` (icon/view-list) y `layout-grid` (icon/view-grid).
 - Cada botón lleva `aria-pressed` y nombre accesible «Lista» o «Grilla»; el grupo se llama «Vista».
 
 ## Tokens

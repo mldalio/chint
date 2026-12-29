@@ -50,10 +50,11 @@
   min-inline-size: 0;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - (var(--per-page) - 1) * var(--chint-space-gap-md)) / var(--per-page));
+  grid-auto-columns: calc((100% - (var(--per-page) - 1) * var(--chint-section-related-products-card-gap, var(--chint-space-gap-md))) / var(--per-page));
   /* Todas las cards de la misma altura: la fila de la grilla estira cada card y sus acciones quedan abajo. */
   align-items: stretch;
-  gap: var(--chint-space-gap-md);
+  /* --chint-section-related-products-card-gap: lo pisa la página que lo usa (05 Descargas, 2026-12-28). */
+  gap: var(--chint-section-related-products-card-gap, var(--chint-space-gap-md));
   /* Aire para la sombra de las cards (el scroll horizontal recorta lo que sale del track); el margen negativo lo compensa. */
   padding-block: var(--chint-space-padding-md);
   margin-block: calc(var(--chint-space-padding-md) * -1);
@@ -65,7 +66,8 @@
 .track::-webkit-scrollbar { display: none; }
 ::slotted(*) { scroll-snap-align: start; min-inline-size: 0; }
 
-.dots { display: flex; align-items: center; justify-content: center; gap: var(--chint-space-gap-sm); }
+/* Puntos a 24 de centro a centro (8 + space/gap/md): el área táctil de 24 de cada uno no pisa la del vecino (AP-06, WCAG 2.5.8). */
+.dots { display: flex; align-items: center; justify-content: center; gap: var(--chint-space-gap-md); }
 
 /* Tablet (768–1023): 3 cards. */
 @media (max-width: 1023px) {
@@ -74,6 +76,10 @@
 /* Mobile: 1 card. */
 @media (max-width: 767px) {
   .track { --per-page: 1; }
+  /* Una card por página = muchos puntos: el pie pasa a flex y los puntos bajan de fila si no entran junto a las
+     flechas, para no generar scroll horizontal a 320 px (AP-07, WCAG 1.4.10). */
+  .footer { display: flex; align-items: center; justify-content: space-between; }
+  .footer .dots { flex: 1 1 0; min-inline-size: 0; flex-wrap: wrap; }
 }
 
 /* ── bleed (exploración 2026-12-16, TODO diseño: sin nodo en Figma) ───────────────────────────────
@@ -91,10 +97,18 @@
   padding-inline: var(--edge);
   scroll-padding-inline: var(--edge);
   box-sizing: border-box;
-  grid-auto-columns: calc((100% - 2 * var(--edge) - (var(--per-page) - 1) * var(--chint-space-gap-md)) / var(--per-page));
+  grid-auto-columns: var(--chint-section-related-products-card-size, calc((100% - 2 * var(--edge) - (var(--per-page) - 1) * var(--chint-section-related-products-card-gap, var(--chint-space-gap-md))) / var(--per-page)));
 }
 
 /* bleed: en laptop las cards no bajan de ~260 px de ancho (5 solo desde 1600). */
 @media (max-width: 1599px) { :host([bleed]) .track { --per-page: 4; } }
 @media (max-width: 1199px) { :host([bleed]) .track { --per-page: 3; } }
 @media (max-width: 767px) { :host([bleed]) .track { --per-page: 1; } }
+
+/* slot header (section/heading de la página): ocupa lo que dejan las flechas. */
+.header ::slotted(*) { flex: 1 1 auto; min-inline-size: 0; }
+
+/* per-page="3" (Blog de 01 Home): cards anchas, 3 · 2 · 1 por página. */
+:host([bleed][per-page="3"]) .track { --per-page: 3; }
+@media (max-width: 1199px) { :host([bleed][per-page="3"]) .track { --per-page: 2; } }
+@media (max-width: 767px) { :host([bleed][per-page="3"]) .track { --per-page: 1; } }

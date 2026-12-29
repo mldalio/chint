@@ -6,6 +6,13 @@
 
 const LETTER = 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ';
 const RUN = new RegExp(`[${LETTER}]+`, 'g');
+// Expresiones regulares creadas una sola vez: crearlas por palabra costaba ~220 ms de CPU en Mobile (auditoría AP-11).
+const GLUED = new RegExp(`^(\\d+-)([${LETTER}]{4,})(\\W*)$`);
+const ONE_LETTER = new RegExp(`[${LETTER}]`, 'g');
+const MEANINGFUL = new RegExp(`[${LETTER}]{4,}|\\d`);
+// Los mismos nombres (familias, tipos, descripciones) se repiten cientos de veces: el resultado se guarda por texto.
+const sentenceCache = new Map();
+const stripCache = new Map();
 
 /**
  * Siglas, unidades y marca con su forma correcta (clave en minúsculas). Se aplican siempre, también a un texto que ya
@@ -28,7 +35,7 @@ const known = (s) => s.replace(RUN, (run) => KNOWN[run.toLowerCase()] ?? run);
  */
 function formatToken(token, shouting, prev, next) {
   // «3-POLOS»: una palabra pegada a un número. El resto de los códigos («NXC-100», «380VCA», «1NA+1NC») no se toca.
-  const glued = token.match(new RegExp(`^(\\d+-)([${LETTER}]{4,})(\\W*)$`));
+  const glued = token.match(GLUED);
   if (glued) return glued[1] + glued[2].toLowerCase() + glued[3];
   if (/\d/.test(token)) return known(token);
   // El modelo que sigue a la marca («CHINT NXL») queda como viene.
@@ -52,9 +59,18 @@ function formatToken(token, shouting, prev, next) {
  */
 export function sentenceCase(input) {
   if (input === null || input === undefined) return input;
-  const text = String(input).normalize('NFC').trim();
+  const key = String(input);
+  const cached = sentenceCache.get(key);
+  if (cached !== undefined) return cached;
+  const result = formatSentence(key);
+  sentenceCache.set(key, result);
+  return result;
+}
+
+function formatSentence(input) {
+  const text = input.normalize('NFC').trim();
   if (!text) return text;
-  const letters = text.match(new RegExp(`[${LETTER}]`, 'g')) ?? [];
+  const letters = text.match(ONE_LETTER) ?? [];
   const shouting = letters.length > 0 && letters.filter(isUpper).length / letters.length >= 0.6;
   const parts = text.split(/(\s+)/);
   const wordAt = parts.map((p, i) => (/^\s*$/.test(p) ? null : i)).filter((i) => i !== null);
@@ -78,6 +94,16 @@ const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * @param {Array<string|null|undefined>} parents nombres ya formateados, del más general al más cercano
  */
 export function stripParent(text, parents) {
+  if (!text) return text;
+  const key = `${text}\u0000${parents.map((p) => p ?? '').join('\u0000')}`;
+  const cached = stripCache.get(key);
+  if (cached !== undefined) return cached;
+  const result = stripParentUncached(text, parents);
+  stripCache.set(key, result);
+  return result;
+}
+
+function stripParentUncached(text, parents) {
   let out = text;
   for (const parent of parents) {
     if (!parent || !out) continue;
@@ -90,7 +116,7 @@ export function stripParent(text, parents) {
       .replace(/\s{2,}/g, ' ')
       .replace(/^[\s\-–:,;/]+|[\s\-–:,;/]+$/g, '')
       .replace(/\s+([,;:])/g, '$1');
-    if (new RegExp(`[${LETTER}]{4,}|\\d`).test(next)) out = next.charAt(0).toUpperCase() + next.slice(1);
+    if (MEANINGFUL.test(next)) out = next.charAt(0).toUpperCase() + next.slice(1);
   }
   return out;
 }

@@ -53,9 +53,10 @@ export class ChintProductMedia extends ChintElement {
 
     const shareIcon = icon('share-2');
     shareIcon.classList.add('icon-md');
-    this._share = el('button', { class: 'tool share', part: 'share', type: 'button', 'aria-label': T.share, 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, shareIcon);
+    this._share = el('button', { class: 'tool share', part: 'share', type: 'button', 'aria-label': T.share, 'aria-expanded': 'false' }, shareIcon);
     this._share.addEventListener('click', () => this._setShareOpen(this._share.getAttribute('aria-expanded') !== 'true'));
-    this._shareMenu = el('div', { class: 'share-menu', role: 'menu', hidden: true },
+    // Disclosure con botones y links (AP-10): sin role="menu", que promete un teclado de menú (flechas) que no hay.
+    this._shareMenu = el('div', { class: 'share-menu', hidden: true },
       this._shareAction('copy', T.copy, () => this._copyLink()),
       this._shareAction('mail', T.mail),
       this._shareAction('message-circle', T.whatsapp),
@@ -88,7 +89,7 @@ export class ChintProductMedia extends ChintElement {
     });
 
     this.shadowRoot.append(
-      el('div', { class: 'stage-wrap' }, this._stage, this._tools, this._zoom),
+      el('div', { class: 'stage-wrap' }, this._stage, el('span', { class: 'badge' }, el('slot', { name: 'badge' })), this._tools, this._zoom),
       this._status,
       this._viewer,
     );
@@ -101,7 +102,12 @@ export class ChintProductMedia extends ChintElement {
   update() {}
 
   disconnectedCallback() {
-    document.removeEventListener('pointerdown', this._onDocPointer);
+    super.disconnectedCallback();
+    // Al salir del DOM: menú cerrado y sin el aviso «Copiado» pendiente (SD-24).
+    this._setShareOpen(false);
+    clearTimeout(this._copiedTimer);
+    this._copied.classList.remove('on');
+    this._status.textContent = '';
   }
 
   _readImage() {
@@ -212,8 +218,8 @@ export class ChintProductMedia extends ChintElement {
     const glyph = icon(name);
     glyph.classList.add('icon-sm');
     const item = onClick
-      ? el('button', { class: 'share-item role-body', type: 'button', role: 'menuitem' }, glyph, label)
-      : el('a', { class: 'share-item role-body', role: 'menuitem', target: '_blank', rel: 'noopener' }, glyph, label);
+      ? el('button', { class: 'share-item role-body', type: 'button' }, glyph, label)
+      : el('a', { class: 'share-item role-body', target: '_blank', rel: 'noopener' }, glyph, label);
     item.addEventListener('click', () => {
       if (onClick) onClick();
       else this._setShareOpen(false);

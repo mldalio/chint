@@ -44,7 +44,7 @@ const T = {
 const TYPES = [
   { value: '', label: 'Todos', icon: 'layout-grid' },
   { value: 'article', label: 'Artículos', icon: 'file-text' },
-  { value: 'video', label: 'Videos', icon: 'eye' },
+  { value: 'video', label: 'Videos', icon: 'play' },
   { value: 'guide', label: 'Guías', icon: 'book' },
 ];
 
@@ -146,6 +146,7 @@ export class ChintBlogPage extends ChintElement {
   }
 
   disconnectedCallback() {
+    super.disconnectedCallback();
     this._observer?.disconnect();
   }
 
