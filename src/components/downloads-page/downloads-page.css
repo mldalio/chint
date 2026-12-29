@@ -223,10 +223,8 @@
   font-weight: var(--chint-type-body-lg-weight-strong);
 }
 /* Con algo elegido, el desplegable se marca como la opción elegida de «Tipo de documento» (filter/option None):
-   fondo bg/brand-subtle y valor en strong y text/brand (2026-12-29). */
+   solo el valor en strong y text/brand, sin fondo (2026-12-29). */
 .aside-groups chint-field-dropdown[data-selected]::part(control) {
-  background: var(--chint-color-bg-brand-subtle);
-  border-color: var(--chint-color-border-brand-soft);
   color: var(--chint-color-text-brand);
 }
 .aside-groups chint-field-dropdown[data-selected]::part(value) { font-weight: var(--chint-type-body-weight-strong); }
