@@ -489,6 +489,10 @@ export class ChintDownloadsPage extends ChintElement {
     this._crumbs.hidden = !(state === 'results' || state === 'empty');
     // Con resultados o sin ellos, el encabezado queda en solo el buscador (2026-12-29).
     this._hero.toggleAttribute('data-compact', !this._crumbs.hidden);
+    // Prueba 2026-12-29: con la foto del encabezado, el navbar en cápsula va transparente sobre ella; sin la foto
+    // (con resultados o sin ellos), blanca (overlay="light"). Solo si la página usa el navbar con overlay.
+    const navbar = document.querySelector('chint-navbar[overlay]');
+    navbar?.setAttribute('overlay', this._crumbs.hidden ? '' : 'light');
     if (!this._crumbs.hidden) this._renderCrumbs();
     this._families.hidden = !(state === 'initial' || state === 'empty');
     this._families.toggleAttribute('data-empty', state === 'empty');

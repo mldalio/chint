@@ -243,9 +243,11 @@ export class ChintNavbar extends ChintElement {
       else logo.removeAttribute('tone');
     }
     // La lupa queda circular también al desplazar (solo cambia de color).
-    this._searchButton.toggleAttribute('round', this.hasAttribute('overlay') && !!this._mq?.matches);
+    const capsule = this.hasAttribute('overlay') && !!this._mq?.matches;
+    this._searchButton.toggleAttribute('round', capsule);
     for (const b of [this._searchButton, this._menuButton]) {
-      b.setAttribute('type', overlay ? 'tertiary' : 'primary');
+      // En la cápsula (transparente o blanca) la lupa es un círculo con aro, sin fondo (2026-12-29).
+      b.setAttribute('type', overlay || (capsule && b === this._searchButton) ? 'tertiary' : 'primary');
       if (overlay) b.setAttribute('tone', 'on-dark');
       else b.removeAttribute('tone');
     }

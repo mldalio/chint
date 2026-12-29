@@ -99,3 +99,5 @@ El estado sale de la URL (`docs/urls.md`):
 Cards de tipo de documento (estado inicial): card/family md con un ícono glass (`<chint-icon-glass>`) por tipo. Orden: Fichas técnicas, Manuales de instalación, Certificados (ícono IRAM), Planos CAD, Catálogos y Folletos. **Sin nodo en Figma.**
 
 - TODO (equipo): el aviso de los tipos sin archivos usa lenguaje interno («de la base»); revisarlo antes de publicar.
+
+**Prueba 2026-12-29 · navbar en cápsula:** si la página tiene un `<chint-navbar overlay>`, el componente le pone `overlay=""` (transparente sobre la foto) en el estado inicial y `overlay="light"` con resultados o sin ellos. Desde 1024 la foto sube detrás del navbar y el texto baja `layout/navbar-height`.
