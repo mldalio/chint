@@ -594,3 +594,8 @@ export function bindFichaDownload(host, sheet) {
     openFichaTecnica(sheet);
   });
 }
+
+/** El PDF de una ficha como archivo, sin abrirlo (para el ZIP de Descargas). Sin foto si no se puede leer. */
+export async function fichaPdfFile(sheet) {
+  return { name: fileName(sheet.sku), bytes: buildFichaPdf(sheet, await loadImage(sheet.image)) };
+}
