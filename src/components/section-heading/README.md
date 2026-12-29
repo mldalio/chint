@@ -19,13 +19,13 @@ Figma: [section/heading · 642:16384](https://www.figma.com/design/nXF3np2alZS19
 | Link | slot `link` | texto | Por defecto «Ver todos» (texto de Figma). |
 | Show link | `show-link` | booleano | En Figma viene activado; en código, desactivado por defecto (atributo de presencia). El enlace se ve solo con `show-link` y `href`. |
 | — | `href`, `target` | URL, `_blank` | Con `target="_blank"` se agrega `rel="noopener"`. El ícono es icon/external-link (`arrow-up-right`). |
-| Breakpoint | — | — | No es prop: `@media (max-width: 767px)` apila el enlace y pasa el título a `role/heading-3`. |
+| Breakpoint | — | — | No es prop: `@media (max-width: 767px)` apila el enlace. El título no cambia de estilo: `role/heading-2` ya es fluido (24 → 32). Figma dibuja Mobile en `role/heading-3` (2026-12-28). |
 
 - section/header (`573:1114`) está deprecado en Figma y no se construye: se usa este.
 
 ## Tokens
 
-- Título `role/heading-2` (Mobile `role/heading-3`) en `color/text/primary`. Enlace `role/label-lg-strong` en `color/text/link` (hover `color/text/link-hover`), ícono `icon/sm`.
+- Título `role/heading-2` (fluido, 24 en Mobile → 32; desde 2026-12-28 sin pasar a `role/heading-3` en Mobile, que lo hacía saltar en 768) en `color/text/primary`. Enlace `role/label-lg-strong` en `color/text/link` (hover `color/text/link-hover`), ícono `icon/sm`.
 - Acento `size/accent-width` × `size/accent-height` en `gradient/brand-vertical`, radio `radius/xs`. Gaps `space/gap/md` y `space/gap/sm`.
 
 ## Pendientes (TODO)
@@ -33,5 +33,5 @@ Figma: [section/heading · 642:16384](https://www.figma.com/design/nXF3np2alZS19
 - El componente accent (`421:2476`) no está construido aparte: se dibuja dentro de este.
 - El texto del Link y el ícono «external-link» sugieren otra página; si abre en pestaña nueva, la página pone `target="_blank"`.
 
-- `size="lg"` (2026-12-16, `TODO` Figma): título en `role/heading-1` (Mobile `role/heading-2`). Lo usa «Nuestras líneas destacadas» en 01 Home.
+- `size="lg"` (2026-12-16, `TODO` Figma): título en `role/heading-1` (fluido, 32 → 40). Lo usa «Nuestras líneas destacadas» en 01 Home.
 - Acento con radio `radius/2xs` (2026-12-16, antes `radius/xs`; `TODO` Figma): esquinas apenas redondeadas, como button/icon y el logo.

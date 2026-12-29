@@ -77,17 +77,18 @@
 }
 .summary { color: var(--chint-color-text-secondary); }
 
-/* Copiar código: junto al nombre, alineado con su primera línea; ícono icon/sm en icon/muted, área táctil de 24. */
-/* Sin wrap: con el nombre en dos líneas, Copiar queda junto a la primera y no baja solo a otra fila. */
-.title { display: flex; align-items: flex-start; column-gap: var(--chint-space-gap-sm); }
-.title ::slotted([slot="title"]) { min-inline-size: 0; }
+/* Copiar código: ícono icon/sm en icon/muted, área táctil de 24, pegado a la última palabra del nombre.
+   2026-12-28: el h1 va en línea y Copiar lo sigue. Antes el h1 era un bloque en una fila flex y ocupaba todo el ancho
+   aunque el nombre se cortara antes, así que el ícono quedaba en el extremo del contenedor. */
+.title { text-wrap: balance; }
+.title ::slotted([slot="title"]) { display: inline; }
 .copy {
   display: inline-grid;
   place-items: center;
-  flex: none;
+  vertical-align: middle;
   inline-size: var(--chint-icon-lg);
   block-size: var(--chint-icon-lg);
-  margin-block-start: calc((var(--chint-type-heading-1-leading) - var(--chint-icon-lg)) / 2);
+  margin-inline-start: var(--chint-space-gap-sm);
   padding: 0;
   border: 0;
   border-radius: var(--chint-radius-xs);
