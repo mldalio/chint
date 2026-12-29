@@ -352,3 +352,13 @@ export async function getProductCards(slugs) {
 
 // Para otros accesos de src/data/ (buscador, listado, descargas): los mismos nombres visibles y la misma card.
 export { familyName, macroName, groupRows, card as productCard };
+
+/**
+ * Datos de la ficha técnica de varios productos (descarga en ZIP de Descargas). Las especificaciones se piden en tandas.
+ * @param {string[]} skus
+ */
+export async function getFichaSheets(skus) {
+  const [{ bySku }, specs] = await Promise.all([loadCatalog(), getSpecs(skus)]);
+  return skus.map((s) => bySku.get(s)).filter(Boolean)
+    .map((p) => productSheet(p, specGroups(p, { especificaciones: specs.get(p.sku) })));
+}

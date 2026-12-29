@@ -12,13 +12,14 @@ export default {
   title: 'Controles y formularios/dropdown-option',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
-  args: { label: 'Fichas técnicas', value: 'fichas', selected: false, disabled: false, unavailable: false },
+  args: { label: 'Fichas técnicas', value: 'fichas', selected: false, disabled: false, unavailable: false, 'show-meta': false },
   argTypes: {
     label: { control: 'text', description: 'Label (contenido)' },
     value: { control: 'text', description: 'Valor que envía el campo (por defecto, el texto)' },
     selected: { control: 'boolean', description: 'State=Selected. Una sola por menú' },
     disabled: { control: 'boolean', description: 'No se puede elegir' },
     unavailable: { control: 'boolean', description: 'No se puede elegir; muestra «No disponible» (slot meta)' },
+    'show-meta': { control: 'boolean', description: 'Muestra siempre el slot meta (por ejemplo una cantidad)' },
   },
   render: (args) => menuOf(opt(args)),
 };
@@ -34,6 +35,7 @@ export const States = {
     ['disabled', menuOf(opt({ label: 'Fichas técnicas', value: 'a', disabled: true }))],
     ['unavailable', menuOf(opt({ label: 'CAD', value: 'a', unavailable: true }))],
     ['unavailable · meta propio', menuOf(`<chint-dropdown-option slot="options" unavailable>CAD<span slot="meta">Sin stock</span></chint-dropdown-option>`)],
+    ['show-meta · cantidad', menuOf(`<chint-dropdown-option slot="options" show-meta>Riel DIN<span slot="meta">252</span></chint-dropdown-option>`)],
   ], { min: 320 }),
 };
 

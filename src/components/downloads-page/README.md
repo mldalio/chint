@@ -11,8 +11,8 @@ El estado sale de la URL (`docs/urls.md`):
 | Estado | URL | Qué se ve |
 | --- | --- | --- |
 | Inicial | `/descargas` | Encabezado de búsqueda → catálogo general y lista de productos (download-tile horizontal) → «Explorá por tipo de documento» → «Explorá por familia» (carrusel de cards con foto) → preguntas frecuentes → CTA (2026-12-28). |
-| Con resultados | `?q=NXC-25` · `?familia=riel-din` · `?ver=todos` | Columna con los filtros Tipo de documento y Familia (filter/group Divider en la columna y Box en el drawer, con filter/option Control=None, como 08 Blog: la elegida en `bg/brand-subtle` con texto de marca; primera opción «Todos» / «Todas las familias»; 2026-12-18) + results/toolbar + lista de filas (exploración 2026-12-17: sin grilla ni selector de vista). «Ver descargas» de cada fila abre modal/product-downloads. Paginación híbrida de 24. → CTA. |
-| Con resultados · por tipo (exploración) | `?tipo=ficha-tecnica` | Lo abre la card «Fichas técnicas» de «Explorá por tipo de documento». Una fila por documento con «Descargar ficha»: baja el PDF directo, sin modal. Filtro «Tipo de documento» (como Familia; los tipos sin archivos en 0 y deshabilitados) («Todos» vuelve al modo producto, sin salir del listado). Escribir «ficha técnica» o «fichas» en el buscador aplica el filtro. |
+| Con resultados | `?q=NXC-25` · `?familia=riel-din` · `&subfamilia=…` · `&producto=…` · `?ver=todos` | Migas y buscador (sin foto) → columna de filtros (en Mobile y Tablet, filter/drawer) + cantidad y lista de filas. «Ver descargas» abre modal/product-downloads. → CTA. |
+| Con resultados · por tipo | `?tipo=ficha-tecnica` · `manual` · `certificado` · `plano-cad` · `catalogo` · `folleto` | Fichas técnicas: una fila por documento con «Descargar ficha» y, con familia o búsqueda, «Descargar todas las fichas» (ZIP). Los demás tipos todavía no tienen archivos: «Aún no vienen estos documentos de la base». Escribir el nombre del tipo en el buscador aplica el filtro. |
 | Sin resultados | `?q=NXC-25-220X` | Aviso «No encontramos documentos para «…»» con «¿Quisiste decir …?», ideas y acciones → «O explorá por familia» → CTA. |
 
 - La búsqueda del encabezado filtra en el lugar (sin recargar) y guarda `q` en la URL. Elegir una familia (card o filtro) guarda `familia`.
@@ -42,9 +42,13 @@ El estado sale de la URL (`docs/urls.md`):
 
 > **Fila de resultados (exploración 2026-12-17, sin nodo en Figma; con botón desde 2026-12-18).** Card de línea con miniatura de 120 (`size/thumbnail-lg` × 1,5, sin token; 80 en Mobile), código `role/body-lg-strong` (link a la ficha), descripción `role/body` en `text/secondary` (hasta 2 líneas) y button Secondary md: «Ver descargas» (modal) o «Descargar ficha» con `download`. En modo documento, debajo de la descripción, una pastilla tag/feature con el tipo y el formato («Ficha técnica · PDF»). Sin las pastillas de características del producto.
 >
-> **Tipo de documento y Familia** se eligen en la columna: no son filtros aplicados, así que la barra no muestra chips ni «Borrar filtros» (2026-12-18). Elegir «Todos» o «Todas las familias» (o «Borrar filtros» del drawer) sin texto buscado deja la lista completa (`?ver=todos`), no vuelve al estado inicial.
+> **Filtros** (2026-12-29): «Tipo de documento» es una lista; Familia y Subfamilia son `field/dropdown` Size=sm siempre visibles (elegir una subfamilia completa la familia) y «Tipo de producto» aparece cuando la subfamilia lo tiene, como en 04 Productos. Etiquetas con el estilo del título de filter/group, una línea entre bloques con 24 px a cada lado. No son filtros aplicados: sin chips ni «Borrar filtros» en la barra.
+>
+> **Sin «Ordenar por»** (2026-12-29): código A–Z o, con texto buscado, relevancia.
+>
+> **Descarga en ZIP:** necesita un tipo de documento y una familia o una búsqueda (sin eso serían las fichas de todo el catálogo). Los PDF se generan en el navegador y se juntan con `src/base/zip.js`.
 
-**Migas** (con resultados y sin resultados, 2026-12-28): Inicio / Descargas / lo elegido (familia, tipo de documento o «Resultados para «…»»). «Descargas» vuelve a la página inicial.
+**Migas** (con resultados y sin resultados, 2026-12-29): Descargas / tipo de documento / familia / subfamilia / tipo de producto, o «Resultados para «…»». «Descargas» vuelve a la página inicial; no llevan «Inicio».
 
 ## Atributos
 
@@ -71,7 +75,8 @@ El estado sale de la URL (`docs/urls.md`):
 `src/data/descargas.js`:
 
 - `getDownloadFamilies()`: las familias (Macro_Familia) con productos que tienen descargas, con su cantidad. Detalle de la card: «N productos» (Figma dice «N documentos», pero la base tiene un archivo por producto).
-- `searchDownloads({ query, family, sort })`: productos con descargas para la búsqueda (código, descripción o familia) y la familia, conteos por familia y la búsqueda sugerida.
+- `searchDownloads({ query, family, subfamily, productType, sort })`: productos para la búsqueda y los niveles, opciones de cada nivel con sus cantidades, la búsqueda sugerida y `view(selección)` (la usa el drawer).
+- `getFichaSheets(skus)` (`productos.js`) y `fichaPdfFile(sheet)` (`ficha-tecnica.js`): los PDF del ZIP.
 - Las descargas de cada producto (modal): `getProductDownloads` de `src/data/productos.js`.
 
 ## Responsive
@@ -91,4 +96,6 @@ El estado sale de la URL (`docs/urls.md`):
 - Tokens: velo del encabezado al 55 % (se usa `opacity/scrim`, mismo valor); ancho de 960 del buscador (se usa 2 × `layout/measure-wide`); radio de 6 del aviso (`radius/sm`); gap de 6 de las ideas; paddings y gaps del encabezado escritos a mano.
 - URL de la página de resultados del buscador general (`results-href`; provisoria `/productos`, 03 Buscador y resultados).
 
-Cards de tipo de documento (estado inicial): card/family md con un ícono glass (`<chint-icon-glass>`) por tipo, sin título, apenas debajo del encabezado (2026-12-18). **Provisorio, sin nodo en Figma**: solo Fichas técnicas lleva link; el resto queda sin link hasta que la base tenga esos archivos.
+Cards de tipo de documento (estado inicial): card/family md con un ícono glass (`<chint-icon-glass>`) por tipo. Orden: Fichas técnicas, Manuales de instalación, Certificados (ícono IRAM), Planos CAD, Catálogos y Folletos. **Sin nodo en Figma.**
+
+- TODO (equipo): el aviso de los tipos sin archivos usa lenguaje interno («de la base»); revisarlo antes de publicar.

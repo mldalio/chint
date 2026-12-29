@@ -10,7 +10,7 @@ import css from './dropdown-option.css?inline';
 
 export class ChintDropdownOption extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['selected', 'disabled', 'unavailable'];
+  static observedAttributes = ['selected', 'disabled', 'unavailable', 'show-meta'];
 
   constructor() {
     super();
@@ -52,7 +52,7 @@ export class ChintDropdownOption extends ChintElement {
   update() {
     const { selected, selectable } = this;
     this._label.className = `label ${selected ? 'role-body-strong' : 'role-body'}`;
-    this._meta.hidden = !this.unavailable;
+    this._meta.hidden = !this.unavailable && !this.hasAttribute('show-meta');
     this._check.style.display = selected ? '' : 'none';
     this.internals.ariaSelected = String(selected);
     this.internals.ariaDisabled = String(!selectable);

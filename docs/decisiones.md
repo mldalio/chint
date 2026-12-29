@@ -1268,3 +1268,12 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - Productos destacados: se ven 3 cards y un pedazo de la cuarta (3,4 por vista), difuminada hacia la derecha con una máscara; al final del recorrido no hay difuminado.
 - Sobre CHINT («CHINT en Argentina…»): mismo recuadro `bg/soft` que Productos destacados (ancho de la portada, `radius/xl`).
 - Orden: portada → Destacados → líneas → Soluciones → Sobre CHINT → Descargas → Blog → Preguntas frecuentes → Newsletter.
+
+## 2026-12-29 · Descargas: filtros por nivel y descarga en ZIP
+
+- Con resultados o sin ellos, el encabezado queda en migas y buscador (sin foto); las migas arrancan en «Descargas».
+- Filtros: tipo de documento en lista; Familia y Subfamilia en desplegables siempre visibles y Tipo de producto cuando existe (los tres niveles de 04 Productos).
+- Sin «Ordenar por».
+- «Descargar todas las fichas» (ZIP armado en el navegador, sin librerías): requiere tipo de documento y familia o búsqueda.
+- Tipos de documento: Fichas técnicas, Manuales de instalación, Certificados, Planos CAD, Catálogos y Folletos. Solo las fichas tienen archivos; el resto muestra «Aún no vienen estos documentos de la base». **Pendiente (equipo):** texto para visitantes y datos de los demás tipos.
+- Se probó marcar el valor de los desplegables en azul y se descartó.
