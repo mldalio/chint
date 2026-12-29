@@ -1303,7 +1303,25 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - Las sugerencias del buscador del navbar pasan a filas de lista como las subfamilias del mega menú: línea inferior border/default, sin fondo en hover (el nombre pasa a text/brand y la flecha se corre), miniatura de 56 sobre color/bg/subtle radius/sm, nombre `role/body-strong`. Una debajo de la otra, en una sola columna. Nuevo atributo `divider` de search/suggestion.
 - Aire del panel: space/padding/xl arriba y abajo (antes xl-2xl abajo), así la barra sola queda centrada; con resultados, abajo space/padding/sm, porque «Ver todos los resultados» ya trae su padding; el enlace se alinea con el borde de la lista. TODO (diseño): reflejar en Figma (flujo 406:1261).
 
-## 2026-12-29 · 04 Productos y 05 Descargas con el navbar en cápsula (prueba)
+## 2026-12-29 · 04 Productos, 05 Descargas y 07 Nosotros con el navbar en cápsula (prueba)
 
 - 05 Descargas: en el estado inicial la foto del encabezado sube hasta arriba de la pantalla y la cápsula va transparente sobre ella, como en la Home; con resultados o sin ellos (sin foto), la cápsula es blanca (`<chint-downloads-page>` cambia el atributo `overlay` del navbar).
+- 07 Nosotros usa el navbar con `overlay` (transparente) sobre su portada, como la Home (ver «07 Nosotros rehecho»).
 - Las páginas de productos y de descargas usan el mismo menú flotante que la Home, con `overlay="light"`: como no tiene portada, la cápsula arranca blanca (logo azul, textos oscuros, lupa celeste) y el host reserva el alto de la barra. Al abrir el mega menú o el buscador pasa al aspecto translúcido, como en la Home. Solo desde 1024; por debajo, la barra de siempre.
+
+## 2026-12-29 · 07 Nosotros rehecho con el lenguaje de la Home y Descargas (prueba)
+
+- Pedido del equipo: rehacer la página por completo, con el mismo lenguaje que 01 Home y 05 Descargas, y con una portada del mismo tamaño que la de Descargas. Sin nodo en Figma (antes, rediseño «About» `855:88`).
+- Orden: portada → tarjeta de datos → Sobre CHINT → Nuestras líneas → Coresa Group → blog → Accesos rápidos.
+- **Portada:** la de 05 Descargas (foto a sangre con velo `bg/brand` a `opacity/scrim`, onda de marca, padding `space/padding/5xl` y, desde 1024, el alto del navbar arriba porque la cápsula flota encima). El h1 ahora se ve (`role/heading-1` en `text/inverse`), con bajada `role/body` y dos botones lg `tone="on-dark"`. Mide lo mismo que la de Descargas en Desktop (468 px a 1440); en Mobile queda más alta porque la bajada es más larga y los botones van apilados. Foto: el depósito de Coresa Group (provisoria).
+- **Datos:** una tarjeta blanca (`radius/xl`, `elevation/overlay`) que se monta `space/section/2xs` sobre la onda, con cuatro stat/item Divider lg (1984, +140 países, 2010, +5.000 productos: datos que ya estaban en los textos de la página).
+- **Sobre CHINT:** recuadro `bg/soft` como «Sobre CHINT» de la Home, con texto, badge/certification (IRAM, UL, TÜV, DEKRA) y el mapa de presencia (`<chint-world-map>`).
+- **Nuestras líneas:** reemplaza la grilla de card/family por la lista del mega menú (miniatura `size/thumbnail-lg` con el collage de la categoría, nombre, cantidad de productos y flecha, con línea divisoria), en 3 · 2 · 1 columnas.
+- **Coresa Group:** imagen y texto en dos columnas, con eyebrow «Representante exclusivo»; los tres datos (stat/item Divider lg) debajo, a todo el ancho, separados por una línea. «Conocer Coresa Group» lleva a https://coresagroup.com/.
+- **Accesos rápidos:** en un recuadro `bg/soft` con card/family md (título, bajada y flecha) en lugar de card/download.
+- text/eyebrow suma la variable `--chint-text-eyebrow-color` para usarlo sobre fondos oscuros.
+- **Pendiente (diseño):** dibujarla en Figma; foto de la portada definitiva; proporción de la imagen de Coresa (16:10) sin token.
+
+## 2026-12-29 · Cápsula del navbar con el ancho máximo de la página (prueba)
+
+- La cápsula (`overlay`) no pasa de `layout/max-width` y queda centrada: a los costados toma el mayor entre `layout/gutter` y el margen que deja el ancho máximo, así queda alineada con el contenido también en pantallas de más de 1440 (por ejemplo, 1920). El mega menú y el panel de búsqueda siguen su ancho.

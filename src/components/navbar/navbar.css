@@ -439,7 +439,9 @@ p { margin: 0; }
     --overlay-inset: var(--chint-layout-gutter);
     /* Arriba más pegado que a los costados (2026-12-29): space/padding/sm-md. */
     inset-block-start: var(--overlay-top, var(--chint-space-padding-sm-md));
-    inset-inline: var(--overlay-inset);
+    /* Ancho máximo del contenido (2026-12-29): la cápsula no pasa de layout/max-width y queda centrada, alineada con
+       el contenido de la página. El % es del ancho de la ventana (bloque contenedor del position: fixed). */
+    inset-inline: max(var(--overlay-inset), calc((100% - var(--chint-layout-max-width)) / 2));
     block-size: auto;
     border: 0;
     border-radius: var(--chint-radius-xl);
