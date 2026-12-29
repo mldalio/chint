@@ -226,9 +226,11 @@
    elección: valor en strong y text/brand, sin fondo; la flecha queda gris (2026-12-29). */
 .aside-groups chint-field-dropdown::part(control) { color: var(--chint-color-text-brand); }
 .aside-groups chint-field-dropdown::part(value) { font-weight: var(--chint-type-body-weight-strong); }
-/* Línea entre desplegables, como la que separa «Tipo de documento» (color/border/default). */
-.aside-groups chint-field-dropdown + chint-field-dropdown {
-  padding-block-start: var(--chint-space-padding-lg);
+/* Una línea (color/border/default) entre todos los bloques de filtros, con el mismo aire arriba y abajo:
+   space/gap/xl del contenedor + space/padding/xl del bloque (24 → 32). */
+.aside-groups { gap: var(--chint-space-gap-xl); }
+.aside-groups > * + * {
+  padding-block-start: var(--chint-space-padding-xl);
   border-block-start: var(--chint-border-default) solid var(--chint-color-border-default);
 }
 .main { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); min-inline-size: 0; }

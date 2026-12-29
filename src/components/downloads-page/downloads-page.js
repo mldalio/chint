@@ -579,7 +579,7 @@ export class ChintDownloadsPage extends ChintElement {
       { value: '', label: T.allTypes, count: total },
       ...DOC_TYPES.map((t) => ({ value: t.slug, label: t.name, count: t.one ? total : 0 })),
     ];
-    const docType = el('chint-filter-group', { type: drawer ? 'box' : 'divider', open: true, 'show-divider': !drawer || null },
+    const docType = el('chint-filter-group', { type: drawer ? 'box' : 'divider', open: true },
       el('span', { slot: 'title' }, T.docTypes),
       types.map((f) => {
         const selected = f.value === (sel.type ?? '');
