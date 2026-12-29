@@ -59,8 +59,8 @@ const T = {
   allSubfamilies: 'Todas las subfamilias',
   allProductTypes: 'Todos los tipos',
   zipNeedsFamily: (all) => `Elegí una familia para ${all.toLowerCase()}.`,
-  // Contenido de los archivos simulados (simulate-documents, solo demo).
-  sample: (kind, sku) => `DOCUMENTO DE EJEMPLO\n\n${kind} de ${sku}.\nTodavía no hay archivo real para este tipo de documento.\n`,
+  noDocuments: 'Aún no vienen estos documentos de la base.',
+  applyNone: 'Ver resultados',
   zipProgress: (i, n) => `Preparando ${fmt.format(i)} de ${fmt.format(n)}…`,
   zipDone: (n) => `ZIP descargado: ${fmt.format(n)} archivos.`,
   zipError: 'No se pudo armar el ZIP. Probá de nuevo.',
@@ -101,20 +101,20 @@ const T = {
 
 // «Explorá por tipo de documento»: un ícono glass plano por tipo (src/base/icons-glass.js). Sin nodo en Figma todavía.
 // TODO (diseño): nodo de la sección. TODO (equipo): textos de cada tipo. TODO (datos): la base solo tiene la ficha técnica
-// (real); los demás tipos no tienen archivos, así que sus cards quedan sin link y sin resultados. Con el atributo
-// `simulate-documents` (solo demo, para ver cómo quedaría) todos los tipos tienen un archivo de ejemplo.
+// (real). Los demás tipos se pueden elegir, pero no listan productos: muestran que todavía no vienen de la base.
+// Catálogos y Folletos van al final (2026-12-29).
 const DOC_TYPES = [
   // one · many · kind · action · all: textos del modo documento.
   { slug: 'ficha-tecnica', name: 'Fichas técnicas', detail: 'Datos y medidas de cada producto', icon: 'datasheet', real: true,
     one: 'ficha técnica', many: 'fichas técnicas', kind: 'Ficha técnica', action: 'Descargar ficha', all: 'Descargar todas las fichas' },
-  { slug: 'catalogo', name: 'Catálogos', detail: 'Cada línea de producto completa', icon: 'catalog',
-    one: 'catálogo', many: 'catálogos', kind: 'Catálogo', action: 'Descargar catálogo', all: 'Descargar todos los catálogos' },
   { slug: 'manual', name: 'Manuales de instalación', detail: 'Montaje y puesta en marcha', icon: 'manual',
     one: 'manual', many: 'manuales', kind: 'Manual de instalación', action: 'Descargar manual', all: 'Descargar todos los manuales' },
   { slug: 'certificado', name: 'Certificados', detail: 'Conformidad IRAM y CE', icon: 'iram',
     one: 'certificado', many: 'certificados', kind: 'Certificado', action: 'Descargar certificado', all: 'Descargar todos los certificados' },
   { slug: 'plano-cad', name: 'Planos CAD', detail: 'Dimensiones y modelos 2D y 3D', icon: 'cad',
     one: 'plano CAD', many: 'planos CAD', kind: 'Plano CAD', action: 'Descargar plano', all: 'Descargar todos los planos' },
+  { slug: 'catalogo', name: 'Catálogos', detail: 'Cada línea de producto completa', icon: 'catalog',
+    one: 'catálogo', many: 'catálogos', kind: 'Catálogo', action: 'Descargar catálogo', all: 'Descargar todos los catálogos' },
   { slug: 'folleto', name: 'Folletos', detail: 'Resumen comercial de cada línea', icon: 'document',
     one: 'folleto', many: 'folletos', kind: 'Folleto', action: 'Descargar folleto', all: 'Descargar todos los folletos' },
 ];
@@ -128,8 +128,6 @@ const download = (blob, name) => {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 };
 const fileSafe = (text) => text.replace(/[\\/:*?"<>|]+/g, '-');
-/** Archivo de ejemplo de un tipo sin datos (simulate-documents). Es texto, para que no pase por un documento real. */
-const sampleFile = (type, sku) => ({ name: `${fileSafe(`${type.kind} ${sku} (ejemplo)`)}.txt`, bytes: new TextEncoder().encode(T.sample(type.kind, sku)) });
 
 const el = (tag, attrs = {}, ...children) => {
   const n = document.createElement(tag);
@@ -221,7 +219,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._types = el('section', { class: 'types', hidden: true }, inner('',
       slot('types-heading'),
       el('div', { class: 'family-grid' }, DOC_TYPES.map((t) => {
-        const card = el('chint-card-family', { size: 'md', layout: 'leading', 'show-image': true, ...(this._available(t) ? { 'show-arrow': true, href: `/descargas?tipo=${t.slug}` } : {}) },
+        const card = el('chint-card-family', { size: 'md', layout: 'leading', 'show-image': true, 'show-arrow': true, href: `/descargas?tipo=${t.slug}` },
           el('chint-icon-glass', { slot: 'image', icon: t.icon, size: 'lg' }), t.name, el('span', { slot: 'detail' }, t.detail));
         card.style.setProperty('--chint-size-thumbnail', 'var(--chint-size-thumbnail-lg)');
         return card;
@@ -337,7 +335,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._subfamily = q.get('subfamilia') || null;
     this._productType = q.get('producto') || null;
     this._all = q.get('ver') === 'todos';
-    this._type = DOC_TYPES.find((t) => this._available(t) && t.slug === q.get('tipo'))?.slug ?? null;
+    this._type = DOC_TYPES.find((t) => t.slug === q.get('tipo'))?.slug ?? null;
     // Un link con ?q=ficha técnica también llega con el filtro aplicado.
     const typed = this._matchType(this._query);
     if (typed) { this._type = typed.slug; this._query = ''; }
@@ -366,7 +364,7 @@ export class ChintDownloadsPage extends ChintElement {
     const norm = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
     const text = norm(q);
     if (!text) return null;
-    return DOC_TYPES.find((t) => this._available(t) && [t.name, t.kind, t.one, t.many, t.slug.replace(/-/g, ' ')].some((n) => norm(n) === text)) ?? null;
+    return DOC_TYPES.find((t) => [t.name, t.kind, t.one, t.many, t.slug.replace(/-/g, ' ')].some((n) => norm(n) === text)) ?? null;
   }
 
   _setType(slug) {
@@ -403,8 +401,8 @@ export class ChintDownloadsPage extends ChintElement {
   /** Tipo de documento elegido (modo documento) o null (modo producto). */
   _docType() { return DOC_TYPES.find((t) => t.slug === this._type) ?? null; }
 
-  /** ¿Hay archivos de este tipo? Hoy solo fichas técnicas; con simulate-documents, todos. */
-  _available(type) { return Boolean(type.real) || this.hasAttribute('simulate-documents'); }
+  /** Tipo elegido que todavía no tiene archivos en la base: se avisa en lugar de listar productos. */
+  _missing(slug = this._type) { const t = DOC_TYPES.find((d) => d.slug === slug); return Boolean(t) && !t.real; }
 
   _currentSort() { return this._query.trim() ? 'relevancia' : 'codigo-asc'; }
 
@@ -584,14 +582,14 @@ export class ChintDownloadsPage extends ChintElement {
     const total = view.products.length;
     const types = [
       { value: '', label: T.allTypes, count: total },
-      ...DOC_TYPES.map((t) => ({ value: t.slug, label: t.name, count: this._available(t) ? total : 0 })),
+      ...DOC_TYPES.map((t) => ({ value: t.slug, label: t.name, count: t.real ? total : null })),
     ];
     const docType = el('chint-filter-group', { type: drawer ? 'box' : 'divider', open: true },
       el('span', { slot: 'title' }, T.docTypes),
       types.map((f) => {
         const selected = f.value === (sel.type ?? '');
-        const opt = el('chint-filter-option', { slot: 'options', control: 'none', name: `${prefix}-tipo`, value: f.value || 'all', selected: selected || null, 'show-count': true, hidden: f.count === 0 && !selected ? true : null },
-          f.label, el('span', { slot: 'count' }, fmt.format(f.count)));
+        const opt = el('chint-filter-option', { slot: 'options', control: 'none', name: `${prefix}-tipo`, value: f.value || 'all', selected: selected || null, 'show-count': f.count != null || null, hidden: f.count === 0 && !selected ? true : null },
+          f.label, f.count != null ? el('span', { slot: 'count' }, fmt.format(f.count)) : null);
         opt.addEventListener('change', () => { if (opt.checked) pick({ type: f.value || null }); });
         return opt;
       }));
@@ -624,15 +622,19 @@ export class ChintDownloadsPage extends ChintElement {
     if (!this._data) return;
     const sel = this._draft ?? this._currentFilters();
     this._replaceKeepingFocus(this._drawerGroups, this._filterGroups('drawer', sel));
-    this._drawerApply.textContent = T.apply(this._data.view(sel).products.length);
+    this._syncApply(sel);
   }
 
   /** Elegir en el drawer cambia el borrador, sin aplicarlo. */
   _pickDraft(changes) {
     this._draft = this._merge(this._draft, changes);
     // El tipo de documento no cambia las cantidades: sin rearmar, el foco queda en la opción elegida.
-    if ('type' in changes) return;
+    if ('type' in changes) { this._syncApply(this._draft); return; }
     this._renderDrawerFilters();
+  }
+
+  _syncApply(sel) {
+    this._drawerApply.textContent = this._missing(sel.type) ? T.applyNone : T.apply(this._data.view(sel).products.length);
   }
 
   /** Aplica el borrador del drawer (como elegir en la columna). */
@@ -650,7 +652,9 @@ export class ChintDownloadsPage extends ChintElement {
   _syncBulk() {
     const total = this._data.products.length;
     const type = this._docType();
+    const missing = this._missing();
     const bounded = Boolean(this._data.family || this._query.trim());
+    this._bulk.hidden = missing;
     // Cambiar de filtros cancela un ZIP en curso.
     this._zipJob = null;
     this._zipButton.hidden = !(type && total > 0 && bounded);
@@ -669,12 +673,6 @@ export class ChintDownloadsPage extends ChintElement {
     this._zipButton.setAttribute('disabled', '');
     this._zipStatus.textContent = T.zipProgress(0, skus.length);
     try {
-      if (type.slug !== 'ficha-tecnica') {
-        download(zipBlob(skus.map((sku) => sampleFile(type, sku))), `${fileSafe(name)}.zip`);
-        this._zipStatus.textContent = T.zipDone(skus.length);
-        this._zipButton.removeAttribute('disabled');
-        return;
-      }
       const sheets = await getFichaSheets(skus);
       const files = [];
       let next = 0;
@@ -712,6 +710,12 @@ export class ChintDownloadsPage extends ChintElement {
     const shown = products.slice((this._from - 1) * PAGE_SIZE, this._page * PAGE_SIZE);
 
     const type = this._docType();
+    this._list.dataset.mode = type ? 'document' : 'product';
+    if (this._missing()) {
+      this._paging.hidden = true;
+      this._list.replaceChildren(el('p', { class: 'list-empty role-body' }, T.noDocuments));
+      return;
+    }
     this._countText.textContent = type ? T.countDocs(total, type, this._query.trim()) : T.count(total, this._query.trim());
     this._more.hidden = this._page >= pages;
     // En celular, solo «Cargar más» (como 04 Productos).
@@ -720,7 +724,6 @@ export class ChintDownloadsPage extends ChintElement {
     this._pagination.setAttribute('total', pages);
     this._pagination.setAttribute('current', this._page);
 
-    this._list.dataset.mode = type ? 'document' : 'product';
     if (!shown.length) {
       this._list.replaceChildren(el('p', { class: 'list-empty role-body' }, T.empty));
       return;
@@ -748,11 +751,11 @@ export class ChintDownloadsPage extends ChintElement {
     const texts = el('div', { class: 'drow-texts' },
       el('a', { class: 'drow-title role-body-lg-strong', href: this._href(p.slug) }, p.sku),
       p.description ? el('span', { class: 'drow-detail role-body' }, p.description) : null,
-      type ? el('span', { class: 'drow-kind' }, el('chint-tag-feature', {}, type.real ? `${type.kind} · PDF` : `${type.kind} · Ejemplo`)) : null);
+      type ? el('span', { class: 'drow-kind' }, el('chint-tag-feature', {}, `${type.kind} · PDF`)) : null);
     const act = el('chint-button', type
       ? { class: 'drow-act', type: 'secondary', size: 'md', 'show-right-icon': true, 'right-icon': 'download', 'aria-label': T.rowLabel(action, p.sku) }
       : { class: 'drow-act', type: 'secondary', size: 'md', 'aria-label': T.rowLabel(action, p.sku) }, action);
-    return el('article', { class: 'drow', 'data-slug': p.slug, 'data-sku': p.sku }, thumb, texts, act);
+    return el('article', { class: 'drow', 'data-slug': p.slug }, thumb, texts, act);
   }
 
   /** Acción de la fila: modal (modo producto) o descarga directa (modo documento). */
@@ -762,11 +765,6 @@ export class ChintDownloadsPage extends ChintElement {
     if (!row) return;
     const slug = row.dataset.slug;
     const type = this._docType();
-    if (type && !type.real) {
-      const file = sampleFile(type, row.dataset.sku);
-      download(new Blob([file.bytes], { type: 'text/plain' }), file.name);
-      return;
-    }
     if (type) {
       // La pestaña se abre en el clic (si no, el navegador la bloquea) y el PDF se arma cuando llegan los datos.
       openFichaTecnica(getProductDownloads(slug).then((d) => d?.files.find((f) => f.sheet)?.sheet ?? null));
@@ -790,15 +788,6 @@ export class ChintDownloadsPage extends ChintElement {
         if (f.sheet) bindFichaDownload(row, f.sheet);
         return row;
       }),
-      ...(this.hasAttribute('simulate-documents') ? DOC_TYPES.filter((t) => !t.real).map((t) => {
-        const row = el('chint-document-row', { icon: t.icon === 'iram' ? 'certificate' : (t.icon === 'document' ? 'catalog' : t.icon), generate: true }, t.kind, el('span', { slot: 'meta' }, 'Ejemplo'));
-        row.addEventListener('click', (e) => {
-          e.preventDefault();
-          const file = sampleFile(t, p.sku);
-          download(new Blob([file.bytes], { type: 'text/plain' }), file.name);
-        });
-        return row;
-      }) : []),
     ].filter(Boolean));
     this._modal.show();
   }
