@@ -23,6 +23,7 @@ export default {
   argTypes: {
     type: { control: 'inline-radio', options: ['video', 'article'], description: 'Type: video agrega el play sobre la imagen' },
     size: { control: 'inline-radio', options: ['default', 'featured'], description: 'Size' },
+    layout: { control: 'inline-radio', options: ['vertical', 'horizontal'], description: 'horizontal: fila de la vista Lista (08 Blog)' },
     href: { control: 'text', description: 'Publicación (link del título, cubre la card)' },
     image: { control: 'text', description: 'Slot image (URL)' },
     category: { control: 'text', description: 'Slot category' },
@@ -59,4 +60,14 @@ export const Row = {
     ${card({ ...args, title: 'Guía completa para el arranque estrella-triángulo de motores trifásicos con contactores NXC y relé térmico NXR' })}
     ${card({ ...args, })}
   </div>`,
+};
+
+/** Layout=horizontal: filas de la vista Lista de 08 Blog (Tablet y Mobile), con título largo y sin imagen. */
+export const Horizontal = {
+  args: { layout: 'horizontal' },
+  render: (args) => box(350, [
+    card(args),
+    card({ ...args, type: 'article', typeLabel: 'Artículo', title: 'Guía completa para el arranque estrella-triángulo de motores trifásicos con contactores NXC y relé térmico NXR' }),
+    card({ ...args, image: '' }),
+  ].join('')),
 };

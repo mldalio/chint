@@ -39,11 +39,11 @@ export const WithoutSearch = { args: { 'show-search': false, 'show-view': false,
 /** Como 04 Productos: buscador en el banner; cantidad a la izquierda, orden sin caja y vista a 48. */
 export const SortText = { args: { 'show-search': false, 'sort-type': 'text' } };
 
-/** Ancho de Mobile: el buscador a todo el ancho y Filtros debajo (la vista solo en Tablet). */
+/** Ancho de Mobile: el buscador a todo el ancho y Filtros debajo, con contador y texto. */
 export const Narrow = {
   render: () => `
     <div style="max-inline-size:390px;outline:1px dashed #ccc">
-      <chint-results-toolbar show-search show-count show-sort show-filters show-applied>
+      <chint-results-toolbar show-search show-count show-sort show-view show-filters filters-count="1" show-applied>
         <chint-search-bar slot="search" layout="compact" placeholder="Buscar"></chint-search-bar>
         <span slot="count">24 de 247 productos</span>
         <chint-field-dropdown slot="sort" name="orden-m">

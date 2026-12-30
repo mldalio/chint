@@ -107,3 +107,20 @@
 /* El link del título cubre toda la card. */
 .link::after { content: ""; position: absolute; inset: 0; z-index: 0; }
 
+
+/* Layout=horizontal (vista Lista de 08 Blog): portada cuadrada a la izquierda, sin caja; una línea separa cada fila, como las
+   filas de 04 Productos y 05 Descargas. */
+[data-layout="horizontal"].card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-md);
+  padding-block: var(--chint-space-padding-md);
+  background: none;
+  border: 0;
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-none);
+}
+[data-layout="horizontal"] .media { flex: none; inline-size: calc(var(--chint-size-thumbnail-lg) * 1.25); aspect-ratio: 1; border-radius: var(--chint-radius-md); }
+[data-layout="horizontal"] .play { inline-size: var(--chint-size-thumbnail-xs); block-size: var(--chint-size-thumbnail-xs); }
+[data-layout="horizontal"] .content { min-inline-size: 0; padding: var(--chint-space-padding-none); }
+[data-layout="horizontal"] :is(.header, .text) { gap: var(--chint-space-gap-sm); }

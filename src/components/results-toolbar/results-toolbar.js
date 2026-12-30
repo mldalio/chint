@@ -4,7 +4,8 @@
 // En Tablet y Mobile, la cantidad y «Ordenar por» van en la fila de arriba; sin cantidad, el orden baja a la de Filtros.
 // Desktop (≥ 1024): buscador (slot search, todo el ancho que queda) · orden · vista; debajo, solo con filtros aplicados, los
 // chips (slot applied) y «Borrar filtros».
-// Mobile (< 1024, variante Mobile también en Tablet): buscador; Filtros · vista en Tablet; chips.
+// Mobile (< 1024, variante Mobile también en Tablet): buscador; Filtros · orden · vista; chips. En Mobile, con cantidad y
+// orden, la vista sube a la fila de la cantidad: en 390 px no entran los tres controles juntos (2026-12-30).
 // Breakpoint de Figma = media query. Las áreas de la grilla se arman según lo visible, así no quedan filas vacías.
 import { ChintElement } from '../../base/chint-element.js';
 import '../button/button.js';
@@ -89,11 +90,9 @@ export class ChintResultsToolbar extends ChintElement {
     const n = parseInt(this.getAttribute('filters-count'), 10) || 0;
     this._search.hidden = !this.hasAttribute('show-search');
     this._filters.hidden = !this.hasAttribute('show-filters');
-    // Con filtros aplicados: ícono + contador, sin texto (Figma, Mobile). El nombre accesible lleva la cantidad.
+    // Con filtros aplicados se suma el contador; «Filtros» se lee siempre (2026-12-30; antes, ícono y número solos).
     this._filters.toggleAttribute('show-counter', n > 0);
     this._counter.textContent = n > 0 ? String(n) : '';
-    if (n > 0) this._filtersText.remove();
-    else if (!this._filtersText.isConnected) this._filters.append(this._filtersText);
     if (n > 0) this._filters.setAttribute('aria-label', `Filtros (${n})`);
     else this._filters.removeAttribute('aria-label');
     this._applied.hidden = !this.hasAttribute('show-applied');
@@ -106,11 +105,14 @@ export class ChintResultsToolbar extends ChintElement {
     this._layout();
   }
 
+  /** Lleva el foco al botón Filtros. */
+  focusFilters() { this._filters.focus(); }
+
   /** Áreas de la grilla según el ancho y lo que está visible. Siempre dos columnas: contenido (1fr) y control (auto). */
   _layout() {
     if (!this._toolbar) return;
     const compact = this._compact.matches;
-    const view = !this._view.hidden && !this._mobile.matches;
+    const view = !this._view.hidden;
     const search = !this._search.hidden;
     // En Desktop, Filtros no se muestra (los filtros están en la columna lateral).
     const filters = compact && !this._filters.hidden;
@@ -126,13 +128,15 @@ export class ChintResultsToolbar extends ChintElement {
       // Con cantidad (05 Descargas): fila de arriba con la cantidad a la izquierda y el orden al extremo derecho.
       // En Mobile la cantidad ocupa toda la fila y el orden baja junto a Filtros: en 390 px no entran lado a lado.
       const upSort = count && sort && !this._mobile.matches;
-      if (count) rows.push(row3('count', upSort ? 'sort' : 'count', upSort ? 'sort' : 'count'));
-      // Buscador a todo el ancho; Filtros (izquierda) · orden (si no subió con la cantidad) · vista (solo Tablet); chips.
+      const upView = this._mobile.matches && count && sort && view;
+      if (count) rows.push(row3('count', upSort ? 'sort' : 'count', upSort ? 'sort' : (upView ? 'view' : 'count')));
+      // Buscador a todo el ancho; Filtros (izquierda) · orden (si no subió con la cantidad) · vista (si no subió); chips.
       if (search) rows.push(row3('search', 'search', 'search'));
       const lowSort = sort && !upSort;
-      if (filters || view || lowSort) {
-        const b = lowSort ? 'sort' : (view ? 'view' : (filters ? 'filters' : '.'));
-        rows.push(row3(filters ? 'filters' : '.', b, view ? 'view' : b));
+      const lowView = view && !upView;
+      if (filters || lowView || lowSort) {
+        const b = lowSort ? 'sort' : (lowView ? 'view' : (filters ? 'filters' : '.'));
+        rows.push(row3(filters ? 'filters' : '.', b, lowView ? 'view' : b));
       }
     }
     // Desktop (2026-12-23): una fila con el buscador (todo el ancho que queda) y «Ordenar por» · vista al

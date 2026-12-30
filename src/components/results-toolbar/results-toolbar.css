@@ -33,10 +33,8 @@
 /* «Borrar filtros» va en el pie del panel de filtros en Tablet y Mobile. */
 .toolbar[data-compact] .clear { display: none; }
 
-/* Breakpoints en em (auditoría AP-08): con 16 px de fuente base equivalen a 768 y 1024 px; si la persona agranda la fuente del navegador, el componente pasa antes al layout de Tablet o Mobile en lugar de desbordarse. */
-@media (max-width: 47.99em) {
-  .view { display: none !important; }
-}
+/* Breakpoints en em (auditoría AP-08), en el JS: con 16 px de fuente base equivalen a 768 y 1024 px; si la persona agranda la
+   fuente del navegador, el componente pasa antes al layout de Tablet o Mobile en lugar de desbordarse. */
 
 /* Desktop (2026-12-23): dos columnas. Buscador (1fr) y «Ordenar por» · vista (auto) en la misma fila,
    chips debajo. Filas y columnas las pone el JS. Antes (2026-12-22) la barra copiaba las columnas de la grilla de cards

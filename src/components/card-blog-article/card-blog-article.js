@@ -9,6 +9,7 @@ import css from './card-blog-article.css?inline';
 
 const TYPES = ['video', 'article'];
 const SIZES = ['default', 'featured'];
+const LAYOUTS = ['vertical', 'horizontal'];
 
 const el = (tag, attrs = {}, ...children) => {
   const n = document.createElement(tag);
@@ -35,7 +36,7 @@ const slot = (name) => el('slot', name ? { name } : {});
 
 export class ChintCardBlogArticle extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['type', 'size', 'href'];
+  static observedAttributes = ['type', 'size', 'layout', 'href'];
 
   render() {
     // Media: imagen por slot; en video, el play es decorativo (la duración va en el texto de Meta).
@@ -78,6 +79,8 @@ export class ChintCardBlogArticle extends ChintElement {
     const size = this.enumAttr('size', SIZES, 'default');
     this._card.dataset.type = type;
     this._card.dataset.size = size;
+    // Horizontal (2026-12-30, sin Figma): fila de la vista Lista de 08 Blog.
+    this._card.dataset.layout = this.enumAttr('layout', LAYOUTS, 'vertical');
     this._play.style.display = type === 'video' ? '' : 'none';
     // Título en bold y del mismo tamaño en los dos tamaños: role/body-lg-strong-tight (18/24).
     this._title.className = 'title role-body-lg-strong-tight';

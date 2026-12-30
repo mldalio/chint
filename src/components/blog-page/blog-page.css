@@ -141,7 +141,9 @@ chint-filter-drawer > chint-filter-group + chint-filter-group {
 @media (max-width: 1023px) {
   .body { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-xl-2xl); }
   .groups { display: none; }
-  .toolbar, .chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm); }
+  .toolbar { display: block; }
+  /* La cantidad va en la barra. */
+  .count { display: none; }
   .grid,
   .families-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -157,3 +159,7 @@ chint-filter-drawer > chint-filter-group + chint-filter-group {
 }
 /* Opciones alineadas con el título del grupo, que va después del ícono glass (como 04 Productos). */
 .groups chint-filter-option { margin-inline-start: calc(var(--chint-space-padding-sm-md) * 2); }
+/* Vista Lista (Tablet y Mobile): cards horizontales una debajo de otra, separadas por su línea. */
+@media (max-width: 1023px) {
+  .grid[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-none); }
+}

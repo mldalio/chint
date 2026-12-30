@@ -18,6 +18,8 @@ import '../filter-option/filter-option.js';
 import '../filter-drawer/filter-drawer.js';
 import '../button/button.js';
 import '../chip-filter/chip-filter.js';
+import '../results-toolbar/results-toolbar.js';
+import { getView, setView } from '../../base/view-preference.js';
 import '../card-family/card-family.js';
 import { heroCrumbs, heroCrumbsCss } from '../breadcrumbs/hero-crumbs.js';
 import { attachSuggestions, suggestionsCss } from '../search-results/suggestions.js';
@@ -32,8 +34,8 @@ const DESTACAR = false;
 const T = {
   search: 'Buscar por producto',
   filters: 'Filtros',
-  filtersCount: (n) => `Filtros (${n})`,
-  removeChip: (label) => `Quitar filtro ${label}`,
+  chip: (label, value) => `${label}: ${value}`,
+  removeChip: (label, value) => `Quitar filtro ${label}: ${value}`,
   type: 'Tipo de contenido',
   family: 'Familia de producto',
   allFamilies: 'Todas las familias',
@@ -59,6 +61,7 @@ const GROUP_ICONS = { type: 'file-text', family: 'layout-grid' };
 
 const PAGE = 9; // 3 filas de 3 (Figma)
 const MOBILE = window.matchMedia('(max-width: 767px)');
+const COMPACT = window.matchMedia('(max-width: 1023px)');
 
 const el = (tag, attrs = {}, ...children) => {
   const n = document.createElement(tag);
@@ -84,7 +87,7 @@ export class ChintBlogPage extends ChintElement {
 
     const inner = (cls, ...children) => el('div', { class: `inner ${cls}` }, ...children);
 
-    // Buscador (search/bar) y, por debajo de 1024, el botón Filtros (button Secondary md con icon/filters, el mismo que results/toolbar).
+    // Buscador (search/bar) y, por debajo de 1024, results/toolbar (cantidad, Filtros, vista y chips), como 04 Productos.
     this._search = el('chint-search-bar', { name: 'q', placeholder: T.search, 'aria-label': T.search, value: this._state.query || null });
     // Mobile: Layout=Compact, como 04 Productos y 05 Descargas (2026-12-30).
     const layoutSearch = () => this._search.setAttribute('layout', MOBILE.matches ? 'compact' : 'horizontal');
@@ -100,8 +103,15 @@ export class ChintBlogPage extends ChintElement {
       none: T.emptyQuery,
     });
     this.listenWhileConnected(document, 'pointerdown', this._suggestions.outside, { capture: true });
-    const filtersButton = this._filtersButton = el('chint-button', { type: 'secondary', size: 'md', class: 'filters-button', 'show-left-icon': true }, this._filtersCount = el('span', { slot: 'counter' }), T.filters);
-    filtersButton.addEventListener('click', () => {
+    this._view = getView('grid');
+    this._toolbarCount = el('span', { slot: 'count' });
+    this._toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-count': true, 'show-filters': true, 'show-view': true, 'active-view': this._view }, this._toolbarCount);
+    this._toolbar.addEventListener('chint:view', (e) => {
+      this._view = e.detail.view;
+      setView(this._view);
+      this._apply();
+    });
+    this._toolbar.addEventListener('chint:filters', () => {
       this._draft = { type: this._state.type, family: this._state.family };
       this._renderFilters();
       this._drawer.show();
@@ -131,7 +141,7 @@ export class ChintBlogPage extends ChintElement {
       this._renderFilters();
     });
     const aside = el('aside', { class: 'aside', 'aria-label': T.filters },
-      el('div', { class: 'toolbar' }, filtersButton, this._chips = el('div', { class: 'chips' })), this._asideGroups);
+      this._toolbar, this._asideGroups);
 
     // Columna principal: títulos, destacados, grilla y «Ver más».
     this._featured = el('div', { class: 'featured' }, slot('featured'));
@@ -174,6 +184,7 @@ export class ChintBlogPage extends ChintElement {
     this._observer = new MutationObserver(() => this._collect());
     this._observer.observe(this, { childList: true });
     this.listenWhileConnected(MOBILE, 'change', () => this._apply());
+    this.listenWhileConnected(COMPACT, 'change', () => this._apply());
     this.listenWhileConnected(window, 'popstate', () => this._readUrl());
 
     this._collect();
@@ -304,20 +315,20 @@ export class ChintBlogPage extends ChintElement {
 
   /** Chips de lo elegido (Tablet y Mobile, donde los filtros no están a la vista). */
   _renderChips() {
-    const had = this._chips.contains(this.shadowRoot.activeElement);
-    const active = ['type', 'family'].filter((k) => this._state[k]);
-    this._chips.replaceChildren(...active.map((key) => {
-      const label = this._optionList(key).find((o) => o.value === this._state[key])?.label ?? this._state[key];
-      const chip = el('chint-chip-filter', { selected: true, 'show-close': true, 'aria-label': T.removeChip(label) }, label);
+    const old = [...this._toolbar.querySelectorAll('[slot="applied"]')];
+    const had = old.some((c) => c.matches(':focus-within'));
+    for (const c of old) c.remove();
+    const chips = ['type', 'family'].filter((k) => this._state[k]).map((key) => {
+      const value = this._optionList(key).find((o) => o.value === this._state[key])?.label ?? this._state[key];
+      const chip = el('chint-chip-filter', { slot: 'applied', selected: true, 'show-close': true, 'aria-label': T.removeChip(T[key], value) }, T.chip(T[key], value));
       chip.addEventListener('change', () => this._set({ [key]: '' }));
       return chip;
-    }));
-    if (had) (this._chips.firstElementChild ?? this._filtersButton).focus();
-    const n = active.length;
-    this._filtersCount.textContent = n || '';
-    this._filtersButton.toggleAttribute('show-counter', n > 0);
-    if (n) this._filtersButton.setAttribute('aria-label', T.filtersCount(n));
-    else this._filtersButton.removeAttribute('aria-label');
+    });
+    this._toolbar.append(...chips);
+    this._toolbar.toggleAttribute('show-applied', chips.length > 0);
+    if (chips.length) this._toolbar.setAttribute('filters-count', chips.length);
+    else this._toolbar.removeAttribute('filters-count');
+    if (had) queueMicrotask(() => (chips[0] ? chips[0].focus() : this._toolbar.focusFilters()));
   }
 
   _apply() {
@@ -325,6 +336,9 @@ export class ChintBlogPage extends ChintElement {
     const { type, family, query } = this._state;
     const filtered = Boolean(type || family || query.trim());
     const mobile = MOBILE.matches;
+    // Vista Lista (Tablet y Mobile, 2026-12-30): las mismas cards en horizontal.
+    const list = COMPACT.matches && this._view === 'list';
+    this._grid.dataset.view = list ? 'list' : 'grid';
 
     // Destacados: solo sin filtros ni búsqueda; con filtros, son una publicación más de la grilla.
     let shown = 0;
@@ -336,6 +350,8 @@ export class ChintBlogPage extends ChintElement {
       if (p.card.slot !== wantSlot) p.card.slot = wantSlot;
       const size = featured && !mobile ? 'featured' : 'default';
       if (p.card.getAttribute('size') !== size) p.card.setAttribute('size', size);
+      if (list && !featured) p.card.setAttribute('layout', 'horizontal');
+      else p.card.removeAttribute('layout');
       if (match && !featured) total += 1;
       const visible = match && (featured || (shown < this._limit && ++shown));
       p.card.hidden = !visible;
@@ -344,7 +360,7 @@ export class ChintBlogPage extends ChintElement {
     this._more.hidden = shown >= total;
     const results = this._posts.filter((p) => this._matches(p)).length;
     const q = query.trim();
-    this._count.textContent = results ? T.posts(results) : q ? T.emptyQuery(q) : T.empty;
+    this._toolbarCount.textContent = this._count.textContent = results ? T.posts(results) : q ? T.emptyQuery(q) : T.empty;
     this._count.toggleAttribute('data-empty', !results);
     this._clear.hidden = Boolean(results) || !filtered;
     this._clear.textContent = q ? T.clearSearch : T.clear;

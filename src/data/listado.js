@@ -22,11 +22,12 @@ import names from './nombres-familias.json';
 /** Clave del filtro «Tipo de producto» (subfamilias «Categoría» de una familia). */
 export const TYPE_FILTER = 'subfamily';
 /**
- * Clave del filtro «Subfamilia»: la subfamilia de la base cuando distingue productos que ningún atributo distingue
- * (el tamaño de un fusible, el calibre de un accesorio). TODO (equipo): nombre visible; hoy «Subfamilia».
+ * Clave del filtro «Variante»: la subfamilia de la base cuando distingue productos que ningún atributo distingue
+ * (el tamaño de un fusible, el calibre de un accesorio). Se llamaba «Subfamilia», igual que el
+ * nivel de arriba, y en el panel salían dos (2026-12-30). TODO (equipo): confirmar el nombre visible.
  */
 export const SUBFAMILY_FILTER = 'sub_familia';
-const SUBFAMILY_LABEL = 'Subfamilia';
+const SUBFAMILY_LABEL = 'Variante';
 
 const collator = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
 
@@ -203,7 +204,7 @@ function scopeProducts(listing, selection) {
  * Claves de los filtros que se muestran con la selección actual.
  *   Productos y categoría: los de listing.filters, fijos.
  *   Familia «Filtros»: los de atributos de la familia (≥ 2 valores, cargados en ≥ 50 %) y, si la subfamilia distingue
- *     algo que ningún atributo distingue, «Subfamilia».
+ *     algo que ningún atributo distingue, «Variante».
  *   Familia «Categoría»: «Tipo de producto» (de elección única, siempre uno elegido: cleanSelection pone el primero) y,
  *     debajo, lo mismo que arriba pero para los productos de ese tipo (así «Polos» no aparece en un relé que no se
  *     distingue por polos).

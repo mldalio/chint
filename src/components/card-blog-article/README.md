@@ -21,6 +21,7 @@ Figma: [card/blog-article · 1246:3622](https://www.figma.com/design/nXF3np2alZS
 | --- | --- | --- | --- | --- |
 | Type | `type` | `video` · `article` | `video` | Video agrega el ícono de play (decorativo) sobre la imagen. |
 | Size | `size` | `default` · `featured` | `default` | Featured: imagen más ancha (502:300) y más aire; el título es del mismo tamaño que en Default. |
+| — | `layout` | `vertical` · `horizontal` | `vertical` | Horizontal (2026-12-30, sin Figma): fila de la vista Lista de 08 Blog, con portada cuadrada a la izquierda, sin caja y con línea inferior `color/border/subtle`. |
 | Category | slot `category` | texto | — | En caja normal; la mayúscula la pone el estilo. |
 | Type label | slot `type-label` | texto | — | «Video», «Artículo». En mayúsculas por estilo. |
 | Title | slot `title` | `<h3>` (o el nivel que corresponda) | — | El encabezado lo escribe la página. |

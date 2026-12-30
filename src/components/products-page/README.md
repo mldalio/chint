@@ -51,7 +51,7 @@ Listado de productos de un nivel: Productos (todas las categorías) → categor�
 
 ## Estado en la URL
 
-Filtros, texto buscado, orden y página quedan en la URL (cada filtro, página y búsqueda suma una entrada: Atrás la deshace; 2026-12-30), así al volver de una ficha el listado reaparece igual: `?polos=2P&polos=4P&q=nxl&orden=codigo-asc&pagina=2`. Clave = columna sin `U_` en minúsculas; «Tipo de producto» = `tipo`. La vista elegida (lista · grilla) se recuerda en `localStorage` (`chint:vista-productos`).
+Filtros, texto buscado, orden y página quedan en la URL (cada filtro, página y búsqueda suma una entrada: Atrás la deshace; 2026-12-30), así al volver de una ficha el listado reaparece igual: `?polos=2P&polos=4P&q=nxl&orden=codigo-asc&pagina=2`. Clave = columna sin `U_` en minúsculas; «Tipo de producto» = `tipo`. La vista elegida (lista · grilla) se recuerda en `localStorage` (`chint:vista`, la misma en todo el sitio, `src/base/view-preference.js`); desde 2026-12-30, también en Mobile.
 
 ## Estados
 

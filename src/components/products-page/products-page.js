@@ -7,11 +7,11 @@
 // navbar y footer no son parte de este componente: van en la página. La banda de videos y notas llega por slot.
 import { ChintElement } from '../../base/chint-element.js';
 import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
+import { getView, setView } from '../../base/view-preference.js';
 import { getListing, applyFilters, cleanSelection, SORTS, TYPE_FILTER } from '../../data/listado.js';
 import { getProductDownloads } from '../../data/productos.js';
 import { getMenuFamilies } from '../../data/familias.js';
 import { bindFichaDownload } from '../../data/ficha-tecnica.js';
-import { filterOptions, SEARCH_MIN_OPTIONS } from '../../base/option-search.js';
 import '../breadcrumbs/breadcrumbs.js';
 import '../button/button.js';
 import '../document-row/document-row.js';
@@ -22,7 +22,7 @@ import '../field-dropdown/field-dropdown.js';
 import '../dropdown-option/dropdown-option.js';
 import '../filter-group/filter-group.js';
 import '../filter-option/filter-option.js';
-import '../filter-drawer/filter-drawer.js';
+import { searchablePane, sheetCss } from '../filter-drawer/sheet.js';
 import '../filter-menu-row/filter-menu-row.js';
 import '../button-icon/button-icon.js';
 import '../card-product/card-product.js';
@@ -43,7 +43,7 @@ const EAGER_CARDS = 4;
 const FILTER_ICONS = {
   category: 'layout-grid',
   family: 'layers',
-  sub_familia: 'layers',
+  sub_familia: 'cog', // Variante
   [TYPE_FILTER]: 'package',
   polos: 'columns-3',
   corriente: 'zap',
@@ -63,7 +63,6 @@ const MAX_FILTER_OPTIONS = 8;
 /** Familias o subfamilias a la vista antes de «Ver más (n)». Con 8 o menos se ven todas (no vale la pena ocultar 1 o 2). */
 const MAX_NAV_OPTIONS = 6;
 /** Vista elegida (lista · grilla), recordada por visitante. */
-const VIEW_KEY = 'chint:vista-productos';
 
 const fmt = new Intl.NumberFormat('es-AR');
 
@@ -124,7 +123,7 @@ const paramOf = (key) => (key === 'subfamily' ? 'tipo' : key.replace(/^U_/, '').
 const groupsSignature = (groups) => groups.map((g) => `${g.key}:${g.options.map((o) => o.value).join('|')}`).join('||');
 
 export class ChintProductsPage extends ChintElement {
-  static styles = `${pageCss}\n${suggestionsCss}\n${css}`;
+  static styles = `${pageCss}\n${suggestionsCss}\n${sheetCss}\n${css}`;
   static observedAttributes = ['data-category', 'data-family', 'href-template', 'results-href', 'contact-href'];
 
   render() {
@@ -278,9 +277,7 @@ export class ChintProductsPage extends ChintElement {
     this._query = q.get('q') ?? '';
     // Orden: el de la URL si es válido; si no, el de por defecto (con texto buscado, «Más relevantes»).
     this._sort = SORTS.some((s) => s.value === q.get('orden')) ? q.get('orden') : null;
-    let view = 'grid';
-    try { view = localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'grid'; } catch { /* sin almacenamiento */ }
-    this._view = view;
+    this._view = getView('grid');
   }
 
   /** @param {{ push?: boolean }} [options] push: entrada nueva en el historial, para que Atrás deshaga el cambio. */
@@ -397,7 +394,7 @@ export class ChintProductsPage extends ChintElement {
     toolbar.addEventListener('chint:clear', () => this._setSelection({}));
     toolbar.addEventListener('chint:view', (e) => {
       this._view = e.detail.view;
-      try { localStorage.setItem(VIEW_KEY, this._view); } catch { /* sin almacenamiento */ }
+      setView(this._view);
       this._renderResults();
     });
     this._toolbar = toolbar;
@@ -580,7 +577,7 @@ export class ChintProductsPage extends ChintElement {
         const row = el('chint-filter-menu-row', { 'data-key': g.key, ...titleIcon(this, g.key) }, g.label, valueEl);
         row.addEventListener('click', () => this._showSheetDetail(g.key, g.label));
         entry = { aside, pane: null, row, valueEl, options };
-        entry.buildPane = () => (entry.pane ??= this._searchablePane(g.label, make('drawer', null)));
+        entry.buildPane = () => (entry.pane ??= searchablePane(g.label, make('drawer', null)));
         this._groupCache.set(id, entry);
       }
       return entry;
@@ -605,25 +602,6 @@ export class ChintProductsPage extends ChintElement {
     this._syncFilters();
   }
 
-  /**
-   * Detalle de un filtro en el panel de Tablet y Mobile: sus opciones y, con muchas, el mismo buscador que
-   * filter-group show-search (2026-12-23). Las opciones que no coinciden quedan con
-   * data-chint-search-hidden (src/base/option-search.js).
-   */
-  _searchablePane(label, options) {
-    const group = el('div', { class: 'sheet-pane', role: 'group', 'aria-label': label }, options);
-    if (options.length < SEARCH_MIN_OPTIONS) return group;
-    const text = `Buscar en ${label}`;
-    const search = el('chint-search-bar', { size: 'sm', layout: 'compact', placeholder: text, 'aria-label': text });
-    const empty = el('p', { class: 'sheet-empty role-body-sm', role: 'status' });
-    search.addEventListener('input', () => {
-      const q = search.value.trim();
-      const matches = filterOptions(options, q);
-      empty.textContent = q && !matches ? `No hay opciones con «${q}».` : '';
-    });
-    search.addEventListener('chint:search-submit', (e) => { e.preventDefault(); e.stopPropagation(); });
-    return el('div', { class: 'sheet-search' }, search, empty, group);
-  }
 
   /** @param {'aside' | 'drawer'} [where] drawer: cambia el borrador del panel, no lo aplicado. */
   _toggle(key, value, on, where = 'aside') {
@@ -723,7 +701,7 @@ export class ChintProductsPage extends ChintElement {
       r.row.toggleAttribute('show-value', Boolean(value));
       r.row.hidden = pendingAt >= 0 && i > pendingAt;
     });
-    // Botón Filtros (Tablet y Mobile): con filtros aplicados, ícono + contador (Figma).
+    // Botón Filtros (Tablet y Mobile): con filtros aplicados, suma el contador.
     if (applied.length) this._toolbar.setAttribute('filters-count', applied.length);
     else this._toolbar.removeAttribute('filters-count');
     // «Ver N resultados»: lo que mostraría el borrador (o el nivel elegido, si hay navegación pendiente).
@@ -764,8 +742,7 @@ export class ChintProductsPage extends ChintElement {
     this._pagination.setAttribute('current', this._to);
     this._toolbar.setAttribute('active-view', this._view);
 
-    // En Mobile no hay selector de vista (oculto en Figma): siempre grilla de 2 columnas.
-    const list = this._view === 'list' && !this._mobile.matches;
+    const list = this._view === 'list'; // también en Mobile (2026-12-30)
     this._list.dataset.view = list ? 'list' : 'grid';
     if (!shown.length) {
       this._list.replaceChildren(this._emptyState());

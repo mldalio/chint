@@ -166,6 +166,7 @@
 - Props: Type (Video · Article), Size (Default · Featured), Category, Type label, Title, Meta, Products label, Product 1–3, Show products, Show product 2–3.
 - 2026-12-01: el set se enlazó a variables y estilos (antes tenía hex y tamaños sueltos); token nuevo `size/play`.
 - **2026-12-22, el código manda sobre esta descripción de Figma:** la card ya no lleva productos relacionados (van dentro del artículo): se quitaron `Products label`, `Product 1–3`, `Show products` y `Show product 2–3`. Título en `role/body-lg-strong-tight` (18/24) y del mismo tamaño en Default y Featured, máximo 3 líneas; tag de familia como píldora `bg/soft` con borde `border/subtle`, `role/label-strong` en `text/secondary` y mayúsculas; tag de tipo en `text/muted` y mayúsculas; fecha o duración siempre debajo del título, en `role/label-lg`; hover con borde `border/brand`; en Video, el play va directo sobre la portada. Portadas de marca provisorias (`scripts/portadas-blog.mjs`). El set de Figma está desactualizado.
+- 2026-12-30 (prueba): `layout="horizontal"`, fila de la vista Lista de 08 Blog.
 
 ## card/download
 
@@ -222,6 +223,7 @@
 - 2026-12-01 (segunda versión): suma Show search y el buscador en la fila; search/bar y field/dropdown suman Size=sm (48, radius/md, border/default sin sombra) y control/view-switcher pasa a 48 con border/default.
 - 2026-12-01: pasó de componente local de 03 Buscador y resultados a 00 Componentes (4 · Controles y formularios), como set con Breakpoint; suma el slot Applied y el selector de vista. Lo usan 03 Resultados y las 20 pantallas de 04 Productos.
 - 2026-12-23: desde 1024, buscador · «Ordenar por» (field/dropdown Size=sm con caja, ancho mínimo `layout/card-min`) · vista en una sola fila, de 56; la cantidad, si está, en su fila arriba. Se dejó el orden `type="text"` del 2026-12-21. Buscador y orden con borde `border/subtle` y hover y foco iguales. 04 Productos ya no pone la cantidad en la barra (va debajo del título). Pendiente en Figma.
+- 2026-12-30 (prueba): el botón dice siempre «Filtros» (más el contador) y la vista se ve también en Mobile. La usan 04 Productos, 05 Descargas y 08 Blog por debajo de 1024.
 
 ## filter/group-header
 
@@ -510,7 +512,7 @@
 
 > Página 05 Descargas (`78:673`), «Descargas — Propuesta unificada con el buscador (03)» (`493:348`): Estado inicial · Desktop 1440 (`494:495`), Con resultados · Desktop 1920 (`500:1111`), Sin resultados · Desktop 1920 (`500:1481`), Tablet y Mobile. No es un componente de la página 00 Componentes: es la composición de la página. «Explorá por familia»: propuesta A (card/family Leading). Los frames de «Group 1» son la versión anterior y no se construyen.
 
-- `<chint-downloads-page>` con el texto por slots (encabezado de búsqueda, migas, encabezados de familias, preguntas frecuentes y cta/contact). Tres estados por URL: inicial, con resultados (desde 2026-12-29: filtros Tipo de documento, Familia, Subfamilia y Tipo de producto, filas y descarga en ZIP) y sin resultados (aviso con búsqueda sugerida). Usa search/bar, breadcrumbs, section/heading, card/family, faq/item, button, results/toolbar, filter/group, filter/option, filter/drawer, chip/filter, card/product, product/related-row (vista lista provisoria), pagination y modal/product-downloads. Datos: `src/data/descargas.js`. Demo: `demo/descargas.html`. Desde 2026-12-28: en el estado inicial, catálogo general y lista de productos (download-tile horizontal) bajo el buscador y título «Explorá por tipo de documento»; con y sin resultados, migas. Desde 2026-12-29, los filtros son field/dropdown `clearable`, `searchable` y `sheet` (`type="chip"` en Mobile y Tablet), sin filter/drawer ni results/toolbar. Desde 2026-12-30, portada con el nombre en cada tipo de documento, cada familia y «Todos los documentos».
+- `<chint-downloads-page>` con el texto por slots (encabezado de búsqueda, migas, encabezados de familias, preguntas frecuentes y cta/contact). Tres estados por URL: inicial, con resultados (filtros Tipo de documento, Familia, Subfamilia y Tipo de producto, desde 2026-12-30 iguales a los de 04 Productos y 08 Blog; filas y descarga en ZIP) y sin resultados (aviso con búsqueda sugerida). Usa search/bar, breadcrumbs, section/heading, card/family, faq/item, button, results/toolbar, filter/group, filter/option, filter/drawer, chip/filter, card/product, product/related-row (vista lista provisoria), pagination y modal/product-downloads. Datos: `src/data/descargas.js`. Demo: `demo/descargas.html`. Desde 2026-12-28: en el estado inicial, catálogo general y lista de productos (download-tile horizontal) bajo el buscador y título «Explorá por tipo de documento»; con y sin resultados, migas. Desde 2026-12-29, los filtros son field/dropdown `clearable`, `searchable` y `sheet` (`type="chip"` en Mobile y Tablet), sin filter/drawer ni results/toolbar. Desde 2026-12-30, portada con el nombre en cada tipo de documento, cada familia y «Todos los documentos».
 
 ## search/results-heading
 

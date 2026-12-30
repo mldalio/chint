@@ -15,8 +15,9 @@
   gap: var(--chint-space-gap-sm-md);
   inline-size: 100%;
   block-size: 100%;
-  /* El borde suma al tamaño (Figma: sm 114 = 16 + 80 + 16 + 2 · borde). Lo dibuja ::before. */
-  border: var(--chint-border-default) solid transparent;
+  /* El borde suma al tamaño (Figma: sm 114 = 16 + 80 + 16 + 2 · borde). Es un borde real: con máscara y degradé salía
+     desparejo con escala 125/150 % (2026-12-30). sm: del color del fondo (no se ve); md: color/border/subtle. */
+  border: var(--chint-border-default) solid var(--chint-color-bg-page);
   border-radius: var(--chint-radius-xl);
   background: var(--chint-color-bg-page);
   color: var(--chint-color-text-primary);
@@ -27,21 +28,6 @@
 .card:focus-visible {
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
-}
-
-/* Borde de border/default dibujado en ::before con máscara para poder usar gradient/brand-vertical en Hover
-   (stroke INSIDE en Figma). sm: mismo color que el fondo (no se ve); md: color/border/subtle. */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: calc(-1 * var(--chint-border-default));
-  z-index: -1;
-  border-radius: inherit;
-  padding: var(--chint-border-default);
-  background: var(--_stroke, var(--chint-color-bg-page));
-  mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
 }
 
 .text {
@@ -89,7 +75,7 @@
 
 /* ── Size=md ────────────────────────────────────── */
 .card[data-size="md"] {
-  --_stroke: var(--chint-color-border-subtle);
+  border-color: var(--chint-color-border-subtle);
   gap: var(--chint-space-gap-md);
   padding: var(--chint-space-padding-lg);
 }
@@ -111,9 +97,9 @@
 .card[data-layout="leading"] .text { order: 1; flex: 1 1 0; }
 .card[data-layout="leading"] .arrow { order: 2; }
 
-/* ── State=Hover: borde gradient/brand-vertical, título en color/text/brand. ── */
+/* ── State=Hover: borde color/border/brand (Figma: gradient/brand-vertical), título en color/text/brand. ── */
 @media (hover: hover) and (pointer: fine) {
-  .card[href]:hover { --_stroke: var(--chint-gradient-brand-vertical); }
+  .card[href]:hover { border-color: var(--chint-color-border-brand); }
   .card[href]:hover .title { color: var(--chint-color-text-brand); }
   .card[href]:hover .arrow { color: var(--chint-color-icon-brand); }
 }

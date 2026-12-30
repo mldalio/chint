@@ -1412,3 +1412,21 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - **Desplegables en Mobile y Tablet:** se abren en un `<dialog>` con foco atrapado.
 - **Textos:** «Consultar con un asesor» y «Explorá por familia» en todo el sitio; comillas « ».
 - El tag de tipo del blog pasa de `color/text/muted` a `color/text/tertiary` (contraste AA).
+
+## 2026-12-30 · Descargas: los mismos filtros que Productos y Blog
+
+- **Aprobado** por Laura el 2026-12-30. Pedido: los filtros de Descargas eran distintos a los del resto del sitio. Dejan de ser desplegables (2026-12-29) y pasan al patrón común: grupos con ícono glass, + y −, y opciones a la vista con su cantidad.
+- Mobile y Tablet: botón Filtros con contador, chips de lo elegido y panel de dos pantallas. Nada se aplica hasta «Ver N resultados».
+- Subfamilia, sin familia elegida, arranca cerrada y con buscador, porque lista las de todo el catálogo.
+- El panel (Lista y Detalle) pasa a `src/components/filter-drawer/sheet.js` y `sheet.css`, compartido con 04 Productos.
+- En field/dropdown quedan sin uso en las páginas `filter`, `type="chip"` y `sheet`. **Pendiente (equipo):** quitarlos si esto se aprueba.
+
+## 2026-12-30 · Barra de resultados igual en Mobile: Filtros, orden, vista y chips
+
+- **Aprobado** por Laura el 2026-12-30. Pedido: en Mobile el botón dice siempre «Filtros», con el contador al lado; los chips van debajo, con el nombre del filtro.
+- 04 Productos, 05 Descargas y 08 Blog usan `<chint-results-toolbar>` por debajo de 1024. Descargas suma «Ordenar por».
+- Grilla y lista en las tres, también en Mobile. La elección se recuerda para todo el sitio (`chint:vista`, `src/base/view-preference.js`; reemplaza a `chint:vista-productos`). Sin elección, Descargas abre en lista y las otras dos en grilla.
+- **«Subfamilia» repetida:** el filtro `sub_familia` de la base se llamaba igual que el nivel de navegación y salía dos veces en el panel. Ahora se llama «Variante». **Pendiente (equipo):** confirmar el nombre.
+- El Blog no lleva «Ordenar por»: no se pidió.
+- **«Explorá por tipo de documento» en Mobile:** pedido de Laura: los seis tipos en una columna, todos a la vista. Dejan de deslizarse de costado.
+- **card/family, hover:** el borde degradé se veía desparejo con escala 125/150 %. Pasa a un borde real en `color/border/brand`, como las cards del Blog. Vale para todas las card/family (mega menú, Nosotros, Blog y Descargas).

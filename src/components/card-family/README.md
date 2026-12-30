@@ -29,7 +29,7 @@ Figma: [card/family · 625:3121](https://www.figma.com/design/nXF3np2alZS19qd64w
 
 ## Tokens
 
-- Fondo `color/bg/page`, `radius/xl`, borde `border/default` (sm: del color del fondo; md: `color/border/subtle`). Hover: borde `gradient/brand-vertical` y título en `color/text/brand`.
+- Fondo `color/bg/page`, `radius/xl`, borde `border/default` (sm: del color del fondo; md: `color/border/subtle`). Hover: borde `color/border/brand` y título en `color/text/brand`.
 - sm: padding `space/padding/md` (derecho `space/padding/sm-md`), imagen `size/thumbnail-lg`, título `role/body-strong`, flecha `icon/sm`.
 - md: padding `space/padding/lg`, gap `space/gap/md`, imagen `size/thumbnail`, título `role/body-lg-strong`, flecha `icon/md`.
 - Detalle `role/body-sm` en `color/text/secondary`. Imagen sin fondo (decisiones 2026-12-09) con `radius/sm`, `object-fit: cover`.

@@ -11,7 +11,7 @@ El estado sale de la URL (`docs/urls.md`):
 | Estado | URL | Qué se ve |
 | --- | --- | --- |
 | Inicial | `/descargas` | Encabezado de búsqueda → catálogo general y lista de productos (download-tile horizontal) → «Explorá por tipo de documento» → «Explorá por familia» (carrusel de cards con foto) → preguntas frecuentes → CTA (2026-12-28). |
-| Con resultados | `?q=NXC-25` · `?familia=riel-din` · `&subfamilia=…` · `&producto=…` · `?ver=todos` | Con familia o `ver=todos`, portada; con texto buscado, migas y buscador (sin foto) → filtros (columna en Desktop; fila que se desliza en Mobile y Tablet) + título, cantidad y lista de filas. «Ver descargas» abre modal/product-downloads. → CTA. |
+| Con resultados | `?q=NXC-25` · `?familia=riel-din` · `&subfamilia=…` · `&producto=…` · `?ver=todos` | Con familia o `ver=todos`, portada; con texto buscado, migas y buscador (sin foto) → filtros (columna en Desktop; botón Filtros en Mobile y Tablet) + título, cantidad y lista de filas. «Ver descargas» abre modal/product-downloads. → CTA. |
 | Con resultados · por tipo | `?tipo=ficha-tecnica` · `manual` · `certificado` · `plano-cad` · `catalogo` · `folleto` | Portada con el nombre del tipo. Fichas técnicas: una fila por documento con «Descargar ficha» y, con familia o búsqueda, «Descargar todas las fichas» (ZIP). Los demás tipos todavía no tienen archivos: «Todavía no publicamos estos documentos. Pedíselos a un asesor.». Escribir el nombre del tipo en el buscador aplica el filtro. |
 | Sin resultados | `?q=NXC-25-220X` | Aviso «No encontramos documentos para «…»» con «¿Quisiste decir …?», ideas y acciones → «O explorá por familia» → CTA. |
 
@@ -43,7 +43,7 @@ El estado sale de la URL (`docs/urls.md`):
 
 > **Fila de resultados (exploración 2026-12-17, sin nodo en Figma; con botón desde 2026-12-18).** Fila separada solo por una línea inferior, con miniatura de 120 (`size/thumbnail-lg` × 1,5, sin token; en Mobile cuadrada, a la izquierda, con el botón Secondary sm debajo del texto), código `role/body-lg-strong` (link a la ficha), descripción `role/body` en `text/secondary` (hasta 2 líneas) y button Secondary md: «Ver descargas» (modal) o «Descargar ficha» con `download`. Sin pastillas: el título de la lista ya dice el tipo de documento (2026-12-29).
 >
-> **Filtros** (2026-12-29, sin Figma): Tipo de documento, Familia, Subfamilia y «Tipo de producto» (cuando la subfamilia lo tiene) son `field/dropdown` con `filter`: elegido se ve con línea y texto azul, y se quita con la primera opción («Todas las familias»). Familia, Subfamilia y Tipo de producto tienen buscador. En Desktop van en la columna; en Mobile y Tablet, en una fila que se desliza (`type="chip"`) y abren desde abajo (`sheet`).
+> **Filtros** (2026-12-30, sin Figma): los de 04 Productos y 08 Blog. Tipo de documento, Familia, Subfamilia y «Tipo de producto» (cuando la subfamilia lo tiene) son `filter/group` con + y − e ícono glass, y opciones `filter/option` None con cantidad; la primera («Todas las familias») quita el filtro. Las opciones sin resultados se ocultan. Listas largas: «Todas…» y 6 más, con «Ver más (n)». Subfamilia, sin familia elegida, arranca cerrada y suma buscador; elegir una completa su familia. En Mobile y Tablet, botón Filtros con contador, chips de lo elegido y `filter/drawer` en dos pantallas (Lista y Detalle, `../filter-drawer/sheet.js`). Reemplaza los desplegables del 2026-12-29.
 >
 > **Portada** (2026-12-30): el banner de 04 Productos (migas, h1 `role/display-sm`, bajada `role/body-lg` y buscador), con la misma foto del encabezado. La lleva cada tipo de documento; sin tipo, la familia elegida («Riel DIN») o «Todos los documentos». Una búsqueda sin tipo va sin portada, para llegar antes a la lista. El h1 de la página (slot `title`) toma el nombre de la portada y vuelve a su texto en el estado inicial.
 >
@@ -87,9 +87,10 @@ El estado sale de la URL (`docs/urls.md`):
 ## Responsive
 
 - Desktop: familias en 3 columnas; resultados con la columna de filtros (`size/menu-column`).
-- Tablet (< 1024): familias en 2 columnas; los filtros van en una fila que se desliza; preguntas frecuentes apiladas.
-- Mobile y Tablet: cada filtro se aplica al elegirlo (sin drawer ni «Ver N resultados», 2026-12-29).
-- Mobile (≤ 767): una columna; search/bar Compact con el placeholder corto «Código o modelo»; «Explorá por tipo de documento» en dos filas que se deslizan; familias en carrusel con dos cards y el asomo de la tercera; CTA y acciones del aviso apilados.
+- Tablet y Mobile (< 1024, 2026-12-30): `<chint-results-toolbar>` como 04 Productos: cantidad, vista (lista · grilla, `chint:vista`), Filtros, «Ordenar por» (`?orden=`; en Desktop no hay control y no se aplica) y los chips debajo. La grilla son las mismas filas apiladas en 2 columnas (3 en Tablet).
+- Tablet (< 1024): familias en 2 columnas; los filtros van en el panel del botón Filtros; preguntas frecuentes apiladas.
+- Mobile y Tablet: en el panel nada se aplica hasta «Ver N resultados»; cerrarlo descarta lo elegido (2026-12-30, como 04 Productos y 08 Blog).
+- Mobile (≤ 767): una columna; search/bar Compact con el placeholder corto «Código o modelo»; «Explorá por tipo de documento» en una columna, con los seis a la vista (2026-12-30); familias en carrusel con dos cards y el asomo de la tercera; CTA y acciones del aviso apilados.
 
 ## Pendientes (TODO)
 
