@@ -48,7 +48,7 @@ export const Variants = {
     ['desktop (280)', box(280, card({ ...args, layout: 'desktop' }))],
     ['mobile-1-column (390)', box(390, card({ ...args, layout: 'mobile-1-column' }))],
     ['mobile-2-columns (190)', box(190, card({ ...args, layout: 'mobile-2-columns' }))],
-  ], { min: 200, gap: 40 }),
+  ], { min: 390, gap: 40 }),
 };
 
 /** Texto largo, sin imagen, sin pills ni descripción, y con 3 pills (el máximo, 2026-12-23; Figma tiene 4). */
@@ -70,5 +70,5 @@ export const Badge = {
     ['mobile-1-column (390)', box(390, card({ ...args, layout: 'mobile-1-column' }))],
     ['mobile-2-columns (190)', box(190, card({ ...args, layout: 'mobile-2-columns' }))],
     ['sin imagen', box(280, card({ ...args, image: '' }))],
-  ], { min: 200, gap: 40 }),
+  ], { min: 390, gap: 40 }),
 };

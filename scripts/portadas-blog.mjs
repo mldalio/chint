@@ -120,10 +120,10 @@ const EXTRA = {
 const page = (c, imgUri, { w: W, h: H }) => `<!doctype html><html lang="es"><meta charset="utf-8">
 <link rel="stylesheet" href="${pathToFileURL(join(root, 'src/styles/tokens.css')).href}">
 <style>
-@font-face { font-family: "Futura BT"; font-weight: 700; src: url("${pathToFileURL(join(root, 'fonts/FuturaBT-Bold.TTF')).href}"); }
+@font-face { font-family: "CHINTinno"; font-weight: 700; src: url("${pathToFileURL(join(root, 'fonts/CHINTinno-Bold.ttf')).href}"); }
 * { box-sizing: border-box; }
 html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; }
-.cover { position: relative; width: ${W}px; height: ${H}px; overflow: hidden; font-family: "Futura BT", sans-serif; }
+.cover { position: relative; width: ${W}px; height: ${H}px; overflow: hidden; font-family: "CHINTinno", sans-serif; }
 .cover img { display: block; }
 ${STYLES[c.style](c)}
 </style>

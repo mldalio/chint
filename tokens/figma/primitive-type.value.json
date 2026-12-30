@@ -1,7 +1,7 @@
 {
   "collection": "1 · Primitive · Type",
   "mode": "Value",
-  "source": "Figma nXF3np2alZS19qd64wv1LX · MCP use_figma · 2026-12-01",
+  "source": "Figma nXF3np2alZS19qd64wv1LX · MCP use_figma · 2026-12-30",
   "variables": [
     {
       "name": "font/size/10",
@@ -193,6 +193,78 @@
       "value": "Bold",
       "codeSyntax": {
         "WEB": "var(--chint-font-weight-bold)"
+      }
+    },
+    {
+      "name": "font/size/56",
+      "type": "FLOAT",
+      "value": 56,
+      "codeSyntax": {
+        "WEB": "var(--chint-font-size-56)"
+      }
+    },
+    {
+      "name": "font/size/36",
+      "type": "FLOAT",
+      "value": 36,
+      "codeSyntax": {
+        "WEB": "var(--chint-font-size-36)"
+      }
+    },
+    {
+      "name": "font/leading/64",
+      "type": "FLOAT",
+      "value": 64,
+      "codeSyntax": {
+        "WEB": "var(--chint-font-leading-64)"
+      }
+    },
+    {
+      "name": "font/size/28",
+      "type": "FLOAT",
+      "value": 28,
+      "codeSyntax": {
+        "WEB": "var(--chint-font-size-28)"
+      }
+    },
+    {
+      "name": "font/leading/36",
+      "type": "FLOAT",
+      "value": 36,
+      "codeSyntax": {
+        "WEB": "var(--chint-font-leading-36)"
+      }
+    },
+    {
+      "name": "font/size/22",
+      "type": "FLOAT",
+      "value": 22,
+      "codeSyntax": {
+        "WEB": "var(--chint-font-size-22)"
+      }
+    },
+    {
+      "name": "font/leading/26",
+      "type": "FLOAT",
+      "value": 26,
+      "codeSyntax": {
+        "WEB": "var(--chint-font-leading-26)"
+      }
+    },
+    {
+      "name": "font/size/15",
+      "type": "FLOAT",
+      "value": 15,
+      "codeSyntax": {
+        "WEB": "var(--chint-font-size-15)"
+      }
+    },
+    {
+      "name": "font/size/13",
+      "type": "FLOAT",
+      "value": 13,
+      "codeSyntax": {
+        "WEB": "var(--chint-font-size-13)"
       }
     }
   ]

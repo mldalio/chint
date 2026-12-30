@@ -1364,3 +1364,19 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 
 - Pedido de Laura: las pruebas de `explore/productos-banner` (navbar en cápsula, 01 Home y 07 Nosotros rehecho) suben a `main` junto con las portadas de Blog y Descargas. Reemplaza lo dicho en «04 Productos con banner»: en `main` el navbar ya no es solo la barra de siempre.
 - La cápsula se prende con `overlay` en `<chint-navbar>`. Pendiente: `src/pages/navbar.html` (el bloque de Webflow) todavía no lo lleva.
+
+## 2026-12-30 · CHINTinno reemplaza a Futura BT
+
+- Pedido de Laura: todo el sitio usa **CHINTinno**, la tipografía de CHINT: Regular (400) en los textos y Bold (700) en títulos y destacados. Antes se probó solo en los títulos, con Futura en el resto.
+- Se cambia en `tokens/overrides.json` (`font/family/sans`) hasta que la variable se corrija en Figma. Tamaños, interlineados y pesos no cambian.
+- 04 Productos en Mobile: «Ordenar por» se oculta y queda «Recomendados ⌄», porque la fila ya no entraba en 390.
+- Pendiente (equipo): confirmar con CHINT la licencia de uso web, achicar los archivos (unos 2 MB por peso), subirlos a Webflow y cambiar `font/family/sans` y los estilos `role/*` en Figma.
+
+## 2026-12-30 · Escala de textos un escalón más chica
+
+- Con CHINTinno todo se veía grande: al mismo tamaño, sus minúsculas son 14 % más altas y las líneas 11 % más anchas que en Futura BT. Laura comparó la escala actual y la propuesta en las 8 demos y eligió la propuesta.
+- Desktop: display-sm 48 → 40, heading-1 40 → 36, heading-2 32 → 28, heading-3 24 → 20, body-xl 20 → 18, body-lg 18 → 16, body 16 → 15, body-sm y label-lg 14 → 13. Label sigue en 12 (mínimo). Tabla completa en DESIGN.md §6.
+- Espaciados y alto de botones y campos no cambian (los textos conservan su interlineado).
+- Los campos para escribir quedan en 16 en Mobile: con menos, iOS hace zoom al tocarlos. Incluye el email del newsletter, que estaba en 14.
+- card/blog-article: los códigos del título («NXR-25») ya no se parten en el guion.
+- Cargada en las variables de Figma (nueve primitivos nuevos y 2 · Semantic · Type) y exportada al repo. La tipografía sigue como override: CHINTinno no está instalada en Figma.

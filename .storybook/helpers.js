@@ -12,7 +12,7 @@ export const grid = (cells, { min = 180, gap = 24, cellHeight = 0 } = {}) => `
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${min}px,max-content));gap:${gap}px;align-items:start">
     ${cells.map(([label, html]) => `
       <div style="display:grid;gap:8px;justify-items:start;align-content:start;min-height:${cellHeight}px">
-        <span style="font:12px/16px 'Futura BT',sans-serif;color:#5a5a5a">${label}</span>${html}
+        <span style="font:12px/16px 'CHINTinno',sans-serif;color:#5a5a5a">${label}</span>${html}
       </div>`).join('')}
   </div>`;
 

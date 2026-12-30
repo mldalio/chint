@@ -16,6 +16,21 @@ const el = (tag, attrs = {}, ...children) => {
   n.append(...children);
   return n;
 };
+// Códigos de producto («NXR-25»): el guion no puede partirlos en dos renglones. El título llega por slot desde el CMS,
+// así que cada código se envuelve en un <span> con white-space: nowrap (el texto no cambia).
+const CODE = /[A-Z]{2,}\d*-\d[\w-]*/g;
+const keepCodes = (title) => {
+  for (const node of [...title.childNodes]) {
+    if (node.nodeType !== 3 || node.data.search(CODE) < 0) continue;
+    const parts = [];
+    let last = 0;
+    for (const m of node.data.matchAll(CODE)) {
+      parts.push(node.data.slice(last, m.index), el('span', { style: 'white-space: nowrap' }, m[0]));
+      last = m.index + m[0].length;
+    }
+    node.replaceWith(...parts, node.data.slice(last));
+  }
+};
 const slot = (name) => el('slot', name ? { name } : {});
 
 export class ChintCardBlogArticle extends ChintElement {
@@ -43,7 +58,9 @@ export class ChintCardBlogArticle extends ChintElement {
     this._metaRow = el('div', { class: 'meta-row' }, tags);
 
     // Título: link a la publicación (el h3 llega por slot desde el HTML de la página).
-    this._link = el('a', { class: 'link', part: 'link' }, slot('title'));
+    const titleSlot = slot('title');
+    titleSlot.addEventListener('slotchange', () => titleSlot.assignedElements().forEach(keepCodes));
+    this._link = el('a', { class: 'link', part: 'link' }, titleSlot);
     this._title = el('div', { class: 'title' }, this._link);
     // Meta (fecha y duración o lectura): siempre debajo del título, en los dos tamaños.
     this._text = el('div', { class: 'text' }, this._title, this._meta);

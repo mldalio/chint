@@ -44,7 +44,7 @@ export const Playground = {};
 export const States = {
   render: (args) => [
     ['open (3 de 9)', { open: true }], ['closed', { open: false }], ['expanded (9 filas)', { open: true, expanded: true }],
-  ].map(([l, p]) => `<p style="font:12px 'Futura BT',sans-serif;margin:16px 0 0">${l}</p>${box(720, group({ ...args, ...p }))}`).join(''),
+  ].map(([l, p]) => `<p style="font:12px 'CHINTinno',sans-serif;margin:16px 0 0">${l}</p>${box(720, group({ ...args, ...p }))}`).join(''),
 };
 
 /** Con 3 filas o menos no hay pie «Ver más». */

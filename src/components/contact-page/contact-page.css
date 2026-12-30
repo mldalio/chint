@@ -72,7 +72,7 @@
 }
 
 /* ── Tarjeta del formulario ─────────────────────── */
-/* Se monta space/section/lg sobre la banda (margin negativo). Ancho de 2 × layout/measure-wide: con Futura BT,
+/* Se monta space/section/lg sobre la banda (margin negativo). Ancho de 2 × layout/measure-wide: con la tipografía del sitio,
    las cuatro pestañas con el nombre al lado del ícono no entran en menos. Debajo, el fondo es color/bg/page. */
 .sheet {
   box-sizing: border-box;

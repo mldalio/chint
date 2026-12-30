@@ -125,26 +125,35 @@
   --chint-space-160: 10rem;
   --chint-font-size-10: 0.625rem;
   --chint-font-size-12: 0.75rem;
+  --chint-font-size-13: 0.8125rem;
   --chint-font-size-14: 0.875rem;
+  --chint-font-size-15: 0.9375rem;
   --chint-font-size-16: 1rem;
   --chint-font-size-18: 1.125rem;
   --chint-font-size-20: 1.25rem;
+  --chint-font-size-22: 1.375rem;
   --chint-font-size-24: 1.5rem;
+  --chint-font-size-28: 1.75rem;
   --chint-font-size-32: 2rem;
+  --chint-font-size-36: 2.25rem;
   --chint-font-size-40: 2.5rem;
   --chint-font-size-48: 3rem;
+  --chint-font-size-56: 3.5rem;
   --chint-font-size-64: 4rem;
   --chint-font-leading-14: 0.875rem;
   --chint-font-leading-16: 1rem;
   --chint-font-leading-24: 1.5rem;
+  --chint-font-leading-26: 1.625rem;
   --chint-font-leading-28: 1.75rem;
   --chint-font-leading-32: 2rem;
+  --chint-font-leading-36: 2.25rem;
   --chint-font-leading-40: 2.5rem;
   --chint-font-leading-44: 2.75rem;
   --chint-font-leading-48: 3rem;
   --chint-font-leading-56: 3.5rem;
+  --chint-font-leading-64: 4rem;
   --chint-font-leading-72: 4.5rem;
-  --chint-font-family-sans: "Futura BT", sans-serif;
+  --chint-font-family-sans: "CHINTinno", sans-serif;
   --chint-font-weight-regular: 400;
   --chint-font-weight-bold: 700;
   --chint-layout-max-width: 90rem; /** Ancho máximo del contenido. */
@@ -268,32 +277,32 @@
   --chint-space-padding-6xl: clamp(var(--chint-space-96), 5.2571rem + 3.0476vw, var(--chint-space-128)); /** Relleno interno. */
   --chint-space-padding-none: var(--chint-space-0);
   --chint-space-padding-md-lg: var(--chint-space-20);
-  --chint-type-display-size: clamp(var(--chint-font-size-40), 1.9429rem + 2.2857vw, var(--chint-font-size-64)); /** Tamaño del estilo role/display. */
-  --chint-type-display-leading: clamp(var(--chint-font-leading-44), 2.1rem + 2.6667vw, var(--chint-font-leading-72)); /** Interlineado del estilo role/display. */
-  --chint-type-display-sm-size: clamp(var(--chint-font-size-32), 1.6286rem + 1.5238vw, var(--chint-font-size-48)); /** Tamaño del estilo role/display-sm. */
-  --chint-type-display-sm-leading: clamp(var(--chint-font-leading-40), 2.1286rem + 1.5238vw, var(--chint-font-leading-56)); /** Interlineado del estilo role/display-sm. */
-  --chint-type-heading-1-size: clamp(var(--chint-font-size-32), 1.8143rem + 0.7619vw, var(--chint-font-size-40)); /** Tamaño del estilo role/heading-1. */
-  --chint-type-heading-1-leading: clamp(var(--chint-font-leading-40), 2.3143rem + 0.7619vw, var(--chint-font-leading-48)); /** Interlineado del estilo role/heading-1. */
-  --chint-type-heading-2-size: clamp(var(--chint-font-size-24), 1.3143rem + 0.7619vw, var(--chint-font-size-32)); /** Tamaño del estilo role/heading-2. */
-  --chint-type-heading-2-leading: clamp(var(--chint-font-leading-32), 1.8143rem + 0.7619vw, var(--chint-font-leading-40)); /** Interlineado del estilo role/heading-2. */
-  --chint-type-heading-3-size: clamp(var(--chint-font-size-20), 1.1571rem + 0.381vw, var(--chint-font-size-24)); /** Tamaño del estilo role/heading-3. */
-  --chint-type-heading-3-leading: clamp(var(--chint-font-leading-28), 1.6571rem + 0.381vw, var(--chint-font-leading-32)); /** Interlineado del estilo role/heading-3. */
-  --chint-type-body-xl-size: clamp(var(--chint-font-size-18), 1.0786rem + 0.1905vw, var(--chint-font-size-20)); /** Tamaño del estilo role/body-xl. */
+  --chint-type-display-size: clamp(var(--chint-font-size-36), 1.7857rem + 1.9048vw, var(--chint-font-size-56)); /** Tamaño del estilo role/display. */
+  --chint-type-display-leading: clamp(var(--chint-font-leading-40), 1.9429rem + 2.2857vw, var(--chint-font-leading-64)); /** Interlineado del estilo role/display. */
+  --chint-type-display-sm-size: clamp(var(--chint-font-size-28), 1.4714rem + 1.1429vw, var(--chint-font-size-40)); /** Tamaño del estilo role/display-sm. */
+  --chint-type-display-sm-leading: clamp(var(--chint-font-leading-36), 1.9714rem + 1.1429vw, var(--chint-font-leading-48)); /** Interlineado del estilo role/display-sm. */
+  --chint-type-heading-1-size: clamp(var(--chint-font-size-28), 1.5643rem + 0.7619vw, var(--chint-font-size-36)); /** Tamaño del estilo role/heading-1. */
+  --chint-type-heading-1-leading: clamp(var(--chint-font-leading-36), 2.0643rem + 0.7619vw, var(--chint-font-leading-44)); /** Interlineado del estilo role/heading-1. */
+  --chint-type-heading-2-size: clamp(var(--chint-font-size-22), 1.2357rem + 0.5714vw, var(--chint-font-size-28)); /** Tamaño del estilo role/heading-2. */
+  --chint-type-heading-2-leading: clamp(var(--chint-font-leading-28), 1.5643rem + 0.7619vw, var(--chint-font-leading-36)); /** Interlineado del estilo role/heading-2. */
+  --chint-type-heading-3-size: clamp(var(--chint-font-size-18), 1.0786rem + 0.1905vw, var(--chint-font-size-20)); /** Tamaño del estilo role/heading-3. */
+  --chint-type-heading-3-leading: clamp(var(--chint-font-leading-26), 1.5786rem + 0.1905vw, var(--chint-font-leading-28)); /** Interlineado del estilo role/heading-3. */
+  --chint-type-body-xl-size: clamp(var(--chint-font-size-16), 0.9536rem + 0.1905vw, var(--chint-font-size-18)); /** Tamaño del estilo role/body-xl. */
   --chint-type-body-xl-leading: var(--chint-font-leading-28); /** Interlineado del estilo role/body-xl. */
   --chint-type-body-xl-weight-strong: var(--chint-font-weight-bold);
-  --chint-type-body-size: var(--chint-font-size-16); /** Tamaño del estilo role/body. */
+  --chint-type-body-size: var(--chint-font-size-15); /** Tamaño del estilo role/body. */
   --chint-type-body-leading: var(--chint-font-leading-24); /** Interlineado del estilo role/body. */
   --chint-type-body-weight-strong: var(--chint-font-weight-bold);
-  --chint-type-body-sm-size: var(--chint-font-size-14); /** Tamaño del estilo role/body-compact. */
+  --chint-type-body-sm-size: var(--chint-font-size-13); /** Tamaño del estilo role/body-compact. */
   --chint-type-body-sm-leading: var(--chint-font-leading-24); /** Interlineado del estilo role/body-compact. */
   --chint-type-body-sm-weight-strong: var(--chint-font-weight-bold);
-  --chint-type-label-lg-size: var(--chint-font-size-14); /** Tamaño del estilo role/label-lg. */
+  --chint-type-label-lg-size: var(--chint-font-size-13); /** Tamaño del estilo role/label-lg. */
   --chint-type-label-lg-leading: var(--chint-font-leading-16); /** Interlineado del estilo role/label-lg. */
   --chint-type-label-lg-weight-strong: var(--chint-font-weight-bold);
   --chint-type-label-size: var(--chint-font-size-12); /** Tamaño del estilo role/label. */
   --chint-type-label-leading: var(--chint-font-leading-16); /** Interlineado del estilo role/label. */
   --chint-type-label-weight-strong: var(--chint-font-weight-bold);
-  --chint-type-body-lg-size: clamp(var(--chint-font-size-16), 0.9536rem + 0.1905vw, var(--chint-font-size-18)); /** Tamaño del estilo role/body-lg. */
+  --chint-type-body-lg-size: clamp(var(--chint-font-size-15), 0.9143rem + 0.0952vw, var(--chint-font-size-16)); /** Tamaño del estilo role/body-lg. */
   --chint-type-body-lg-leading: clamp(var(--chint-font-leading-24), 1.4071rem + 0.381vw, var(--chint-font-leading-28)); /** Interlineado del estilo role/body-lg. */
   --chint-type-body-lg-weight-strong: var(--chint-font-weight-bold);
   --chint-type-body-lg-tight-leading: var(--chint-font-leading-24); /** Interlineado del estilo role/body-lg-strong-tight: 24 px en todos los modos. Títulos de card de hasta 3 líneas. */

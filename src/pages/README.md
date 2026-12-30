@@ -19,7 +19,7 @@ Un archivo por pieza con el HTML exacto que va en Webflow. Se editan acá y se p
 ## Cómo armar una página
 
 1. Head del sitio: pegar `head.html` una sola vez (Project settings).
-2. Fuente: subir Futura BT (Light, Book y Bold) en Project settings → Fonts.
+2. Fuente: subir CHINTinno (Light, Regular y Bold) en Project settings → Fonts.
 3. Crear los Symbols de navbar y footer con su Code Embed.
 4. En cada página: Symbol del navbar, un Code Embed con el archivo de la página y Symbol del footer. Nada más: el diseño lo trae el componente, sin clases ni interacciones de Webflow.
 5. Completar lo marcado `TODO-` en el archivo (ver abajo) y publicar.

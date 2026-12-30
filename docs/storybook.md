@@ -31,7 +31,7 @@ npm install
 npm run storybook      # http://localhost:6006
 ```
 
-- **Tipografía:** Futura BT tiene licencia y no está en el repo. Copiá los `.TTF` (Light, Book y Bold) en `fonts/` (está en `.gitignore`). Sin ellos, Storybook muestra una barra roja de aviso y una fuente de respaldo. La única declaración de `@font-face` del repo es `demo/fonts.css`.
+- **Tipografía:** CHINTinno tiene licencia y no está en el repo. Copiá los `.ttf` (Light, Regular y Bold) en `fonts/` (está en `.gitignore`). Sin ellos, Storybook muestra una barra roja de aviso y una fuente de respaldo. La única declaración de `@font-face` del repo es `demo/fonts.css`.
 - Tokens y roles salen de `src/styles/tokens.css`, igual que en producción. Si cambian los tokens, se regeneran con `npm run tokens`, nunca a mano.
 - No sube nada a ningún lado: es solo local hasta que se defina dónde publicarlo (`TODO`, equipo: hosting o enlace para compartirlo).
 

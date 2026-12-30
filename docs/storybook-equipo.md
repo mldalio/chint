@@ -21,7 +21,7 @@ Sirve para:
 Hace falta tener el repo clonado y Node instalado. Una sola vez:
 
 1. `git pull` y `npm install`. Para ver lo último hay que estar en `main` (o en la rama que se quiera revisar).
-2. Copiar los archivos de la fuente Futura BT (Light, Book y Bold, `.TTF`) en la carpeta `fonts/`. Tienen licencia: no están en el repo. Sin ellos se ve una barra roja de aviso y una fuente de respaldo.
+2. Copiar los archivos de la fuente CHINTinno (Light, Regular y Bold, `.ttf`) en la carpeta `fonts/`. Tienen licencia: no están en el repo. Sin ellos se ve una barra roja de aviso y una fuente de respaldo.
 
 3. Solo si vas a correr las pruebas automáticas: `npx playwright install chromium`. Descarga un navegador de prueba de unos 150 MB y tarda unos minutos. Storybook funciona igual sin este paso.
 
@@ -47,7 +47,7 @@ Cada vez:
 
 ## Dónde se ve
 
-Por ahora Storybook solo corre en cada computadora (`npm run storybook`); no está publicado. Si más adelante se quiere compartir sin instalar nada, hay que resolver antes la licencia de Futura BT (el repo es público y una versión publicada tendría que incluir las fuentes) y el acceso restringido.
+Por ahora Storybook solo corre en cada computadora (`npm run storybook`); no está publicado. Si más adelante se quiere compartir sin instalar nada, hay que resolver antes la licencia de CHINTinno (el repo es público y una versión publicada tendría que incluir las fuentes) y el acceso restringido.
 
 ## Preguntas frecuentes
 

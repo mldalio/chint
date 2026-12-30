@@ -43,9 +43,9 @@ export const Playground = {};
 /** `controls`: bottom (la ficha, con «Ver todos» arriba) y top (Destacados de 01 Home, sin link). */
 export const ControlsPosition = {
   render: (args) => `
-    <p style="font:12px 'Futura BT',sans-serif;margin:16px;color:#5a5a5a">controls="bottom" · con «Ver todos»</p>
+    <p style="font:12px 'CHINTinno',sans-serif;margin:16px;color:#5a5a5a">controls="bottom" · con «Ver todos»</p>
     ${section({ ...args, controls: 'bottom', link: true })}
-    <p style="font:12px 'Futura BT',sans-serif;margin:16px;color:#5a5a5a">controls="top" · sin link</p>
+    <p style="font:12px 'CHINTinno',sans-serif;margin:16px;color:#5a5a5a">controls="top" · sin link</p>
     ${section({ ...args, controls: 'top', link: false, title: 'Destacados' })}`,
 };
 

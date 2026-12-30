@@ -14,10 +14,15 @@ const baseSheet = sheet(`
 :host {
   font-family: var(--chint-font-family-sans);
   color: var(--chint-color-text-primary);
-  /* Sin -webkit-font-smoothing: antialiased (2026-12-18): en macOS afinaba Futura BT Book hasta parecer Light.
+  /* Sin -webkit-font-smoothing: antialiased (2026-12-18): en macOS afinaba el texto regular hasta parecer Light.
      El texto usa el suavizado por defecto del sistema, como el sitio global de CHINT. */
 }
 :host([hidden]) { display: none !important; }
+/* Campos para escribir: 16 px como mínimo en Mobile (con menos, iOS hace zoom al tocarlos; 2026-12-30).
+   type/body-xl vale 16 en 390. TODO (diseño): token propio para el texto de los campos. */
+@media (max-width: 47.99em) {
+  input, textarea { font-size: var(--chint-type-body-xl-size) !important; }
+}
 /* El navbar es fijo: al llevar el foco (o desplazar con scrollIntoView) a algo de un componente, el navegador deja ese
    alto libre arriba para que no quede tapado (WCAG 2.4.11, auditoría AP-05). */
 :host, * { scroll-margin-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-gap-md)); }

@@ -3,7 +3,7 @@
 // El modelo es la ficha de Coresa: «Ficha Técnica» con el logo, categoría y código,
 // la descripción en texto, la foto al costado y tablas con barra azul.
 // Los trazos del logo son los de src/components/logo/logo-lg.svg.
-// Helvetica porque el PDF no puede incrustar Futura BT (fuente con licencia).
+// Helvetica porque el PDF no puede incrustar CHINTinno (fuente con licencia).
 import { safeUrl } from '../base/safe-url.js';
 
 const PAGE_W = 595.28;

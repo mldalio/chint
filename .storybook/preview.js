@@ -10,12 +10,12 @@ const VIEWPORTS = {
   w1920: { name: '1920 · Large (Figma)', styles: { width: '1920px', height: '1080px' } },
 };
 
-// Aviso visible (nunca fuente de respaldo en silencio) si faltan los archivos de Futura BT.
+// Aviso visible (nunca fuente de respaldo en silencio) si faltan los archivos de CHINTinno.
 const checkFont = async () => {
-  try { await document.fonts.load('400 16px "Futura BT"'); await document.fonts.load('700 16px "Futura BT"'); } catch { /* sigue */ }
-  if (document.fonts.check('400 16px "Futura BT"') && document.fonts.check('700 16px "Futura BT"')) return;
+  try { await document.fonts.load('400 16px "CHINTinno"'); await document.fonts.load('700 16px "CHINTinno"'); } catch { /* sigue */ }
+  if (document.fonts.check('400 16px "CHINTinno"') && document.fonts.check('700 16px "CHINTinno"')) return;
   const bar = document.createElement('div');
-  bar.textContent = 'Falta la tipografía Futura BT: copiá los .TTF en fonts/ (ver docs/storybook.md). Estás viendo una fuente de respaldo.';
+  bar.textContent = 'Falta la tipografía CHINTinno: copiá los .ttf en fonts/ (ver docs/storybook.md). Estás viendo una fuente de respaldo.';
   bar.style.cssText = 'position:fixed;inset:0 0 auto 0;z-index:99999;padding:8px 16px;background:#b42318;color:#fff;font:14px sans-serif';
   document.body.prepend(bar);
 };

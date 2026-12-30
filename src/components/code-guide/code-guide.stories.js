@@ -65,6 +65,6 @@ export const NoDefinition = {
     await customElements.whenDefined('chint-code-guide');
     const card = canvasElement.querySelector('chint-card-product');
     const ok = canvasElement.querySelector('chint-code-guide').show(args.sku, card, card);
-    canvasElement.insertAdjacentHTML('beforeend', `<p style="font:14px/24px 'Futura BT',sans-serif;padding:0 24px">show() devolvió <b>${ok}</b></p>`);
+    canvasElement.insertAdjacentHTML('beforeend', `<p style="font:14px/24px 'CHINTinno',sans-serif;padding:0 24px">show() devolvió <b>${ok}</b></p>`);
   },
 };

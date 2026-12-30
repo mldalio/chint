@@ -40,7 +40,7 @@ valores crudos      roles con modos     usa SOLO Semantic
 
 | Nivel | Colecciones en Figma | ¿Se usa en componentes? |
 | --- | --- | --- |
-| 1 · Primitive | `Color` (79), `Space` (21), `Radius` (8), `Border` (2), `Type` (24), `Breakpoint` (6), `Opacity` (5). Un solo modo (`Value`) | Nunca directo |
+| 1 · Primitive | `Color` (79), `Space` (21), `Radius` (8), `Border` (2), `Type` (33), `Breakpoint` (6), `Opacity` (5). Un solo modo (`Value`) | Nunca directo |
 | 2 · Semantic | `Color` (52, modo Light), `Dimension` (69, modos Mobile · Tablet · Desktop · Large · Wide), `Type` (28, modos Desktop · Mobile · Wide; Wide = Desktop) | Sí: es lo único que usan los componentes |
 
 Sin nivel de componente (Mapped), igual que en Macroled Arq: cada componente se enlaza directo a los semánticos. Si un componente necesita un valor que no existe, se agrega un semántico nuevo que sirva para todos.
@@ -80,7 +80,7 @@ Además de variables, Figma tiene **estilos de texto** `role/*` (§6) y **estilo
 - **Clases fuera del Shadow DOM:** `chint-<componente>` y modificadores `chint-<componente>--<variante>`. Nunca clases genéricas sueltas (`active`, `hidden`, `container`).
 - **Variables CSS:** solo `--chint-*`. **Atributos:** `data-chint-*`. **Eventos:** `chint:<nombre>`. **localStorage:** `chint:<clave>`. **@keyframes:** `chint-<nombre>`. **JS:** un único global, `window.Chint`.
 - **Slots:** el contenido por slot vive en el DOM de Webflow y hereda sus estilos. Lo que tiene que verse igual siempre va dentro del componente.
-- **Tipografía:** Futura BT se carga a nivel página en Webflow (el `@font-face` no funciona dentro del Shadow DOM). Cada componente la pone en su `:host` con `--chint-font-family-sans` (`ChintElement`).
+- **Tipografía:** CHINTinno se carga a nivel página en Webflow (el `@font-face` no funciona dentro del Shadow DOM). Cada componente la pone en su `:host` con `--chint-font-family-sans` (`ChintElement`).
 - **SEO:** el template del CMS imprime el `<h1>` (nombre) en el HTML y lo pasa por slot; el resto lo trae el componente desde Typesense.
 - En Figma no se usa el prefijo: se agrega en código.
 
@@ -149,7 +149,7 @@ Estos valores **no se usan en componentes**. Están acá para entender de dónde
 - **Radio** (`radius/*`): 0, 2, 4, 8, 12, 16, 24 y `full` (999).
 - **Borde** (`border/*`): 1 y 2.
 - **Opacidad** (`opacity/*`): 12, 20, 40, 45 y 80 (%).
-- **Tipografía** (`font/*`): tamaños 10, 12, 14, 16, 18, 20, 24, 32, 40, 48, 64; interlineados 14, 16, 24, 28, 32, 40, 44, 48, 56, 72; familia `sans`; pesos `regular` y `bold`.
+- **Tipografía** (`font/*`): tamaños 10, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28, 32, 36, 40, 48, 56, 64; interlineados 14, 16, 24, 26, 28, 32, 36, 40, 44, 48, 56, 64, 72; familia `sans`; pesos `regular` y `bold`.
 - **Breakpoint** (`breakpoint/*`): sm 480, md 768, lg 1024, xl 1440, 2xl 1920, 3xl 2560.
 
 ---
@@ -358,34 +358,36 @@ Los ratios no son variables: en código se aplican con `aspect-ratio`. Foto de l
 
 ## 6. Tipografía: Semantic · Type y estilos role/*
 
-Familia única: **Futura BT** (Bitstream). Sin otra familia en el sitio.
+Familia única: **CHINTinno** (la tipografía de CHINT; reemplaza a Futura BT desde 2026-12-30). Sin otra familia en el sitio.
 
-- Pesos disponibles: **Light (300), Book (400) y Bold (700)** (archivos en `fonts/`, fuera del repo). No se usa otro peso sin sumar antes su archivo. Hoy ningún estilo usa Light.
-- Licencia web confirmada por el equipo.
-- En código, `--chint-font-family-sans` = `"Futura BT", sans-serif`. `TODO` (diseño): en Figma la variable `font/family/sans` todavía dice **Inter** y los estilos están en Inter; el código la pisa (`tokens/overrides.json`). Falta también definir la fuente de respaldo mientras carga (hoy `sans-serif` genérico).
-- Pesos: Figma guarda el nombre del estilo. **Regular → Book (400)**, **Bold → 700**.
+- Pesos disponibles: **Light (300), Regular (400) y Bold (700)** (archivos en `fonts/`, fuera del repo). No se usa otro peso sin sumar antes su archivo. Hoy ningún estilo usa Light.
+- `TODO` (equipo): confirmar con CHINT la licencia de uso web (los archivos dicen «All rights reserved» y no traen licencia) y pedir o generar una versión liviana (hoy pesan unos 2 MB por peso).
+- En código, `--chint-font-family-sans` = `"CHINTinno", sans-serif`. `TODO` (diseño): en Figma la variable `font/family/sans` todavía dice **Inter** y los estilos están en Inter; el código la pisa (`tokens/overrides.json`). Falta también definir la fuente de respaldo mientras carga (hoy `sans-serif` genérico).
+- Pesos: Figma guarda el nombre del estilo. **Regular → 400**, **Bold → 700**.
 
 Estilos de texto de Figma (tamaño/interlineado en px). En código son clases `.role-*` en `src/styles/roles.css`. Los tamaños que cambian entre Mobile y Desktop son fluidos con `clamp()` (390 → 1440 px). **Desde 1440 px el texto no crece más** (Large y Wide valen lo mismo que Desktop, decisiones 2026-12-01): el tamaño del texto depende de la distancia de lectura, no del ancho de la pantalla; en pantallas grandes lo que crece es el aire (`layout/gutter`, `layout/max-width`).
 
 | Estilo | Peso | Mobile | Desktop, Large y Wide |
 | --- | --- | --- | --- |
-| role/display | Bold | 40/44 | 64/72 |
-| role/display-sm | Bold | 32/40 | 48/56 |
-| role/heading-1 | Bold | 32/40 | 40/48 |
-| role/heading-2 | Bold | 24/32 | 32/40 |
-| role/heading-3 | Bold | 20/28 | 24/32 |
-| role/body-xl · body-xl-strong | Book · Bold | 18/28 | 20/28 |
-| role/body-lg · body-lg-strong | Book · Bold | 16/24 | 18/28 |
-| role/body-lg-strong-tight | Bold | 16/24 | 18/24 |
-| role/body · body-strong | Book · Bold | 16/24 | 16/24 |
-| role/body-sm · body-sm-strong | Book · Bold | 14/24 | 14/24 |
-| role/label-lg · label-lg-strong | Book · Bold | 14/16 | 14/16 |
-| role/label · label-strong | Book · Bold | 12/16 | 12/16 |
+| role/display | Bold | 36/40 | 56/64 |
+| role/display-sm | Bold | 28/36 | 40/48 |
+| role/heading-1 | Bold | 28/36 | 36/44 |
+| role/heading-2 | Bold | 22/28 | 28/36 |
+| role/heading-3 | Bold | 18/26 | 20/28 |
+| role/body-xl · body-xl-strong | Regular · Bold | 16/28 | 18/28 |
+| role/body-lg · body-lg-strong | Regular · Bold | 15/24 | 16/28 |
+| role/body-lg-strong-tight | Bold | 15/24 | 16/24 |
+| role/body · body-strong | Regular · Bold | 15/24 | 15/24 |
+| role/body-sm · body-sm-strong | Regular · Bold | 13/24 | 13/24 |
+| role/label-lg · label-lg-strong | Regular · Bold | 13/16 | 13/16 |
+| role/label · label-strong | Regular · Bold | 12/16 | 12/16 |
 
+- **Escala desde 2026-12-30:** bajó un escalón porque CHINTinno se ve más grande que Futura BT al mismo tamaño. Los valores ya están en las variables de Figma (2 · Semantic · Type).
+- Los campos para escribir (`input`, `textarea`) no bajan de 16 px en Mobile, para que iOS no haga zoom (`src/base/chint-element.js`).
 - Mínimo 12 px (`role/label`). `role/label-sm` se borró el 2026-12-01: era idéntico a `role/label`.
 - **Tracking:** ningún estilo de texto lleva letter-spacing negativo (decisión 2026-12-21). Todos los estilos `role/*` valen 0. Hoy es un override en `tokens/overrides.json` (`textStyles.letterSpacing`) porque los estilos de Figma todavía tienen −2 % y −1 % (`TODO` diseño: ponerlos en 0 en Figma y borrar el override). La única excepción es el eyebrow (text/eyebrow, en mayúsculas), que lleva +6 % en su capa, no en el estilo.
 - `TODO` (diseño): la página 00 Tokens muestra roles que no existen como estilos de texto (por ejemplo `role/heading-1-bold`, `role/heading-3-light`, `role/body-medium`, `role/caption`). En código solo existen los 17 de la tabla.
-- `TODO` (diseño): `role/body-sm` sigue en 14/24 (interlineado de 1,71, suelto para metadatos de dos líneas). Pasarlo a 14/20 achica 4 px los controles que lo usan y ajustan al contenido (button md 48 → 44, sm 40 → 36, tab sm). Primero hay que darles a esos controles un rol propio de etiqueta o un alto fijo.
+- `TODO` (diseño): `role/body-sm` sigue con interlineado 24 (13/24, 1,85, suelto para metadatos de dos líneas). Pasarlo a 20 achica 4 px los controles que lo usan y ajustan al contenido (button md 48 → 44, sm 40 → 36, tab sm). Primero hay que darles a esos controles un rol propio de etiqueta o un alto fijo.
 - No crear estilos por estado. **No cambiar el peso en hover**: hace saltar el layout. Sin excepciones desde 2026-12-23: filter/option Control=None (subfamilias, Blog y Descargas) ya no pasa a strong en hover (un nombre largo bajaba a dos líneas y movía la columna); solo cambia de color, `text/brand` (ícono `icon/brand`) cuando es navegación (`href`, subfamilias de 04 Productos) y `text/primary` cuando se elige en el lugar (Blog, Descargas, donde la elegida ya es azul).
 - Si un diseño tiene un tamaño fuera de la escala, se normaliza al rol más cercano.
 - Mayúsculas de interfaz: el dato va en caja normal y la mayúscula la pone el estilo (`text-transform`). Los textos que vienen de la base se muestran como llegan, salvo las descripciones de producto y los nombres de categoría, familia, subfamilia y tipo, que se pasan a minúsculas con mayúscula inicial y sin repetir su categoría (decisiones 2026-12-09).
@@ -496,7 +498,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 | `<chint-section-heading>` | slots `title` (h2 de la página) y `link` (por defecto «Ver todos»), `show-link`, `href`, `target` | Acento `gradient/brand-vertical`; título `role/heading-2` fluido en todas las medidas (sin pasar a heading-3 en Mobile, 2026-12-28); enlace `role/label-lg-strong` en `text/link` con `arrow-up-right`. En Mobile el enlace va debajo (media query) |
 | `<chint-faq-item>` | Question (contenido), slot `answer` (Answer), `open` (State Closed · Open) | `<button aria-expanded>` con `role/body-lg-strong` (como los demás encabezados de acordeón), ícono `plus` → `minus` (`icon/md`); respuesta `role/body` en `text/secondary`. Divisor `border/default`. Evento `toggle` |
 | `<chint-logo>` | `size` (lg · md), `tone` (default · on-dark) | SVG de Figma sin editar: lg 131 × 31, md 101 × 24; On dark blanco sobre `bg/inverse`. `role="img"`, no es link |
-| `<chint-menu-primary>` | Label (contenido), `device` (desktop · mobile), `submenu`, `open`, `current`, `href`, `aria-controls` | Desktop: pastilla de 40–44, `role/body-lg` (Book) en todos los estados (2026-12-18), padding `space/padding/sm` · `sm-md`, `radius/md`; Hover `bg/subtle`; Open `bg/brand-subtle` + `text/brand` y chevron arriba; Current `text/brand` con indicador sólido `border/brand` de 3 (`TODO` token) pegado al borde inferior del navbar (2026-12-18, como el sitio global; sin cambio de padding). Mobile: `role/body-xl-strong`, padding `space/padding/md`, `radius/lg`; Current con acento `size/accent-sm-*` (como menu/family). Revisión 2026-12-04. `<a>` con href, `<button>` con submenú (`aria-expanded`) |
+| `<chint-menu-primary>` | Label (contenido), `device` (desktop · mobile), `submenu`, `open`, `current`, `href`, `aria-controls` | Desktop: pastilla de 40–44, `role/body-lg` (Regular) en todos los estados (2026-12-18), padding `space/padding/sm` · `sm-md`, `radius/md`; Hover `bg/subtle`; Open `bg/brand-subtle` + `text/brand` y chevron arriba; Current `text/brand` con indicador sólido `border/brand` de 3 (`TODO` token) pegado al borde inferior del navbar (2026-12-18, como el sitio global; sin cambio de padding). Mobile: `role/body-xl-strong`, padding `space/padding/md`, `radius/lg`; Current con acento `size/accent-sm-*` (como menu/family). Revisión 2026-12-04. `<a>` con href, `<button>` con submenú (`aria-expanded`) |
 | `<chint-menu-family>` | Label (contenido), `device` (desktop · mobile), `selected`, `href` | Desktop: `role/body`, padding `space/padding/sm-md` · `md`, `radius/md`; Hover `bg/subtle`; Selected `bg/brand-subtle` + acento `size/accent-sm-*` en `gradient/brand-vertical` + `role/body-strong` en `text/brand` (2026-12-21). Mobile: `role/body-strong`, `radius/lg`, chevron; Pressed `bg/brand-subtle` |
 | `<chint-card-family>` | Title (contenido), slots `detail` e `image`, `size` (sm · md), `layout` (trailing · leading), `show-image`, `show-arrow`, `href` | `bg/page`, `radius/xl`; Hover borde `gradient/brand-vertical` y título `text/brand`. sm: imagen `size/thumbnail-lg`, `role/body-strong`; md: imagen `size/thumbnail`, `role/body-lg-strong`, borde `border/subtle`. Toda la card es un link |
 | `<chint-navbar>` | `<a slot="links">` (Productos con `data-chint-menu="products"`), slots `cta` y `legal`, `home-href`; `openMega()`, `openDrawer()`; evento `chint:search` | `<header>` + `<nav aria-label="Principal">`. Desktop (≥ 1024): logo lg, menu/primary, button/icon Primary md; mega menú con menu/family y card/family sm Leading sobre `bg/subtle` a sangre (2026-12-21; Figma). Buscar (todas las medidas, flujo `406:1261`): panel debajo de la barra con search/bar, hasta 4 search/suggestion en vivo (`src/data/buscar.js`) y search; `results-href`, `product-href`. Mobile y Tablet: `<dialog>` de tres niveles (menu/primary, menu/family, card/family sm Trailing). Fijo arriba (`position: fixed`; el host reserva `layout/navbar-height`); borde inferior `border/default` y `elevation/card` (2026-12-21; antes `border/subtle`). Capa 4. Mega menú y panel de búsqueda con `elevation/overlay` y velo `bg/inverse` a `opacity/scrim` sobre la página (clic cierra). Mega menú de alto según la lista de familias, tope pantalla − `layout/navbar-height`; la columna izquierda no scrollea y las cards de la derecha sí (2026-12-21: panel más bajo, sin scroll a la izquierda) |
@@ -576,7 +578,7 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 ## 10. Hacer / Evitar
 
 - **Hacer:** usar solo Semantic; reutilizar un componente antes de crear uno; documentar cada componente y variante en Storybook; revisar en Desktop y Mobile; leer los tokens desde Figma por MCP; usar slots; preferir valores fluidos (`clamp()`) a escalones.
-- **Evitar:** construir sin un pedido claro de variantes, estados y datos; hex, px o rem a mano; Primitives en componentes; cards oscuras; modo oscuro de página; otra familia tipográfica que no sea Futura BT; cambiar el peso en hover; que el foco cambie el tamaño; inventar tokens, estados o campos de datos; spanglish en nombres de Figma o de código; la palabra «despiece».
+- **Evitar:** construir sin un pedido claro de variantes, estados y datos; hex, px o rem a mano; Primitives en componentes; cards oscuras; modo oscuro de página; otra familia tipográfica que no sea CHINTinno; cambiar el peso en hover; que el foco cambie el tamaño; inventar tokens, estados o campos de datos; spanglish en nombres de Figma o de código; la palabra «despiece».
 
 ---
 
@@ -592,12 +594,12 @@ Se completan a medida que los componentes se construyen (Componente · Variantes
 
 > Desde 2026-12-30 en Figma solo se trabajan los tokens: lo que abajo diga «sin reflejar en Figma», «falta dibujarlo» o «falta el nodo» de componentes y páginas ya no es un pendiente. Siguen vigentes los de variables y estilos.
 
-- Figma: cambiar `font/family/sans` de Inter a Futura BT, pasar los estilos `role/*` a Futura y definir el fallback (§6).
+- Figma: instalar CHINTinno (hoy no está disponible en el archivo), cambiar `font/family/sans` de Inter a CHINTinno, pasar los estilos `role/*` a CHINTinno y definir el fallback (§6).
 - Figma: roles de la página 00 Tokens que no existen como estilos (§6).
 - Figma: poner letterSpacing 0 en los estilos role/* y borrar el override `textStyles.letterSpacing` de `tokens/overrides.json` (§6, 2026-12-21).
 - Trazo de `icon/xl` y `icon/2xl`.
 - Tokens de movimiento. Hoy, con valores escritos a mano en el CSS (audit 2026-12-23): disclosure, pagination/item, button, button/icon, chip/filter, variant/option, el panel de filter/drawer (entrada 320 ms y salida 240 ms) y, desde 2026-12-28, la entrada de modal/product-downloads, code-guide, tooltip, el menú de field/dropdown, el menú Compartir y el visor de product/media, y las filas que agrega «Ver los N…» de product/related-group.
-- Tipografía: `role/body-sm` en 14/20 cuando los controles que lo usan (button md y sm, tab sm) tengan un rol de etiqueta o un alto fijo (§6). Token de tracking para mayúsculas (hoy +6 % solo en la capa de text/eyebrow).
+- Tipografía: `role/body-sm` con interlineado 20 cuando los controles que lo usan (button md y sm, tab sm) tengan un rol de etiqueta o un alto fijo (§6). Token de tracking para mayúsculas (hoy +6 % solo en la capa de text/eyebrow).
 - Grosor del anillo de foco: la variante Focus del button dibuja 2 px pegado al borde; el token `border/focus` vale 1 y la regla de código lo separa 2 px.
 - button: Size=sm con padding y estilo de texto distintos según el estado; ícono de Tertiary Pressed enlazado a `bg/brand-hover`; Tertiary On dark Pressed en `text/disabled` al 80 %.
 - button/icon: la descripción nombra un estado Open que el set no tiene (en código usa el aspecto de Pressed); Disabled de Secondary y Tertiary igual a Default. Primary Disabled en código es el botón de Default al 40 % (`opacity/disabled`, 2026-12-18); Figma sigue con fondo `bg/muted`: reflejar y actualizar la descripción de `opacity/disabled`.

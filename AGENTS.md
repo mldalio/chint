@@ -134,8 +134,8 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 
 - Prohibido estilar `html`, `body` o selectores globales.
 - Todo lo global lleva prefijo: variables `--chint-*`, atributos `data-chint-*`, eventos `chint:<nombre>`, localStorage `chint:<clave>`, `@keyframes chint-<nombre>`, un único global `window.Chint`.
-- La tipografía (**Futura BT**) se carga a nivel página en Webflow (Project settings → Fonts, fuente propia subida al proyecto), no dentro del Shadow DOM. `ChintElement` la aplica en cada `:host` con `--chint-font-family-sans` para que nada tome la fuente del `body` de Webflow. La licencia de Futura BT permite uso web (confirmado por el equipo).
-- Archivos de fuente: Light, Book y Bold (`.TTF`) en `fonts/`, que está en `.gitignore`. Sirven solo para la demo y Storybook locales (`@font-face` en `demo/fonts.css`); nunca se suben al repo ni se sirven desde jsDelivr.
+- La tipografía (**CHINTinno**, desde 2026-12-30; antes Futura BT) se carga a nivel página en Webflow (Project settings → Fonts, fuente propia subida al proyecto), no dentro del Shadow DOM. `ChintElement` la aplica en cada `:host` con `--chint-font-family-sans` para que nada tome la fuente del `body` de Webflow. `TODO` (equipo): confirmar con CHINT que la licencia de CHINTinno permite uso web.
+- Archivos de fuente: Light, Regular y Bold (`CHINTinno-*.ttf`) en `fonts/`, que está en `.gitignore`. Sirven solo para la demo y Storybook locales (`@font-face` en `demo/fonts.css`); nunca se suben al repo ni se sirven desde jsDelivr.
 - Las interacciones de Webflow y Finsweet no entran al Shadow DOM. No depender de scripts de terceros cargados en Webflow.
 - Salida final: solo `dist/chint.js` y `dist/chint.css`, publicados en jsDelivr con tag de versión (`@v1.0.0`), nunca `@main` ni `@latest` en producción.
 
@@ -191,7 +191,7 @@ dist/chint.js · dist/chint.css ← única salida que carga Webflow
 
 ## Storybook: cómo funciona y cómo se trabaja
 
-> **Para una IA que abre el repo en una computadora nueva o recién clonada** (por ejemplo, la persona del equipo que quiere ver los componentes): ofrecer instalar y levantar Storybook. Pasos: `git pull`; `npm install`; confirmar que existe `fonts/` con los `.TTF` de Futura BT (Light, Book y Bold; tienen licencia y no están en el repo: si faltan, pedírselos a la persona, nunca buscarlos ni subirlos); `npm run storybook` en segundo plano; avisar que se ve en <http://localhost:6006>. Solo si la persona va a correr las pruebas: `npx playwright install chromium` (una vez por computadora; baja unos 150 MB y tarda unos minutos, correrlo en primer plano para que se vea el avance). Guía para personas: `docs/storybook-equipo.md`. No cerrar procesos que no levantaste.
+> **Para una IA que abre el repo en una computadora nueva o recién clonada** (por ejemplo, la persona del equipo que quiere ver los componentes): ofrecer instalar y levantar Storybook. Pasos: `git pull`; `npm install`; confirmar que existe `fonts/` con los `.ttf` de CHINTinno (Light, Regular y Bold; tienen licencia y no están en el repo: si faltan, pedírselos a la persona, nunca buscarlos ni subirlos); `npm run storybook` en segundo plano; avisar que se ve en <http://localhost:6006>. Solo si la persona va a correr las pruebas: `npx playwright install chromium` (una vez por computadora; baja unos 150 MB y tarda unos minutos, correrlo en primer plano para que se vea el avance). Guía para personas: `docs/storybook-equipo.md`. No cerrar procesos que no levantaste.
 
 Detalle y plantilla en `docs/storybook.md`. Lo que toda IA tiene que saber:
 
