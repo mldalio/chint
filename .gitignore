@@ -25,3 +25,6 @@ auditoria/
 
 # Configuración local de Claude Code (la skill de .claude/skills/ sí se sube)
 .claude/settings.local.json
+
+# Videos y medios pesados solo para la demo local (no se suben: tamaño y derechos)
+demo/media-local/

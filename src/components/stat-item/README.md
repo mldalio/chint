@@ -27,6 +27,7 @@ Figma: [stat/item · 860:309](https://www.figma.com/design/nXF3np2alZS19qd64wv1L
 | Label | slot `label` | texto | |
 | Description | slot `description` | texto | Solo se ve con `show-description`. |
 | Show description | `show-description` | booleano | En Figma viene apagado: igual que en código. |
+| — | `neutral-value` | booleano | Solo código, prueba 2026-12-30: Value en `color/text/primary` en vez de `color/text/brand` (datos de Coresa en 07 Nosotros). |
 | — | `regular-label` | booleano | Solo código (2026-12-23): Label en `role/body` en vez de `role/body-strong`. Lo usan los datos destacados de la ficha (product/summary). |
 | — | `size` | `lg` | **Prueba 2026-12-23, sin variante en Figma:** cifra con el tamaño de `role/heading-2` (24 → 32). La usa «Sobre CHINT» de 01 Home. |
 

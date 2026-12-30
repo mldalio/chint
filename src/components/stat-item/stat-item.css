@@ -7,6 +7,8 @@
   overflow-wrap: anywhere;
 }
 .value { color: var(--chint-color-text-brand); }
+/* neutral-value (prueba 2026-12-30, sin Figma): cifra en color/text/primary en vez de text/brand (07 Nosotros). */
+:host([neutral-value]) .value { color: var(--chint-color-text-primary); }
 .label { color: var(--chint-color-text-primary); }
 .description { display: none; color: var(--chint-color-text-secondary); }
 :host([show-description]) .description { display: block; }

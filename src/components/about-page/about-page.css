@@ -27,17 +27,18 @@
   background: var(--chint-color-bg-soft);
 }
 
-/* Textos de sección: role/body-lg en color/text/secondary. */
-::slotted(:is([slot="about-body"], [slot="company-body"])) {
+/* Textos de sección: role/body (16) en color/text/secondary (prueba 2026-12-30; antes role/body-lg). */
+.body { display: flex; flex-direction: column; gap: var(--chint-space-gap-md); }
+::slotted(:is([slot="about-body"], [slot="company-body"], [slot="quality-body"])) {
   margin: 0;
   color: var(--chint-color-text-secondary);
   font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-body-lg-size);
-  line-height: var(--chint-type-body-lg-leading);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
   font-weight: var(--chint-font-weight-regular);
   overflow-wrap: anywhere;
 }
-::slotted(:is([slot="about-heading"], [slot="company-heading"])) { align-self: stretch; }
+::slotted(:is([slot="about-heading"], [slot="company-heading"], [slot="quality-heading"], [slot="argentina-heading"])) { align-self: stretch; }
 
 /* ── Portada (la misma de 05 Descargas) ─────────── */
 /* Foto a sangre con velo color/bg/brand a opacity/scrim y la onda de marca abajo. Padding space/padding/5xl arriba y
@@ -85,8 +86,9 @@
 @media (min-width: 64em) {
   .hero-content { padding-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-5xl)); }
 }
-/* Mismo alto que la portada de 05 Descargas (2026-12-29): la tarjeta de datos se monta sobre la onda, sin sumar
-   alto a la portada. */
+/* Alto parecido al de la portada de 05 Descargas (2026-12-29): sin botones (textos nuevos), la portada suma abajo
+   space/section/xs, que es casi lo que ocupa el buscador de Descargas, y la tarjeta de datos se monta sobre la onda. */
+.hero:has(+ .highlights:not([hidden])) .hero-content { padding-block-end: calc(var(--chint-space-padding-5xl) + var(--chint-space-section-xs)); }
 .hero-text {
   display: flex;
   flex-direction: column;
@@ -120,7 +122,7 @@
 /* ── Datos: tarjeta sobre el borde de la portada ── */
 /* bg/page, radius/xl, elevation/overlay; sube space/section/xs sobre la portada. stat/item Divider en fila. */
 .highlights { position: relative; z-index: 1; }
-.highlights .inner { padding-block: 0; margin-block-start: calc(-1 * var(--chint-space-section-2xs)); }
+.highlights .inner { padding-block: 0; margin-block-start: calc(-1 * var(--chint-space-section-sm)); }
 .highlights-card {
   display: grid;
   grid-auto-flow: column;
@@ -136,15 +138,42 @@
 
 /* ── Sobre CHINT ────────────────────────────────── */
 .about .inner { padding-block: var(--chint-space-section-md); }
+.about-stack { display: flex; flex-direction: column; gap: var(--chint-space-gap-3xl); }
+/* Título a la izquierda y párrafos a la derecha, en dos mitades. */
 .about-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
   gap: var(--chint-space-gap-4xl);
 }
 .about-intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-lg); }
-.about-map { min-inline-size: 0; }
-.badges { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-sm); }
+/* Foto o video ancho a todo el ancho del contenido, radius/xl, 16:9 (2026-12-30: video «Fábrica inteligente»). */
+.about-image { overflow: hidden; border-radius: var(--chint-radius-xl); background: var(--chint-color-bg-muted); aspect-ratio: 16 / 9; }
+::slotted([slot="about-image"]) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+/* ── Calidad: centrada; certificaciones (badge/certification) debajo, una al lado de la otra, centradas. ── */
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--chint-space-gap-sm-md); margin-block-start: var(--chint-space-gap-sm); }
+
+/* ── CHINT en Argentina: frase destacada ─────────── */
+/* Centrada, ancho de lectura 2 × layout/measure-wide; texto role/body-xl en color/text/secondary. */
+.statement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--chint-space-gap-lg);
+  text-align: center;
+}
+.statement > .body { max-inline-size: calc(2 * var(--chint-layout-measure-wide)); }
+::slotted(:is([slot="argentina-heading"], [slot="quality-heading"])) { align-self: center !important; }
+::slotted(:is([slot="argentina-body"], [slot="quality-body"])) {
+  margin: 0;
+  color: var(--chint-color-text-secondary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-xl-size);
+  line-height: var(--chint-type-body-xl-leading);
+  font-weight: var(--chint-font-weight-regular);
+  overflow-wrap: anywhere;
+}
 
 /* ── Nuestras líneas: la lista del mega menú ─────── */
 /* Tres columnas de filas con línea divisoria (2 en Tablet, 1 en Mobile). */
@@ -205,40 +234,97 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas: "image intro" "stats stats";
   align-items: center;
-  column-gap: var(--chint-space-gap-4xl);
+  column-gap: var(--chint-space-gap-6xl);
   row-gap: var(--chint-space-gap-3xl);
 }
+/* Recuadro gris con más aire arriba y abajo (prueba 2026-12-30), como Presencia. */
+.company .inner { padding-block: var(--chint-space-section-md); }
 .company-image { grid-area: image; }
-.intro { grid-area: intro; }
+.company-row > .intro { grid-area: intro; }
 .milestones { grid-area: stats; }
-/* Imagen grande, radius/xl. TODO (token): proporción sin token (se usa 16:10). */
+/* Imagen grande, radius/xl. TODO (token): proporción sin token (se usa 4:3, prueba 2026-12-30; antes 16:10). */
 .company-image {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   border-radius: var(--chint-radius-xl);
   overflow: hidden;
   background: var(--chint-color-bg-soft);
 }
 ::slotted([slot="company-image"]) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-lg); }
-.company-action { display: flex; }
+.company-action { display: flex; margin-block-start: var(--chint-space-gap-md); } /* más aire sobre el botón (prueba 2026-12-30) */
+/* Bajada destacada (prueba 2026-12-30): role/body (16, como el resto) en color/text/primary, arriba de los párrafos de Coresa. */
+::slotted([slot="company-lead"]) {
+  margin: 0;
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-font-weight-regular);
+  overflow-wrap: anywhere;
+}
 /* Datos: stat/item Divider lg en tres columnas, separados del bloque de arriba por una línea border/default. */
 .milestones {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: var(--chint-space-gap-2xl);
   padding-block-start: var(--chint-space-padding-2xl);
   border-block-start: var(--chint-border-default) solid var(--chint-color-border-default);
 }
 .milestones ::slotted(*) { min-inline-size: 0; }
+/* Datos de Coresa en cuadrados (prueba 2026-12-30): stat/item Card blanco, borde border/subtle, radius/xl, del alto
+   de su contenido. Línea de arriba quitada: los cuadrados ya separan. */
+.company .milestones { gap: var(--chint-space-gap-lg); padding-block-start: 0; border-block-start: 0; }
+.company .milestones ::slotted(chint-stat-item) {
+  padding: var(--chint-space-padding-xl);
+  background: var(--chint-color-bg-page);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-xl);
+}
 
 /* ── Blog y Accesos rápidos ─────────────────────── */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--chint-space-gap-lg); }
 .quick .inner { padding-block: var(--chint-space-section-sm); }
 .quick-grid { gap: var(--chint-space-gap-md); }
 
-/* ---------- < 1200: el mapa pasa debajo del texto ---------- */
-@media (max-width: 1199px) {
-  .about-row { grid-template-columns: minmax(0, 1fr); }
+/* ── Cierre: banda de marca ──────────────────────── */
+/* Recuadro color/bg/brand con la onda de la portada, radius/xl y margen space/padding/md (como los recuadros bg/soft).
+   Título role/heading-2 y texto role/body en color/text/inverse; botón a la derecha. */
+.closing-box {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--chint-space-gap-2xl);
+  margin: var(--chint-space-padding-md);
+  padding: var(--chint-space-section-sm) max(var(--chint-layout-gutter), calc((100% - var(--chint-layout-max-width)) / 2));
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-brand);
+}
+.closing-text { display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); min-inline-size: 0; }
+::slotted([slot="closing-title"]) {
+  margin: 0;
+  color: var(--chint-color-text-inverse);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-heading-2-size);
+  line-height: var(--chint-type-heading-2-leading);
+  font-weight: var(--chint-font-weight-bold);
+}
+::slotted([slot="closing-text"]) {
+  margin: 0;
+  color: var(--chint-color-text-inverse);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-font-weight-regular);
+}
+.closing-action { display: flex; flex: none; }
+
+/* ---------- < 1024: Presencia apilada (título arriba de los párrafos) ---------- */
+@media (max-width: 1023px) {
+  .about-row { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-xl); }
 }
 
 /* ---------- Tablet y Mobile (< 1024) ---------- */
@@ -246,6 +332,7 @@
   .lines,
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .company-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "image" "intro" "stats"; row-gap: var(--chint-space-gap-2xl); }
+  .milestones { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .highlights-card { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -255,7 +342,211 @@
   .actions { flex-direction: column; align-self: stretch; gap: var(--chint-space-gap-sm); }
   .actions ::slotted(*) { inline-size: 100%; }
   .lines,
-  .grid,
-  .milestones { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .closing-box { flex-direction: column; align-items: stretch; margin: var(--chint-space-padding-sm); }
+  .closing-action ::slotted(*) { inline-size: 100%; }
   .highlights-card { padding: var(--chint-space-padding-lg); }
+}
+
+
+/* ── Áreas de negocio (prueba 2026-12-30) ─────────────────────────────
+   section/heading y slider, con dos button/icon Primary md a los costados, centrados en alto. Slider de tarjetas: bg/page,
+   borde border/subtle, radius/xl, elevation/card, padding space/padding/2xl · xl, todo centrado. Ilustración: un círculo
+   bg/brand chico atrás y uno grande bg/brand-subtle traslúcido adelante, con el ícono en gradient/brand. Nombre
+   role/heading-3 en text/primary y descripción role/body en text/secondary. Scroll-snap; sin barra de scroll.
+   TODO (diseño): tamaños de la ilustración (múltiplos de size/thumbnail-lg) y trazo del ícono sin token. */
+/* Bajada debajo del título: role/body en text/secondary, ancho de lectura layout/measure-wide. */
+::slotted([slot="areas-lead"]) {
+  margin: 0;
+  max-inline-size: var(--chint-layout-measure-wide);
+  color: var(--chint-color-text-secondary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-font-weight-regular);
+}
+/* Flechas a los costados del slider, en su propia columna (no tapan las tarjetas), centradas en alto. */
+.area-viewport {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "prev track next";
+  align-items: center;
+  column-gap: var(--chint-space-gap-md);
+}
+.area-viewport > .area-track { grid-area: track; }
+.area-prev { grid-area: prev; }
+.area-next { grid-area: next; }
+.area-track {
+  --per-view: 3;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--chint-space-gap-lg)) / var(--per-view));
+  column-gap: var(--chint-space-gap-lg);
+  margin: 0;
+  /* Aire para la sombra de las tarjetas dentro del área que recorta el scroll. */
+  padding: var(--chint-space-padding-sm);
+  margin-inline: calc(-1 * var(--chint-space-padding-sm));
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--chint-space-padding-sm);
+  scrollbar-width: none;
+}
+.area-track::-webkit-scrollbar { display: none; }
+.area-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--chint-space-gap-md);
+  padding: var(--chint-space-padding-2xl) var(--chint-space-padding-xl);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-page);
+  box-shadow: var(--chint-elevation-card);
+  text-align: center;
+  scroll-snap-align: start;
+}
+/* Ilustración: dos círculos de marca superpuestos (el chico, sólido, atrás a la izquierda). */
+.area-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: calc(2 * var(--chint-size-thumbnail-lg));
+  block-size: calc(1.5 * var(--chint-size-thumbnail-lg));
+  margin-block-end: var(--chint-space-gap-md);
+}
+.area-art::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(0.25 * var(--chint-size-thumbnail-lg));
+  inset-block-end: calc(0.1 * var(--chint-size-thumbnail-lg));
+  inline-size: var(--chint-size-thumbnail-lg);
+  aspect-ratio: 1;
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-bg-brand);
+}
+.area-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: calc(1.4 * var(--chint-size-thumbnail-lg));
+  aspect-ratio: 1;
+  margin-inline-start: calc(0.5 * var(--chint-size-thumbnail-lg));
+  border-radius: var(--chint-radius-full);
+  background: color-mix(in srgb, var(--chint-color-bg-brand-subtle) calc(var(--chint-opacity-pressed) * 100%), transparent);
+  backdrop-filter: blur(var(--chint-space-gap-sm));
+}
+.area-icon {
+  display: block;
+  inline-size: calc(1.5 * var(--chint-icon-2xl));
+  block-size: calc(1.5 * var(--chint-icon-2xl));
+  background: var(--chint-gradient-brand);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+::slotted([slot$="-title"]) {
+  margin: 0;
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-heading-3-size);
+  line-height: var(--chint-type-heading-3-leading);
+  font-weight: var(--chint-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+::slotted([slot$="-text"]) {
+  margin: 0;
+  max-inline-size: var(--chint-layout-measure);
+  color: var(--chint-color-text-secondary);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-font-weight-regular);
+}
+@media (max-width: 1023px) {
+  .area-track { --per-view: 2; }
+}
+@media (max-width: 767px) {
+  .area-track { --per-view: 1.15; }
+  .area-arrow { display: none; }
+  .area-viewport { grid-template-columns: minmax(0, 1fr); grid-template-areas: "track"; }
+  .area-card { padding: var(--chint-space-padding-xl) var(--chint-space-padding-lg); }
+}
+
+/* Cuadrados de Coresa en Mobile: menos relleno para que las etiquetas no se corten. */
+@media (max-width: 767px) {
+  .company .milestones { gap: var(--chint-space-gap-sm-md); }
+  .company .milestones ::slotted(chint-stat-item) { padding: var(--chint-space-padding-md); }
+}
+
+/* Calidad en recuadro gris (prueba 2026-12-30): centrada, con las certificaciones debajo. */
+.quality .inner { padding-block: var(--chint-space-section-md); }
+
+/* ── Newsletter (prueba 2026-12-30): copia del de 01 Home ─────────────── */
+/* Imagen con velo color/bg/brand a opacity/pressed (TODO: sin token propio) y filete superior color/bg/accent de
+   size/accent-width. */
+.newsletter {
+  position: relative;
+  isolation: isolate;
+  margin-block-start: var(--chint-space-section-sm);
+  border-block-start: var(--chint-size-accent-width) solid var(--chint-color-bg-accent);
+  background: var(--chint-color-bg-brand);
+  color: var(--chint-color-text-inverse);
+}
+.newsletter-image { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+::slotted([slot="newsletter-image"]) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.newsletter-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-pressed) * 100%), transparent);
+}
+.newsletter-row { display: flex; align-items: center; gap: var(--chint-space-gap-lg); }
+.newsletter-text { display: flex; flex: 1; flex-direction: column; gap: var(--chint-space-gap-xs); min-inline-size: 0; }
+::slotted([slot="newsletter-title"]) {
+  margin: 0;
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-heading-3-size);
+  line-height: var(--chint-type-heading-3-leading);
+  font-weight: var(--chint-font-weight-bold);
+}
+::slotted([slot="newsletter-text"]) {
+  margin: 0;
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
+  font-weight: var(--chint-font-weight-regular);
+}
+/* Color explícito: los ::slotted de texto de la página los pintan en text/primary y text/secondary. */
+::slotted(:is([slot="newsletter-title"], [slot="newsletter-text"])) { color: var(--chint-color-text-inverse) !important; }
+.newsletter-control { display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); }
+.newsletter-form { display: flex; align-items: center; gap: var(--chint-space-gap-lg); }
+.field {
+  box-sizing: border-box;
+  inline-size: var(--chint-layout-measure);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: var(--chint-space-padding-md) var(--chint-space-padding-sm-md);
+  border: var(--chint-border-default) solid var(--chint-color-border-default);
+  border-radius: var(--chint-radius-sm);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
+  font-family: var(--chint-font-family-sans);
+}
+.field::placeholder { color: var(--chint-color-text-secondary); opacity: 1; }
+.field:focus-visible { outline: var(--chint-border-focus) solid var(--chint-color-text-inverse); outline-offset: 2px; }
+.field[aria-invalid="true"] { border-color: var(--chint-color-border-error); }
+.honeypot { position: absolute; inline-size: var(--chint-border-default); block-size: var(--chint-border-default); opacity: 0; pointer-events: none; overflow: hidden; clip-path: inset(50%); }
+.message { margin: 0; color: var(--chint-color-text-inverse); }
+.message:empty { display: none; }
+.newsletter-form chint-button { flex: none; }
+@media (max-width: 1023px) {
+  .newsletter-row { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 767px) {
+  .newsletter-form { flex-direction: column; align-items: stretch; }
+  .field { inline-size: 100%; }
 }

@@ -13,6 +13,7 @@ import {
   BookOpen, Book, BadgeCheck, DraftingCompass,
   Phone, Mail, MapPin, Info, Play, MessageCircle,
   Wrench, Briefcase, ShieldCheck, Users,
+  SolarPanel, UtilityPole, CircuitBoard, Gauge, ServerCog, House,
 } from 'lucide';
 
 const ICONS = {
@@ -52,6 +53,13 @@ const ICONS = {
   list: List, // icon/view-list
   play: Play, // tipo «Videos» del filtro del blog (2026-12-28, antes eye)
   'message-circle': MessageCircle, // icon/chat: compartir por WhatsApp (artículo del blog)
+  // Áreas de negocio (07 Nosotros, prueba 2026-12-30)
+  'solar-panel': SolarPanel, // energía solar fotovoltaica
+  'utility-pole': UtilityPole, // transporte y distribución
+  'circuit-board': CircuitBoard, // instalaciones de baja tensión
+  gauge: Gauge, // instrumentos de medida
+  'server-cog': ServerCog, // sistema de control de instalaciones
+  house: House, // equipamiento residencial
   // Contact
   phone: Phone,
   mail: Mail,

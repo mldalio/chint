@@ -22,7 +22,7 @@ Figma: [badge/certification · 860:313](https://www.figma.com/design/nXF3np2alZS
 
 - Fondo `color/bg/page`, borde `color/border/subtle` de `border/default` (suma al tamaño, como en Figma), radio `radius/sm`.
 - Padding `space/padding/sm` + `space/padding/md`, gap `space/gap/sm`. Alto 42.
-- Texto `role/label-lg-strong` en `color/text/primary`. Logo de 24 × 24 (`icon/lg`), `object-fit: contain`.
+- Texto `role/label-lg-strong` en `color/text/primary`. Logo de 24 de alto (`icon/lg`), `object-fit: contain`: los cuadrados quedan de 24 × 24 y los apaisados toman su ancho hasta 3 × `icon/lg` (2026-12-29, para Intertek y DEKRA en 07 Nosotros).
 
 ## Pendientes (TODO)
 

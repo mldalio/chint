@@ -32,69 +32,84 @@
     <!-- Webflow: este bloque va completo en un Code Embed de la página Nosotros. Textos de Figma. -->
     <chint-about-page>
       <!-- Portada (como 05 Descargas). -->
-      <img slot="hero-image" src="/demo/assets/nosotros/coresa-deposito.jpg" alt="">
-      <h1 slot="title">CHINT en Argentina, de la mano de Coresa Group</h1>
-      <p slot="lead">Desde 2010 acercamos la línea completa de material eléctrico CHINT a instaladores, tableristas, industrias y distribuidores, con stock, accesorios y soporte técnico local.</p>
-      <chint-button slot="actions" size="lg" tone="on-dark" href="/demo/productos.html" show-right-icon>Ver productos</chint-button>
-      <chint-button slot="actions" size="lg" tone="on-dark" type="secondary" href="/demo/contacto.html">Contactanos</chint-button>
+      <img slot="hero-image" src="/demo/assets/descargas/hero.jpg" alt="">
+      <chint-text-eyebrow slot="eyebrow">Sobre nosotros</chint-text-eyebrow>
+      <h1 slot="title">Energía inteligente, del enchufe a la planta</h1>
+      <p slot="lead">Soluciones eléctricas para proyectos residenciales, terciarios e industriales, con alcance global y respaldo local.</p>
 
-      <!-- Datos sobre el borde de la portada. -->
-      <chint-stat-item slot="highlights" type="divider" size="lg">
-        <span slot="value">1984</span>
-        <span slot="label">Fundación de CHINT</span>
-      </chint-stat-item>
-      <chint-stat-item slot="highlights" type="divider" size="lg">
-        <span slot="value">+140</span>
-        <span slot="label">Países con presencia</span>
-      </chint-stat-item>
-      <chint-stat-item slot="highlights" type="divider" size="lg">
-        <span slot="value">2010</span>
-        <span slot="label">CHINT en Argentina</span>
-      </chint-stat-item>
-      <chint-stat-item slot="highlights" type="divider" size="lg">
-        <span slot="value">+5.000</span>
-        <span slot="label">Productos disponibles</span>
-      </chint-stat-item>
-
-      <!-- Sobre CHINT: texto, certificaciones y mapa de presencia. -->
+      <!-- Presencia: título, párrafos y foto ancha. -->
       <chint-section-heading slot="about-heading" size="lg">
-        <h2 slot="title">Sobre CHINT</h2>
+        <h2 slot="title">Presencia en más de<br>140 países</h2>
       </chint-section-heading>
-      <p slot="about-body">Fundada en 1984, CHINT es líder mundial en soluciones eléctricas, desde la generación hasta el consumo. Tiene presencia en más de 140 países y certificaciones de IRAM, UL, TÜV y DEKRA, entre otros organismos.</p>
-      <chint-badge-certification slot="certifications">IRAM</chint-badge-certification>
-      <chint-badge-certification slot="certifications">UL</chint-badge-certification>
-      <chint-badge-certification slot="certifications">TÜV</chint-badge-certification>
-      <chint-badge-certification slot="certifications">DEKRA</chint-badge-certification>
-      <chint-world-map slot="about-map"></chint-world-map>
+      <p slot="about-body">Fundada en 1984, CHINT creció hasta convertirse en líder mundial en soluciones inteligentes de energía. Su oferta abarca toda la cadena: baja tensión, transporte y distribución de energía, medición de agua, gas y electricidad, y energías verdes como la solar.</p>
+      <p slot="about-body">Su red comercial llega a más de 140 países y regiones de los 5 continentes. Además, adapta su modelo a cada mercado con operación y mantenimiento inteligentes, financiación y servicios técnicos integrados.</p>
+      <!-- Video local (demo/media-local/, fuera del repo por tamaño). TODO: en producción, servido desde un host de video. -->
+      <video slot="about-image" src="/demo/media-local/fabrica-inteligente-locutor.mp4" controls playsinline preload="metadata" aria-label="Video: fábrica inteligente de CHINT"></video>
+
+      <!-- Calidad y certificaciones. -->
+      <chint-section-heading slot="quality-heading" size="lg">
+        <h2 slot="title">Calidad sin excepciones</h2>
+      </chint-section-heading>
+      <p slot="quality-body">Para CHINT, la calidad es clave tanto en cada producto como en cada proceso. Su Sistema de Control de Calidad fue reconocido dentro y fuera de Asia, por su equilibrio entre producto, servicio y soluciones.</p>
+      <chint-badge-certification slot="certifications"><img slot="logo" src="/demo/assets/certificaciones/iram.png" alt="IRAM">IRAM</chint-badge-certification>
+      <chint-badge-certification slot="certifications"><img slot="logo" src="/demo/assets/certificaciones/ul.svg" alt="UL">UL</chint-badge-certification>
+      <chint-badge-certification slot="certifications"><img slot="logo" src="/demo/assets/certificaciones/intertek.svg" alt="Intertek">Intertek</chint-badge-certification>
+      <!-- TODO (equipo): logo oficial de LENOR. -->
+      <chint-badge-certification slot="certifications">LENOR</chint-badge-certification>
+      <chint-badge-certification slot="certifications"><img slot="logo" src="/demo/assets/certificaciones/tuv.svg" alt="TÜV">TÜV</chint-badge-certification>
+      <chint-badge-certification slot="certifications"><img slot="logo" src="/demo/assets/certificaciones/dekra.svg" alt="DEKRA">DEKRA</chint-badge-certification>
+      <chint-badge-certification slot="certifications"><img slot="logo" src="/demo/assets/certificaciones/cqc.png" alt="CQC">CQC</chint-badge-certification>
+
+      <!-- CHINT en Argentina + Coresa Group: un solo recuadro gris. -->
+      <p slot="company-lead">CHINT está presente en el país a través de Coresa Group. La alianza suma la innovación global de la marca al conocimiento y la cercanía de Coresa en el mercado argentino. El resultado es un catálogo amplio, confiable y competitivo para profesionales e integradores del sector eléctrico.</p>
+
+      <!-- Prueba: video local (demo/media-local/, fuera del repo). Antes: /demo/assets/nosotros/coresa-deposito.jpg. TODO: en producción, servido desde un host de video. -->
+      <video slot="company-image" src="/demo/media-local/packing-chint.mp4" controls playsinline preload="metadata" aria-label="Video: empaque de productos CHINT"></video>
+      <chint-section-heading slot="company-heading" size="lg">
+        <h2 slot="title">CHINT en Argentina, de la mano de Coresa Group</h2>
+      </chint-section-heading>
+      <p slot="company-body">Coresa Group importa y distribuye materiales eléctricos, iluminación, videovigilancia y herramientas. Tiene oficinas en Argentina y Perú, depósitos propios de más de 20.000 m² y un equipo de más de 150 personas.</p>
+      <chint-button slot="company-action" size="lg" type="secondary" href="https://coresagroup.com/" target="_blank" show-right-icon right-icon="arrow-up-right">Conocer Coresa Group</chint-button>
+      <chint-stat-item slot="milestones" type="card" size="lg" neutral-value regular-label>
+        <span slot="value">10</span>
+        <span slot="label">Marcas</span>
+      </chint-stat-item>
+      <chint-stat-item slot="milestones" type="card" size="lg" neutral-value regular-label>
+        <span slot="value">+5.000</span>
+        <span slot="label">SKUs</span>
+      </chint-stat-item>
+      <chint-stat-item slot="milestones" type="card" size="lg" neutral-value regular-label>
+        <span slot="value">+20.000 m²</span>
+        <span slot="label">De depósitos propios</span>
+      </chint-stat-item>
+      <chint-stat-item slot="milestones" type="card" size="lg" neutral-value regular-label>
+        <span slot="value">+150</span>
+        <span slot="label">Colaboradores</span>
+      </chint-stat-item>
+
+      <!-- Áreas de negocio (prueba 2026-12-30): slider de tarjetas. Cada área es un h3 con el ícono de Lucide en
+           data-chint-icon y el p que le sigue. TODO (equipo): revisar las descripciones (borrador). -->
+      <chint-section-heading slot="areas-heading" size="lg">
+        <h2 slot="title">Soluciones integrales</h2>
+      </chint-section-heading>
+      <h3 slot="areas" data-chint-icon="solar-panel">Energía solar fotovoltaica</h3>
+      <p slot="areas">Equipos y protecciones para instalaciones solares, de la vivienda a la planta.</p>
+      <h3 slot="areas" data-chint-icon="utility-pole">Transporte y distribución</h3>
+      <p slot="areas">Soluciones para llevar la energía de forma segura desde la red hasta cada tablero.</p>
+      <h3 slot="areas" data-chint-icon="circuit-board">Instalaciones de baja tensión</h3>
+      <p slot="areas">Protección, maniobra y comando para tableros residenciales, terciarios e industriales.</p>
+      <h3 slot="areas" data-chint-icon="gauge">Instrumentos de medida</h3>
+      <p slot="areas">Medición de energía y variables eléctricas para controlar el consumo.</p>
+      <h3 slot="areas" data-chint-icon="server-cog">Control de instalaciones</h3>
+      <p slot="areas">Automatización y comando de motores y procesos.</p>
+      <h3 slot="areas" data-chint-icon="house">Equipamiento residencial</h3>
+      <p slot="areas">Todo lo necesario para una instalación eléctrica domiciliaria segura.</p>
 
       <!-- Nuestras líneas: la lista la arma el componente (src/data/familias.js). -->
       <chint-section-heading slot="lines-heading" size="lg" show-link href="/demo/productos.html">
         <h2 slot="title">Nuestras líneas</h2>
         <span slot="link">Ver todos los productos</span>
       </chint-section-heading>
-
-      <img slot="company-image" src="/demo/assets/nosotros/hero.jpg" alt="Línea de productos CHINT">
-      <chint-text-eyebrow slot="company-eyebrow">Representante exclusivo</chint-text-eyebrow>
-      <chint-section-heading slot="company-heading" size="lg">
-        <h2 slot="title">Coresa Group</h2>
-      </chint-section-heading>
-      <p slot="company-body">Importamos y distribuimos materiales eléctricos, iluminación, videovigilancia y herramientas, con respaldo técnico y comercial en todo el país.</p>
-      <chint-button slot="company-action" size="lg" type="secondary" href="https://coresagroup.com/" target="_blank" show-right-icon right-icon="arrow-up-right">Conocer Coresa Group</chint-button>
-      <chint-stat-item slot="milestones" type="divider" size="lg" show-description>
-        <span slot="value">+10</span>
-        <span slot="label">Marcas representadas</span>
-        <span slot="description">Más de 5.000 productos con disponibilidad constante y previsibilidad en el stock.</span>
-      </chint-stat-item>
-      <chint-stat-item slot="milestones" type="divider" size="lg" show-description>
-        <span slot="value">20.000 m²</span>
-        <span slot="label">Almacenamiento propio</span>
-        <span slot="description">Tecnología SAP y WMS para despachos precisos y con trazabilidad en tiempo real.</span>
-      </chint-stat-item>
-      <chint-stat-item slot="milestones" type="divider" size="lg" show-description>
-        <span slot="value">7 países</span>
-        <span slot="label">Presencia regional</span>
-        <span slot="description">Distribución en Argentina, Chile, Paraguay, Uruguay, Bolivia, Guatemala y Honduras.</span>
-      </chint-stat-item>
 
       <!-- Blog: en Webflow, las últimas 3 publicaciones (TODO: fuente de datos del blog). -->
       <chint-section-heading slot="articles-heading" size="lg" show-link href="/blog">
@@ -123,12 +138,10 @@
         <span slot="meta">Mayo 6, 2026 · 3:40 min</span>
       </chint-card-blog-article>
 
-      <chint-section-heading slot="quick-heading" size="lg">
-        <h2 slot="title">Accesos rápidos</h2>
-      </chint-section-heading>
-      <chint-card-family slot="quick" size="md" show-arrow href="/demo/descargas.html">Documentación técnica<span slot="detail">Fichas técnicas, manuales, catálogos y certificados listos para descargar.</span></chint-card-family>
-      <chint-card-family slot="quick" size="md" show-arrow href="#accesorios">Accesorios y repuestos<span slot="detail">Bobinas y accesorios compatibles con cada producto.</span></chint-card-family>
-      <chint-card-family slot="quick" size="md" show-arrow href="/demo/contacto.html">Hablar con un asesor<span slot="detail">Te ayudamos a elegir el producto correcto para tu tablero o aplicación.</span></chint-card-family>
+      <!-- Newsletter (como 01 Home; prueba 2026-12-30, en lugar del cierre «¿Tenés un proyecto?»). -->
+      <img slot="newsletter-image" src="/demo/assets/home/newsletter.png" alt="">
+      <h2 slot="newsletter-title">Suscribite al newsletter</h2>
+      <p slot="newsletter-text">Recibí lanzamientos, novedades y fichas técnicas de CHINT.</p>
     </chint-about-page>
   </main>
     <chint-footer>
