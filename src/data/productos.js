@@ -10,6 +10,7 @@ import { familyName, macroName } from './nombres.js';
 import { SPEC_GROUPS, SPEC_LABELS } from './grupos-especificaciones.js';
 import { SPEC_HELP } from './ayudas-especificaciones.js';
 import { compatibleGroup } from './compatibilidad.js';
+import { accessoryBlocksOf, compatibleBlocks } from './accesorios.js';
 import { addVariantAxes, tiedMembers } from './variantes.js';
 
 
@@ -176,72 +177,8 @@ function groupRows(list, groupOf) {
   }).sort((a, b) => b.items.length - a.items.length);
 }
 
-/** Prefijo común de los SKU de una serie, sin separadores al final («NXC-09 110V» + «NXC-09 220V» → «NXC-09»). */
-function commonCode(skus) {
-  let prefix = skus[0];
-  for (const s of skus) while (!s.startsWith(prefix)) prefix = prefix.slice(0, -1);
-  return prefix.replace(/[\s\-/(]+$/, '') || null;
-}
-
-/**
- * Junta productos de la misma serie (grupo de variantes) en una fila: title = subfamilia (nombre de la serie),
- * code = código común, variants = cantidad de SKU. Los productos sin grupo quedan como una fila de un SKU.
- */
-function toSeries(list) {
-  const rows = new Map();
-  for (const p of list) {
-    const k = p.variantGroup ?? `sku:${p.sku}`;
-    if (!rows.has(k)) rows.set(k, { ...card(p), family: p.family, macro: p.macro, tags: [], skus: [] });
-    rows.get(k).skus.push(p.sku);
-  }
-  return [...rows.values()].map((r) => (r.skus.length > 1
-    ? { ...r, title: r.subfamily ?? null, code: commonCode(r.skus), variants: r.skus.length }
-    : r));
-}
-
 // pills: chips de la card (decisión 2026-12-01): valores de los filtros de su familia, hasta 3 (catalogo.js).
 const card = (p) => ({ sku: p.sku, slug: p.slug, description: p.description, image: p.image, subfamily: p.subfamily, pills: p.pills ?? [], isNew: p.isNew });
-
-/**
- * Accesorios: dentro de cada grupo, los SKU de la misma subfamilia son un solo accesorio con variantes (decisión 2026-12-21):
- * un bloque con una imagen (la de la primera variante con foto), el nombre y una fila por SKU.
- */
-/**
- * Lo que distingue a cada variante dentro de un bloque: a las descripciones se les quita el código numérico final
- * «(938257)» y las palabras que todas tienen al principio y al final («… montaje superior P/nxc series - 2NC» → «2NC»).
- * Con una sola variante no hay con qué comparar: queda la descripción sin el código.
- */
-function distinctive(descriptions) {
-  const clean = descriptions.map((d) => String(d ?? '').replace(/\s*\(\d{4,}\)\s*$/, '').trim());
-  const trim = (t) => t.replace(/^[\s,;:\-–·+]+|[\s,;:\-–·]+$/g, '');
-  if (clean.length < 2) return clean;
-  const tokens = clean.map((d) => d.split(/\s+/));
-  const low = (t, i) => t[i]?.toLowerCase();
-  let head = 0;
-  while (tokens.every((t) => t.length > head + 1 && low(t, head) === low(tokens[0], head))) head++;
-  let tail = 0;
-  while (tokens.every((t) => t.length - head > tail + 1 && low(t, t.length - 1 - tail) === low(tokens[0], tokens[0].length - 1 - tail))) tail++;
-  return tokens.map((t, i) => trim(t.slice(head, t.length - tail).join(' ')) || clean[i]);
-}
-
-function accessoryBlocks(groups) {
-  return groups.map((g) => {
-    const blocks = new Map();
-    for (const r of g.items) {
-      const k = r.subfamily ?? `sku:${r.sku}`;
-      if (!blocks.has(k)) blocks.set(k, { title: r.subfamily ?? r.description ?? r.sku, image: null, rows: [] });
-      const b = blocks.get(k);
-      b.image ??= r.image;
-      b.rows.push({ sku: r.sku, slug: r.slug, description: r.description, image: r.image });
-    }
-    const out = [...blocks.values()];
-    for (const b of out) {
-      const labels = distinctive(b.rows.map((x) => x.description));
-      b.rows.forEach((x, i) => { x.label = labels[i]; });
-    }
-    return { title: g.title, blocks: out, items: g.items };
-  });
-}
 
 /**
  * Todo lo que necesita la ficha de un producto.
@@ -265,11 +202,12 @@ export async function getProductPage(slug) {
   const accessories = accessorySkus.map((s) => bySku.get(s)).filter(Boolean);
   const compatible = (acc?.productosPorAccesorio?.[p.sku] ?? []).map((s) => bySku.get(s)).filter(Boolean);
 
-  // Compatibilidad por serie (decisión 2026-12-01): una fila por grupo de variantes (la serie), no una por SKU.
-  // La fila lleva a la ficha de la primera variante compatible; ahí el selector de variantes elige el resto.
-  const compatibleSeries = toSeries(compatible);
-  const compatibleGroups = groupRows(compatibleSeries, (r) => (r.family ? familyName(r.family, r.macro) : r.subfamily))
-    .map((g) => ({ ...g, items: g.items.sort((a, b) => (a.title ?? a.sku).localeCompare(b.title ?? b.sku, 'es', { numeric: true })) }));
+  // Compatibilidad: bloques por familia y línea, filas por polos (accesorios.js).
+  const compatibility = compatibleBlocks(
+    compatible,
+    (c) => (c.family ? familyName(c.family, c.macro) : c.subfamily),
+    (n) => (n === 1 ? '1 variante' : `${n} variantes`),
+  );
 
   // PROVISORIO: la base no tiene «productos relacionados». Se muestran otros productos de la misma Familia
   // (sin las variantes del mismo producto), hasta 10.
@@ -297,14 +235,14 @@ export async function getProductPage(slug) {
       .map((k) => ({ label: labels[k] ?? k, value: p.attrs[k] })),
     sheet: productSheet(p, specs),
     variants: variantAxes(p.sku, variants),
-    // PROVISORIO (decisión 2026-12-01): accesorios por «Grupo_accesorio» con sus «Etiquetas_accesorio»
-    // (acc.grupos, scripts/accesorios-grupos.mjs); compatibles por Familia, con la subfamilia como etiqueta.
-    accessories: accessoryBlocks(groupRows(
-      accessories.map((a) => ({ ...card(a), group: compatibleGroup(p, columnOf[a.sku]) ?? acc?.grupos?.[a.sku]?.group ?? a.subfamily, tags: acc?.grupos?.[a.sku]?.tags ?? [] })),
-      (r) => r.group)),
+    // PROVISORIO: accesorios por columna Compatible_N y, dentro, un bloque por producto (accesorios.js);
+    // compatibles por Familia.
+    accessories: groupRows(
+      accessories.map((a) => ({ ...card(a), attrs: a.attrs, group: compatibleGroup(p, columnOf[a.sku]) ?? acc?.grupos?.[a.sku]?.group ?? a.subfamily, tags: [] })),
+      (r) => r.group).map((g) => ({ title: g.title, items: g.items, blocks: accessoryBlocksOf(g.items) })),
     accessoriesCount: accessories.length,
-    compatible: compatibleGroups,
-    compatibleCount: compatibleSeries.length,
+    compatible: compatibility.blocks,
+    compatibleCount: compatibility.count,
     // La ficha técnica se genera al descargar, con los datos de esta página. Faltan los demás tipos de archivo.
     documents: [{ title: 'Ficha técnica', format: 'pdf', generated: true }],
     related: related.map(card),

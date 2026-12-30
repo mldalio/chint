@@ -62,6 +62,8 @@
 chint-field-dropdown[slot="control"] { inline-size: 100%; max-inline-size: var(--chint-layout-measure); }
 
 /* Documentos: filas separadas por space/gap/sm-md (Figma: 12). */
+/* Accesorios: sin cajas; el aire separa un accesorio del siguiente. */
+.accessories { display: flex; flex-direction: column; gap: var(--chint-space-gap-3xl); max-inline-size: var(--chint-layout-max-width); margin-inline: auto; inline-size: 100%; }
 .documents { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); }
 
 /* Mobile (2026-12-28): las pestañas van en Size md (role/body, 16) para que entren en 390. Mismo armado que lg: juntas, con el aire

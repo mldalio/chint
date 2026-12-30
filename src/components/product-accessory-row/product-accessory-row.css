@@ -1,6 +1,5 @@
 /* <chint-product-accessory-row>. Solo tokens semánticos. */
-:host { display: block; border-block-end: var(--chint-border-default) solid var(--chint-color-border-subtle); }
-:host([last]) { border-block-end: 0; }
+:host { display: block; border-block-end: var(--chint-border-default) solid var(--chint-color-border-default); }
 .link {
   display: flex;
   align-items: center;
@@ -12,8 +11,10 @@
   text-decoration: none;
   border-radius: var(--chint-radius-sm);
 }
-.code { flex: none; color: var(--chint-color-text-primary); }
-.text { flex: 1 1 0; min-inline-size: 0; color: var(--chint-color-text-secondary); overflow-wrap: anywhere; }
+/* La diferencia ocupa una columna fija, así los códigos quedan alineados entre filas y bloques. */
+.text { flex: 0 1 var(--chint-size-menu-column); min-inline-size: 0; color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+:host([plain]) .text { flex-basis: var(--chint-layout-measure-wide); color: var(--chint-color-text-secondary); }
+.code { flex: 1 1 0; min-inline-size: 0; color: var(--chint-color-text-tertiary); overflow-wrap: anywhere; }
 .arrow { flex: none; color: var(--chint-color-icon-default); }
 .link:focus-visible { outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus); outline-offset: 2px; }
 .link:not(:focus-visible) { outline: none; }
@@ -25,6 +26,6 @@
 .link[href]:hover .code, .link[href]:focus-visible .code { text-decoration: underline; text-underline-offset: 0.2em; }
 @media (max-width: 767px) {
   .link { flex-wrap: wrap; row-gap: var(--chint-space-gap-xs); }
-  .code { inline-size: 100%; }
-  .text { flex-basis: 0; }
+  .text, :host([plain]) .text { flex: 1 1 0; }
+  .code { order: 1; flex-basis: 100%; }
 }

@@ -1448,3 +1448,12 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - **Portada:** en 08 Blog y 05 Descargas el título, la bajada y las migas nombran lo elegido («Videos sobre Comando motor», «Fichas técnicas de Comando motor»). Además, chips con × y «Borrar filtros», también en Desktop. Descargas deja de tener título sobre la lista.
 - **Descargas:** una búsqueda con resultados también lleva portada (antes iba sin foto). El estado inicial conserva el buscador en el encabezado y «sin resultados» sigue sin portada.
 - Pendiente (equipo): revisar las bajadas del blog por tipo y por familia.
+
+## 2026-12-30 · Accesorios y compatibilidad: primero la diferencia, después el código
+
+- El título de cada bloque era la subfamilia de la base, que se repite entre grupos («Termomagnéticas 63A») y no informa. Ahora el bloque es el producto (nombre leído de la descripción, `src/data/accesorios.js`) y el título solo aparece si el grupo de la columna `Compatible_N` tiene más de uno.
+- Cada variante muestra primero en qué se diferencia (contactos, tensión, corriente, potencia, polos, retardo, color, lado: los que separan las filas) y después el SKU. Si no hay un dato corto, va la descripción.
+- PROVISORIO: la diferencia debería venir de columnas de atributo (attr 1, 2 y 3) que la base todavía no tiene.
+- Compatibilidad: una fila por línea y polos («NXM · 3 polos»), con el rango de corrientes y la cantidad de variantes (antes: la subfamilia, «Tripolar», o la descripción entera).
+- Accesorios sin cajas ni acordeón (pedido del equipo, referencia visual): lista plana con la imagen a la izquierda, el título y las filas entre líneas, también con una sola. Las cajas quedan para las tablas de especificaciones. Sin agrupador no hay tope de 3 ni «Ver los N…» en esta pestaña.
+- Compatibilidad pasa al mismo formato que Accesorios (pedido del equipo): un bloque por familia y línea, una fila por cantidad de polos con el rango y la cantidad de variantes.
