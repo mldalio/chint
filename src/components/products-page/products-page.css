@@ -1,6 +1,10 @@
 /* <chint-products-page> · Figma: 04 Productos (8:2). Solo tokens semánticos.
-   Orden de Figma: migas → encabezado (h1) → columna lateral + listado (barra, grilla, paginación) → banda de videos. */
-:host { display: block; min-inline-size: 0; background: var(--chint-color-bg-page); }
+   Orden: banner (migas, h1, bajada, buscador; exploración 2026-12-29) → columna lateral + listado (barra, grilla, paginación) → banda de videos. */
+:host {
+  display: block;
+  min-inline-size: 0;
+  background: var(--chint-color-bg-page);
+}
 
 /* Cargando · error · no encontrado (estados de datos de la demo). */
 .status {
@@ -28,8 +32,7 @@
 .retry { margin-inline: var(--chint-layout-gutter); }
 
 /* Contenido alineado: gutter a los lados y ancho máximo layout/max-width. */
-.crumbs,
-.header,
+.hero-content,
 .body {
   box-sizing: border-box;
   inline-size: 100%;
@@ -38,23 +41,59 @@
   padding-inline: var(--chint-layout-gutter);
 }
 
-/* Migas: Figma 32 arriba en Desktop, 24 en Mobile (space/padding/xl). */
-.crumbs { padding-block-start: var(--chint-space-padding-xl); }
-
-/* Encabezado: section/xs arriba, section/2xs abajo (Figma: 48 · 32 Desktop, 32 · 24 Mobile).
-   Título y, en Mobile y Tablet, «Ver familias / Ver subfamilias». El buscador va en results/toolbar. */
-.header {
+/* ── Banner (EXPLORACIÓN 2026-12-29, sin Figma; propuesta del equipo) ──
+   Azul de marca pleno a la izquierda (donde va el texto) que se abre hacia la foto a la derecha, con la onda de marca de
+   05 Descargas. Sin foto (slot hero-image vacío) queda el azul con la onda. */
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--chint-color-bg-brand); }
+.hero-bg { position: absolute; inset-block: 0; inset-inline: 35% 0; z-index: -2; }
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--chint-color-bg-brand), color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-scrim) * 100%), transparent) 60%);
+}
+::slotted([slot="hero-image"]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 35% center;
+  filter: grayscale(1);
+}
+.wave { position: absolute; inset-inline: 0; inset-block-end: 0; z-index: -1; line-height: 0; pointer-events: none; }
+.wave svg { display: block; inline-size: 100%; block-size: auto; }
+.hero-content {
   display: flex;
   flex-direction: column;
-  gap: var(--chint-space-gap-md);
-  padding-block: var(--chint-space-section-xs) var(--chint-space-section-2xs);
+  padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-3xl);
 }
-.title-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--chint-space-gap-md); }
-.title { min-inline-size: 0; }
-/* Título y, debajo, «Mostrando N de T productos» (role/body en text/secondary). Desde 2026-12-23. */
-.heading { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
-.count { margin: 0; color: var(--chint-color-text-secondary); }
-.count:empty { display: none; }
+/* Desde 1024 el navbar en cápsula (overlay) flota encima: el contenido empieza debajo. */
+@media (min-width: 64em) {
+  .hero-content { padding-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-xl)); }
+}
+/* Migas sobre el azul: todos los niveles, el separador y el foco en color/text/inverse. */
+.crumbs {
+  --chint-color-text-tertiary: var(--chint-color-text-inverse);
+  --chint-color-text-disabled: var(--chint-color-text-inverse);
+  --chint-color-text-brand: var(--chint-color-text-inverse);
+  --chint-color-text-link-hover: var(--chint-color-text-inverse);
+  --chint-color-border-focus: var(--chint-color-text-inverse);
+  /* Reserva el renglón mientras cargan los datos, para que el banner no salte. */
+  min-block-size: var(--chint-type-body-sm-leading);
+}
+@media (hover: hover) and (pointer: fine) { .crumbs a:hover { text-decoration: underline; } }
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-sm);
+  min-inline-size: 0;
+  padding-block: var(--chint-space-padding-2xl) var(--chint-space-padding-lg);
+}
+/* Buscador Size=md, a todo el ancho del contenido. Se va con el banner al desplazar (2026-12-29: se probó fijo debajo del
+   navbar y se descartó; la lupa del navbar sigue a mano). */
+.hero-search { inline-size: 100%; }
+/* Al cambiar de página, la barra de resultados queda debajo del navbar fijo. */
+.toolbar { scroll-margin-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-gap-lg)); }
 
 /* «Ir a los resultados»: link de salto, oculto hasta que recibe el foco con el teclado. Solo desde 1024, donde la
    columna de filtros va antes de la grilla. */
@@ -75,43 +114,64 @@
   outline-offset: 2px;
 }
 
-/* Título del nivel (h1 del CMS por slot): role/heading-2. */
+/* Título del nivel (h1 del CMS por slot): role/display-sm (32 → 48) en color/text/inverse. */
 ::slotted([slot="title"]),
 .fallback-title {
   display: block;
   margin: 0;
-  color: var(--chint-color-text-primary);
+  /* Reserva el renglón mientras la demo completa el h1. */
+  min-block-size: var(--chint-type-display-sm-leading);
+  color: var(--chint-color-text-inverse);
   font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-heading-2-size);
-  line-height: var(--chint-type-heading-2-leading);
+  font-size: var(--chint-type-display-sm-size);
+  line-height: var(--chint-type-display-sm-leading);
   font-weight: var(--chint-font-weight-bold);
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
+/* Bajada opcional: role/body-lg. */
+::slotted([slot="lead"]) {
+  margin: 0;
+  max-inline-size: var(--chint-layout-measure-wide);
+  color: var(--chint-color-text-inverse);
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
+  font-weight: var(--chint-font-weight-regular);
+}
 
-/* Columna lateral + listado. TODO (token): Figma usa una columna de 250 sin variable; se usa size/menu-column (280),
-   el ancho que pide la descripción de filter/panel para la columna lateral. Gap 40 = space/gap/xl-2xl. */
+/* Columna lateral + listado: mismas medidas que los resultados de 05 Descargas (2026-12-29). TODO (token): Figma usa una
+   columna de 250 sin variable; se usa size/menu-column (280). */
 .body {
   display: grid;
   grid-template-columns: var(--chint-size-menu-column) minmax(0, 1fr);
   align-items: start;
-  gap: var(--chint-space-gap-xl-2xl);
-  padding-block-end: var(--chint-space-section-sm);
+  gap: var(--chint-space-gap-2xl);
+  padding-block: var(--chint-space-padding-2xl) var(--chint-space-section-sm);
 }
-.aside { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); min-inline-size: 0; }
-/* Navegación (Familia): filter/group Type=Box (mismo padding y radio que las cajas de los filtros) pero sin fondo, para
-   que se lea como navegación y no como un filtro más (2026-12-23). */
-.nav > chint-filter-group {
-  background: transparent;
-  /* Borde interior (no suma tamaño): las proporciones quedan iguales a las de las cajas de filtros. */
-  box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-subtle);
+/* Filtros sin caja, como 05 Descargas: una línea color/border/default entre secciones, con el mismo aire arriba y abajo
+   (space/gap/lg + space/padding/lg). */
+.aside,
+.filters { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); min-inline-size: 0; }
+/* Familia y Subfamilia: «Ver más» alineado con el texto de las opciones y, desplegada, la lista entera (sin scroll adentro). */
+.aside chint-filter-group::part(more) { margin-inline-start: calc(var(--chint-icon-2xl) + var(--chint-space-gap-sm)); }
+/* El texto de las opciones alinea con el título, que va después del ícono glass (32 + 8 = 40): con checkbox, 12 + 20 + 8;
+   sin control (links y Tipo de producto), 24 + 16. Con filter-icons="line" (20) son 12 menos. */
+.aside chint-filter-option { margin-inline-start: var(--chint-space-padding-sm-md); }
+.aside chint-filter-option[control="none"] { margin-inline-start: calc(var(--chint-space-padding-sm-md) * 2); }
+:host([filter-icons="line"]) .aside chint-filter-group::part(more) { margin-inline-start: calc(var(--chint-icon-md) + var(--chint-space-gap-sm)); }
+:host([filter-icons="line"]) .aside chint-filter-option { margin-inline-start: 0; }
+:host([filter-icons="line"]) .aside chint-filter-option[control="none"] { margin-inline-start: var(--chint-space-padding-sm-md); }
+.nav chint-filter-group::part(options) { max-block-size: none; overflow: visible; }
+.nav + .filters,
+.filters > * + * {
+  padding-block-start: var(--chint-space-padding-lg);
+  border-block-start: var(--chint-border-default) solid var(--chint-color-border-default);
 }
-/* Las opciones (Control=None, con padding propio de space/padding/md) salen hacia el borde de la caja: así el texto
-   alinea con el título «Familia» y el fondo de hover queda a space/padding/lg − md del borde. */
-.nav chint-filter-option { margin-inline: calc(var(--chint-space-padding-md) * -1); }
-.filters,
 .drawer-groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
 .filters:empty { display: none; }
+/* Esqueleto de la columna: también sin cajas. */
+.skeleton .sk-group { padding-inline: 0; background: none; }
 
 /* Panel de filtros de Tablet y Mobile (Figma filter/drawer): Lista de filter/menu-row y Detalle con sus opciones.
    En el Detalle, la barra suma Volver (button/icon Secondary sm) antes del título. */
@@ -133,14 +193,29 @@
 .pagination[hidden],
 .paging[hidden] { display: none; }
 
-/* Grilla: columnas por ancho mínimo de card (layout/card-min), gap 16 (space/gap/md), como máximo 4 por fila
-   (Figma: 3 en 1440, 4 en 1920 y 2560). Sin el tope entraban 5 cards de 282 y se cortaba el texto de los botones. */
+/* Grilla (EXPLORACIÓN 2026-12-29, propuesta del equipo): cards sin caja ni gap, separadas por líneas color/border/default, y la
+   foto sobre blanco. Se pisa desde acá: card/product no cambia (chips, nombre con copiar, descripción y botones, los
+   de siempre). Columnas por ancho mínimo (layout/card-min), como máximo 4. */
 .results {
   --max-cols: 4;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(var(--chint-layout-card-min), (100% - (var(--max-cols) - 1) * var(--chint-space-gap-md)) / var(--max-cols)), 1fr));
-  gap: var(--chint-space-gap-md);
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--chint-layout-card-min), 100% / var(--max-cols)), 1fr));
+  border-block-start: var(--chint-border-default) solid var(--chint-color-border-default);
 }
+.results[data-view="grid"] {
+  overflow: clip;
+}
+.results chint-card-product {
+  background: none;
+  border: 0 solid var(--chint-color-border-default);
+  border-width: 0 var(--chint-border-default) var(--chint-border-default) 0;
+  border-radius: var(--chint-radius-none);
+  box-shadow: none;
+  /* La línea derecha de la última columna sale de la grilla y se recorta: solo hay líneas entre cards. */
+  margin-inline-end: calc(var(--chint-border-default) * -1);
+}
+.results chint-card-product[layout="desktop"] { padding: var(--chint-space-padding-lg); }
+.results chint-card-product::part(media) { background: var(--chint-color-bg-page); }
 .results:focus { outline: none; }
 /* Vista lista PROVISORIA: filas de product/related-row (Figma no tiene la vista Lista). */
 .results[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-sm); }
@@ -174,7 +249,7 @@
 
 /* ---------- Tablet y Mobile (< 1024): sin columna; navegación y filtros en el drawer ---------- */
 @media (max-width: 1023px) {
-  .body { grid-template-columns: minmax(0, 1fr); }
+  .body { grid-template-columns: minmax(0, 1fr); padding-block-start: var(--chint-space-padding-xl); }
   .aside,
   .skip { display: none; }
   .main { gap: var(--chint-space-gap-md); }
@@ -188,10 +263,12 @@
 
 /* ---------- Mobile (≤ 767): grilla de 2 columnas a sangre, sin selector de vista ---------- */
 @media (max-width: 767px) {
+  /* Banner: la foto cubre todo, con el azul más cerrado para que el texto se lea. */
+  .hero-bg { inset-inline: 0; }
+  .hero-bg::after { background: color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-pressed) * 100%), transparent); }
   .body { padding-inline: 0; }
   .toolbar, .paging { padding-inline: var(--chint-layout-gutter); }
-  /* card/product Layout=Mobile · 2 columns: sin gap, cada card con borde derecho e inferior. */
-  .results[data-view="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .results[data-view="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .results[data-view="list"] { padding-inline: var(--chint-layout-gutter); }
   .empty { padding-inline: var(--chint-layout-gutter); }
 }

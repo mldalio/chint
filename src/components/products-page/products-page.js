@@ -30,19 +30,36 @@ import '../tag-feature/tag-feature.js';
 import '../pagination/pagination.js';
 import '../modal-product-downloads/modal-product-downloads.js';
 import css from './products-page.css?inline';
-import '../accent/accent.js';
+import wave from '../downloads-page/wave.svg?raw';
 
 /** Productos por página (nota de Figma: 24, cierra en grillas de 3 y 4). */
 const PAGE_SIZE = 24;
 /** Cards con la foto sin loading="lazy": la primera fila (hasta 4 columnas), que se ve al cargar. */
 const EAGER_CARDS = 4;
-/**
- * Filtros abiertos al cargar: todos (pedido del equipo, 2026-12-09; Figma dice los 3 primeros).
- * TODO (diseño): definir cómo se agrupan o se muestran cuando son muchos.
- */
-const OPEN_FILTERS = Infinity;
+/** Ícono de cada sección de filtros (exploración 2026-12-29): por clave del filtro; category = Familia y
+ * family = Subfamilia (los niveles de `hierarchy`). */
+const FILTER_ICONS = {
+  category: 'layout-grid',
+  family: 'layers',
+  sub_familia: 'layers',
+  [TYPE_FILTER]: 'package',
+  polos: 'columns-3',
+  corriente: 'zap',
+  tension: 'activity',
+  potencia: 'gauge',
+  ip: 'droplets',
+  tipo_proteccion: 'shield-check',
+  corr_cortocircuito: 'zap-off',
+  contactos_auxiliares: 'toggle-right',
+  cat_empleo: 'cog',
+  sensibilidad_fuga: 'radar',
+};
+/** Estilo de esos íconos, para comparar: atributo filter-icons = glass (por defecto) · line. */
+const titleIcon = (page, key) => ({ 'title-icon': FILTER_ICONS[key] ?? null, 'title-icon-type': page.enumAttr('filter-icons', ['glass', 'line'], 'glass') });
 // Filtros con más opciones: 8 visibles + «Ver más (n)» (Figma 1220:5111).
 const MAX_FILTER_OPTIONS = 8;
+/** Familias o subfamilias a la vista antes de «Ver más (n)». Con 8 o menos se ven todas (no vale la pena ocultar 1 o 2). */
+const MAX_NAV_OPTIONS = 6;
 /** Vista elegida (lista · grilla), recordada por visitante. */
 const VIEW_KEY = 'chint:vista-productos';
 
@@ -67,7 +84,7 @@ const T = {
   emptyQuery: (q) => `No encontramos productos para “${q}”. Probá con otro código o modelo.`,
   // Buscador del nivel (Figma 04 Productos): Desktop y Tablet con «por código o descripción»; Mobile, corto.
   // TODO (diseño): el buscador ahora busca en todo el sitio (lleva a los resultados), no en el nivel; Figma todavía dice «Buscar en …».
-  searchPlaceholder: (L, compact) => (compact ? 'Buscar productos' : 'Buscar productos por código o descripción'),
+  searchPlaceholder: (compact) => (compact ? 'Buscar productos' : 'Buscar productos por código o descripción'),
   searchLabel: () => 'Buscar productos',
   sort: 'Ordenar por',
   loading: 'Cargando productos…',
@@ -112,6 +129,34 @@ export class ChintProductsPage extends ChintElement {
     this._retry = el('chint-button', { type: 'secondary', class: 'retry', hidden: true }, T.retry);
     this._retry.addEventListener('click', () => this._load());
     this._root = el('div', { class: 'page' });
+
+    // EXPLORACIÓN 2026-12-29: banner con foto (slot hero-image), migas, h1, bajada (slot lead) y buscador. Va fuera de _root:
+    // no se vuelve a armar con cada carga, así el navbar translúcido siempre tiene el azul detrás y el buscador
+    // conserva el foco y el cursor mientras se escribe.
+    this._breadcrumbs = el('chint-breadcrumbs');
+    this._fallbackTitle = el('span', { class: 'fallback-title' });
+    this._search = el('chint-search-bar', { name: 'q', 'aria-label': T.searchLabel() });
+    // Búsqueda en vivo (decisión 2026-12-09): al escribir (con una pausa corta) o con Enter, el listado pasa a ser
+    // «Resultados para …» de todo el sitio, sin recargar la página; con el texto vacío vuelve al nivel de la página.
+    // El timer queda en la instancia para cancelarlo al desconectar (SD-23).
+    const run = () => {
+      clearTimeout(this._searchTimer);
+      const q = this._search.value.trim();
+      if ((this._liveQuery ?? (this._listing?.query || '')) === q) return;
+      this._liveSearch(q);
+    };
+    this._search.addEventListener('input', () => { clearTimeout(this._searchTimer); this._searchTimer = setTimeout(run, 300); });
+    this._search.addEventListener('chint:search-submit', (e) => { e.preventDefault(); run(); });
+    this._layoutSearch();
+    const waveEl = el('div', { class: 'wave', 'aria-hidden': 'true' });
+    waveEl.innerHTML = wave;
+    const hero = el('section', { class: 'hero' },
+      el('div', { class: 'hero-bg' }, el('slot', { name: 'hero-image' })),
+      waveEl,
+      el('div', { class: 'hero-content' },
+        el('div', { class: 'crumbs' }, this._breadcrumbs),
+        el('div', { class: 'hero-text' }, el('slot', { name: 'title' }, this._fallbackTitle), el('slot', { name: 'lead' })),
+        el('div', { class: 'hero-search' }, this._search)));
     // Banda «Videos y notas» (contenido del CMS de Webflow): solo se muestra si llegan artículos.
     this._articlesSlot = el('slot', { name: 'articles' });
     this._articles = el('section', { class: 'articles', hidden: true },
@@ -121,14 +166,12 @@ export class ChintProductsPage extends ChintElement {
     });
     // Modal de descargas: lo abre «Descargas» de cada card (chint:downloads).
     this._modal = el('chint-modal-product-downloads', { 'show-image': true });
-    // Esqueleto con el layout del listado: migas, título, columna de filtros, barra de resultados y grilla.
+    // Esqueleto con el layout del listado: columna de filtros, barra de resultados y grilla (el banner ya se ve).
     this._skeleton = skeleton('div', 'page',
-      el('div', { class: 'crumbs' }, sk.crumbs(2)),
-      el('div', { class: 'header' }, el('div', { class: 'title-row' }, sk.title())),
       el('div', { class: 'body' },
         el('div', { class: 'aside' }, sk.filters(3)),
-        el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar()), sk.cards(6, { bleed: true }))));
-    this.shadowRoot.append(this._status, this._retry, this._skeleton, this._root, this._articles, this._modal);
+        el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar({ search: false })), sk.cards(6, { bleed: true }))));
+    this.shadowRoot.append(hero, this._status, this._retry, this._skeleton, this._root, this._articles, this._modal);
     this._root.addEventListener('chint:downloads', (e) => this._openDownloads(e.target.closest('[data-slug]')?.dataset.slug));
   }
 
@@ -153,7 +196,7 @@ export class ChintProductsPage extends ChintElement {
 
   /**
    * @param {{ live?: boolean }} [options] live: recarga por una búsqueda al escribir; no vacía la página ni muestra el
-   *   esqueleto (la lista cambia cuando llegan los resultados y el foco queda en el buscador).
+   *   esqueleto (la lista cambia cuando llegan los resultados).
    */
   async _load({ live = false } = {}) {
     const ticket = (this._ticket = Symbol());
@@ -199,8 +242,9 @@ export class ChintProductsPage extends ChintElement {
     // corta igual overflow-wrap: anywhere.
     if (h1) { this._h1Text ??= h1.textContent; h1.textContent = listing.query ? listing.title.replace(/([-/])/g, '$1⁠') : this._h1Text; }
     this._readState();
+    // En vivo no se toca el texto del buscador: la persona puede seguir escribiendo.
+    if (!live) this._search.value = this._query;
     this._build();
-    if (live) this._focusSearch();
   }
 
   // ---------- Estado (URL: filtros, página; localStorage: vista) ----------
@@ -240,10 +284,10 @@ export class ChintProductsPage extends ChintElement {
 
   /** search/bar: Layout=Compact y placeholder corto en Mobile (descripción de search/bar en Figma). */
   _layoutSearch() {
-    if (!this._search || !this._listing) return;
+    if (!this._search) return;
     const compact = this._mobile.matches;
     this._search.setAttribute('layout', compact ? 'compact' : 'horizontal');
-    this._search.setAttribute('placeholder', T.searchPlaceholder(this._listing, compact));
+    this._search.setAttribute('placeholder', T.searchPlaceholder(compact));
   }
 
   /** Cambia la búsqueda en vivo: pone la URL de resultados (o la original al vaciar) y recarga el listado en el lugar. */
@@ -253,14 +297,6 @@ export class ChintProductsPage extends ChintElement {
     const url = q ? this._resultsHref(q) : this._origUrl;
     history.replaceState(history.state, '', url);
     this._load({ live: true });
-  }
-
-  /** Después de recargar en vivo, el cursor sigue en el buscador, al final del texto. */
-  _focusSearch() {
-    const input = this._search?.input;
-    if (!input) return;
-    input.focus();
-    input.setSelectionRange(input.value.length, input.value.length);
   }
 
   _resultsHref(query) {
@@ -283,38 +319,22 @@ export class ChintProductsPage extends ChintElement {
   _build() {
     const L = this._listing;
     this._groupCache = null; // se vuelve a armar (recarga en vivo)
-    const crumbs = el('chint-breadcrumbs', {}, L.breadcrumbs.map((c) => (c.href ? el('a', { href: c.href }, c.label) : el('span', {}, c.label))));
-
-    // Encabezado: el <h1> del CMS (slot title); sin él (demo), el nombre del nivel.
-    const titleRow = el('div', { class: 'title-row' }, el('div', { class: 'title accent-title' }, el('chint-accent', { menu: 'menu2' }), el('slot', { name: 'title' }, el('span', { class: 'fallback-title' }, L.title))));
-    // Buscador del nivel: search/bar Size=sm dentro de results/toolbar (Compact en Mobile). Filtra la grilla en el lugar.
-    this._search = el('chint-search-bar', { slot: 'search', size: 'sm', name: 'q', value: this._query || null, 'aria-label': T.searchLabel(L) });
-    // Búsqueda en vivo (decisión 2026-12-09): al escribir (con una pausa corta) o con Enter, el listado pasa a ser
-    // «Resultados para …» de todo el sitio, sin recargar la página; con el texto vacío vuelve al nivel de la página.
-    // El timer queda en la instancia para cancelarlo al desconectar (SD-23).
-    const run = () => {
-      clearTimeout(this._searchTimer);
-      const q = this._search.value.trim();
-      if ((this._liveQuery ?? (this._listing.query || '')) === q) return;
-      this._liveSearch(q);
-    };
-    this._search.addEventListener('input', () => { clearTimeout(this._searchTimer); this._searchTimer = setTimeout(run, 300); });
-    this._search.addEventListener('chint:search-submit', (e) => { e.preventDefault(); run(); });
+    this._breadcrumbs.replaceChildren(...L.breadcrumbs.map((c) => (c.href ? el('a', { href: c.href }, c.label) : el('span', {}, c.label))));
+    this._fallbackTitle.textContent = L.title;
     // Salto a los resultados (≥ 1024): la columna de filtros va antes de la grilla. Oculto hasta recibir el foco.
     const skip = el('a', { class: 'skip role-body-strong', href: '#' }, T.skip);
     skip.addEventListener('click', (e) => {
       e.preventDefault();
       this._list.focus();
     });
-    // Cantidad debajo del título (2026-12-23: ; antes en la barra). role=status: se anuncia al filtrar.
-    this._countText = el('p', { class: 'count role-body', role: 'status' });
-    const header = el('div', { class: 'header' }, el('div', { class: 'heading' }, titleRow, this._countText), skip);
-    this._layoutSearch();
+    // Cantidad: en la barra, a la izquierda (el buscador pasó al banner). results/toolbar la anuncia al filtrar.
+    this._countText = el('span', { slot: 'count' });
 
     // Columna lateral (≥ 1024): navegación (Productos, categoría) en un <nav> y, debajo, los filtros técnicos
     // (categoría, familia).
-    const aside = el('aside', { class: 'aside', 'aria-label': T.filters });
-    if (L.nav) aside.append(el('nav', { class: 'nav', 'aria-label': L.nav.title }, el('chint-filter-group', { type: 'box', open: true }, el('span', { slot: 'title' }, L.nav.title), this._navOptions(L.nav))));
+    // Aspecto de 05 Descargas (2026-12-29): grupos sin caja, separados por líneas.
+    const aside = el('aside', { class: 'aside', 'aria-label': T.filters }, skip);
+    if (L.nav) aside.append(el('nav', { class: 'nav', 'aria-label': L.nav.title }, el('chint-filter-group', { icon: 'plus', ...titleIcon(this, L.hierarchy.at(-1).key), open: true, 'max-options': L.nav.options.length > MAX_NAV_OPTIONS + 2 ? MAX_NAV_OPTIONS : null }, el('span', { slot: 'title' }, L.nav.title), this._navOptions(L.nav))));
     this._asideFilters = el('div', { class: 'filters' });
     aside.append(this._asideFilters);
 
@@ -327,8 +347,8 @@ export class ChintProductsPage extends ChintElement {
       this._writeState();
       this._renderResults();
     });
-    const toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-search': true, 'show-sort': true, 'show-view': true, 'show-filters': L.nav || L.filters.length ? true : null, 'active-view': this._view },
-      this._search, this._sortField);
+    const toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-count': true, 'show-sort': true, 'sort-type': 'text', 'show-view': true, 'show-filters': L.nav || L.filters.length ? true : null, 'active-view': this._view },
+      this._countText, this._sortField);
     toolbar.addEventListener('chint:filters', () => this._openDrawer());
     toolbar.addEventListener('chint:clear', () => this._setSelection({}));
     toolbar.addEventListener('chint:view', (e) => {
@@ -406,15 +426,13 @@ export class ChintProductsPage extends ChintElement {
       this._from = this._to = e.detail.page;
       this._writeState();
       this._renderResults();
-      // Al cambiar de página, subir al inicio de la grilla (nota de Figma).
-      this._list.scrollIntoView({ block: 'start' });
+      // Al cambiar de página, subir a la barra de resultados.
+      this._toolbar.scrollIntoView({ block: 'start' });
       this._list.focus({ preventScroll: true });
     });
 
     const main = el('div', { class: 'main' }, toolbar, this._list, this._paging = el('div', { class: 'paging' }, this._pagination));
     this._root.replaceChildren(
-      el('div', { class: 'crumbs' }, crumbs),
-      header,
       el('div', { class: 'body', 'data-filters': L.filters.length ? '' : null }, aside, main),
       this._drawer,
     );
@@ -426,7 +444,7 @@ export class ChintProductsPage extends ChintElement {
 
   _addSheetRow(key, label, value) {
     const valueEl = el('span', { slot: 'value' }, value ?? '');
-    const row = el('chint-filter-menu-row', { 'show-value': value ? true : null, 'data-key': key }, label, valueEl);
+    const row = el('chint-filter-menu-row', { 'show-value': value ? true : null, 'data-key': key, ...titleIcon(this, key) }, label, valueEl);
     row.addEventListener('click', () => this._showSheetDetail(key, label));
     this._sheetRows.set(key, { row, valueEl });
   }
@@ -495,6 +513,9 @@ export class ChintProductsPage extends ChintElement {
     const sheetGroups = this._draft ? applyFilters(this._listing, this._draft, this._opts()).groups : groups;
     this._signature = `${groupsSignature(groups)}##${groupsSignature(sheetGroups)}`;
     this._groupCache ??= new Map();
+    // Abiertos al cargar (exploración 2026-12-29): solo Familia o Subfamilia; los filtros, cerrados salvo los que tengan algo
+    // elegido. En una subfamilia no hay navegación: queda abierto el primer filtro.
+    const openFilters = this._listing.nav ? 0 : 1;
     const entryOf = (g) => {
       const id = `${g.key}:${g.options.map((o) => o.value).join('|')}`;
       let entry = this._groupCache.get(id);
@@ -508,11 +529,11 @@ export class ChintProductsPage extends ChintElement {
           return opt;
         });
         // show-search: buscador dentro del filtro cuando tiene muchas opciones (2026-12-23).
-        const aside = el('chint-filter-group', { type: 'box', open: groups.indexOf(g) < OPEN_FILTERS, 'max-options': MAX_FILTER_OPTIONS, 'show-search': g.key !== TYPE_FILTER }, el('span', { slot: 'title' }, g.label), make('aside', 'options'));
+        const aside = el('chint-filter-group', { icon: 'plus', ...titleIcon(this, g.key), open: groups.indexOf(g) < openFilters || Boolean(this._selection[g.key]?.length), 'max-options': MAX_FILTER_OPTIONS, 'show-search': g.key !== TYPE_FILTER }, el('span', { slot: 'title' }, g.label), make('aside', 'options'));
         // Panel de Tablet y Mobile: una fila por filtro en la Lista y sus opciones (checkbox) en el Detalle, que se
         // arma al abrirlo (buildPane, desde _showSheetDetail).
         const valueEl = el('span', { slot: 'value' }, '');
-        const row = el('chint-filter-menu-row', { 'data-key': g.key }, g.label, valueEl);
+        const row = el('chint-filter-menu-row', { 'data-key': g.key, ...titleIcon(this, g.key) }, g.label, valueEl);
         row.addEventListener('click', () => this._showSheetDetail(g.key, g.label));
         entry = { aside, pane: null, row, valueEl, options };
         entry.buildPane = () => (entry.pane ??= this._searchablePane(g.label, make('drawer', null)));

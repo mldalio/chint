@@ -14,7 +14,7 @@ import css from './filter-group.css?inline';
 
 export class ChintFilterGroup extends ChintElement {
   static styles = css;
-  static observedAttributes = ['open', 'show-divider', 'type', 'max-options', 'show-search'];
+  static observedAttributes = ['open', 'show-divider', 'type', 'max-options', 'show-search', 'icon', 'title-icon', 'title-icon-type'];
 
   render() {
     const header = (this._header = document.createElement('chint-filter-group-header'));
@@ -34,6 +34,7 @@ export class ChintFilterGroup extends ChintElement {
     const more = (this._more = document.createElement('chint-button'));
     more.setAttribute('type', 'tertiary');
     more.className = 'more';
+    more.setAttribute('part', 'more');
     more.hidden = true;
     const moreLabel = (this._moreLabel = document.createElement('slot'));
     moreLabel.name = 'more';
@@ -105,6 +106,12 @@ export class ChintFilterGroup extends ChintElement {
   update() {
     const open = this.open;
     this._header.open = open;
+    // icon="plus": + y − en el encabezado en lugar de la flecha (exploración 2026-12-29).
+    // title-icon y title-icon-type: ícono delante del título.
+    for (const a of ['icon', 'title-icon', 'title-icon-type']) {
+      if (this.hasAttribute(a)) this._header.setAttribute(a, this.getAttribute(a));
+      else this._header.removeAttribute(a);
+    }
     this._disclosure.set(open);
     // Type=Box: cada grupo en su caja, sin divisor.
     const box = this.enumAttr('type', ['divider', 'box'], 'divider') === 'box';

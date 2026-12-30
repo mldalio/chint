@@ -13,6 +13,7 @@ import {
   BookOpen, Book, BadgeCheck, DraftingCompass,
   Phone, Mail, MapPin, Info, Play, MessageCircle,
   Wrench, Briefcase, ShieldCheck, Users,
+  Layers, Package, Columns3, Zap, Activity, Gauge, Droplets, ZapOff, ToggleRight, Cog, Radar,
 } from 'lucide';
 
 const ICONS = {
@@ -63,6 +64,18 @@ const ICONS = {
   briefcase: Briefcase, // icon/briefcase: Consultas comerciales
   'shield-check': ShieldCheck, // icon/shield-check: Proceso de garantía
   users: Users, // icon/users: Trabajá con nosotros
+  // Secciones de filtros de 04 Productos (exploración 2026-12-29, sin Figma)
+  layers: Layers, // Subfamilia
+  package: Package, // Tipo de producto
+  'columns-3': Columns3, // Polos
+  zap: Zap, // Corriente
+  activity: Activity, // Tensión
+  gauge: Gauge, // Potencia
+  droplets: Droplets, // Protección IP
+  'zap-off': ZapOff, // Corriente de cortocircuito
+  'toggle-right': ToggleRight, // Contactos auxiliares
+  cog: Cog, // Categoría de empleo
+  radar: Radar, // Sensibilidad de fuga
 };
 
 // Íconos propios (no existen en Lucide): se dibujan con relleno en currentColor, exportados de Figma.
@@ -149,4 +162,5 @@ export const iconStyles = `
 .icon-sm { --icon-size: var(--chint-icon-sm); --icon-stroke: 2.25; }  /* 16 · trazo 1.5 → 1.5 × 24/16 */
 .icon-md { --icon-size: var(--chint-icon-md); --icon-stroke: 2.1; }   /* 20 · trazo 1.75 → 1.75 × 24/20 */
 .icon-lg { --icon-size: var(--chint-icon-lg); --icon-stroke: 2; }     /* 24 · trazo 2 */
+.icon-2xl { --icon-size: var(--chint-icon-2xl); }                      /* 32 · solo íconos glass, con su propio trazo */
 `;

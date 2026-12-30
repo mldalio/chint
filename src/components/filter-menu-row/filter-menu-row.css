@@ -32,6 +32,9 @@
   outline-offset: 2px;
 }
 
+/* Ícono (exploración 2026-12-29). El margen negativo compensa el ícono glass (32): la fila sigue en 56. */
+.lead { display: inline-flex; flex: none; margin-block: calc(var(--chint-space-padding-xs) * -1); color: var(--chint-color-icon-default); }
+.lead[hidden] { display: none; }
 .label { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
 /* Value: role/body en color/text/secondary; una línea de hasta media fila, con «…» si no entra.
    Conserva su ancho: si el nombre es largo, corta línea el nombre. */
@@ -52,4 +55,4 @@
   background: var(--chint-color-bg-brand-subtle);
   color: var(--chint-color-text-brand);
 }
-.button:active .chevron { color: var(--chint-color-icon-brand); }
+.button:active :is(.chevron, .lead) { color: var(--chint-color-icon-brand); }

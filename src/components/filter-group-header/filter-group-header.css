@@ -25,6 +25,10 @@
 }
 
 .title { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
+.state { display: inline-flex; flex: none; }
+/* Ícono de la sección: icon/md, como el checkbox (20); con el mismo gap, el título queda alineado con las opciones. */
+.lead { display: inline-flex; flex: none; color: var(--chint-color-icon-default); transition: color 120ms ease; }
+.lead[hidden] { display: none; }
 .chevron { color: var(--chint-color-icon-default); }
 
 /* Hover (2026-12-23): título en text/brand y flecha en icon/brand, como el título de card/family en hover.
@@ -32,5 +36,5 @@
 .header, .chevron { transition: color 120ms ease; }
 @media (hover: hover) and (pointer: fine) {
   .header:hover { color: var(--chint-color-text-brand); }
-  .header:hover .chevron { color: var(--chint-color-icon-brand); }
+  .header:hover :is(.chevron, .lead) { color: var(--chint-color-icon-brand); }
 }
