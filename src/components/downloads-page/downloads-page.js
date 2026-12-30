@@ -84,7 +84,9 @@ const T = {
   downloads: 'Descargas',
   resultsFor: (q) => `Resultados para «${q}»`,
   allDocuments: 'Todos los documentos',
-  documentsOf: (levels) => `Documentos de ${levels}`,
+  // Bajadas de las portadas de familia y de «Todos los documentos». TODO (equipo): textos.
+  familyLead: 'Documentos de cada producto de esta familia',
+  allLead: 'Fichas, manuales, certificados y planos de cada producto',
   searchSuggestion: (s) => `Buscar «${s}»`,
   advisor: 'Consultar a un asesor',
   siteSearch: (q) => `¿Buscabas un producto? Buscar «${q}» en todo el sitio`,
@@ -158,7 +160,8 @@ export class ChintDownloadsPage extends ChintElement {
       el('div', { class: 'hero-bg' }, slot('hero-image')),
       waveEl,
       el('div', { class: 'hero-content' },
-        el('div', { class: 'hero-text' }, slot('title'), slot('lead')),
+        this._heroCrumbs = el('div', { class: 'hero-crumbs', hidden: true }),
+        el('div', { class: 'hero-text' }, slot('title'), slot('lead'), this._sectionLead = el('p', { class: 'section-lead role-body-lg', hidden: true })),
         el('div', { class: 'hero-search' }, this._search)));
     let timer;
     const search = () => {
@@ -206,14 +209,14 @@ export class ChintDownloadsPage extends ChintElement {
 
     // ── Migas (con resultados y sin resultados): para volver a la página principal de Descargas.
     this._breadcrumbs = el('chint-breadcrumbs');
-    this._crumbs = el('div', { class: 'crumbs', hidden: true }, inner('', this._breadcrumbs));
+    this._crumbs = el('div', { class: 'crumbs', hidden: true }, this._crumbsInner = inner('', this._breadcrumbs));
 
     // ── Tipos de documento (estado inicial): título y card/family md con el ícono glass de cada tipo.
     this._types = el('section', { class: 'types', hidden: true }, inner('',
       slot('types-heading'),
       el('div', { class: 'family-grid' }, DOC_TYPES.map((t) => {
         const card = el('chint-card-family', { size: 'md', layout: 'leading', 'show-image': true, 'show-arrow': true, href: `/descargas?tipo=${t.slug}` },
-          el('chint-icon-glass', { slot: 'image', icon: t.icon, size: 'lg' }), t.name, el('span', { slot: 'detail' }, t.detail));
+          el('chint-icon-glass', { slot: 'image', icon: t.icon, size: 'lg', simple: true }), t.name, el('span', { slot: 'detail' }, t.detail));
         card.style.setProperty('--chint-size-thumbnail', 'var(--chint-size-thumbnail-lg)');
         return card;
       }))));
@@ -414,6 +417,7 @@ export class ChintDownloadsPage extends ChintElement {
       this._families.hidden = true;
       this._types.hidden = true;
       this._empty.hidden = true;
+      if (this._type || !this._query.trim()) this._syncHero(true, true);
       this._status.textContent = T.loading;
       this._status.hidden = false;
       setLoading(this._skeleton, this._status, true);
@@ -453,20 +457,57 @@ export class ChintDownloadsPage extends ChintElement {
     this._empty.hidden = state !== 'empty';
     this._types.hidden = state !== 'initial';
     this._downloads.hidden = state !== 'initial';
-    this._crumbs.hidden = !(state === 'results' || state === 'empty');
-    // Con resultados o sin ellos, el encabezado queda en solo el buscador (2026-12-29).
-    this._hero.toggleAttribute('data-compact', !this._crumbs.hidden);
-    if (!this._crumbs.hidden) this._renderCrumbs();
+    this._syncHero(state === 'results' || state === 'empty');
     this._families.hidden = !(state === 'initial' || state === 'empty');
     this._families.toggleAttribute('data-empty', state === 'empty');
     this._faq.hidden = state !== 'initial';
   }
 
+  /**
+   * Encabezado según lo que se ve. Inicial: la foto con «Centro de descargas». Con un tipo de documento (2026-12-30):
+   * la portada de esa sección, con migas, nombre y bajada; sin tipo, la de la familia o «Todos los documentos». Una búsqueda
+   * sin tipo: solo el buscador, para llegar antes a la lista. `loading`: el nombre de la familia todavía no llegó.
+   * El h1 de la página (slot title) toma el nombre de la portada, como en 04 Productos; sin portada vuelve a su texto.
+   */
+  _syncHero(searching, loading = false) {
+    const section = searching ? this._section(loading) : null;
+    const compact = searching && !section;
+    this._hero.toggleAttribute('data-section', Boolean(section));
+    this._hero.toggleAttribute('data-compact', compact);
+    this._sectionLead.hidden = this._heroCrumbs.hidden = !section;
+    this._crumbs.hidden = !compact;
+    this._sectionLead.textContent = section?.detail ?? '';
+    const h1 = this.querySelector(':scope > [slot="title"]');
+    if (h1) {
+      this._h1Text ??= h1.textContent;
+      const text = section?.name ?? this._h1Text;
+      if (h1.textContent !== text) h1.textContent = text;
+    }
+    const box = section ? this._heroCrumbs : this._crumbsInner;
+    if (this._breadcrumbs.parentNode !== box) box.append(this._breadcrumbs);
+    // Con foto, el navbar en cápsula va transparente sobre ella; sin foto, blanca. Solo si la página usa overlay.
+    const navbar = document.querySelector('chint-navbar[overlay]');
+    navbar?.setAttribute('overlay', compact ? 'light' : '');
+    this._hero.toggleAttribute('data-under-navbar', Boolean(navbar));
+    if (searching) this._renderCrumbs(loading);
+  }
+
+  /** Nombre y bajada de la portada, o null si va sin portada. */
+  _section(loading) {
+    const type = this._docType();
+    if (type) return type;
+    if (this._query.trim()) return null;
+    // Mientras carga, el nombre reserva su renglón (espacio duro).
+    if (loading && this._family) return { name: '\u00a0', detail: T.familyLead };
+    const family = loading ? null : this._data?.family;
+    return family ? { name: family.label, detail: T.familyLead } : { name: T.allDocuments, detail: T.allLead };
+  }
+
   /** Descargas / lo elegido. «Descargas» vuelve a la página sin búsqueda ni filtros. */
-  _renderCrumbs() {
+  _renderCrumbs(loading = false) {
     const q = this._query.trim();
     const type = this._docType();
-    const { family, subfamily, type: productType } = this._data ?? {};
+    const { family, subfamily, type: productType } = (loading ? null : this._data) ?? {};
     const href = (params) => `${location.pathname}?${new URLSearchParams(params)}`;
     const trail = [];
     if (q) trail.push({ label: T.resultsFor(q) });
@@ -476,7 +517,7 @@ export class ChintDownloadsPage extends ChintElement {
       if (family) trail.push({ label: family.label, params: { ...base, familia: family.value } });
       if (subfamily) trail.push({ label: subfamily.label, params: { ...base, familia: family.value, subfamilia: subfamily.value } });
       if (productType) trail.push({ label: productType.label });
-      if (!trail.length) trail.push({ label: T.allDocuments });
+      if (!trail.length) trail.push({ label: loading && this._family ? '\u00a0' : T.allDocuments });
     }
     const current = trail.pop();
     this._breadcrumbs.replaceChildren(
@@ -585,9 +626,11 @@ export class ChintDownloadsPage extends ChintElement {
     const q = this._query.trim();
     const levels = [this._data.family?.label, this._data.subfamily?.label, this._data.type?.label].filter(Boolean).join(' · ');
     // Con texto buscado, el título lo nombra una sola vez (la cantidad de abajo no lo repite).
-    if (q) this._scope.textContent = type ? `${type.name} para «${q}»` : T.resultsFor(q);
-    else if (type) this._scope.textContent = `${type.name} de ${levels || 'todas las familias'}`;
-    else this._scope.textContent = levels ? T.documentsOf(levels) : T.allDocuments;
+    // La portada ya nombra el tipo, la familia o «Todos los documentos»: el título dice solo el nivel que sigue.
+    if (q) this._scope.textContent = T.resultsFor(q);
+    else if (type) this._scope.textContent = levels || T.allFamilies;
+    else this._scope.textContent = this._data.family
+      ? [this._data.subfamily?.label, this._data.type?.label].filter(Boolean).join(' · ') || T.allSubfamilies : T.allFamilies;
     this._zipStatus.textContent = '';
   }
 

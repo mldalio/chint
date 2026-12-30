@@ -11,8 +11,8 @@ El estado sale de la URL (`docs/urls.md`):
 | Estado | URL | Qué se ve |
 | --- | --- | --- |
 | Inicial | `/descargas` | Encabezado de búsqueda → catálogo general y lista de productos (download-tile horizontal) → «Explorá por tipo de documento» → «Explorá por familia» (carrusel de cards con foto) → preguntas frecuentes → CTA (2026-12-28). |
-| Con resultados | `?q=NXC-25` · `?familia=riel-din` · `&subfamilia=…` · `&producto=…` · `?ver=todos` | Migas y buscador (sin foto) → filtros (columna en Desktop; fila que se desliza en Mobile y Tablet) + título, cantidad y lista de filas. «Ver descargas» abre modal/product-downloads. → CTA. |
-| Con resultados · por tipo | `?tipo=ficha-tecnica` · `manual` · `certificado` · `plano-cad` · `catalogo` · `folleto` | Fichas técnicas: una fila por documento con «Descargar ficha» y, con familia o búsqueda, «Descargar todas las fichas» (ZIP). Los demás tipos todavía no tienen archivos: «Aún no vienen estos documentos de la base». Escribir el nombre del tipo en el buscador aplica el filtro. |
+| Con resultados | `?q=NXC-25` · `?familia=riel-din` · `&subfamilia=…` · `&producto=…` · `?ver=todos` | Con familia o `ver=todos`, portada; con texto buscado, migas y buscador (sin foto) → filtros (columna en Desktop; fila que se desliza en Mobile y Tablet) + título, cantidad y lista de filas. «Ver descargas» abre modal/product-downloads. → CTA. |
+| Con resultados · por tipo | `?tipo=ficha-tecnica` · `manual` · `certificado` · `plano-cad` · `catalogo` · `folleto` | Portada con el nombre del tipo. Fichas técnicas: una fila por documento con «Descargar ficha» y, con familia o búsqueda, «Descargar todas las fichas» (ZIP). Los demás tipos todavía no tienen archivos: «Aún no vienen estos documentos de la base». Escribir el nombre del tipo en el buscador aplica el filtro. |
 | Sin resultados | `?q=NXC-25-220X` | Aviso «No encontramos documentos para «…»» con «¿Quisiste decir …?», ideas y acciones → «O explorá por familia» → CTA. |
 
 - La búsqueda del encabezado filtra en el lugar (sin recargar) y guarda `q` en la URL. Elegir una familia (card o filtro) guarda `familia`.
@@ -44,7 +44,9 @@ El estado sale de la URL (`docs/urls.md`):
 >
 > **Filtros** (2026-12-29, sin Figma): Tipo de documento, Familia, Subfamilia y «Tipo de producto» (cuando la subfamilia lo tiene) son `field/dropdown` con `clearable`: elegido se ve con línea y texto azul y ×. Familia, Subfamilia y Tipo de producto tienen buscador. En Desktop van en la columna; en Mobile y Tablet, en una fila que se desliza (`type="chip"`) y abren desde abajo (`sheet`).
 >
-> **Título de la lista:** dice qué se está viendo («Fichas técnicas de Riel DIN», «Resultados para «…»»), con la cantidad debajo y, con tipo de documento y familia o búsqueda, «Descargar todo».
+> **Portada** (2026-12-30): el banner de 04 Productos (migas, h1 `role/display-sm`, bajada `role/body-lg` y buscador), con la misma foto del encabezado. La lleva cada tipo de documento; sin tipo, la familia elegida («Riel DIN») o «Todos los documentos». Una búsqueda sin tipo va sin portada, para llegar antes a la lista. El h1 de la página (slot `title`) toma el nombre de la portada y vuelve a su texto en el estado inicial.
+>
+> **Título de la lista:** dice el nivel que sigue a la portada («Riel DIN», «Todas las subfamilias», «Todas las familias») o «Resultados para «…»», con la cantidad debajo y, con tipo de documento y familia o búsqueda, «Descargar todo».
 >
 > **Sin «Ordenar por»** (2026-12-29): código A–Z o, con texto buscado, relevancia.
 >
@@ -90,6 +92,7 @@ El estado sale de la URL (`docs/urls.md`):
 
 ## Pendientes (TODO)
 
+- Textos (equipo): bajadas de las portadas de familia y de «Todos los documentos»; esta última nombra manuales, certificados y planos que todavía no están en la base.
 - Datos: la base solo tiene la ficha técnica. Sin los demás tipos no hay filtros por tipo de documento, formato ni idioma (Figma) ni «Ver las N descargas».
 - Figma: el estado con resultados está dibujado a mano (filtros y «Fila de producto — descargas» no son componentes y cambian entre frames); en código se usa el patrón de 04 Productos. Pasar los frames a componentes.
 - Figma: las preguntas frecuentes están dibujadas a mano (en código, faq/item) y sin respuestas.
@@ -98,6 +101,8 @@ El estado sale de la URL (`docs/urls.md`):
 - Tokens: velo del encabezado al 55 % (se usa `opacity/scrim`, mismo valor); ancho de 960 del buscador (se usa 2 × `layout/measure-wide`); radio de 6 del aviso (`radius/sm`); gap de 6 de las ideas; paddings y gaps del encabezado escritos a mano.
 - URL de la página de resultados del buscador general (`results-href`; provisoria `/productos`, 03 Buscador y resultados).
 
-Cards de tipo de documento (estado inicial): card/family md con un ícono glass (`<chint-icon-glass>`) por tipo. Orden: Fichas técnicas, Manuales de instalación, Certificados (ícono IRAM), Planos CAD, Catálogos y Folletos. **Sin nodo en Figma.**
+Cards de tipo de documento (estado inicial): card/family md con un ícono glass (`<chint-icon-glass simple>`, `src/base/icons-glass-sm.js`, 2026-12-30) por tipo, el mismo dibujo que las filas del modal y de la ficha. Orden: Fichas técnicas, Manuales de instalación, Certificados (ícono IRAM), Planos CAD, Catálogos y Folletos.
 
 - TODO (equipo): el aviso de los tipos sin archivos usa lenguaje interno («de la base»); revisarlo antes de publicar.
+
+**Prueba 2026-12-29 · navbar en cápsula:** si la página tiene un `<chint-navbar overlay>`, el componente le pone `overlay=""` (transparente sobre la foto) en el estado inicial y con portada, y `overlay="light"` sin ella. Desde 1024 la foto sube detrás del navbar y el texto baja `layout/navbar-height`.

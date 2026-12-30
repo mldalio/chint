@@ -1,6 +1,6 @@
 # AGENTS.md — Chint Argentina
 
-Reglas para todas las IAs que trabajan en este repo (Claude, Codex, Cursor u otras). Los cambios en este archivo y en DESIGN.md se hacen en una rama `docs/` y después se actualiza su copia en la página Plan del proyecto de Figma.
+Reglas para todas las IAs que trabajan en este repo (Claude, Codex, Cursor u otras). Los cambios en este archivo y en DESIGN.md se hacen en una rama `docs/`. En Figma no se publica nada de esto: solo se usa para los tokens (decisión 2026-12-30).
 
 - **Diseño:** leer [DESIGN.md](./DESIGN.md) antes de escribir cualquier componente. Si DESIGN.md y este archivo no cubren algo, **no se inventa**: se deja un `TODO` y se pregunta.
 - **Los tokens salen de Figma; los componentes se definen en el código.** Los tokens (color, tipografía, espaciado, radio…) se cambian solo en Figma y se exportan (ver Tokens). Los componentes se construyen y se ajustan directamente en `src/components/` y se documentan en Storybook, que es su referencia viva; Figma ya no es requisito para construirlos (decisión 2026-12-21, `docs/decisiones.md`). Las páginas también se definen en el código; las pantallas de Figma son historial y quedarán desactualizadas.
@@ -27,7 +27,7 @@ Orden de prioridad cuando algo se contradice:
 
 1. **Tokens:** las variables y los estilos de Figma, con la descripción de cada variable
 2. **Componentes:** el código (`src/components/<nombre>/`), su README y su story en Storybook. La descripción de Figma y `docs/components.md` son el punto de partida: si no coinciden con el código, manda el código y se anota el cambio
-3. DESIGN.md (copia en texto plano en la página 00 Plan del proyecto)
+3. DESIGN.md
 4. Este archivo
 
 **Figma solo manda sobre los tokens.** Los componentes y las páginas (qué bloques lleva cada una y en qué orden) se definen en el código y en Storybook, así que las pantallas y los sets de Figma van a quedar desactualizados: son historial, no referencia vigente. Si lo que hay en Figma y en el código no coincide, manda el código.
@@ -50,8 +50,8 @@ Qué leer por el MCP de Figma: los tokens. Las pantallas, la página de componen
 | 09 Contacto | `331:7150` |
 | Mapa de productos y accesorios | `86:2` (referencia de datos, no se construye) |
 | Demo | `985:22983` |
-| 00 Plan del proyecto | `1344:3493` (copia de DESIGN.md, AGENTS.md y CLAUDE.md) |
-| 00 Documentación | `1344:3494` (fichas `doc/<nombre>`) |
+| 00 Plan del proyecto | `1344:3493` (historial: copia vieja de DESIGN.md, AGENTS.md y CLAUDE.md) |
+| 00 Documentación | `1344:3494` (historial: fichas `doc/<nombre>`) |
 
 - Componentes y pantallas viven en este mismo archivo, aunque se llame «Wireframes - CHINT».
 - Las páginas de pantallas de Figma ya no se mantienen: no hace falta marcar cuáles están finales.
@@ -204,7 +204,6 @@ Detalle y plantilla en `docs/storybook.md`. Lo que toda IA tiene que saber:
   - qué quedó **sin commitear** o solo en una rama `explore/`;
   - qué quedó **commiteado local sin subir** (`git push` pendiente, y que se sube al terminar el set en curso);
   - qué **docs hay que actualizar** (story, README, DESIGN.md §8, `docs/components.md`) y si ya se hizo;
-  - si el cambio toca AGENTS.md, DESIGN.md o CLAUDE.md: falta actualizar su copia en la página 00 Plan del proyecto de Figma;
   - si hay que reiniciar Storybook.
 - Dos personas trabajan en el repo: hacer `git pull` antes de empezar, una rama por tarea y nunca dos personas en el mismo componente a la vez.
 

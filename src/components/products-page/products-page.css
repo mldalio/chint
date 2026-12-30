@@ -67,6 +67,10 @@
   flex-direction: column;
   padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-3xl);
 }
+/* Prueba 2026-12-29: desde 1024 el navbar en cápsula (overlay) flota encima; el contenido empieza debajo. */
+@media (min-width: 64em) {
+  .hero-content { padding-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-xl)); }
+}
 /* Migas sobre el azul: todos los niveles, el separador y el foco en color/text/inverse. */
 .crumbs {
   --chint-color-text-tertiary: var(--chint-color-text-inverse);

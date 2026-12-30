@@ -11,9 +11,9 @@ import '../button-icon/button-icon.js';
 import css from './document-row.css?inline';
 
 // Icon (swap de Figma): icon/document, icon/catalog, icon/manual, icon/certificate, icon/cad → nombre de Lucide.
-// Icon: íconos glass de Descargas (src/base/icons-glass.js). `certificate` es el alias genérico de Certificados.
+// Icon: íconos glass de Descargas (src/base/icons-glass-sm.js). Todos los certificados (genérico, CE, IRAM) usan el sello.
 const ICONS = ['datasheet', 'catalog', 'manual', 'certificate', 'cad', 'ce', 'iram'];
-const GLASS = { certificate: 'iram' };
+const GLASS = { certificate: 'iram', ce: 'iram' };
 const T = { action: 'Descargar' };
 
 export class ChintDocumentRow extends ChintElement {
@@ -66,6 +66,7 @@ export class ChintDocumentRow extends ChintElement {
     if (this._box.dataset.icon !== key) {
       const glass = document.createElement('chint-icon-glass');
       glass.setAttribute('icon', GLASS[name] ?? name);
+      glass.setAttribute('simple', '');
       if (this.getAttribute('size') === 'sm') glass.setAttribute('size', 'sm');
       this._box.replaceChildren(glass);
       this._box.dataset.icon = key;

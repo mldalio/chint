@@ -35,3 +35,5 @@ Figma: [section/heading · 642:16384](https://www.figma.com/design/nXF3np2alZS19
 
 - `size="lg"` (2026-12-16, `TODO` Figma): título en `role/heading-1` (fluido, 32 → 40). Lo usa «Nuestras líneas destacadas» en 01 Home.
 - Acento con radio `radius/2xs` (2026-12-16, antes `radius/xs`; `TODO` Figma): esquinas apenas redondeadas, como button/icon y el logo.
+
+- Acento: arriba, centrado con la primera línea del título (2026-12-28). Con títulos de dos líneas ya no queda en el medio; con una línea no cambia.

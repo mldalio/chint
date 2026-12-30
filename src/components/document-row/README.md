@@ -30,5 +30,5 @@ Figma: [document/row · 1315:23949](https://www.figma.com/design/nXF3np2alZS19qd
 ## Tokens
 
 - Card `color/bg/page`, borde `border/default` en `color/border/default`, `radius/lg`, **sin sombra** (2026-12-21); padding `space/padding/sm-md`, gap `space/gap/sm-md`.
-- Ícono glass de `size/thumbnail` (52), sin caja detrás.
+- Ícono glass de `size/thumbnail` (52), sin caja detrás. Dibujo simple de `src/base/icons-glass-sm.js` (2026-12-30), el mismo de «Explorá por tipo de documento» y de los filtros de 04 Productos; genérico, CE e IRAM usan el mismo sello.
 - Title `role/body-lg-strong` en `color/text/primary`; Meta `role/body-sm` en `color/text/secondary`.

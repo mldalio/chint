@@ -50,7 +50,8 @@
   gap: var(--chint-space-gap-xs);
   padding-block: var(--chint-space-padding-sm);
   padding-inline: var(--chint-space-padding-sm-md);
-  border-radius: var(--chint-radius-md);
+  /* El navbar puede pedir pastillas (--chint-menu-primary-radius) y un Open más suave (--chint-menu-primary-open-bg). */
+  border-radius: var(--chint-menu-primary-radius, var(--chint-radius-md));
   color: var(--chint-color-text-primary);
 }
 /* El navbar puede bajar el texto un escalón al compactarse (prueba 2026-12-22). */
@@ -86,7 +87,7 @@
 /* Open: el panel que controla está abierto. color/bg/brand-subtle + color/text/brand (mismo peso) y el
    chevron gira hacia arriba. */
 .button[data-device="desktop"][data-open] {
-  background: var(--chint-color-bg-brand-subtle);
+  background: var(--chint-menu-primary-open-bg, var(--chint-color-bg-brand-subtle));
   color: var(--chint-color-text-brand);
 }
 .button[data-device="desktop"][data-open] .icon {
@@ -104,6 +105,33 @@
 @media (hover: hover) and (pointer: fine) {
   /* Hover: color/bg/subtle, sin subrayado. */
   .button[data-device="desktop"]:not([data-open]):not(:active):hover { background: var(--chint-color-bg-subtle); }
+}
+
+/* ── Tone=On dark (prueba 2026-12-29, sin Figma) ──
+   Sobre la portada: texto color/text/inverse en pastillas radius/full. El ítem con submenú (Productos) va
+   como el resto; abierto, pastilla blanca (color/bg/page) con texto color/text/brand. Hover con velo claro (opacity/overlay-hover), Pressed con opacity/overlay-pressed. */
+.button[data-device="desktop"][data-tone="on-dark"] {
+  border-radius: var(--chint-radius-full);
+  color: var(--chint-color-text-inverse);
+}
+.button[data-device="desktop"][data-tone="on-dark"] .icon { color: var(--chint-color-icon-inverse); }
+.button[data-device="desktop"][data-tone="on-dark"][aria-current="page"] { color: var(--chint-color-text-inverse); }
+.button[data-device="desktop"][data-tone="on-dark"][aria-current="page"]::after { background: var(--chint-color-bg-page); }
+.button[data-device="desktop"][data-tone="on-dark"]:active {
+  background: color-mix(in srgb, var(--chint-color-bg-page) calc(var(--chint-opacity-overlay-pressed) * 100%), transparent);
+  color: var(--chint-color-text-inverse);
+}
+.button[data-device="desktop"][data-tone="on-dark"][data-open] {
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-brand);
+}
+.button[data-device="desktop"][data-tone="on-dark"][data-open] .icon { color: var(--chint-color-icon-brand); }
+/* Abierto, la pastilla blanca ya marca el ítem: sin la línea de página actual debajo. */
+.button[data-device="desktop"][data-tone="on-dark"][data-open]::after { content: none; }
+@media (hover: hover) and (pointer: fine) {
+  .button[data-device="desktop"][data-tone="on-dark"]:not([data-open]):not(:active):hover {
+    background: color-mix(in srgb, var(--chint-color-bg-page) calc(var(--chint-opacity-overlay-hover) * 100%), transparent);
+  }
 }
 
 /* ── Device=Mobile ──────────────────────────────── */

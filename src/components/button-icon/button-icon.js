@@ -12,7 +12,7 @@ const ICON_SIZE = { sm: 'icon-sm', md: 'icon-lg', lg: 'icon-lg' };
 export class ChintButtonIcon extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
   static delegatesFocus = true;
-  static observedAttributes = ['type', 'size', 'icon', 'open', 'aria-controls', ...actionAttributes];
+  static observedAttributes = ['type', 'tone', 'round', 'size', 'icon', 'open', 'aria-controls', ...actionAttributes];
 
   render() {
     this._icon = document.createElement('span');
@@ -26,6 +26,10 @@ export class ChintButtonIcon extends ChintElement {
     syncActionAttributes(this, el);
     el.dataset.type = type;
     el.dataset.size = size;
+    // Tone On dark (prueba 2026-12-29): solo Tertiary, sobre la portada (navbar overlay).
+    el.dataset.tone = this.enumAttr('tone', ['default', 'on-dark'], 'default');
+    // Round (prueba 2026-12-29): círculo (radius/full) en cualquier Type.
+    el.toggleAttribute('data-round', this.hasAttribute('round'));
 
     // State «Open» de la descripción de Figma: el panel o menú que controla está desplegado.
     // Se expone como aria-expanded cuando el botón controla algo (aria-controls) o está abierto.

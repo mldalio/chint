@@ -210,10 +210,57 @@ p { margin: 0; }
   min-inline-size: 0;
 }
 .area-title { color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+/* Prueba 2026-12-29 (pedido del equipo, sin Figma): las subfamilias van en lista, no en cards. Dos columnas desde
+   layout/card-min-wide, filas separadas por una línea border/default. */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--chint-layout-card-min-wide)), 1fr));
-  gap: var(--chint-space-gap-sm-md);
+  column-gap: var(--chint-space-gap-2xl);
+}
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--chint-space-gap-md);
+  padding-block: var(--chint-space-padding-sm-md);
+  border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
+  color: var(--chint-color-text-primary);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.row:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--chint-radius-xs);
+}
+/* Miniatura de 56 (size/thumbnail + space/gap/xs; TODO token: no hay medida de 56 para miniaturas) sobre color/bg/page, radius/sm; la foto entera en multiply. */
+.row-thumb {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--chint-size-thumbnail) + var(--chint-space-gap-xs));
+  block-size: calc(var(--chint-size-thumbnail) + var(--chint-space-gap-xs));
+  overflow: hidden;
+  border-radius: var(--chint-radius-sm);
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-icon-muted);
+}
+.row-thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.row-text { display: grid; min-inline-size: 0; }
+.row-name { overflow-wrap: anywhere; transition: color 120ms ease; }
+.row-count { color: var(--chint-color-text-secondary); }
+.row-arrow { color: var(--chint-color-icon-default); transition: color 120ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .row:hover .row-name { color: var(--chint-color-text-brand); }
+  .row:hover .row-arrow { color: var(--chint-color-icon-brand); transform: translateX(var(--chint-space-gap-xs)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row-arrow { transition: none; }
+  .row:hover .row-arrow { transform: none; }
 }
 .cards > li,
 .level-list > li { display: grid; }
@@ -234,12 +281,17 @@ p { margin: 0; }
 .search-inner {
   display: flex;
   flex-direction: column;
-  gap: var(--chint-space-gap-sm-md);
   max-inline-size: var(--chint-layout-max-width);
   margin-inline: auto;
-  padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-xl-2xl);
+  /* Mismo aire arriba y abajo (space/padding/xl; 2026-12-29, antes xl-2xl abajo): la barra queda centrada. */
+  padding-block: var(--chint-space-padding-xl);
   padding-inline: var(--chint-layout-gutter);
 }
+/* Sin gap: la separación la pone cada bloque que se ve (con gap, el aviso vacío sumaba espacio abajo de la barra). */
+.search-inner > .search-results,
+.search-inner > .no-results:not(:empty) { margin-block-start: var(--chint-space-gap-sm-md); }
+/* Con resultados, abajo space/padding/sm: el enlace «Ver todos» ya trae su padding (md), y suma lo mismo que arriba. */
+.search-inner:has(.search-results:not([hidden])) { padding-block-end: var(--chint-space-padding-sm); }
 .search-results {
   display: flex;
   flex-direction: column;
@@ -247,19 +299,22 @@ p { margin: 0; }
   gap: var(--chint-space-gap-md);
 }
 /* Sin resultados (flujo 406:1261 · 4): role/body en color/text/secondary, con el padding de las sugerencias. */
-.no-results:empty { padding: 0; }
+/* Vacío: fuera del flujo (sigue en la página como región viva), así no suma el gap del panel abajo de la barra. */
+.no-results:empty { position: absolute; padding: 0; }
 .no-results {
   margin: 0;
   padding: var(--chint-space-padding-md);
   color: var(--chint-color-text-secondary);
   align-self: stretch;
 }
+/* Sugerencias en lista con líneas divisorias, una debajo de la otra (2026-12-29), como las subfamilias del
+   mega menú (prueba 2026-12-29). «Ver todos» alineado al borde de la lista. */
 .suggestions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--chint-space-gap-xs);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-self: stretch;
 }
+.search-all { margin-inline-start: calc(-1 * var(--chint-space-padding-md)); }
 
 /* ── Mobile y Tablet (< 1024): logo md, buscar y hamburguesa; sin mega menú. ── */
 /* Breakpoints en em (auditoría AP-08): con 16 px de fuente base equivalen a 768 y 1024 px; si la persona agranda la fuente del navegador, el componente pasa antes al layout de Tablet o Mobile en lugar de desbordarse. */
@@ -366,4 +421,104 @@ p { margin: 0; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--chint-space-gap-md);
   }
+}
+
+/* ── Overlay (prueba 2026-12-29, sin Figma; referencia del equipo) ─────────
+   Solo en la Home: la barra flota sobre la portada como una cápsula translúcida (radius/xl) con desenfoque,
+   separada space/padding/sm-md del borde de la portada. Logo md en un recuadro blanco, ítems en el centro
+   (Contacto con el resto) y la lupa a la derecha. Al desplazar, la cápsula pasa a blanca con el logo azul y los
+   ítems oscuros, como la barra de siempre. El host no reserva alto: la portada empieza arriba. Solo desde 1024: por debajo, la barra de siempre.
+   TODO (diseño): radio de desenfoque sin token. */
+@media (min-width: 64em) {
+  :host([overlay]) { block-size: 0; }
+  /* overlay="light" (prueba 2026-12-29, 04 Productos): páginas sin portada. La cápsula arranca blanca y el host reserva
+     su alto (layout/navbar-height + space/gap/sm) para que el contenido empiece debajo. */
+  :host([overlay="light"]) { block-size: calc(var(--chint-layout-navbar-height) + var(--chint-space-gap-sm)); }
+  :host([overlay]) .bar {
+    /* Margen lateral: layout/gutter, el mismo que el contenido de la página (2026-12-29; antes padding/md + sm-md). */
+    --overlay-inset: var(--chint-layout-gutter);
+    /* Arriba más pegado que a los costados (2026-12-29): space/padding/sm-md. */
+    inset-block-start: var(--overlay-top, var(--chint-space-padding-sm-md));
+    /* Ancho máximo del contenido (2026-12-29): la cápsula no pasa de layout/max-width y queda centrada, alineada con
+       el contenido de la página. El % es del ancho de la ventana (bloque contenedor del position: fixed). */
+    inset-inline: max(var(--overlay-inset), calc((100% - var(--chint-layout-max-width)) / 2));
+    block-size: auto;
+    border: 0;
+    border-radius: var(--chint-radius-xl);
+    background: none;
+    box-shadow: none;
+    transition: inset 180ms ease;
+  }
+  /* El fondo va en un pseudoelemento: un backdrop-filter en .bar volvería a .bar el bloque contenedor del velo fijo. */
+  :host([overlay]) .bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--chint-color-bg-page) calc(var(--chint-opacity-overlay-pressed) * 100%), transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: background-color 180ms ease;
+  }
+  /* Al desplazar, la cápsula mantiene su tamaño y su lugar (2026-12-29): no se aplica la barra compacta de siempre
+     (alto, texto del menú y logo md). Solo cambian los colores. */
+  :host([overlay][data-chint-compact]) {
+    --chint-layout-navbar-height: inherit;
+    --chint-navbar-menu-size: initial;
+    --chint-navbar-menu-leading: initial;
+  }
+  :host([overlay][data-chint-compact]) .logo-lg { display: inline-flex; }
+  :host([overlay][data-chint-compact]) .logo-md { display: none; }
+  /* Al desplazar (2026-12-29): cápsula blanca (color/bg/page) con borde border/subtle y elevation/overlay (más presente que elevation/card, 2026-12-29); logo azul e
+     ítems en el tono de siempre (los pone navbar.js). */
+  :host([overlay][data-chint-compact]:not([data-chint-open])) .bar::before {
+    background: var(--chint-color-bg-page);
+    border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+    box-shadow: var(--chint-elevation-overlay);
+  }
+  /* El velo cubre toda la pantalla, también el fondo de la cápsula (pedido 2026-12-29). */
+  :host([overlay]) .scrim { inset: 0; }
+  /* Con un panel abierto, el velo pasa debajo del fondo de la cápsula: la cápsula translúcida desenfoca la página ya
+     oscurecida, así se ve igual arriba de la portada y más abajo (2026-12-29). */
+  :host([overlay][data-chint-open]) .scrim { z-index: -2; }
+  /* Cápsula blanca (al desplazar): ítems en pastilla como sobre la portada, y Productos abierto en color/bg/subtle con
+     texto color/text/brand, sin el celeste fuerte de la barra de siempre (2026-12-29). */
+  :host([overlay][data-chint-compact]:not([data-chint-open])) .menu chint-menu-primary {
+    --chint-menu-primary-radius: var(--chint-radius-full);
+    --chint-menu-primary-open-bg: var(--chint-color-bg-subtle);
+  }
+  /* Con el mega menú abierto, la lupa se atenúa (opacity/placeholder, 45 %) para no competir con Productos abierto;
+     vuelve a su color con hover o foco (2026-12-29). TODO (diseño): sin token propio para este atenuado. */
+  :host([overlay]) .search { transition: opacity 180ms ease; }
+  :host([overlay]) .bar:has(.mega:not([hidden])) .search:not(:hover, :focus-within) { opacity: var(--chint-opacity-placeholder); }
+  :host([overlay]) .container {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    max-inline-size: none;
+    /* Aire a los costados dentro de la cápsula (2026-12-29): space/padding/xl-2xl (antes lg). */
+    padding: var(--chint-space-padding-sm) var(--chint-space-padding-xl-2xl);
+  }
+  :host([overlay]) .end { display: contents; }
+  :host([overlay]) .actions { justify-self: end; }
+  :host([overlay]) .menu { gap: var(--chint-space-gap-xs); }
+  :host([overlay]) .menu chint-menu-primary { --chint-menu-primary-indicator-offset: 0; }
+  /* Logo On dark (blanco), sin recuadro (2026-12-29). */
+  :host([overlay]) .home { justify-self: start; }
+  /* Logo lg arriba (2026-12-29, un poco más grande que md); al desplazar pasa a md, como la barra de siempre. */
+  /* Mega menú y buscador: tarjetas debajo de la cápsula, con su mismo ancho y radio. */
+  :host([overlay]) .mega,
+  :host([overlay]) .search-panel {
+    inset-block-start: calc(100% + var(--chint-space-gap-sm));
+    border-radius: var(--chint-radius-xl);
+    max-block-size: calc(100dvh - var(--chint-layout-navbar-height) - var(--overlay-inset) - var(--chint-space-padding-sm-md));
+  }
+  :host([overlay]) .mega-inner { padding-inline-start: var(--chint-space-padding-lg); padding-inline-end: 0; }
+  :host([overlay]) .area::after { display: none; }
+  :host([overlay]) .area-body { padding-inline-end: var(--chint-space-padding-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :host([overlay]) .bar,
+  :host([overlay]) .bar::before { transition: none; }
 }

@@ -42,3 +42,5 @@ El host toma `role="listitem"`: va dentro de un `role="list"` (search/results o 
 
 - Sin animación del esqueleto: no hay tokens de movimiento (DESIGN.md §6).
 - Focus: Figma dibuja un borde de 2 px pegado; se usa el anillo estándar separado (AGENTS.md).
+
+**Prueba 2026-12-29 · `divider`** (atributo de presencia): fila de lista sin radio ni padding lateral, con línea inferior `border/default`, miniatura de 56 sobre `bg/subtle`, nombre `role/body-strong` y flecha `icon/sm`; hover sin fondo, nombre `text/brand`. Lo usa el panel de búsqueda del navbar. Sin Figma.

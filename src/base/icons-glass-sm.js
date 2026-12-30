@@ -3,7 +3,6 @@
 // difuminado donde se cruzan y el detalle en blanco. Lo que cambia es para que se lean a tamaño chico: grilla de 32, una
 // sola idea por ícono, trazo más grueso y el vidrio un poco más cargado, para que el blanco se distinga.
 // Los nombres son los del ícono de Lucide equivalente (src/base/icons.js): se cambia de estilo sin tocar la lista.
-// TODO (diseño): registrar el set en Figma si se aprueba.
 
 /** Engranaje de `n` dientes centrado en (cx, cy): un solo contorno, para que el filo no dibuje líneas adentro. */
 function gear(cx, cy, n, outer, inner) {
@@ -92,6 +91,50 @@ const SHAPES = {
     back: '<circle cx="21" cy="11" r="9"/>',
     front: '<circle cx="14" cy="18" r="11.5"/>',
     mark: `${solid('<circle cx="10.5" cy="21.5" r="2.4"/>')}<path d="M10.5 13.5a8 8 0 0 1 8 8"/>`,
+  },
+
+  // Tipo de contenido (08 Blog): hoja con dos renglones.
+  'file-text': {
+    back: '<rect x="13" y="2.5" width="16" height="20" rx="5"/>',
+    front: '<path d="M8.5 7h7.3q1.5 0 2.6 1.1l4 4q1.1 1.1 1.1 2.6v8.8a5.5 5.5 0 0 1-5.5 5.5H8.5A5.5 5.5 0 0 1 3 23.5V12.5A5.5 5.5 0 0 1 8.5 7z"/>',
+    mark: '<path d="M8.5 17.5h9.5M8.5 23h5.5"/>',
+  },
+  // ── Tipos de documento (05 Descargas, «Explorá por tipo de documento»): nombres de src/base/icons-glass.js ──
+  // Ficha técnica: hoja con barras.
+  datasheet: {
+    back: '<rect x="13" y="2.5" width="16" height="20" rx="5"/>',
+    front: '<rect x="3" y="7.5" width="20" height="21.5" rx="5.5"/>',
+    mark: '<path d="M8.5 23.5v-4M13 23.5V13M17.5 23.5v-7"/>',
+  },
+  // Manual: libro abierto.
+  manual: {
+    back: '<circle cx="21" cy="11" r="9"/>',
+    front: '<path d="M5 9.5h5.5q3.5 0 5 2.2q1.5-2.2 5-2.2H26q2.5 0 2.5 2.5v12q0 2.5-2.5 2.5h-6q-3 0-4.5 2.2q-1.5-2.2-4.5-2.2H5q-2.5 0-2.5-2.5V12q0-2.5 2.5-2.5z"/>',
+    mark: '<path d="M15.5 15.5v8.5"/>',
+  },
+  // Certificado: sello con cintas.
+  iram: {
+    back: '<path d="M9.5 17h13l2.8 11.3q.4 1.7-1.2 1.1L16 26l-8.1 3.4q-1.6.6-1.2-1.1z"/>',
+    front: '<circle cx="16" cy="13.5" r="11"/>',
+    mark: '<path d="M11 13.8l3.6 3.6 6.6-7.4"/>',
+  },
+  // Plano CAD: escuadra.
+  cad: {
+    back: '<rect x="12" y="3" width="17" height="17" rx="5"/>',
+    front: '<rect x="3" y="8" width="21" height="21" rx="5.5"/>',
+    mark: '<path d="M8.5 23.5V13.5l10 10z"/>',
+  },
+  // Catálogo: tapa con cuatro productos.
+  catalog: {
+    back: '<rect x="13" y="2.5" width="16" height="20" rx="5"/>',
+    front: '<rect x="3" y="7.5" width="20" height="21.5" rx="5.5"/>',
+    mark: [[7.5, 12.75], [14, 12.75], [7.5, 19.25], [14, 19.25]].map(([x, y]) => solid(`<rect x="${x}" y="${y}" width="4.5" height="4.5" rx="1.3"/>`)).join(''),
+  },
+  // Folleto: tríptico.
+  document: {
+    back: '<circle cx="21" cy="11" r="9"/>',
+    front: '<path d="M5 9.2l5.3-2.3q.9-.4 1.8 0l6.2 2.7q.9.4 1.8 0l5.1-2.2q2.3-1 2.3 1.5v14.3q0 1.5-1.4 2.1l-6 2.6q-.9.4-1.8 0l-6.2-2.7q-.9-.4-1.8 0l-5 2.2Q3 28.4 3 25.9V11.5q0-1.6 2-2.3z"/>',
+    mark: '<path d="M11.2 11.5v9M19.2 14.5v9"/>',
   },
 };
 

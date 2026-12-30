@@ -103,6 +103,43 @@
 
 .button:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
 
+/* Round (prueba 2026-12-29): círculo radius/full en cualquier Type (lupa del navbar sobre la portada). */
+.button[data-round] { --_radius: var(--chint-radius-full); }
+/* Tertiary Round sobre fondo claro (cápsula blanca del navbar): aro border/default, ícono icon/default; hover bg/subtle;
+   abierto bg/brand-subtle con ícono icon/brand. */
+.button[data-round][data-type="tertiary"][data-tone="default"] {
+  --_stroke: var(--chint-color-border-default);
+  --_stroke-w: var(--chint-border-default);
+}
+.button[data-round][data-type="tertiary"][data-tone="default"]:active,
+.button[data-round][data-type="tertiary"][data-tone="default"][aria-expanded="true"] {
+  --_bg: var(--chint-color-bg-brand-subtle);
+  --_icon: var(--chint-color-icon-brand);
+  --_stroke: var(--chint-color-border-brand-soft);
+}
+
+/* ---------- Tone=On dark (prueba 2026-12-29, sin Figma) ----------
+   Tertiary sobre la portada: círculo sin fondo, con aro claro (color/icon/inverse a opacity/placeholder) e ícono
+   icon/inverse (2026-12-29). Hover: velo claro (opacity/overlay-hover). Abierto: círculo blanco (color/bg/page) con
+   ícono icon/brand. TODO (diseño): reflejar en Figma. */
+.button[data-type="tertiary"][data-tone="on-dark"] {
+  --_radius: var(--chint-radius-full);
+  --_icon: var(--chint-color-icon-inverse);
+  --_stroke: color-mix(in srgb, var(--chint-color-icon-inverse) calc(var(--chint-opacity-placeholder) * 100%), transparent);
+  --_stroke-w: var(--chint-border-default);
+}
+.button[data-type="tertiary"][data-tone="on-dark"]:active,
+.button[data-type="tertiary"][data-tone="on-dark"][aria-expanded="true"] {
+  --_bg: var(--chint-color-bg-page);
+  --_icon: var(--chint-color-icon-brand);
+  --_stroke-w: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .button[data-type="tertiary"][data-tone="on-dark"]:not(:disabled, [aria-disabled="true"], :active, [aria-expanded="true"]):hover {
+    --_bg: color-mix(in srgb, var(--chint-color-bg-page) calc(var(--chint-opacity-overlay-hover) * 100%), transparent);
+  }
+}
+
 /* ---------- Hover (solo con mouse) ---------- */
 @media (hover: hover) and (pointer: fine) {
   .button[data-type="primary"]:not(:disabled, [aria-disabled="true"], :active, [aria-expanded="true"]):hover {

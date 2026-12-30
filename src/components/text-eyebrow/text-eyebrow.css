@@ -4,7 +4,7 @@
 
 .eyebrow {
   display: block;
-  color: var(--chint-color-text-brand);
+  color: var(--chint-text-eyebrow-color, var(--chint-color-text-brand));
   text-transform: uppercase;
   /* Tracking de 6 % en la capa Label de text/eyebrow (Figma). No es un estilo role/* ni una variable:
      TODO (diseño): token de tracking para mayúsculas si aparece otro texto en mayúscula. */

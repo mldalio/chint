@@ -11,7 +11,7 @@ const SIZES = ['md', 'sm'];
 export class ChintSearchSuggestion extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
   static delegatesFocus = true;
-  static observedAttributes = ['size', 'href', 'show-thumbnail', 'loading'];
+  static observedAttributes = ['size', 'href', 'show-thumbnail', 'loading', 'divider'];
 
   render() {
     const a = (this._el = document.createElement('a'));
@@ -57,10 +57,14 @@ export class ChintSearchSuggestion extends ChintElement {
     const loading = this.hasAttribute('loading');
     this._el.dataset.size = size;
     this._skeleton.dataset.size = size;
+    // Divider (prueba 2026-12-29): fila de lista con línea inferior, como las subfamilias del mega menú.
+    const divider = this.hasAttribute('divider');
+    this._el.toggleAttribute('data-divider', divider);
+    this._skeleton.toggleAttribute('data-divider', divider);
     this._el.hidden = loading;
     this._skeleton.hidden = !loading;
     // Nombre: role/body-xl en md, role/body en sm.
-    this._name.className = `name ${size === 'sm' ? 'role-body' : 'role-body-xl'}`;
+    this._name.className = `name ${divider ? 'role-body-strong' : size === 'sm' ? 'role-body' : 'role-body-xl'}`;
     if (!this.hasAttribute('role')) this.setAttribute('role', 'listitem');
     const href = this.getAttribute('href');
     if (href && !loading) this._el.setAttribute('href', href);

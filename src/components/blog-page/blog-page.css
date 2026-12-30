@@ -11,6 +11,25 @@
   padding-inline: var(--chint-layout-gutter);
 }
 
+/* ── Portada (2026-12-30): mismo banner que 04 Productos ── */
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--chint-color-bg-brand); }
+.hero-bg { position: absolute; inset-block: 0; inset-inline: 35% 0; z-index: -2; }
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--chint-color-bg-brand), color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-scrim) * 100%), transparent) 60%);
+}
+::slotted([slot="hero-image"]) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; filter: grayscale(1); }
+.wave { position: absolute; inset-inline: 0; inset-block-end: 0; z-index: -1; line-height: 0; pointer-events: none; }
+.wave svg { display: block; inline-size: 100%; block-size: auto; }
+.hero-content { padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-3xl); }
+.hero-text { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); padding-block: var(--chint-space-padding-2xl) var(--chint-space-padding-lg); }
+/* Desde 1024 el navbar en cápsula (overlay) flota encima. */
+@media (min-width: 64em) {
+  .hero[data-under-navbar] .hero-content { padding-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-xl)); }
+}
+
 /* ── Cuerpo: columna de filtros + columna principal ──
    Figma: columna de 272 y gap 48. TODO (token): ancho de 272 sin token; se usa size/menu-column (280), como 04 Productos. */
 .body {
@@ -18,13 +37,11 @@
   grid-template-columns: var(--chint-size-menu-column) minmax(0, 1fr);
   align-items: start;
   gap: var(--chint-space-gap-2xl);
-  padding-block: var(--chint-space-padding-3xl) var(--chint-space-section-padding-bottom);
+  padding-block: var(--chint-space-padding-2xl) var(--chint-space-section-padding-bottom);
 }
 
 .aside { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); min-inline-size: 0; }
-.toolbar { display: flex; align-items: center; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
-.toolbar chint-search-bar { flex: 1 1 0; min-inline-size: 0; }
-.filters-button { display: none; flex: none; }
+.toolbar { display: none; }
 /* Grupos Type=Divider: Tipo de contenido y Familia de producto, con la misma separación que los filtros de Descargas
    (línea border/default, space/gap/lg arriba y space/padding/lg abajo). */
 .groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); }
@@ -37,25 +54,23 @@
    TODO (token): 56 sin semántico; se usa space/gap/3xl (64 en Desktop, 48 en Mobile). */
 .main { display: flex; flex-direction: column; min-inline-size: 0; }
 
-/* Títulos: h1 role/heading-2 (como los demás listados) y bajada role/body en color/text/secondary, gap space/gap/md.
-   TODO (token): ancho de la bajada 560 sin token; se usa layout/measure-wide (520). */
-.titles { display: flex; flex-direction: column; gap: var(--chint-space-gap-md); }
+/* Portada: h1 role/display-sm y bajada role/body-lg en color/text/inverse, como 04 Productos. */
 ::slotted([slot="title"]) {
   margin: 0;
-  color: var(--chint-color-text-primary);
+  color: var(--chint-color-text-inverse);
   font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-heading-2-size);
-  line-height: var(--chint-type-heading-2-leading);
+  font-size: var(--chint-type-display-sm-size);
+  line-height: var(--chint-type-display-sm-leading);
   font-weight: var(--chint-font-weight-bold);
   overflow-wrap: anywhere;
 }
 ::slotted([slot="lead"]) {
   margin: 0;
   max-inline-size: var(--chint-layout-measure-wide);
-  color: var(--chint-color-text-secondary);
+  color: var(--chint-color-text-inverse);
   font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-body-size);
-  line-height: var(--chint-type-body-leading);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
   font-weight: var(--chint-font-weight-regular);
   overflow-wrap: anywhere;
 }
@@ -73,7 +88,7 @@
 .featured ::slotted(*),
 .grid ::slotted(*) { min-inline-size: 0; }
 /* Sin destacados (con filtros), la grilla va pegada a los títulos con el mismo aire. */
-.featured[hidden] + .grid { margin-block-start: var(--chint-space-gap-xl-2xl); }
+.featured[hidden] + .grid { margin-block-start: var(--chint-space-gap-none); }
 @media (min-width: 1920px) {
   .featured,
   .grid { gap: var(--chint-space-gap-xl); }
@@ -116,7 +131,7 @@
 @media (max-width: 1023px) {
   .body { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-xl-2xl); }
   .groups { display: none; }
-  .filters-button { display: block; }
+  .toolbar { display: flex; }
   .grid,
   .families-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -130,3 +145,5 @@
   .grid { gap: var(--chint-space-gap-lg); }
   .families-inner { padding-block: var(--chint-space-section-sm); }
 }
+/* Opciones alineadas con el título del grupo, que va después del ícono glass (como 04 Productos). */
+.groups chint-filter-option { margin-inline-start: calc(var(--chint-space-padding-sm-md) * 2); }

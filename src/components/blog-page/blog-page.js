@@ -1,9 +1,9 @@
 // <chint-blog-page> · Figma: 08 Blog (149:70), sección «Blog - Viewports» (1234:32179): Blog — 1440 (1067:28520),
 // 1920 (1247:3725), 2560 (1247:4473), 768 (1248:5611) y 390 (1248:6621). Ver README.md.
-// Listado del blog: columna de filtros de selección única (search/bar + filter/group con filter/option Control=None:
-// Tipo de contenido y Familia de producto), título y bajada, dos destacados (card/blog-article Size=Featured), grilla
+// Listado del blog: portada con foto, h1, bajada y buscador (2026-12-30), columna de filtros de selección única (filter/group con filter/option Control=None:
+// Tipo de contenido y Familia de producto), dos destacados (card/blog-article Size=Featured), grilla
 // de card/blog-article con «Ver más», y «Explorar por familia» (card/family md Leading) sobre color/bg/subtle.
-// Por debajo de 1024, buscador + botón Filtros (filter/drawer) en lugar de la columna.
+// Por debajo de 1024, botón Filtros (filter/drawer) en lugar de la columna.
 //
 // Las publicaciones llegan como <chint-card-blog-article slot="posts"> desde el HTML de la página (indexables), con
 // data-chint-type (article · video · guide), data-chint-family (slug de la familia) y data-chint-featured en los
@@ -19,7 +19,7 @@ import '../filter-drawer/filter-drawer.js';
 import '../button/button.js';
 import '../card-family/card-family.js';
 import css from './blog-page.css?inline';
-import '../accent/accent.js';
+import wave from '../downloads-page/wave.svg?raw';
 
 // Destacados (2 cards Featured arriba, sin filtros): apagados por ahora, el blog muestra siempre la grilla de 3. Se prenden con true;
 // las cards que llevan data-chint-featured ya están marcadas. TODO (equipo): decidir si se destacan las publicaciones nuevas.
@@ -40,13 +40,15 @@ const T = {
   results: 'Publicaciones',
 };
 
-// Tipo de contenido: valor de data-chint-type, etiqueta e ícono (filter/option Show icon, Figma).
+// Tipo de contenido: valor de data-chint-type y etiqueta.
 const TYPES = [
-  { value: '', label: 'Todos', icon: 'layout-grid' },
-  { value: 'article', label: 'Artículos', icon: 'file-text' },
-  { value: 'video', label: 'Videos', icon: 'play' },
-  { value: 'guide', label: 'Guías', icon: 'book' },
+  { value: '', label: 'Todos' },
+  { value: 'article', label: 'Artículos' },
+  { value: 'video', label: 'Videos' },
+  { value: 'guide', label: 'Guías' },
 ];
+// Ícono glass de cada grupo (2026-12-30), como los filtros de 04 Productos.
+const GROUP_ICONS = { type: 'file-text', family: 'layout-grid' };
 
 const PAGE = 9; // 3 filas de 3 (Figma)
 const MOBILE = window.matchMedia('(max-width: 767px)');
@@ -110,7 +112,7 @@ export class ChintBlogPage extends ChintElement {
       this._renderFilters();
     });
     const aside = el('aside', { class: 'aside', 'aria-label': T.filters },
-      el('div', { class: 'toolbar' }, this._search, filtersButton), this._asideGroups);
+      el('div', { class: 'toolbar' }, filtersButton), this._asideGroups);
 
     // Columna principal: títulos, destacados, grilla y «Ver más».
     this._featured = el('div', { class: 'featured' }, slot('featured'));
@@ -119,7 +121,6 @@ export class ChintBlogPage extends ChintElement {
     this._more = el('chint-button', { type: 'secondary', class: 'more' }, T.more);
     this._more.addEventListener('click', () => { this._limit += PAGE; this._apply(); });
     const main = el('div', { class: 'main' },
-      el('div', { class: 'titles' }, el('div', { class: 'accent-title' }, el('chint-accent', { menu: 'menu2' }), slot('title')), slot('lead')),
       this._featured, this._grid, this._status, el('div', { class: 'paging' }, this._more));
 
     // Explorar por familia: encabezado de la página y card/family md Leading con la cantidad de publicaciones.
@@ -127,7 +128,15 @@ export class ChintBlogPage extends ChintElement {
     this._familiesBand = el('section', { class: 'families', hidden: true },
       inner('families-inner', el('div', { class: 'families-heading' }, slot('families-heading'), slot('families-lead')), this._familyGrid));
 
+    // Portada (2026-12-30): el banner de 04 Productos con h1, bajada y buscador.
+    const waveEl = el('div', { class: 'wave', 'aria-hidden': 'true' });
+    waveEl.innerHTML = wave;
+    const hero = el('section', { class: 'hero', 'data-under-navbar': Boolean(document.querySelector('chint-navbar[overlay]')) },
+      el('div', { class: 'hero-bg' }, slot('hero-image')), waveEl,
+      inner('hero-content', el('div', { class: 'hero-text' }, slot('title'), slot('lead')), this._search));
+
     this.shadowRoot.append(
+      hero,
       inner('body', aside, main),
       this._familiesBand,
       this._drawer,
@@ -267,13 +276,14 @@ export class ChintBlogPage extends ChintElement {
     if (signature === this._filtersSignature) return;
     this._filtersSignature = signature;
     this._optionRefs = [];
-    const group = (prefix, type, key, title, divider) => el('chint-filter-group', { type, open: true, 'show-divider': divider || null },
+    const group = (prefix, type, key, title, divider) => el('chint-filter-group', {
+      type, open: true, 'show-divider': divider || null, icon: 'plus', 'title-icon': GROUP_ICONS[key], 'title-icon-type': 'glass',
+    },
       el('span', { slot: 'title' }, title),
       this._optionList(key).map((o) => {
         const count = el('span', { slot: 'count' });
         const opt = el('chint-filter-option', {
           slot: 'options', control: 'none', name: `${prefix}-${key}`, value: o.value || 'all', 'show-count': true,
-          'show-icon': o.icon ? true : null, icon: o.icon ?? null,
         }, o.label, count);
         opt.addEventListener('change', () => {
           if (!opt.checked) return;

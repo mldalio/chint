@@ -40,3 +40,7 @@ Revisión del 2026-12-04 (`docs/decisiones.md`), en código y en el set de Figma
 
 - Tokens de movimiento (duración y curva).
 - Figma: Focus sigue dibujando el borde de 2 px pegado (en código, anillo separado).
+
+**Prueba 2026-12-29 · `tone`** (`default` · `on-dark`, solo Device Desktop): sobre la portada, texto `text/inverse` en pastillas `radius/full`; abierto, pastilla `bg/page` con texto `text/brand`. Lo pone `<chint-navbar overlay>`. Sin Figma.
+
+**Variables del navbar (prueba 2026-12-29):** `--chint-menu-primary-radius` (radio de la pastilla Desktop, por defecto `radius/md`) y `--chint-menu-primary-open-bg` (fondo de Open, por defecto `bg/brand-subtle`). Las usa `<chint-navbar overlay>` en la cápsula blanca.

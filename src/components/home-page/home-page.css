@@ -36,7 +36,15 @@
 /* Imagen a sangre de 547 de alto en 1440 (TODO: alto sin token; se usa la proporción del frame
    Home — Desktop 2562, 1440:547), sobre color/bg/subtle. Flechas (carousel/arrow) a los lados con
    layout/gutter y puntos (carousel/dot) abajo, encima. */
-.hero { position: relative; isolation: isolate; background: var(--chint-color-bg-subtle); }
+.hero { position: relative; isolation: isolate; }
+/* Prueba 2026-12-29: la portada ocupa todo el ancho y todo el alto de la pantalla, sin margen ni radio.
+   Alto 90 % de la pantalla (2026-12-29). Desde 1024 el navbar flota encima (overlay); por debajo, se le resta
+   layout/navbar-height. La imagen se recorta con cover: las portadas definitivas tienen que tener lo importante al centro. */
+.hero-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--chint-color-bg-subtle);
+}
 .title {
   position: absolute;
   inline-size: var(--chint-border-default);
@@ -51,7 +59,10 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  aspect-ratio: 1440 / 547;
+  block-size: calc(90dvh - var(--chint-layout-navbar-height));
+}
+@media (min-width: 1024px) {
+  .hero-track { block-size: 90dvh; }
 }
 .hero-track::-webkit-scrollbar { display: none; }
 .hero-track:focus-visible { outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: calc(-2 * var(--chint-border-strong)); }
@@ -64,8 +75,8 @@
   scroll-snap-stop: always;
 }
 .hero-arrow { position: absolute; z-index: 1; inset-block-start: 50%; translate: 0 -50%; }
-.hero-arrow.prev { inset-inline-start: var(--chint-layout-gutter); }
-.hero-arrow.next { inset-inline-end: var(--chint-layout-gutter); }
+.hero-arrow.prev { inset-inline-start: var(--chint-space-padding-lg); }
+.hero-arrow.next { inset-inline-end: var(--chint-space-padding-lg); }
 .hero-dots {
   position: absolute;
   z-index: 1;
@@ -76,31 +87,135 @@
   gap: var(--chint-space-gap-sm);
 }
 
-/* ── Destacados ─────────────────────────────────── */
-/* Banda gris suave color/bg/soft (pedido 2026-12-23; Figma la tiene blanca). Las cards siguen en bg/page. */
-.featured-band { position: relative; isolation: isolate; background: var(--chint-color-bg-soft); }
-/* Mismo ritmo que el resto de la Home: pisa el padding de section/related-products y su gap título → cards. */
-.featured {
-  padding-block: var(--chint-space-section-md) var(--section-pad); /* más aire arriba, debajo del hero (2026-12-28) */
-  --chint-section-related-products-gap: var(--heading-gap);
+/* ── Destacados (prueba 2026-12-28, sin nodo en Figma) ──
+   Banda bg/soft. A la izquierda título (section/heading), texto role/body-lg en text/secondary, botón y flechas
+   (carousel/arrow); a la derecha una fila de cards que se desliza con scroll-snap. Card: bg/page, borde border/subtle,
+   radius/xl; foto sobre bg/soft radius/lg en multiply; hasta 2 tag/feature, código role/body-lg-strong, descripción
+   role/body-sm en text/secondary (2 líneas) y «Ver producto» en text/link. Hover: borde border/brand y elevation/card. */
+/* Prueba 2026-12-28: recuadro del mismo ancho que la portada (margen space/padding/md, radius/xl), pegado debajo de ella. */
+.featured-band {
+  margin: var(--chint-space-padding-md) var(--chint-space-padding-md) 0;
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-soft);
 }
-/* El h2 llega por slots anidados: section/heading no lo estiliza. Mismo tamaño que las líneas (size=lg). */
-::slotted([slot="featured-heading"]) {
-  margin: 0;
+.feat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  align-items: center;
+  gap: var(--chint-space-gap-3xl);
+}
+.feat-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-lg);
   min-inline-size: 0;
-  font-family: var(--chint-font-family-sans);
-  font-weight: var(--chint-font-weight-bold);
-  font-size: var(--chint-type-heading-1-size);
-  line-height: var(--chint-type-heading-1-leading);
-  letter-spacing: var(--chint-type-heading-1-tracking);
-  color: var(--chint-color-text-primary);
-  overflow-wrap: anywhere;
 }
-/* Sin degradé ni fondo propio: lo único que hay detrás de las cards es el patrón. */
-.featured { background: transparent; }
-
-/* Cards blancas y opacas: las fotos de producto traen fondo blanco o gris, así que el juego queda detrás (sin tocar card/product). */
-.featured chint-card-product { background: var(--chint-color-bg-page); }
+::slotted([slot="featured-body"]) {
+  margin: 0;
+  font-family: var(--chint-font-family-sans);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
+  font-weight: var(--chint-font-weight-regular);
+  color: var(--chint-color-text-secondary);
+}
+.feat-arrows {
+  display: flex;
+  gap: var(--chint-space-gap-sm);
+  margin-block-start: var(--chint-space-gap-sm);
+}
+.feat-track {
+  display: grid;
+  grid-auto-flow: column;
+  /* 3 cards y un pedazo de la cuarta, difuminada hacia la derecha (prueba 2026-12-28). Al final del recorrido no hay difuminado. */
+  grid-auto-columns: calc((100% - 3 * var(--chint-space-gap-md)) / 3.4);
+  gap: var(--chint-space-gap-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-block: var(--chint-space-padding-xs);
+  min-inline-size: 0;
+}
+.feat-track::-webkit-scrollbar { display: none; }
+/* La fila llega hasta el borde del recuadro (pasa el gutter derecho) para que la cuarta card se corte en el borde. */
+.feat-track { margin-inline-end: calc(-1 * var(--chint-layout-gutter)); }
+.feat-track:not([data-end]) {
+  -webkit-mask-image: linear-gradient(to right, black 82%, transparent);
+  mask-image: linear-gradient(to right, black 82%, transparent);
+}
+.feat-track:focus-visible { outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: 2px; }
+.feat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-md);
+  padding: var(--chint-space-padding-sm);
+  border: var(--chint-border-default) solid var(--chint-color-border-subtle);
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-page);
+  scroll-snap-align: start;
+  transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+.feat-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--chint-radius-lg);
+  background: var(--chint-color-bg-soft);
+}
+.feat-media img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 320ms ease-out;
+}
+.feat-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-sm);
+  flex: 1;
+  padding: 0 var(--chint-space-padding-sm) var(--chint-space-padding-sm);
+}
+.feat-pills { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-xs); }
+.feat-name { margin: 0; color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+.feat-cover { color: inherit; text-decoration: none; }
+.feat-cover::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.feat-cover:focus-visible { outline: none; }
+.feat-card:has(.feat-cover:focus-visible) { outline: var(--chint-border-focus) solid var(--chint-color-border-focus); outline-offset: 2px; }
+.feat-desc {
+  margin: 0;
+  color: var(--chint-color-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.feat-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  margin-block-start: auto;
+  padding-block-start: var(--chint-space-padding-xs);
+  color: var(--chint-color-text-link);
+}
+.feat-more svg { inline-size: var(--chint-icon-sm); block-size: var(--chint-icon-sm); }
+@media (hover: hover) and (pointer: fine) {
+  .feat-card:hover { border-color: var(--chint-color-border-brand); box-shadow: var(--chint-elevation-card); }
+  .feat-card:hover .feat-media img { transform: scale(1.04); }
+  .feat-card:hover .feat-more { color: var(--chint-color-text-link-hover); }
+}
+@media (max-width: 1199px) {
+  .feat-grid { grid-template-columns: minmax(0, 1fr); gap: var(--heading-gap); }
+  .feat-track { grid-auto-columns: calc((100% - 2 * var(--chint-space-gap-md)) / 2.5); }
+}
+@media (max-width: 767px) {
+  .feat-track { grid-auto-columns: 80%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feat-card, .feat-media img { transition: none; }
+}
 
 /* ── Soluciones (prueba 2026-12-22, sin nodo en Figma) ──
    Cerrado: foto a sangre de la pantalla, título y bajada en blanco abajo (como la referencia).
@@ -256,31 +371,32 @@
 }
 
 /* ── Sobre CHINT (prueba 2026-12-22, sin nodo en Figma; mapa 2026-12-23) ──
-   Más aire que el resto (space/section/lg, 96 → 128; pedido 2026-12-23). Texto, botón y los tres datos a la izquierda; a la derecha el
-   mapa de presencia (<chint-world-map>), mitad y mitad (pedido 2026-12-23: el mapa más angosto). */
+   Más aire que el resto (space/section/lg, 96 → 128; pedido 2026-12-23). Desde 2026-12-28: texto y botón a la izquierda,
+   mapa sin marco a la derecha (1 a 1,5). */
 /* Más aire arriba de las líneas: vienen pegadas a las fotos a sangre de Soluciones (2026-12-28). */
 .categories .inner { padding-block-start: var(--chint-space-section-md); }
 .about .inner { padding-block: var(--chint-space-section-lg); }
+/* Prueba 2026-12-28: recuadro gris del ancho de la portada, como Productos destacados. */
+.about {
+  margin: var(--chint-space-padding-md);
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-soft);
+}
 /* Descargas y Preguntas frecuentes: 96 en Desktop, arriba y abajo (2026-12-28). Blog, en .articles. */
 .band .inner,
 .faq .inner { padding-block: var(--chint-space-section-md); }
 .about-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* Mapa más grande (2026-12-28): 1,5 a 1 y menos espacio entre columnas. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
   align-items: center;
-  gap: var(--chint-space-gap-3xl);
+  gap: var(--chint-space-gap-4xl);
 }
-.about-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--chint-space-gap-2xl);
-  min-inline-size: 0;
+/* Por debajo de 1200 el texto queda angosto: el mapa pasa abajo. */
+@media (max-width: 1199px) {
+  .about-row { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-4xl); }
 }
 .about-map { min-inline-size: 0; }
-/* Por debajo de 1200 la columna de texto queda angosta para los datos: el mapa pasa abajo. */
-@media (max-width: 1199px) {
-  .about-row { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
-}
 ::slotted([slot="newsletter-image"]) {
   display: block;
   inline-size: 100%;
@@ -293,25 +409,8 @@
   align-items: flex-start;
   gap: var(--chint-space-gap-lg);
 }
-/* Eyebrow «SOBRE CHINT»: role/label-lg-strong en mayúsculas y color/text/brand. */
-::slotted([slot="about-eyebrow"]) {
-  margin: 0;
-  font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-label-lg-size);
-  line-height: var(--chint-type-label-lg-leading);
-  font-weight: var(--chint-font-weight-bold);
-  text-transform: uppercase;
-  color: var(--chint-color-text-brand);
-}
-::slotted([slot="about-title"]) {
-  margin: 0;
-  font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-heading-1-size);
-  line-height: var(--chint-type-heading-1-leading);
-  font-weight: var(--chint-font-weight-bold);
-  color: var(--chint-color-text-primary);
-  overflow-wrap: anywhere;
-}
+/* Título: section/heading size=lg (con el acento), 2026-12-28. */
+::slotted([slot="about-title"]) { margin: 0; }
 ::slotted([slot="about-body"]) {
   margin: 0;
   font-family: var(--chint-font-family-sans);
@@ -320,26 +419,11 @@
   font-weight: var(--chint-font-weight-regular);
   color: var(--chint-color-text-secondary);
   overflow-wrap: anywhere;
+  /* Justificado en bloque (2026-12-28), con guiones para que no queden huecos grandes en Mobile. */
+  text-align: justify;
+  hyphens: auto;
 }
 .about-action { display: flex; }
-/* Datos en fila, sin caja (stat/item Type=Divider, size="lg"; prueba 2026-12-23): una línea border/default entre
-   cada uno (la del primero no se dibuja; en Mobile, apilados con la línea arriba). Los dos primeros miden lo que su texto; el tercero toma el resto. */
-.about-stats {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
-  gap: var(--chint-space-gap-xl);
-}
-.about-stats ::slotted(*) {
-  min-inline-size: 0;
-  padding-block: 0;
-  padding-inline: var(--chint-space-gap-xl) 0;
-  border-inline-start-color: var(--chint-color-border-default);
-}
-.about-stats ::slotted(chint-stat-item:first-of-type) {
-  padding-inline-start: 0;
-  border-inline-start: none;
-}
-
 /* ── Preguntas frecuentes (como 05 Descargas) ───── */
 .faq-grid {
   display: grid;
@@ -425,10 +509,6 @@ chint-button { flex: none; }
   /* Descargas: los tres accesos (download-tile) siguen en 3 columnas hasta Mobile. */
   .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--heading-gap); }
   .newsletter-row { flex-direction: column; align-items: stretch; }
-  .about-row {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: stretch;
-  }
 }
 
 /* ---------- Mobile (≤ 767) ---------- */
@@ -436,14 +516,8 @@ chint-button { flex: none; }
   .downloads { grid-template-columns: minmax(0, 1fr); }
   /* TODO (diseño): sin frame Mobile de la Home. El hero conserva la proporción de la imagen (sin flechas: se desliza). */
   .hero-arrow { display: none; }
-  ::slotted([slot="featured-heading"]) {
-    font-size: var(--chint-type-heading-2-size);
-    line-height: var(--chint-type-heading-2-leading);
-    letter-spacing: var(--chint-type-heading-2-tracking);
-  }
-  .about-stats { grid-template-columns: minmax(0, 1fr); }
-  .about-stats ::slotted(*) { padding: var(--chint-space-gap-lg) 0 0; border-inline-start: none; border-block-start: var(--chint-border-default) solid var(--chint-color-border-default); }
-  .about-stats ::slotted(chint-stat-item:first-of-type) { padding-block-start: 0; border-block-start: none; }
+  .featured-band,
+  .about { border-radius: var(--chint-radius-lg); }
   .newsletter-form { flex-direction: column; align-items: stretch; }
   .field { inline-size: 100%; }
   /* Sin hover: los tres paneles se apilan. El toque abre el panel blanco. */

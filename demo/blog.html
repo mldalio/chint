@@ -20,7 +20,7 @@
 <body>
   <!-- Demo de 08 Blog · listado (Figma 1234:32179, «Blog — 1440» 1067:28520). Estados por URL: /blog?tipo=video,
        /blog?familia=comando-motor, /blog?q=NXR (búsqueda), /blog?q=zzz (vacío). Con 12 publicaciones en la grilla se ve «Ver más». -->
-    <chint-navbar product-href="/demo/ficha.html?producto={slug}">
+    <chint-navbar overlay product-href="/demo/ficha.html?producto={slug}">
       <a slot="links" href="/productos" data-chint-menu="products">Productos</a>
       <a slot="links" href="/descargas">Descargas</a>
       <a slot="links" href="/blog" aria-current="page">Blog</a>
@@ -33,6 +33,7 @@
     <!-- Webflow: este bloque va completo en un Code Embed de la página Blog. Textos de Figma.
          TODO (equipo): fuente de datos del blog (cada card lleva data-chint-type, data-chint-family y, los destacados, data-chint-featured). -->
     <chint-blog-page>
+      <img slot="hero-image" src="/demo/assets/blog/fotos/accesorios-nxm.jpg" alt="">
       <h1 slot="title">Blog</h1>
       <p slot="lead">Videos, guías y artículos sobre información e instalación de los productos CHINT.</p>
 

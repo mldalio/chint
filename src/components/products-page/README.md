@@ -81,7 +81,6 @@ Filtros, texto buscado, orden y página quedan en la URL (`history.replaceState`
 
 - Vista Lista sin diseño en Figma: hoy filas de product/related-row (provisorio).
 - Banner, filtros sin caja con íconos, «Ordenar por» sin caja, grilla con líneas, buscador dentro de los filtros y paginación sin «Cargar más»: sin reflejar en Figma.
-- Íconos glass de los filtros (`src/base/icons-glass-sm.js`): registrar el set en Figma.
 - Nombres visibles de los filtros y sus valores salen de la base tal cual («Tipo de protección», «CLASE A - CORRIENTE ALTERNA…»); Figma muestra «Tipo (clase)» y «A».
 - Columna lateral de 250 sin token (se usa `size/menu-column`, 280).
 - La banda de videos depende del CMS del blog (sin fuente de datos todavía).

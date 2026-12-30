@@ -66,3 +66,9 @@ Size de Figma no es una prop: Desktop ≥ 1024 px (media query); por debajo, la 
 - Redes del pie del drawer: faltan las URL (y los SVG en `src/base/icons.js`). No se muestran.
 - Buscador: URL de la página de resultados. Sin búsquedas frecuentes en el estado 1 hasta que haya datos (decisión 2026-12-01).
 - Datos: nombres visibles y orden de familias en `src/data/nombres-familias.json` (provisorio); AUTOMATISMO, CARGADOR DE AUTO ELECTRICO y las familias sin nombre en Figma se ven con el código de la base. Imagen de familia = foto del primer producto (provisorio).
+
+**Prueba 2026-12-29 · `overlay`:** atributo de presencia. Desde 1024, la barra flota sobre la portada (cápsula translúcida, logo lg blanco (`tone="on-dark"`; al desplazar, azul, sin cambiar de tamaño) sin recuadro, ítems al centro y lupa a la derecha) y el host no reserva alto. Los ítems pasan a menu/primary `tone="on-dark"` y Buscar a button/icon Tertiary `tone="on-dark"`. Por debajo de 1024, la barra de siempre. Ver `docs/decisiones.md`.
+
+**Prueba 2026-12-29 · mega menú en lista:** las subfamilias del mega menú (Desktop) van en filas con miniatura de 56, nombre, cantidad y flecha, en vez de card/family. La fila vive dentro del navbar (sin componente propio). El drawer sigue con card/family. Ver `docs/decisiones.md`.
+
+**Prueba 2026-12-29 · `overlay="light"`:** la misma cápsula para páginas sin portada (04 Productos): arranca blanca (como la Home al desplazar) y el host reserva el alto de la barra. Con el mega menú o el buscador abiertos pasa al aspecto translúcido.

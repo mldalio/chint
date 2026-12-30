@@ -1236,6 +1236,39 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - **Sin hover en tab:** se probó una línea gris y una pastilla `bg/subtle` como menu/primary; se descartaron.
 - Pendientes (diseño): «Especificaciones» se repite como título de los datos destacados y como primera pestaña; la familia y el código se repiten en las migas, el eyebrow y el h1.
 
+## 2026-12-28 · 01 Home: «Nuestras líneas destacadas» oculta
+
+- La sección de categorías (`<chint-bento-categories>`) deja de mostrarse en 01 Home, a pedido del equipo. El componente y el slot `categories-heading` quedan; se vuelve a mostrar con `MOSTRAR_CATEGORIAS = true` en `home-page.js`. Después de Soluciones sigue Sobre CHINT (el rediseño del equipo del 2026-12-28 queda en el código).
+
+## 2026-12-28 · 01 Home: líneas destacadas arriba de Destacados, preguntas frecuentes en gris y más margen lateral (prueba)
+
+- «Nuestras líneas destacadas» vuelve a mostrarse (deja sin efecto la entrada anterior del mismo día) y pasa a ir debajo de la portada, antes de Productos destacados. Se quitó `MOSTRAR_CATEGORIAS`.
+- Preguntas frecuentes en banda `color/bg/subtle`, como Descargas.
+- Prueba: margen lateral de toda la Home desde 1024 en `space/padding/4xl` (80) en lugar de `layout/gutter` (40), pisando `--chint-layout-gutter` en el host. Sin nodo en Figma. Descartado el mismo día: vuelve a `layout/gutter`.
+
+## 2026-12-28 · 01 Home: Sobre CHINT con el mapa en marco y un dato destacado (prueba)
+
+- Desde una referencia de la persona: el mapa de presencia va a la izquierda (sin marco), con el dato «+140 Países» en una tarjeta `bg/brand` sobre su esquina inferior izquierda (slots `about-badge-value` y `about-badge-label`). A la derecha, antetítulo en píldora con punto de marca (caja normal, `role/body-sm` en `text/secondary`), título, texto y botón. Se quitan los tres datos en fila (slot `about-stats`). Sin nodo en Figma.
+- Actualización del mismo día: sin marco en el mapa y, en lugar de la tarjeta «+140 Países», vuelven los tres datos en fila (1984 · +140 · Coresa Group, stat/item Divider `size="lg"`) debajo del botón. Se quitan los slots `about-badge-*`.
+
+## 2026-12-28 · 01 Home: líneas destacadas en formato lista (prueba)
+
+- Desde una referencia de la persona: `<chint-category-showcase>` reemplaza en la Home al bento (`<chint-bento-categories>` sigue en el repo; para volver, ver el comentario en `home-page.js`). Izquierda: section/heading, foto (slot `categories-image`) y card flotante con la línea activa; derecha: lista de 7 líneas (sin números) con nombre, cantidad y flecha. La fila activa cambia con el mouse o el foco. Por debajo de 1024, solo la lista. Sin nodo en Figma; foto provisoria.
+- section/heading (todo el sitio): el acento queda arriba, centrado con la primera línea del título, en vez de en el medio del bloque. Con títulos de una línea se ve igual.
+- Actualización del mismo día: sin antetítulo «Sobre CHINT», título como section/heading `size="lg"` (con el acento) y sin los tres datos (1984 · +140 · Coresa Group; slot `about-stats` fuera).
+- El texto de Sobre CHINT va justificado en bloque, con guiones automáticos (`hyphens: auto`).
+- La foto grande de «Nuestras líneas destacadas» cambia con la línea activa: imagen de producto de cada línea sobre `bg/soft` (o una foto propia por línea con `data-chint-line`). Se quita el skyline provisorio.
+- Sobre CHINT: texto a la izquierda y mapa a la derecha (más ancho, 1 a 1,5).
+- Portada: vuelve el carrusel de imágenes (se descarta la portada con texto).
+- Productos destacados (prueba): intro a la izquierda (section/heading `size="lg"`, bajada `featured-body` y las flechas del carrusel, sin botón «Ver todos») y fila de cards a la derecha (imagen sobre `bg/soft`, chips, nombre, descripción en 2 líneas y «Ver producto →»), 3 por vista con scroll-snap y avance automático cada 4 s (se pausa con el mouse encima o el foco adentro; da la vuelta al llegar al final). Bajada provisoria (TODO equipo).
+- Portada (prueba): el carrusel ocupa todo el ancho de la pantalla con un margen chico (`space/padding/md`) a los costados y arriba, y esquinas `radius/xl` (`radius/lg` en Mobile). Las flechas quedan a `space/padding/lg` del borde de la imagen.
+- Portada a 1440:600 desde 1024 (primero 1440:680, se bajó el mismo día) (más alta; la imagen se recorta a los costados; proporción sin token). Se probó el menú dentro de la portada y se descartó el mismo día: queda el navbar de siempre.
+- «Nuestras líneas destacadas» vuelve al bento (`<chint-bento-categories>`, con Riel DIN destacada); se descarta el formato lista y se borra `<chint-category-showcase>`. Sigue debajo de la portada.
+- Productos destacados vuelve a ir debajo de la portada (antes que las líneas), en un recuadro `bg/soft` del mismo ancho que la portada: margen `space/padding/md` a los costados y arriba, `radius/xl` (`radius/lg` en Mobile).
+- Productos destacados: se ven 3 cards y un pedazo de la cuarta (3,4 por vista), difuminada hacia la derecha con una máscara; al final del recorrido no hay difuminado.
+- Sobre CHINT («CHINT en Argentina…»): mismo recuadro `bg/soft` que Productos destacados (ancho de la portada, `radius/xl`).
+- Orden: portada → Destacados → líneas → Soluciones → Sobre CHINT → Descargas → Blog → Preguntas frecuentes → Newsletter.
+
 ## 2026-12-29 · Descargas: filtros por nivel y descarga en ZIP
 
 - Con resultados o sin ellos, el encabezado queda en migas y buscador (sin foto); las migas arrancan en «Descargas».
@@ -1244,6 +1277,54 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - «Descargar todas las fichas» (ZIP armado en el navegador, sin librerías): requiere tipo de documento y familia o búsqueda.
 - Tipos de documento: Fichas técnicas, Manuales de instalación, Certificados, Planos CAD, Catálogos y Folletos. Solo las fichas tienen archivos; el resto muestra «Aún no vienen estos documentos de la base». **Pendiente (equipo):** texto para visitantes y datos de los demás tipos.
 - Se probó marcar el valor de los desplegables en azul y se descartó.
+
+## 2026-12-29 · 01 Home: «Explorá por familia» oculta (prueba)
+
+- La sección de categorías (`<chint-bento-categories>`) deja de mostrarse en la Home, a pedido de la persona. El componente y el slot `categories-heading` quedan; se vuelve a mostrar con `MOSTRAR_CATEGORIAS = true` en `home-page.js`. Orden: portada → Destacados → Soluciones → Sobre CHINT → Descargas → Preguntas frecuentes → Blog → Newsletter.
+
+## 2026-12-29 · Navbar sobre la portada de la Home (prueba)
+
+- Pedido del equipo, con referencia y sin Figma: en la Home, desde 1024, el navbar flota sobre la portada como una cápsula translúcida (radius/xl, desenfoque) a space/padding/sm-md del borde de la imagen. Logo lg blanco (On dark; azul al desplazar), sin recuadro, ítems al centro con Contacto entre ellos (no como botón aparte) y la lupa a la derecha. La lupa es un círculo sin fondo con aro claro e ícono blanco (abierto, círculo blanco); Productos va como el resto y es pastilla blanca solo con el mega menú abierto. Al desplazar, la cápsula pasa a blanca (color/bg/page, borde border/subtle, elevation/overlay) con el logo azul, los ítems oscuros y la lupa como círculo sin fondo con aro border/default e ícono icon/default (como sobre la portada). Mantiene el tamaño, el lugar y el logo lg: solo cambian los colores. Mega menú y buscador se abren como tarjetas debajo de la cápsula. Con el mega menú abierto, la lupa se atenúa (opacity/placeholder) para no competir con Productos abierto. Si se abre el mega menú o el buscador con la cápsula blanca, queda igual que sobre la portada: cápsula translúcida, logo y textos blancos. El velo pasa debajo del fondo de la cápsula, que desenfoca la página oscurecida. El velo cubre también el fondo de la cápsula, y en la cápsula blanca los ítems son pastillas y Productos abierto va en color/bg/subtle con texto color/text/brand, en vez del celeste fuerte.
+- Se activa con el atributo `overlay` de `<chint-navbar>` (en `demo/home.html`). Por debajo de 1024 queda la barra de siempre.
+- Para esto se sumó `tone="on-dark"` a menu/primary (Desktop) y a button/icon (Tertiary). TODO (diseño): reflejar en Figma; radio del desenfoque sin token.
+
+## 2026-12-29 · 01 Home: portada a pantalla completa (prueba)
+
+- La portada ocupa todo el ancho y todo el alto de la pantalla, sin margen ni radio (reemplaza la prueba del 2026-12-28 con margen space/padding/md y radius/xl). Alto: 90 % de la pantalla (90dvh; primero 100dvh). Desde 1024 el navbar flota encima; por debajo, se le resta layout/navbar-height.
+- La imagen se recorta con `object-fit: cover`. **Pendiente (diseño):** las portadas actuales son banners apaisados con texto a la derecha y se cortan; las definitivas tienen que tener lo importante al centro, con una versión vertical para Mobile.
+
+## 2026-12-29 · Mega menú: subfamilias en lista (prueba)
+
+- Pedido del equipo, con referencia y sin Figma: la columna de familias no cambia; a la derecha, las subfamilias dejan de ser card/family y pasan a una lista en dos columnas. Cada fila: miniatura de 56 (size/thumbnail + space/gap/xs, sin token) sobre color/bg/page con la foto en multiply (placeholder/image si no hay), nombre `role/body-strong`, cantidad `role/body-sm` en text/secondary y flecha `icon/sm`; línea inferior border/default. Hover: nombre text/brand y flecha icon/brand que se corre un poco. Toda la fila es un link.
+- La fila está armada dentro de `<chint-navbar>`, sin componente propio. Si se confirma, pasarla a un componente con su story. El drawer de Mobile y Tablet sigue con card/family. TODO (diseño): reflejar en Figma (02 Mega menu).
+
+## 2026-12-29 · Panel de búsqueda con el lenguaje del mega menú (prueba)
+
+- Las sugerencias del buscador del navbar pasan a filas de lista como las subfamilias del mega menú: línea inferior border/default, sin fondo en hover (el nombre pasa a text/brand y la flecha se corre), miniatura de 56 sobre color/bg/subtle radius/sm, nombre `role/body-strong`. Una debajo de la otra, en una sola columna. Nuevo atributo `divider` de search/suggestion.
+- Aire del panel: space/padding/xl arriba y abajo (antes xl-2xl abajo), así la barra sola queda centrada; con resultados, abajo space/padding/sm, porque «Ver todos los resultados» ya trae su padding; el enlace se alinea con el borde de la lista. TODO (diseño): reflejar en Figma (flujo 406:1261).
+
+## 2026-12-29 · 04 Productos, 05 Descargas y 07 Nosotros con el navbar en cápsula (prueba)
+
+- 05 Descargas: en el estado inicial la foto del encabezado sube hasta arriba de la pantalla y la cápsula va transparente sobre ella, como en la Home; con resultados o sin ellos (sin foto), la cápsula es blanca (`<chint-downloads-page>` cambia el atributo `overlay` del navbar).
+- 07 Nosotros usa el navbar con `overlay` (transparente) sobre su portada, como la Home (ver «07 Nosotros rehecho»).
+- Las páginas de productos y de descargas usan el mismo menú flotante que la Home, con `overlay="light"`: como no tiene portada, la cápsula arranca blanca (logo azul, textos oscuros, lupa celeste) y el host reserva el alto de la barra. Al abrir el mega menú o el buscador pasa al aspecto translúcido, como en la Home. Solo desde 1024; por debajo, la barra de siempre.
+
+## 2026-12-29 · 07 Nosotros rehecho con el lenguaje de la Home y Descargas (prueba)
+
+- Pedido del equipo: rehacer la página por completo, con el mismo lenguaje que 01 Home y 05 Descargas, y con una portada del mismo tamaño que la de Descargas. Sin nodo en Figma (antes, rediseño «About» `855:88`).
+- Orden: portada → tarjeta de datos → Sobre CHINT → Nuestras líneas → Coresa Group → blog → Accesos rápidos.
+- **Portada:** la de 05 Descargas (foto a sangre con velo `bg/brand` a `opacity/scrim`, onda de marca, padding `space/padding/5xl` y, desde 1024, el alto del navbar arriba porque la cápsula flota encima). El h1 ahora se ve (`role/heading-1` en `text/inverse`), con bajada `role/body` y dos botones lg `tone="on-dark"`. Mide lo mismo que la de Descargas en Desktop (468 px a 1440); en Mobile queda más alta porque la bajada es más larga y los botones van apilados. Foto: el depósito de Coresa Group (provisoria).
+- **Datos:** una tarjeta blanca (`radius/xl`, `elevation/overlay`) que se monta `space/section/2xs` sobre la onda, con cuatro stat/item Divider lg (1984, +140 países, 2010, +5.000 productos: datos que ya estaban en los textos de la página).
+- **Sobre CHINT:** recuadro `bg/soft` como «Sobre CHINT» de la Home, con texto, badge/certification (IRAM, UL, TÜV, DEKRA) y el mapa de presencia (`<chint-world-map>`).
+- **Nuestras líneas:** reemplaza la grilla de card/family por la lista del mega menú (miniatura `size/thumbnail-lg` con el collage de la categoría, nombre, cantidad de productos y flecha, con línea divisoria), en 3 · 2 · 1 columnas.
+- **Coresa Group:** imagen y texto en dos columnas, con eyebrow «Representante exclusivo»; los tres datos (stat/item Divider lg) debajo, a todo el ancho, separados por una línea. «Conocer Coresa Group» lleva a https://coresagroup.com/.
+- **Accesos rápidos:** en un recuadro `bg/soft` con card/family md (título, bajada y flecha) en lugar de card/download.
+- text/eyebrow suma la variable `--chint-text-eyebrow-color` para usarlo sobre fondos oscuros.
+- **Pendiente (diseño):** dibujarla en Figma; foto de la portada definitiva; proporción de la imagen de Coresa (16:10) sin token.
+
+## 2026-12-29 · Cápsula del navbar con el ancho máximo de la página (prueba)
+
+- La cápsula (`overlay`) no pasa de `layout/max-width` y queda centrada: a los costados toma el mayor entre `layout/gutter` y el margen que deja el ancho máximo, así queda alineada con el contenido también en pantallas de más de 1440 (por ejemplo, 1920). El mega menú y el panel de búsqueda siguen su ancho.
 
 ## 2026-12-29 · Filtros y filas de Descargas
 
@@ -1265,3 +1346,21 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - Estilo `glass` (`title-icon-type="glass"`, `src/base/icons-glass-sm.js`, 32 = `icon/2xl`), con la misma receta que los íconos de Descargas: azul de marca detrás, vidrio lavanda delante y detalle en blanco. Se dibujaron aparte, más simples y con trazo más grueso, porque los de Descargas están pensados para 52 o más. Para comparar queda `line` (Lucide, 20; `filter-icons="line"` en products-page, `?iconos=line` en la demo). Se probaron y descartaron el mismo día el detalle en azul oscuro con filo y una placa de vidrio igual para todos con el ícono de línea: se alejaban de Descargas.
 - «Ordenar por  Recomendados ⌄» sin caja (`sort-type="text"` de results/toolbar, `text-label` de field/dropdown), con la vista a 48 y el mismo aire entre la flecha y los íconos que entre los dos íconos. Descargas no cambia.
 - Pendiente (equipo): foto y bajada de cada familia (hoy una sola foto provisoria, `demo/assets/productos/hero.jpg`, y la bajada de Riel DIN).
+
+## 2026-12-30 · Portadas de Blog y Descargas, e íconos simples en los documentos
+
+- **Portada de Blog y de cada sección de Descargas:** el banner de 04 Productos (foto a la derecha, onda, h1 `role/display-sm`, bajada y buscador). En Descargas la llevan los seis tipos de documento, cada familia y «Todos los documentos». Una búsqueda sin tipo sigue sin portada (decisión 2026-12-29): quien escribe un código quiere ver el resultado enseguida.
+- El h1 de Descargas toma el nombre de la portada. El título de la lista deja de repetirlo y dice el nivel que sigue.
+- Se probó el ícono glass grande a la derecha de la portada de Descargas y se descartó.
+- **Íconos de tipo de documento:** los seis se redibujaron con la receta simple de los filtros de 04 Productos (`src/base/icons-glass-sm.js`; `simple` en `<chint-icon-glass>`). Van en «Explorá por tipo de documento», el modal de descargas y la ficha.
+- **Filtros del Blog:** + y −, ícono glass en cada título y opciones sin ícono, como 04 Productos. El buscador pasa de la columna a la portada.
+- Pendiente (equipo): foto propia de la portada del Blog; bajadas de las portadas de Descargas.
+
+## 2026-12-30 · Figma solo para los tokens
+
+- En Figma no se publica nada más: ni la copia de DESIGN.md, AGENTS.md y CLAUDE.md, ni fichas, ni componentes, ni páginas. Solo se usa para los tokens (variables y estilos).
+
+## 2026-12-30 · Navbar en cápsula, Home y Nosotros pasan a main
+
+- Pedido de Laura: las pruebas de `explore/productos-banner` (navbar en cápsula, 01 Home y 07 Nosotros rehecho) suben a `main` junto con las portadas de Blog y Descargas. Reemplaza lo dicho en «04 Productos con banner»: en `main` el navbar ya no es solo la barra de siempre.
+- La cápsula se prende con `overlay` en `<chint-navbar>`. Pendiente: `src/pages/navbar.html` (el bloque de Webflow) todavía no lo lleva.
