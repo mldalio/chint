@@ -27,6 +27,9 @@ export default {
     'show-divider': { control: 'boolean', description: 'Solo Type=Divider. Apagarlo en el último grupo' },
     'max-options': { control: 'number', description: 'Tope de opciones visibles; el resto sale con «Ver más (n)»' },
     'show-search': { control: 'boolean', description: 'Buscador arriba de las opciones (solo con 9 o más)' },
+    icon: { control: 'select', options: ['', 'plus'], description: 'plus: + y − en lugar de la flecha' },
+    'title-icon': { control: 'select', options: ['', 'layout-grid', 'layers', 'package', 'columns-3', 'zap', 'activity', 'gauge', 'droplets', 'shield-check', 'zap-off', 'toggle-right', 'cog', 'radar'], description: 'Ícono decorativo delante del título' },
+    'title-icon-type': { control: 'inline-radio', options: ['line', 'glass'], description: 'line: Lucide (20) · glass: vidrio (32)' },
   },
   render: ({ title, ...props }) => wrap(group({ title, ...props })),
 };
@@ -41,6 +44,8 @@ export const Variants = {
     ['divider · cerrado', wrap(group({ 'show-divider': true }))],
     ['box · abierto', wrap(group({ type: 'box', open: true }))],
     ['box · cerrado', wrap(group({ type: 'box' }))],
+    ['icon=plus + ícono glass (04 Productos)', wrap(group({ open: true, icon: 'plus', 'title-icon': 'columns-3', 'title-icon-type': 'glass' }))],
+    ['icon=plus + ícono de línea', wrap(group({ icon: 'plus', 'title-icon': 'columns-3' }))],
   ], { min: 320 }),
 };
 

@@ -1,5 +1,5 @@
 /* <chint-products-page> · Figma: 04 Productos (8:2). Solo tokens semánticos.
-   Orden: banner (migas, h1, bajada, buscador; exploración 2026-12-29) → columna lateral + listado (barra, grilla, paginación) → banda de videos. */
+   Orden: banner (migas, h1, bajada, buscador; 2026-12-29) → columna lateral + listado (barra, grilla, paginación) → banda de videos. */
 :host {
   display: block;
   min-inline-size: 0;
@@ -41,7 +41,7 @@
   padding-inline: var(--chint-layout-gutter);
 }
 
-/* ── Banner (EXPLORACIÓN 2026-12-29, sin Figma; propuesta del equipo) ──
+/* ── Banner (2026-12-29, sin Figma; propuesta del equipo) ──
    Azul de marca pleno a la izquierda (donde va el texto) que se abre hacia la foto a la derecha, con la onda de marca de
    05 Descargas. Sin foto (slot hero-image vacío) queda el azul con la onda. */
 .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--chint-color-bg-brand); }
@@ -67,7 +67,7 @@
   flex-direction: column;
   padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-3xl);
 }
-/* Desde 1024 el navbar en cápsula (overlay) flota encima: el contenido empieza debajo. */
+/* Prueba 2026-12-29: desde 1024 el navbar en cápsula (overlay) flota encima; el contenido empieza debajo. */
 @media (min-width: 64em) {
   .hero-content { padding-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-xl)); }
 }
@@ -193,7 +193,7 @@
 .pagination[hidden],
 .paging[hidden] { display: none; }
 
-/* Grilla (EXPLORACIÓN 2026-12-29, propuesta del equipo): cards sin caja ni gap, separadas por líneas color/border/default, y la
+/* Grilla (2026-12-29, propuesta del equipo): cards sin caja ni gap, separadas por líneas color/border/default, y la
    foto sobre blanco. Se pisa desde acá: card/product no cambia (chips, nombre con copiar, descripción y botones, los
    de siempre). Columnas por ancho mínimo (layout/card-min), como máximo 4. */
 .results {
@@ -271,4 +271,28 @@
   .results[data-view="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .results[data-view="list"] { padding-inline: var(--chint-layout-gutter); }
   .empty { padding-inline: var(--chint-layout-gutter); }
+}
+
+/* Vista lista: la miniatura del tamaño de la fila de Descargas (1,5 × space/80 = 120; Mobile, 80).
+   TODO (token): sin semántico de 120. */
+@media (min-width: 768px) {
+  chint-product-related-row { --chint-size-thumbnail-lg: calc(var(--chint-space-80) * 1.5); }
+}
+/* Vista lista: nombre y descripción como en la fila de Descargas (role/body-lg-strong en text/primary; role/body en
+   text/secondary, hasta 2 líneas). */
+chint-product-related-row::part(title) {
+  color: var(--chint-color-text-primary);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
+  font-weight: var(--chint-type-body-lg-weight-strong);
+}
+chint-product-related-row::part(detail) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  color: var(--chint-color-text-secondary);
+  font-size: var(--chint-type-body-size);
+  line-height: var(--chint-type-body-leading);
 }

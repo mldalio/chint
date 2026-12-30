@@ -144,7 +144,7 @@
 }
 /* Solo el valor («Más relevantes ⌄»), sin «Ordenar por:» (2026-12-21): peso regular en text/brand (Futura BT no tiene Medium). */
 :host([type="text"]:not([text-label])) .inline-label { display: none; }
-/* text-label (exploración 2026-12-29): «Ordenar por  Recomendados ⌄», con la etiqueta a la vista y sin dos puntos. */
+/* text-label (2026-12-29): «Ordenar por  Recomendados ⌄», con la etiqueta a la vista y sin dos puntos. */
 :host([type="text"][text-label]) .control { gap: var(--chint-space-gap-sm); }
 :host([type="text"]) .value { flex: none; overflow: visible; font-weight: var(--chint-font-weight-regular); color: var(--chint-color-text-primary); }
 /* TODO (diseño): Futura BT apoya el texto más abajo que el centro de su caja; la flecha baja 2 px (space/gap/xs ÷ 2) para alinearse con las minúsculas. */
@@ -157,3 +157,80 @@
 /* Abierto: sin relleno; solo la flecha pasa a mirar hacia arriba. */
 :host([type="text"][open]) .control { background: transparent; }
 /* La etiqueta «Ordenar por:» ya no se ve en ningún ancho; el nombre accesible sigue siendo «Ordenar por: …». */
+
+/* ---------- type="chip" (2026-12-29, sin Figma) ----------
+   Pastilla de 48 como los filtros de Mobbin: etiqueta + flecha; elegido, valor en strong + ×. */
+.clear[hidden] { display: none; }
+:host([type="chip"]) { display: inline-grid; grid-template-columns: auto; max-inline-size: 100%; }
+:host([type="chip"]) .control {
+  grid-area: 1 / 1;
+  padding: var(--chint-space-padding-sm-md) var(--chint-space-padding-md);
+  border-color: var(--chint-color-border-default);
+  border-radius: var(--chint-radius-lg);
+}
+:host([type="chip"]) .inline-label { color: var(--chint-color-text-primary); }
+:host([type="chip"]) .value { flex: 0 1 auto; }
+:host([type="chip"]) .value[hidden] { display: none; }
+:host([type="chip"][data-filled]) .control {
+  padding-inline-end: calc(var(--chint-space-padding-md) + var(--chint-space-32));
+  background: var(--chint-color-bg-page);
+  border-color: var(--chint-color-border-brand);
+}
+:host([type="chip"][data-filled]) .value { color: var(--chint-color-text-brand); font-weight: var(--chint-font-weight-bold); }
+:host([type="chip"][data-filled]) .chevron { display: none !important; }
+:host([type="chip"]) .clear:not([hidden]) {
+  grid-area: 1 / 1;
+  justify-self: end;
+  align-self: center;
+  margin-inline-end: var(--chint-space-padding-sm);
+}
+
+:host([type="chip"]) .menu { inset-inline: 0 auto; inline-size: max-content; min-inline-size: var(--chint-layout-card-min); }
+
+/* clearable: la misma caja, con × antes de la flecha cuando hay algo elegido. */
+:host([clearable]) { display: grid; grid-template-columns: minmax(0, 1fr); }
+:host([clearable]) .control { grid-column: 1; grid-row: 2; }
+:host([clearable]) .clear:not([hidden]) {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: end;
+  align-self: center;
+  margin-inline-end: var(--chint-space-padding-sm);
+}
+
+:host([clearable]) .clear:not([hidden]) ~ .menu { z-index: 2; }
+/* Sin elegir: como las pills de la ficha (variant/option): borde border/default y texto regular. */
+:host([clearable]:not([data-filled]):not([open])) .control:not(:hover) { border-color: var(--chint-color-border-default); }
+/* Elegido: línea de 1 px, texto en strong y × en azul; sin fondo ni flecha. */
+:host([clearable][data-filled]:not([fill])) .control { border-color: var(--chint-color-border-brand); box-shadow: none; }
+:host([clearable][data-filled]) .value { padding-inline-end: var(--chint-space-32); color: var(--chint-color-text-brand); font-weight: var(--chint-font-weight-bold); }
+:host([clearable][data-filled]) .chevron { display: none !important; }
+
+/* sheet: por debajo de 1024, la lista sube desde abajo con velo (como Mobbin). */
+.scrim { display: none; }
+@media (max-width: 1023px) {
+  :host([sheet]) .scrim:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    background: color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent);
+  }
+  :host([sheet]) .menu:not([hidden]) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 7;
+    inline-size: auto;
+    min-inline-size: 0;
+    /* Todos los paneles con el mismo alto; si hay más opciones, desplazan adentro. */
+    block-size: 60dvh;
+    --chint-menu-pad: var(--chint-space-padding-md);
+    border-radius: var(--chint-radius-xl) var(--chint-radius-xl) 0 0;
+    --chint-menu-max-block: none;
+  }
+}
+
+/* Sin elegir (opción A2): texto en strong y gris neutral/600. TODO (token): no hay color/text con ese gris; se usa
+   color/icon/muted hasta crearlo en Figma. */
+:host([clearable]:not([data-filled])) .value,
+:host([type="chip"]:not([data-filled])) .inline-label { color: var(--chint-color-icon-muted); font-weight: var(--chint-font-weight-bold); }

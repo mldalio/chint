@@ -1,4 +1,4 @@
-// Íconos «glass» chicos (exploración 2026-12-29, sin nodo en Figma): los de las secciones de filtros, a 32 px (icon/2xl).
+// Íconos «glass» chicos (2026-12-29, sin nodo en Figma): los de las secciones de filtros, a 32 px (icon/2xl).
 // Misma receta que los de Descargas (src/base/icons-glass.js): azul de marca pleno detrás, vidrio lavanda delante, el azul
 // difuminado donde se cruzan y el detalle en blanco. Lo que cambia es para que se lean a tamaño chico: grilla de 32, una
 // sola idea por ícono, trazo más grueso y el vidrio un poco más cargado, para que el blanco se distinga.

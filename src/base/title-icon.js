@@ -1,4 +1,4 @@
-// Ícono decorativo delante de un título (exploración 2026-12-29): filter/group-header y filter/menu-row.
+// Ícono decorativo delante de un título (2026-12-29): filter/group-header y filter/menu-row.
 // Atributos del componente: title-icon (nombre) y title-icon-type (line, por defecto: Lucide · glass: vidrio, 32 px).
 import { icon } from './icons.js';
 import { glassIconSm } from './icons-glass-sm.js';

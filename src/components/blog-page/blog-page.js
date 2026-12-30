@@ -286,7 +286,7 @@ export class ChintBlogPage extends ChintElement {
         return opt;
       }));
     this._asideGroups.replaceChildren(
-      group('aside', 'divider', 'type', T.type, true),
+      group('aside', 'divider', 'type', T.type),
       group('aside', 'divider', 'family', T.family, false));
     this._drawer.querySelectorAll(':scope > chint-filter-group').forEach((g) => g.remove());
     this._drawer.append(

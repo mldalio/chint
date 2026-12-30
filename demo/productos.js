@@ -34,7 +34,7 @@ if (family) page.dataset.family = family;
 if (q.has('iconos')) page.setAttribute('filter-icons', q.get('iconos'));
 // Este script corre antes de src/index.js (ver productos.html): el componente arranca con el nivel ya fijado.
 
-// Bajada del banner (exploración 2026-12-29). TODO (equipo): textos definitivos por familia; hoy solo el de la propuesta.
+// Bajada del banner (2026-12-29). TODO (equipo): textos definitivos por familia; hoy solo el de la propuesta.
 const LEADS = { 'riel-din': 'Protección, maniobra y control para montar en tablero.' };
 if (LEADS[category] && !family) {
   const lead = document.createElement('p');

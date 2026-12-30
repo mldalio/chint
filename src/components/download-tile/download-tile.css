@@ -236,7 +236,7 @@
   }
   .tile[data-layout="horizontal"][data-summary] .description { display: none; }
   .tile[data-layout="horizontal"] .summary { display: block; }
-  .tile[data-layout="horizontal"] .action { justify-content: flex-start; gap: var(--chint-space-gap-sm); padding: 0; border: 0; }
+  .tile[data-layout="horizontal"] .action { justify-content: space-between; gap: var(--chint-space-gap-sm); padding: 0; border: 0; }
   .tile[data-layout="horizontal"] .arrow { inline-size: var(--chint-size-thumbnail-xs); block-size: var(--chint-size-thumbnail-xs); }
 }
 

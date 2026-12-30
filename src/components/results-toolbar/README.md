@@ -28,8 +28,9 @@ Figma: [results/toolbar · 1558:9689](https://www.figma.com/design/nXF3np2alZS19
 | Filters · Counter | `filters-count` | número | — | Con filtros aplicados: ícono + contador, sin texto, `aria-label` «Filtros (n)». Texto del botón: slot `filters-label` (por defecto «Filtros»). |
 | Show search · Search | `show-search` · slot `search` | booleano · `<chint-search-bar size="sm">` | apagado | En Figma viene activado. Buscador del nivel: ocupa el espacio libre de la fila (Desktop) o una fila propia (Mobile). |
 | Show applied · Applied (slot) | `show-applied` · slot `applied` | booleano · `<chint-chip-filter>` | apagado | Chips de lo aplicado. «Borrar filtros» (button Tertiary, slot `clear-label`) emite `chint:clear`; por debajo de 1024 no se muestra (va en el pie del panel de filtros). |
-| Show count · Count | `show-count` · slot `count` | booleano · texto | apagado | En Figma viene activado. Fila propia arriba de la barra. Se anuncia al cambiar (`aria-live`). 04 Productos ya no la usa: muestra «Mostrando N de T productos» debajo del título (2026-12-23). |
+| Show count · Count | `show-count` · slot `count` | booleano · texto | apagado | En Figma viene activado. Fila propia arriba de la barra. Se anuncia al cambiar (`aria-live`). 04 Productos la usa desde 2026-12-29 (el buscador pasó al banner). |
 | Show sort | `show-sort` · slot `sort` | booleano · `<chint-field-dropdown label-inside>` | apagado | En Figma viene activado. Las opciones las pone la página; la barra le pone `size="sm"` y `label-inside`. |
+| — | `sort-type` | `text` | con caja | `text`: «Ordenar por  Recomendados ⌄» sin caja (field/dropdown `type="text"` `text-label`), del ancho de su texto, y la vista a 48 en todos los anchos. Lo usa 04 Productos. Sin Figma (2026-12-29). |
 | Show view | `show-view` · `active-view` | booleano · `list` · `grid` | apagado · `grid` | control/view-switcher. Emite `chint:view` (`detail.view`). No se muestra en Mobile (≤ 767). |
 
 Los booleanos de Figma que vienen activados (Show count, Show sort) arrancan apagados en código: son atributos de presencia.

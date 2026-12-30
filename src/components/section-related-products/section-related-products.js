@@ -20,7 +20,7 @@ const el = (tag, attrs = {}, ...children) => {
 
 export class ChintSectionRelatedProducts extends ChintElement {
   static styles = css;
-  static observedAttributes = ['href', 'target', 'show-link', 'bleed', 'controls', 'size', 'autoplay'];
+  static observedAttributes = ['href', 'target', 'show-link', 'bleed', 'controls', 'size', 'autoplay', 'max-dots'];
 
   render() {
     const titleSlot = el('slot', { name: 'title', slot: 'title' });
@@ -41,8 +41,8 @@ export class ChintSectionRelatedProducts extends ChintElement {
     const inner = el('div', { class: 'inner' }, this._header, carousel, this._footer);
     this.shadowRoot.append(inner);
 
-    this._prev.addEventListener('click', () => this._go(this._page - 1));
-    this._next.addEventListener('click', () => this._go(this._page + 1));
+    this._prev.addEventListener('click', () => this._arrow(-1));
+    this._next.addEventListener('click', () => this._arrow(1));
     this._track.addEventListener('scroll', () => {
       cancelAnimationFrame(this._raf);
       this._raf = requestAnimationFrame(() => this._sync());
@@ -75,6 +75,7 @@ export class ChintSectionRelatedProducts extends ChintElement {
     // controls: top (junto al título) · bottom (por defecto, a la derecha de los puntos).
     const top = this.getAttribute('controls') === 'top';
     (top ? this._header : this._footer).append(this._controls);
+    if (name === 'max-dots') this._layout();
     if (!name || name === 'autoplay') {
       this._stopAutoplay();
       this._syncAutoplay();
@@ -96,7 +97,11 @@ export class ChintSectionRelatedProducts extends ChintElement {
     this._perPageCache = undefined;
     this._step = 0;
     for (const c of cards) if (!c.hasAttribute('role')) c.setAttribute('role', 'listitem');
-    const pages = Math.max(1, Math.ceil(cards.length / this._perPage));
+    let pages = Math.max(1, Math.ceil(cards.length / this._perPage));
+    // max-dots: con más páginas que puntos, cada punto marca un tramo del recorrido (inicio, medio, final).
+    const max = Number(this.getAttribute('max-dots')) || 0;
+    this._capped = max > 1 && pages > max;
+    if (this._capped) pages = max;
     if (pages !== this._dots.childElementCount) {
       this._dots.replaceChildren(...Array.from({ length: pages }, (_, i) => {
         const dot = el('chint-carousel-dot', { 'aria-label': `Página ${i + 1}` });
@@ -112,13 +117,26 @@ export class ChintSectionRelatedProducts extends ChintElement {
     this._syncAutoplay();
   }
 
+  /** Flechas: una página; con max-dots, las cards enteras que se ven (sin saltear ninguna). */
+  _arrow(dir) {
+    if (!this._capped) { this._go(this._page + dir); return; }
+    if (!this._step) return;
+    const visible = Math.max(1, Math.floor(this._track.clientWidth / this._step));
+    this._track.scrollBy({ left: dir * visible * this._step, behavior: this._behavior() });
+  }
+
+  _behavior() { return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+
   _go(page) {
     const pages = this._dots.childElementCount;
     const p = Math.min(Math.max(page, 0), pages - 1);
+    if (this._capped) {
+      this._track.scrollTo({ left: (p / (pages - 1)) * (this._track.scrollWidth - this._track.clientWidth), behavior: this._behavior() });
+      return;
+    }
     const first = this._cards[p * this._perPage];
     if (!first) return;
-    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this._track.scrollTo({ left: this._pos(first) - this._pos(this._cards[0]), behavior: smooth ? 'smooth' : 'auto' });
+    this._track.scrollTo({ left: this._pos(first) - this._pos(this._cards[0]), behavior: this._behavior() });
   }
 
   /** Posición de una card dentro del contenido desplazable del carrusel. */
@@ -143,9 +161,11 @@ export class ChintSectionRelatedProducts extends ChintElement {
     const index = !this._step ? 0 : Math.min(cards.length - 1, Math.max(0, Math.floor((this._track.scrollLeft - this._cardWidth / 2) / this._step) + 1));
     const atEnd = this._track.scrollLeft + this._track.clientWidth >= this._track.scrollWidth - 1;
     this._page = atEnd ? pages - 1 : Math.min(Math.floor(index / this._perPage), pages - 1);
+    const range = this._track.scrollWidth - this._track.clientWidth;
+    if (this._capped && range > 0) this._page = Math.round((this._track.scrollLeft / range) * (pages - 1));
     [...this._dots.children].forEach((d, i) => d.toggleAttribute('active', i === this._page));
-    const atStart = this._page === 0;
-    const atLast = this._page === pages - 1;
+    const atStart = this._capped ? this._track.scrollLeft <= 1 : this._page === 0;
+    const atLast = this._capped ? atEnd : this._page === pages - 1;
     // Un botón deshabilitado pierde el foco y el foco cae en <body> (AP-04): antes se pasa a la otra flecha,
     // que primero se habilita (con disabled no puede recibir el foco).
     const [leaving, other, otherDisabled] = atLast ? [this._next, this._prev, atStart] : [this._prev, this._next, atLast];

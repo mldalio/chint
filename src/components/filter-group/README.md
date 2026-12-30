@@ -24,6 +24,9 @@ Figma: [filter/group · 1541:16520](https://www.figma.com/design/nXF3np2alZS19qd
 | Show divider | `show-divider` | booleano | apagado | Solo Type=Divider. Apagarlo en el último grupo del panel. |
 | Ver más (n) (frame `1220:5111`) | `max-options` + slots `more` y `less` | número | sin tope | Con más opciones que el tope (8 en 04 Productos) se ven las primeras N y un botón «Ver más (n)» (n = las que faltan) despliega el resto en el mismo lugar; ya desplegado dice «Ver menos». Slots `more` y `less`: textos del botón (por defecto «Ver más» y «Ver menos»). No está en 00 Componentes: en Figma es un texto suelto. |
 | — | `show-search` | booleano | apagado | Buscador arriba de las opciones (search/bar Size=sm Compact, placeholder «Buscar en {título}»), solo si hay 9 opciones visibles o más (`SEARCH_MIN_OPTIONS`, más que las que entran antes de «Ver más»). Filtra en el lugar: con texto se ven todas las coincidencias, sin el tope de `max-options`. Desde 2026-12-23; sin nodo en Figma. |
+| — | `icon` | `plus` | flecha | `plus`: + cerrado y − abierto (`icon/md`) en lugar de la flecha, como faq/item. Sin Figma (2026-12-29). |
+| — | `title-icon` · `title-icon-type` | nombre de ícono · `line` · `glass` | sin ícono · `line` | Ícono decorativo delante del título (`src/base/title-icon.js`). line: Lucide, `icon/md`; glass: `src/base/icons-glass-sm.js`, `icon/2xl`. Pasa al encabezado. Sin Figma (2026-12-29). |
+| — | `::part(options)` · `::part(more)` | — | — | Partes para ajustar desde la página (04 Productos alinea «Ver más» con las opciones). |
 
 ## Comportamiento
 

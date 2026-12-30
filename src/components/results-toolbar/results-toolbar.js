@@ -52,7 +52,7 @@ export class ChintResultsToolbar extends ChintElement {
     this._sort = el('div', { class: 'sort' }, sortSlot);
     const syncSort = () => {
       for (const f of sortSlot.assignedElements()) {
-        // sort-type="text" (exploración 2026-12-29): «Ordenar por  Recomendados ⌄», sin caja.
+        // sort-type="text" (2026-12-29): «Ordenar por  Recomendados ⌄», sin caja.
         const text = this.getAttribute('sort-type') === 'text';
         f.toggleAttribute('text-label', text);
         if (text) {

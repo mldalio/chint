@@ -64,7 +64,7 @@ const ICONS = {
   briefcase: Briefcase, // icon/briefcase: Consultas comerciales
   'shield-check': ShieldCheck, // icon/shield-check: Proceso de garantía
   users: Users, // icon/users: Trabajá con nosotros
-  // Secciones de filtros de 04 Productos (exploración 2026-12-29, sin Figma)
+  // Secciones de filtros de 04 Productos (2026-12-29, sin Figma)
   layers: Layers, // Subfamilia
   package: Package, // Tipo de producto
   'columns-3': Columns3, // Polos

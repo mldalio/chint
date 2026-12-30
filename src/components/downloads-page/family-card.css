@@ -73,3 +73,14 @@
 @media (prefers-reduced-motion: reduce) {
   .fam-card, .fam-text, .fam-count { transition: none; }
 }
+
+/* Mobile: se ven dos cards y parte de la tercera, apaisadas (más anchas que altas): textos más chicos y la cantidad
+   debajo del nombre. */
+@media (max-width: 767px) {
+  .family-carousel { --chint-section-related-products-card-size: 44%; --chint-section-related-products-card-gap: var(--chint-space-gap-sm-md); }
+  .fam-card { aspect-ratio: 6 / 5; gap: var(--chint-space-gap-xs); padding: var(--chint-space-padding-sm-md); border-radius: var(--chint-radius-lg); }
+  .fam-text { flex-direction: column; gap: var(--chint-space-gap-none); font-size: var(--chint-type-body-sm-size); line-height: var(--chint-type-label-leading); }
+  .fam-count { font-size: var(--chint-type-label-size); }
+  .fam-art { min-block-size: var(--chint-size-thumbnail); }
+  .fam-art img { block-size: calc(100% + var(--chint-space-padding-sm-md)); }
+}

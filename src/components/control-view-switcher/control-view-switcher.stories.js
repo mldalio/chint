@@ -11,7 +11,7 @@ export default {
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { 'active-view': 'list' },
-  argTypes: { 'active-view': { control: 'inline-radio', options: ['list', 'grid'], description: 'Vista activa (por defecto list). También .activeView' } },
+  argTypes: { 'active-view': { control: 'inline-radio', options: ['list', 'grid'], description: 'Vista activa (por defecto list). También .activeView' }, size: { control: 'select', options: ['', 'md'], description: 'md: 48 en todos los anchos. Sin él, 56 desde 1024' } },
   render: (args) => sw(args),
 };
 
@@ -20,7 +20,7 @@ export const Playground = {};
 
 /** Active view = list y grid. */
 export const Variants = {
-  render: () => grid([['list', sw({ 'active-view': 'list' })], ['grid', sw({ 'active-view': 'grid' })]], { min: 140 }),
+  render: () => grid([['list', sw({ 'active-view': 'list' })], ['grid', sw({ 'active-view': 'grid' })], ['size=md', sw({ 'active-view': 'grid', size: 'md' })]], { min: 140 }),
 };
 
 /** Sobre fondos de página, banda gris y caja de filtros. */

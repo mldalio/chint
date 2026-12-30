@@ -106,7 +106,7 @@ export class ChintFilterGroup extends ChintElement {
   update() {
     const open = this.open;
     this._header.open = open;
-    // icon="plus": + y − en el encabezado en lugar de la flecha (exploración 2026-12-29).
+    // icon="plus": + y − en el encabezado en lugar de la flecha (2026-12-29).
     // title-icon y title-icon-type: ícono delante del título.
     for (const a of ['icon', 'title-icon', 'title-icon-type']) {
       if (this.hasAttribute(a)) this._header.setAttribute(a, this.getAttribute(a));

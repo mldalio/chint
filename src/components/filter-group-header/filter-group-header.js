@@ -1,8 +1,8 @@
 // <chint-filter-group-header> · Figma: filter/group-header (1174:3445). Ver README.md.
 // Encabezado de un grupo de filtros: título y flecha. Es un <button> con aria-expanded;
 // <chint-filter-group> lo usa como disparador de su disclosure (src/base/disclosure.js).
-// icon="plus" (exploración 2026-12-29): + cerrado y − abierto en lugar de la flecha, como faq/item.
-// title-icon y title-icon-type (line · glass; exploración 2026-12-29): ícono decorativo delante del título.
+// icon="plus" (2026-12-29): + cerrado y − abierto en lugar de la flecha, como faq/item.
+// title-icon y title-icon-type (line · glass; 2026-12-29): ícono decorativo delante del título.
 // State=Expanded → atributo open (chevron-up); Collapsed → sin open (chevron-down).
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';

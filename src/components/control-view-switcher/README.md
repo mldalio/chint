@@ -14,6 +14,7 @@ Figma: [control/view-switcher · 446:2644](https://www.figma.com/design/nXF3np2a
 | Figma | En código | Valores | Por defecto | Notas |
 | --- | --- | --- | --- | --- |
 | Active view | `active-view` | `list` · `grid` | `list` | También `.activeView` en JS. |
+| — | `size` | `md` | 48 · 56 | `md`: 48 en todos los anchos. Sin él, 48 por debajo de 1024 y 56 desde 1024. Lo pone results/toolbar con `sort-type="text"` (2026-12-29). |
 | — | evento `change` | `detail.view` | — | Al elegir la otra vista. La página cambia la grilla de resultados. |
 
 ## Comportamiento

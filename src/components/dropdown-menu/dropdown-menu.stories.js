@@ -52,6 +52,15 @@ export const Content = {
   },
 };
 
+/** `searchable`: buscador arriba de las opciones, que filtra en el lugar; sin coincidencias, «Sin resultados». */
+export const Searchable = {
+  // Falso positivo: axe no ve el rol que la opción recibe por ElementInternals (auditoría 05 §4.1).
+  parameters: { a11y: { config: { rules: [{ id: 'aria-required-children', enabled: false }] } } },
+  render: () => `<div style="inline-size:320px;max-inline-size:100%"><chint-dropdown-menu aria-label="Familia" searchable search-label="Buscar familia">${
+    ['Riel DIN', 'Caja moldeada', 'Contactores', 'Guardamotores', 'Relés', 'Variadores', 'Medidores', 'Pulsadores']
+      .map((text, i) => opt([`f${i}`, text], i === 0 ? 'selected' : '')).join('')}</chint-dropdown-menu></div>`,
+};
+
 /** Flechas mueven el foco, Fin salta a la última y Enter elige: emite `change` con la opción. */
 export const Interaction = {
   render: () => menu(base()),

@@ -14,9 +14,10 @@ export default {
   argTypes: {
     'show-search': { control: 'boolean' }, 'show-count': { control: 'boolean' }, 'show-sort': { control: 'boolean' },
     'show-view': { control: 'boolean' }, 'show-filters': { control: 'boolean' }, 'show-applied': { control: 'boolean' },
+    'sort-type': { control: 'select', options: ['', 'text'], description: 'text: «Ordenar por  Recomendados ⌄» sin caja y vista a 48 (04 Productos)' },
   },
   render: (a) => `
-    <chint-results-toolbar ${Object.entries(a).filter(([, v]) => v).map(([k]) => k).join(' ')}>
+    <chint-results-toolbar ${Object.entries(a).filter(([, v]) => v).map(([k, v]) => (v === true ? k : `${k}="${v}"`)).join(' ')}>
       <chint-search-bar slot="search" size="sm" placeholder="Buscar en productos"></chint-search-bar>
       <span slot="count">24 de 247 productos</span>
       <chint-field-dropdown slot="sort" name="orden">
@@ -34,6 +35,9 @@ export const Playground = { args: { 'show-applied': true } };
 
 /** Como 05 Descargas (el buscador está en el encabezado de la página): la cantidad y el orden comparten una sola fila. Con `show-view` la vista queda a la derecha del orden. */
 export const WithoutSearch = { args: { 'show-search': false, 'show-view': false, 'show-filters': false } };
+
+/** Como 04 Productos: buscador en el banner; cantidad a la izquierda, orden sin caja y vista a 48. */
+export const SortText = { args: { 'show-search': false, 'sort-type': 'text' } };
 
 /** Ancho de Mobile: el buscador a todo el ancho y Filtros debajo (la vista solo en Tablet). */
 export const Narrow = {

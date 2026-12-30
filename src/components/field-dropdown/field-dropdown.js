@@ -6,12 +6,13 @@
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import '../dropdown-menu/dropdown-menu.js';
+import '../button-icon/button-icon.js';
 import css from './field-dropdown.css?inline';
 
 export class ChintFieldDropdown extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
   static formAssociated = true;
-  static observedAttributes = ['open', 'show-label', 'label-inside', 'text-label', 'name'];
+  static observedAttributes = ['open', 'show-label', 'label-inside', 'text-label', 'name', 'type', 'clearable', 'searchable', 'sheet'];
 
   constructor() {
     super();
@@ -36,8 +37,10 @@ export class ChintFieldDropdown extends ChintElement {
     const inline = (this._inline = document.createElement('span'));
     inline.className = 'inline-label role-body';
     inline.setAttribute('aria-hidden', 'true');
+    inline.setAttribute('part', 'inline-label');
     const value = (this._valueEl = document.createElement('span'));
     value.className = 'value role-body';
+    value.setAttribute('part', 'value');
     this._down = icon('chevron-down');
     this._up = icon('chevron-up');
     for (const i of [this._down, this._up]) i.setAttribute('class', 'icon icon-md chevron');
@@ -53,7 +56,25 @@ export class ChintFieldDropdown extends ChintElement {
     menu.append(optionsSlot);
     control.ariaControlsElements = [menu];
 
-    this.shadowRoot.append(label, control, menu);
+    // type="chip", pastilla con × para quitar lo elegido.
+    const clear = (this._clear = document.createElement('chint-button-icon'));
+    clear.className = 'clear';
+    clear.setAttribute('type', 'primary');
+    clear.setAttribute('size', 'sm');
+    clear.setAttribute('icon', 'x');
+    clear.addEventListener('click', () => {
+      this.open = false;
+      this.value = '';
+      this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      this.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+    // sheet: velo detrás de la lista cuando se abre desde abajo (Mobile y Tablet).
+    const scrim = (this._scrim = document.createElement('div'));
+    scrim.className = 'scrim';
+    scrim.addEventListener('click', () => { this.open = false; });
+
+    this.shadowRoot.append(label, control, clear, scrim, menu);
 
     control.addEventListener('click', () => {
       this.open = !this.open;
@@ -134,6 +155,17 @@ export class ChintFieldDropdown extends ChintElement {
     this._inline.hidden = !(inside && label);
     this._inline.textContent = label ? `${label}${this.hasAttribute('text-label') ? '' : ':'}` : '';
     this._valueEl.textContent = this.selectedOption?.label ?? '';
+    // Chip: sin elegir muestra la etiqueta; elegido, el valor y la ×.
+    const chip = this.getAttribute('type') === 'chip';
+    const filled = chip && Boolean(opts.length && this.value);
+    if (chip) {
+      this._inline.hidden = filled;
+      this._inline.textContent = label;
+    }
+    this._valueEl.hidden = chip && !filled;
+    this._clear.hidden = !(filled || (this.hasAttribute('clearable') && Boolean(opts.length && this.value)));
+    this._clear.setAttribute('aria-label', `Quitar ${label}`);
+    this.toggleAttribute('data-filled', !this._clear.hidden);
 
     // Nombre accesible: la etiqueta (visible o no). El valor es el contenido del botón.
     if (label) { this._control.setAttribute('aria-label', `${label}: ${this._valueEl.textContent}`); this._menu.setAttribute('aria-label', label); }
@@ -141,6 +173,10 @@ export class ChintFieldDropdown extends ChintElement {
 
     this._control.setAttribute('aria-expanded', String(open));
     this._menu.hidden = !open;
+    this._scrim.hidden = !(open && this.hasAttribute('sheet'));
+    this._menu.toggleAttribute('searchable', this.hasAttribute('searchable'));
+    if (label) this._menu.setAttribute('search-label', `Buscar ${label.toLowerCase()}`);
+    if (!open) this._menu.resetSearch?.();
     this._down.style.display = open ? 'none' : '';
     this._up.style.display = open ? '' : 'none';
     if (open) document.addEventListener('pointerdown', this._onOutside, true);

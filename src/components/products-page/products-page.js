@@ -36,7 +36,7 @@ import wave from '../downloads-page/wave.svg?raw';
 const PAGE_SIZE = 24;
 /** Cards con la foto sin loading="lazy": la primera fila (hasta 4 columnas), que se ve al cargar. */
 const EAGER_CARDS = 4;
-/** Ícono de cada sección de filtros (exploración 2026-12-29): por clave del filtro; category = Familia y
+/** Ícono de cada sección de filtros (2026-12-29): por clave del filtro; category = Familia y
  * family = Subfamilia (los niveles de `hierarchy`). */
 const FILTER_ICONS = {
   category: 'layout-grid',
@@ -130,8 +130,8 @@ export class ChintProductsPage extends ChintElement {
     this._retry.addEventListener('click', () => this._load());
     this._root = el('div', { class: 'page' });
 
-    // EXPLORACIÓN 2026-12-29: banner con foto (slot hero-image), migas, h1, bajada (slot lead) y buscador. Va fuera de _root:
-    // no se vuelve a armar con cada carga, así el navbar translúcido siempre tiene el azul detrás y el buscador
+    // 2026-12-29: banner con foto (slot hero-image), migas, h1, bajada (slot lead) y buscador. Va fuera de _root:
+    // no se vuelve a armar con cada carga, así el buscador
     // conserva el foco y el cursor mientras se escribe.
     this._breadcrumbs = el('chint-breadcrumbs');
     this._fallbackTitle = el('span', { class: 'fallback-title' });
@@ -513,7 +513,7 @@ export class ChintProductsPage extends ChintElement {
     const sheetGroups = this._draft ? applyFilters(this._listing, this._draft, this._opts()).groups : groups;
     this._signature = `${groupsSignature(groups)}##${groupsSignature(sheetGroups)}`;
     this._groupCache ??= new Map();
-    // Abiertos al cargar (exploración 2026-12-29): solo Familia o Subfamilia; los filtros, cerrados salvo los que tengan algo
+    // Abiertos al cargar (2026-12-29): solo Familia o Subfamilia; los filtros, cerrados salvo los que tengan algo
     // elegido. En una subfamilia no hay navegación: queda abierto el primer filtro.
     const openFilters = this._listing.nav ? 0 : 1;
     const entryOf = (g) => {
