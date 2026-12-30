@@ -58,6 +58,7 @@ import './components/faq-item/faq-item.js';
 import './components/document-row/document-row.js';
 
 import './components/modal-product-downloads/modal-product-downloads.js';
+import './components/download-progress/download-progress.js';
 import './components/logo/logo.js';
 import './components/menu-primary/menu-primary.js';
 import './components/menu-family/menu-family.js';

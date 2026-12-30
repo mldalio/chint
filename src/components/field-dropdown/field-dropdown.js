@@ -5,14 +5,15 @@
 // State=Open de Figma → atributo open. Show Label → show-label; Label inside → label-inside.
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
+import { guardScroll } from '../../base/scroll-guard.js';
 import '../dropdown-menu/dropdown-menu.js';
-import '../button-icon/button-icon.js';
+import '../button-icon/button-icon.js'; // Cerrar del panel (sheet)
 import css from './field-dropdown.css?inline';
 
 export class ChintFieldDropdown extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
   static formAssociated = true;
-  static observedAttributes = ['open', 'show-label', 'label-inside', 'text-label', 'name', 'type', 'clearable', 'searchable', 'sheet'];
+  static observedAttributes = ['open', 'show-label', 'label-inside', 'text-label', 'name', 'type', 'filter', 'searchable', 'sheet'];
 
   constructor() {
     super();
@@ -56,25 +57,34 @@ export class ChintFieldDropdown extends ChintElement {
     menu.append(optionsSlot);
     control.ariaControlsElements = [menu];
 
-    // type="chip", pastilla con × para quitar lo elegido.
-    const clear = (this._clear = document.createElement('chint-button-icon'));
-    clear.className = 'clear';
-    clear.setAttribute('type', 'primary');
-    clear.setAttribute('size', 'sm');
-    clear.setAttribute('icon', 'x');
-    clear.addEventListener('click', () => {
-      this.open = false;
-      this.value = '';
-      this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-      this.dispatchEvent(new Event('change', { bubbles: true }));
+    // sheet: por debajo de 1024 la lista va en un <dialog> modal (foco adentro, Esc cierra, vuelve el foco al control)
+    // que sube desde abajo, con título y botón de cerrar.
+    const sheet = (this._sheet = document.createElement('dialog'));
+    sheet.className = 'sheet';
+    sheet.setAttribute('aria-labelledby', 'sheet-title');
+    const handle = document.createElement('span');
+    handle.className = 'handle';
+    handle.setAttribute('aria-hidden', 'true');
+    this._sheetTitle = document.createElement('span');
+    this._sheetTitle.id = 'sheet-title';
+    this._sheetTitle.className = 'sheet-title role-body-xl-strong';
+    const close = document.createElement('chint-button-icon');
+    for (const [k, v] of Object.entries({ type: 'tertiary', size: 'md', icon: 'x', 'aria-label': 'Cerrar' })) close.setAttribute(k, v);
+    close.addEventListener('click', () => { this.open = false; });
+    const top = document.createElement('div');
+    top.className = 'sheet-top';
+    top.append(this._sheetTitle, close);
+    sheet.append(handle, top);
+    sheet.addEventListener('close', () => { if (!sheet.open) this.open = false; });
+    // Clic en el velo: el target es el propio <dialog> y cae fuera de su caja.
+    sheet.addEventListener('click', (e) => {
+      if (e.target === sheet && e.clientY < sheet.getBoundingClientRect().top) this.open = false;
     });
+    guardScroll(sheet);
+    this._compact = matchMedia('(max-width: 1023px)');
+    this.listenWhileConnected(this._compact, 'change', () => { if (this.open) this.open = false; });
 
-    // sheet: velo detrás de la lista cuando se abre desde abajo (Mobile y Tablet).
-    const scrim = (this._scrim = document.createElement('div'));
-    scrim.className = 'scrim';
-    scrim.addEventListener('click', () => { this.open = false; });
-
-    this.shadowRoot.append(label, control, clear, scrim, menu);
+    this.shadowRoot.append(label, control, sheet, menu);
 
     control.addEventListener('click', () => {
       this.open = !this.open;
@@ -103,6 +113,8 @@ export class ChintFieldDropdown extends ChintElement {
       this._control.focus();
     });
     this.addEventListener('focusout', (e) => {
+      // En el <dialog>, Tab pasa por el navegador antes de volver al panel: ese foco vacío no lo cierra.
+      if (this._sheet.open) return;
       const to = e.relatedTarget;
       if (to && (this.contains(to) || this.shadowRoot.contains(to))) return;
       this.open = false;
@@ -155,7 +167,7 @@ export class ChintFieldDropdown extends ChintElement {
     this._inline.hidden = !(inside && label);
     this._inline.textContent = label ? `${label}${this.hasAttribute('text-label') ? '' : ':'}` : '';
     this._valueEl.textContent = this.selectedOption?.label ?? '';
-    // Chip: sin elegir muestra la etiqueta; elegido, el valor y la ×.
+    // Chip: sin elegir muestra la etiqueta; elegido, el valor.
     const chip = this.getAttribute('type') === 'chip';
     const filled = chip && Boolean(opts.length && this.value);
     if (chip) {
@@ -163,9 +175,8 @@ export class ChintFieldDropdown extends ChintElement {
       this._inline.textContent = label;
     }
     this._valueEl.hidden = chip && !filled;
-    this._clear.hidden = !(filled || (this.hasAttribute('clearable') && Boolean(opts.length && this.value)));
-    this._clear.setAttribute('aria-label', `Quitar ${label}`);
-    this.toggleAttribute('data-filled', !this._clear.hidden);
+    // Filtro aplicado (chip o filter): línea y texto de marca. Se quita eligiendo la primera opción («Todas…»).
+    this.toggleAttribute('data-filled', filled || (this.hasAttribute('filter') && Boolean(opts.length && this.value)));
 
     // Nombre accesible: la etiqueta (visible o no). El valor es el contenido del botón.
     if (label) { this._control.setAttribute('aria-label', `${label}: ${this._valueEl.textContent}`); this._menu.setAttribute('aria-label', label); }
@@ -173,7 +184,14 @@ export class ChintFieldDropdown extends ChintElement {
 
     this._control.setAttribute('aria-expanded', String(open));
     this._menu.hidden = !open;
-    this._scrim.hidden = !(open && this.hasAttribute('sheet'));
+    this._sheetTitle.textContent = label;
+    const asSheet = open && this.hasAttribute('sheet') && this._compact.matches;
+    if (open) {
+      const parent = asSheet ? this._sheet : this.shadowRoot;
+      if (this._menu.parentNode !== parent) parent.append(this._menu);
+    }
+    if (asSheet && !this._sheet.open && this.isConnected) this._sheet.showModal();
+    else if (!asSheet && this._sheet.open) this._sheet.close();
     this._menu.toggleAttribute('searchable', this.hasAttribute('searchable'));
     if (label) this._menu.setAttribute('search-label', `Buscar ${label.toLowerCase()}`);
     if (!open) this._menu.resetSearch?.();

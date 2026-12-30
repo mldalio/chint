@@ -86,7 +86,8 @@
   color: var(--chint-color-text-secondary);
   text-transform: uppercase;
 }
-.type { color: var(--chint-color-text-muted); text-transform: uppercase; }
+/* text/tertiary (2026-12-30): text/muted daba 3:1 y este texto distingue video de artículo. */
+.type { color: var(--chint-color-text-tertiary); text-transform: uppercase; }
 /* La fecha se pega al pie: en una fila de cards queda alineada aunque los títulos tengan 2 o 3 líneas. */
 .meta { margin-block-start: auto; color: var(--chint-color-text-tertiary); }
 

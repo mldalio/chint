@@ -10,8 +10,8 @@ Figma: [filter/drawer · 1295:4108](https://www.figma.com/design/nXF3np2alZS19qd
 
 <chint-filter-drawer id="filtros" show-footer>
   <span slot="title">Filtros</span>
-  <chint-filter-group slot="groups" type="box" open>…</chint-filter-group>
-  <chint-filter-group slot="groups" type="box">…</chint-filter-group>
+  <chint-filter-group slot="groups" open>…</chint-filter-group>
+  <chint-filter-group slot="groups">…</chint-filter-group>
   <span slot="clear-label">Borrar filtros</span>
   <span slot="apply-label">Ver 36 resultados</span>
 </chint-filter-drawer>
@@ -38,9 +38,10 @@ Figma: [filter/drawer · 1295:4108](https://www.figma.com/design/nXF3np2alZS19qd
 - **Borrar filtros**: destilda todas las opciones y emite `chint:clear`. No cierra.
 - **Ver N resultados**: emite `chint:apply` y cierra.
 - Al abrirse o cerrarse emite `toggle` (`event.detail.open`).
-- Mobile (≤ 767): bottom sheet anclado abajo con handle, alto según el contenido hasta el 88 % de la pantalla. Desde 768: panel lateral derecho a todo el alto. Detrás, scrim. En Desktop la página usa `<chint-filter-panel>` en la columna lateral, no el drawer.
+- Mobile (≤ 767): bottom sheet anclado abajo con handle, alto según el contenido hasta el 88 % de la pantalla. Desde 768: panel lateral derecho a todo el alto. Detrás, scrim. En Desktop la página usa `<chint-filter-panel>` en la columna lateral, no el drawer. Para un alto fijo, la página define `--chint-filter-drawer-size` (04 Productos: `75dvh`, así no salta entre Lista y Detalle).
+- **Contenido (2026-12-30, 04 Productos y 08 Blog; Figma sin reflejar):** sin caja gris (grupos Type=Divider). Línea `color/border/subtle` solo entre titulares, nunca entre opciones. Elección única: filter/option None (fondo `color/bg/brand-subtle`); varias: Checkbox. Hasta 2 grupos cortos, una sola pantalla; 3 o más, o listas largas, Lista (filter/menu-row) y Detalle.
 - Body con desplazamiento propio; encabezado y footer quedan fijos.
-- No bloquea el desplazamiento de la página de atrás: haría falta estilar `html`/`body`, que está prohibido (AGENTS.md). El body del drawer usa `overscroll-behavior: contain`.
+- No bloquea el desplazamiento de la página de atrás: haría falta estilar `html`/`body`, que está prohibido (AGENTS.md). El body del drawer usa `overscroll-behavior: contain`. `src/base/scroll-guard.js` frena la rueda y el arrastre que empiezan sobre el panel (2026-12-30).
 - Movimiento (audit 2026-12-23): el panel entra desde su borde (derecha desde 768, abajo en Mobile) en 320 ms y sale por el mismo lado en 240 ms; el scrim aparece con un fundido. Con `@starting-style` y `allow-discrete`; donde no hay soporte, abre y cierra sin animación. Con `prefers-reduced-motion`, solo un fundido. TODO (diseño): tokens de movimiento (DESIGN.md §6); duraciones y curvas escritas en el CSS.
 
 ## Tokens

@@ -2,7 +2,7 @@
 
 Figma: [card/family · 625:3121](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=625-3121) · Ficha: [doc/card-family](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1471-5312) (página 00 Documentación)
 
-> Card de familia/categoría. Size sm: mega menú (listas densas). Size md: secciones «Explorar por familia» (Descargas, Blog). Estilo base: cards del Blog (radio 24/16, padding generoso).
+> Card de familia/categoría. Size sm: mega menú (listas densas). Size md: secciones «Explorá por familia» (Descargas, Blog). Estilo base: cards del Blog (radio 24/16, padding generoso).
 > — descripción del componente en Figma
 
 ```html
@@ -19,7 +19,7 @@ Figma: [card/family · 625:3121](https://www.figma.com/design/nXF3np2alZS19qd64w
 | --- | --- | --- | --- | --- |
 | Title | contenido (slot por defecto) | texto | — | De los datos. |
 | Detail | slot `detail` | texto | — | Si no llega, la línea no se muestra. |
-| Size | `size` | `sm` · `md` | `sm` | sm en el mega menú; md en «Explorar por familia». |
+| Size | `size` | `sm` · `md` | `sm` | sm en el mega menú; md en «Explorá por familia». |
 | Layout | `layout` | `trailing` · `leading` | `trailing` | Imagen al final o al principio. |
 | Show image | `show-image` + slot `image` | booleano | apagado | En Figma viene encendido. Si no llega imagen, no se dibuja el recuadro. |
 | Placeholder | `placeholder` | booleano | apagado | Dato faltante: sin imagen (o si no carga), dibuja placeholder/image en el recuadro en vez de ocultarlo. Lo usa el mega menú. |

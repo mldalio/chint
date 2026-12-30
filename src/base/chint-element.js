@@ -23,6 +23,8 @@ const baseSheet = sheet(`
 @media (max-width: 47.99em) {
   input, textarea { font-size: var(--chint-type-body-xl-size) !important; }
 }
+/* Toque sin la espera del doble toque para acercar (2026-12-30); el zoom con dos dedos sigue. */
+a, button, input, textarea, [role="button"] { touch-action: manipulation; }
 /* El navbar es fijo: al llevar el foco (o desplazar con scrollIntoView) a algo de un componente, el navegador deja ese
    alto libre arriba para que no quede tapado (WCAG 2.4.11, auditoría AP-05). */
 :host, * { scroll-margin-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-gap-md)); }

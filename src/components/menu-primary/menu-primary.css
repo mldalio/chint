@@ -58,10 +58,6 @@
 .button[data-device="desktop"] .label {
   font-size: var(--chint-navbar-menu-size, var(--chint-type-body-lg-size));
   line-height: var(--chint-navbar-menu-leading, var(--chint-type-body-lg-leading));
-  transition: font-size 180ms ease, line-height 180ms ease;
-}
-@media (prefers-reduced-motion: reduce) {
-  .button[data-device="desktop"] .label { transition: none; }
 }
 .button[data-device="desktop"] .icon { color: var(--chint-color-icon-default); }
 

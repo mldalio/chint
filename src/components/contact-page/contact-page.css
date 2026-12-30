@@ -71,6 +71,14 @@
   font-weight: var(--chint-font-weight-regular);
 }
 
+/* Migas (2026-12-30): arriba a la izquierda, alineadas con el contenido de las demás páginas. En Mobile, en el flujo. */
+.hero-crumbs {
+  position: absolute;
+  inset-block-start: var(--chint-space-padding-xl);
+  inset-inline: max(var(--chint-layout-gutter), (100% - var(--chint-layout-max-width)) / 2);
+  text-align: start;
+}
+
 /* ── Tarjeta del formulario ─────────────────────── */
 /* Se monta space/section/lg sobre la banda (margin negativo). Ancho de 2 × layout/measure-wide: con la tipografía del sitio,
    las cuatro pestañas con el nombre al lado del ícono no entran en menos. Debajo, el fondo es color/bg/page. */
@@ -330,6 +338,7 @@ textarea.control {
     padding-block-end: calc(var(--chint-space-section-padding-top) + var(--chint-space-section-lg));
   }
   .hero-copy { align-items: flex-start; max-inline-size: none; }
+  .hero-crumbs { position: static; margin-block-end: var(--chint-space-gap-2xl); }
   .card { padding: var(--chint-space-padding-lg); }
   .tabs::part(track) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; }
   .row.two { grid-template-columns: minmax(0, 1fr); }

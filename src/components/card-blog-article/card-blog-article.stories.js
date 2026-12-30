@@ -19,7 +19,7 @@ export default {
   // TODO (diseño): el tag de tipo usa color/text/muted (3,2:1), a propósito según DESIGN.md §4; decisión pendiente (auditoría SD-15).
   parameters: { docs: { description: { component: readme } }, a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } } },
   args: { type: 'video', size: 'default', href: '#', image: img, category: 'Comando motor', typeLabel: 'Video',
-    title: 'Cómo montar un relé térmico NXR-25 debajo del contactor NXC-25', meta: 'Mayo 13, 2026 · 6:12 min' },
+    title: 'Cómo montar un relé térmico NXR-25 debajo del contactor NXC-25', meta: '13 de mayo de 2026 · 6:12 min' },
   argTypes: {
     type: { control: 'inline-radio', options: ['video', 'article'], description: 'Type: video agrega el play sobre la imagen' },
     size: { control: 'inline-radio', options: ['default', 'featured'], description: 'Size' },
@@ -45,7 +45,7 @@ export const Variants = {
 /** Título largo, sin imagen y sin meta. */
 export const Content = {
   render: (args) => grid([
-    ['título largo', box(360, card({ ...args, title: 'Guía completa para el arranque estrella-triángulo de motores trifásicos con contactores NXC y relé térmico NXR', meta: 'Mayo 13, 2026 · 6:12 min' }))],
+    ['título largo', box(360, card({ ...args, title: 'Guía completa para el arranque estrella-triángulo de motores trifásicos con contactores NXC y relé térmico NXR', meta: '13 de mayo de 2026 · 6:12 min' }))],
     ['sin imagen', box(360, card({ ...args, image: '' }))],
     ['sin meta', box(360, card({ ...args, meta: '' }))],
     ['featured sin imagen', box(640, card({ ...args, size: 'featured', image: '' }))],

@@ -20,6 +20,7 @@ export default {
     disabled: { control: 'boolean', description: 'No se puede elegir' },
     unavailable: { control: 'boolean', description: 'No se puede elegir; muestra «No disponible» (slot meta)' },
     'show-meta': { control: 'boolean', description: 'Muestra siempre el slot meta (por ejemplo una cantidad)' },
+    'hide-check': { control: 'boolean', description: 'Sin check en la elegida (filtros con cantidad): quedan el fondo y la negrita' },
   },
   render: (args) => menuOf(opt(args)),
 };

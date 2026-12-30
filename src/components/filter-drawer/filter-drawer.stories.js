@@ -19,7 +19,7 @@ const GROUPS = [
 ];
 
 const groups = (n = 3, selected = {}) => GROUPS.slice(0, n).map(([t, name, items], i) =>
-  `<chint-filter-group slot="groups" type="box" ${i === 0 ? 'open' : ''}><span slot="title">${t}</span>${opts(name, items, selected[name] ?? [])}</chint-filter-group>`).join('');
+  `<chint-filter-group slot="groups" ${i === 0 ? 'open' : ''}><span slot="title">${t}</span>${opts(name, items, selected[name] ?? [])}</chint-filter-group>`).join('');
 
 const drawer = ({ id = 'filtros', title = 'Filtros', clear = 'Borrar filtros', apply = 'Ver 36 resultados', body = groups(), ...props } = {}) =>
   `<chint-filter-drawer id="${id}" ${attrs(props)}>
@@ -73,7 +73,7 @@ export const WithSelection = {
 export const Navigation = {
   render: () => withTrigger(drawer({
     title: 'Subfamilias',
-    body: `<chint-filter-group slot="groups" type="box" open><span slot="title">Subfamilia</span>
+    body: `<chint-filter-group slot="groups" open><span slot="title">Subfamilia</span>
       <chint-filter-option slot="options" control="none" href="#disyuntores" show-count>Disyuntores <span slot="count">120</span></chint-filter-option>
       <chint-filter-option slot="options" control="none" href="#guardamotores" show-count selected>Guardamotores <span slot="count">34</span></chint-filter-option>
     </chint-filter-group>`,
@@ -84,7 +84,7 @@ export const Navigation = {
 export const LongContent = {
   render: () => {
     const many = Array.from({ length: 8 }, (_, i) =>
-      `<chint-filter-group slot="groups" type="box" open><span slot="title">Atributo técnico ${i + 1}</span>${opts(`l${i}`, [['a', 'Opción A', 10], ['b', 'Opción B', 4], ['c', 'Opción con un texto bastante largo para probar el corte', 2]])}</chint-filter-group>`).join('');
+      `<chint-filter-group slot="groups" open><span slot="title">Atributo técnico ${i + 1}</span>${opts(`l${i}`, [['a', 'Opción A', 10], ['b', 'Opción B', 4], ['c', 'Opción con un texto bastante largo para probar el corte', 2]])}</chint-filter-group>`).join('');
     return withTrigger(drawer({ title: 'Filtros avanzados del catálogo de productos', 'show-footer': true, body: many }));
   },
 };

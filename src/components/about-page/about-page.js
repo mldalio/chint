@@ -12,6 +12,7 @@ import { icon, iconStyles } from '../../base/icons.js';
 import { getMenuFamilies } from '../../data/familias.js';
 // La misma onda de marca de la portada de 05 Descargas.
 import wave from '../downloads-page/wave.svg?raw';
+import { heroCrumbs, heroCrumbsCss } from '../breadcrumbs/hero-crumbs.js';
 import css from './about-page.css?inline';
 
 // Textos de interfaz (estados de datos de la demo).
@@ -34,7 +35,7 @@ const el = (tag, attrs = {}, ...children) => {
 const slot = (name) => el('slot', { name });
 
 export class ChintAboutPage extends ChintElement {
-  static styles = `${pageCss}\n${iconStyles}\n${css}`;
+  static styles = `${pageCss}\n${iconStyles}\n${heroCrumbsCss}\n${css}`;
 
   render() {
     // Secciones que dependen de su contenido: si la página no manda nada por el slot, la sección no se muestra.
@@ -54,6 +55,7 @@ export class ChintAboutPage extends ChintElement {
       el('div', { class: 'hero-bg' }, slot('hero-image')),
       waveEl,
       el('div', { class: 'hero-content' },
+        heroCrumbs('Nosotros'),
         el('div', { class: 'hero-text' }, slot('eyebrow'), slot('title'), slot('lead')),
         el('div', { class: 'actions' }, slot('actions'))));
 

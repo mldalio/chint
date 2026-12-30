@@ -163,8 +163,7 @@
 /* La etiqueta «Ordenar por:» ya no se ve en ningún ancho; el nombre accesible sigue siendo «Ordenar por: …». */
 
 /* ---------- type="chip" (2026-12-29, sin Figma) ----------
-   Pastilla de 48 como los filtros de Mobbin: etiqueta + flecha; elegido, valor en strong + ×. */
-.clear[hidden] { display: none; }
+   Pastilla de 48 como los filtros de Mobbin: etiqueta + flecha; elegido, valor en strong + flecha. */
 :host([type="chip"]) { display: inline-grid; grid-template-columns: auto; max-inline-size: 100%; }
 :host([type="chip"]) .control {
   grid-area: 1 / 1;
@@ -176,65 +175,83 @@
 :host([type="chip"]) .value { flex: 0 1 auto; }
 :host([type="chip"]) .value[hidden] { display: none; }
 :host([type="chip"][data-filled]) .control {
-  padding-inline-end: calc(var(--chint-space-padding-md) + var(--chint-space-32));
   background: var(--chint-color-bg-page);
   border-color: var(--chint-color-border-brand);
 }
 :host([type="chip"][data-filled]) .value { color: var(--chint-color-text-brand); font-weight: var(--chint-font-weight-bold); }
-:host([type="chip"][data-filled]) .chevron { display: none !important; }
-:host([type="chip"]) .clear:not([hidden]) {
-  grid-area: 1 / 1;
-  justify-self: end;
-  align-self: center;
-  margin-inline-end: var(--chint-space-padding-sm);
-}
-
 :host([type="chip"]) .menu { inset-inline: 0 auto; inline-size: max-content; min-inline-size: var(--chint-layout-card-min); }
 
-/* clearable: la misma caja, con × antes de la flecha cuando hay algo elegido. */
-:host([clearable]) { display: grid; grid-template-columns: minmax(0, 1fr); }
-:host([clearable]) .control { grid-column: 1; grid-row: 2; }
-:host([clearable]) .clear:not([hidden]) {
-  grid-column: 1;
-  grid-row: 2;
-  justify-self: end;
-  align-self: center;
-  margin-inline-end: var(--chint-space-padding-sm);
+/* ---------- filter: filtro de una página ----------
+   Un solo ícono, la flecha: para quitarlo se elige la primera opción (2026-12-30; antes sumaba una ×).
+   Sin elegir: como las pills de la ficha (variant/option): borde border/default y texto regular. */
+:host([filter]:not([data-filled]):not([open])) .control:not(:hover) { border-color: var(--chint-color-border-default); }
+/* Elegido: línea de 1 px, texto en strong azul; sin fondo. */
+:host([filter][data-filled]:not([fill])) .control { border-color: var(--chint-color-border-brand); box-shadow: none; }
+:host([filter][data-filled]) .value { color: var(--chint-color-text-brand); font-weight: var(--chint-font-weight-bold); }
+
+/* sheet: por debajo de 1024, la lista sube desde abajo en un <dialog> modal (top layer), como filter/drawer. */
+.sheet {
+  box-sizing: border-box;
+  inset: auto 0 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  /* Todos los paneles con el mismo alto; si hay más opciones, desplazan adentro. */
+  block-size: 60dvh;
+  max-block-size: 88dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--chint-radius-xl) var(--chint-radius-xl) 0 0;
+  background: var(--chint-color-bg-page);
+  color: var(--chint-color-text-primary);
 }
-
-:host([clearable]) .clear:not([hidden]) ~ .menu { z-index: 2; }
-/* Sin elegir: como las pills de la ficha (variant/option): borde border/default y texto regular. */
-:host([clearable]:not([data-filled]):not([open])) .control:not(:hover) { border-color: var(--chint-color-border-default); }
-/* Elegido: línea de 1 px, texto en strong y × en azul; sin fondo ni flecha. */
-:host([clearable][data-filled]:not([fill])) .control { border-color: var(--chint-color-border-brand); box-shadow: none; }
-:host([clearable][data-filled]) .value { padding-inline-end: var(--chint-space-32); color: var(--chint-color-text-brand); font-weight: var(--chint-font-weight-bold); }
-:host([clearable][data-filled]) .chevron { display: none !important; }
-
-/* sheet: por debajo de 1024, la lista sube desde abajo con velo (como Mobbin). */
-.scrim { display: none; }
-@media (max-width: 1023px) {
-  :host([sheet]) .scrim:not([hidden]) {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 6;
-    background: color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent);
-  }
-  :host([sheet]) .menu:not([hidden]) {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 7;
-    inline-size: auto;
-    min-inline-size: 0;
-    /* Todos los paneles con el mismo alto; si hay más opciones, desplazan adentro. */
-    block-size: 60dvh;
-    --chint-menu-pad: var(--chint-space-padding-md);
-    border-radius: var(--chint-radius-xl) var(--chint-radius-xl) 0 0;
-    --chint-menu-max-block: none;
-  }
+.sheet[open] { display: flex; flex-direction: column; }
+.sheet::backdrop { background: color-mix(in srgb, var(--chint-color-bg-inverse) calc(var(--chint-opacity-scrim) * 100%), transparent); }
+.handle {
+  flex: none;
+  align-self: center;
+  inline-size: var(--chint-size-handle-width);
+  block-size: var(--chint-size-handle-height);
+  margin-block-start: var(--chint-space-padding-sm-md);
+  border-radius: var(--chint-radius-2xs);
+  background: var(--chint-color-border-strong);
+}
+.sheet-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--chint-space-gap-md);
+  padding: var(--chint-space-padding-sm) var(--chint-space-padding-sm) var(--chint-space-padding-sm) var(--chint-space-padding-md);
+}
+.sheet-title { min-inline-size: 0; overflow-wrap: anywhere; }
+.sheet > .menu:not([hidden]) {
+  position: static;
+  flex: 1 1 0;
+  min-block-size: 0;
+  inline-size: auto;
+  min-inline-size: 0;
+  --chint-menu-pad: var(--chint-space-padding-md);
+  --chint-menu-max-block: none;
+  padding-block-end: calc(var(--chint-space-padding-md) + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* Entra desde abajo; cerrar es instantáneo (los filtros se rearman al elegir). Mismas curvas que filter/drawer. */
+.sheet { transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1); }
+.sheet::backdrop { transition: opacity 200ms ease; }
+@starting-style {
+  .sheet[open] { transform: translateY(100%); }
+  .sheet[open]::backdrop { opacity: 0; }
+}
+.sheet > .menu { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  @starting-style { .sheet[open] { transform: none; opacity: 0; } }
 }
 
 /* Sin elegir (opción A2): texto en strong y gris neutral/600. TODO (token): no hay color/text con ese gris; se usa
    color/icon/muted hasta crearlo en Figma. */
-:host([clearable]:not([data-filled])) .value,
+:host([filter]:not([data-filled])) .value,
 :host([type="chip"]:not([data-filled])) .inline-label { color: var(--chint-color-icon-muted); font-weight: var(--chint-font-weight-bold); }

@@ -9,7 +9,7 @@ Figma: [cta/contact · 1243:8919](https://www.figma.com/design/nXF3np2alZS19qd64
 <chint-cta-contact>
   <h2 slot="title">¿No encontraste lo que buscabas?</h2>
   <p slot="text">Probá con el código del producto o consultá con un asesor técnico.</p>
-  <chint-button slot="action" href="/contacto" show-right-icon>Contactar a un asesor</chint-button>
+  <chint-button slot="action" href="/contacto" show-right-icon>Consultar con un asesor</chint-button>
 </chint-cta-contact>
 ```
 

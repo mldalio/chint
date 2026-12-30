@@ -2,7 +2,7 @@
 // 1920 (1247:3725), 2560 (1247:4473), 768 (1248:5611) y 390 (1248:6621). Ver README.md.
 // Listado del blog: portada con foto, h1, bajada y buscador (2026-12-30), columna de filtros de selección única (filter/group con filter/option Control=None:
 // Tipo de contenido y Familia de producto), dos destacados (card/blog-article Size=Featured), grilla
-// de card/blog-article con «Ver más», y «Explorar por familia» (card/family md Leading) sobre color/bg/subtle.
+// de card/blog-article con «Ver más», y «Explorá por familia» (card/family md Leading) sobre color/bg/subtle.
 // Por debajo de 1024, botón Filtros (filter/drawer) en lugar de la columna.
 //
 // Las publicaciones llegan como <chint-card-blog-article slot="posts"> desde el HTML de la página (indexables), con
@@ -17,7 +17,10 @@ import '../filter-group/filter-group.js';
 import '../filter-option/filter-option.js';
 import '../filter-drawer/filter-drawer.js';
 import '../button/button.js';
+import '../chip-filter/chip-filter.js';
 import '../card-family/card-family.js';
+import { heroCrumbs, heroCrumbsCss } from '../breadcrumbs/hero-crumbs.js';
+import { attachSuggestions, suggestionsCss } from '../search-results/suggestions.js';
 import css from './blog-page.css?inline';
 import wave from '../downloads-page/wave.svg?raw';
 
@@ -29,6 +32,8 @@ const DESTACAR = false;
 const T = {
   search: 'Buscar por producto',
   filters: 'Filtros',
+  filtersCount: (n) => `Filtros (${n})`,
+  removeChip: (label) => `Quitar filtro ${label}`,
   type: 'Tipo de contenido',
   family: 'Familia de producto',
   allFamilies: 'Todas las familias',
@@ -37,6 +42,8 @@ const T = {
   apply: (n) => `Ver ${n} ${n === 1 ? 'resultado' : 'resultados'}`,
   posts: (n) => `${n} ${n === 1 ? 'publicación' : 'publicaciones'}`,
   empty: 'No hay publicaciones con estos filtros.',
+  emptyQuery: (q) => `No encontramos publicaciones para «${q}».`,
+  clearSearch: 'Borrar búsqueda',
   results: 'Publicaciones',
 };
 
@@ -67,7 +74,7 @@ const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().tri
 const fmt = new Intl.NumberFormat('es-AR');
 
 export class ChintBlogPage extends ChintElement {
-  static styles = `${pageCss}\n${css}`;
+  static styles = `${pageCss}\n${heroCrumbsCss}\n${suggestionsCss}\n${css}`;
 
   render() {
     const params = new URLSearchParams(location.search);
@@ -77,11 +84,23 @@ export class ChintBlogPage extends ChintElement {
 
     const inner = (cls, ...children) => el('div', { class: `inner ${cls}` }, ...children);
 
-    // Buscador (search/bar) y, por debajo de 1024, el botón Filtros (button Secondary lg con icon/filters).
+    // Buscador (search/bar) y, por debajo de 1024, el botón Filtros (button Secondary md con icon/filters, el mismo que results/toolbar).
     this._search = el('chint-search-bar', { name: 'q', placeholder: T.search, 'aria-label': T.search, value: this._state.query || null });
-    this._search.addEventListener('input', () => this._set({ query: this._search.value ?? '' }));
-    this._search.addEventListener('chint:search-submit', (e) => this._set({ query: e.detail.query }));
-    const filtersButton = el('chint-button', { type: 'secondary', size: 'lg', class: 'filters-button', 'show-left-icon': true }, T.filters);
+    // Mobile: Layout=Compact, como 04 Productos y 05 Descargas (2026-12-30).
+    const layoutSearch = () => this._search.setAttribute('layout', MOBILE.matches ? 'compact' : 'horizontal');
+    layoutSearch();
+    this.listenWhileConnected(MOBILE, 'change', layoutSearch);
+    // Al escribir, sugerencias de publicaciones; la grilla cambia con Enter o «Ver todos los resultados» (2026-12-30).
+    this._suggestions = attachSuggestions({
+      bar: this._search,
+      allHref: (q) => `${location.pathname}?${new URLSearchParams({ q })}`,
+      itemHref: (item) => item.href,
+      onSearch: (q) => this._searchFor(q),
+      source: async (q) => ({ items: this._suggest(q) }),
+      none: T.emptyQuery,
+    });
+    this.listenWhileConnected(document, 'pointerdown', this._suggestions.outside, { capture: true });
+    const filtersButton = this._filtersButton = el('chint-button', { type: 'secondary', size: 'md', class: 'filters-button', 'show-left-icon': true }, this._filtersCount = el('span', { slot: 'counter' }), T.filters);
     filtersButton.addEventListener('click', () => {
       this._draft = { type: this._state.type, family: this._state.family };
       this._renderFilters();
@@ -112,18 +131,25 @@ export class ChintBlogPage extends ChintElement {
       this._renderFilters();
     });
     const aside = el('aside', { class: 'aside', 'aria-label': T.filters },
-      el('div', { class: 'toolbar' }, filtersButton), this._asideGroups);
+      el('div', { class: 'toolbar' }, filtersButton, this._chips = el('div', { class: 'chips' })), this._asideGroups);
 
     // Columna principal: títulos, destacados, grilla y «Ver más».
     this._featured = el('div', { class: 'featured' }, slot('featured'));
     this._grid = el('div', { class: 'grid', role: 'region', 'aria-label': T.results, tabindex: '-1' }, slot('posts'));
-    this._status = el('p', { class: 'status role-body', role: 'status' });
     this._more = el('chint-button', { type: 'secondary', class: 'more' }, T.more);
-    this._more.addEventListener('click', () => { this._limit += PAGE; this._apply(); });
+    this._more.addEventListener('click', () => { this._showMore(); });
+    // Cantidad a la vista y anunciada al filtrar o buscar (2026-12-30).
+    this._count = el('p', { class: 'count role-body', role: 'status' });
+    // Sin resultados: el mismo renglón dice qué pasó y el botón da la salida.
+    this._clear = el('chint-button', { type: 'secondary', class: 'clear', hidden: true });
+    this._clear.addEventListener('click', () => {
+      if (this._state.query.trim()) { this._searchFor(''); this._search.focus(); }
+      else { this._set({ type: '', family: '' }); this._grid.focus({ preventScroll: true }); }
+    });
     const main = el('div', { class: 'main' },
-      this._featured, this._grid, this._status, el('div', { class: 'paging' }, this._more));
+      this._count, this._featured, this._grid, this._clear, el('div', { class: 'paging' }, this._more));
 
-    // Explorar por familia: encabezado de la página y card/family md Leading con la cantidad de publicaciones.
+    // Explorá por familia: encabezado de la página y card/family md Leading con la cantidad de publicaciones.
     this._familyGrid = el('div', { class: 'families-grid' });
     this._familiesBand = el('section', { class: 'families', hidden: true },
       inner('families-inner', el('div', { class: 'families-heading' }, slot('families-heading'), slot('families-lead')), this._familyGrid));
@@ -133,7 +159,7 @@ export class ChintBlogPage extends ChintElement {
     waveEl.innerHTML = wave;
     const hero = el('section', { class: 'hero', 'data-under-navbar': Boolean(document.querySelector('chint-navbar[overlay]')) },
       el('div', { class: 'hero-bg' }, slot('hero-image')), waveEl,
-      inner('hero-content', el('div', { class: 'hero-text' }, slot('title'), slot('lead')), this._search));
+      inner('hero-content', heroCrumbs('Blog'), el('div', { class: 'hero-text' }, slot('title'), slot('lead')), this._suggestions.box));
 
     this.shadowRoot.append(
       hero,
@@ -147,8 +173,8 @@ export class ChintBlogPage extends ChintElement {
     this._featuredSlot = this._featured.querySelector('slot');
     this._observer = new MutationObserver(() => this._collect());
     this._observer.observe(this, { childList: true });
-    MOBILE.addEventListener('change', () => this._apply());
-    window.addEventListener('popstate', () => this._readUrl());
+    this.listenWhileConnected(MOBILE, 'change', () => this._apply());
+    this.listenWhileConnected(window, 'popstate', () => this._readUrl());
 
     this._collect();
     this._loadFamilies();
@@ -156,6 +182,7 @@ export class ChintBlogPage extends ChintElement {
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    this._suggestions?.close();
     this._observer?.disconnect();
   }
 
@@ -201,26 +228,57 @@ export class ChintBlogPage extends ChintElement {
 
   // ---------- Estado ----------
 
+  /** Busca en todas las publicaciones; tipo y familia quedan como filtros del resultado. Al vaciar vuelven los que había. */
+  _searchFor(q) {
+    this._search.value = q;
+    if (q === this._state.query.trim()) return;
+    if (q) {
+      if (!this._state.query.trim()) this._beforeSearch = { type: this._state.type, family: this._state.family };
+      this._set({ query: q, type: '', family: '' });
+      // El foco pasa a la grilla (en celular, además, se va el teclado); sin resultados queda en el buscador.
+      if (this._clear.hidden) this._grid.focus({ preventScroll: true });
+      return;
+    }
+    const back = this._state.type || this._state.family ? null : this._beforeSearch;
+    this._beforeSearch = null;
+    this._set({ query: '', ...back });
+  }
+
+  /** Hasta 4 publicaciones para las sugerencias, en el orden de la página. */
+  _suggest(q) {
+    const text = (card, name) => card.querySelector(`[slot="${name}"]`)?.textContent.trim() ?? '';
+    return this._posts.filter((p) => this._matches(p, { type: '', family: '', query: q })).slice(0, 4).map(({ card }) => ({
+      title: text(card, 'title'),
+      meta: [text(card, 'type-label'), text(card, 'category')].filter(Boolean).join(' · '),
+      image: card.querySelector('[slot="image"]')?.getAttribute('src'),
+      href: card.getAttribute('href'),
+    }));
+  }
+
   _set(patch) {
     const next = { ...this._state, ...patch };
     if (next.type === this._state.type && next.family === this._state.family && next.query === this._state.query) return;
     this._state = next;
     this._limit = PAGE;
-    this._writeUrl();
+    this._writeUrl(true); // entrada nueva en el historial: Atrás deshace el cambio
     this._apply();
   }
 
-  _writeUrl() {
+  _writeUrl(push) {
     const params = new URLSearchParams(location.search);
     const put = (k, v) => (v ? params.set(k, v) : params.delete(k));
     put('tipo', this._state.type);
     put('familia', this._state.family);
     put('q', this._state.query.trim());
     const qs = params.toString();
-    history.replaceState(history.state, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
+    const url = `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`;
+    if (push && url !== `${location.pathname}${location.search}${location.hash}`) history.pushState(null, '', url);
+    else history.replaceState(history.state, '', url);
   }
 
   _readUrl() {
+    this._suggestions.close();
+    this._beforeSearch = null;
     const params = new URLSearchParams(location.search);
     this._state = { type: params.get('tipo') ?? '', family: params.get('familia') ?? '', query: params.get('q') ?? '' };
     this._search.value = this._state.query;
@@ -228,12 +286,39 @@ export class ChintBlogPage extends ChintElement {
     this._apply();
   }
 
-  _matches(p, { type = this._state.type, family = this._state.family } = {}) {
-    const q = fold(this._state.query);
+  _matches(p, { type = this._state.type, family = this._state.family, query = this._state.query } = {}) {
+    const q = fold(query);
     return (!type || p.type === type) && (!family || p.family === family) && (!q || p.text.includes(q));
   }
 
   // ---------- Vista ----------
+
+  /** «Ver más»: el foco pasa a la primera publicación nueva (el botón puede desaparecer). */
+  _showMore() {
+    const hidden = new Set(this._posts.filter((p) => p.card.hidden));
+    this._limit += PAGE;
+    this._apply();
+    const first = this._posts.find((p) => hidden.has(p) && !p.card.hidden);
+    first?.card.shadowRoot?.querySelector('a[href]')?.focus({ preventScroll: true });
+  }
+
+  /** Chips de lo elegido (Tablet y Mobile, donde los filtros no están a la vista). */
+  _renderChips() {
+    const had = this._chips.contains(this.shadowRoot.activeElement);
+    const active = ['type', 'family'].filter((k) => this._state[k]);
+    this._chips.replaceChildren(...active.map((key) => {
+      const label = this._optionList(key).find((o) => o.value === this._state[key])?.label ?? this._state[key];
+      const chip = el('chint-chip-filter', { selected: true, 'show-close': true, 'aria-label': T.removeChip(label) }, label);
+      chip.addEventListener('change', () => this._set({ [key]: '' }));
+      return chip;
+    }));
+    if (had) (this._chips.firstElementChild ?? this._filtersButton).focus();
+    const n = active.length;
+    this._filtersCount.textContent = n || '';
+    this._filtersButton.toggleAttribute('show-counter', n > 0);
+    if (n) this._filtersButton.setAttribute('aria-label', T.filtersCount(n));
+    else this._filtersButton.removeAttribute('aria-label');
+  }
 
   _apply() {
     if (!this._posts) return;
@@ -258,8 +343,12 @@ export class ChintBlogPage extends ChintElement {
     this._featured.hidden = filtered || !this._posts.some((p) => p.featured);
     this._more.hidden = shown >= total;
     const results = this._posts.filter((p) => this._matches(p)).length;
-    this._status.textContent = results ? '' : T.empty;
-    this._status.hidden = Boolean(results);
+    const q = query.trim();
+    this._count.textContent = results ? T.posts(results) : q ? T.emptyQuery(q) : T.empty;
+    this._count.toggleAttribute('data-empty', !results);
+    this._clear.hidden = Boolean(results) || !filtered;
+    this._clear.textContent = q ? T.clearSearch : T.clear;
+    this._renderChips();
     this._renderFilters();
   }
 
@@ -300,8 +389,8 @@ export class ChintBlogPage extends ChintElement {
       group('aside', 'divider', 'family', T.family, false));
     this._drawer.querySelectorAll(':scope > chint-filter-group').forEach((g) => g.remove());
     this._drawer.append(
-      Object.assign(group('drawer', 'box', 'type', T.type), { slot: 'groups' }),
-      Object.assign(group('drawer', 'box', 'family', T.family), { slot: 'groups' }));
+      Object.assign(group('drawer', 'divider', 'type', T.type), { slot: 'groups' }),
+      Object.assign(group('drawer', 'divider', 'family', T.family, false), { slot: 'groups' }));
   }
 
   /** Cantidad, selección y deshabilitado de cada opción (cantidades facetadas: cada grupo cuenta con los otros filtros). */

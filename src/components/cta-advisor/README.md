@@ -9,7 +9,7 @@ Figma: [cta/advisor · 1246:3654](https://www.figma.com/design/nXF3np2alZS19qd64
 <chint-cta-advisor>
   <h2 slot="title">¿Necesitas asesoría técnica?</h2>
   <p slot="text">Nuestro equipo te ayuda a seleccionar los componentes CHINT adecuados para tu tablero.</p>
-  <chint-button slot="action" tone="on-dark" href="/contacto" show-right-icon>Contactar a un asesor</chint-button>
+  <chint-button slot="action" tone="on-dark" href="/contacto" show-right-icon>Consultar con un asesor</chint-button>
 </chint-cta-advisor>
 ```
 

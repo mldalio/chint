@@ -8,6 +8,7 @@ import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import '../button-icon/button-icon.js';
 import '../document-row/document-row.js';
+import { guardScroll } from '../../base/scroll-guard.js';
 import css from './modal-product-downloads.css?inline';
 
 const T = { close: 'Cerrar' };
@@ -75,6 +76,7 @@ export class ChintModalProductDownloads extends ChintElement {
     body.append(header, list);
     dialog.append(handle, body);
     this.shadowRoot.append(dialog);
+    guardScroll(dialog);
 
     dialog.addEventListener('close', () => {
       this.removeAttribute('open');

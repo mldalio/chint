@@ -25,6 +25,7 @@ import '../dropdown-option/dropdown-option.js';
 import '../field-dropdown/field-dropdown.js';
 import '../button/button.js';
 import '../button-icon/button-icon.js';
+import { heroCrumbs, heroCrumbsCss } from '../breadcrumbs/hero-crumbs.js';
 import css from './contact-page.css?inline';
 
 // Textos de interfaz. Etiquetas y opciones: las del sitio actual (con los signos de apertura corregidos).
@@ -112,7 +113,7 @@ const ico = (name, size) => { const s = icon(name); s?.classList.add(`icon-${siz
 const mb = (bytes) => `${(bytes / 1024 / 1024).toLocaleString('es-AR', { maximumFractionDigits: 1 })} MB`;
 
 export class ChintContactPage extends ChintElement {
-  static styles = `${pageCss}\n${iconStyles}\n${css}`;
+  static styles = `${pageCss}\n${iconStyles}\n${heroCrumbsCss}\n${css}`;
   static slotAssignment = 'manual';
 
   render() {
@@ -148,6 +149,7 @@ export class ChintContactPage extends ChintElement {
     const sheet = el('div', { class: 'sheet' }, el('div', { class: 'card' }, this._tabs, this._panel));
     const hero = el('section', { class: 'hero' },
       el('div', { class: 'hero-bg' }, slot('hero-image')),
+      heroCrumbs('Contacto'),
       el('div', { class: 'hero-copy' }, slot('title'), slot('lead')));
     // tab/choice Layout: Horizontal desde 1200; Vertical (ícono arriba) por debajo, donde los cuatro nombres no entran
     // al lado del ícono (Figma muestra Desktop 1440 y Mobile 390). TODO (diseño): confirmar el corte.

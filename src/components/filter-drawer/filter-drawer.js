@@ -5,6 +5,7 @@
 // Body: <chint-filter-panel> sin encabezado, con los grupos del slot groups (en Figma, filter/group Type=Box).
 // Footer fijo: «Borrar filtros» (button Tertiary, destilda todo, chint:clear) y «Ver N resultados» (chint:apply y cierra).
 import { ChintElement } from '../../base/chint-element.js';
+import { guardScroll } from '../../base/scroll-guard.js';
 import '../button/button.js';
 import '../button-icon/button-icon.js';
 import '../filter-panel/filter-panel.js';
@@ -69,6 +70,7 @@ export class ChintFilterDrawer extends ChintElement {
 
     dialog.append(handle, top, body, footer);
     this.shadowRoot.append(dialog);
+    guardScroll(dialog);
 
     // Cierre con Esc o desde close(): el atributo open sigue al <dialog>.
     dialog.addEventListener('close', () => {

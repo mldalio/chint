@@ -42,7 +42,7 @@
 
 /* Etiquetas + meta: gap space/gap/md (entre tag y tipo, space/gap/sm). Los mismos tags que card/blog-article (2026-12-22):
    categoría en píldora como tag/feature (radius/full, relleno color/bg/soft, borde interno color/border/subtle, texto
-   text/secondary, mayúsculas), tipo en color/text/muted y mayúsculas; meta en color/text/tertiary. */
+   text/secondary, mayúsculas), tipo en color/text/tertiary (2026-12-30, AA) y mayúsculas; meta en color/text/tertiary. */
 .tags { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--chint-space-gap-md); row-gap: var(--chint-space-gap-sm); }
 .tag-group { display: flex; align-items: center; gap: var(--chint-space-gap-sm); }
 .category {
@@ -54,7 +54,7 @@
   color: var(--chint-color-text-secondary);
   text-transform: uppercase;
 }
-.type { color: var(--chint-color-text-muted); text-transform: uppercase; }
+.type { color: var(--chint-color-text-tertiary); text-transform: uppercase; }
 .meta { color: var(--chint-color-text-tertiary); }
 
 /* Autor + Compartir: divisor superior color/border/default y padding space/padding/lg arriba. */

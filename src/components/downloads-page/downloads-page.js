@@ -8,7 +8,8 @@
 //                   explore/descargas-fila: sin grilla ni selector de vista). Dos modos:
 //                   · producto (?q, ?familia, ?ver=todos): una fila por producto, «Ver descargas» abre modal/product-downloads
 //                   · documento (?tipo=ficha-tecnica, desde las cards de tipo de documento): una fila por documento,
-//                     «Descargar ficha» baja el archivo directo, sin modal
+//                     «Descargar ficha» baja el PDF directo, sin modal ni pestaña nueva (2026-12-30)
+//                   «Descargar todo» arma un ZIP; el avance y Cancelar van en download-progress, fijo abajo
 //                   Tipo de documento y Familia se eligen en la columna (no son filtros aplicados: sin chips ni
 //                   «Borrar filtros» en la barra; en Mobile y Tablet, el botón Filtros abre el drawer). 2026-12-18.
 //   sin resultados: aviso con búsqueda sugerida + «O explorá por familia»
@@ -18,13 +19,14 @@ import { pageCss, skeleton, sk, setLoading } from '../../base/page.js';
 import { icon, iconStyles } from '../../base/icons.js';
 import { getDownloadFamilies, searchDownloads } from '../../data/descargas.js';
 import { getProductDownloads, getFichaSheets } from '../../data/productos.js';
-import { bindFichaDownload, openFichaTecnica, fichaPdfFile } from '../../data/ficha-tecnica.js';
+import { bindFichaDownload, fichaPdfFile } from '../../data/ficha-tecnica.js';
 import { zipBlob } from '../../base/zip.js';
 import '../button/button.js';
 import '../document-row/document-row.js';
 import '../search-bar/search-bar.js';
+import { attachSuggestions, suggestionsCss } from '../search-results/suggestions.js';
 import '../card-family/card-family.js';
-import '../breadcrumbs/breadcrumbs.js';
+import { heroCrumbsCss, homeCrumb } from '../breadcrumbs/hero-crumbs.js';
 import '../download-tile/download-tile.js';
 import '../icon-glass/icon-glass.js';
 import '../section-related-products/section-related-products.js';
@@ -33,6 +35,7 @@ import '../icon-glass/icon-glass.js';
 import '../dropdown-option/dropdown-option.js';
 import '../pagination/pagination.js';
 import '../modal-product-downloads/modal-product-downloads.js';
+import '../download-progress/download-progress.js';
 import wave from './wave.svg?raw';
 import css from './downloads-page.css?inline';
 import familyCss from './family-card.css?inline';
@@ -53,10 +56,12 @@ const T = {
   productTypes: 'Tipo de producto',
   allSubfamilies: 'Todas las subfamilias',
   allProductTypes: 'Todos los tipos',
-  noDocuments: 'Aún no vienen estos documentos de la base.',
-  zipProgress: (i, n) => `Preparando ${fmt.format(i)} de ${fmt.format(n)}…`,
-  zipDone: (n) => `ZIP descargado: ${fmt.format(n)} archivos.`,
-  zipError: 'No se pudo armar el ZIP. Probá de nuevo.',
+  noDocuments: 'Todavía no publicamos estos documentos. Pedíselos a un asesor.',
+  zipBusy: 'Preparando ZIP…',
+  // Descarga de una ficha: el botón de la fila dice qué está pasando.
+  sheetBusy: 'Preparando…',
+  sheetDone: (sku) => `Ficha de ${sku} descargada.`,
+  sheetError: 'Falló. Reintentar',
   docTypes: 'Tipo de documento',
   allTypes: 'Todos',
   allFamilies: 'Todas las familias',
@@ -71,8 +76,9 @@ const T = {
   // la cantidad de productos. TODO (datos): contar archivos cuando haya más tipos (catálogos, manuales, certificados, CAD).
   familyDetail: (n) => `${fmt.format(n)} ${n === 1 ? 'descarga' : 'descargas'}`,
   results: 'Productos con documentos',
-  loadMore: 'Cargar más productos',
   empty: 'No hay productos con documentos en esta familia.',
+  emptyIn: (q, where) => `Sin resultados para «${q}» en ${where}.`,
+  searchEverywhere: (n) => `Buscar en todas las familias (${fmt.format(n)})`,
   emptyTitle: (q) => `No encontramos documentos para «${q}»`,
   didYouMean: '¿Quisiste decir ',
   ideasTitle: 'Algunas ideas:',
@@ -88,8 +94,9 @@ const T = {
   familyLead: 'Documentos de cada producto de esta familia',
   allLead: 'Fichas, manuales, certificados y planos de cada producto',
   searchSuggestion: (s) => `Buscar «${s}»`,
-  advisor: 'Consultar a un asesor',
+  advisor: 'Consultar con un asesor',
   siteSearch: (q) => `¿Buscabas un producto? Buscar «${q}» en todo el sitio`,
+  seeType: (name) => `Ver ${name}`,
   loading: 'Cargando…',
   error: 'No se pudieron cargar los documentos.',
 };
@@ -144,7 +151,7 @@ const img = (attrs) => {
 };
 
 export class ChintDownloadsPage extends ChintElement {
-  static styles = `${pageCss}\n${iconStyles}\n${css}\n${familyCss}`;
+  static styles = `${pageCss}\n${iconStyles}\n${heroCrumbsCss}\n${suggestionsCss}\n${css}\n${familyCss}`;
   static observedAttributes = ['href-template', 'contact-href', 'results-href'];
 
   render() {
@@ -160,14 +167,25 @@ export class ChintDownloadsPage extends ChintElement {
       el('div', { class: 'hero-bg' }, slot('hero-image')),
       waveEl,
       el('div', { class: 'hero-content' },
-        this._heroCrumbs = el('div', { class: 'hero-crumbs', hidden: true }),
+        this._heroCrumbs = el('div', { class: 'hero-crumbs' }),
         el('div', { class: 'hero-text' }, slot('title'), slot('lead'), this._sectionLead = el('p', { class: 'section-lead role-body-lg', hidden: true })),
-        el('div', { class: 'hero-search' }, this._search)));
-    let timer;
-    const search = () => {
-      clearTimeout(timer);
-      if (this._search.value === this._query) return;
+        this._searchBox = el('div', { class: 'hero-search' })));
+    // Escribir muestra sugerencias, como el buscador del navbar; la lista cambia recién con Enter o «Ver todos los
+    // resultados» (2026-12-30: antes filtraba con cada letra).
+    const search = async () => {
+      this._suggestions.close();
+      if (this._search.value.trim() === this._query.trim()) return;
+      const before = this._query.trim();
       this._query = this._search.value;
+      // El texto busca en todas las familias; la familia queda como filtro de lo encontrado (2026-12-30, la misma regla
+      // que 04 Productos). Al vaciar el buscador vuelven los filtros que había.
+      if (this._query.trim()) {
+        if (!before) this._beforeSearch = { _family: this._family, _subfamily: this._subfamily, _productType: this._productType, _all: this._all };
+        this._family = this._subfamily = this._productType = null;
+      } else if (this._beforeSearch) {
+        if (!this._family) Object.assign(this, this._beforeSearch); // salvo que haya elegido otra familia mientras buscaba
+        this._beforeSearch = null;
+      }
       // Buscar el nombre de un tipo de documento («ficha técnica», «fichas») aplica el filtro Tipo de documento.
       const type = this._matchType(this._query);
       if (type) {
@@ -176,11 +194,26 @@ export class ChintDownloadsPage extends ChintElement {
         this._search.value = '';
       }
       this._page = 1;
-      this._writeState();
-      this._refresh();
+      this._writeState({ push: true });
+      await this._refresh();
+      // Al buscar, el foco pasa a la lista (en celular, además, se va el teclado). Al vaciar queda en el buscador.
+      if ((this._query.trim() || type) && !this._results.hidden) this._list.focus({ preventScroll: true });
     };
-    this._search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 250); });
-    this._search.addEventListener('chint:search-submit', search);
+    this._suggestions = attachSuggestions({
+      bar: this._search,
+      allHref: (q) => this._searchHref(q),
+      itemHref: (item) => this._searchHref(item.sku),
+      shortcut: (q) => { const t = this._matchType(q); return t ? T.seeType(t.name) : null; },
+      onSearch: (q) => { this._search.value = q; search(); },
+      // La sugerencia abre las descargas de ese producto, sin pasar por la lista.
+      onPick: (item, e) => {
+        // Con teclado, al cerrar el modal el foco vuelve al buscador.
+        if (e.detail === 0) this._search.focus();
+        this._openDownloads(item.slug);
+      },
+    });
+    this._searchBox.append(this._suggestions.box);
+    this.listenWhileConnected(document, 'pointerdown', this._suggestions.outside, { capture: true });
 
     this._status = el('p', { class: 'status role-body', role: 'status' });
 
@@ -194,7 +227,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._advisor = el('chint-button', { type: 'secondary', 'show-right-icon': true }, T.advisor);
     this._siteSearch = el('a', { class: 'site-search role-body-strong' });
     this._empty = el('section', { class: 'empty', hidden: true }, inner('',
-      el('div', { class: 'empty-card', role: 'status' },
+      el('div', { class: 'empty-card' },
         this._emptyTitle,
         this._suggestLine,
         el('div', { class: 'ideas' },
@@ -237,26 +270,38 @@ export class ChintDownloadsPage extends ChintElement {
     // Sin «Ordenar por» (2026-12-29): los resultados salen por código A–Z o, con texto buscado, por relevancia.
     this._countText = el('p', { class: 'bulk-count role-body' });
     // Título con lo que se ve (y se va a bajar) y los filtros: cajas en la columna (≥ 1024) o en fila sobre el listado.
-    this._scope = el('p', { class: 'scope role-heading-2' });
+    // Encabezado de nivel 2 con role: el componente no crea etiquetas h1–h6 (AGENTS.md · Componentes).
+    this._scope = el('p', { class: 'scope role-heading-2', role: 'heading', 'aria-level': '2' });
     this._chips = el('div', { class: 'chips', role: 'group', 'aria-label': T.filters });
     // Descargar todo: aparece con un tipo de documento y una familia (o una búsqueda) elegidos.
     this._zipButton = el('chint-button', { type: 'primary', size: 'md', 'show-right-icon': true, 'right-icon': 'download' });
-    this._zipButton.addEventListener('click', () => this._downloadZip());
-    this._zipStatus = el('p', { class: 'bulk-status role-body-sm', role: 'status' });
-    this._bulk = el('div', { class: 'bulk' }, el('div', { class: 'bulk-text' }, this._scope, this._countText), this._zipStatus, this._zipButton);
+    // Con un ZIP en curso, el botón lleva al aviso (Cancelar) en lugar de empezar otro.
+    this._zipButton.addEventListener('click', () => (this._zipJob?.running ? this._zipPanel.focus() : this._downloadZip()));
+    this._bulk = el('div', { class: 'bulk' }, el('div', { class: 'bulk-text' }, this._scope, this._countText), this._zipButton);
+    // Aviso del ZIP: fijo abajo, sigue a la vista al desplazar, filtrar o buscar otra cosa.
+    this._zipPanel = el('chint-download-progress', { class: 'zip-panel' });
+    this._zipPanel.addEventListener('chint:cancel', () => this._cancelZip());
+    this._zipPanel.addEventListener('chint:retry', () => this._runZip(this._zipJob));
+    this._zipPanel.addEventListener('chint:save', () => download(this._zipJob.blob, this._zipJob.name));
+    this._zipPanel.addEventListener('close', (e) => {
+      this._zipJob = null; // suelta los archivos
+      if (e.detail.focused) (this._results.hidden || this._zipButton.hidden ? this._search : this._zipButton).focus({ preventScroll: true });
+    });
+    // Salir de la página corta el ZIP: el navegador pregunta antes.
+    this.listenWhileConnected(window, 'beforeunload', (e) => { if (this._zipJob?.running) e.preventDefault(); });
+    // Cantidad de resultados para lectores de pantalla: siempre en la página, cambia solo el texto.
+    this._live = el('p', { class: 'visually-hidden', role: 'status' });
     this._list = el('div', { class: 'list', role: 'region', 'aria-label': T.results, tabindex: '-1' });
     this._list.addEventListener('click', (e) => this._onRowAction(e));
-    this._more = el('chint-button', { type: 'secondary', 'show-right-icon': true }, T.loadMore);
-    this._more.addEventListener('click', () => { this._page += 1; this._writeState(); this._renderResults(true); });
     this._pagination = el('chint-pagination');
     this._pagination.addEventListener('chint:page', (e) => {
       this._page = e.detail.page;
-      this._writeState();
+      this._writeState({ push: true });
       this._renderResults();
       this._list.scrollIntoView({ block: 'start' });
       this._list.focus({ preventScroll: true });
     });
-    this._paging = el('div', { class: 'paging' }, this._more, this._pagination);
+    this._paging = el('div', { class: 'paging' }, this._pagination);
     this._results = el('section', { class: 'results', hidden: true }, inner('results-body',
       el('aside', { class: 'aside', 'aria-label': T.filters }, this._asideGroup),
       el('div', { class: 'main' }, this._chips, this._bulk, this._list, this._paging)));
@@ -272,15 +317,23 @@ export class ChintDownloadsPage extends ChintElement {
     // Modal de descargas: lo abre «Ver descargas» de cada fila (modo producto).
     this._modal = el('chint-modal-product-downloads', { 'show-image': true });
 
-    // Esqueleto con el layout de los resultados: filtro Familia, barra de resultados y grilla.
+    // Esqueleto con el layout de los resultados: filtro Familia y filas (miniatura, textos y acción).
+    const skRow = () => el('div', { class: 'drow' }, el('div', { class: 'drow-thumb' }),
+      el('div', { class: 'drow-texts' }, el('span', { class: 'sk sk-body-lg sk-w-30' }), el('span', { class: 'sk sk-body sk-w-70' })), el('span', { class: 'sk sk-control sk-act' }));
     this._skeleton = skeleton('section', 'results', inner('results-body',
       el('div', { class: 'aside' }, sk.filters(1, { nav: false })),
-      el('div', { class: 'main' }, el('div', { class: 'sk-rows' }, sk.specGroup(6)))));
-        this.shadowRoot.append(this._crumbs, hero, this._status, this._skeleton, this._empty, this._results, this._downloads, this._types, this._families, this._faq, cta, this._modal);
+      el('div', { class: 'main' }, el('span', { class: 'sk sk-heading-2 sk-w-40' }), el('div', { class: 'list' }, Array.from({ length: 6 }, skRow)))));
+    this.shadowRoot.append(this._crumbs, hero, this._status, this._skeleton, this._empty, this._results, this._downloads, this._types, this._families, this._faq, cta, this._modal, this._zipPanel, this._live);
     this._readState();
     this._search.value = this._query;
     this._layoutSearch();
-    window.addEventListener('popstate', () => { this._readState(); this._search.value = this._query; this._refresh(); });
+    this.listenWhileConnected(window, 'popstate', () => {
+      this._suggestions.close();
+      this._beforeSearch = null;
+      this._readState();
+      this._search.value = this._query;
+      this._refresh();
+    });
     this._loadFamilies();
     this._refresh();
   }
@@ -294,6 +347,12 @@ export class ChintDownloadsPage extends ChintElement {
   /** URL de la ficha. TODO (equipo): estructura de URL de la ficha (docs/urls.md). */
   _href(slug) {
     return (this.getAttribute('href-template') || '/productos/{slug}').replace('{slug}', encodeURIComponent(slug));
+  }
+
+  /** Resultados de una búsqueda en esta página, conservando el tipo de documento. */
+  _searchHref(q) {
+    const type = this._matchType(q);
+    return `${location.pathname}?${new URLSearchParams({ ...(type ? {} : { q }), ...(type || this._type ? { tipo: type?.slug ?? this._type } : {}) })}`;
   }
 
   // ---------- Estado (URL: q, familia, ver, tipo, orden, pagina) ----------
@@ -312,7 +371,8 @@ export class ChintDownloadsPage extends ChintElement {
     this._page = Math.max(1, parseInt(q.get('pagina'), 10) || 1);
   }
 
-  _writeState() {
+  /** @param {{ push?: boolean }} [options] push: entrada nueva en el historial, para que Atrás deshaga el cambio. */
+  _writeState({ push = false } = {}) {
     const q = new URLSearchParams(location.search);
     const set = (k, v) => (v ? q.set(k, v) : q.delete(k));
     set('q', this._query.trim());
@@ -324,7 +384,9 @@ export class ChintDownloadsPage extends ChintElement {
     q.delete('orden');
     set('pagina', this._page > 1 ? this._page : null);
     const s = q.toString();
-    history.replaceState(history.state, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
+    const url = `${location.pathname}${s ? `?${s}` : ''}${location.hash}`;
+    if (push && url !== `${location.pathname}${location.search}${location.hash}`) history.pushState(null, '', url);
+    else history.replaceState(history.state, '', url);
   }
 
   _searching() { return Boolean(this._query.trim() || this._family || this._all || this._type); }
@@ -353,7 +415,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._productType = next.productType;
     this._all = true;
     this._page = 1;
-    this._writeState();
+    this._writeState({ push: true });
     this._refresh();
   }
 
@@ -381,7 +443,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._query = q;
     this._search.value = q;
     this._page = 1;
-    this._writeState();
+    this._writeState({ push: true });
     this._refresh();
   }
 
@@ -429,7 +491,7 @@ export class ChintDownloadsPage extends ChintElement {
       if (ticket !== this._ticket) return;
       console.error('[chint] downloads-page:', err);
       this.removeAttribute('aria-busy');
-    setLoading(this._skeleton, this._status, false);
+      setLoading(this._skeleton, this._status, false);
       this._status.textContent = T.error;
       this._show('error');
       return;
@@ -438,16 +500,24 @@ export class ChintDownloadsPage extends ChintElement {
     this.removeAttribute('aria-busy');
     setLoading(this._skeleton, this._status, false);
     this._data = data;
-    // Sin resultados con texto buscado: aviso. Con una familia sin productos (sin texto), la grilla dice que está vacía.
-    if (!data.products.length && this._query.trim()) {
+    // Sin resultados en ninguna familia: aviso. Si los hay fuera de los filtros, se queda en la lista, que ofrece
+    // buscar en todas las familias.
+    this._everywhere = !data.products.length && this._query.trim() ? data.view({ sort: this._currentSort() }).products.length : 0;
+    if (!data.products.length && this._query.trim() && !this._everywhere) {
       this._suggestion = data.suggestion;
       this._syncEmpty();
       this._show('empty');
+      this._announce(T.emptyTitle(this._query.trim()));
       return;
     }
     this._renderFilters();
     this._renderResults();
     this._show('results');
+    this._announce(this._missing() ? T.noDocuments : this._list.querySelector('.list-empty')?.textContent ?? this._countText.textContent);
+  }
+
+  _announce(text) {
+    if (this._live.textContent !== text) this._live.textContent = text;
   }
 
   /** Muestra las secciones de cada estado. */
@@ -474,7 +544,8 @@ export class ChintDownloadsPage extends ChintElement {
     const compact = searching && !section;
     this._hero.toggleAttribute('data-section', Boolean(section));
     this._hero.toggleAttribute('data-compact', compact);
-    this._sectionLead.hidden = this._heroCrumbs.hidden = !section;
+    this._sectionLead.hidden = !section;
+    this._heroCrumbs.hidden = compact;
     this._crumbs.hidden = !compact;
     this._sectionLead.textContent = section?.detail ?? '';
     const h1 = this.querySelector(':scope > [slot="title"]');
@@ -483,13 +554,14 @@ export class ChintDownloadsPage extends ChintElement {
       const text = section?.name ?? this._h1Text;
       if (h1.textContent !== text) h1.textContent = text;
     }
-    const box = section ? this._heroCrumbs : this._crumbsInner;
+    const box = compact ? this._crumbsInner : this._heroCrumbs;
     if (this._breadcrumbs.parentNode !== box) box.append(this._breadcrumbs);
     // Con foto, el navbar en cápsula va transparente sobre ella; sin foto, blanca. Solo si la página usa overlay.
     const navbar = document.querySelector('chint-navbar[overlay]');
     navbar?.setAttribute('overlay', compact ? 'light' : '');
     this._hero.toggleAttribute('data-under-navbar', Boolean(navbar));
     if (searching) this._renderCrumbs(loading);
+    else this._breadcrumbs.replaceChildren(homeCrumb(), el('span', {}, T.downloads));
   }
 
   /** Nombre y bajada de la portada, o null si va sin portada. */
@@ -503,7 +575,7 @@ export class ChintDownloadsPage extends ChintElement {
     return family ? { name: family.label, detail: T.familyLead } : { name: T.allDocuments, detail: T.allLead };
   }
 
-  /** Descargas / lo elegido. «Descargas» vuelve a la página sin búsqueda ni filtros. */
+  /** Inicio / Descargas / lo elegido. «Descargas» vuelve a la página sin búsqueda ni filtros. */
   _renderCrumbs(loading = false) {
     const q = this._query.trim();
     const type = this._docType();
@@ -521,6 +593,7 @@ export class ChintDownloadsPage extends ChintElement {
     }
     const current = trail.pop();
     this._breadcrumbs.replaceChildren(
+      homeCrumb(),
       el('a', { href: location.pathname }, T.downloads),
       ...trail.map((l) => el('a', { href: href(l.params) }, l.label)),
       el('span', {}, current.label));
@@ -582,9 +655,9 @@ export class ChintDownloadsPage extends ChintElement {
     ].filter(([, , , items]) => items.length);
   }
 
-  /** field/dropdown de un filtro: elegir aplica. Con buscador, salvo tipo de documento (7 opciones a la vista). */
+  /** field/dropdown de un filtro: elegir aplica y la primera opción («Todas…») lo quita. Con buscador, salvo tipo de documento (7 opciones a la vista). */
   _dropdown(attrs, [key, , all, items, value], label) {
-    const option = (v, text, count) => el('chint-dropdown-option', { slot: 'options', value: v, selected: v === (value ?? '') || null, 'show-meta': count != null || null },
+    const option = (v, text, count) => el('chint-dropdown-option', { slot: 'options', value: v, selected: v === (value ?? '') || null, 'show-meta': count != null || null, 'hide-check': true },
       text, count != null ? el('span', { slot: 'meta' }, fmt.format(count)) : null);
     const field = el('chint-field-dropdown', { ...attrs, searchable: key === 'type' ? null : true },
       el('span', { slot: 'label' }, label),
@@ -601,7 +674,7 @@ export class ChintDownloadsPage extends ChintElement {
   /** Columna (≥ 1024): caja con rótulo. */
   _boxFilters() {
     return this._filterSpecs().map((spec) => this._dropdown(
-      { name: `aside-${spec[0]}`, size: 'sm', 'show-label': true, clearable: true }, spec, spec[1]));
+      { name: `aside-${spec[0]}`, size: 'sm', 'show-label': true, filter: true }, spec, spec[1]));
   }
 
   /** Tablet y Mobile: las mismas cajas sin rótulo, en una fila; la lista sube desde abajo. */
@@ -618,11 +691,9 @@ export class ChintDownloadsPage extends ChintElement {
     const missing = this._missing();
     const bounded = Boolean(this._data.family || this._query.trim());
     this._bulk.hidden = missing;
-    // Cambiar de filtros cancela un ZIP en curso.
-    this._zipJob = null;
+    // Un ZIP en curso sigue aunque cambien los filtros: baja lo que se pidió, y el aviso dice qué es.
     this._zipButton.hidden = !(type && total > 0 && bounded);
-    this._zipButton.removeAttribute('disabled');
-    this._zipButton.textContent = T.downloadAll;
+    this._syncZipButton();
     const q = this._query.trim();
     const levels = [this._data.family?.label, this._data.subfamily?.label, this._data.type?.label].filter(Boolean).join(' · ');
     // Con texto buscado, el título lo nombra una sola vez (la cantidad de abajo no lo repite).
@@ -631,72 +702,113 @@ export class ChintDownloadsPage extends ChintElement {
     else if (type) this._scope.textContent = levels || T.allFamilies;
     else this._scope.textContent = this._data.family
       ? [this._data.subfamily?.label, this._data.type?.label].filter(Boolean).join(' · ') || T.allSubfamilies : T.allFamilies;
-    this._zipStatus.textContent = '';
   }
 
-  /** Genera las fichas de lo listado (de a 4) y las baja en un solo ZIP. */
-  async _downloadZip() {
-    const job = (this._zipJob = Symbol());
-    const skus = this._data.products.map((p) => p.sku);
-    const type = this._docType();
-    const name = [type.name, this._data.family?.label, this._data.subfamily?.label, this._data.type?.label, this._query.trim()]
+  _syncZipButton() {
+    this._zipButton.textContent = this._zipJob?.running ? T.zipBusy : T.downloadAll;
+  }
+
+  /** Baja en un solo ZIP las fichas de lo listado. Lo elegido queda fijo en el trabajo: después se puede filtrar otra cosa. */
+  _downloadZip() {
+    const name = [this._docType().name, this._data.family?.label, this._data.subfamily?.label, this._data.type?.label, this._query.trim()]
       .filter(Boolean).join(' - ');
-    this._zipButton.setAttribute('disabled', '');
-    this._zipStatus.textContent = T.zipProgress(0, skus.length);
+    this._runZip(this._zipJob = { name: `${fileSafe(name)}.zip`, skus: this._data.products.map((p) => p.sku), files: [], sheets: null, blob: null });
+  }
+
+  /** Genera las fichas que faltan (de a 4). También reanuda: lo que ya estaba listo no se vuelve a hacer. */
+  async _runZip(job) {
+    if (!job || job.running) return;
+    const run = (job.run = Symbol());
+    const active = () => job.run === run;
+    job.running = true;
+    const panel = this._zipPanel;
+    const done = () => job.files.filter(Boolean).length;
+    const show = (state) => {
+      panel.textContent = job.name;
+      panel.setAttribute('max', job.sheets?.length ?? job.skus.length);
+      panel.setAttribute('value', done());
+      panel.state = state;
+      panel.open = true;
+      this._syncZipButton();
+    };
+    show('working');
     try {
-      const sheets = await getFichaSheets(skus);
-      const files = [];
-      let next = 0;
-      let done = 0;
+      job.sheets ??= await getFichaSheets(job.skus);
+      const pending = job.sheets.map((_, i) => i).filter((i) => !job.files[i]);
       const worker = async () => {
-        while (next < sheets.length && job === this._zipJob) {
-          const i = next++;
-          files[i] = await fichaPdfFile(sheets[i]);
-          done += 1;
-          if (job === this._zipJob) this._zipStatus.textContent = T.zipProgress(done, sheets.length);
+        while (pending.length && active()) {
+          const i = pending.shift();
+          const file = await fichaPdfFile(job.sheets[i]);
+          if (!active()) return;
+          job.files[i] = file;
+          show('working');
         }
       };
       await Promise.all(Array.from({ length: 4 }, worker));
-      if (job !== this._zipJob) return;
-      download(zipBlob(files), `${fileSafe(name)}.zip`);
-      this._zipStatus.textContent = T.zipDone(files.length);
+      if (!active()) return;
+      // Un cuadro para que se vea «Armando el ZIP…»: zipBlob ocupa el hilo principal.
+      await new Promise((r) => setTimeout(r, 50));
+      if (!active()) return;
+      job.blob = zipBlob(job.files);
+      download(job.blob, job.name);
+      job.running = false;
+      show('done');
     } catch (err) {
+      if (!active()) return;
       console.error('[chint] downloads-page:', err);
-      if (job === this._zipJob) this._zipStatus.textContent = T.zipError;
+      job.run = null; // frena a los demás
+      job.running = false;
+      show('error');
     }
-    if (job === this._zipJob) this._zipButton.removeAttribute('disabled');
+  }
+
+  _cancelZip() {
+    const job = this._zipJob;
+    if (!job?.running) return;
+    job.run = null;
+    job.running = false;
+    this._zipPanel.state = 'canceled';
+    this._syncZipButton();
   }
 
   // ---------- Resultados (como 04 Productos) ----------
 
-  /** @param {boolean} [append] «Cargar más»: suma la página siguiente debajo de las que ya se ven. */
-  _renderResults(append = false) {
+  _renderResults() {
     if (!this._data) return;
     const { products } = this._data;
     const total = products.length;
     const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
     this._page = Math.min(this._page, pages);
-    if (!append) this._from = this._page;
-    this._from = Math.min(this._from ?? this._page, this._page);
-    const shown = products.slice((this._from - 1) * PAGE_SIZE, this._page * PAGE_SIZE);
+    const shown = products.slice((this._page - 1) * PAGE_SIZE, this._page * PAGE_SIZE);
 
     const type = this._docType();
     this._list.dataset.mode = type ? 'document' : 'product';
     if (this._missing()) {
       this._paging.hidden = true;
-      this._list.replaceChildren(el('p', { class: 'list-empty role-body' }, T.noDocuments));
+      this._list.replaceChildren(el('div', { class: 'list-none' }, el('p', { class: 'list-empty role-body' }, T.noDocuments),
+        el('chint-button', { type: 'secondary', href: this.getAttribute('contact-href') || '/contacto', 'show-right-icon': true }, T.advisor)));
       return;
     }
     this._countText.textContent = type ? T.countDocs(total, type) : T.count(total);
-    this._more.hidden = this._page >= pages;
-    // En celular, solo «Cargar más» (como 04 Productos).
-    this._pagination.hidden = pages <= 1 || this._mobile.matches;
-    this._paging.hidden = this._more.hidden && this._pagination.hidden;
+    // Solo paginación, también en celular (como 04 Productos): la página queda en la URL y se vuelve a ella.
+    this._paging.hidden = pages <= 1;
     this._pagination.setAttribute('total', pages);
     this._pagination.setAttribute('current', this._page);
 
     if (!shown.length) {
-      this._list.replaceChildren(el('p', { class: 'list-empty role-body' }, T.empty));
+      if (!this._everywhere) {
+        this._list.replaceChildren(el('p', { class: 'list-empty role-body' }, T.empty));
+        return;
+      }
+      // Hay resultados, pero fuera de los filtros elegidos.
+      const { family, subfamily, type: productType } = this._data;
+      const all = el('chint-button', { type: 'secondary' }, T.searchEverywhere(this._everywhere));
+      all.addEventListener('click', () => {
+        this._apply({ family: null, subfamily: null, productType: null });
+        this._list.focus({ preventScroll: true });
+      });
+      this._list.replaceChildren(el('div', { class: 'list-none' },
+        el('p', { class: 'list-empty role-body' }, T.emptyIn(this._query.trim(), (productType ?? subfamily ?? family)?.label ?? T.allFamilies)), all));
       return;
     }
     this._list.replaceChildren(...shown.map((p) => this._row(p, type)));
@@ -705,7 +817,7 @@ export class ChintDownloadsPage extends ChintElement {
   // Fila horizontal de resultados (exploración 2026-12-17, sin nodo en Figma: TODO diseño). Con botón (2026-12-18).
   // Misma fila para los dos modos; lo que cambia es la acción:
   //   producto  → «Ver descargas» (button Secondary md) abre modal/product-downloads
-  //   documento → «Descargar ficha» (con download) genera el PDF y lo abre, sin modal. Sin pastilla de tipo: ya lo
+  //   documento → «Descargar ficha» (con download) genera el PDF y lo baja, sin modal. Sin pastilla de tipo: ya lo
   //               dicen el filtro, el título y el botón (2026-12-29).
   // Sin las pastillas de características del producto: en Descargas no hacen falta (2026-12-18).
   _row(p, type) {
@@ -737,11 +849,40 @@ export class ChintDownloadsPage extends ChintElement {
     const slug = row.dataset.slug;
     const type = this._docType();
     if (type) {
-      // La pestaña se abre en el clic (si no, el navegador la bloquea) y el PDF se arma cuando llegan los datos.
-      openFichaTecnica(getProductDownloads(slug).then((d) => d?.files.find((f) => f.sheet)?.sheet ?? null));
+      this._downloadSheet(act, slug, type);
     } else {
       this._openDownloads(slug);
     }
+  }
+
+  /** «Descargar ficha»: arma el PDF y lo baja (2026-12-30; antes lo abría en otra pestaña). */
+  async _downloadSheet(act, slug, type) {
+    if (act.hasAttribute('data-busy')) return;
+    act.setAttribute('data-busy', '');
+    const sku = act.closest('.drow').querySelector('.drow-title').textContent;
+    const label = (text) => {
+      act.textContent = text;
+      act.setAttribute('aria-label', T.rowLabel(text, sku));
+    };
+    // El aviso aparece solo si tarda, para que el botón no parpadee.
+    const timer = setTimeout(() => label(T.sheetBusy), 300);
+    try {
+      const data = await getProductDownloads(slug);
+      // El archivo trae la ficha como promesa: las especificaciones se piden aparte.
+      const sheet = await data?.files.find((f) => f.sheet)?.sheet;
+      if (!sheet?.sku) throw new Error(`Sin datos de la ficha: ${sku}`);
+      const file = await fichaPdfFile(sheet);
+      download(new Blob([file.bytes], { type: 'application/pdf' }), file.name);
+      clearTimeout(timer);
+      label(type.action);
+      this._announce(T.sheetDone(sku));
+    } catch (err) {
+      console.error('[chint] downloads-page:', err);
+      clearTimeout(timer);
+      label(T.sheetError);
+      this._announce(T.rowLabel(T.sheetError, sku));
+    }
+    act.removeAttribute('data-busy');
   }
 
   async _openDownloads(slug) {

@@ -40,3 +40,5 @@ Va dentro de `<chint-dropdown-menu>` o de `<chint-field-dropdown>`, con `slot="o
 - Focus: Figma dibuja un borde de 2 px pegado; en código, el anillo estándar separado.
 
 `show-meta` (2026-12-29, Descargas): muestra siempre el slot `meta` (por ejemplo la cantidad). Sin reflejar en Figma.
+
+`hide-check` (2026-12-30, filtros de Descargas): la elegida va sin check, con el fondo y la negrita, como filter/option None en Productos y Blog. Sin reflejar en Figma.

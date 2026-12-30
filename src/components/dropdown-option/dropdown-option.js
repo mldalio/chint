@@ -10,7 +10,7 @@ import css from './dropdown-option.css?inline';
 
 export class ChintDropdownOption extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['selected', 'disabled', 'unavailable', 'show-meta'];
+  static observedAttributes = ['selected', 'disabled', 'unavailable', 'show-meta', 'hide-check'];
 
   constructor() {
     super();
@@ -53,7 +53,7 @@ export class ChintDropdownOption extends ChintElement {
     const { selected, selectable } = this;
     this._label.className = `label ${selected ? 'role-body-strong' : 'role-body'}`;
     this._meta.hidden = !this.unavailable && !this.hasAttribute('show-meta');
-    this._check.style.display = selected ? '' : 'none';
+    this._check.style.display = selected && !this.hasAttribute('hide-check') ? '' : 'none';
     this.internals.ariaSelected = String(selected);
     this.internals.ariaDisabled = String(!selectable);
     // También en el host: axe no lee ElementInternals y mediría el contraste del texto deshabilitado.

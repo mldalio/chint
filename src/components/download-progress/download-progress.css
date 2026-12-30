@@ -1,0 +1,65 @@
+/* <chint-download-progress> · Sin nodo en Figma. Solo tokens semánticos. */
+:host { display: block; min-inline-size: 0; }
+[hidden] { display: none !important; }
+
+.panel {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--chint-space-gap-sm-md) var(--chint-space-gap-md);
+  padding: var(--chint-space-padding-md);
+  background: var(--chint-color-bg-page);
+  border: var(--chint-border-default) solid var(--chint-color-border-default);
+  border-radius: var(--chint-radius-lg);
+  box-shadow: var(--chint-elevation-overlay);
+}
+.texts { min-inline-size: 0; }
+.name, .status { margin: 0; }
+.name {
+  overflow: hidden;
+  color: var(--chint-color-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Cifras del mismo ancho: el texto no tiembla mientras avanza. */
+.status { color: var(--chint-color-text-secondary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.panel[data-state="done"] .status { color: var(--chint-color-text-success); }
+.panel[data-state="error"] .status { color: var(--chint-color-text-error); }
+
+/* Barra: space/gap/xs (4) de alto. TODO (token): sin medida propia para una barra de avance. */
+.bar {
+  grid-column: 1 / -1;
+  block-size: var(--chint-space-gap-xs);
+  overflow: hidden;
+  background: var(--chint-color-bg-muted);
+  border-radius: var(--chint-radius-full);
+}
+/* Avance continuo: lineal y corto, solo transform. TODO (diseño): tokens de movimiento (DESIGN.md §6). */
+.fill {
+  display: block;
+  block-size: 100%;
+  background: var(--chint-color-bg-brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms linear;
+}
+.panel:is([data-state="canceled"], [data-state="error"]) .fill { background: var(--chint-color-border-control); }
+.action { grid-column: 1 / -1; justify-self: end; }
+
+.live {
+  position: absolute;
+  inline-size: 1px; block-size: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Entra desde abajo, de donde está anclado; cerrar es instantáneo. */
+.panel { transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+@starting-style {
+  .panel:not([hidden]) { opacity: 0; transform: translateY(var(--chint-space-gap-md)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill { transition: none; }
+  @starting-style { .panel:not([hidden]) { transform: none; } }
+}

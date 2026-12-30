@@ -31,9 +31,9 @@ Figma: [field/dropdown · 1154:3601](https://www.figma.com/design/nXF3np2alZS19q
 | — | `text-label` | booleano | apagado | Solo con `type="text"` y `label-inside`: muestra la etiqueta, sin dos puntos («Ordenar por  Recomendados ⌄»); en Mobile queda solo el valor. Lo pone results/toolbar con `sort-type="text"` (2026-12-29). Sin Figma. |
 | Size | `size` | `md` · `sm` | `md` | md: control de 58 (formularios). sm: 48 (56 con `radius/lg` desde 1024), `radius/md`, borde `border/subtle` sin sombra, hover y foco como search/bar (2026-12-23). Lo usa «Ordenar por» en `<chint-results-toolbar>`. |
 | Type | `type` | `field` · `text` · `chip` | `field` | text (2026-12-21): sin caja, «Ordenar por: valor ⌄». Desde 2026-12-23 `<chint-results-toolbar>` ya no lo usa (el orden es Size=sm); etiqueta en `text/secondary` (con `label-inside`), valor en strong, chevron `icon/sm`, menú alineado a la derecha. Por debajo de 480 px se oculta la etiqueta. |
-| — | `clearable` | booleano | apagado | Con un valor elegido: línea `border/brand` de 1 px, texto en `text/brand` strong, sin chevron y con × (button/icon Primary sm, «Quitar <etiqueta>») que vuelve a la opción de valor vacío y emite `input` y `change`. Sin elegir: texto strong en `icon/muted`. Sin Figma (2026-12-29). |
+| — | `filter` | booleano | apagado | Filtro de una página. Con un valor elegido: línea `border/brand` de 1 px y texto en `text/brand` strong. Un solo ícono, la flecha: se quita eligiendo la primera opción (valor vacío, «Todas las familias»). Sin elegir: texto strong en `icon/muted`. Reemplaza a `clearable`, que sumaba una × (2026-12-30). Sin Figma. |
 | — | `searchable` | booleano | apagado | Buscador dentro del menú («Buscar <etiqueta>»); se limpia al cerrar. Sin Figma. |
-| — | `sheet` | booleano | apagado | Por debajo de 1024 el menú se abre desde abajo (60 % del alto) con velo `bg/inverse` a `opacity/scrim`. Sin Figma. |
+| — | `sheet` | booleano | apagado | Por debajo de 1024 el menú se abre desde abajo en un `<dialog>` modal (handle, título, Cerrar, foco atrapado; 2026-12-30) con velo `bg/inverse` a `opacity/scrim`. Sin Figma. |
 | — | `fill` | booleano | apagado | Relleno gris plano, sin borde ni sombra; hover y foco pasan a blanco con el anillo suave de search/bar (`border/brand-soft`, y `border/brand` abierto o con foco). Con `aria-invalid="true"` en el host, borde `border/error`. Hoy lo usa solo el formulario de `<chint-contact-page>`; «Ordenar por» ya no (es Size=sm sin relleno). Decisión 2026-12-18. Gris `color/bg/subtle` (2026-12-22: antes `color/bg/soft`, que ya no usaba nadie); un formulario puede pedir otro con la variable `--chint-field-fill`. **TODO:** propiedad sin reflejar en Figma. |
 | State=Open | `open` | booleano | apagado | Lo cambia el usuario; también se puede poner por JS. |
 | (slot Options de dropdown/menu) | slot `options` | `<chint-dropdown-option>` | — | |
@@ -62,8 +62,8 @@ Figma: [field/dropdown · 1154:3601](https://www.figma.com/design/nXF3np2alZS19q
 ## Pendientes (TODO)
 
 - Gap de 6 entre la etiqueta interna y el valor, sin token: se usa `space/gap/xs` (4).
-- `clearable`, `searchable`, `sheet` y `type="chip"` sin Figma.
-- `sheet` no es un `<dialog>` y no atrapa el foco (DESIGN.md §8 · Overlays): pasarlo a `showModal()` si la prueba queda.
+- `filter`, `searchable`, `sheet` y `type="chip"` sin Figma.
+- `sheet`: sin arrastre para cerrar (el handle es decorativo).
 - El gris del filtro sin elegir usa `color/icon/muted` (#6e6e6e): no hay un token de texto con ese valor.
 - Figma no tiene Hover, Focus ni Disabled del control, ni variante Mobile: el foco usa el anillo estándar. Size=sm tiene Hover y Open como search/bar solo en código (2026-12-23).
 - Size=sm en Figma usa `border/default`; en código `border/subtle` (2026-12-23).

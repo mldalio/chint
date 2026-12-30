@@ -256,6 +256,7 @@
 
 - 2026-12-01: Mobile pasa a bottom sheet con handle y scrim; grupos Type=Box; pie con «Borrar filtros» (Tertiary) y Primary md.
 - 2026-12-01 (segunda versión): dos pantallas, Lista (filter/menu-row) y Detalle (Volver + título); descripción actualizada en Figma.
+- 2026-12-30: sin caja gris (grupos Type=Divider) y línea `color/border/subtle` solo entre titulares; elección única con filter/option None (Familia y Subfamilia dejan el radio), varias con Checkbox. Igual en 04 Productos y 08 Blog.
 
 ## filter/menu-row
 
@@ -418,7 +419,7 @@
 
 ## card/family
 
-> Card de familia/categoría. Size sm: mega menú (listas densas). Size md: secciones «Explorar por familia» (Descargas, Blog). Estilo base: cards del Blog (radio 24/16, padding generoso).
+> Card de familia/categoría. Size sm: mega menú (listas densas). Size md: secciones «Explorá por familia» (Descargas, Blog). Estilo base: cards del Blog (radio 24/16, padding generoso).
 
 - Props: Title, Detail, Size (sm · md), State (Default · Hover), Layout (Trailing · Leading), Show image, Show arrow. En código: contenido, slots `detail` e `image`, `size`, `layout`, `show-image`, `show-arrow`, `href`.
 
@@ -569,10 +570,14 @@
 
 > Página 08 Blog (`149:70`), sección «Blog - Viewports» ([`1234:32179`](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1234-32179)): listado (Blog — 1440 `1067:28520`, 1920 `1247:3725`, 2560 `1247:4473`, 768 `1248:5611`, 390 `1248:6621`) y detalle de artículo (1440 `1067:28881`, 1920 `1247:4199`, 2560 `1247:4962`, 768 `1248:6180`, 390 `1248:7209`). No son componentes de la página 00 Componentes: son la composición de las páginas.
 
-- `<chint-blog-page>` (listado): portada con foto, h1, bajada y buscador (2026-12-30); columna de filtros de selección única (filter/group con filter/option Control=None: Tipo de contenido y Familia de producto, con ícono glass en el título y cantidades); grilla de card/blog-article de 3 · 2 · 1 columnas con «Ver más» (de a 9); «Explorar por familia» con card/family md Leading sobre `bg/subtle`. Por debajo de 1024, botón Filtros (filter/drawer). Las publicaciones llegan como cards en el HTML con `data-chint-type`, `data-chint-family` y `data-chint-featured`; estado en la URL (`?tipo=`, `?familia=`, `?q=`). Demo: `demo/blog.html` (`/blog`).
+- `<chint-blog-page>` (listado): portada con foto, h1, bajada y buscador (2026-12-30); columna de filtros de selección única (filter/group con filter/option Control=None: Tipo de contenido y Familia de producto, con ícono glass en el título y cantidades); grilla de card/blog-article de 3 · 2 · 1 columnas con «Ver más» (de a 9); «Explorá por familia» con card/family md Leading sobre `bg/subtle`. Por debajo de 1024, botón Filtros (filter/drawer). Las publicaciones llegan como cards en el HTML con `data-chint-type`, `data-chint-family` y `data-chint-featured`; estado en la URL (`?tipo=`, `?familia=`, `?q=`). Demo: `demo/blog.html` (`/blog`).
 - `<chint-article-page>` (detalle): encabezado (h1, categoría, tipo, meta, autor y Compartir: un botón de ícono que abre un menú de copiar enlace, correo y WhatsApp, como product/media), y, debajo, dos columnas (2026-12-22; ya no hay banda oscura): contenido con media principal 16:9 (portada con play y duración; `video-href`: con enlace de YouTube se reproduce en el lugar) y pie, «En resumen» opcional (slots `summary-title` y `summary`, para quien no quiere ver o leer todo; el video y el artículo son la misma página) y cuerpo (`slot="body"`: p, h2, ul con list/check-item, ol con article/step, figure, callout/info) con sidebar (índice article/toc-item armado con los h2 y scroll spy, product/mini-card y cta/advisor), y «Artículos relacionados» (card/blog-article) sobre `bg/soft`. Desde 1024 la sidebar queda fija debajo del navbar al desplazar el contenido (siempre arriba; si no entra, scrollea por dentro sin barra acompañando al scroll de la página, y al terminar el contenido ya se recorrió entera; también se puede scrollear a mano con el mouse encima); por debajo, va debajo del contenido. Demo: `demo/articulo.html` (`/blog/<publicación>`).
-- `TODO` (equipo): fuente de datos del blog. `TODO` (diseño): reproductor del video y comportamiento de la sidebar al desplazar. Frames alineados al sistema el 2026-12-04: h1 `role/heading-2`, section/heading en «Explorar por familia» y «Artículos relacionados», button Secondary en «Ver más».
+- `TODO` (equipo): fuente de datos del blog. `TODO` (diseño): reproductor del video y comportamiento de la sidebar al desplazar. Frames alineados al sistema el 2026-12-04: h1 `role/heading-2`, section/heading en «Explorá por familia» y «Artículos relacionados», button Secondary en «Ver más».
 
 ## bento-categories
 
 `<chint-bento-categories>` · «Nuestras líneas destacadas» de 01 Home: cards `bg/soft` con nombre y cantidad, dos productos superpuestos con reflejo, punteado del mapa y hover `bg/brand`. Riel DIN destacada; 6 cards chicas desde 1300 y 4 por debajo. Sin nodo en Figma. Ver su README.
+
+## download-progress
+
+`<chint-download-progress>` · aviso de una descarga larga (ZIP de 05 Descargas): progreso, Cancelar, Reanudar y Reintentar, sin bloquear la página. Sin nodo en Figma. Prueba 2026-12-30. Ver [su README](../src/components/download-progress/README.md).

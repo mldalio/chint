@@ -1,0 +1,22 @@
+/* Sugerencias de un buscador de página (suggestions.js): panel flotante debajo de la barra, con su mismo ancho.
+   La sección que lo contiene no puede recortar (overflow) y va en la capa 2 (DESIGN.md §2 · Capas).
+   Mismo movimiento que el menú de field/dropdown. TODO (diseño): tokens de movimiento. */
+.suggest-box { position: relative; inline-size: 100%; }
+.suggest-panel {
+  position: absolute;
+  inset-block-start: calc(100% + var(--chint-space-gap-sm));
+  inset-inline: 0;
+  text-align: start;
+  transform-origin: top center;
+  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* Aire interno: space/padding/lg a los lados (24; 20 en Mobile) y sm-md arriba y abajo. El enlace del pie compensa su
+   propio padding para arrancar donde arrancan las filas. */
+.suggest-panel::part(panel) { padding: var(--chint-space-padding-sm-md) var(--chint-space-padding-lg); }
+.suggest-panel > chint-search { margin-inline-start: calc(-1 * var(--chint-space-padding-md)); }
+.suggest-panel[hidden] { display: none; }
+.no-suggestions { box-sizing: border-box; margin: 0; padding: var(--chint-space-padding-md) var(--chint-space-padding-none); color: var(--chint-color-text-secondary); overflow-wrap: anywhere; }
+/* Aviso para lectores de pantalla. */
+.suggest-live { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@starting-style { .suggest-panel:not([hidden]) { opacity: 0; transform: scale(0.98); } }
+@media (prefers-reduced-motion: reduce) { @starting-style { .suggest-panel:not([hidden]) { transform: none; } } }

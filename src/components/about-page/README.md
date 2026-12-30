@@ -46,14 +46,15 @@ Orden: portada → tarjeta de datos → Sobre CHINT → Nuestras líneas → Cor
 | --- | --- | --- |
 | `hero-image` | `<img alt="">` | Foto a sangre con velo `bg/brand` a `opacity/scrim` y la onda de marca de 05 Descargas (`downloads-page/wave.svg`). |
 | `eyebrow` | `<chint-text-eyebrow>` | Opcional, en blanco (`--chint-text-eyebrow-color`). Suma alto: la demo no lo usa. |
-| `title` | `<h1>` | `role/heading-1` en `text/inverse`, centrado. |
+| — | migas | «Inicio / Nosotros», las arma el componente (2026-12-30). |
+| `title` | `<h1>` | `role/heading-1` en `text/inverse`, centrado; en Mobile, a la izquierda (2026-12-30). |
 | `lead` | `<p>` | `role/body` en `text/inverse`, hasta 2 × `layout/measure-wide`. |
 | `actions` | `<chint-button size="lg" tone="on-dark">` | Primary + Secondary. En Mobile, apilados a todo el ancho. |
 | `highlights` | `<chint-stat-item type="divider" size="lg">` | Tarjeta blanca (`radius/xl`, `elevation/overlay`) montada sobre la onda; una columna por dato (2 × 2 por debajo de 1024). Sin datos, no se muestra. |
 | `about-eyebrow` · `about-heading` · `about-body` | text/eyebrow · section/heading lg · `<p>` | Recuadro `bg/soft`, `radius/xl`. Texto `role/body-lg` en `text/secondary`. |
 | `certifications` | `<chint-badge-certification>` | Debajo del texto. |
 | `about-map` | `<chint-world-map>` | Al costado desde 1200; debajo por debajo. |
-| `lines-heading` | section/heading lg | La lista la arma el componente (ver Datos). |
+| `lines-heading` | section/heading lg (en Mobile, todos los títulos de sección en `role/heading-2`, 2026-12-30) | La lista la arma el componente (ver Datos). |
 | `company-image` | `<img>` | `radius/xl`, proporción 16:10. |
 | `company-eyebrow` · `company-heading` · `company-body` · `company-action` | text/eyebrow · section/heading lg · `<p>` · `<chint-button>` | |
 | `milestones` | `<chint-stat-item type="divider" size="lg" show-description>` | Debajo de imagen y texto, a todo el ancho, con línea `border/default` arriba. 3 columnas; 1 en Mobile. |

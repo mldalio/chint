@@ -10,9 +10,11 @@ Panel **flotante** (por ejemplo, debajo de una barra de búsqueda dentro de una 
 ```html
 <chint-search-results show-footer>
   <chint-search-suggestion show-thumbnail href="…">NXC-25 220V 50/60Hz<span slot="meta">Comando motor · Contactores · 25 A</span></chint-search-suggestion>
-  <chint-search slot="footer" href="/productos?q=contactor">Ver todos los resultados para “contactor”</chint-search>
+  <chint-search slot="footer" href="/productos?q=contactor">Ver todos los resultados para «contactor»</chint-search>
 </chint-search-results>
 ```
+
+`suggestions.js` (`attachSuggestions`) envuelve una barra y le suma este panel: sugerencias al escribir, flechas, Esc y Enter, con sus estilos (`suggestions.css`). Lo usan 04 Productos, 05 Descargas y 08 Blog (2026-12-30). El navbar tiene su propio panel.
 
 ## Props
 

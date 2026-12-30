@@ -117,7 +117,8 @@
     inset-block: auto 0;
     inset-inline: 0;
     inline-size: 100%;
-    block-size: auto;
+    /* La página puede pedir un alto fijo, para que el panel no salte entre pantallas (04 Productos: Lista y Detalle). */
+    block-size: var(--chint-filter-drawer-size, auto);
     max-block-size: 88dvh;
     border-start-start-radius: var(--chint-radius-xl);
     border-start-end-radius: var(--chint-radius-xl);
@@ -129,7 +130,7 @@
   }
   /* Alto según el contenido: el cuerpo crece hasta el tope y después se desplaza. */
   .body { flex: 1 1 auto; padding-block-start: var(--chint-space-padding-none); }
-  .footer { padding-block-end: var(--chint-space-padding-xl); }
+  .footer { padding-block-end: calc(var(--chint-space-padding-xl) + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* Movimiento reducido: sin desplazamiento, queda un fundido corto. */

@@ -44,7 +44,7 @@
 /* ── Banner (2026-12-29, sin Figma; propuesta del equipo) ──
    Azul de marca pleno a la izquierda (donde va el texto) que se abre hacia la foto a la derecha, con la onda de marca de
    05 Descargas. Sin foto (slot hero-image vacío) queda el azul con la onda. */
-.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--chint-color-bg-brand); }
+.hero { position: relative; z-index: 2; isolation: isolate; background: var(--chint-color-bg-brand); }
 .hero-bg { position: absolute; inset-block: 0; inset-inline: 35% 0; z-index: -2; }
 .hero-bg::after {
   content: "";
@@ -60,8 +60,8 @@
   object-position: 35% center;
   filter: grayscale(1);
 }
-.wave { position: absolute; inset-inline: 0; inset-block-end: 0; z-index: -1; line-height: 0; pointer-events: none; }
-.wave svg { display: block; inline-size: 100%; block-size: auto; }
+.wave { position: absolute; inset: 0; z-index: -1; display: flex; align-items: flex-end; overflow: hidden; line-height: 0; pointer-events: none; }
+.wave svg { display: block; flex: none; inline-size: 100%; block-size: auto; }
 .hero-content {
   display: flex;
   flex-direction: column;
@@ -178,6 +178,21 @@
 .sheet-title { display: flex; align-items: center; gap: var(--chint-space-gap-sm-md); }
 .sheet-list,
 .sheet-pane { display: flex; flex-direction: column; gap: var(--chint-space-gap-xs); }
+/* 2026-12-30: Lista y Detalle sin caja, como el panel del Blog. El margen negativo compensa el padding
+   lateral de filter/menu-row: el ícono queda alineado con el título del panel. */
+.sheet-list { margin-inline: calc(var(--chint-space-padding-sm-md) * -1); }
+/* Línea sutil (color/border/subtle) solo entre las filas de la Lista, los titulares; las opciones del Detalle no llevan.
+   Va en el medio del gap y solo en la fila que tiene otra visible arriba. */
+.sheet-list > * { position: relative; }
+.sheet-list > :not([hidden]) ~ :not([hidden])::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc((var(--chint-space-gap-xs) + var(--chint-border-default)) / -2);
+  inset-inline: var(--chint-space-padding-sm-md);
+  block-size: var(--chint-border-default);
+  background: var(--chint-color-border-subtle);
+  pointer-events: none;
+}
 /* Buscador del Detalle (filtros con muchas opciones, 2026-12-23): como filter-group show-search. */
 .sheet-search { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
 .sheet-pane > [data-chint-search-hidden] { display: none !important; }
@@ -216,10 +231,29 @@
 }
 .results chint-card-product[layout="desktop"] { padding: var(--chint-space-padding-lg); }
 .results chint-card-product::part(media) { background: var(--chint-color-bg-page); }
+/* Mientras baja la foto, el lugar se ve gris (2026-12-30): en blanco parecía que faltaba. */
+.results chint-card-product:has(> img[data-chint-loading])::part(media) { background: var(--chint-color-bg-soft); }
 .results:focus { outline: none; }
 /* Vista lista PROVISORIA: filas de product/related-row (Figma no tiene la vista Lista). */
 .results[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-sm); }
-.empty { grid-column: 1 / -1; margin: 0; color: var(--chint-color-text-tertiary); }
+.empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--chint-space-gap-md);
+  padding-block-start: var(--chint-space-padding-lg);
+  color: var(--chint-color-text-secondary);
+}
+.empty p { margin: 0; }
+.empty .empty-title { color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+.empty a { color: var(--chint-color-text-link); }
+.empty a:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+.empty-families { display: flex; flex-wrap: wrap; gap: var(--chint-space-gap-sm) var(--chint-space-gap-lg); margin: 0; padding: 0; list-style: none; }
+@media (hover: hover) and (pointer: fine) { .empty a:hover { color: var(--chint-color-text-link-hover); } }
 
 /* Paginación: solo los números, también en Mobile (2026-12-23: sin «Cargar más»; la cantidad,
    «Mostrando N de T», va debajo del título). Aire space/padding/xl (24 → 32). TODO (diseño): llevarlo a Figma. */
@@ -272,6 +306,9 @@
   .results[data-view="list"] { padding-inline: var(--chint-layout-gutter); }
   .empty { padding-inline: var(--chint-layout-gutter); }
 }
+
+/* Panel de filtros en Mobile: mismo alto en Lista y Detalle, para que no salte al entrar y volver (2026-12-30). */
+chint-filter-drawer { --chint-filter-drawer-size: 75dvh; }
 
 /* Vista lista: la miniatura del tamaño de la fila de Descargas (1,5 × space/80 = 120; Mobile, 80).
    TODO (token): sin semántico de 120. */

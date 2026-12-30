@@ -4,7 +4,7 @@ import './cta-contact.js';
 import '../button/button.js';
 import readme from './README.md?raw';
 
-const cta = ({ title, text, action = 'Contactar a un asesor', ...props }) => `<chint-cta-contact ${attrs(props)}>
+const cta = ({ title, text, action = 'Consultar con un asesor', ...props }) => `<chint-cta-contact ${attrs(props)}>
   <h2 slot="title">${title}</h2>
   <p slot="text">${text}</p>
   <chint-button slot="action" href="#" show-right-icon>${action}</chint-button>

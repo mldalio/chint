@@ -164,7 +164,7 @@
     border-radius: var(--chint-radius-xl) var(--chint-radius-xl) 0 0;
   }
   .handle { display: block; }
-  .body { gap: var(--chint-space-gap-md); padding: var(--chint-space-padding-md); }
+  .body { gap: var(--chint-space-gap-md); padding: var(--chint-space-padding-md); padding-block-end: calc(var(--chint-space-padding-md) + env(safe-area-inset-bottom, 0px)); }
   .image {
     inline-size: var(--chint-size-thumbnail);
     block-size: var(--chint-size-thumbnail);

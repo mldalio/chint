@@ -30,6 +30,9 @@ export class ChintMenuFamily extends ChintElement {
     const device = this.enumAttr('device', DEVICES, 'desktop');
     const el = (this._el = actionElement(this, this._el, [this._accent, this._label, this._chevron].filter(Boolean)));
     syncActionAttributes(this, el);
+    // Con aria-expanded (mega menú), Enter muestra el panel de la familia en lugar de navegar: se anuncia como botón.
+    if (el.localName === 'a' && this.hasAttribute('aria-expanded')) el.setAttribute('role', 'button');
+    else el.removeAttribute('role');
     el.dataset.device = device;
     const selected = this.hasAttribute('selected');
     el.toggleAttribute('data-selected', selected);

@@ -12,7 +12,7 @@ const ITEMS = [
 ];
 const suggestion = ([name, meta], props = '') =>
   `<chint-search-suggestion show-thumbnail href="#" ${props}>${name}<span slot="meta">${meta}</span></chint-search-suggestion>`;
-const footer = `<chint-search slot="footer" href="#">Ver todos los resultados para “contactor”</chint-search>`;
+const footer = `<chint-search slot="footer" href="#">Ver todos los resultados para «contactor»</chint-search>`;
 const panel = ({ items = ITEMS.map((i) => suggestion(i)).join(''), ...props } = {}) =>
   `<div style="inline-size:440px;max-inline-size:100%"><chint-search-results ${attrs(props)}>${items}${props['show-footer'] ? footer : ''}</chint-search-results></div>`;
 

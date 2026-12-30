@@ -6,9 +6,8 @@
   position: relative;
   z-index: 4;
   display: block;
+  /* El paso a la barra compacta es instantáneo (2026-12-30): animar alto y padding recalcula la página en cada cuadro. */
   block-size: var(--chint-layout-navbar-height);
-  /* TODO (diseño): duración sin token. */
-  transition: block-size 180ms ease;
 }
 /* Prueba 2026-12-22, sin Figma: al desplazar, la barra baja a 64
    (padding sm × 2 + button/icon md: icon/lg + padding sm-md × 2). */
@@ -34,7 +33,6 @@ p { margin: 0; }
   border-block-end: var(--chint-border-default) solid var(--chint-color-border-default);
   /* Sombra leve elevation/card, combinada con el borde inferior (set navbar, 2026-12-04). */
   box-shadow: var(--chint-elevation-card);
-  transition: block-size 180ms ease;
 }
 .container {
   display: flex;
@@ -45,7 +43,6 @@ p { margin: 0; }
   margin-inline: auto;
   padding-block: var(--chint-space-padding-md) calc(var(--chint-space-padding-md) - var(--chint-border-default));
   padding-inline: var(--chint-layout-gutter);
-  transition: padding 180ms ease;
 }
 :host([data-chint-compact]) .container {
   padding-block: var(--chint-space-padding-sm) calc(var(--chint-space-padding-sm) - var(--chint-border-default));
@@ -332,12 +329,6 @@ p { margin: 0; }
 @media (max-width: 47.99em) {
   .container { padding-inline: var(--chint-space-padding-md); }
 }
-@media (prefers-reduced-motion: reduce) {
-  :host,
-  .bar,
-  .container { transition: none; }
-}
-
 /* ── Drawer ────────────────────────────────────── */
 .drawer {
   box-sizing: border-box;
@@ -405,7 +396,7 @@ p { margin: 0; }
   flex: none;
   display: grid;
   gap: var(--chint-space-gap-lg);
-  padding-block: var(--chint-space-padding-md) var(--chint-space-padding-xl);
+  padding-block: var(--chint-space-padding-md) calc(var(--chint-space-padding-xl) + env(safe-area-inset-bottom, 0px));
   padding-inline: var(--chint-space-padding-md);
   background: var(--chint-color-bg-page);
 }
@@ -447,7 +438,6 @@ p { margin: 0; }
     border-radius: var(--chint-radius-xl);
     background: none;
     box-shadow: none;
-    transition: inset 180ms ease;
   }
   /* El fondo va en un pseudoelemento: un backdrop-filter en .bar volvería a .bar el bloque contenedor del velo fijo. */
   :host([overlay]) .bar::before {
@@ -519,6 +509,5 @@ p { margin: 0; }
   :host([overlay]) .area-body { padding-inline-end: var(--chint-space-padding-lg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  :host([overlay]) .bar,
   :host([overlay]) .bar::before { transition: none; }
 }

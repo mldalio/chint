@@ -1,6 +1,6 @@
 // <chint-card-family> · Figma: card/family (625:3121). Ver README.md.
 // Card de familia o subfamilia: título, detalle (cantidad de productos), imagen y flecha. Toda la card es un link.
-// Size sm (mega menú) o md (secciones «Explorar por familia»); Layout Trailing (imagen al final) o Leading (al principio).
+// Size sm (mega menú) o md (secciones «Explorá por familia»); Layout Trailing (imagen al final) o Leading (al principio).
 // State Hover es :hover. Si no llega imagen por el slot "image", no se dibuja el recuadro.
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';

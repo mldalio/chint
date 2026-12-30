@@ -7,7 +7,7 @@ Figma: [search/results-heading · 1178:15256](https://www.figma.com/design/nXF3n
 
 ```html
 <chint-search-results-heading show-description>
-  <h1 slot="title">Resultados para “Contactor”</h1>
+  <h1 slot="title">Resultados para «Contactor»</h1>
   <span slot="description">87 resultados en total</span>
 </chint-search-results-heading>
 ```

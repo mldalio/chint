@@ -17,6 +17,7 @@ import '../search-bar/search-bar.js';
 import '../search-suggestion/search-suggestion.js';
 import '../search/search.js';
 import '../logo/logo.js';
+import { guardScroll } from '../../base/scroll-guard.js';
 import '../menu-primary/menu-primary.js';
 import '../menu-family/menu-family.js';
 import '../card-family/card-family.js';
@@ -45,9 +46,9 @@ const T = {
   seeAll: 'Ver todo',
   products: (n) => `${n} ${n === 1 ? 'producto' : 'productos'}`,
   // Flujo Buscador general (406:1261) y descripción de search/bar.
-  searchAll: (q) => `Ver todos los resultados para “${q}”`,
+  searchAll: (q) => `Ver todos los resultados para «${q}»`,
   searchPlaceholderShort: 'Código o modelo',
-  noResults: (q) => `No encontramos productos para “${q}”. Probá con otro código o modelo.`,
+  noResults: (q) => `No encontramos productos para «${q}». Probá con otro código o modelo.`,
   suggestions: 'Sugerencias',
 };
 // Esqueleto solo si la respuesta tarda más de 300 ms (flujo 406:1261 · 3 · Cargando).
@@ -124,6 +125,11 @@ export class ChintNavbar extends ChintElement {
       this.closeMega();
       this.closeSearch();
     });
+    // La página de atrás no se desplaza con un panel abierto.
+    for (const node of [this._scrim, this._mega, this._searchPanel]) guardScroll(node);
+    this._mega.addEventListener('keydown', (e) => this._onMegaKey(e));
+    // El foco que pasa a otro ítem de la barra cierra el mega menú.
+    container.addEventListener('focusin', (e) => { if (!e.composedPath().includes(this._productsItem)) this.closeMega(); });
     const header = el('header', { class: 'bar', part: 'bar' }, this._scrim, container, this._mega, this._searchPanel);
 
     // ── Drawer (Mobile y Tablet) ──
@@ -165,6 +171,8 @@ export class ChintNavbar extends ChintElement {
     this._onKey = (e) => {
       if (e.key !== 'Escape') return;
       if (!this._mega.hidden) {
+        // Desde el panel de una familia, Esc vuelve a la familia; desde la lista, cierra.
+        if (this._inArea()) { this._focusFamily(this._selected); return; }
         this.closeMega();
         this._productsItem?.focus();
       } else if (!this._searchPanel.hidden) {
@@ -428,6 +436,13 @@ export class ChintNavbar extends ChintElement {
         this._productsItem = item;
         this._productsLink = a;
         item.addEventListener('click', () => (this._mega.hidden ? this.openMega() : this.closeMega()));
+        // El panel está después de toda la barra en el DOM: con teclado se entra directo desde Productos.
+        item.addEventListener('keydown', (e) => {
+          const down = e.key === 'ArrowDown';
+          if (!down && (e.key !== 'Tab' || e.shiftKey || this._mega.hidden)) return;
+          if (this._mega.hidden) this.openMega();
+          if (this._focusFamily(this._selected ?? 0)) e.preventDefault();
+        });
       }
       this._menu.append(el('li', {}, item));
       // Mobile: Productos abre el Nivel 1.
@@ -462,6 +477,17 @@ export class ChintNavbar extends ChintElement {
       const select = () => this._selectFamily(i);
       item.addEventListener('pointerenter', select);
       item.addEventListener('focusin', select);
+      // Con mouse, el clic va a la familia. Con el dedo o el teclado no hay hover: el toque muestra sus subfamilias y
+      // Enter entra al panel; a la familia se va con «Ver todo» (2026-12-30).
+      let pointer = '';
+      item.addEventListener('pointerdown', (e) => { pointer = e.pointerType; });
+      item.addEventListener('click', (e) => {
+        const type = e.detail === 0 ? '' : pointer;
+        if (type === 'mouse' || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        select();
+        if (!type) this._areaSeeAll.focus();
+      });
       return el('li', {}, item);
     }));
     this._level1.replaceChildren(...data.map((fam, i) => {
@@ -513,13 +539,54 @@ export class ChintNavbar extends ChintElement {
     if (this._selected === i) return;
     this._selected = i;
     const fam = this._data[i];
-    [...this._families.children].forEach((li, j) => li.firstElementChild.toggleAttribute('selected', j === i));
+    [...this._families.children].forEach((li, j) => {
+      li.firstElementChild.toggleAttribute('selected', j === i);
+      li.firstElementChild.setAttribute('aria-expanded', String(j === i));
+    });
     this._areaTitle.textContent = fam.name;
     this._areaSeeAll.setAttribute('href', fam.href);
     // Mega menú: lista en vez de cards (prueba 2026-12-29).
     this._cards.replaceChildren(...fam.families.map((f) => el('li', {}, this._row(f))));
     this._cards.parentElement.scrollTop = 0;
     this._syncAreaScroll();
+  }
+
+  // ── Teclado del mega menú ──
+  /** El foco está en el panel de la familia (no en la lista de familias). */
+  _inArea() { return this._areaBody.contains(this.shadowRoot.activeElement); }
+
+  _focusFamily(i) {
+    const item = this._families.children[i]?.firstElementChild;
+    item?.focus();
+    return Boolean(item);
+  }
+
+  /**
+   * Lista de familias: ↑ ↓ recorren, → o Enter entran al panel. Panel: ↑ ↓ recorren, ← o Esc vuelven a la familia.
+   * Tab sigue el orden que se ve: Productos → familias → panel → ítem siguiente de la barra.
+   */
+  _onMegaKey(e) {
+    const active = this.shadowRoot.activeElement;
+    const families = [...this._families.children].map((li) => li.firstElementChild);
+    const panel = [this._areaSeeAll, ...this._cards.querySelectorAll('a')];
+    const inArea = this._inArea();
+    const items = inArea ? panel : families;
+    const i = items.indexOf(active);
+    if (i < 0) return;
+    let next = null;
+    if (e.key === 'ArrowDown') next = items[Math.min(i + 1, items.length - 1)];
+    else if (e.key === 'ArrowUp') next = items[Math.max(i - 1, 0)];
+    else if (e.key === 'ArrowRight' && !inArea) next = this._areaSeeAll;
+    else if (e.key === 'ArrowLeft' && inArea) next = families[this._selected];
+    else if (e.key === 'Tab' && e.shiftKey) {
+      if (inArea && i === 0) next = families[this._selected];
+      else if (!inArea && i === 0) next = this._productsItem;
+    } else if (e.key === 'Tab' && inArea && i === items.length - 1) {
+      next = this._productsItem.closest('li').nextElementSibling?.firstElementChild ?? this._searchButton;
+    }
+    if (!next) return;
+    e.preventDefault();
+    next.focus();
   }
 
   _fillLevel2(i) {

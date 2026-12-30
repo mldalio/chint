@@ -1380,3 +1380,35 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - Los campos para escribir quedan en 16 en Mobile: con menos, iOS hace zoom al tocarlos. Incluye el email del newsletter, que estaba en 14.
 - card/blog-article: los códigos del título («NXR-25») ya no se parten en el guion.
 - Cargada en las variables de Figma (nueve primitivos nuevos y 2 · Semantic · Type) y exportada al repo. La tipografía sigue como override: CHINTinno no está instalada en Figma.
+
+## 2026-12-30 · Panel de filtros igual en Productos y Blog (Tablet y Mobile)
+
+- Pedido de Laura: los paneles de filtros de 04 Productos y 08 Blog no eran iguales. Se probaron con caja gris, sin caja y con líneas en todas las filas; quedó sin caja y con línea `color/border/subtle` solo entre titulares (filas de la Lista en Productos, grupos en el Blog), nunca entre opciones.
+- **Se elige una** → filter/option None, con fondo `color/bg/brand-subtle` (Familia y Subfamilia dejan el radio). **Se eligen varias** → Checkbox.
+- **Hasta 2 grupos cortos** → una pantalla (Blog). **3 o más, o listas largas** → Lista y Detalle (Productos).
+- 08 Blog en Mobile: el buscador pasa a Layout=Compact y el botón Filtros a md (48), como 04 Productos. Antes usaba el buscador de Desktop y el botón lg (56).
+
+## 2026-12-30 · Portadas y títulos de sección iguales en Mobile
+
+- Pedido de Laura: en Mobile, el título y la bajada de las portadas van a la izquierda en todas las páginas (05 Descargas y 07 Nosotros estaban centradas). Desktop y Tablet no cambian.
+- 07 Nosotros: los títulos de sección pasan de 28 a 22 en Mobile (`role/heading-2`), como el resto. 01 Home sigue en 28 donde usa section/heading lg.
+
+## 2026-12-30 · Migas en todas las páginas
+
+- Pedido de Laura: todas las páginas llevan migas y el primer nivel es siempre «Inicio», menos 01 Home. Se suman en 05 Descargas (portada), 07 Nosotros, 08 Blog (reemplaza «sin migas», 2026-12-16) y 09 Contacto; las internas de Descargas dejan de arrancar en «Descargas».
+- En las portadas las arma el componente (`src/components/breadcrumbs/hero-crumbs.js`), en `color/text/inverse`, como 04 Productos. El HTML de Webflow no cambia.
+
+## 2026-12-30 · Auditoría de UX: Descargas, Productos, mega menú y Blog (prueba)
+
+- Pedido de Laura: probar los cambios de la auditoría en una rama aparte. **Aprobado** por Laura el 2026-12-30: pasa a `main`.
+- **ZIP con avance:** `<chint-download-progress>` muestra qué se baja y cuánto falta, con Cancelar, Reanudar y Reintentar. No es un modal: se puede seguir buscando mientras baja.
+- **05 Descargas:** el buscador busca en todas las familias y la familia queda como filtro del resultado. «Descargar ficha» baja el PDF en vez de abrir otra pestaña.
+- **05 Descargas, buscador:** pedido de Laura: sin resultados en vivo. Al escribir muestra sugerencias como el navbar; la lista cambia con Enter o «Ver todos los resultados». Una sugerencia abre las descargas del producto.
+- **04 Productos y 08 Blog, buscador:** pedido de Laura: igual que Descargas (reemplaza la búsqueda en vivo del 2026-12-09). En Productos una sugerencia lleva a la ficha; en el Blog se sugieren publicaciones.
+- **05 Descargas, filtros:** pedido de Laura: sin × ni check. Queda solo la flecha y «Todas…» quita el filtro. `clearable` pasa a llamarse `filter`.
+- **Botón Atrás:** en Descargas, Productos y Blog deshace el último filtro, página o búsqueda.
+- **Sin resultados:** siempre con una salida (sugerencia, familias, borrar o asesor).
+- **Mega menú:** se recorre con teclado y, en pantallas táctiles, el primer toque muestra la familia.
+- **Desplegables en Mobile y Tablet:** se abren en un `<dialog>` con foco atrapado.
+- **Textos:** «Consultar con un asesor» y «Explorá por familia» en todo el sitio; comillas « ».
+- El tag de tipo del blog pasa de `color/text/muted` a `color/text/tertiary` (contraste AA).

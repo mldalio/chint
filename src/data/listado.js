@@ -105,7 +105,7 @@ export async function getListing({ category = null, family = null, query = '' } 
     return {
       level: 'all',
       query: q,
-      title: `Resultados para “${q}”`,
+      title: `Resultados para «${q}»`,
       breadcrumbs: [...crumbs, { label: 'Productos', href: '/productos' }, { label: 'Resultados' }],
       nav: { title: 'Familia', options: inFound.map((m) => ({ label: macroName(m.code), count: m.count, href: withQuery(familyHref(skuToSlug(m.code))) })) },
       filters: attributeFilters(found),

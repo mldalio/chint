@@ -27,7 +27,7 @@ export default {
     size: { control: 'inline-radio', options: ['md', 'sm'], description: 'md 58 (formularios) · sm 48 (barra de resultados)' },
     fill: { control: 'boolean', description: 'Relleno gris plano (bg/subtle) sin borde ni sombra, como los campos del formulario de Contacto; hover y foco pasan a blanco. Un formulario puede pedir otro gris con --chint-field-fill. Sin propiedad en Figma todavía' },
     open: { control: 'boolean' },
-    clearable: { control: 'boolean', description: 'Con valor elegido muestra × para quitarlo (vuelve a la opción de valor vacío)' },
+    filter: { control: 'boolean', description: 'Filtro de una página: con valor elegido, línea y texto azul. Se quita eligiendo la primera opción (valor vacío)' },
     searchable: { control: 'boolean', description: 'Buscador dentro del menú' },
     sheet: { control: 'boolean', description: 'Por debajo de 1024, las opciones se abren desde abajo' },
     name: { control: 'text', description: 'Nombre del campo en un <form>' },
@@ -61,23 +61,23 @@ export const Variants = {
 /**
  * Filtros de 05 Descargas (2026-12-29, sin Figma).
  *
- * - **clearable**: con un valor elegido, línea y texto azul, sin flecha, y × para quitarlo.
+ * - **filter**: con un valor elegido, línea y texto azul. Se quita eligiendo la primera opción («Todas…»); las opciones van con `hide-check`.
  * - **type chip**: la variante de la fila que se desliza en Mobile y Tablet.
  * - **searchable**: buscador dentro del menú.
- * - **sheet**: por debajo de 1024 las opciones se abren desde abajo (probar con viewport Mobile).
+ * - **sheet**: por debajo de 1024 las opciones se abren desde abajo en un panel modal, con título y Cerrar (probar con viewport Mobile).
  */
 export const Filters = {
   // Falso positivo: axe no ve el rol que la opción recibe por ElementInternals (auditoría 05 §4.1).
   parameters: { a11y: { config: { rules: [{ id: 'aria-required-children', enabled: false }] } } },
   render: () => {
-    const picked = OPTIONS.map((o, i) => option(o, i === 1 ? 'selected' : '')).join('');
-    const none = option(['', 'Familia'], 'selected') + OPTIONS.slice(1).map((o) => option(o)).join('');
+    const picked = option(['', 'Todas las familias'], 'hide-check') + OPTIONS.slice(1).map((o, i) => option(o, i === 0 ? 'selected hide-check' : 'hide-check')).join('');
+    const none = option(['', 'Todas las familias'], 'selected hide-check') + OPTIONS.slice(1).map((o) => option(o, 'hide-check')).join('');
     return room(grid([
-      ['clearable · sin elegir', dropdown({ label: 'Familia', 'show-label': true, size: 'sm', clearable: true, options: none })],
-      ['clearable · elegido', dropdown({ label: 'Familia', 'show-label': true, size: 'sm', clearable: true, options: picked })],
+      ['filter · sin elegir', dropdown({ label: 'Familia', 'show-label': true, size: 'sm', filter: true, options: none })],
+      ['filter · elegido', dropdown({ label: 'Familia', 'show-label': true, size: 'sm', filter: true, options: picked })],
       ['chip · sin elegir', dropdown({ label: 'Familia', type: 'chip', sheet: true, options: none })],
-      ['chip · elegido', dropdown({ label: 'Familia', type: 'chip', sheet: true, clearable: true, options: picked })],
-      ['searchable · abierto', dropdown({ label: 'Familia', 'show-label': true, size: 'sm', searchable: true, open: true, options: picked })],
+      ['chip · elegido', dropdown({ label: 'Familia', type: 'chip', sheet: true, options: picked })],
+      ['searchable · abierto', dropdown({ label: 'Familia', 'show-label': true, size: 'sm', filter: true, searchable: true, open: true, options: picked })],
     ], { min: 300, gap: 24, cellHeight: 340 }), 0);
   },
 };

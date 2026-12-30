@@ -5,7 +5,6 @@
 .link {
   box-sizing: border-box;
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--chint-space-gap-sm);
   padding: var(--chint-space-padding-md);
@@ -13,7 +12,9 @@
   text-decoration: none;
   border-radius: var(--chint-radius-sm);
 }
-.label { overflow-wrap: anywhere; }
+/* La flecha queda siempre junto al texto: si no entra en una línea, baja el texto y no la flecha. */
+.label { min-width: 0; overflow-wrap: anywhere; }
+.icon { flex: none; }
 
 .link:focus-visible {
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);

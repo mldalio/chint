@@ -85,6 +85,13 @@
 @media (min-width: 64em) {
   .hero-content { padding-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-5xl)); }
 }
+/* Migas (2026-12-30): arriba a la izquierda, a la altura de las de 04 Productos, sin sumar alto a la portada centrada. En
+   Mobile van en el flujo, sobre el título. */
+.hero-content { position: relative; }
+.hero-crumbs { position: absolute; inset-block-start: var(--chint-space-padding-xl); inset-inline: var(--chint-layout-gutter); text-align: start; }
+@media (min-width: 64em) {
+  .hero-crumbs { inset-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-xl)); }
+}
 /* Mismo alto que la portada de 05 Descargas (2026-12-29): la tarjeta de datos se monta sobre la onda, sin sumar
    alto a la portada. */
 .hero-text {
@@ -251,6 +258,15 @@
 
 /* ---------- Mobile (≤ 767) ---------- */
 @media (max-width: 767px) {
+  /* Portada a la izquierda, como las demás, y títulos de sección en role/heading-2 (22) en vez de heading-1, el tamaño
+     de las otras páginas (2026-12-30). section/heading size=lg no cambia: 01 Home lo sigue usando a 28. */
+  .hero-content { align-items: stretch; padding-block-start: var(--chint-space-padding-xl); text-align: start; }
+  .hero-crumbs { position: static; margin-block-end: var(--chint-space-gap-sm); }
+  .hero-text { align-items: flex-start; }
+  ::slotted(chint-section-heading) {
+    --chint-type-heading-1-size: var(--chint-type-heading-2-size);
+    --chint-type-heading-1-leading: var(--chint-type-heading-2-leading);
+  }
   .box { margin: var(--chint-space-padding-sm); }
   .actions { flex-direction: column; align-self: stretch; gap: var(--chint-space-gap-sm); }
   .actions ::slotted(*) { inline-size: 100%; }

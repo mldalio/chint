@@ -12,10 +12,11 @@ El estado sale de la URL (`docs/urls.md`):
 | --- | --- | --- |
 | Inicial | `/descargas` | Encabezado de búsqueda → catálogo general y lista de productos (download-tile horizontal) → «Explorá por tipo de documento» → «Explorá por familia» (carrusel de cards con foto) → preguntas frecuentes → CTA (2026-12-28). |
 | Con resultados | `?q=NXC-25` · `?familia=riel-din` · `&subfamilia=…` · `&producto=…` · `?ver=todos` | Con familia o `ver=todos`, portada; con texto buscado, migas y buscador (sin foto) → filtros (columna en Desktop; fila que se desliza en Mobile y Tablet) + título, cantidad y lista de filas. «Ver descargas» abre modal/product-downloads. → CTA. |
-| Con resultados · por tipo | `?tipo=ficha-tecnica` · `manual` · `certificado` · `plano-cad` · `catalogo` · `folleto` | Portada con el nombre del tipo. Fichas técnicas: una fila por documento con «Descargar ficha» y, con familia o búsqueda, «Descargar todas las fichas» (ZIP). Los demás tipos todavía no tienen archivos: «Aún no vienen estos documentos de la base». Escribir el nombre del tipo en el buscador aplica el filtro. |
+| Con resultados · por tipo | `?tipo=ficha-tecnica` · `manual` · `certificado` · `plano-cad` · `catalogo` · `folleto` | Portada con el nombre del tipo. Fichas técnicas: una fila por documento con «Descargar ficha» y, con familia o búsqueda, «Descargar todas las fichas» (ZIP). Los demás tipos todavía no tienen archivos: «Todavía no publicamos estos documentos. Pedíselos a un asesor.». Escribir el nombre del tipo en el buscador aplica el filtro. |
 | Sin resultados | `?q=NXC-25-220X` | Aviso «No encontramos documentos para «…»» con «¿Quisiste decir …?», ideas y acciones → «O explorá por familia» → CTA. |
 
-- La búsqueda del encabezado filtra en el lugar (sin recargar) y guarda `q` en la URL. Elegir una familia (card o filtro) guarda `familia`.
+- **Buscador (2026-12-30):** al escribir muestra sugerencias, como el del navbar: hasta 4 productos y «Ver todos los resultados». La lista no cambia hasta Enter o ese enlace. Una sugerencia abre las descargas de ese producto (modal/product-downloads). Flechas recorren, Esc cierra. Padding `space/padding/sm-md` · `lg`. Lógica en `../search-results/suggestions.js`.
+- La búsqueda es en todas las familias: al buscar se quitan los filtros de familia, y al vaciar el buscador vuelven. La familia queda como filtro del resultado; si ahí no hay nada, «Buscar en todas las familias (N)». Guarda `q` en la URL y suma una entrada al historial, como cada filtro.
 - «¿Quisiste decir …?»: el código recortado desde el final hasta que hay resultados («NXC-25-220X» → «NXC-25»), como pide la idea «Probá solo con el modelo». Sin sugerencia, la línea y el botón no se muestran.
 
 ```html
@@ -35,14 +36,14 @@ El estado sale de la URL (`docs/urls.md`):
   <chint-cta-contact slot="cta">
     <h2 slot="title">¿No encontrás el documento que buscás?</h2>
     <p slot="text">Escribinos con el código o modelo del producto y te ayudamos a encontrarlo.</p>
-    <chint-button slot="action" href="/contacto" show-right-icon>Contactar a un asesor</chint-button>
+    <chint-button slot="action" href="/contacto" show-right-icon>Consultar con un asesor</chint-button>
   </chint-cta-contact>
 </chint-downloads-page>
 ```
 
 > **Fila de resultados (exploración 2026-12-17, sin nodo en Figma; con botón desde 2026-12-18).** Fila separada solo por una línea inferior, con miniatura de 120 (`size/thumbnail-lg` × 1,5, sin token; en Mobile cuadrada, a la izquierda, con el botón Secondary sm debajo del texto), código `role/body-lg-strong` (link a la ficha), descripción `role/body` en `text/secondary` (hasta 2 líneas) y button Secondary md: «Ver descargas» (modal) o «Descargar ficha» con `download`. Sin pastillas: el título de la lista ya dice el tipo de documento (2026-12-29).
 >
-> **Filtros** (2026-12-29, sin Figma): Tipo de documento, Familia, Subfamilia y «Tipo de producto» (cuando la subfamilia lo tiene) son `field/dropdown` con `clearable`: elegido se ve con línea y texto azul y ×. Familia, Subfamilia y Tipo de producto tienen buscador. En Desktop van en la columna; en Mobile y Tablet, en una fila que se desliza (`type="chip"`) y abren desde abajo (`sheet`).
+> **Filtros** (2026-12-29, sin Figma): Tipo de documento, Familia, Subfamilia y «Tipo de producto» (cuando la subfamilia lo tiene) son `field/dropdown` con `filter`: elegido se ve con línea y texto azul, y se quita con la primera opción («Todas las familias»). Familia, Subfamilia y Tipo de producto tienen buscador. En Desktop van en la columna; en Mobile y Tablet, en una fila que se desliza (`type="chip"`) y abren desde abajo (`sheet`).
 >
 > **Portada** (2026-12-30): el banner de 04 Productos (migas, h1 `role/display-sm`, bajada `role/body-lg` y buscador), con la misma foto del encabezado. La lleva cada tipo de documento; sin tipo, la familia elegida («Riel DIN») o «Todos los documentos». Una búsqueda sin tipo va sin portada, para llegar antes a la lista. El h1 de la página (slot `title`) toma el nombre de la portada y vuelve a su texto en el estado inicial.
 >
@@ -50,16 +51,16 @@ El estado sale de la URL (`docs/urls.md`):
 >
 > **Sin «Ordenar por»** (2026-12-29): código A–Z o, con texto buscado, relevancia.
 >
-> **Descarga en ZIP:** necesita un tipo de documento y una familia o una búsqueda (sin eso serían las fichas de todo el catálogo). Los PDF se generan en el navegador y se juntan con `src/base/zip.js`.
+> **Descarga en ZIP:** necesita un tipo de documento y una familia o una búsqueda (sin eso serían las fichas de todo el catálogo). Los PDF se generan en el navegador y se juntan con `src/base/zip.js`. El avance va en [`<chint-download-progress>`](../download-progress/README.md), fijo abajo: progreso, Cancelar, Reanudar y Reintentar. La descarga sigue aunque cambien los filtros; al salir de la página el navegador avisa. «Descargar ficha» baja el PDF directo (2026-12-30).
 
-**Migas** (con resultados y sin resultados, 2026-12-29): Descargas / tipo de documento / familia / subfamilia / tipo de producto, o «Resultados para «…»». «Descargas» vuelve a la página inicial; no llevan «Inicio».
+**Migas** (con resultados y sin resultados, 2026-12-29): Inicio / Descargas / tipo de documento / familia / subfamilia / tipo de producto, o «Resultados para «…»». «Descargas» vuelve a la página inicial. Empiezan en «Inicio» y la página inicial lleva «Inicio / Descargas» (2026-12-30).
 
 ## Atributos
 
 | Atributo | Valores | Notas |
 | --- | --- | --- |
 | `href-template` | URL con `{slug}` | Ficha de cada producto. Por defecto `/productos/{slug}` (TODO: estructura de URL de la ficha). |
-| `contact-href` | URL | «Consultar a un asesor» del aviso sin resultados. Por defecto `/contacto`. |
+| `contact-href` | URL | «Consultar con un asesor» del aviso sin resultados. Por defecto `/contacto`. |
 | `results-href` | URL | Página de resultados del buscador general. Sin él, no se muestra «¿Buscabas un producto? Buscar «…» en todo el sitio» (TODO equipo). |
 
 ## Slots
@@ -67,7 +68,7 @@ El estado sale de la URL (`docs/urls.md`):
 | Slot | Contenido | Notas |
 | --- | --- | --- |
 | `hero-image` | `<img alt="">` | Foto de fondo del encabezado (decorativa), con velo `color/bg/brand` y la onda de marca (SVG de Figma, dentro del componente). |
-| `title` · `lead` | `<h1>` · `<p>` | `role/heading-2` y `role/body` en `color/text/inverse`, centrados. |
+| `title` · `lead` | `<h1>` · `<p>` | `role/heading-2` y `role/body` en `color/text/inverse`, centrados; en Mobile, a la izquierda (2026-12-30). |
 | `downloads` | `<chint-download-tile layout="horizontal">` | Catálogo general y lista de productos, apenas debajo del buscador. Solo en el estado inicial. TODO (equipo): URL de los archivos. |
 | `types-heading` | section/heading | «Explorá por tipo de documento». |
 | `families-heading` · `families-empty-heading` | section/heading | El primero en el estado inicial; el segundo («O explorá por familia») en el sin resultados. |

@@ -10,7 +10,7 @@ Listado del blog. Las publicaciones llegan como `<chint-card-blog-article>` en e
   <h1 slot="title">Blog</h1>
   <p slot="lead">Guías, videos y notas técnicas…</p>
   <chint-card-blog-article slot="posts" data-chint-type="video" data-chint-family="comando-motor" data-chint-featured href="/blog/…">…</chint-card-blog-article>
-  <chint-section-heading slot="families-heading"><h2 slot="title">Explorar por familia</h2></chint-section-heading>
+  <chint-section-heading slot="families-heading"><h2 slot="title">Explorá por familia</h2></chint-section-heading>
   <p slot="families-lead">…</p>
 </chint-blog-page>
 ```
@@ -19,16 +19,16 @@ Listado del blog. Las publicaciones llegan como `<chint-card-blog-article>` en e
 
 | Slot / atributo | Qué |
 | --- | --- |
-| `hero-image`, `title` (h1), `lead` | Portada (2026-12-30): el banner de 04 Productos, `color/bg/brand` con la foto a la derecha y la onda de marca, h1 `role/display-sm`, bajada `role/body-lg` en `color/text/inverse` y el buscador (search/bar md). Sin migas (2026-12-16). Sin foto queda el azul con la onda. |
+| `hero-image`, `title` (h1), `lead` | Portada (2026-12-30): el banner de 04 Productos, `color/bg/brand` con la foto a la derecha y la onda de marca, h1 `role/display-sm`, bajada `role/body-lg` en `color/text/inverse` y el buscador (search/bar md). Con migas «Inicio / Blog» (2026-12-30; antes sin migas, 2026-12-16). Sin foto queda el azul con la onda. |
 | `posts` | Cards de publicación. `data-chint-type`: `article` · `video` · `guide`; `data-chint-family`: slug de Macro_Familia; `data-chint-featured`: destacada (Size=Featured arriba, solo sin filtros). |
-| `families-heading`, `families-lead` | Banda «Explorar por familia» (card/family md Leading con nombre e imagen de `src/data/familias.js`; solo familias con publicaciones). |
+| `families-heading`, `families-lead` | Banda «Explorá por familia» (card/family md Leading con nombre e imagen de `src/data/familias.js`; solo familias con publicaciones). |
 
 ## Comportamiento
 
-- Filtros de selección única (filter/option Control=None): Tipo de contenido y Familia, con cantidades según los demás filtros; las opciones sin resultados se ocultan. Grupos con + y − e ícono glass (`file-text` · `layout-grid`), como 04 Productos; las opciones van sin ícono (2026-12-30). El buscador filtra por el texto de las cards.
-- Estado en la URL: `?tipo=`, `?familia=`, `?q=`. De a 9 publicaciones con «Ver más».
+- Filtros de selección única (filter/option Control=None): Tipo de contenido y Familia, con cantidades según los demás filtros; las opciones sin resultados se ocultan. Grupos con + y − e ícono glass (`file-text` · `layout-grid`), como 04 Productos; las opciones van sin ícono (2026-12-30). El buscador muestra hasta 4 publicaciones al escribir (llevan al detalle) y «Ver todos los resultados»; la grilla cambia con Enter o ese enlace (2026-12-30; antes en vivo). Busca en el texto de todas las cards: tipo y familia se quitan al buscar y vuelven al vaciar.
+- Estado en la URL: `?tipo=`, `?familia=`, `?q=`. De a 9 publicaciones con «Ver más». Cada filtro suma una entrada al historial: Atrás lo deshace (2026-12-30). La cantidad de publicaciones se ve y se anuncia (`role="status"`); «Ver más» lleva el foco a la primera nueva. Sin resultados: «Borrar búsqueda» o «Borrar filtros».
 - Si la página usa `<chint-navbar overlay>`, desde 1024 la portada sube detrás de la barra y suma `layout/navbar-height` arriba.
-- Por debajo de 1024: botón Filtros (el buscador está en la portada) que abre `<chint-filter-drawer>`; grilla de 2 columnas (1 en Mobile). En el drawer nada se aplica al tocar una opción (2026-12-28, como 04 Productos): «Ver N resultados» aplica el borrador; cerrar con ×, Esc o el velo lo descarta y «Borrar filtros» lo vacía sin aplicarlo.
+- Por debajo de 1024: botón Filtros (el buscador está en la portada) que abre `<chint-filter-drawer>`; grilla de 2 columnas (1 en Mobile). El botón es el de results/toolbar (Secondary md, 48) y, en Mobile, el buscador va en Layout=Compact, como 04 Productos y 05 Descargas. El drawer muestra los dos grupos en una pantalla, sin caja (Type=Divider), con una línea `color/border/subtle` entre ellos (2026-12-30). En el drawer nada se aplica al tocar una opción (2026-12-28, como 04 Productos): «Ver N resultados» aplica el borrador; cerrar con ×, Esc o el velo lo descarta y «Borrar filtros» lo vacía sin aplicarlo. El botón muestra cuántos filtros hay y, al lado, un chip por filtro para quitarlo (2026-12-30).
 
 ## Pendientes (TODO)
 

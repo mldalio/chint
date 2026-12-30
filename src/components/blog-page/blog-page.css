@@ -1,5 +1,5 @@
 /* <chint-blog-page> · Figma: 08 Blog, «Blog - Viewports» (1234:32179). Solo tokens semánticos.
-   Contenido con layout/gutter y layout/max-width (como 07 Nosotros); «Explorar por familia» a sangre en color/bg/subtle. */
+   Contenido con layout/gutter y layout/max-width (como 07 Nosotros); «Explorá por familia» a sangre en color/bg/subtle. */
 :host { display: block; min-inline-size: 0; background: var(--chint-color-bg-page); }
 [hidden] { display: none !important; }
 
@@ -12,7 +12,7 @@
 }
 
 /* ── Portada (2026-12-30): mismo banner que 04 Productos ── */
-.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--chint-color-bg-brand); }
+.hero { position: relative; z-index: 2; isolation: isolate; background: var(--chint-color-bg-brand); }
 .hero-bg { position: absolute; inset-block: 0; inset-inline: 35% 0; z-index: -2; }
 .hero-bg::after {
   content: "";
@@ -21,8 +21,8 @@
   background: linear-gradient(to right, var(--chint-color-bg-brand), color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-scrim) * 100%), transparent) 60%);
 }
 ::slotted([slot="hero-image"]) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; filter: grayscale(1); }
-.wave { position: absolute; inset-inline: 0; inset-block-end: 0; z-index: -1; line-height: 0; pointer-events: none; }
-.wave svg { display: block; inline-size: 100%; block-size: auto; }
+.wave { position: absolute; inset: 0; z-index: -1; display: flex; align-items: flex-end; overflow: hidden; line-height: 0; pointer-events: none; }
+.wave svg { display: block; flex: none; inline-size: 100%; block-size: auto; }
 .hero-content { padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-3xl); }
 .hero-text { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); padding-block: var(--chint-space-padding-2xl) var(--chint-space-padding-lg); }
 /* Desde 1024 el navbar en cápsula (overlay) flota encima. */
@@ -94,13 +94,16 @@
   .grid { gap: var(--chint-space-gap-xl); }
 }
 
-.status { margin: var(--chint-space-gap-xl-2xl) 0 0; color: var(--chint-color-text-tertiary); }
+/* Cantidad de publicaciones; sin resultados, el aviso en el mismo lugar y el botón para salir. */
+.count { margin: 0 0 var(--chint-space-gap-lg); color: var(--chint-color-text-secondary); overflow-wrap: anywhere; }
+.count[data-empty] { margin-block-end: var(--chint-space-gap-md); color: var(--chint-color-text-primary); }
+.clear { align-self: flex-start; }
 
 /* «Ver más»: button Secondary md, centrado debajo de la grilla. */
 .paging { display: flex; justify-content: center; margin-block-start: var(--chint-space-gap-3xl); }
 .paging:has(> .more[hidden]) { display: none; }
 
-/* ── Explorar por familia ──
+/* ── Explorá por familia ──
    Banda color/bg/subtle. Figma: padding 120 arriba y abajo, encabezado → cards 48, cards 3 por fila con gap 16.
    TODO (token): 120 sin token (se usa space/section/lg, 128) y gap 6 del encabezado (se usa space/gap/sm). */
 .families { background: var(--chint-color-bg-subtle); }
@@ -127,11 +130,18 @@
   gap: var(--chint-space-gap-md);
 }
 
+/* 2026-12-30: línea sutil entre los grupos del panel de filtros (los titulares), como la Lista de
+   04 Productos; las opciones no llevan. */
+chint-filter-drawer > chint-filter-group + chint-filter-group {
+  padding-block-start: var(--chint-space-padding-md);
+  border-block-start: var(--chint-border-default) solid var(--chint-color-border-subtle);
+}
+
 /* ---------- Tablet y Mobile (< 1024): buscador + Filtros arriba (filter/drawer), cards en 2 columnas ---------- */
 @media (max-width: 1023px) {
   .body { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-xl-2xl); }
   .groups { display: none; }
-  .toolbar { display: flex; }
+  .toolbar, .chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--chint-space-gap-sm); }
   .grid,
   .families-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

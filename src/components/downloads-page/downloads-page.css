@@ -18,12 +18,13 @@
    semántico propio; se usa opacity/scrim, que vale lo mismo. */
 .hero {
   position: relative;
+  /* Capa 2: las sugerencias del buscador salen de la portada y van sobre los resultados. */
+  z-index: 2;
   isolation: isolate;
-  overflow: hidden;
   background: var(--chint-color-bg-brand);
 }
 .hero-bg,
-.hero-bg::after { position: absolute; inset: 0; z-index: -1; }
+.hero-bg::after { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .hero-bg::after {
   content: "";
   z-index: 0;
@@ -38,13 +39,15 @@
 /* Onda decorativa (Figma «Recurso 3 1», 1440 × 288, pegada abajo y a todo el ancho). */
 .wave {
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
+  inset: 0;
   z-index: -1;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
   line-height: 0;
   pointer-events: none;
 }
-.wave svg { display: block; inline-size: 100%; block-size: auto; }
+.wave svg { display: block; flex: none; inline-size: 100%; block-size: auto; }
 
 .hero-content {
   box-sizing: border-box;
@@ -82,6 +85,19 @@
 /* search/bar Size=md. TODO (token): ancho de 960 sin variable; se usa 2 × layout/measure-wide (1040) como tope. */
 .hero-search { inline-size: 100%; max-inline-size: calc(2 * var(--chint-layout-measure-wide)); }
 .hero-search chint-search-bar { inline-size: 100%; }
+/* Migas (2026-12-30): arriba a la izquierda, a la altura de las de 04 Productos, sin sumar alto a la portada centrada. En
+   Mobile van en el flujo, sobre el título. */
+.hero-content { position: relative; }
+.hero-crumbs { position: absolute; inset-block-start: var(--chint-space-padding-xl); inset-inline: var(--chint-layout-gutter); text-align: start; }
+@media (min-width: 64em) {
+  .hero-crumbs { inset-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-xl)); }
+}
+/* Mobile (2026-12-30): título y bajada a la izquierda, como las demás portadas. */
+@media (max-width: 767px) {
+  .hero-content { align-items: stretch; padding-block-start: var(--chint-space-padding-xl); text-align: start; }
+  .hero-crumbs { position: static; }
+  .hero-text { align-items: flex-start; }
+}
 
 /* Con resultados o sin ellos (2026-12-29): sin foto, velo ni onda, solo el buscador a todo el ancho debajo de las migas.
    El título queda para lectores de pantalla. */
@@ -92,13 +108,14 @@
     padding-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-5xl));
   }
 }
-.hero[data-compact] { overflow: visible; background: none; }
+.hero[data-compact] { background: none; }
 .hero[data-compact] :is(.hero-bg, .wave) { display: none; }
 .hero[data-compact] .hero-content { gap: 0; padding-block: var(--chint-space-padding-lg) 0; }
 .hero[data-compact] .hero-text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 .hero[data-compact] .hero-search { max-inline-size: none; }
 
 /* Portada de cada sección (2026-12-30): como el banner de 04 Productos. */
+.hero[data-section] .hero-crumbs { position: static; }
 .hero[data-section] .hero-content { align-items: stretch; gap: 0; padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-3xl); text-align: start; }
 @media (min-width: 64em) {
   .hero[data-section][data-under-navbar] .hero-content { padding-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-xl)); }
@@ -111,19 +128,28 @@
   background: linear-gradient(to right, var(--chint-color-bg-brand) 35%, color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-scrim) * 100%), transparent));
 }
 .section-lead { margin: 0; color: var(--chint-color-text-inverse); }
-.hero-crumbs {
-  --chint-color-text-tertiary: var(--chint-color-text-inverse);
-  --chint-color-text-disabled: var(--chint-color-text-inverse);
-  --chint-color-text-brand: var(--chint-color-text-inverse);
-  --chint-color-text-link-hover: var(--chint-color-text-inverse);
-  --chint-color-border-focus: var(--chint-color-text-inverse);
-}
 
 /* Descargar todo (ZIP): botón y avance. */
 .bulk { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--chint-space-gap-md); }
 .bulk-count { margin: 0; margin-inline-end: auto; color: var(--chint-color-text-secondary); }
-.bulk-status { margin: 0; color: var(--chint-color-text-secondary); }
-.bulk-status:empty { display: none; }
+/* Aviso del ZIP (download-progress): fijo abajo a la derecha, capa 3 (DESIGN.md §2 · Capas); en Mobile, a todo el ancho. */
+.zip-panel {
+  position: fixed;
+  z-index: 3;
+  inset-block-end: calc(var(--chint-space-padding-md) + env(safe-area-inset-bottom, 0px));
+  inset-inline-end: var(--chint-layout-gutter);
+  inline-size: min(var(--chint-layout-measure), 100% - 2 * var(--chint-layout-gutter));
+}
+@media (max-width: 767px) {
+  .zip-panel { inset-inline: var(--chint-space-padding-md); inline-size: auto; }
+}
+/* Sin resultados con los filtros elegidos, o tipo sin documentos: texto y salida. */
+.list-none { display: flex; flex-direction: column; align-items: flex-start; gap: var(--chint-space-gap-md); }
+/* Esqueleto: filas con la forma de .drow. */
+.skeleton .drow-texts { align-self: center; }
+.skeleton .drow-texts .sk { max-inline-size: 100%; }
+.sk-act { flex: none; inline-size: calc(9 * var(--chint-space-padding-md)); }
+.skeleton .drow-thumb { background: var(--chint-color-bg-muted); }
 @media (min-width: 1024px) { .main > .toolbar { display: none; } }
 
 .status {
@@ -370,9 +396,10 @@ a.drow-title:focus-visible { outline: var(--chint-border-focus) solid var(--chin
 @media (max-width: 767px) {
   .family-grid { grid-template-columns: minmax(0, 1fr); }
   .results-body { padding-inline: 0; }
-  .toolbar, .bulk, .paging, .list-empty { padding-inline: var(--chint-layout-gutter); }
+  .toolbar, .bulk, .paging, .list-none, .list > .list-empty { padding-inline: var(--chint-layout-gutter); }
+  .skeleton .main > .sk { margin-inline-start: var(--chint-layout-gutter); }
   .bulk chint-button { inline-size: 100%; }
-  .list, .sk-rows { padding-inline: var(--chint-layout-gutter); }
+  .list { padding-inline: var(--chint-layout-gutter); }
   /* La acción baja debajo de los textos, a todo el ancho; miniatura de size/thumbnail-lg (80). */
   .drow { flex-wrap: wrap; align-items: flex-start; gap: var(--chint-space-gap-md); padding: var(--chint-space-padding-md) var(--chint-space-padding-none); }
   .drow-thumb { inline-size: var(--chint-size-thumbnail-lg); block-size: var(--chint-size-thumbnail-lg); padding: var(--chint-space-padding-xs); }
