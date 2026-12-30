@@ -503,7 +503,7 @@
 
 > Página 07 Nosotros (`145:2`), rediseño «About»: Desktop · 1440 (`855:88`), Desktop · 1920 (`932:27147`), Wide · 2560 (`932:27520`), Tablet (`932:28674`) y Mobile (`932:29036`). No es un componente de la página 00 Componentes: es la composición de la página. El frame «Nosotros — Desktop 1440» (`145:3`) es el wireframe viejo y no se construye.
 
-- `<chint-about-page>` con todo el texto por slots (h1 oculto a la vista, hero, Sobre CHINT, Coresa Group, blog y Accesos rápidos). Usa breadcrumbs, button, section/heading, card/family (grilla de categorías desde `src/data/familias.js`, sin detalle ni imagen), stat/item, card/blog-article y card/download. Demo: `demo/nosotros.html`.
+- `<chint-about-page>` con todo el texto por slots. Rehecho el 2026-12-29 (prueba): portada como 05 Descargas con h1 visible, tarjeta de datos sobre la portada, Sobre CHINT con el mapa, Nuestras líneas como la lista del mega menú (desde `src/data/familias.js`), Coresa Group, blog y Accesos rápidos. Usa button, text/eyebrow, section/heading, stat/item, badge/certification, world-map, card/blog-article y card/family. Demo: `demo/nosotros.html`.
 
 ## Descargas (página)
 

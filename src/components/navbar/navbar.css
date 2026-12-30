@@ -439,7 +439,9 @@ p { margin: 0; }
     --overlay-inset: var(--chint-layout-gutter);
     /* Arriba más pegado que a los costados (2026-12-29): space/padding/sm-md. */
     inset-block-start: var(--overlay-top, var(--chint-space-padding-sm-md));
-    inset-inline: var(--overlay-inset);
+    /* Ancho máximo del contenido (2026-12-29): la cápsula no pasa de layout/max-width y queda centrada, alineada con
+       el contenido de la página. El % es del ancho de la ventana (bloque contenedor del position: fixed). */
+    inset-inline: max(var(--overlay-inset), calc((100% - var(--chint-layout-max-width)) / 2));
     block-size: auto;
     border: 0;
     border-radius: var(--chint-radius-xl);
@@ -468,12 +470,12 @@ p { margin: 0; }
   }
   :host([overlay][data-chint-compact]) .logo-lg { display: inline-flex; }
   :host([overlay][data-chint-compact]) .logo-md { display: none; }
-  /* Al desplazar (2026-12-29): cápsula blanca (color/bg/page) con borde border/subtle y elevation/card; logo azul e
+  /* Al desplazar (2026-12-29): cápsula blanca (color/bg/page) con borde border/subtle y elevation/overlay (más presente que elevation/card, 2026-12-29); logo azul e
      ítems en el tono de siempre (los pone navbar.js). */
   :host([overlay][data-chint-compact]:not([data-chint-open])) .bar::before {
     background: var(--chint-color-bg-page);
     border: var(--chint-border-default) solid var(--chint-color-border-subtle);
-    box-shadow: var(--chint-elevation-card);
+    box-shadow: var(--chint-elevation-overlay);
   }
   /* El velo cubre toda la pantalla, también el fondo de la cápsula (pedido 2026-12-29). */
   :host([overlay]) .scrim { inset: 0; }

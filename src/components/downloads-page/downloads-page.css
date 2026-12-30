@@ -85,6 +85,13 @@
 
 /* Con resultados o sin ellos (2026-12-29): sin foto, velo ni onda, solo el buscador a todo el ancho debajo de las migas.
    El título queda para lectores de pantalla. */
+/* Prueba 2026-12-29: desde 1024 el navbar en cápsula flota sobre la foto (no reserva alto), así que la foto sube hasta
+   arriba de la pantalla y el texto baja layout/navbar-height. */
+@media (min-width: 64em) {
+  .hero:not([data-compact]) .hero-content {
+    padding-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-5xl));
+  }
+}
 .hero[data-compact] { overflow: visible; background: none; }
 .hero[data-compact] :is(.hero-bg, .wave) { display: none; }
 .hero[data-compact] .hero-content { gap: 0; padding-block: var(--chint-space-padding-lg) 0; }
