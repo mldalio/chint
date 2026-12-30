@@ -50,6 +50,7 @@ Figma: [field/dropdown · 1154:3601](https://www.figma.com/design/nXF3np2alZS19q
 - Como un `<select>`: si ninguna opción tiene `selected`, vale la primera que se puede elegir.
 - Sin etiqueta propia (por ejemplo dentro de `<chint-variant-selector>`), toma como nombre accesible la propiedad `fallbackLabel`, que pone el contenedor.
 - `focus()` lleva el foco al control (el host no es enfocable). Lo usa la ficha para devolver el foco al cambiar de variante (2026-12-23).
+- Error de un formulario: con `aria-invalid="true"` en el host, el control interno también lo informa, y la propiedad `describedByElements` (array con el elemento del mensaje) lo vincula para lectores de pantalla (2026-12-30).
 - El menú se abre 8 px debajo del control, con su mismo ancho, en la capa 2 (DESIGN.md §2 · Capas).
 
 ## Tokens

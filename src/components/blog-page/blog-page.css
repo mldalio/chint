@@ -12,7 +12,8 @@
 }
 
 /* ── Portada (2026-12-30): mismo banner que 04 Productos ── */
-.hero { position: relative; z-index: 2; isolation: isolate; background: var(--chint-color-bg-brand); }
+/* Más baja desde 2026-12-30: sin buscador, que pasó a la barra de resultados. */
+.hero { position: relative; isolation: isolate; background: var(--chint-color-bg-brand); }
 .hero-bg { position: absolute; inset-block: 0; inset-inline: 35% 0; z-index: -2; }
 .hero-bg::after {
   content: "";
@@ -23,8 +24,8 @@
 ::slotted([slot="hero-image"]) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; filter: grayscale(1); }
 .wave { position: absolute; inset: 0; z-index: -1; display: flex; align-items: flex-end; overflow: hidden; line-height: 0; pointer-events: none; }
 .wave svg { display: block; flex: none; inline-size: 100%; block-size: auto; }
-.hero-content { padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-3xl); }
-.hero-text { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); padding-block: var(--chint-space-padding-2xl) var(--chint-space-padding-lg); }
+.hero-content { padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-xl-2xl); }
+.hero-text { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); padding-block-start: var(--chint-space-padding-xl); }
 /* Desde 1024 el navbar en cápsula (overlay) flota encima. */
 @media (min-width: 64em) {
   .hero[data-under-navbar] .hero-content { padding-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-xl)); }
@@ -41,7 +42,8 @@
 }
 
 .aside { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); min-inline-size: 0; }
-.toolbar { display: none; }
+/* Capa 2: las sugerencias del buscador van sobre la grilla. */
+.toolbar { position: relative; z-index: 2; margin-block-end: var(--chint-space-gap-xl); }
 /* Grupos Type=Divider: Tipo de contenido y Familia de producto, con la misma separación que los filtros de Descargas
    (línea border/default, space/gap/lg arriba y space/padding/lg abajo). */
 .groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); }
@@ -94,9 +96,9 @@
   .grid { gap: var(--chint-space-gap-xl); }
 }
 
-/* Cantidad de publicaciones; sin resultados, el aviso en el mismo lugar y el botón para salir. */
-.count { margin: 0 0 var(--chint-space-gap-lg); color: var(--chint-color-text-secondary); overflow-wrap: anywhere; }
-.count[data-empty] { margin-block-end: var(--chint-space-gap-md); color: var(--chint-color-text-primary); }
+/* Sin resultados: aviso y botón para salir. Vacío no ocupa lugar, pero sigue en la página para anunciarse. */
+.empty { margin: 0; color: var(--chint-color-text-primary); overflow-wrap: anywhere; }
+.empty:not(:empty) { margin-block-end: var(--chint-space-gap-md); }
 .clear { align-self: flex-start; }
 
 /* «Ver más»: button Secondary md, centrado debajo de la grilla. */
@@ -140,10 +142,7 @@ chint-filter-drawer > chint-filter-group + chint-filter-group {
 /* ---------- Tablet y Mobile (< 1024): buscador + Filtros arriba (filter/drawer), cards en 2 columnas ---------- */
 @media (max-width: 1023px) {
   .body { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-xl-2xl); }
-  .groups { display: none; }
-  .toolbar { display: block; }
-  /* La cantidad va en la barra. */
-  .count { display: none; }
+  .aside { display: none; }
   .grid,
   .families-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

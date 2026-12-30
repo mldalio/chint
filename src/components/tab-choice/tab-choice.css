@@ -49,6 +49,18 @@
 /* Horizontal: el nombre va en una línea si entra; si la pestaña es más angosta, baja a dos (sin desbordar). */
 .label { min-inline-size: 0; text-wrap: balance; overflow-wrap: anywhere; }
 
+/* glass (2026-12-30, sin Figma): tarjeta con ícono de vidrio de size/thumbnail y borde border/subtle, como 05 Descargas. */
+:host([glass]), :host([glass]) .box { border-radius: var(--chint-radius-lg); }
+:host([glass]) .box { justify-content: flex-start; gap: var(--chint-space-gap-md); padding: var(--chint-space-padding-md); }
+:host([glass]:not([active])) .box { box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-subtle); }
+:host([glass]) .icon-wrap { flex: none; inline-size: var(--chint-size-thumbnail); block-size: var(--chint-size-thumbnail); }
+:host([glass]) .icon-wrap svg { inline-size: 100%; block-size: 100%; overflow: visible; }
+:host([glass][data-chint-layout="vertical"]) .box { justify-content: center; gap: var(--chint-space-gap-sm); padding: var(--chint-space-padding-sm-md) var(--chint-space-padding-sm); }
+:host([glass][data-chint-layout="vertical"]) .icon-wrap { inline-size: var(--chint-size-thumbnail-sm); block-size: var(--chint-size-thumbnail-sm); }
+@media (hover: hover) and (pointer: fine) {
+  :host([glass]:not([active], [disabled]):hover) .box { box-shadow: inset 0 0 0 var(--chint-border-default) var(--chint-color-border-brand); color: var(--chint-color-text-brand); }
+}
+
 /* Layout Vertical (Figma): ícono arriba y nombre centrado, en hasta dos líneas (grilla de 2 × 2 en Mobile). */
 :host([data-chint-layout="vertical"]) .box { flex-direction: column; text-align: center; }
 

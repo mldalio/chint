@@ -82,6 +82,12 @@
 .icon-wrap { display: contents; }
 .icon { color: var(--_icon); }
 
+/* loading: ícono que gira; el botón mantiene su color y no responde. TODO (token): duración. */
+:host([loading]) .button { cursor: progress; }
+.spinner .icon { animation: chint-button-spin 800ms linear infinite; }
+@keyframes chint-button-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .spinner .icon { animation: none; } }
+
 /* Foco: anillo separado, solo con teclado (--chint-focus-ring, src/base/input-modality.js). */
 .button:focus-visible {
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--_focus, var(--chint-color-border-focus));

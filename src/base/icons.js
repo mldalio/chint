@@ -9,7 +9,7 @@
 import {
   Search, Menu, X, ChevronLeft, ChevronRight, ChevronUp, ChevronDown,
   ArrowLeft, ArrowRight, ArrowUp, ArrowDown, ArrowUpRight,
-  Download, Upload, Funnel, FunnelX, Plus, Minus, Copy, Check, Share2, ZoomIn, Expand, TriangleAlert, FileText, LayoutGrid, List,
+  Download, Upload, Funnel, FunnelX, Plus, Minus, Copy, Check, Share2, ZoomIn, Expand, TriangleAlert, CircleCheck, LoaderCircle, FileText, LayoutGrid, List,
   BookOpen, Book, BadgeCheck, DraftingCompass,
   Phone, Mail, MapPin, Info, Play, MessageCircle,
   Wrench, Briefcase, ShieldCheck, Users,
@@ -43,6 +43,8 @@ const ICONS = {
   'share-2': Share2, // icon/share: compartir la ficha (product/media)
   check: Check,
   'triangle-alert': TriangleAlert, // icon/alert
+  'circle-check': CircleCheck, // confirmación de envío (09 Contacto)
+  'loader-circle': LoaderCircle, // button loading
   'file-text': FileText, // icon/document
   // Tipos de archivo de descarga (modal/product-downloads)
   'book-open': BookOpen, // icon/catalog

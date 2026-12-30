@@ -14,6 +14,7 @@ export default {
   argTypes: {
     'show-search': { control: 'boolean' }, 'show-count': { control: 'boolean' }, 'show-sort': { control: 'boolean' },
     'show-view': { control: 'boolean' }, 'show-filters': { control: 'boolean' }, 'show-applied': { control: 'boolean' },
+    'count-below': { control: 'boolean', description: 'Cantidad debajo del buscador y los chips, junto a la lista' },
     'sort-type': { control: 'select', options: ['', 'text'], description: 'text: «Ordenar por  Recomendados ⌄» sin caja y vista a 48 (04 Productos)' },
   },
   render: (a) => `
@@ -38,6 +39,9 @@ export const WithoutSearch = { args: { 'show-search': false, 'show-view': false,
 
 /** Como 04 Productos: buscador en el banner; cantidad a la izquierda, orden sin caja y vista a 48. */
 export const SortText = { args: { 'show-search': false, 'sort-type': 'text' } };
+
+/** Como 04 Productos, 05 Descargas y 08 Blog (2026-12-30): buscador a todo el ancho, chips y, debajo, la cantidad con el orden y la vista. */
+export const CountBelow = { args: { 'count-below': true, 'sort-type': 'text', 'show-applied': true } };
 
 /** Ancho de Mobile: el buscador a todo el ancho y Filtros debajo, con contador y texto. */
 export const Narrow = {

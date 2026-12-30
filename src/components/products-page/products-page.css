@@ -1,5 +1,5 @@
 /* <chint-products-page> · Figma: 04 Productos (8:2). Solo tokens semánticos.
-   Orden: banner (migas, h1, bajada, buscador; 2026-12-29) → columna lateral + listado (barra, grilla, paginación) → banda de videos. */
+   Orden: banner (migas, h1, bajada; 2026-12-29) → columna lateral + listado (barra, grilla, paginación) → banda de videos. */
 :host {
   display: block;
   min-inline-size: 0;
@@ -44,7 +44,8 @@
 /* ── Banner (2026-12-29, sin Figma; propuesta del equipo) ──
    Azul de marca pleno a la izquierda (donde va el texto) que se abre hacia la foto a la derecha, con la onda de marca de
    05 Descargas. Sin foto (slot hero-image vacío) queda el azul con la onda. */
-.hero { position: relative; z-index: 2; isolation: isolate; background: var(--chint-color-bg-brand); }
+/* Más bajo desde 2026-12-30: sin buscador, que pasó a la barra de resultados. */
+.hero { position: relative; isolation: isolate; background: var(--chint-color-bg-brand); }
 .hero-bg { position: absolute; inset-block: 0; inset-inline: 35% 0; z-index: -2; }
 .hero-bg::after {
   content: "";
@@ -65,7 +66,7 @@
 .hero-content {
   display: flex;
   flex-direction: column;
-  padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-3xl);
+  padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-xl-2xl);
 }
 /* Prueba 2026-12-29: desde 1024 el navbar en cápsula (overlay) flota encima; el contenido empieza debajo. */
 @media (min-width: 64em) {
@@ -87,13 +88,12 @@
   flex-direction: column;
   gap: var(--chint-space-gap-sm);
   min-inline-size: 0;
-  padding-block: var(--chint-space-padding-2xl) var(--chint-space-padding-lg);
+  padding-block-start: var(--chint-space-padding-xl);
 }
-/* Buscador Size=md, a todo el ancho del contenido. Se va con el banner al desplazar (2026-12-29: se probó fijo debajo del
-   navbar y se descartó; la lupa del navbar sigue a mano). */
-.hero-search { inline-size: 100%; }
 /* Al cambiar de página, la barra de resultados queda debajo del navbar fijo. */
-.toolbar { scroll-margin-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-gap-lg)); }
+/* Capa 2: las sugerencias del buscador y el menú de orden van sobre la grilla. */
+.toolbar { position: relative; z-index: 2; scroll-margin-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-gap-lg)); }
+.page[hidden] { display: none; }
 
 /* «Ir a los resultados»: link de salto, oculto hasta que recibe el foco con el teclado. Solo desde 1024, donde la
    columna de filtros va antes de la grilla. */

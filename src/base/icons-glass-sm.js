@@ -93,6 +93,20 @@ const SHAPES = {
     mark: `${solid('<circle cx="10.5" cy="21.5" r="2.4"/>')}<path d="M10.5 13.5a8 8 0 0 1 8 8"/>`,
   },
 
+  // ── Tipos de consulta (09 Contacto, exploración 2026-12-30) ──
+  // Comerciales: maletín.
+  briefcase: {
+    back: '<circle cx="21" cy="10.5" r="8.5"/>',
+    front: '<path d="M8.5 11h1.2V9.6A3.6 3.6 0 0 1 13.3 6h2.4a3.6 3.6 0 0 1 3.6 3.6V11h1.2a5.5 5.5 0 0 1 5.5 5.5v7a5.5 5.5 0 0 1-5.5 5.5h-12A5.5 5.5 0 0 1 3 23.5v-7A5.5 5.5 0 0 1 8.5 11z"/>',
+    mark: '<path d="M8 19.5h13M14.5 17.7v3.8"/>',
+  },
+  // Trabajá con nosotros: dos personas.
+  users: {
+    back: '<circle cx="21.5" cy="8" r="5.5"/><path d="M13 23c0-5 3.6-8 8.5-8s8 3 8 7.5q0 2.5-2.5 2.5H15q-2 0-2-2z"/>',
+    front: '<circle cx="12" cy="12" r="5.8"/><path d="M2.5 26.5c0-4.8 4-7.5 9.5-7.5s9.5 2.7 9.5 7.5q0 2.7-2.7 2.7H5.2q-2.7 0-2.7-2.7z"/>',
+    mark: '<path d="M8.5 24.6h7"/>',
+  },
+
   // Tipo de contenido (08 Blog): hoja con dos renglones.
   'file-text': {
     back: '<rect x="13" y="2.5" width="16" height="20" rx="5"/>',

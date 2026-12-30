@@ -1,6 +1,5 @@
-/* <chint-contact-page> · Figma: 09 Contacto, dirección D (Desktop 1639:5903, Mobile 1640:4621). Solo tokens semánticos.
-   Migas → banda con foto, título y bajada → tarjeta que se monta sobre la banda, con tab/choice, la descripción
-   del tipo y su formulario. */
+/* <chint-contact-page> · 09 Contacto. Solo tokens semánticos. Rediseño 2026-12-30, sin Figma (antes, dirección D).
+   Portada → tarjeta de tipos (tab/choice glass) → tarjeta con el texto del tipo y el formulario. */
 :host {
   display: block;
   min-inline-size: 0;
@@ -12,7 +11,7 @@
 /* ── Encabezado ─────────────────────────────────── */
 /* Banda (1639:5908 · 1640:4623): foto a sangre y velo color/bg/brand a opacity/scrim. Título role/heading-1 y bajada
    role/body-lg en color/text/inverse, centrados, gap space/gap/sm-md. Padding space/padding/4xl; abajo se suma
-   space/section/lg, que es lo que la tarjeta monta (128 en Desktop, 96 en Mobile).
+   space/section/sm, que es lo que monta la tarjeta de tipos.
    TODO (token): la opacidad del velo (55 %) no tiene semántico propio; se usa opacity/scrim, que vale lo mismo. */
 .hero {
   position: relative;
@@ -24,9 +23,11 @@
   box-sizing: border-box;
   overflow: hidden;
   padding: var(--chint-space-padding-4xl) var(--chint-layout-gutter);
-  padding-block-end: calc(var(--chint-space-padding-4xl) + var(--chint-space-section-lg));
+  padding-block-end: calc(var(--chint-space-padding-4xl) + var(--chint-space-section-sm));
   text-align: center;
 }
+.wave { position: absolute; inset-inline: 0; inset-block-end: 0; z-index: -1; line-height: 0; pointer-events: none; }
+.wave svg { display: block; inline-size: 100%; block-size: auto; }
 .hero-bg {
   position: absolute;
   inset: 0;
@@ -79,61 +80,63 @@
   text-align: start;
 }
 
-/* ── Tarjeta del formulario ─────────────────────── */
-/* Se monta space/section/lg sobre la banda (margin negativo). Ancho de 2 × layout/measure-wide: con la tipografía del sitio,
-   las cuatro pestañas con el nombre al lado del ícono no entran en menos. Debajo, el fondo es color/bg/page. */
+/* Desde 1024 el navbar en cápsula (overlay) flota encima: título y migas a la altura de 05 Descargas y 07 Nosotros. */
+@media (min-width: 64em) {
+  .hero[data-under-navbar] { padding-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-5xl)); }
+  .hero[data-under-navbar] .hero-crumbs { inset-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-xl)); }
+}
+
+/* ── Tipos de consulta y tarjeta del formulario (2026-12-30, sin Figma) ── */
+/* Ancho del contenido, como la tarjeta de datos de 07 Nosotros: la de los tipos se monta space/section/sm sobre la portada. */
 .sheet {
   box-sizing: border-box;
   position: relative;
-  inline-size: 100%;
-  max-inline-size: calc(2 * var(--chint-layout-measure-wide) + 2 * var(--chint-layout-gutter));
-  margin: calc(-1 * var(--chint-space-section-lg)) auto 0;
-  padding: 0 var(--chint-layout-gutter) var(--chint-space-section-padding-bottom);
-}
-/* bg/page, borde border/subtle, radius/xl, elevation/overlay, padding space/padding/xl-2xl, gap space/gap/xl. */
-.card {
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--chint-space-gap-xl);
-  padding: var(--chint-space-padding-xl-2xl);
+  gap: var(--chint-space-gap-lg);
+  inline-size: 100%;
+  max-inline-size: calc(var(--chint-layout-max-width) + 2 * var(--chint-layout-gutter));
+  margin: calc(-1 * var(--chint-space-section-sm)) auto 0;
+  padding: 0 var(--chint-layout-gutter) var(--chint-space-section-md);
+}
+.choices {
+  padding: var(--chint-space-padding-md);
   border: var(--chint-border-default) solid var(--chint-color-border-subtle);
   border-radius: var(--chint-radius-xl);
   background: var(--chint-color-bg-page);
   box-shadow: var(--chint-elevation-overlay);
 }
-
-/* Pestañas tab/choice (gap space/gap/sm-md): en una fila; desde 1200, cada una toma el ancho de su nombre y reparten
-   el resto; por debajo (Layout Vertical), columnas iguales; en Mobile, dos por fila. */
 .tabs { min-inline-size: 0; }
-.tabs::part(track) { display: flex; inline-size: auto; }
-.tabs chint-tab-choice { flex: 1 1 auto; }
-@media (max-width: 1199px) {
-  .tabs::part(track) { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; }
-}
+.tabs::part(track) { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; inline-size: auto; }
 
-.panel { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); }
+/* Una sola tarjeta: a la izquierda, qué tipo de consulta es; a la derecha, el formulario. Sin foto: la de la portada es
+   la única de la página. */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--chint-space-gap-3xl);
+  padding: var(--chint-space-padding-2xl);
+  border: var(--chint-border-default) solid var(--chint-color-border-default);
+  border-radius: var(--chint-radius-xl);
+  background: var(--chint-color-bg-page);
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-lg);
+  min-inline-size: 0;
+}
+.panel[data-done] .main { justify-content: center; }
 
-/* En Desktop el tipo ya está en la pestaña: solo se ve la descripción (role/body, color/text/secondary).
-   En Mobile, el h2 del tipo (role/heading-2) va arriba, gap space/gap/sm. */
-.heading { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); }
-@media (min-width: 768px) {
-  .heading { flex-direction: row; align-items: center; }
-  .heading ::slotted(p) { flex: 1 1 auto; min-inline-size: 0; }
+/* Acento y h2 del tipo role/heading-2, como section/heading; descripción role/body-lg y nota. */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chint-space-gap-md);
 }
-@media (min-width: 768px) {
-  .heading ::slotted(h2),
-  .heading ::slotted(h3) {
-    position: absolute;
-    inline-size: var(--chint-border-default);
-    block-size: var(--chint-border-default);
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-.heading ::slotted(h2),
-.heading ::slotted(h3) {
+.title { display: flex; align-items: flex-start; gap: var(--chint-space-gap-sm-md); }
+.title chint-accent { flex: none; margin-block-start: calc((var(--chint-type-heading-2-leading) - var(--chint-size-accent-height)) / 2); }
+.title ::slotted(:is(h2, h3)) {
   color: var(--chint-color-text-primary);
   font-family: var(--chint-font-family-sans);
   font-size: var(--chint-type-heading-2-size);
@@ -144,15 +147,21 @@
 .heading ::slotted(p) {
   color: var(--chint-color-text-secondary);
   font-family: var(--chint-font-family-sans);
-  font-size: var(--chint-type-body-size);
-  line-height: var(--chint-type-body-leading);
+  font-size: var(--chint-type-body-lg-size);
+  line-height: var(--chint-type-body-lg-leading);
   font-weight: var(--chint-font-weight-regular);
+}
+
+/* Tablet: el texto va arriba del formulario. */
+@media (max-width: 1023px) {
+  .panel { grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-xl); }
 }
 
 /* ── Formulario ─────────────────────────────────── */
 .form { display: flex; flex-direction: column; gap: var(--chint-space-gap-xl); }
 /* Filas y campos separados por space/gap/lg; dos campos por fila desde 768 (Figma Desktop), uno en Mobile. */
 .fields { display: flex; flex-direction: column; gap: var(--chint-space-gap-lg); }
+.line { inline-size: 100%; margin: 0; border: 0; border-block-start: var(--chint-border-default) solid var(--chint-color-border-subtle); }
 .row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--chint-space-gap-lg); }
 .row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -160,7 +169,8 @@
    en color/text/secondary). TODO: field/text y field/file viven dentro de este componente; pasarlos a
    <chint-field-text> y <chint-field-file> cuando otro componente los use. */
 .field { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm); min-inline-size: 0; }
-.label { color: var(--chint-color-text-secondary); }
+.label { color: var(--chint-color-text-primary); }
+.dropdown::part(label) { color: var(--chint-color-text-primary); font-weight: var(--chint-font-weight-bold); }
 
 /* Control de 58: padding space/padding/md, radius/lg. Relleno gris plano, sin borde visible ni sombra (decisión 2026-12-15);
    hover y foco con mouse pasan a blanco con el anillo suave de search/bar.
@@ -251,18 +261,22 @@ textarea.control {
   transition: border-color 120ms ease, background-color 120ms ease;
 }
 .drop .icon { color: var(--chint-color-icon-brand); }
+.drop-text { color: var(--chint-color-text-secondary); }
 .drop-action { color: var(--chint-color-text-link); }
+/* «o arrastralo acá»: solo con mouse. */
+@media not ((hover: hover) and (pointer: fine)) { .drop-more { display: none; } }
 .drop-hint { color: var(--chint-color-text-tertiary); }
 @media (hover: hover) and (pointer: fine) {
   .drop:hover { border-color: var(--chint-color-border-brand); }
   .drop:hover .drop-action { color: var(--chint-color-text-link-hover); text-decoration: underline; }
 }
 .drop[data-drag] { border-color: var(--chint-color-border-brand); background: var(--chint-color-bg-brand-subtle); }
-.file-input:focus-visible + .drop {
+.file-input:focus-visible + .drop,
+.file-input:focus-visible ~ .file {
   outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
   outline-offset: 2px;
 }
-.file-input[aria-invalid="true"] + .drop { border-color: var(--chint-color-border-error); }
+.file-input[aria-invalid="true"] ~ :is(.drop, .file) { border-color: var(--chint-color-border-error); }
 
 /* Filled: fila del archivo (padding space/padding/sm-md, gap space/gap/sm-md, borde color/border/default, radius/lg);
    miniatura size/thumbnail en color/bg/brand-subtle con icon/document; nombre role/body-strong, peso role/body-sm en
@@ -320,10 +334,39 @@ textarea.control {
 .notice:not(:has(:not(:empty))) { display: none; }
 .notice-title { color: var(--chint-color-text-primary); }
 .notice-title:empty, .notice-text:empty { display: none; }
-.notice[data-state="sent"] { background: var(--chint-color-bg-success-subtle); }
-.notice[data-state="sent"] .notice-title { color: var(--chint-color-text-success); }
-.notice[data-state="error"] { background: var(--chint-color-bg-error-subtle); }
-.notice[data-state="error"] .notice-title { color: var(--chint-color-text-error); }
+.notice :any-link { color: var(--chint-color-text-link); white-space: nowrap; }
+.notice :any-link:focus-visible {
+  outline: calc(var(--chint-border-focus) * var(--chint-focus-ring, 1)) solid var(--chint-color-border-focus);
+  outline-offset: 2px;
+}
+.notice:is([data-state="error"], [data-state="invalid"]) { background: var(--chint-color-bg-error-subtle); }
+.notice:is([data-state="error"], [data-state="invalid"]) .notice-title { color: var(--chint-color-text-error); }
+
+/* Confirmación: ocupa el lugar del formulario. Entra con un fundido corto. TODO (token): duración. */
+.done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--chint-space-gap-sm);
+  padding-block: var(--chint-space-padding-3xl);
+  text-align: center;
+  transition: opacity 200ms ease-out;
+}
+@starting-style { .done { opacity: 0; } }
+.done-icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--chint-size-play);
+  block-size: var(--chint-size-play);
+  margin-block-end: var(--chint-space-gap-sm);
+  border-radius: var(--chint-radius-full);
+  background: var(--chint-color-bg-success-subtle);
+  color: var(--chint-color-text-success);
+}
+.done-title, .done-text { margin: 0; }
+.done-title { color: var(--chint-color-text-primary); outline: none; }
+.done-text { color: var(--chint-color-text-secondary); }
+.done chint-button { margin-block-start: var(--chint-space-gap-lg); }
 
 @media (prefers-reduced-motion: reduce) {
   .control, .drop { transition: none; }
@@ -335,11 +378,20 @@ textarea.control {
     align-items: stretch;
     text-align: start;
     padding-block-start: var(--chint-space-section-padding-top);
-    padding-block-end: calc(var(--chint-space-section-padding-top) + var(--chint-space-section-lg));
+    padding-block-end: calc(var(--chint-space-section-padding-top) + var(--chint-space-section-sm));
   }
   .hero-copy { align-items: flex-start; max-inline-size: none; }
   .hero-crumbs { position: static; margin-block-end: var(--chint-space-gap-2xl); }
-  .card { padding: var(--chint-space-padding-lg); }
+  .sheet { gap: var(--chint-space-gap-md); padding-block-end: var(--chint-space-section-padding-bottom); }
+  .choices { padding: var(--chint-space-padding-sm-md); }
+  .panel { gap: var(--chint-space-gap-lg); padding: var(--chint-space-padding-lg); }
+  /* Queda la descripción; el nombre ya está en la tarjeta elegida (el h2 sigue para lectores de pantalla). */
+  .heading { gap: var(--chint-space-gap-sm); }
+  .title chint-accent { display: none; }
+  .heading ::slotted(p) { color: var(--chint-color-text-secondary); font-size: var(--chint-type-body-size); line-height: var(--chint-type-body-leading); }
+  .title { position: absolute; }
+  .title ::slotted(:is(h2, h3)) { position: absolute; inline-size: var(--chint-border-default); block-size: var(--chint-border-default); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .panel[data-done] .aside { display: none; }
   .tabs::part(track) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; }
   .row.two { grid-template-columns: minmax(0, 1fr); }
   .actions { flex-direction: column; align-items: stretch; text-align: center; }

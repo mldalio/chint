@@ -139,12 +139,12 @@ export class ChintProductsPage extends ChintElement {
     this._retry.addEventListener('click', () => this._load());
     this._root = el('div', { class: 'page' });
 
-    // 2026-12-29: banner con foto (slot hero-image), migas, h1, bajada (slot lead) y buscador. Va fuera de _root:
-    // no se vuelve a armar con cada carga, así el buscador
-    // conserva el foco y el cursor mientras se escribe.
+    // 2026-12-29: banner con foto (slot hero-image), migas, h1 y bajada (slot lead).
+    // El buscador va en la barra de resultados (2026-12-30; antes en el banner). La barra no se vuelve a armar
+    // con cada carga, así el buscador conserva el foco y el cursor mientras se escribe.
     this._breadcrumbs = el('chint-breadcrumbs');
     this._fallbackTitle = el('span', { class: 'fallback-title' });
-    this._search = el('chint-search-bar', { name: 'q', 'aria-label': T.searchLabel() });
+    this._search = el('chint-search-bar', { size: 'sm', name: 'q', 'aria-label': T.searchLabel() });
     // Al escribir, sugerencias como en el navbar (2026-12-30; antes filtraba en vivo, 2026-12-09). Con Enter o «Ver todos
     // los resultados», el listado pasa a ser «Resultados para …» de todo el sitio, sin recargar la página; con el texto
     // vacío vuelve al nivel de la página.
@@ -169,8 +169,9 @@ export class ChintProductsPage extends ChintElement {
       waveEl,
       el('div', { class: 'hero-content' },
         el('div', { class: 'crumbs' }, this._breadcrumbs),
-        el('div', { class: 'hero-text' }, el('slot', { name: 'title' }, this._fallbackTitle), el('slot', { name: 'lead' })),
-        el('div', { class: 'hero-search' }, this._suggestions.box)));
+        el('div', { class: 'hero-text' }, el('slot', { name: 'title' }, this._fallbackTitle), el('slot', { name: 'lead' }))));
+    this._suggestions.box.slot = 'search';
+    this._buildFrame();
     // Banda «Videos y notas» (contenido del CMS de Webflow): solo se muestra si llegan artículos.
     this._articlesSlot = el('slot', { name: 'articles' });
     this._articles = el('section', { class: 'articles', hidden: true },
@@ -184,7 +185,7 @@ export class ChintProductsPage extends ChintElement {
     this._skeleton = skeleton('div', 'page',
       el('div', { class: 'body' },
         el('div', { class: 'aside' }, sk.filters(3)),
-        el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar({ search: false })), sk.cards(6, { bleed: true }))));
+        el('div', { class: 'main' }, el('div', { class: 'toolbar' }, sk.toolbar()), sk.cards(6, { bleed: true }))));
     this.shadowRoot.append(hero, this._status, this._retry, this._skeleton, this._root, this._articles, this._modal);
     this._root.addEventListener('chint:downloads', (e) => this._openDownloads(e.target.closest('[data-slug]')?.dataset.slug));
   }
@@ -218,7 +219,7 @@ export class ChintProductsPage extends ChintElement {
     if (!live) {
       this.setAttribute('aria-busy', 'true');
       this._status.textContent = T.loading;
-      this._root.replaceChildren();
+      this._root.hidden = true;
       setLoading(this._skeleton, this._status, true);
     }
     let listing;
@@ -248,6 +249,7 @@ export class ChintProductsPage extends ChintElement {
       return;
     }
     this._status.textContent = '';
+    this._root.hidden = false;
     this._listing = listing;
     // En resultados, el h1 de la página dice «Resultados para “…”» (en el HTML va «Productos»).
     const h1 = this.querySelector(':scope > [slot="title"]');
@@ -356,6 +358,34 @@ export class ChintProductsPage extends ChintElement {
 
   // ---------- Estructura ----------
 
+  /** Lo que no cambia entre cargas: columna, barra de resultados (con el buscador) y columna principal. */
+  _buildFrame() {
+    this._aside = el('aside', { class: 'aside', 'aria-label': T.filters });
+    // results/toolbar: buscador a todo el ancho, chips y, junto a la lista, cantidad · Ordenar por · vista. En Tablet y Mobile,
+    // también Filtros, que abre el bottom sheet con la navegación y los filtros. La cantidad se anuncia al filtrar.
+    this._countText = el('span', { slot: 'count' });
+    this._sortField = el('chint-field-dropdown', { slot: 'sort', name: 'orden' }, el('span', { slot: 'label' }, T.sort));
+    this._sortField.addEventListener('change', () => {
+      this._sort = this._sortField.value;
+      this._from = this._to = 1;
+      this._writeState();
+      this._renderResults();
+    });
+    this._toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-search': true, 'count-below': true, 'show-count': true, 'show-sort': true, 'sort-type': 'text', 'show-view': true },
+      this._suggestions.box, this._countText, this._sortField);
+    this._toolbar.addEventListener('chint:filters', () => this._openDrawer());
+    this._toolbar.addEventListener('chint:clear', () => this._setSelection({}));
+    this._toolbar.addEventListener('chint:view', (e) => {
+      this._view = e.detail.view;
+      setView(this._view);
+      this._renderResults();
+    });
+    this._main = el('div', { class: 'main' }, this._toolbar);
+    this._body = el('div', { class: 'body' }, this._aside, this._main);
+    this._root.hidden = true;
+    this._root.append(this._body);
+  }
+
   _build() {
     const L = this._listing;
     this._groupCache = null; // se vuelve a armar (recarga en vivo)
@@ -367,37 +397,18 @@ export class ChintProductsPage extends ChintElement {
       e.preventDefault();
       this._list.focus();
     });
-    // Cantidad: en la barra, a la izquierda (el buscador pasó al banner). results/toolbar la anuncia al filtrar.
-    this._countText = el('span', { slot: 'count' });
-
     // Columna lateral (≥ 1024): navegación (Productos, categoría) en un <nav> y, debajo, los filtros técnicos
     // (categoría, familia).
     // Aspecto de 05 Descargas (2026-12-29): grupos sin caja, separados por líneas.
-    const aside = el('aside', { class: 'aside', 'aria-label': T.filters }, skip);
+    const aside = this._aside;
+    aside.replaceChildren(skip);
     // Sin opciones (una búsqueda sin resultados) no queda un «Familia» vacío.
     if (L.nav?.options.length) aside.append(el('nav', { class: 'nav', 'aria-label': L.nav.title }, el('chint-filter-group', { icon: 'plus', ...titleIcon(this, L.hierarchy.at(-1).key), open: true, 'max-options': L.nav.options.length > MAX_NAV_OPTIONS + 2 ? MAX_NAV_OPTIONS : null }, el('span', { slot: 'title' }, L.nav.title), this._navOptions(L.nav))));
     this._asideFilters = el('div', { class: 'filters' });
     aside.append(this._asideFilters);
 
-    // Barra de resultados: results/toolbar (cantidad; buscador, Ordenar por, vista; chips debajo). En Tablet y Mobile,
-    // Filtros · Ordenar por · vista en una fila; Filtros abre el bottom sheet con la navegación y los filtros.
-    this._sortField = el('chint-field-dropdown', { slot: 'sort', name: 'orden' }, el('span', { slot: 'label' }, T.sort));
-    this._sortField.addEventListener('change', () => {
-      this._sort = this._sortField.value;
-      this._from = this._to = 1;
-      this._writeState();
-      this._renderResults();
-    });
-    const toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-count': true, 'show-sort': true, 'sort-type': 'text', 'show-view': true, 'show-filters': L.nav || L.filters.length ? true : null, 'active-view': this._view },
-      this._countText, this._sortField);
-    toolbar.addEventListener('chint:filters', () => this._openDrawer());
-    toolbar.addEventListener('chint:clear', () => this._setSelection({}));
-    toolbar.addEventListener('chint:view', (e) => {
-      this._view = e.detail.view;
-      setView(this._view);
-      this._renderResults();
-    });
-    this._toolbar = toolbar;
+    this._toolbar.toggleAttribute('show-filters', Boolean(L.nav || L.filters.length));
+    this._toolbar.setAttribute('active-view', this._view);
 
     // Drawer de filtros (Mobile y Tablet), como Macroled (Figma filter/drawer y filter/menu-row). Dos pantallas:
     //   Lista: una fila por nivel (Familia, Subfamilia: con el valor actual) y por filtro técnico (con lo elegido).
@@ -472,11 +483,12 @@ export class ChintProductsPage extends ChintElement {
       this._list.focus({ preventScroll: true });
     });
 
-    const main = el('div', { class: 'main' }, toolbar, this._list, this._paging = el('div', { class: 'paging' }, this._pagination));
-    this._root.replaceChildren(
-      el('div', { class: 'body', 'data-filters': L.filters.length ? '' : null }, aside, main),
-      this._drawer,
-    );
+    // Se reemplaza lo que va debajo de la barra; la barra queda en su lugar (el buscador no pierde el foco).
+    while (this._main.lastElementChild !== this._toolbar) this._main.lastElementChild.remove();
+    this._main.append(this._list, this._paging = el('div', { class: 'paging' }, this._pagination));
+    this._body.toggleAttribute('data-filters', L.filters.length > 0);
+    while (this._body.nextElementSibling) this._body.nextElementSibling.remove();
+    this._root.append(this._drawer);
     this._renderFilters();
     this._renderResults();
   }
@@ -734,7 +746,8 @@ export class ChintProductsPage extends ChintElement {
     this._from = Math.min(this._from, this._to);
     const shown = products.slice((this._from - 1) * PAGE_SIZE, this._to * PAGE_SIZE);
 
-    this._countText.textContent = T.count(shown.length, total);
+    // En Mobile, solo el total: «Mostrando N de T productos» no entra en un renglón junto a la vista (2026-12-30).
+    this._countText.textContent = T.count(this._mobile.matches ? total : shown.length, total);
     // Solo paginación, también en celular (2026-12-23: sin «Cargar más»).
     this._pagination.hidden = pages <= 1;
     this._paging.hidden = this._pagination.hidden;

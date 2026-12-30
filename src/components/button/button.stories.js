@@ -12,7 +12,7 @@ export default {
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
   args: { label: 'Ver productos', type: 'primary', tone: 'default', size: 'md', 'show-left-icon': false, 'left-icon': 'funnel',
-    'show-right-icon': true, 'right-icon': 'arrow-right', 'show-counter': false, counter: '2', href: '', disabled: false },
+    'show-right-icon': true, 'right-icon': 'arrow-right', 'show-counter': false, counter: '2', href: '', disabled: false, loading: false },
   argTypes: {
     label: { control: 'text', description: 'Label (contenido)' },
     type: { control: 'inline-radio', options: ['primary', 'secondary', 'tertiary'] },
@@ -26,6 +26,7 @@ export default {
     counter: { control: 'text', description: 'Slot counter' },
     href: { control: 'text', description: 'Con href es un <a>; sin href, un <button>' },
     disabled: { control: 'boolean' },
+    loading: { control: 'boolean', description: 'Envío en curso: ícono que gira, sigue enfocable y no responde al clic' },
   },
   render: (args) => (args.tone === 'on-dark' ? onDark(button(args)) : button(args)),
 };
@@ -48,6 +49,7 @@ export const States = {
   render: () => grid([
     ['default', button({ label: 'Botón', 'show-right-icon': true })],
     ['disabled', button({ label: 'Botón', 'show-right-icon': true, disabled: true })],
+    ['loading', button({ label: 'Enviando…', loading: true })],
     ['link (href)', button({ label: 'Ir a productos', href: '#', 'show-right-icon': true })],
     ['link disabled', button({ label: 'Ir a productos', href: '#', 'show-right-icon': true, disabled: true })],
     ['con contador (sm)', button({ label: 'Filtros', type: 'secondary', size: 'sm', 'show-left-icon': true, 'show-counter': true, counter: '3' })],

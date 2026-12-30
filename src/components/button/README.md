@@ -32,6 +32,7 @@ Figma: [button · 414:908](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/W
 | — | `href` | URL | — | Si está, el botón es un `<a>` (navega); si no, un `<button>` (acción). |
 | — | `target` | `_blank` … | — | Solo con `href`. Con `_blank` agrega `rel="noopener"`. |
 | — | `disabled` | booleano | apagado | En un link, quita el `href` y pone `aria-disabled="true"`. |
+| — | `loading` | booleano | apagado | Envío en curso (2026-12-30): `loader-circle` que gira a la izquierda del texto y `aria-busy`. Mantiene el color y el foco (no es `disabled`) y no responde al clic. El texto («Enviando…») lo cambia quien lo usa. Sin Figma. |
 | — | `aria-label` | texto | — | Se pasa al botón interno. Obligatorio si no hay texto. |
 
 Íconos disponibles: los de `src/base/icons.js`. Para sumar uno, importarlo ahí.
@@ -52,7 +53,7 @@ Figma: [button · 414:908](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/W
 - El borde se dibuja en `::before`, así puede ser un gradiente y cambiar de grosor en Pressed sin mover el contenido (en Figma el trazo es interior). El grosor es un `border` real transparente con el gradiente de fondo y una máscara que deja solo el borde: el navegador lo ajusta a píxeles enteros y queda parejo en pantallas con escala de 125 o 150 % (2026-12-23; antes era padding + máscara y un lado salía más grueso).
 - El texto no se corta en dos líneas: si no entra, se trunca con «…».
 - Hover solo con mouse (`@media (hover: hover) and (pointer: fine)`).
-- Envío de formularios: el `<button>` interno está en el Shadow DOM y no envía un `<form>` de la página. `TODO`: resolverlo cuando se construya `chint-contact-form` (estado `loading` incluido, que hoy no está en Figma).
+- Envío de formularios: el `<button>` interno está en el Shadow DOM y no envía un `<form>` de la página. `<chint-contact-page>` lo resuelve con `requestSubmit()` y un submit nativo oculto, para que Enter también envíe.
 
 ## Pendientes (TODO)
 
@@ -60,4 +61,5 @@ Figma: [button · 414:908](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/W
 - **Anillo de foco:** en Figma la variante Focus tiene un trazo de 2 px pegado al botón; el token `border/focus` vale 1 y AGENTS.md pide separarlo 2 px. Se usa el token. Confirmar el grosor.
 - **Size=sm inconsistente en Figma:** según el estado cambia el padding (12 u 8) y el estilo de texto (`label-lg-strong`, `body-sm-strong` o `label-strong`). Se usa el de State=Default: padding 12/16 y `role/label-lg-strong`.
 - **Tertiary Pressed:** el ícono está enlazado a `color/bg/brand-hover` (mismo valor que `text/link-hover`). En On dark, Pressed usa `text/disabled` y `border/strong` al 80 %: confirmar que es intencional.
+- `loading`: duración del giro (800 ms) escrita a mano, sin token. Con `prefers-reduced-motion` el ícono no gira.
 - **Sin movimiento:** no hay tokens de duración ni curva; los cambios de estado no se animan.

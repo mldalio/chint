@@ -116,14 +116,16 @@
 
 /* Portada de cada sección (2026-12-30): como el banner de 04 Productos. */
 .hero[data-section] .hero-crumbs { position: static; }
-.hero[data-section] .hero-content { align-items: stretch; gap: 0; padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-3xl); text-align: start; }
+.hero[data-section] .hero-content { align-items: stretch; gap: 0; padding-block: var(--chint-space-padding-xl) var(--chint-space-padding-xl-2xl); text-align: start; }
 @media (min-width: 64em) {
   .hero[data-section][data-under-navbar] .hero-content { padding-block-start: calc(var(--chint-layout-navbar-height) + var(--chint-space-padding-xl)); }
 }
-.hero[data-section] .hero-text { align-items: stretch; gap: var(--chint-space-gap-sm); padding-block: var(--chint-space-padding-2xl) var(--chint-space-padding-lg); }
+.hero[data-section] .hero-text { align-items: stretch; gap: var(--chint-space-gap-sm); padding-block-start: var(--chint-space-padding-xl); }
 .hero[data-section] ::slotted([slot="title"]) { font-size: var(--chint-type-display-sm-size); line-height: var(--chint-type-display-sm-leading); }
 .hero[data-section] ::slotted([slot="lead"]) { display: none; }
-.hero[data-section] .hero-search { max-inline-size: none; }
+/* El buscador va en la barra de resultados (2026-12-30). Capa 2: sus sugerencias van sobre la lista. */
+.hero-search:empty { display: none; }
+.toolbar { position: relative; z-index: 2; }
 .hero[data-section] .hero-bg::after {
   background: linear-gradient(to right, var(--chint-color-bg-brand) 35%, color-mix(in srgb, var(--chint-color-bg-brand) calc(var(--chint-opacity-scrim) * 100%), transparent));
 }
@@ -150,7 +152,6 @@
 .skeleton .drow-texts .sk { max-inline-size: 100%; }
 .sk-act { flex: none; inline-size: calc(9 * var(--chint-space-padding-md)); }
 .skeleton .drow-thumb { background: var(--chint-color-bg-muted); }
-@media (min-width: 1024px) { .main > .toolbar { display: none; } }
 
 .status {
   margin: 0;
@@ -397,7 +398,7 @@ a.drow-title:focus-visible { outline: var(--chint-border-focus) solid var(--chin
   .family-grid { grid-template-columns: minmax(0, 1fr); }
   .results-body { padding-inline: 0; }
   .toolbar, .bulk, .paging, .list-none, .list > .list-empty { padding-inline: var(--chint-layout-gutter); }
-  .skeleton .main > .sk { margin-inline-start: var(--chint-layout-gutter); }
+  .skeleton .sk-toolbar { padding-inline: var(--chint-layout-gutter); }
   .bulk chint-button { inline-size: 100%; }
   .list { padding-inline: var(--chint-layout-gutter); }
   /* La acción baja debajo de los textos, a todo el ancho; miniatura de size/thumbnail-lg (80). */
@@ -409,10 +410,9 @@ a.drow-title:focus-visible { outline: var(--chint-border-focus) solid var(--chin
 }
 
 /* ── Título de resultados. Por debajo de 1024 la cantidad va en la barra (results/toolbar), como 04 Productos. ── */
-@media (max-width: 1023px) { .bulk-count { display: none; } }
-.bulk-text { display: flex; flex-direction: column; margin-inline-end: auto; min-inline-size: 0; }
-.scope { margin: 0; color: var(--chint-color-text-primary); }
-@media (max-width: 767px) { .bulk-text { inline-size: 100%; } }
+@media (max-width: 1023px) { .bulk-count, .bulk[data-empty] { display: none; } }
+/* A la misma distancia que las filas de la barra. */
+@media (min-width: 1024px) { .toolbar + .bulk { margin-block-start: calc(var(--chint-space-gap-md) - var(--chint-space-gap-xl)); } }
 
 /* Fila en Mobile: la línea cruza toda la pantalla (el margen lateral va dentro de la fila), la imagen, cuadrada,
    a la izquierda y la acción arranca donde empieza el texto. */
@@ -435,12 +435,8 @@ a.drow-title:focus-visible { outline: var(--chint-border-focus) solid var(--chin
 @media (max-width: 767px) {
   .drow-detail { font-size: var(--chint-type-body-sm-size); line-height: var(--chint-type-body-sm-leading); }
 }
-/* Mobile: el buscador y los filtros van juntos (12) y el título se separa (32) como comienzo de los resultados; título en
-   role/heading-3, un escalón menos. */
 @media (max-width: 767px) {
   .results-body { padding-block-start: var(--chint-space-padding-xl); }
-  .main > .toolbar { margin-block-end: var(--chint-space-gap-sm-md); }
-  .scope { font-size: var(--chint-type-heading-3-size); line-height: var(--chint-type-heading-3-leading); }
 }
 /* Vista Grilla (Tablet y Mobile, 2026-12-30): la misma fila apilada, en 2 columnas (3 en Tablet) separadas por líneas, como la
    grilla de 04 Productos. */

@@ -28,7 +28,8 @@ Figma: [results/toolbar · 1558:9689](https://www.figma.com/design/nXF3np2alZS19
 | Filters · Counter | `filters-count` | número | — | Con filtros aplicados suma el contador; «Filtros» se lee siempre (2026-12-30, distinto de Figma, que deja ícono y número). `aria-label` «Filtros (n)». Texto del botón: slot `filters-label` (por defecto «Filtros»). |
 | Show search · Search | `show-search` · slot `search` | booleano · `<chint-search-bar size="sm">` | apagado | En Figma viene activado. Buscador del nivel: ocupa el espacio libre de la fila (Desktop) o una fila propia (Mobile). |
 | Show applied · Applied (slot) | `show-applied` · slot `applied` | booleano · `<chint-chip-filter>` | apagado | Chips de lo aplicado. «Borrar filtros» (button Tertiary, slot `clear-label`) emite `chint:clear`; por debajo de 1024 no se muestra (va en el pie del panel de filtros). |
-| Show count · Count | `show-count` · slot `count` | booleano · texto | apagado | En Figma viene activado. Fila propia arriba de la barra. Se anuncia al cambiar (`aria-live`). 04 Productos la usa desde 2026-12-29 (el buscador pasó al banner). |
+| Show count · Count | `show-count` · slot `count` | booleano · texto | apagado | En Figma viene activado. Fila propia arriba de la barra. Se anuncia al cambiar (`aria-live`). Con `count-below`, debajo del buscador y los chips. |
+| — | `count-below` | booleano | apagado | Cantidad pegada a la lista: buscador a todo el ancho, chips y, debajo, cantidad · orden · vista. Necesita `show-count`. Lo usan 04 Productos, 05 Descargas y 08 Blog (2026-12-30, sin Figma). |
 | Show sort | `show-sort` · slot `sort` | booleano · `<chint-field-dropdown label-inside>` | apagado | En Figma viene activado. Las opciones las pone la página; la barra le pone `size="sm"` y `label-inside`. |
 | — | `sort-type` | `text` | con caja | `text`: «Ordenar por  Recomendados ⌄» sin caja (field/dropdown `type="text"` `text-label`), del ancho de su texto, y la vista a 48 en todos los anchos. Lo usa 04 Productos. Sin Figma (2026-12-29). |
 | Show view | `show-view` · `active-view` | booleano · `list` · `grid` | apagado · `grid` | control/view-switcher. Emite `chint:view` (`detail.view`). También en Mobile desde 2026-12-30 (Figma lo oculta). |
@@ -52,10 +53,18 @@ El orden lo maneja el `<chint-field-dropdown>` del slot (`change`, `.value`).
 - Cantidad `role/body` en `color/text/secondary`.
 - `TODO` (token): ancho mínimo de «Ordenar por» desde 1024 (Figma 300 · 216) sin variable; se usa `layout/card-min` (280). Por debajo ocupa lo que queda de su fila.
 
-## Distribución (2026-12-23)
+## Distribución con `count-below` (2026-12-30)
+
+Es la de las tres páginas con listado. El número va después de lo que lo cambia (búsqueda y filtros) y junto a lo que cuenta.
+
+- Desde 1024 px: buscador a todo el ancho; chips y «Borrar filtros»; cantidad a la izquierda, orden y vista a la derecha.
+- Por debajo de 1024 px: buscador; Filtros y orden; chips; cantidad y vista.
+
+## Distribución sin `count-below` (2026-12-23)
 
 - Desde 1024 px: una sola fila con el buscador (todo el ancho que queda), «Ordenar por» (field/dropdown Size=sm con caja y «Ordenar por:» adentro) y la vista. Con cantidad, la cantidad va en su propia fila arriba. Debajo, los chips.
-- Sin buscador (05 Descargas), desde 1024: la cantidad a la izquierda y el orden y la vista a la derecha, en la misma fila.
+- Sin orden ni vista, el buscador ocupa toda la fila (2026-12-30).
+- Sin buscador, desde 1024: la cantidad a la izquierda y el orden y la vista a la derecha, en la misma fila.
 - Por debajo de 1024 px: buscador a todo el ancho; Filtros (izquierda), orden y vista (derecha); chips. En Mobile, con cantidad y orden, la vista sube a la fila de la cantidad (2026-12-30): los tres controles no entran juntos en 390 px. Sin cantidad, el orden va en la fila de Filtros.
 - Con Filtros (por debajo de 1024), su columna toma el ancho del botón y el orden se achica con puntos suspensivos (`max-inline-size: 100%`). Antes «Ordenar por: Recomendados» se montaba sobre Filtros en Mobile (audit 2026-12-23).
 - Historial: del 2026-12-21 al 2026-12-23 el orden fue `type="text"` («Ordenar por: valor ⌄» sin caja) en la fila de la cantidad. Volvió a tener caja para quedar en la fila del buscador.

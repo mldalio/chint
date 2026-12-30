@@ -12,10 +12,11 @@ export default {
   title: 'Navegación/tab-choice',
   tags: ['autodocs'],
   parameters: { docs: { description: { component: readme } } },
-  args: { label: 'Consultas Técnicas', icon: 'wrench', layout: 'horizontal', active: true, disabled: false },
+  args: { label: 'Consultas Técnicas', icon: 'wrench', glass: false, layout: 'horizontal', active: true, disabled: false },
   argTypes: {
     label: { control: 'text', description: 'Label (contenido)' },
     icon: { control: 'select', options: ['', 'wrench', 'briefcase', 'shield-check', 'file-text', 'mail'], description: 'Nombre de Lucide; sin ícono, solo el nombre' },
+    glass: { control: 'boolean', description: 'Ícono de vidrio grande (src/base/icons-glass-sm.js)' },
     layout: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
     active: { control: 'boolean' },
     disabled: { control: 'boolean' },
@@ -34,6 +35,14 @@ export const Variants = {
     choice({ label: 'Consultas Técnicas', icon: 'wrench', layout, active: true }) +
     choice({ label: 'Consultas Comerciales', icon: 'briefcase', layout }) +
     choice({ label: 'Garantía', icon: 'shield-check', layout, disabled: true }))).join('<div style="height:16px"></div>'),
+};
+
+/** glass: tarjeta con ícono de vidrio, en Horizontal y Vertical (09 Contacto). */
+export const Glass = {
+  render: () => ['horizontal', 'vertical'].map((layout) => list(
+    choice({ label: 'Consultas Técnicas', icon: 'cog', glass: true, layout, active: true }) +
+    choice({ label: 'Consultas Comerciales', icon: 'briefcase', glass: true, layout }) +
+    choice({ label: '¡Trabajá con nosotros!', icon: 'users', glass: true, layout }))).join('<div style="height:16px"></div>'),
 };
 
 /** Sin ícono, nombre largo y sin texto. */

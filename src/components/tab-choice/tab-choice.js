@@ -3,13 +3,14 @@
 // va dentro de <chint-tab-list>, que maneja la selección, el foco itinerante y las flechas.
 import { ChintElement } from '../../base/chint-element.js';
 import { icon, iconStyles } from '../../base/icons.js';
+import { glassIconSm } from '../../base/icons-glass-sm.js';
 import css from './tab-choice.css?inline';
 
 const LAYOUTS = ['horizontal', 'vertical'];
 
 export class ChintTabChoice extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
-  static observedAttributes = ['active', 'icon', 'layout', 'disabled'];
+  static observedAttributes = ['active', 'icon', 'glass', 'layout', 'disabled'];
 
   constructor() {
     super();
@@ -23,7 +24,7 @@ export class ChintTabChoice extends ChintElement {
     this._box.setAttribute('part', 'box');
     this._icon = document.createElement('span');
     this._icon.className = 'icon-wrap';
-    const label = document.createElement('span');
+    const label = (this._label = document.createElement('span'));
     label.className = 'label role-body-strong';
     label.append(document.createElement('slot'));
     this._box.append(this._icon, label);
@@ -36,10 +37,14 @@ export class ChintTabChoice extends ChintElement {
   update() {
     this.dataset.chintLayout = this.enumAttr('layout', LAYOUTS, 'horizontal');
     const name = this.getAttribute('icon');
-    if (name !== this._iconName) {
-      this._iconName = name;
-      const svg = name ? icon(name) : null;
-      svg?.classList.add('icon-md');
+    // glass: ícono de vidrio grande (como «Explorá por tipo de documento» de 05 Descargas) y nombre más grande.
+    const glass = this.hasAttribute('glass');
+    this._label.className = `label ${glass ? 'role-body-lg-strong' : 'role-body-strong'}`;
+    const key = `${name}|${glass}`;
+    if (key !== this._iconName) {
+      this._iconName = key;
+      const svg = name ? (glass ? glassIconSm(name) : icon(name)) : null;
+      if (!glass) svg?.classList.add('icon-md');
       this._icon.replaceChildren(...(svg ? [svg] : []));
       this._icon.hidden = !svg;
     }

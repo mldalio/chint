@@ -1,6 +1,6 @@
 # chint-tab-choice
 
-> Hoy sin uso en páginas: 09 Contacto pasó a un desplegable (dirección E, 2026-12-03). Se mantiene en `demo/index.html`.
+> Lo usa 09 Contacto para el tipo de consulta, con `glass` (2026-12-30).
 
 Figma: [tab/choice · 1639:5132](https://www.figma.com/design/nXF3np2alZS19qd64wv1LX/Wireframes---CHINT?node-id=1639-5132) (página 00 Componentes, sección 6)
 
@@ -21,6 +21,7 @@ Figma: [tab/choice · 1639:5132](https://www.figma.com/design/nXF3np2alZS19qd64w
 | Label | contenido | texto | — | En una línea en Horizontal; hasta dos en Vertical. |
 | Icon | `icon` | nombre de Lucide de `src/base/icons.js` | — | Sin `icon`, solo el nombre. |
 | State=Selected | `active` | booleano | apagado | `aria-selected`. Lo maneja `chint-tab-list`. |
+| — | `glass` | booleano | apagado | Tarjeta con el ícono de vidrio de `src/base/icons-glass-sm.js` y nombre más grande (2026-12-30). El nombre de `icon` tiene que existir ahí. Sin Figma. |
 | Layout | `layout` | `horizontal` · `vertical` | `horizontal` | Igual que Figma. |
 | — | `disabled` | booleano | apagado | La lista la salta. |
 
@@ -33,6 +34,7 @@ Hover y Focus son `:hover` y `:focus-visible`.
 - Hover: borde `color/border/control`.
 - Selected: `color/bg/brand-subtle`, borde `border/strong` en `color/border/brand`, texto `color/text/brand`, sin sombra.
 - Ícono `icon/md` en `color/icon/brand`; nombre `role/body-strong`.
+- `glass`: `radius/lg`, borde `color/border/subtle`, padding y gap `space/*/md`, ícono `size/thumbnail` (`size/thumbnail-sm` en Vertical) y nombre `role/body-lg-strong`. Hover: borde `color/border/brand` y texto `color/text/brand`. Selected no cambia.
 
 ## Comportamiento
 
@@ -42,4 +44,5 @@ El borde se dibuja por dentro (`box-shadow` inset), así Selected (2 px) no camb
 
 ## Pendientes (TODO)
 
+- Íconos glass `briefcase` y `users`: dibujos provisorios, a revisar por diseño.
 - tab/list en Figma solo muestra tab: en 09 Contacto la fila de tab/choice es un auto layout suelto.

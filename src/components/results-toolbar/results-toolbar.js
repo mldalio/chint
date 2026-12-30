@@ -26,7 +26,7 @@ const slot = (name, fallback) => {
 
 export class ChintResultsToolbar extends ChintElement {
   static styles = css;
-  static observedAttributes = ['show-search', 'show-filters', 'filters-count', 'show-applied', 'show-count', 'show-sort', 'show-view', 'active-view', 'sort-type'];
+  static observedAttributes = ['show-search', 'show-filters', 'filters-count', 'show-applied', 'show-count', 'show-sort', 'show-view', 'active-view', 'sort-type', 'count-below'];
 
   render() {
     this._search = el('div', { class: 'search' }, slot('search'));
@@ -122,9 +122,15 @@ export class ChintResultsToolbar extends ChintElement {
     const count = !this._count.hidden;
     const sort = !this._sort.hidden;
     this._actions.hidden = !(sort || !this._view.hidden);
+    // count-below (2026-12-30): buscador a todo el ancho, chips y, pegada a la lista, la cantidad con el orden y la
+    // vista. En Tablet y Mobile el orden queda junto a Filtros.
+    const below = this.hasAttribute('count-below') && count;
     const rows = [];
     const row3 = (a, b, c) => `"${a} ${b} ${c}"`;
-    if (compact) {
+    if (compact && below) {
+      if (search) rows.push(row3('search', 'search', 'search'));
+      if (filters || sort) rows.push(row3(filters ? 'filters' : '.', sort ? 'sort' : '.', sort ? 'sort' : '.'));
+    } else if (compact) {
       // Con cantidad (05 Descargas): fila de arriba con la cantidad a la izquierda y el orden al extremo derecho.
       // En Mobile la cantidad ocupa toda la fila y el orden baja junto a Filtros: en 390 px no entran lado a lado.
       const upSort = count && sort && !this._mobile.matches;
@@ -148,13 +154,22 @@ export class ChintResultsToolbar extends ChintElement {
       node.style.gridColumn = desktop && row ? col : '';
     };
     let r = 1;
-    if (count && search) put(this._count, r++, '1 / -1');
-    else put(this._count, count && r, '1 / 2');
-    put(this._search, search && r, '1 / 2');
-    put(this._actions, !this._actions.hidden && r, '2 / 3');
-    if (search || count || !this._actions.hidden) r++;
-    put(this._first, first && r, '1 / -1');
+    if (below) {
+      put(this._search, search && r++, '1 / -1');
+      put(this._first, first && r++, '1 / -1');
+      put(this._count, r, '1 / 2');
+      put(this._actions, !this._actions.hidden && r, '2 / 3');
+    } else {
+      if (count && search) put(this._count, r++, '1 / -1');
+      else put(this._count, count && r, '1 / 2');
+      // Sin orden ni vista (08 Blog, 05 Descargas), el buscador ocupa toda la fila.
+      put(this._search, search && r, this._actions.hidden ? '1 / -1' : '1 / 2');
+      put(this._actions, !this._actions.hidden && r, '2 / 3');
+      if (search || count || !this._actions.hidden) r++;
+      put(this._first, first && r, '1 / -1');
+    }
     if (first) rows.push(row3('first', 'first', 'first'));
+    if (compact && below) rows.push(row3('count', 'count', view ? 'view' : 'count'));
     // Con Filtros, su columna toma el ancho del botón y el orden se achica (tiene puntos suspensivos). Antes la
     // primera columna era minmax(0, 1fr) y «Ordenar por: Recomendados» dejaba a Filtros sin texto (audit 2026-12-23).
     const columns = filters ? 'auto minmax(0, 1fr) auto' : 'minmax(0, 1fr) auto auto';

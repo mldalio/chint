@@ -60,7 +60,7 @@ export const pageCss = `
 .sk-group.plain { background: none; padding-inline: 0; }
 .sk-groups { display: flex; flex-direction: column; gap: var(--chint-space-gap-sm-md); }
 
-/* Barra de resultados: cantidad arriba; buscador · orden · vista en una fila (results/toolbar). */
+/* Barra de resultados: buscador; debajo, cantidad · orden · vista (results/toolbar). */
 .sk-toolbar { display: flex; flex-direction: column; gap: var(--chint-space-gap-md); }
 .sk-sort { inline-size: calc(var(--chint-size-menu-column) - 4 * var(--chint-space-padding-sm)); flex: none; }
 
@@ -129,10 +129,10 @@ export const sk = {
     ...times(groups, (g) => div(`sk-group${nav && g === 0 ? ' plain' : ''}`,
       bar('body-lg w-50'),
       ...times(6, (i) => div('sk-row', bar(`body-sm ${['w-70', 'w-50', 'w-60', 'w-40', 'w-70', 'w-50'][i]}`), h('span', 'sk-grow'), bar('label w-20')))))),
-  /** results/toolbar: cantidad; buscador (si hay) · Ordenar por · vista. */
+  /** results/toolbar (count-below): buscador (si hay); cantidad · Ordenar por · vista. */
   toolbar: ({ search = true } = {}) => div('sk-toolbar',
-    bar('body w-20'),
-    div('sk-row', search ? bar('control grow') : h('span', 'sk-grow'), bar('control sort'), bar('control square'))),
+    ...(search ? [div('sk-row', bar('control grow'))] : []),
+    div('sk-row', bar('body w-20'), h('span', 'sk-grow'), bar('control sort'), bar('control square'))),
   tabs: (count = 3) => div('sk-tabs', ...times(count, () => bar('body'))),
   /** Grilla de cards de producto. */
   cards: (count = 6, { bleed = false, actions = true } = {}) => div(`sk-grid${bleed ? ' bleed' : ''}`,

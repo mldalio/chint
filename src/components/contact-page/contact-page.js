@@ -2,9 +2,8 @@
 // Desktop 1440 (1639:5903) y Mobile 390 (1640:4621). Campos por tipo y formulario enviado: propuesta anterior
 // (1628:6050: 1628:4031, 1628:4229 y 1628:4329). Ver README.md.
 //
-// Orden: migas → banda con foto, h1 y bajada → tarjeta montada sobre la banda (space/section/lg) con las pestañas
-// tab/choice → descripción del tipo (en Mobile, también el h2) → formulario del tipo (field/text,
-// field/dropdown, field/file) → button Primary lg.
+// Rediseño 2026-12-30 (sin Figma): portada con foto, onda, migas, h1 y bajada → tarjeta de tipos (tab/choice glass)
+// montada sobre la portada → tarjeta con el título, la descripción y la nota a la izquierda y el formulario a la derecha.
 // navbar y footer no son parte de este componente: van en la página.
 //
 // Texto desde el HTML de la página (indexable): h1 (slot title), bajada (slot lead), migas, un h2 por tipo de consulta
@@ -26,6 +25,8 @@ import '../field-dropdown/field-dropdown.js';
 import '../button/button.js';
 import '../button-icon/button-icon.js';
 import { heroCrumbs, heroCrumbsCss } from '../breadcrumbs/hero-crumbs.js';
+import '../accent/accent.js';
+import wave from '../downloads-page/wave.svg?raw';
 import css from './contact-page.css?inline';
 
 // Textos de interfaz. Etiquetas y opciones: las del sitio actual (con los signos de apertura corregidos).
@@ -36,23 +37,25 @@ const T = {
   submit: 'Enviar consulta',
   submitCv: 'Enviar CV',
   note: 'Todos los campos son obligatorios.',
-  required: 'Completá este campo.',
-  email: 'Ingresá un email válido.',
-  phone: 'Ingresá un teléfono válido.',
-  choose: 'Elegí una opción.',
-  file: 'Adjuntá un archivo.',
-  fileSize: 'El archivo supera los 10 MB.',
-  fileType: 'Ese formato no está permitido.',
+  email: 'Revisá el email. Ejemplo: nombre@empresa.com.',
+  phone: 'Revisá el teléfono. Escribí el código de área y el número.',
+  fileSize: 'El archivo supera los 10\u00a0MB. Adjuntá uno más liviano.',
+  fileType: (formats) => `Ese formato no está permitido. Adjuntá un archivo ${formats}.`,
   fileAction: 'Elegí un archivo',
+  fileDrop: ' o arrastralo acá',
   fileRemove: 'Quitar archivo',
-  check: 'Revisá los campos marcados.',
+  check: (n) => (n === 1 ? 'Hay 1 campo para revisar.' : `Hay ${n} campos para revisar.`),
   sending: 'Enviando…',
-  sentTitle: '¡Gracias! Tu mensaje fue enviado con éxito.',
+  sentTitle: '¡Gracias! Recibimos tu consulta.',
   sentText: 'Te respondemos a la brevedad al email que nos dejaste.',
   sentCvTitle: '¡Recibimos tu CV! Muchas gracias.',
   sentCvText: 'Lo tenemos en cuenta para las próximas búsquedas.',
-  failedTitle: '¡Ups! Algo salió mal al enviar el formulario.',
-  failedText: 'Probá de nuevo en unos minutos.',
+  again: 'Enviar otra consulta',
+  againCv: 'Volver al formulario',
+  failedTitle: 'No pudimos enviar tu consulta.',
+  failedCvTitle: 'No pudimos enviar tu CV.',
+  failedText: 'Tus datos siguen acá. Probá de nuevo en unos minutos',
+  failedPhone: ' o llamanos al ',
 };
 
 // Las 24 jurisdicciones de Argentina, en orden alfabético.
@@ -71,25 +74,27 @@ const MAX_FILE = 10 * 1024 * 1024; // 10 MB, como en el sitio actual
 
 // Campos. Todos obligatorios (TODO equipo: confirmar cuáles lo son).
 const FIELDS = {
-  nombre: { label: 'Nombre completo', placeholder: 'Nombre y apellido', type: 'text', autocomplete: 'name' },
-  email: { label: 'Email', placeholder: 'nombre@empresa.com', type: 'email', autocomplete: 'email', spellcheck: 'false' },
-  telefono: { label: 'Teléfono', placeholder: 'Código de área y número', type: 'tel', autocomplete: 'tel' },
-  ciudad: { label: 'Ciudad', placeholder: 'Tu ciudad', type: 'text', autocomplete: 'address-level2' },
-  provincia: { label: 'Provincia', kind: 'select', options: PROVINCES },
-  comercio: { label: 'Nombre del comercio donde adquiriste el producto', placeholder: 'Nombre del comercio', type: 'text', autocomplete: 'off' },
-  comentario: { label: 'Comentario', placeholder: 'Contanos tu consulta', kind: 'textarea' },
-  domicilio: { label: 'Domicilio real', placeholder: 'Calle y número', type: 'text', autocomplete: 'street-address' },
-  localidad: { label: 'Localidad', placeholder: 'Tu localidad', type: 'text', autocomplete: 'address-level2' },
-  area: { label: 'Área', kind: 'select', options: AREAS },
-  ticket: { label: 'Subir ticket o factura', kind: 'file', hint: 'PDF, JPG o PNG. Máximo 10 MB.', accept: '.pdf,.jpg,.jpeg,.png' },
-  cv: { label: 'Subir currículum vitae', kind: 'file', hint: 'PDF o Word. Máximo 10 MB.', accept: '.pdf,.doc,.docx' },
+  nombre: { label: 'Nombre completo', required: 'Ingresá tu nombre completo.', placeholder: 'Nombre y apellido', type: 'text', autocomplete: 'name' },
+  email: { label: 'Email', required: 'Ingresá tu email.', placeholder: 'nombre@empresa.com', type: 'email', autocomplete: 'email', spellcheck: 'false' },
+  telefono: { label: 'Teléfono', required: 'Ingresá tu teléfono.', placeholder: 'Código de área y número', type: 'tel', autocomplete: 'tel' },
+  ciudad: { label: 'Ciudad', required: 'Ingresá tu ciudad.', placeholder: 'Tu ciudad', type: 'text', autocomplete: 'address-level2' },
+  provincia: { label: 'Provincia', required: 'Elegí tu provincia.', kind: 'select', options: PROVINCES },
+  comercio: { label: 'Nombre del comercio donde adquiriste el producto', required: 'Ingresá el nombre del comercio.', placeholder: 'Nombre del comercio', type: 'text', autocomplete: 'off' },
+  comentario: { label: 'Comentario', required: 'Escribí tu comentario.', placeholder: 'Contanos tu consulta', kind: 'textarea' },
+  domicilio: { label: 'Domicilio real', required: 'Ingresá tu domicilio.', placeholder: 'Calle y número', type: 'text', autocomplete: 'street-address' },
+  localidad: { label: 'Localidad', required: 'Ingresá tu localidad.', placeholder: 'Tu localidad', type: 'text', autocomplete: 'address-level2' },
+  area: { label: 'Área', required: 'Elegí un área.', kind: 'select', options: AREAS },
+  ticket: { label: 'Subir ticket o factura', kind: 'file', required: 'Adjuntá el ticket o la factura.', formats: 'PDF, JPG o PNG', hint: 'PDF, JPG o PNG. Máximo 10\u00a0MB.', accept: '.pdf,.jpg,.jpeg,.png' },
+  cv: { label: 'Subir currículum vitae', kind: 'file', required: 'Adjuntá tu CV.', formats: 'PDF o Word', hint: 'PDF o Word. Máximo 10\u00a0MB.', accept: '.pdf,.doc,.docx' },
 };
 
 // Filas de cada tipo (data-chint-type del h2). Dos campos en una fila van lado a lado desde 768; en Mobile, apilados.
+// LINE: línea que separa los datos personales del resto en los formularios largos.
+const LINE = [];
 const BASE = [['nombre'], ['email', 'telefono'], ['ciudad', 'provincia'], ['comentario']];
 const LAYOUTS = {
-  garantia: [['nombre'], ['email', 'telefono'], ['ciudad', 'provincia'], ['comercio'], ['comentario'], ['ticket']],
-  trabajo: [['nombre'], ['email', 'telefono'], ['domicilio'], ['localidad', 'provincia'], ['area'], ['cv']],
+  garantia: [['nombre'], ['email', 'telefono'], ['ciudad', 'provincia'], LINE, ['comercio'], ['comentario'], ['ticket']],
+  trabajo: [['nombre'], ['email', 'telefono'], ['domicilio'], ['localidad', 'provincia'], LINE, ['area'], ['cv']],
 };
 // Placeholders que cambian según el tipo.
 const PLACEHOLDERS = {
@@ -98,7 +103,9 @@ const PLACEHOLDERS = {
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE = /^\+?[\d\s()-]{6,}$/;
+// Teléfono: 6 dígitos o más, con espacios, puntos, guiones, barras o paréntesis, y un interno opcional («int. 23»).
+const PHONE = /^([\d\s().+/-]+?)(?:\s*(?:int|interno|ext)\.?\s*\d+)?$/i;
+const isPhone = (v) => (PHONE.exec(v)?.[1].replace(/\D/g, '').length ?? 0) >= 6;
 
 const el = (tag, attrs = {}, ...children) => {
   const n = document.createElement(tag);
@@ -135,25 +142,41 @@ export class ChintContactPage extends ChintElement {
     this._noticeTitle = el('strong', { class: 'notice-title role-body-lg-strong' });
     this._noticeText = el('span', { class: 'notice-text role-body' });
     this._notice = el('p', { class: 'notice', role: 'status', 'aria-live': 'polite' }, this._noticeTitle, this._noticeText);
+    // El <button> de chint-button está en su propio Shadow DOM: no envía el form por sí mismo. El submit nativo oculto
+    // hace que Enter (y «Ir» en el teclado del teléfono) envíe desde cualquier campo de una línea.
     this._form = el('form', { class: 'form', novalidate: true }, this._fields, this._honeypot,
-      el('div', { class: 'actions' }, this._submit, el('p', { class: 'note role-body-sm' }, T.note)), this._notice);
-    // El <button> de chint-button está en su propio Shadow DOM: no envía el form por sí mismo.
+      el('button', { type: 'submit', hidden: true, tabindex: '-1' }),
+      el('div', { class: 'actions' }, this._submit), this._notice);
+    // Confirmación: reemplaza al formulario; el foco pasa a su título.
+    this._doneTitle = el('p', { class: 'done-title role-heading-3', tabindex: '-1' });
+    this._doneText = el('p', { class: 'done-text role-body' });
+    this._again = el('chint-button', { type: 'secondary', size: 'md' }, T.again);
+    this._again.addEventListener('click', () => { this._showForm(); this._focus(this._names[0]); });
+    this._doneBox = el('div', { class: 'done', hidden: true },
+      el('span', { class: 'done-icon' }, ico('circle-check', 'lg')), this._doneTitle, this._doneText, this._again);
     this._submit.addEventListener('click', () => this._form.requestSubmit());
     this._form.addEventListener('submit', (e) => { e.preventDefault(); this._send(); });
     this._form.addEventListener('input', (e) => this._revalidate(e));
     this._form.addEventListener('change', (e) => this._revalidate(e));
 
+    // Tarjeta del formulario: a la izquierda, título (con accent), descripción y nota; a la derecha, el formulario. Por
+    // debajo de 1024 el texto va arriba.
+    this._note = el('p', { class: 'note role-body-sm' }, T.note);
     this._panel = el('div', { class: 'panel', role: 'tabpanel' },
-      el('div', { class: 'heading' }, slot('types'), slot('descriptions')), this._form);
+      el('div', { class: 'aside' }, el('div', { class: 'heading' },
+        el('div', { class: 'title' }, el('chint-accent', { menu: 'menu2', 'aria-hidden': 'true' }), slot('types')), slot('descriptions'), this._note)),
+      el('div', { class: 'main' }, this._form, this._doneBox));
 
-    const sheet = el('div', { class: 'sheet' }, el('div', { class: 'card' }, this._tabs, this._panel));
-    const hero = el('section', { class: 'hero' },
-      el('div', { class: 'hero-bg' }, slot('hero-image')),
+    const sheet = el('div', { class: 'sheet' }, el('div', { class: 'choices' }, this._tabs), this._panel);
+    // Portada como 05 Descargas y 07 Nosotros: onda de marca y, desde 1024, debajo del navbar en cápsula (overlay).
+    const waveEl = el('div', { class: 'wave', 'aria-hidden': 'true' });
+    waveEl.innerHTML = wave;
+    const hero = el('section', { class: 'hero', 'data-under-navbar': Boolean(document.querySelector('chint-navbar[overlay]')) },
+      el('div', { class: 'hero-bg' }, slot('hero-image')), waveEl,
       heroCrumbs('Contacto'),
       el('div', { class: 'hero-copy' }, slot('title'), slot('lead')));
-    // tab/choice Layout: Horizontal desde 1200; Vertical (ícono arriba) por debajo, donde los cuatro nombres no entran
-    // al lado del ícono (Figma muestra Desktop 1440 y Mobile 390). TODO (diseño): confirmar el corte.
-    this._narrow = window.matchMedia('(max-width: 1199px)');
+    // tab/choice Layout: Horizontal desde 1024; Vertical (ícono arriba) por debajo.
+    this._narrow = window.matchMedia('(max-width: 1023px)');
     this._narrow.addEventListener('change', () => this._setTabLayout());
     this.shadowRoot.append(hero, sheet);
 
@@ -179,7 +202,7 @@ export class ChintContactPage extends ChintElement {
       const current = this._active ?? new URLSearchParams(location.search).get('tipo');
       this._tabs.replaceChildren(...types.map((h, i) => {
         const id = this._typeId(h, i);
-        return el('chint-tab-choice', { slot: 'tabs', icon: h.dataset.chintIcon, 'data-type': id, active: id === current }, h.textContent.trim());
+        return el('chint-tab-choice', { slot: 'tabs', icon: h.dataset.chintIcon, glass: true, 'data-type': id, active: id === current }, h.textContent.trim());
       }));
       this._setTabLayout();
       if (!this._tabs.selected && this._tabs.tabs[0]) this._tabs.tabs[0].active = true;
@@ -217,7 +240,7 @@ export class ChintContactPage extends ChintElement {
   _buildFields() {
     this._layout = LAYOUTS[this._active] ?? BASE;
     const placeholders = PLACEHOLDERS[this._active] ?? {};
-    this._fields.replaceChildren(...this._layout.map((names) => el('div', { class: names.length > 1 ? 'row two' : 'row' },
+    this._fields.replaceChildren(...this._layout.map((names) => (names === LINE ? el('hr', { class: 'line' }) : el('div', { class: names.length > 1 ? 'row two' : 'row' },
       names.map((name) => {
         const wrap = this._wrappers[name] ?? (this._wrappers[name] = this._field(name));
         const control = this._controls[name];
@@ -225,12 +248,12 @@ export class ChintContactPage extends ChintElement {
           control.placeholder = placeholders[name] ?? FIELDS[name].placeholder;
         }
         return wrap;
-      }))));
+      })))));
     // Errores del tipo anterior: se limpian al cambiar de tipo.
     this._tried = false;
     for (const name of this._names) this._setError(name, '');
     this._submit.textContent = this._active === 'trabajo' ? T.submitCv : T.submit;
-    this._say();
+    this._showForm();
   }
 
   get _names() { return (this._layout ?? BASE).flat(); }
@@ -243,10 +266,11 @@ export class ChintContactPage extends ChintElement {
     this._errors[name] = error;
 
     if (f.kind === 'select') {
-      const control = el('chint-field-dropdown', { class: 'dropdown', name, 'show-label': true, fill: true },
+      const control = el('chint-field-dropdown', { class: 'dropdown', name, 'show-label': true, fill: true, searchable: true, sheet: true },
         el('span', { slot: 'label' }, f.label),
         el('chint-dropdown-option', { slot: 'options', value: '', selected: true }, T.select),
         f.options.map((p) => el('chint-dropdown-option', { slot: 'options', value: p }, p)));
+      control.describedByElements = [error];
       this._controls[name] = control;
       return el('div', { class: 'field' }, control, error);
     }
@@ -258,7 +282,7 @@ export class ChintContactPage extends ChintElement {
       ? el('textarea', { ...attrs, rows: '4' })
       : el('input', { ...attrs, type: f.type, autocomplete: f.autocomplete, spellcheck: f.spellcheck });
     this._controls[name] = control;
-    return el('div', { class: 'field' }, el('label', { class: 'label role-body', for: id }, f.label), control, error);
+    return el('div', { class: 'field' }, el('label', { class: 'label role-body-strong', for: id }, f.label), control, error);
   }
 
   // field/file (Figma 1625:5143): zona punteada que abre el selector de archivos (y acepta arrastrar y soltar);
@@ -268,12 +292,14 @@ export class ChintContactPage extends ChintElement {
     const hintId = `${id}-hint`;
     const input = el('input', {
       class: 'file-input', id, name, type: 'file', accept: f.accept, required: true,
+      'aria-labelledby': `${id}-label ${id}-action`,
       'aria-describedby': `${hintId} ${error.id}`,
     });
     this._controls[name] = input;
     const drop = el('label', { class: 'drop', for: id },
       ico('upload', 'md'),
-      el('span', { class: 'drop-action role-body-strong' }, T.fileAction),
+      el('span', { class: 'drop-text role-body' }, el('span', { class: 'drop-action role-body-strong', id: `${id}-action` }, T.fileAction),
+        el('span', { class: 'drop-more' }, T.fileDrop)),
       el('span', { class: 'drop-hint role-body-sm', id: hintId }, f.hint));
     const fileName = el('span', { class: 'file-name role-body-strong' });
     const fileSize = el('span', { class: 'file-size role-body-sm' });
@@ -307,7 +333,7 @@ export class ChintContactPage extends ChintElement {
     input._reset = show;
 
     return el('div', { class: 'field' },
-      el('span', { class: 'label role-body', id: `${id}-label` }, f.label), input, drop, chosen, error);
+      el('span', { class: 'label role-body-strong', id: `${id}-label` }, f.label), input, drop, chosen, error);
   }
 
   /** Mensaje de error de un campo, o '' si está bien. */
@@ -316,17 +342,17 @@ export class ChintContactPage extends ChintElement {
     const control = this._controls[name];
     if (f.kind === 'file') {
       const file = control.files[0];
-      if (!file) return T.file;
+      if (!file) return f.required;
       if (file.size > MAX_FILE) return T.fileSize;
       const ext = `.${file.name.split('.').pop().toLowerCase()}`;
-      if (!f.accept.split(',').includes(ext)) return T.fileType;
+      if (!f.accept.split(',').includes(ext)) return T.fileType(f.formats);
       return '';
     }
     const value = control.value.trim();
-    if (f.kind === 'select') return value ? '' : T.choose;
-    if (!value) return T.required;
+    if (f.kind === 'select') return value ? '' : f.required;
+    if (!value) return f.required;
     if (name === 'email' && !EMAIL.test(value)) return T.email;
-    if (name === 'telefono' && !PHONE.test(value)) return T.phone;
+    if (name === 'telefono' && !isPhone(value)) return T.phone;
     return '';
   }
 
@@ -340,11 +366,20 @@ export class ChintContactPage extends ChintElement {
     else control.removeAttribute('aria-invalid');
   }
 
-  /** Después del primer intento de envío, cada campo se vuelve a validar mientras se corrige. */
+  /** Después del primer intento de envío, cada campo se vuelve a validar mientras se corrige. Un archivo, al elegirlo. */
   _revalidate(e) {
-    if (!this._tried) return;
     const name = e.composedPath().map((n) => n.getAttribute?.('name')).find((n) => n && this._names.includes(n));
-    if (name) this._setError(name, this._check(name));
+    if (!name) return;
+    if (!this._tried) {
+      if (FIELDS[name].kind === 'file') this._setError(name, this._controls[name].files.length ? this._check(name) : '');
+      return;
+    }
+    this._setError(name, this._check(name));
+    // El aviso acompaña: baja la cantidad y desaparece con el último error.
+    if (this._notice.dataset.state !== 'invalid') return;
+    const left = this._names.filter((n) => this._controls[n].hasAttribute('aria-invalid')).length;
+    if (left) this._say(T.check(left), '', 'invalid');
+    else this._say();
   }
 
   _focus(name) {
@@ -367,7 +402,7 @@ export class ChintContactPage extends ChintElement {
       return message;
     });
     if (invalid.length) {
-      this._say(T.check, '', 'error');
+      this._say(T.check(invalid.length), '', 'invalid');
       this._focus(invalid[0]);
       return;
     }
@@ -389,8 +424,10 @@ export class ChintContactPage extends ChintElement {
 
     this._sending = true;
     this._form.setAttribute('aria-busy', 'true');
-    this._submit.setAttribute('disabled', '');
-    this._say(T.sending);
+    // loading y no disabled: el botón conserva el foco mientras se envía.
+    this._submit.setAttribute('loading', '');
+    this._submit.textContent = T.sending;
+    this._say();
     try {
       // TODO (equipo): webhook de n8n (config.contactEndpoint). Sin destino, el envío falla con aviso.
       const url = this.getAttribute('endpoint') || config.contactEndpoint;
@@ -400,11 +437,12 @@ export class ChintContactPage extends ChintElement {
       this._done();
     } catch (err) {
       console.warn('[chint] contacto:', err.message);
-      this._say(T.failedTitle, T.failedText, 'error');
+      this._fail();
     } finally {
       this._sending = false;
       this._form.removeAttribute('aria-busy');
-      this._submit.removeAttribute('disabled');
+      this._submit.removeAttribute('loading');
+      this._submit.textContent = this._active === 'trabajo' ? T.submitCv : T.submit;
     }
   }
 
@@ -414,8 +452,36 @@ export class ChintContactPage extends ChintElement {
     this._tried = false;
     for (const n of this._names) this._setError(n, '');
     const cv = this._active === 'trabajo';
-    this._say(cv ? T.sentCvTitle : T.sentTitle, cv ? T.sentCvText : T.sentText, 'sent');
+    this._say();
+    this._doneTitle.textContent = cv ? T.sentCvTitle : T.sentTitle;
+    this._doneText.textContent = cv ? T.sentCvText : T.sentText;
+    this._again.textContent = cv ? T.againCv : T.again;
+    this._form.hidden = true;
+    this._note.hidden = true;
+    this._panel.toggleAttribute('data-done', true);
+    this._doneBox.hidden = false;
+    // Centrada: con el foco solo, el ícono quedaba debajo del navbar.
+    this._doneTitle.focus({ preventScroll: true });
+    this._doneBox.scrollIntoView({ block: 'center' });
     this.dispatchEvent(new CustomEvent('chint:contact-sent', { bubbles: true, composed: true }));
+  }
+
+  /** Vuelve de la confirmación al formulario. */
+  _showForm() {
+    this._doneBox.hidden = true;
+    this._note.hidden = false;
+    this._panel.removeAttribute('data-done');
+    this._form.hidden = false;
+    this._say();
+  }
+
+  /** Falló el envío: el aviso queda a la vista (en Mobile caía debajo de la pantalla) y el foco sigue en el botón. */
+  _fail() {
+    const phone = this.getAttribute('phone');
+    this._say(this._active === 'trabajo' ? T.failedCvTitle : T.failedTitle, T.failedText, 'error');
+    if (phone) this._noticeText.append(T.failedPhone, el('a', { href: `tel:${phone.replace(/[^\d+]/g, '')}` }, phone));
+    this._noticeText.append('.');
+    this._notice.scrollIntoView({ block: 'nearest' });
   }
 
   _say(title = '', text = '', state) {

@@ -13,7 +13,7 @@ import css from './field-dropdown.css?inline';
 export class ChintFieldDropdown extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
   static formAssociated = true;
-  static observedAttributes = ['open', 'show-label', 'label-inside', 'text-label', 'name', 'type', 'filter', 'searchable', 'sheet'];
+  static observedAttributes = ['open', 'show-label', 'label-inside', 'text-label', 'name', 'type', 'filter', 'searchable', 'sheet', 'aria-invalid'];
 
   constructor() {
     super();
@@ -151,7 +151,19 @@ export class ChintFieldDropdown extends ChintElement {
     if (this._rendered) this.update();
   }
 
+  /** Elementos que describen el control (el mensaje de error del formulario), leídos por lectores de pantalla. */
+  set describedByElements(els) {
+    this._describedBy = els;
+    if (this._rendered) this.update();
+  }
+
   update() {
+    // El error que marca el formulario en el host se informa en el control, que es lo que recibe el foco.
+    const invalid = this.getAttribute('aria-invalid') === 'true';
+    if (invalid) this._control.setAttribute('aria-invalid', 'true');
+    else this._control.removeAttribute('aria-invalid');
+    this._control.ariaDescribedByElements = invalid ? this._describedBy ?? [] : [];
+
     const open = this.open;
     const opts = this.options;
     // Como un <select>: si ninguna opción está elegida, vale la primera que se puede elegir.

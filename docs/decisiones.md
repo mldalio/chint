@@ -1430,3 +1430,21 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - El Blog no lleva «Ordenar por»: no se pidió.
 - **«Explorá por tipo de documento» en Mobile:** pedido de Laura: los seis tipos en una columna, todos a la vista. Dejan de deslizarse de costado.
 - **card/family, hover:** el borde degradé se veía desparejo con escala 125/150 %. Pasa a un borde real en `color/border/brand`, como las cards del Blog. Vale para todas las card/family (mega menú, Nosotros, Blog y Descargas).
+
+## 2026-12-30 · Contacto: rediseño con la estética de las otras páginas
+
+- **Aprobado** por Laura el 2026-12-30. Reemplaza el diseño de la dirección D. Los campos, las etiquetas, las opciones y el orden no cambian: es una condición del pedido.
+- Portada con navbar en cápsula y onda; tipos de consulta como tab/choice `glass` en una tarjeta montada sobre la portada; formulario en una tarjeta a todo el ancho, con el texto del tipo a la izquierda.
+- **Una sola foto en la página, la de la portada.** Se probó una foto por tipo al lado del formulario y se descartó: competía con la portada.
+- El texto de la izquierda **no queda fijo** al desplazar.
+- Funcionamiento: mensajes de error por campo, Enter envía, teléfono con puntos e internos, archivo validado al elegirlo, confirmación en lugar del formulario y teléfono si falla el envío.
+- Componentes: button suma `loading`; field/dropdown informa el error en el control; íconos glass `briefcase` y `users` (provisorios).
+- **Pendiente (equipo):** webhook, foto propia de la portada, `overlay` en el navbar de Webflow (`src/pages/navbar.html`).
+
+## 2026-12-30 · Buscador en la barra de resultados y portada según los filtros
+
+- **Motivo:** el banner con buscador ocupaba mucho alto en 04 Productos, 05 Descargas y 08 Blog. En 1440 px pasa de 384 a 256 (Productos), de 448 a 320 (Blog) y de 420 a 292 (Descargas con resultados).
+- **Orden de la barra** (results/toolbar `count-below`): buscador a todo el ancho, chips, y cantidad con el orden y la vista. Se probaron la cantidad en la fila del buscador y arriba de él; se eligió debajo porque el número va después de lo que lo cambia y junto a lo que cuenta.
+- **Portada:** en 08 Blog y 05 Descargas el título, la bajada y las migas nombran lo elegido («Videos sobre Comando motor», «Fichas técnicas de Comando motor»). Además, chips con × y «Borrar filtros», también en Desktop. Descargas deja de tener título sobre la lista.
+- **Descargas:** una búsqueda con resultados también lleva portada (antes iba sin foto). El estado inicial conserva el buscador en el encabezado y «sin resultados» sigue sin portada.
+- Pendiente (equipo): revisar las bajadas del blog por tipo y por familia.

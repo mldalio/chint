@@ -111,6 +111,11 @@ const T = {
   allDocuments: 'Todos los documentos',
   // Bajadas de las portadas de familia y de «Todos los documentos». TODO (equipo): textos.
   familyLead: 'Documentos de cada producto de esta familia',
+  subfamilyLead: 'Documentos de cada producto de esta subfamilia',
+  productTypeLead: 'Documentos de cada producto de este tipo',
+  // Tipo de documento + el nivel más específico elegido (2026-12-30).
+  typeOf: (type, level) => `${type} de ${level}`,
+  resultsIn: (q, where) => `Resultados para «${q}» en ${where}`,
   allLead: 'Fichas, manuales, certificados y planos de cada producto',
   searchSuggestion: (s) => `Buscar «${s}»`,
   advisor: 'Consultar con un asesor',
@@ -287,9 +292,6 @@ export class ChintDownloadsPage extends ChintElement {
     this._asideCache = new Map();
     // Sin «Ordenar por» (2026-12-29): los resultados salen por código A–Z o, con texto buscado, por relevancia.
     this._countText = el('p', { class: 'bulk-count role-body' });
-    // Título con lo que se ve (y se va a bajar) y los filtros: cajas en la columna (≥ 1024) o en fila sobre el listado.
-    // Encabezado de nivel 2 con role: el componente no crea etiquetas h1–h6 (AGENTS.md · Componentes).
-    this._scope = el('p', { class: 'scope role-heading-2', role: 'heading', 'aria-level': '2' });
     // Tablet y Mobile (2026-12-30): la barra de 04 Productos (cantidad, vista, Filtros, Ordenar por y los chips debajo).
     // Filtros abre filter/drawer en dos pantallas (Lista y Detalle). Nada se aplica al tocar una opción: cambia un
     // borrador (this._draft) y «Ver N resultados» lo aplica. En Desktop no hay orden ni vista (2026-12-29).
@@ -304,8 +306,13 @@ export class ChintDownloadsPage extends ChintElement {
       this._writeState();
       this._refresh();
     });
-    this._toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-filters': true, 'sort-type': 'text', 'active-view': this._view }, this._toolbarCount, this._sortField);
+    this._toolbar = el('chint-results-toolbar', { class: 'toolbar', 'show-search': true, 'count-below': true, 'show-filters': true, 'sort-type': 'text', 'active-view': this._view }, this._toolbarCount, this._sortField);
     this._toolbar.addEventListener('chint:filters', () => this._openDrawer());
+    // «Borrar filtros» junto a los chips (Desktop, 2026-12-30).
+    this._toolbar.addEventListener('chint:clear', () => {
+      this._apply({ type: null, family: null, subfamily: null, productType: null });
+      this._list.focus({ preventScroll: true });
+    });
     this._toolbar.addEventListener('chint:view', (e) => {
       this._view = e.detail.view;
       setView(this._view);
@@ -343,7 +350,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._zipButton = el('chint-button', { type: 'primary', size: 'md', 'show-right-icon': true, 'right-icon': 'download' });
     // Con un ZIP en curso, el botón lleva al aviso (Cancelar) en lugar de empezar otro.
     this._zipButton.addEventListener('click', () => (this._zipJob?.running ? this._zipPanel.focus() : this._downloadZip()));
-    this._bulk = el('div', { class: 'bulk' }, el('div', { class: 'bulk-text' }, this._scope, this._countText), this._zipButton);
+    this._bulk = el('div', { class: 'bulk' }, this._countText, this._zipButton);
     // Aviso del ZIP: fijo abajo, sigue a la vista al desplazar, filtrar o buscar otra cosa.
     this._zipPanel = el('chint-download-progress', { class: 'zip-panel' });
     this._zipPanel.addEventListener('chint:cancel', () => this._cancelZip());
@@ -388,7 +395,7 @@ export class ChintDownloadsPage extends ChintElement {
       el('div', { class: 'drow-texts' }, el('span', { class: 'sk sk-body-lg sk-w-30' }), el('span', { class: 'sk sk-body sk-w-70' })), el('span', { class: 'sk sk-control sk-act' }));
     this._skeleton = skeleton('section', 'results', inner('results-body',
       el('div', { class: 'aside' }, sk.filters(2, { nav: false })),
-      el('div', { class: 'main' }, el('span', { class: 'sk sk-heading-2 sk-w-40' }), el('div', { class: 'list' }, Array.from({ length: 6 }, skRow)))));
+      el('div', { class: 'main' }, sk.toolbar(), el('div', { class: 'list' }, Array.from({ length: 6 }, skRow)))));
     this.shadowRoot.append(this._crumbs, hero, this._status, this._skeleton, this._empty, this._results, this._downloads, this._types, this._families, this._faq, cta, this._drawer, this._modal, this._zipPanel, this._live);
     this._readState();
     this._search.value = this._query;
@@ -556,7 +563,7 @@ export class ChintDownloadsPage extends ChintElement {
       this._families.hidden = true;
       this._types.hidden = true;
       this._empty.hidden = true;
-      if (this._type || !this._query.trim()) this._syncHero(true, true);
+      this._syncHero(true, { loading: true });
       this._status.textContent = T.loading;
       this._status.hidden = false;
       setLoading(this._skeleton, this._status, true);
@@ -604,7 +611,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._empty.hidden = state !== 'empty';
     this._types.hidden = state !== 'initial';
     this._downloads.hidden = state !== 'initial';
-    this._syncHero(state === 'results' || state === 'empty');
+    this._syncHero(state === 'results' || state === 'empty', { empty: state === 'empty' });
     this._families.hidden = !(state === 'initial' || state === 'empty');
     this._families.toggleAttribute('data-empty', state === 'empty');
     this._faq.hidden = state !== 'initial';
@@ -612,16 +619,18 @@ export class ChintDownloadsPage extends ChintElement {
 
   /**
    * Encabezado según lo que se ve. Inicial: la foto con «Centro de descargas». Con un tipo de documento (2026-12-30):
-   * la portada de esa sección, con migas, nombre y bajada; sin tipo, la de la familia o «Todos los documentos». Una búsqueda
-   * sin tipo: solo el buscador, para llegar antes a la lista. `loading`: el nombre de la familia todavía no llegó.
+   * la portada de esa sección, con migas, nombre y bajada; sin tipo, la de la familia o «Todos los documentos»; con texto,
+   * «Resultados para …». El buscador pasa a la barra de resultados, como 04 Productos y 08 Blog (2026-12-30).
+   * `empty` (sin resultados en ninguna familia): sin portada, el buscador debajo de las migas. `loading`: el nombre de la familia todavía no llegó.
    * El h1 de la página (slot title) toma el nombre de la portada, como en 04 Productos; sin portada vuelve a su texto.
    */
-  _syncHero(searching, loading = false) {
-    const section = searching ? this._section(loading) : null;
-    const compact = searching && !section;
+  _syncHero(searching, { loading = false, empty = false } = {}) {
+    const section = searching && !empty ? this._section(loading) : null;
+    const compact = empty;
+    this._placeSearch(Boolean(section), loading);
     this._hero.toggleAttribute('data-section', Boolean(section));
     this._hero.toggleAttribute('data-compact', compact);
-    this._sectionLead.hidden = !section;
+    this._sectionLead.hidden = !section?.detail;
     this._heroCrumbs.hidden = compact;
     this._crumbs.hidden = !compact;
     this._sectionLead.textContent = section?.detail ?? '';
@@ -641,15 +650,41 @@ export class ChintDownloadsPage extends ChintElement {
     else this._breadcrumbs.replaceChildren(homeCrumb(), el('span', {}, T.downloads));
   }
 
-  /** Nombre y bajada de la portada, o null si va sin portada. */
+  /** Buscador en la barra de resultados (inBar) o en la portada. Al moverlo conserva el foco. */
+  _placeSearch(inBar, loading) {
+    const box = this._suggestions.box;
+    const parent = inBar ? this._toolbar : this._searchBox;
+    if (box.parentNode === parent) return;
+    const focused = box.matches(':focus-within');
+    // Mientras carga, la barra no se ve: con el foco adentro se mueve recién al mostrar los resultados.
+    if (focused && loading) return;
+    box.slot = inBar ? 'search' : '';
+    this._search.setAttribute('size', inBar ? 'sm' : 'md');
+    parent.append(box);
+    if (focused) this._search.focus({ preventScroll: true });
+  }
+
+  /** Nivel más específico elegido: tipo de producto, subfamilia o familia. */
+  _level() {
+    const { family, subfamily, type } = this._data ?? {};
+    if (type) return { label: type.label, lead: T.productTypeLead };
+    if (subfamily) return { label: subfamily.label, lead: T.subfamilyLead };
+    return family ? { label: family.label, lead: T.familyLead } : null;
+  }
+
+  /** Nombre y bajada de la portada. */
   _section(loading) {
     const type = this._docType();
-    if (type) return type;
-    if (this._query.trim()) return null;
+    const level = loading ? null : this._level();
+    const q = this._query.trim();
+    if (q) {
+      const where = [type?.name, level?.label].filter(Boolean).join(' · ');
+      return { name: where ? T.resultsIn(q, where) : T.resultsFor(q), detail: type?.detail ?? level?.lead ?? '' };
+    }
+    if (type) return { name: level ? T.typeOf(type.name, level.label) : type.name, detail: type.detail };
     // Mientras carga, el nombre reserva su renglón (espacio duro).
     if (loading && this._family) return { name: '\u00a0', detail: T.familyLead };
-    const family = loading ? null : this._data?.family;
-    return family ? { name: family.label, detail: T.familyLead } : { name: T.allDocuments, detail: T.allLead };
+    return level ? { name: level.label, detail: level.lead } : { name: T.allDocuments, detail: T.allLead };
   }
 
   /** Inicio / Descargas / lo elegido. «Descargas» vuelve a la página sin búsqueda ni filtros. */
@@ -786,7 +821,7 @@ export class ChintDownloadsPage extends ChintElement {
     return entry.group;
   }
 
-  /** Barra de Tablet y Mobile: contador de Filtros, chips de lo elegido (debajo) y opciones de orden. */
+  /** Chips de lo elegido (en todos los anchos desde 2026-12-30), contador de Filtros y opciones de orden. */
   _renderChips(specs) {
     const old = [...this._toolbar.querySelectorAll('[slot="applied"]')];
     const had = old.some((c) => c.matches(':focus-within'));
@@ -801,7 +836,7 @@ export class ChintDownloadsPage extends ChintElement {
     this._toolbar.toggleAttribute('show-applied', chips.length > 0);
     if (chips.length) this._toolbar.setAttribute('filters-count', chips.length);
     else this._toolbar.removeAttribute('filters-count');
-    if (had) queueMicrotask(() => (chips[0] ? chips[0].focus() : this._toolbar.focusFilters()));
+    if (had) queueMicrotask(() => { if (chips[0]) chips[0].focus(); else if (this._compact.matches) this._toolbar.focusFilters(); else this._list.focus({ preventScroll: true }); });
 
     const current = this._currentSort();
     const key = this._sorts().map((s) => s.value).join('|');
@@ -884,14 +919,8 @@ export class ChintDownloadsPage extends ChintElement {
     // Un ZIP en curso sigue aunque cambien los filtros: baja lo que se pidió, y el aviso dice qué es.
     this._zipButton.hidden = !(type && total > 0 && bounded);
     this._syncZipButton();
-    const q = this._query.trim();
-    const levels = [this._data.family?.label, this._data.subfamily?.label, this._data.type?.label].filter(Boolean).join(' · ');
-    // Con texto buscado, el título lo nombra una sola vez (la cantidad de abajo no lo repite).
-    // La portada ya nombra el tipo, la familia o «Todos los documentos»: el título dice solo el nivel que sigue.
-    if (q) this._scope.textContent = T.resultsFor(q);
-    else if (type) this._scope.textContent = levels || T.allFamilies;
-    else this._scope.textContent = this._data.family
-      ? [this._data.subfamily?.label, this._data.type?.label].filter(Boolean).join(' · ') || T.allSubfamilies : T.allFamilies;
+    // Debajo de la barra, junto a la lista: cantidad y «Descargar todo». Por debajo de 1024 la cantidad va en la barra; sin botón, la fila no ocupa lugar. Lo elegido lo nombra la portada (2026-12-30).
+    this._bulk.toggleAttribute('data-empty', this._zipButton.hidden);
   }
 
   _syncZipButton() {
@@ -977,7 +1006,7 @@ export class ChintDownloadsPage extends ChintElement {
     const grid = this._compact.matches && this._view === 'grid' && shown.length > 0 && !this._missing();
     this._list.dataset.view = grid ? 'grid' : 'list';
     this._toolbar.setAttribute('active-view', this._view);
-    for (const a of ['show-count', 'show-sort', 'show-view']) this._toolbar.toggleAttribute(a, !this._missing());
+    for (const a of ['show-count', 'show-sort', 'show-view']) this._toolbar.toggleAttribute(a, this._compact.matches && !this._missing()); // en Desktop, buscador y chips
     if (this._missing()) {
       this._paging.hidden = true;
       this._list.replaceChildren(el('div', { class: 'list-none' }, el('p', { class: 'list-empty role-body' }, T.noDocuments),
