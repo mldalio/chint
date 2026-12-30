@@ -13,7 +13,7 @@ const BUTTONS = { list: { icon: 'list', label: 'Lista' }, grid: { icon: 'layout-
 
 export class ChintControlViewSwitcher extends ChintElement {
   static styles = css;
-  static observedAttributes = ['active-view'];
+  static observedAttributes = ['active-view', 'size'];
 
   render() {
     this._group = document.createElement('div');
@@ -34,7 +34,8 @@ export class ChintControlViewSwitcher extends ChintElement {
     // 2026-12-23: a la altura del buscador de results/toolbar: md (48) por debajo de 1024 y lg (56) desde 1024.
     // Figma (y main): sm (32).
     this._mq = matchMedia('(min-width: 64em)');
-    const size = () => { for (const b of Object.values(this._buttons)) b.setAttribute('size', this._mq.matches ? 'lg' : 'md'); };
+    // size="md" (2026-12-29): 48 en todos los anchos, junto a un orden sin caja.
+    const size = (this._size = () => { for (const b of Object.values(this._buttons)) b.setAttribute('size', this._mq.matches && this.getAttribute('size') !== 'md' ? 'lg' : 'md'); });
     this.listenWhileConnected(this._mq, 'change', size);
     size();
   }
@@ -49,6 +50,7 @@ export class ChintControlViewSwitcher extends ChintElement {
   }
 
   update() {
+    this._size();
     const active = this.activeView;
     for (const view of VIEWS) {
       const b = this._buttons[view];

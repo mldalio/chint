@@ -17,6 +17,7 @@ Figma: [filter/menu-row · 1578:5059](https://www.figma.com/design/nXF3np2alZS19
 | Label | contenido | texto | — | Nombre del nivel o del filtro. |
 | Value · Show value | slot `value` · `show-value` | texto · booleano | apagado | En Figma Show value viene activado. Una línea, con «…» si no entra. |
 | State | — | Default · Pressed | — | Pressed es `:active`. |
+| — | `title-icon` · `title-icon-type` | nombre de ícono · `line` · `glass` | sin ícono · `line` | Ícono decorativo delante del título (`src/base/title-icon.js`). line: Lucide, `icon/md`; glass: `src/base/icons-glass-sm.js`, `icon/2xl`. El mismo que en filter/group. Sin Figma (2026-12-29). |
 
 Es un `<button>` (el foco va adentro). El evento es el `click` nativo: la página abre el detalle.
 

@@ -6,23 +6,29 @@
 import './products-page.js';
 import readme from './README.md?raw';
 import { attrs } from '../../../.storybook/helpers.js';
+import heroPhoto from '../../../demo/assets/productos/hero.jpg';
 
-const page = ({ category = '', family = '', title = 'Productos' } = {}) => `
-  <chint-products-page ${attrs({ 'data-category': category, 'data-family': family, 'href-template': '#/productos/{slug}' })}>
+const page = ({ category = '', family = '', title = 'Productos', photo = true, lead = '', icons = '' } = {}) => `
+  <chint-products-page ${attrs({ 'data-category': category, 'data-family': family, 'href-template': '#/productos/{slug}', 'filter-icons': icons })}>
+    ${photo ? `<img slot="hero-image" src="${heroPhoto}" alt="">` : ''}
     <h1 slot="title">${title}</h1>
+    ${lead ? `<p slot="lead">${lead}</p>` : ''}
   </chint-products-page>`;
 
 export default {
   title: 'Páginas/products-page',
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen', docs: { description: { component: readme } } },
-  args: { 'data-category': '', 'data-family': '', title: 'Productos' },
+  args: { 'data-category': '', 'data-family': '', title: 'Productos', lead: '', photo: true, 'filter-icons': 'glass' },
   argTypes: {
     'data-category': { control: 'text', description: 'Slug de la categoría (Macro_Familia), p. ej. riel-din. Vacío: Productos (todas).' },
     'data-family': { control: 'text', description: 'Slug de la familia dentro de la categoría, p. ej. riel-din-disyuntor.' },
     title: { control: 'text', description: 'Slot title: el <h1> que imprime la página de Webflow.' },
+    lead: { control: 'text', description: 'Slot lead: bajada opcional del banner' },
+    photo: { control: 'boolean', description: 'Slot hero-image: foto del banner. Sin foto queda el azul con la onda' },
+    'filter-icons': { control: 'inline-radio', options: ['glass', 'line'], description: 'Estilo de los íconos de los filtros' },
   },
-  render: (a) => page({ category: a['data-category'], family: a['data-family'], title: a.title }),
+  render: (a) => page({ category: a['data-category'], family: a['data-family'], title: a.title, lead: a.lead, photo: a.photo, icons: a['filter-icons'] }),
 };
 
 /** Productos (todas las categorías): navegación por categoría y filtros del nivel. */
@@ -34,8 +40,11 @@ export const Playground = {};
  */
 export const Category = {
   name: 'Nivel: categoría',
-  args: { 'data-category': 'riel-din', title: 'Riel DIN' },
+  args: { 'data-category': 'riel-din', title: 'Riel DIN', lead: 'Protección, maniobra y control para montar en tablero.' },
 };
+
+/** Sin foto ni bajada: banner azul con la onda. */
+export const WithoutPhoto = { args: { photo: false } };
 
 export const Family = {
   name: 'Nivel: familia',

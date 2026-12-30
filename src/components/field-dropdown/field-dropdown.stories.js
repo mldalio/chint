@@ -23,6 +23,7 @@ export default {
     'show-label': { control: 'boolean', description: 'Etiqueta arriba. En Figma viene activado; en código arranca apagado' },
     'label-inside': { control: 'boolean', description: '«Etiqueta: Valor» dentro del control. Usar uno u otro' },
     type: { control: 'inline-radio', options: ['field', 'text', 'chip'], description: 'field: caja con borde. text: solo «valor ⌄», sin caja ni etiqueta visible (el «Ordenar por» de los listados); la etiqueta sigue siendo el nombre accesible' },
+    'text-label': { control: 'boolean', description: 'Con type=text y label-inside: muestra la etiqueta, sin dos puntos («Ordenar por  Recomendados ⌄»)' },
     size: { control: 'inline-radio', options: ['md', 'sm'], description: 'md 58 (formularios) · sm 48 (barra de resultados)' },
     fill: { control: 'boolean', description: 'Relleno gris plano (bg/subtle) sin borde ni sombra, como los campos del formulario de Contacto; hover y foco pasan a blanco. Un formulario puede pedir otro gris con --chint-field-fill. Sin propiedad en Figma todavía' },
     open: { control: 'boolean' },
@@ -52,6 +53,8 @@ export const Variants = {
     ['md · fill (formulario de Contacto)', dropdown({ label: 'Provincia', 'show-label': true, fill: true })],
     ['type text · solo «valor ⌄» (el orden de los listados)', dropdown({ label: 'Ordenar por', 'label-inside': true, type: 'text',
       options: option(['relevancia', 'Más relevantes'], 'selected') + option(['az', 'Nombre A–Z']) })],
+    ['type text · text-label (04 Productos)', dropdown({ label: 'Ordenar por', 'label-inside': true, type: 'text', 'text-label': true,
+      options: option(['recomendados', 'Recomendados'], 'selected') + option(['az', 'Nombre A–Z']) })],
   ], { min: 300, cellHeight: 120 }), 0),
 };
 

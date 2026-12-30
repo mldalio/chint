@@ -1,0 +1,123 @@
+// Íconos «glass» chicos (2026-12-29, sin nodo en Figma): los de las secciones de filtros, a 32 px (icon/2xl).
+// Misma receta que los de Descargas (src/base/icons-glass.js): azul de marca pleno detrás, vidrio lavanda delante, el azul
+// difuminado donde se cruzan y el detalle en blanco. Lo que cambia es para que se lean a tamaño chico: grilla de 32, una
+// sola idea por ícono, trazo más grueso y el vidrio un poco más cargado, para que el blanco se distinga.
+// Los nombres son los del ícono de Lucide equivalente (src/base/icons.js): se cambia de estilo sin tocar la lista.
+// TODO (diseño): registrar el set en Figma si se aprueba.
+
+/** Engranaje de `n` dientes centrado en (cx, cy): un solo contorno, para que el filo no dibuje líneas adentro. */
+function gear(cx, cy, n, outer, inner) {
+  const step = (Math.PI * 2) / n;
+  const at = (r, a) => `${(cx + r * Math.sin(a)).toFixed(2)} ${(cy - r * Math.cos(a)).toFixed(2)}`;
+  let d = '';
+  for (let i = 0; i < n; i += 1) {
+    const a = i * step;
+    d += `${i ? 'L' : 'M'}${at(inner, a - step * 0.3)}L${at(outer, a - step * 0.17)}A${outer} ${outer} 0 0 1 ${at(outer, a + step * 0.17)}L${at(inner, a + step * 0.3)}A${inner} ${inner} 0 0 1 ${at(inner, a + step * 0.7)}`;
+  }
+  return `<path d="${d}z"/>`;
+}
+
+const RHOMB = 'M14 4.1q2-1.1 4 0l10 5.7q2 1.2 0 2.4l-10 5.7q-2 1.1-4 0l-10-5.7q-2-1.2 0-2.4z';
+const BOLT = 'M16.9 3.6c.9-1.1 2.4-.5 2.1.9L17.4 12h6.4c1.3 0 2 1.4 1.1 2.4L13.6 28.3c-.9 1.1-2.5.4-2.1-1L13.6 19H7.2c-1.3 0-2-1.5-1.1-2.5z';
+const solid = (shape) => shape.replace('/>', ' fill="currentColor" stroke="none"/>');
+
+// back: forma sólida · front: vidrio · mark: detalle (trazo en currentColor).
+const SHAPES = {
+  // Familia: cuatro bloques sobre uno.
+  'layout-grid': {
+    back: '<rect x="8" y="8" width="16" height="16" rx="4"/>',
+    front: [[3, 3], [17, 3], [3, 17], [17, 17]].map(([x, y]) => `<rect x="${x}" y="${y}" width="12" height="12" rx="3.5"/>`).join(''),
+    mark: '',
+  },
+  // Subfamilia: dos capas.
+  layers: { back: `<path d="${RHOMB}" transform="translate(0 10)"/>`, front: `<path d="${RHOMB}"/>`, mark: '' },
+  // Tipo de producto: caja con su cinta.
+  package: {
+    back: '<rect x="12" y="3" width="17" height="17" rx="5"/>',
+    front: '<rect x="3" y="9" width="20" height="20" rx="5.5"/>',
+    mark: '<path d="M10 12.5v5l3-2 3 2v-5"/><path d="M8.5 24h4"/>',
+  },
+  // Polos: tres polos sobre su barra.
+  'columns-3': {
+    back: '<rect x="2" y="12" width="28" height="9" rx="4"/>',
+    front: '<rect x="4" y="3" width="6.5" height="26" rx="3.25"/><rect x="12.75" y="3" width="6.5" height="26" rx="3.25"/><rect x="21.5" y="3" width="6.5" height="26" rx="3.25"/>',
+    mark: [7.25, 16, 24.75].map((x) => solid(`<circle cx="${x}" cy="7.5" r="1.5"/>`)).join(''),
+  },
+  // Corriente: el rayo va sólido; de vidrio se perdía a 32 px.
+  zap: { back: '<circle cx="21" cy="11" r="9"/>', front: '<circle cx="14" cy="18" r="11.5"/>', mark: solid(`<path d="${BOLT}" transform="translate(4.7 8.4) scale(.6)"/>`) },
+  // Tensión: onda en una pantalla.
+  activity: {
+    back: '<circle cx="21" cy="11" r="9"/>',
+    front: '<rect x="2.5" y="9" width="24" height="19" rx="6"/>',
+    mark: '<path d="M7 18.5c2-6 5-6 7.5 0s5.5 6 7.5 0"/>',
+  },
+  // Potencia: medidor con aguja.
+  gauge: {
+    back: '<circle cx="21" cy="11" r="9"/>',
+    front: '<circle cx="14" cy="18" r="11.5"/>',
+    mark: '<path d="M7.5 21a7 7 0 0 1 13 0M14 21l2-2.9"/>',
+  },
+  // Grado de protección (IP): agua.
+  droplets: {
+    back: '<path d="M21 2.5c4 4.6 7.5 8.4 7.5 12.8a7.5 7.5 0 0 1-15 0c0-4.4 3.5-8.2 7.5-12.8z"/>',
+    front: '<path d="M12 8.5c4.7 5 8.5 8.5 8.5 12.5a8.5 8.5 0 0 1-17 0c0-4 3.8-7.5 8.5-12.5z"/>',
+    mark: '<path d="M8 21a4 4 0 0 0 4 4"/>',
+  },
+  // Tipo de protección.
+  'shield-check': {
+    back: '<path d="M19.6 2.8q.9-.3 1.8 0l5.7 2q1.4.5 1.4 2v5.7c0 5-3.2 8.6-7.2 10.3q-.8.3-1.6 0c-4-1.7-7.2-5.3-7.2-10.3V6.8q0-1.5 1.4-2z"/>',
+    front: '<path d="M12 7.3q1-.35 2 0l6.9 2.4q1.6.6 1.6 2.3v6c0 5.5-3.8 9.5-8.6 11.5q-.9.35-1.8 0c-4.8-2-8.6-6-8.6-11.5v-6q0-1.7 1.6-2.3z"/>',
+    mark: '<path d="M8.7 18.3l3 3 5.6-6.2"/>',
+  },
+  // Corriente de cortocircuito: el rayo y el contacto que se abre.
+  'zap-off': {
+    back: `<path d="${BOLT}" transform="translate(5 -1.5)"/>`,
+    front: '<rect x="2.5" y="13" width="23" height="15.5" rx="6"/>',
+    mark: '<path d="M6.5 22.5h3.5l6.5-4.5M18.5 22.5h3"/>',
+  },
+  // Contactos auxiliares: llave.
+  'toggle-right': {
+    back: '<circle cx="21" cy="11.5" r="8.5"/>',
+    front: '<rect x="2.5" y="12.5" width="26" height="15" rx="7.5"/>',
+    mark: solid('<circle cx="21" cy="20" r="4"/>'),
+  },
+  // Categoría de empleo.
+  cog: {
+    back: '<circle cx="21.5" cy="10.5" r="8.5"/>',
+    front: gear(14, 18, 8, 12, 9),
+    mark: solid('<circle cx="14" cy="18" r="3.8"/>'),
+  },
+  // Sensibilidad de fuga: detección.
+  radar: {
+    back: '<circle cx="21" cy="11" r="9"/>',
+    front: '<circle cx="14" cy="18" r="11.5"/>',
+    mark: `${solid('<circle cx="10.5" cy="21.5" r="2.4"/>')}<path d="M10.5 13.5a8 8 0 0 1 8 8"/>`,
+  },
+};
+
+let uid = 0;
+
+/** SVG (elemento) del ícono `name`, o null si no existe. Decorativo. */
+export function glassIconSm(name) {
+  return SHAPES[name] ? draw(SHAPES[name]) : null;
+}
+
+function draw(s) {
+  const k = `gs${(uid += 1)}`;
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="${k}c">${s.front}</clipPath>
+    <filter id="${k}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8"/></filter>
+  </defs>
+  <g style="fill:var(--chint-color-bg-brand)">${s.back}</g>
+  <g clip-path="url(#${k}c)">
+    <rect width="32" height="32" style="fill:var(--chint-color-bg-page)"/>
+    <g filter="url(#${k}b)" style="fill:var(--chint-color-bg-brand)">${s.back}</g>
+    <rect width="32" height="32" style="fill:color-mix(in srgb, var(--chint-color-bg-brand) 45%, var(--chint-color-bg-page))" opacity=".7"/>
+  </g>
+  <g fill="none" stroke-width=".6" style="stroke:var(--chint-color-bg-page)" stroke-opacity=".7">${s.front}</g>
+  <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="color:var(--chint-color-icon-inverse)">${s.mark}</g>
+</svg>`;
+  return wrap.firstElementChild;
+}

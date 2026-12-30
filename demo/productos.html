@@ -38,6 +38,7 @@
     <!-- Webflow: data-category y data-family = slugs de la URL (docs/urls.md); el h1 = nombre del nivel.
          La banda de videos y notas llega del CMS del blog (slots articles-title y articles). -->
     <chint-products-page href-template="/demo/ficha.html?producto={slug}">
+      <img slot="hero-image" src="/demo/assets/productos/hero.jpg" alt="">
       <h1 slot="title"></h1>
       <chint-section-heading slot="articles-title" show-link href="/blog">
         <h2 slot="title">Artículos relacionados</h2>

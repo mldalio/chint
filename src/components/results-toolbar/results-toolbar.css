@@ -56,3 +56,7 @@
 .toolbar:not([data-compact]) .actions { gap: var(--chint-space-gap-sm); }
 /* Ancho mínimo del orden: layout/card-min (280 en Desktop). TODO (diseño): Figma pedía 300 · 216, sin token. */
 .toolbar:not([data-compact]) .sort { min-inline-size: var(--chint-layout-card-min); }
+/* sort-type="text" (2026-12-29): el orden mide su texto y la vista baja a 48. Con space/gap/md quedan
+   28 px entre la flecha y el primer ícono, lo mismo que entre los dos íconos (12 + 4 + 12). */
+:host([sort-type="text"]) .toolbar:not([data-compact]) .sort { min-inline-size: 0; }
+:host([sort-type="text"]) .toolbar:not([data-compact]) .actions { gap: var(--chint-space-gap-md); }

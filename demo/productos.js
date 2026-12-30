@@ -30,4 +30,15 @@ getListing({ category, family }).then((l) => {
 
 if (category) page.dataset.category = category;
 if (family) page.dataset.family = family;
+// Prueba 2026-12-29: ?iconos=line muestra los íconos de los filtros en línea, para comparar (sin parámetro, glass).
+if (q.has('iconos')) page.setAttribute('filter-icons', q.get('iconos'));
 // Este script corre antes de src/index.js (ver productos.html): el componente arranca con el nivel ya fijado.
+
+// Bajada del banner (2026-12-29). TODO (equipo): textos definitivos por familia; hoy solo el de la propuesta.
+const LEADS = { 'riel-din': 'Protección, maniobra y control para montar en tablero.' };
+if (LEADS[category] && !family) {
+  const lead = document.createElement('p');
+  lead.slot = 'lead';
+  lead.textContent = LEADS[category];
+  h1.after(lead);
+}

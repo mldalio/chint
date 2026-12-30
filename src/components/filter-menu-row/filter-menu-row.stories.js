@@ -15,6 +15,8 @@ export default {
     label: { control: 'text', description: 'Label (contenido): nombre del nivel o del filtro' },
     value: { control: 'text', description: 'Slot value: lo elegido' },
     'show-value': { control: 'boolean', description: 'En Figma viene activado; en código arranca apagado' },
+    'title-icon': { control: 'select', options: ['', 'layout-grid', 'layers', 'package', 'columns-3', 'zap', 'activity', 'gauge', 'droplets', 'shield-check', 'zap-off', 'toggle-right', 'cog', 'radar'], description: 'Ícono decorativo delante del título' },
+    'title-icon-type': { control: 'inline-radio', options: ['line', 'glass'], description: 'line: Lucide (20) · glass: vidrio (32)' },
   },
   render: ({ label, value, ...props }) => `<div style="width:360px">${row({ label, value, ...props })}</div>`,
 };
@@ -27,6 +29,8 @@ export const Variants = {
   render: () => grid([
     ['con valor', `<div style="width:360px">${row({ 'show-value': true })}</div>`],
     ['sin valor (show-value apagado)', `<div style="width:360px">${row({ label: 'Polos', value: '' })}</div>`],
+    ['ícono glass (04 Productos)', `<div style="width:360px">${row({ 'show-value': true, 'title-icon': 'layers', 'title-icon-type': 'glass' })}</div>`],
+    ['ícono de línea', `<div style="width:360px">${row({ 'show-value': true, 'title-icon': 'layers' })}</div>`],
     ['valor cargado, show-value apagado', `<div style="width:360px">${row()}</div>`],
   ], { min: 380 }),
 };

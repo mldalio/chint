@@ -28,6 +28,7 @@ Figma: [field/dropdown · 1154:3601](https://www.figma.com/design/nXF3np2alZS19q
 | Label | slot `label` | texto | — | Siempre es el nombre accesible, aunque no se muestre. |
 | Show Label | `show-label` | booleano | **apagado** | En Figma viene activado. Etiqueta arriba del control. |
 | Label inside | `label-inside` | booleano | apagado | «Label: Valor» dentro del control. Usar uno u otro. |
+| — | `text-label` | booleano | apagado | Solo con `type="text"` y `label-inside`: muestra la etiqueta, sin dos puntos («Ordenar por  Recomendados ⌄»). Lo pone results/toolbar con `sort-type="text"` (2026-12-29). Sin Figma. |
 | Size | `size` | `md` · `sm` | `md` | md: control de 58 (formularios). sm: 48 (56 con `radius/lg` desde 1024), `radius/md`, borde `border/subtle` sin sombra, hover y foco como search/bar (2026-12-23). Lo usa «Ordenar por» en `<chint-results-toolbar>`. |
 | Type | `type` | `field` · `text` · `chip` | `field` | text (2026-12-21): sin caja, «Ordenar por: valor ⌄». Desde 2026-12-23 `<chint-results-toolbar>` ya no lo usa (el orden es Size=sm); etiqueta en `text/secondary` (con `label-inside`), valor en strong, chevron `icon/sm`, menú alineado a la derecha. Por debajo de 480 px se oculta la etiqueta. |
 | — | `clearable` | booleano | apagado | Con un valor elegido: línea `border/brand` de 1 px, texto en `text/brand` strong, sin chevron y con × (button/icon Primary sm, «Quitar <etiqueta>») que vuelve a la opción de valor vacío y emite `input` y `change`. Sin elegir: texto strong en `icon/muted`. Sin Figma (2026-12-29). |

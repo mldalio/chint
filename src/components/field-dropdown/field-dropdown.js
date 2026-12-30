@@ -12,7 +12,7 @@ import css from './field-dropdown.css?inline';
 export class ChintFieldDropdown extends ChintElement {
   static styles = `${iconStyles}\n${css}`;
   static formAssociated = true;
-  static observedAttributes = ['open', 'show-label', 'label-inside', 'name', 'type', 'clearable', 'searchable', 'sheet'];
+  static observedAttributes = ['open', 'show-label', 'label-inside', 'text-label', 'name', 'type', 'clearable', 'searchable', 'sheet'];
 
   constructor() {
     super();
@@ -153,7 +153,7 @@ export class ChintFieldDropdown extends ChintElement {
     const inside = this.hasAttribute('label-inside');
     this._labelEl.hidden = !this.hasAttribute('show-label');
     this._inline.hidden = !(inside && label);
-    this._inline.textContent = label ? `${label}:` : '';
+    this._inline.textContent = label ? `${label}${this.hasAttribute('text-label') ? '' : ':'}` : '';
     this._valueEl.textContent = this.selectedOption?.label ?? '';
     // Chip: sin elegir muestra la etiqueta; elegido, el valor y la ×.
     const chip = this.getAttribute('type') === 'chip';

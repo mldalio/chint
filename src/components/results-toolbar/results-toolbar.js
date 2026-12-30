@@ -25,7 +25,7 @@ const slot = (name, fallback) => {
 
 export class ChintResultsToolbar extends ChintElement {
   static styles = css;
-  static observedAttributes = ['show-search', 'show-filters', 'filters-count', 'show-applied', 'show-count', 'show-sort', 'show-view', 'active-view'];
+  static observedAttributes = ['show-search', 'show-filters', 'filters-count', 'show-applied', 'show-count', 'show-sort', 'show-view', 'active-view', 'sort-type'];
 
   render() {
     this._search = el('div', { class: 'search' }, slot('search'));
@@ -52,8 +52,16 @@ export class ChintResultsToolbar extends ChintElement {
     this._sort = el('div', { class: 'sort' }, sortSlot);
     const syncSort = () => {
       for (const f of sortSlot.assignedElements()) {
-        f.removeAttribute('type');
-        f.setAttribute('size', 'sm');
+        // sort-type="text" (2026-12-29): «Ordenar por  Recomendados ⌄», sin caja.
+        const text = this.getAttribute('sort-type') === 'text';
+        f.toggleAttribute('text-label', text);
+        if (text) {
+          f.setAttribute('type', 'text');
+          f.removeAttribute('size');
+        } else {
+          f.removeAttribute('type');
+          f.setAttribute('size', 'sm');
+        }
         f.setAttribute('label-inside', '');
       }
     };
@@ -93,6 +101,8 @@ export class ChintResultsToolbar extends ChintElement {
     this._sort.hidden = !this.hasAttribute('show-sort');
     this._view.hidden = !this.hasAttribute('show-view');
     this._view.setAttribute('active-view', this.getAttribute('active-view') === 'list' ? 'list' : 'grid');
+    if (this.getAttribute('sort-type') === 'text') this._view.setAttribute('size', 'md');
+    else this._view.removeAttribute('size');
     this._layout();
   }
 

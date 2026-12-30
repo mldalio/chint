@@ -17,6 +17,8 @@ Normalmente no se escribe a mano: `<chint-filter-group>` lo arma en su Shadow DO
 | --- | --- | --- | --- | --- |
 | Title | contenido (slot por defecto) | texto | — | |
 | State | `open` | booleano: Expanded = `open`, Collapsed = sin `open` | **Collapsed** | En Figma viene en Expanded. Pone `aria-expanded` en el botón y cambia la flecha (`chevron-up` / `chevron-down`). |
+| — | `icon` | `plus` | flecha | `plus`: + cerrado y − abierto (`icon/md`) en lugar de la flecha, como faq/item. Sin Figma (2026-12-29). |
+| — | `title-icon` · `title-icon-type` | nombre de ícono · `line` · `glass` | sin ícono · `line` | Ícono decorativo delante del título (`src/base/title-icon.js`). line: Lucide, `icon/md`; glass: `src/base/icons-glass-sm.js`, `icon/2xl`.  Sin Figma (2026-12-29). |
 
 ## Comportamiento
 

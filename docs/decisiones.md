@@ -1252,3 +1252,16 @@ Revisión de los tamaños de texto de 06 Ficha en todos los anchos (medidos en e
 - El buscador del menú va en Familia, Subfamilia y Tipo de producto; Tipo de documento no (son pocas opciones).
 - El título de la lista dice qué se va a descargar; el botón es «Descargar todo». Nunca «Todos los productos».
 - Filas separadas solo por una línea; la vista Lista de Productos usa la misma miniatura y estilos de texto.
+
+## 2026-12-29 · 04 Productos con banner, filtros como Descargas y grilla con líneas
+
+- Pedido del equipo, con referencia y sin Figma. Aprobado el 2026-12-30, sin la prueba de 01 Home: en `main` el navbar es la barra de siempre y el banner empieza debajo. Con el navbar en cápsula (rama `explore/productos-banner`) el banner sube hasta arriba y suma `layout/navbar-height` de padding.
+- Banner en `color/bg/brand` con foto a la derecha (slot `hero-image`), la onda de Descargas, migas, h1 `role/display-sm`, bajada opcional (slot `lead`) y el buscador adentro (search/bar md, antes en la barra de resultados). La cantidad pasa de debajo del título a la barra.
+- Columna de filtros con el aspecto de Descargas: sin cajas. Una línea `color/border/default` entre todas las secciones. Familia y Subfamilia van abiertas con 6 opciones y «Ver más (n)», que despliega la lista entera (con 8 o menos se ven todas).
+- Grilla: cards sin caja, sombra ni gap, separadas por líneas, y foto sobre blanco. Se pisa desde la página: card/product no cambia (chips, nombre con copiar, descripción y botones).
+- Buscador a todo el ancho del contenido. Se va con el banner al desplazar: se probó fijo debajo del navbar y se descartó el mismo día.
+- Filtros con + y − en lugar de la flecha (`icon="plus"` de filter/group) y cerrados, salvo Familia o Subfamilia y los que tengan algo elegido (antes todos abiertos, 2026-12-09). En una subfamilia, sin esa sección, queda abierto el primero.
+- Ícono delante de cada título de filtro, en la columna y en las filas del panel de Tablet y Mobile (`title-icon` de filter/group y filter/menu-row; lista en `FILTER_ICONS` de `products-page.js`).
+- Estilo `glass` (`title-icon-type="glass"`, `src/base/icons-glass-sm.js`, 32 = `icon/2xl`), con la misma receta que los íconos de Descargas: azul de marca detrás, vidrio lavanda delante y detalle en blanco. Se dibujaron aparte, más simples y con trazo más grueso, porque los de Descargas están pensados para 52 o más. Para comparar queda `line` (Lucide, 20; `filter-icons="line"` en products-page, `?iconos=line` en la demo). Se probaron y descartaron el mismo día el detalle en azul oscuro con filo y una placa de vidrio igual para todos con el ícono de línea: se alejaban de Descargas.
+- «Ordenar por  Recomendados ⌄» sin caja (`sort-type="text"` de results/toolbar, `text-label` de field/dropdown), con la vista a 48 y el mismo aire entre la flecha y los íconos que entre los dos íconos. Descargas no cambia.
+- Pendiente (equipo): foto y bajada de cada familia (hoy una sola foto provisoria, `demo/assets/productos/hero.jpg`, y la bajada de Riel DIN).
